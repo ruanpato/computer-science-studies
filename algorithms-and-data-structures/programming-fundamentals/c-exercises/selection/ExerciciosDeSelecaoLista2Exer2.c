@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <stdlib.h>
+	int main(){
+		int a;
+		scanf("%d",&a);
+			if (a%2==0){
+				printf("Número par e ");
+			}else{
+				printf("Numero impar e ");
+			}
+			if (a>0){
+				printf("positivo\n");
+			}else{
+				printf("negativo\n");
+			}
+		return 0;
+	}

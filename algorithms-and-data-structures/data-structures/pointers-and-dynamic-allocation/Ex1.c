@@ -1,29 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int main(void){
-    int N, I;
+int main(){
+	int tamVet,i;
+	char *vet;
 
-    printf("Tamanho do vetor\n");
-    scanf("%d", &N);
-    int *P = malloc(N * sizeof(int));
+	scanf("%d",&tamVet);
+	getchar();
 
-    if(!P){
-        printf("A memórIa não pode ser alocada.\n");
-        return 0;
-    }
+	vet = (char*)malloc(tamVet*sizeof(int));
 
-    printf("Memória alocada\n");
-    printf("Insira %d, números inteiros\n", N);
+	for(i=0;i<tamVet;i++){
+		scanf("%c",&vet[i]);
+		getchar();
+	}
+	
+	for(i=0;i<tamVet;i++){
+		printf("Posição: %p, Valor: %c \n",&vet[i], vet[i]);
+	}
 
-    for(I = 0; I < N; I++){
-        scanf("%d", P + I);
-    }
-
-    for(I = N; I > 0; I--){
-        printf("%d ", P[I-1]);
-    }
-    printf("\n");
-
-    return 0;
+	return 0;
 }

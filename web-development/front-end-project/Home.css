@@ -1,0 +1,61 @@
+/*Removes default browser margins*/
+*{
+	box-sizing: border-box;
+	font-family: Verdana;
+	margin: 0;
+	padding: 0;
+}
+
+head, body{
+	background-color: #00BFFF;
+}
+
+.clear{
+	overflow: auto;
+}	
+
+.wrapper{
+	margin: auto;
+	width: 100%; max-width: 900px;
+}
+
+.header{
+	background-color: #1CA2F1;
+	padding: 10px 15px;
+}
+
+.header h1{
+	padding: 10px 15px;
+	float: left;
+}
+
+.input_search{
+	padding: 6px 8px;
+	width: 100%;
+	margin-top: 24px;
+	border: 0;
+	border-radius: 3px;
+}
+
+.logSign{
+	float: right;
+	margin-top: 0px;
+	font-size: 12;
+}
+
+.logSign a{
+	text-decoration: none;
+	color: white;
+	padding: 0px 15px 0px 0px;
+}
+
+/*nav.MainSearchNav a{
+	padding: 0%/*Top*/ 70%/*Right*/ 0%/*Down*/ 0%/*Left*/;
+/*}*/
+
+/*nav.MainSearchNav input{
+	background: white;
+	padding: 0 0 0 0;
+	width: 60%;
+	height: 10%;
+}*/

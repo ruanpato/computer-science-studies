@@ -1,0 +1,3 @@
+class Circulo implements AreaCalculavel{
+	
+}

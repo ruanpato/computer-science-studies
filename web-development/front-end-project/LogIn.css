@@ -1,13 +1,14 @@
 head, body{
 	box-sizing: border-box;
 	font-family: Verdana;
-	background-color: #00BFFF;
+	background-color: #D3D3D3;
 	margin: 0;
 	padding: 0;
 }
 
 img{
-	width: 100%;max-width: 200px;
+	width: 100%;
+	max-width: 200px;
 	margin-left: 500px;
 	margin-right: 500px;
 }

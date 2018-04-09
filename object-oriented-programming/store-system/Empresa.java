@@ -1,22 +1,45 @@
-public class Empresa{
-	String nomeEmpresa;
-	String empresaCNPJ;
-	static int numeroFuncionario=0;
-	Funcionario[] bodegueiros = new Funcionario[100];
+import java.util.*;
 
-	public Empresa(String nomeEmpresa, String empresaCNPJ){
-		this.nomeEmpresa = nomeEmpresa;
-		this.empresaCNPJ = empresaCNPJ;
+class Empresa{
+	public String nomeFantasiaEmpresa;
+	public String cnpjEmpresa;
+	public String telefoneEmpresa;
+
+	Scanner in = new Scanner(System.in);
+
+	public Empresa(String nomeFantasiaEmpresa, String cnpjEmpresa, String telefoneEmpresa){
+		this.nomeFantasiaEmpresa = nomeFantasiaEmpresa;
+		this.cnpjEmpresa = cnpjEmpresa;
+		this.telefoneEmpresa = telefoneEmpresa;
 	}
 
-	public void contrata(Funcionario funcionario){
-		bodegueiros[numeroFuncionario++] = funcionario;
+	public String toString(){
+		return "\n|   Nome fantasia: " + this.nomeFantasiaEmpresa + "|\n|   CNPJ: " + this.cnpjEmpresa + "|\n";
 	}
-	
-	public void mostra(){
+
+	public void mostraEmpresas(ArrayList<Empresa> empresas){
 		int i;
-		for (i=0; i < numeroFuncionario; i++) {
-			System.out.println(bodegueiros[i]);
+		for (i = 0; i < empresas.size(); i++){
+			Empresa aux = empresas.get(i);
+			String dados = aux.toString();
+			System.out.println("\n|   Dados da empresa " + (i+1) + "|" + dados);
 		}
 	}
+
+	public void mostraEmpresa(String cnpj, ArrayList<Empresa> empresas){//busca por cnpj
+		int find = 0, i;
+		for (i = 0; i < empresas.size(); i++){
+			Empresa aux = empresas.get(i);
+			if(aux.cnpjEmpresa.equals(cnpj)){
+				String dados = aux.toString();
+				System.out.println("\n|   Dados da empresa " + "|" + dados);
+				find++;
+			}else{
+
+			}
+		}
+		if(find == 0)
+			System.out.println("|   Não existe empresa associada ao CNPJ indicado.|");
+	}
+
 }

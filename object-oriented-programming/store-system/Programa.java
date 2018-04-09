@@ -1,68 +1,47 @@
 import java.util.*;
 
-public class Programa{
-	/*Necessidades: Gerenciar funcionários, Gerenciar bebidas, Efetuar venda
-	Gerenciar funcionários: Cadastrar funcionários, listar funcionários, informação de determinado funcionário.
-	Gerenciar bebidas: Cadastrar bebidas, listar bebidas, informação de determinada bebida.
-	Gerenciar clientes: Cadastrar clientes, listar clientes, informação de determinado cliente.
-	Efetuar venda: Listar cliente*/
+class Programa{
 
 	public static void main(String[] args) {
-		Scanner input = new Scanner(System.in);
-		Empresa bodega = new Empresa("Bodega do Moacir","26.789.654./0002-55");
+		Scanner in = new Scanner(System.in);
+		int choi;
+		ArrayList<Bebida> bebidas = new ArrayList<>();
+		ArrayList<Cliente> clientes = new ArrayList<>();
+		ArrayList<Funcionario> bodegueiros = new ArrayList<>();
+		Bebida auxBeb = new Bebida("Whisky", "48.8", 900, 15, 300.5);
+		bebidas.add(auxBeb);
+		bebidas.add(new Bebida("Mixtus Artis Cabernet Sauvignon Merlot 2017", "11,5", 750, 41, 21.99));
+		bebidas.add(new Bebida("Corote", "100", 500, 150, 1.5));
+		Cliente auxCli = new Cliente("Coltrane", "000.000.000-00", true, "+1-001-709-1967");
+		clientes.add(auxCli);
+		clientes.add(new Cliente("Charlie Sheen", "123-456-789-10", false, "+1-911-910-9798"));
+		clientes.add(new Cliente("Palindrumus sumurdnilaP", "0123-456-654-3210", true, "+1221-5555-1221"));
+		Funcionario auxFun = new Funcionario("Ada Crosby", "Bodegueiro", "+44-20-7946-0963", "000.000.000-00", 101218.15, "14/08/1977");
+		bodegueiros.add(auxFun);
+		bodegueiros.add(new Funcionario("Albert Armstrong", "Bodegueiro", "+49-00-000-00000", "000.000.000-00", 140418.79, "06/06/1971"));
+		bodegueiros.add(new Funcionario("Alan Martin", "Bodegueiro", "+44-20-1954-1995", "000.000.000-00", 230619.12, "25/12/1995"));
+		Empresa bodega = new Empresa("Bodega do Joãozin", "00.000.000/0001-00", "+55-00 0000-0000");
 
-		Funcionario funcionario = new Funcionario("Manoel","Av. Getulio Vargas, 200 - Chapecó - Santa Catarina","[removed]");
-		bodega.contrata(funcionario);
-
-		funcionario = new Funcionario("Joaquim","Av. Fernando Machado, 200 - Chapecó - Santa Catarina","[removed]");
-		bodega.contrata(funcionario);
-		
-		funcionario = new Funcionario("Agenor","Av. Nereu Ramos, 200 - Chapecó - Santa Catarina","[removed]");
-		bodega.contrata(funcionario);	
-		int opcaoMenu=0;
-
-		while(opcaoMenu!=5){
-			System.out.println("1. Efetuar venda\n2. Gerenciar funcionários\n3. Gerenciar bebidas\n4. Gerenciar clientes\n5. Sair");
-			opcaoMenu = input.nextInt();
-			if(opcaoMenu==1){
-				System.out.println("Qual bebida deseja vender ?");
-
-			}else if(opcaoMenu==2){
-				System.out.println("1.Cadastrar funcionário\n2. Listar funcionários\n3. Informação sobre determinado funcionário(digite o código do funcionário)");
-				if(opcaoMenu==1){
-					funcionario.nomeFuncionario = input.nextLine();
-					funcionario.enderecoFuncionario = input.nextLine();
-					funcionario.emailFuncionario = input.nextLine();
-					bodega.contrata(funcionario);
-
-				}else if(opcaoMenu==2){
-					bodega.mostra();
-				}else if(opcaoMenu==3){
-					
-				}else{
-					System.out.println("Opção inválida");
-				}
-			}else if(opcaoMenu==3){
-				System.out.println("1.Cadastrar bebida\n2. Listar bebidas\n3. Informações sobre determinada bebida(digite o nome da bebida)");
-				if(opcaoMenu==1){
-					
-				}else if(opcaoMenu==2){
-					
-				}else if(opcaoMenu==3){
-
-				}else{
-					System.out.println("Opção inválida");
-				}
-
-			}else if(opcaoMenu==4){
-				System.out.println("1.Cadastrar cliente\n2. Listar clientes\n3. Informações sobre determinado cliente(digite o código do funcionário)");
-
-			}else if(opcaoMenu==5){
-				System.out.println("Saindo...");
-				break;
-			}else{
-				System.out.println("Opção inválida");
+		do{
+			System.out.print("\n\n|   Menu principal|\n|   1) Menu de bebidas.|\n|   2) Menu de clientes.|\n|   3) Menu de funcionários.|\n|   0) Sair|\n\n\n");
+			choi = in.nextInt();
+			switch(choi){
+				case 1:
+					auxBeb.menuBebidas(bebidas);
+					break;
+				case 2:
+					auxCli.menuCliente(clientes);
+					break;
+				case 3:
+					auxFun.menuFuncionarios(bodegueiros);
+					break;
+				case 0:
+					System.out.println("\n\n|   Saindo...|\n\n");
+					System.exit(0);
+					break;
+				default:
+					System.out.println("\n\n|   Opção inválida|\n\n");
 			}
-		}
+		}while(choi != 0);
 	}
 }

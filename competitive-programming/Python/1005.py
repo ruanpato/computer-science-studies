@@ -1,4 +1,3 @@
-#Average 1
-a = float(input())
-b = float(input())
-print("MEDIA = {:.5f}".format(((a*3.5)+(b*7.5))/11))
+x=float(input())
+y=float(input())
+print("MEDIA = {:.5f}".format((x*3.5+y*7.5)/11))

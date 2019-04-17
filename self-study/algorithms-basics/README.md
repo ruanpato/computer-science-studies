@@ -11,4 +11,4 @@ Repository created to store my basics implementations of algorithms.
 
 ## Authors
 
-* **Ruan Pato** - *Exercises made extraclass* - [Ruan Pato](https://github.com/ruanpato)
+* **Ruan Pato** - *Codes implemented* - [Ruan Pato](https://github.com/ruanpato)

@@ -1,0 +1,48 @@
+PROJ_NAME=sockets-and-routing
+
+# Compiler
+CC=gcc
+
+# Flags for compiler
+CC_FLAGS=-Wall        \
+			-O3          \
+         -ansi        \
+			-pedantic
+
+# .c files
+C_SOURCE=$(wildcard ./src/*.c)
+
+# .h files
+H_SOURCE=$(wildcard ./src/headers/*.h)
+
+# Object files
+OBJ=$(subst .c, .o, $(subst src,objects,$(C/SOURCE)))
+
+# Command used at clean target
+RM=rm -rf
+
+# Compilation
+all: $(PROJ_NAME)
+@echo 'Buiilding binary using GCC linker: $@'
+$(CC) $^ -o $@
+@echo 'Finished building binary: $@'
+@echo ' '
+
+./objects/%.o: ./source/%.c ./source/%.h
+    @ echo 'Building target using GCC compiler: $<'
+    $(CC) $< $(CC_FLAGS) -o $@
+    @ echo ' '
+ 
+./objects/main.o: ./source/main.c $(H_SOURCE)
+   @ echo 'Building target using GCC compiler: $<'
+   $(CC) $< $(CC_FLAGS) -o $@
+   @ echo ' '
+ 
+objFolder:
+   @ mkdir -p objects
+ 
+clean:
+   @ $(RM) ./objects/*.o $(PROJ_NAME) *~
+   @ rmdir objects
+ 
+.PHONY: all clean

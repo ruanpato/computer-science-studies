@@ -10,7 +10,7 @@ CC_FLAGS=-Wall        \
 			-pedantic
 
 # .c files
-C_SOURCE=$(wildcard ./src/*.c)
+C_SOURCE=$(wildcard ./src/services/*.c)
 
 # .h files
 H_SOURCE=$(wildcard ./src/headers/*.h)
@@ -28,21 +28,21 @@ $(CC) $^ -o $@
 @echo 'Finished building binary: $@'
 @echo ' '
 
-./objects/%.o: ./source/%.c ./source/%.h
+./objects/%.o: ./src/%.c ./src/%.h
     @ echo 'Building target using GCC compiler: $<'
     $(CC) $< $(CC_FLAGS) -o $@
     @ echo ' '
  
-./objects/main.o: ./source/main.c $(H_SOURCE)
-   @ echo 'Building target using GCC compiler: $<'
-   $(CC) $< $(CC_FLAGS) -o $@
-   @ echo ' '
+./objects/main.o: ./src/main.c $(H_SOURCE)
+    @ echo 'Building target using GCC compiler: $<'
+    $(CC) $< $(CC_FLAGS) -o $@
+    @ echo ' '
  
 objFolder:
-   @ mkdir -p objects
+    @ mkdir -p objects
  
 clean:
-   @ $(RM) ./objects/*.o $(PROJ_NAME) *~
-   @ rmdir objects
+    @ $(RM) ./objects/*.o $(PROJ_NAME) *~
+    @ rmdir objects
  
 .PHONY: all clean

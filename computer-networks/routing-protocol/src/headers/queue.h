@@ -1,7 +1,7 @@
 typedef struct struct_queue_node {
    struct struct_queue_node* left;
    struct struct_queue_node* right;
-   tp_message message;
+   tp_message message; // Maybe use queue in all structs, and set this as a union
 } tp_struct_queue_node;
 
 typedef struct struct_queue {

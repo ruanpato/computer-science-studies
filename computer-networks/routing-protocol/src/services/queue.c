@@ -4,6 +4,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio_ext.h>
+#define QUEUE_MAX_LEN 100
+
+// TODO use mutex to modify existing queue
+// TODO use semaphore as queue elements counter
 
 void destroy_queue(tp_struct_queue* queue) {
    tp_struct_queue_node* aux_node = (tp_struct_queue_node*) malloc(sizeof(tp_struct_queue_node));

@@ -1,0 +1,18 @@
+1) Adjacency matrix.
+2) Incidence matrix.
+0) Finish execution.
+> Type the number of vertix:   1 2 3 4 5 
+1 2 3 4 5 To exit press -1 to start and destination vertix
+Type the start vertix: Type the destination vertix: Depth-first search:
+0, 1, 3, 2, (4), 
+Breadth-first search:
+Actual node: 0
+Frontier: {1, 2, 3, (4), }.
+To exit press -1 to start and destination vertix
+Type the start vertix: Type the destination vertix: Depth-first search:
+4, 3, 1, (0), 2, 
+Breadth-first search:
+Actual node: 4
+Frontier: {3, 1, 2, (0), }.
+To exit press -1 to start and destination vertix
+Type the start vertix: Type the destination vertix: 

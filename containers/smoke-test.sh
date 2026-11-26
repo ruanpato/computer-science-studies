@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the toolchain images and runs a hello-world per toolchain plus one work of the repository in each.
+# Builds the toolchain images and runs a hello-world per toolchain plus works of the repository in each.
+# Where a run has an expected file in containers/<image>/smoke/expected, the output is compared with it.
 #
 #   containers/smoke-test.sh                 # every image
 #   containers/smoke-test.sh c-cpp java      # only these images
@@ -28,7 +29,7 @@ case "$(uname -s)" in
         uid="$(id -u)" gid="$(id -g)" check_owner=yes ;;
 esac
 
-images="${*:-c-cpp python java}"
+images="${*:-c-cpp python java vhdl riscv mips}"
 failed=""
 
 build() {
@@ -110,6 +111,61 @@ echo
 '
 }
 
+check_vhdl() {
+    run vhdl '
+set -e
+ghdl --version | head -1
+src=/work/computer-organization/digital-systems
+expected=/work/containers/vhdl/smoke/expected
+mkdir -p /tmp/w
+cd /tmp/w
+echo "-- coursework: eight-bit adder"
+ghdl -a $src/eight-bit-adder/GAP8.vhd $src/eight-bit-adder/UCL8.vhd $src/eight-bit-adder/SUM4Bits.vhd \
+        $src/eight-bit-adder/SUM8Bits.vhd $src/eight-bit-adder/TSUM8Bits.vhd
+ghdl -e TSUM8Bits
+ghdl -r TSUM8Bits --stop-time=120ns --vcd=eight-bit-adder.vcd --wave=eight-bit-adder.ghw
+vcd-table eight-bit-adder.vcd | diff -u $expected/eight-bit-adder.txt -
+echo "waveform matches the expected table"
+test -s eight-bit-adder.ghw
+echo "GHW waveform written"
+echo "-- coursework: Gray code converters"
+ghdl -a $src/gray-code-converters/BinToGray.vhd $src/gray-code-converters/GrayToBin.vhd \
+        $src/gray-code-converters/TBBinToGray.vhd $src/gray-code-converters/TBGrayToBin.vhd
+ghdl -e TBBinToGray
+ghdl -r TBBinToGray --stop-time=170ns --vcd=binary-to-gray.vcd
+vcd-table binary-to-gray.vcd | diff -u $expected/binary-to-gray.txt -
+echo "binary to Gray matches the expected table"
+ghdl -e TBGrayToBin
+ghdl -r TBGrayToBin --stop-time=170ns --vcd=gray-to-binary.vcd
+vcd-table gray-to-binary.vcd | diff -u $expected/gray-to-binary.txt -
+echo "Gray to binary matches the expected table"
+'
+}
+
+check_riscv() {
+    run riscv '
+set -e
+smoke=containers/riscv/smoke
+rars $smoke/sum.s | diff -u $smoke/expected/sum.txt -
+echo "rars: output matches"
+rars-trace /tmp/sum.trace $smoke/sum.s >/dev/null
+diff -u $smoke/expected/sum.trace /tmp/sum.trace
+echo "rars-trace: $(wc -l < /tmp/sum.trace) accesses, as expected"
+'
+}
+
+check_mips() {
+    run mips '
+set -e
+smoke=containers/mips/smoke
+mars $smoke/sum.s | diff -u $smoke/expected/sum.txt -
+echo "mars: output matches"
+echo "-- coursework: minesweeper, a recorded game"
+mars computer-organization/mips/minesweeper/main.s < $smoke/minesweeper.in | diff -u $smoke/expected/minesweeper.txt -
+echo "the game matches the recorded output"
+'
+}
+
 check_owner() {
     [ "$check_owner" = yes ] || { echo "file owner: not checked on Windows"; return 0; }
     out="$(mktemp -d)"
@@ -121,7 +177,7 @@ check_owner() {
 
 for image in $images; do
     case "$image" in
-        c-cpp | python | java) ;;
+        c-cpp | python | java | vhdl | riscv | mips) ;;
         *) echo "Unknown image: $image" >&2; exit 2 ;;
     esac
     if build "$image" && "check_$(echo "$image" | tr - _)" && check_owner "$image"; then

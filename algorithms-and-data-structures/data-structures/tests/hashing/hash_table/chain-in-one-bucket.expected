@@ -1,0 +1,51 @@
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
+->
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
+->3
+
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
+->3
+11
+
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Key [0] has no elements
+Key [1] has no elements
+Key [2] has no elements
+Key [3] = 3
+11
+19
+
+Key [4] has no elements
+Key [5] has no elements
+Key [6] has no elements
+Key [7] has no elements
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Exiting...

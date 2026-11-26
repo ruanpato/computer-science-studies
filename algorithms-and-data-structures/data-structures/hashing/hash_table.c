@@ -104,6 +104,9 @@ void push(bucket_t *table[]) {
     } else {
         for (aux = table[i]->first; aux != NULL; aux = aux->next)
             printf("%d\n", aux->value);
+        for (aux = table[i]->first; aux->next != NULL; aux = aux->next)
+            ;
+        aux->next = new_node;
     }
     printf("\n");
 }

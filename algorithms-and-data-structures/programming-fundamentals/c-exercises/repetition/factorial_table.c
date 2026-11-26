@@ -17,7 +17,7 @@ int main(void) {
             printf("---------------------------------------------------------\n");
         } else if (factorial <= 4294967296 && factorial > 0) {
             printf("---------------------------------------------------------");
-            printf("\n|%ll2d|%ld|\n", number, factorial);
+            printf("\n|%2lld|%lld|\n", number, factorial);
             printf("---------------------------------------------------------\n");
         }
     }

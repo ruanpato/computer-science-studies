@@ -100,6 +100,7 @@ void pop(list_t *list) {
     int code;
     clear_screen();
     node_t *to_remove = (node_t *)malloc(sizeof(node_t));
+    node_t *next;
     if (list->item_count == 0) {
         printf("Empty list!\n");
     } else {
@@ -112,7 +113,8 @@ void pop(list_t *list) {
             }
         } while (code_exists(list, code) != 1);
 
-        for (to_remove = list->first; to_remove != NULL; to_remove = to_remove->next) {
+        for (to_remove = list->first; to_remove != NULL; to_remove = next) {
+            next = to_remove->next;
             if (to_remove->info.code == code) {
                 if (to_remove->prev == NULL &&
                     to_remove->next == NULL) { // Removal when the list has a single element.
@@ -188,9 +190,10 @@ int code_exists(list_t *list, int code) {
 }
 
 void destroy_list(list_t *list) {
-    node_t *to_remove;
+    node_t *to_remove, *next;
 
-    for (to_remove = list->first; to_remove != NULL; to_remove = to_remove->next) {
+    for (to_remove = list->first; to_remove != NULL; to_remove = next) {
+        next = to_remove->next;
         if (to_remove->prev == NULL &&
             to_remove->next == NULL) { // Removal when the list has a single element.
             list->first = NULL;

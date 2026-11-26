@@ -78,5 +78,9 @@ int main() {
     }
     printf("\n");
 
+    while (list != NULL) {
+        list = erase(list, list->value);
+    }
+
     return 0;
 }

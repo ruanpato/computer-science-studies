@@ -6,5 +6,4 @@ domino-game/domino
 doubly-linked-list/doubly_linked_list
 hashing/hash_table
 singly-linked-list/product_list
-singly-linked-list/sorted_integers
 sorting/product_sorting

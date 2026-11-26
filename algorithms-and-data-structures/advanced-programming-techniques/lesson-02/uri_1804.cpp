@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #define MAX 112345
-//5*10^5 cabe em int.
+//5*10^5 fits in an int.
 using namespace std;
 
 int bit[MAX], p[MAX], n; //
@@ -12,7 +12,7 @@ int main(){
 	int i; char c;
 	scanf("%d", &n);
 	memset(bit, 0, sizeof(bit));
-	for(i = 1; i <= n; i++){//bit ignora pos 0.
+	for(i = 1; i <= n; i++){//the tree ignores position 0.
 		scanf("%d", &p[i]);
 		setbit(i, p[i]);
 	}

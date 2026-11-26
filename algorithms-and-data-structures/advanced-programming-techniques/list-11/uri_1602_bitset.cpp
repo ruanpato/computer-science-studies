@@ -6,42 +6,42 @@
 
 using namespace std;
 bitset<MAX> bs;    			      // 10^7 To sieve Eratosthenes
-int divisores[MAX], primos[MAX];  // Vetor de primos
-void sieve_and_div();             // Função de Sieve e divide
+int divisors[MAX], counts[MAX];  // Array of primes
+void sieve_and_divisors();             // Sieve and divisor counts
 
 
 int main(){
     int n;
-    sieve_and_div();
+    sieve_and_divisors();
     while(scanf("%d", &n) != EOF)
-        printf("%d\n", primos[n]);
+        printf("%d\n", counts[n]);
     
     return 0;
 }
 
-void sieve_and_div(){
+void sieve_and_divisors(){
     // Sieve
-    int divis, tam;
+    int exponent, rest;
     bs.set();    // Put all values to 1
-    memset(divisores, 0, sizeof(divisores));   // Vetor auxiliar divisores
+    memset(divisors, 0, sizeof(divisors));   // Auxiliary array of divisors
 
     for(int i = 2; i < MAX; i++){
         if(bs[i]){  // if true
-            divisores[i] = 2; // divisores = 2
+            divisors[i] = 2; // divisors = 2
             for(int j = i+i; j < MAX; j += i){
                 bs.reset(j);
-                divis=0;tam=j;
-                while(tam%i==0) tam/=i, divis++;
-                if(divisores[j] == 0) divisores[j] = divis+1;
-                else divisores[j] *= (divis+1);
+                exponent=0;rest=j;
+                while(rest%i==0) rest/=i, exponent++;
+                if(divisors[j] == 0) divisors[j] = exponent+1;
+                else divisors[j] *= (exponent+1);
             }
         }
     }
 
-    primos[0] = primos[1] = 0;
+    counts[0] = counts[1] = 0;
     for(int i = 2; i < MAX; i++){
-        primos[i] = primos[i-1];
-        if(bs[divisores[i]])
-            primos[i]++;
+        counts[i] = counts[i-1];
+        if(bs[divisors[i]])
+            counts[i]++;
     }
 }

@@ -2,7 +2,7 @@
 #include <iostream>
 #include <vector>
 
-// Dijsktra
+// Dijkstra
 
 using namespace std;
 

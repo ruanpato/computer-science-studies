@@ -1,31 +1,31 @@
-quadroMedalhas={} # Dicionário python
+medal_table={} # Python dictionary
 
-def incrementa(pais, medalhas):
-	if pais not in quadroMedalhas: # Verifica se o pais está no quadro, caso contrário adiciona
-		quadroMedalhas[pais] = medalhas
+def add_medals(country, medals):
+	if country not in medal_table: # Adds the country to the table if it is not there
+		medal_table[country] = medals
 	else:
-		aux=tuple() # Cria uma tupla auxiliar
-		for i, j in zip(quadroMedalhas[pais], medalhas):
-			aux += (i+j,)
-		quadroMedalhas[pais] = aux
+		total=tuple() # Builds a tuple for the sum
+		for i, j in zip(medal_table[country], medals):
+			total += (i+j,)
+		medal_table[country] = total
 
 while 1:
 	try:
-		input() # Modalidade
-		incrementa(input(), (1,0,0)) # Medalha de ouro
-		incrementa(input(), (0,1,0)) # Medalha de prata
-		incrementa(input(), (0,0,1)) # Medalha de cobre
+		input() # Event
+		add_medals(input(), (1,0,0)) # Gold medal
+		add_medals(input(), (0,1,0)) # Silver medal
+		add_medals(input(), (0,0,1)) # Bronze medal
 	except EOFError:
 		break;
 
-qQuadroMedalhas = {} # Dicionário python
-for i, j in sorted(quadroMedalhas.items()):
-	if j not in qQuadroMedalhas:
-		qQuadroMedalhas[j] = [i] 
+by_medals = {} # Python dictionary
+for i, j in sorted(medal_table.items()):
+	if j not in by_medals:
+		by_medals[j] = [i] 
 	else:
-		qQuadroMedalhas[j].append(i)
+		by_medals[j].append(i)
 
 print("Quadro de Medalhas")
-for i, j in sorted(qQuadroMedalhas.items())[::-1]:
+for i, j in sorted(by_medals.items())[::-1]:
 	for h in j:
 		print('{} {} {} {}'.format(h, i[0], i[1], i[2]))

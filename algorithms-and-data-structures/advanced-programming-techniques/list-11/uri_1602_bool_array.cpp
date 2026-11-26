@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 #define MAX 2123456  // 2 * 10^6
-bool primo[MAX];
-int primos[MAX], divisores[MAX];
+bool is_prime[MAX];
+int counts[MAX], divisors[MAX];
 using namespace std;
 // Sieve of Eratosthenes
 void sieve();
@@ -12,31 +12,31 @@ int main(){
 	int n;
     sieve();
 	while(scanf("%d", &n) != EOF)
-		printf("%d\n", primos[n]);
+		printf("%d\n", counts[n]);
 		//sieve();
 	return 0;
 }
 
 void sieve(){
-    int divis, tam;
-	memset(primo, true, sizeof(primo));	// Define all as primo
+    int exponent, rest;
+	memset(is_prime, true, sizeof(is_prime));	// Set all as prime
 	
-	// Sive of Eratosthenes
+	// Sieve of Eratosthenes
 	for(int i=2; i*i <= MAX; i++)
-		if(primo[i]){
-			divisores[i] = 2;
+		if(is_prime[i]){
+			divisors[i] = 2;
             for(int j=i*i; j <= MAX; j += i){
-				primo[j]=false;//x--;
-                divis=0;tam=j;
-                while(tam%i==0)tam/=i, divis++;
-                if(divisores[j] == 0) divisores[j]=divis+1;
-                else divisores[j] *= (divis+1);
+				is_prime[j]=false;//x--;
+                exponent=0;rest=j;
+                while(rest%i==0)rest/=i, exponent++;
+                if(divisors[j] == 0) divisors[j]=exponent+1;
+                else divisors[j] *= (exponent+1);
             }
         }
-    primos[1] = 0;
+    counts[1] = 0;
 	for(int i=2; i<=MAX; i++){
-        primos[i] = primos[i-1];
-		if(primo[divisores[i]])
-			primos[i]++;
+        counts[i] = counts[i-1];
+		if(is_prime[divisors[i]])
+			counts[i]++;
 	}
 }

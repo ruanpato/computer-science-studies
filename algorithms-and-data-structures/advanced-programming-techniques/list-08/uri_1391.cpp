@@ -4,9 +4,9 @@
 #include <queue>
 #include <cstring>
 
-// Melhores caminhos: aqueles que estão empatados como o melhor se houver casos onde exista mais de um melhor caminho.
-// Algoritmo vai passando um dijsktra enquanto for o "melhor caminho" e eliminando os melhores caminhos, após os "melhores caminhos" forem excluidos mostra o melhor, ou então -1
-// Usar uma matriz pra 
+// Best paths: those tied as the best, when there is more than one best path.
+// The algorithm runs Dijkstra while it finds the "best path", removing the best paths; once the "best paths" are removed it shows the best one, or -1
+// Use a matrix to 
 
 using namespace std;
 
@@ -26,7 +26,7 @@ void dfs_destroy(int q, int s){
 	}
 }
 
-int dijsktra(int s, int d){
+int dijkstra(int s, int d){
 	priority_queue<iii, vector<iii>, greater<iii>> pq;
 
 	memset(D, -1, sizeof(D));
@@ -43,7 +43,7 @@ int dijsktra(int s, int d){
 		int b = z.second.first;
 		int c = z.second.second;
 
-		if(D[b] != -1 && D[b] != a) continue;// goto pro while
+		if(D[b] != -1 && D[b] != a) continue;// back to the while
 		if(D[b] != -1){
 			BT[b].push_back(c);
 			continue;
@@ -91,10 +91,10 @@ int main(){
 			G[u].push_back(ii(v, p));
 		}
 
-		memset(M, 0, sizeof(M));// Arestas visitadas
+		memset(M, 0, sizeof(M));// Visited edges
 		
-		res = dijsktra(s, d);
-		res = dijsktra(s, d);
+		res = dijkstra(s, d);
+		res = dijkstra(s, d);
 
 		printf("%d\n", res);
 	}

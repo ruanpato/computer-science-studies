@@ -4,23 +4,23 @@
 #include <string>
 
 using namespace std;
-typedef map<string,int> msi; // Esse tipo de typedef só deve ser feito após using namespace std;
+typedef map<string,int> msi; // This typedef must come after using namespace std;
 
 int main(){
-	string murderer, murdered; // Nome do assassino, nome do assassinado
-	msi murdererTree, murderedTree; // String == Nome, int == Contador de assassinatos.
+	string murderer, murdered; // Name of the murderer, name of the murdered
+	msi murderers, victims; // String == Name, int == Murder count.
 	msi::iterator it; // iterator
 	
 
 	while(cin >> murderer >> murdered){
-		murdererTree[murderer]++; // Adiciona os assassinos a árvore de assassinos.
-		murderedTree[murdered]++; // Adiciona os assassinados a árvore de assassinados.
+		murderers[murderer]++; // Adds the murderers to the tree of murderers.
+		victims[murdered]++; // Adds the murdered to the tree of the murdered.
 	}
 
 	cout << "HALL OF MURDERERS" << endl;
-	// Imprime o hall dos assassinos
-	for (it = murdererTree.begin(); it != murdererTree.end(); it++){
-		if(!murderedTree[it->first]) // Mostra somente os assassinos que não foram mortos
+	// Prints the hall of murderers
+	for (it = murderers.begin(); it != murderers.end(); it++){
+		if(!victims[it->first]) // Shows only the murderers who were not killed
 			cout << it->first << " " << it->second << endl;
 	}
 

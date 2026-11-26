@@ -8,7 +8,7 @@ LABEL org.opencontainers.image.title="computer-science-studies c-cpp" \
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      gcc g++ make gdb valgrind \
+      gcc g++ make gdb valgrind clang-format \
       libncurses-dev \
       openmpi-bin libopenmpi-dev \
       fp-compiler gfortran \

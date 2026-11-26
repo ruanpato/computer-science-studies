@@ -49,6 +49,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `c-cpp` | Open MPI | 5.0.7 |
 | `c-cpp` | Free Pascal | 3.2.2 |
 | `c-cpp` | GNU Fortran | 14.2.0 |
+| `c-cpp` | clang-format | 19.1.7 |
 | `python` | Python | 3.14.10 |
 | `python` | uv | 0.13.10 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |

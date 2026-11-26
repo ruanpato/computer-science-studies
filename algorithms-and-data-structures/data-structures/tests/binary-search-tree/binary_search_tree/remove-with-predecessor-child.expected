@@ -1,0 +1,81 @@
+[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[92m[1m[?] Type the value to insert into the tree.
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[?] Type the value to remove from the tree
+[34m-> [0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[35m[1m[*] In order: [ [0m[35m[1m20 [0m[35m[1m30 [0m[35m[1m35 [0m[35m[1m40 [0m[35m[1m70 [0m[35m[1m]
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[35m[1m[*] Pre order: [ [0m[35m[1m40 [0m[35m[1m30 [0m[35m[1m20 [0m[35m[1m35 [0m[35m[1m70 [0m[35m[1m]
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[*] Program ended.
+[0m

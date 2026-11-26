@@ -207,8 +207,8 @@ node_t *largest_node(node_t **node) {
             *node = (*node)->left;
         } else {
             *node = NULL;
-            return aux;
         }
+        return aux;
     }
 }
 

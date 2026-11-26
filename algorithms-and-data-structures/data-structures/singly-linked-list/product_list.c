@@ -18,14 +18,14 @@ typedef struct node {
 
 void display(node_t *list);
 node_t *create_node();
-node_t *pop(node_t *list, int n, bool *found, int element_count);
+node_t *pop(node_t *list, int n, bool *found);
 node_t *push(node_t *list, product_t prod);
 void register_product(product_t *product);
 int list_size(node_t *list);
 
 int main() {
     bool found;
-    int option, code, element_count;
+    int option, code;
     node_t *list;
     list = NULL;
     product_t new_product;
@@ -44,8 +44,7 @@ int main() {
         case 2: {
             printf("\n|   Type the code of the product to remove|\n-> ");
             scanf("%d", &code);
-            element_count = list_size(list);
-            list = pop(list, code, &found, element_count);
+            list = pop(list, code, &found);
             if (found) {
                 printf("\n\n\n|   Operation succeeded\n\n");
             } else {
@@ -93,7 +92,7 @@ void display(node_t *list) {
         printf("\n\n\n|   Empty List|\n\n");
     else {
         printf("\n\n--------------------------------\n");
-        for (aux; aux != NULL; aux = aux->next) {
+        for (; aux != NULL; aux = aux->next) {
             printf("|   Code: %d|\n", aux->product.code);
             printf("|   Product: %s|\n", aux->product.name);
             printf("|   Price: R$ %.2f|\n", aux->product.price);
@@ -103,18 +102,18 @@ void display(node_t *list) {
 }
 
 int list_size(node_t *list) {
-    int count;
-    for (list; list != NULL; list = list->next)
+    int count = 0;
+    for (; list != NULL; list = list->next)
         count++;
 
     return count;
 }
 
-node_t *pop(node_t *list, int n, bool *found, int element_count) {
+node_t *pop(node_t *list, int n, bool *found) {
     int count = 0;
-    node_t *aux = list, *previous, *temp;
+    node_t *aux = list, *previous;
     previous = NULL;
-    for (aux; aux != NULL; aux = aux->next) {
+    for (; aux != NULL; aux = aux->next) {
         if (aux->product.code == n && previous != NULL) {
             previous->next = aux->next;
             free(aux);

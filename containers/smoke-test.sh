@@ -1,0 +1,120 @@
+#!/bin/sh
+# Builds the toolchain images and runs a hello-world per toolchain plus one work of the repository in each.
+#
+#   containers/smoke-test.sh                 # every image
+#   containers/smoke-test.sh c-cpp java      # only these images
+#
+# Uses Docker or Podman; set CONTAINER_ENGINE to choose. The repository is mounted read-only and the
+# containers run without network.
+set -eu
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+engine="${CONTAINER_ENGINE:-}"
+if [ -z "$engine" ]; then
+    if command -v docker >/dev/null 2>&1; then engine=docker
+    elif command -v podman >/dev/null 2>&1; then engine=podman
+    else echo "No container engine found: install Docker or Podman, or set CONTAINER_ENGINE." >&2; exit 1
+    fi
+fi
+
+case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*)
+        # Docker Desktop on Windows: Windows paths, no MSYS path conversion, and the default user ids
+        # (file ownership does not apply to Windows folders).
+        export MSYS_NO_PATHCONV=1
+        root="$(cd "$root" && pwd -W)"
+        uid=1000 gid=1000 check_owner=no ;;
+    *)
+        uid="$(id -u)" gid="$(id -g)" check_owner=yes ;;
+esac
+
+images="${*:-c-cpp python java}"
+failed=""
+
+build() {
+    echo "== building $1 with $engine (uid $uid, gid $gid)"
+    "$engine" build --quiet --build-arg "USER_UID=$uid" --build-arg "USER_GID=$gid" \
+        --tag "computer-science-studies/$1" --file "$root/containers/$1/Containerfile" "$root/containers/$1" >/dev/null
+}
+
+run() {
+    image="$1"; shift
+    "$engine" run --rm --network none --volume "$root:/work:ro" "computer-science-studies/$image" sh -c "$*"
+}
+
+check_c_cpp() {
+    run c-cpp '
+set -e
+cd /tmp
+cp /work/containers/c-cpp/smoke/* .
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror hello.c -o hello_c && ./hello_c
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror hello.cpp -o hello_cpp && ./hello_cpp
+gcc -std=c11 -Wall -Wextra -Werror -pthread hello_threads.c -o hello_threads && ./hello_threads
+gcc -std=c11 -Wall -Wextra -Werror -fopenmp hello_openmp.c -o hello_openmp && OMP_NUM_THREADS=2 ./hello_openmp
+mpicc hello_mpi.c -o hello_mpi && mpirun --oversubscribe -n 2 ./hello_mpi | sort
+gcc -std=c11 -Wall -Wextra -Werror hello_ncurses.c -o hello_ncurses -lncurses && ./hello_ncurses
+fpc -v0 hello.pas >/dev/null && ./hello
+gfortran -Wall -Werror hello.f90 -o hello_fortran && ./hello_fortran
+valgrind --quiet --error-exitcode=1 ./hello_c >/dev/null && echo "valgrind: no errors"
+gdb --batch --quiet -ex run ./hello_c 2>&1 | grep -q "hello from C" && echo "gdb: ran the program"
+echo "-- coursework: URI 1024 in C"
+cp /work/competitive-programming/uri-online-judge/c/1024.c /work/competitive-programming/uri-online-judge/c/in/1024in0 .
+gcc 1024.c -o uri1024 && ./uri1024 < 1024in0
+echo "-- coursework: URI 1001 in C++ and in Pascal"
+cp /work/competitive-programming/uri-online-judge/cpp/1001.cpp uri1001.cpp
+cp /work/competitive-programming/uri-online-judge/pascal/1001.pas uri1001.pas
+g++ uri1001.cpp -o uri1001_cpp && printf "10\n9\n" | ./uri1001_cpp
+fpc -v0 uri1001.pas >/dev/null && printf "10\n9\n" | ./uri1001
+'
+}
+
+check_python() {
+    run python '
+set -e
+python /work/containers/python/smoke/hello.py
+uv --version
+uv venv --quiet /tmp/venv && /tmp/venv/bin/python -c "print(\"uv venv: ok\")"
+echo "-- coursework: iterative Fibonacci"
+printf "10\n" | python /work/self-study/algorithms-basics/py_implementations/algorithm/fibonacci_iterativo.py
+echo
+'
+}
+
+check_java() {
+    run java '
+set -e
+cd /tmp
+javac -Werror -d classes -cp "$JUNIT_JAR" /work/containers/java/smoke/Greeting.java /work/containers/java/smoke/GreetingTest.java
+java -cp classes Greeting
+java -jar "$JUNIT_JAR" execute --disable-banner --details=summary --class-path classes --select-class GreetingTest
+echo "-- coursework: bank account (deposit menu and exit)"
+javac -d bank /work/object-oriented-programming/exercises/bank-account/Conta.java /work/object-oriented-programming/exercises/bank-account/Programa.java
+printf "42\nAda Crosby\n100\n2\n6\n" | java -cp bank Programa
+echo
+'
+}
+
+check_owner() {
+    [ "$check_owner" = yes ] || { echo "file owner: not checked on Windows"; return 0; }
+    out="$(mktemp -d)"
+    "$engine" run --rm --network none --volume "$out:/out" "computer-science-studies/$1" touch /out/created
+    owner="$(ls -n "$out/created" | awk '{print $3}')"
+    rm -rf "$out"
+    [ "$owner" = "$uid" ] && echo "file owner: uid $owner, as on the host" || { echo "file owner: uid $owner, expected $uid"; return 1; }
+}
+
+for image in $images; do
+    case "$image" in
+        c-cpp | python | java) ;;
+        *) echo "Unknown image: $image" >&2; exit 2 ;;
+    esac
+    if build "$image" && "check_$(echo "$image" | tr - _)" && check_owner "$image"; then
+        echo "== $image: ok"
+    else
+        echo "== $image: FAILED"
+        failed="$failed $image"
+    fi
+done
+
+[ -z "$failed" ] || { echo "Failed:$failed" >&2; exit 1; }
+echo "All images passed."

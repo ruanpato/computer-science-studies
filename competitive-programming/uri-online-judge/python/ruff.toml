@@ -1,0 +1,4 @@
+# ruff settings of the Python solutions. EXE002 is left out: a Windows drive mounted into a container shows
+# every file as executable, so the rule would fire on files that Git keeps with mode 644.
+[lint]
+ignore = ["EXE002"]

@@ -7,7 +7,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 
 | Imagem | Para | Containerfile |
 |---|---|---|
-| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran | [c-cpp/Containerfile](c-cpp/Containerfile) |
+| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, com `uv` para as dependências | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
@@ -50,6 +50,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `c-cpp` | Free Pascal | 3.2.2 |
 | `c-cpp` | GNU Fortran | 14.2.0 |
 | `c-cpp` | clang-format | 19.1.7 |
+| `c-cpp` | Cliente do PostgreSQL (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |
 | `python` | Python | 3.14.10 |
 | `python` | uv | 0.13.10 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |

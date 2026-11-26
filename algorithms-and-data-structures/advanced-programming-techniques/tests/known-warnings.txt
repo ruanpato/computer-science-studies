@@ -1,2 +1,0 @@
-list-02/uri_1215.cpp
-list-08/uri_1391.cpp

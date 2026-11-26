@@ -15,7 +15,7 @@ int main() {
 
     while (scanf("%s", word) != EOF) {
 
-        for (i = 0, j = 0; i <= strlen(word); i++) {
+        for (i = 0, j = 0; i <= (int)strlen(word); i++) {
             if (isalpha(word[i])) {                                     // If the character is a letter
                 current[j] = (word[i] <= 90 ? word[i] += 32 : word[i]); // puts the letter in lower case
                 j++;

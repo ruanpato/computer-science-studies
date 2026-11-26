@@ -21,7 +21,7 @@ int D[512];
 void dfs_destroy(int q, int s) {
     if (q == s)
         return;
-    for (int i = 0; i < BT[q].size(); i++) {
+    for (size_t i = 0; i < BT[q].size(); i++) {
         dfs_destroy(BT[q][i], s);
         M[BT[q][i]][q] = 1;
     }
@@ -54,7 +54,7 @@ int dijkstra(int s, int d) {
         D[b] = a;
         BT[b].push_back(c);
 
-        for (int i = 0; i < G[b].size(); i++) {
+        for (size_t i = 0; i < G[b].size(); i++) {
             ii y = G[b][i];
 
             int g = y.first;

@@ -67,7 +67,8 @@ void create_stack(product_stack_t *p, int size) {
 }
 
 void display_stack(product_stack_t *stack) {
-    int i, j;
+    int i;
+    size_t j;
     clear_screen();
     if (stack->top > -1) {
         printf("\n\n");

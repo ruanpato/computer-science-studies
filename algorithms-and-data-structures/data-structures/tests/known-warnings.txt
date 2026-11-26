@@ -6,4 +6,3 @@ doubly-linked-list/doubly_linked_list.c
 hashing/hash_table.c
 singly-linked-list/product_list.c
 sorting/product_sorting.c
-stack/product_stack.c

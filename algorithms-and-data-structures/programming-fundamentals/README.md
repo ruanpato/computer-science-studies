@@ -8,7 +8,7 @@ list (`list-00`) that redoes some of them with functions and formatted tables.
 | | |
 |---|---|
 | Area | Algorithms and data structures |
-| Language and tools | C (GNU C11), one C++ program, one Python script; GCC and Make |
+| Language and tools | C11, one C++17 program, one Python script; GCC, Make, clang-format and Valgrind |
 | Runs in | `c-cpp` |
 
 ## Contents
@@ -26,96 +26,103 @@ list (`list-00`) that redoes some of them with functions and formatted tables.
 
 | File | What it does |
 |---|---|
-| `CExercicio1.c` | prints the product of 28 and 43 |
-| `CExercicio2.c` | reads three numbers and prints their arithmetic mean |
-| `CExercicio3.c` | reads a number and prints it with its predecessor and successor |
-| `CExercicio4.c` | reads two numbers and prints their sum |
-| `CExercicio5.c` | reads a number and prints a third of it |
-| `CExercicio6___.c` | reads two integers and prints them, their quotient and their remainder |
-| `CExercicio7___.c` | reads four numbers and prints their mean weighted by 1, 2, 3 and 4 |
-| `CExercicio8.c` | reads a price and prints it with a 10% increase |
-| `CExercicio9.c` | reads the sides of a rectangle and prints its perimeter and area |
-| `CExercicio10.c` | reads a radius and prints the perimeter and area of the circle |
-| `CExercicio11.c` | reads the base and height of a triangle and prints its area |
-| `CExercicio12.c` | reads a time as hours.minutes and prints the minutes since midnight |
+| `product_of_two_constants.c` | prints the product of 28 and 43 |
+| `mean_of_three.c` | reads three numbers and prints their arithmetic mean |
+| `predecessor_and_successor.c` | reads a number and prints it with its predecessor and successor |
+| `sum_of_two.c` | reads two numbers and prints their sum |
+| `third_of_a_number.c` | reads a number and prints a third of it |
+| `quotient_and_remainder.c` | reads two integers and prints them, their quotient and their remainder |
+| `weighted_mean.c` | reads four numbers and prints their mean weighted by 1, 2, 3 and 4 |
+| `ten_percent_increase.c` | reads a price and prints it with a 10% increase |
+| `rectangle_perimeter_and_area.c` | reads the sides of a rectangle and prints its perimeter and area |
+| `circle_perimeter_and_area.c` | reads a radius and prints the perimeter and area of the circle |
+| `triangle_area.c` | reads the base and height of a triangle and prints its area |
+| `minutes_since_midnight.c` | reads a time as hours.minutes and prints the minutes since midnight |
 
 ### selection
 
 | File | What it does |
 |---|---|
-| `ExerciciosDeSelecaoLista2Exer1.c` | reads two integers and prints the larger minus the smaller |
-| `ExerciciosDeSelecaoLista2Exer2.c` | reads an integer and says whether it is even or odd, positive or negative |
-| `ExerciciosDeSelecaoLista2Exer3.c` | reads two integers and prints the larger, or says that they are equal |
+| `absolute_difference.c` | reads two integers and prints the larger minus the smaller |
+| `parity_and_sign.c` | reads an integer and says whether it is even or odd, positive or negative |
+| `larger_of_two.c` | reads two integers and prints the larger, or says that they are equal |
 
 ### repetition
 
 | File | What it does |
 |---|---|
-| `Lista-Exercicio1.c` | reads how many numbers follow, then prints the factorial of each in a table |
-| `Lista-Exercicio2.c` | prints the primes from 92 to 1477 |
-| `Lista-Exercicio3.c` | reads a code and three marks for 75 students and prints a letter for each mean |
-| `Lista-Exercicio4.c` | counts the years until a person growing 3 cm a year passes one growing 2 cm a year |
-| `Lista-Exercicio5.c` | reads numbers until a negative one and prints their mean |
+| `factorial_table.c` | reads how many numbers follow, then prints the factorial of each in a table |
+| `primes_in_range.c` | prints the primes from 92 to 1477 |
+| `letter_grades.c` | reads a code and three marks for 75 students and prints a letter for each mean |
+| `years_until_taller.c` | counts the years until a person growing 3 cm a year passes one growing 2 cm a year |
+| `mean_until_negative.c` | reads numbers until a negative one and prints their mean |
 
 ### repetition-while
 
 | File | What it does |
 |---|---|
-| `ESER1.c` | adds the series 1/1 + 3/2 + 5/3 + ... + 97/49 |
-| `ESER2.c` | reads the code, hours and dependants of 10 employees and prints deductions and net pay |
-| `ESER3.c` | reads the age, id and score of 200 people in an audience and prints statistics about them |
-| `ESER4.c` | reads school year, books read and whether each pupil likes writing, until 0, and prints statistics |
-| `ESER5.c` | draws a framed pattern of slashes in text |
-| `ESER8.c` | reads a size and draws a diamond of asterisks |
-| `ESER9ComEntrada.c` | reads a size and draws a pyramid of numbers |
-| `ESER9SemEntrada.c` | the same pyramid, with the size fixed at 9 |
+| `series_sum.c` | adds the series 1/1 + 3/2 + 5/3 + ... + 97/49 |
+| `payroll_deductions.c` | reads the code, hours and dependants of 10 employees and prints deductions and net pay |
+| `audience_statistics.c` | reads the age, id and score of 200 people in an audience and prints statistics about them |
+| `reading_survey.c` | reads school year, books read and whether each pupil likes writing, until 0, and prints statistics |
+| `slash_pattern.c` | draws a framed pattern of slashes in text |
+| `asterisk_diamond.c` | reads a size and draws a diamond of asterisks |
+| `number_pyramid.c` | reads a size and draws a pyramid of numbers |
+| `number_pyramid_of_nine.c` | the same pyramid, with the size fixed at 9 |
 
 ### arrays
 
 | File | What it does |
 |---|---|
-| `ListaVetoresExer1.c` | reads an array and prints it in reverse |
-| `ListaVetoresExer2.c` | reads 10 integers and prints them in ascending order |
-| `ListaVetoresExer3.c` | reads two numbers as arrays of digits and prints their sum digit by digit |
-| `ListaVetoresExer4.cpp` | reads a sequence and prints the largest sum of a contiguous segment |
+| `reverse_array.c` | reads an array and prints it in reverse |
+| `sort_ten_numbers.c` | reads 10 integers and prints them in ascending order |
+| `digit_by_digit_sum.c` | reads two numbers as arrays of digits and prints their sum digit by digit |
+| `maximum_segment_sum.cpp` | reads a sequence and prints the largest sum of a contiguous segment |
 
 ### list-00
 
 | File | What it does |
 |---|---|
-| `00lista_1.c` | reads numbers and prints a table with the factorial of each, up to 20 |
-| `00lista_2.c` | prints the primes from 92 to 1478 joined by `*`, as the expression of their product |
-| `00lista_2.py` | computes that product in Python, with arbitrary-precision integers |
-| `00lista_3.c` | reads the code and final mark of 75 students and prints a table with a letter for each |
-| `00lista_4.c` | an empty program |
-| `00lista_5.c` | reads numbers until a negative one and prints their mean |
+| `factorial_table.c` | reads numbers and prints a table with the factorial of each, up to 20 |
+| `prime_product_expression.c` | prints the primes from 92 to 1478 joined by `*`, as the expression of their product |
+| `prime_product.py` | computes that product in Python, with arbitrary-precision integers |
+| `letter_grades.c` | reads the code and final mark of 75 students and prints a table with a letter for each |
+| `empty_program.c` | an empty program |
+| `mean_until_negative.c` | reads numbers until a negative one and prints their mean |
 
 ## How to run
 
-The five lists in `c-exercises` are one work: `make` builds every program into `c-exercises/build/`, with
-warnings on, and `make test` also runs each program once with a small input and checks that it finishes.
+The folder is one work. `make` builds every C and C++ program into `build/` with `-Wall -Wextra -Wpedantic`
+and stops on any warning. `make test` then runs each program on its input in `tests/` and compares what it
+prints with the recorded output next to it (`tests/<file>.in` and `tests/<file>.expected`), and runs each
+C and C++ program under Valgrind, failing on any memory error. The Python script runs when `python3` is
+installed.
 
 In a container, from the root of the repository:
 
 ```sh
-./run algorithms-and-data-structures/programming-fundamentals/c-exercises test
+./run algorithms-and-data-structures/programming-fundamentals test
 ```
 
-Natively, in `c-exercises`, with GCC (or Clang) and Make installed:
+One program by hand, in this folder: `make build/c-exercises/arrays/reverse_array && build/c-exercises/arrays/reverse_array`.
+
+Natively, in this folder:
 
 | System | Requirements | Build and run |
 |---|---|---|
-| Linux | `gcc` and `make` from the package manager | `make test` |
-| macOS | Xcode Command Line Tools (`xcode-select --install`) | `make test` |
+| Linux | `gcc`, `g++`, `make`, `valgrind` and `python3` from the package manager | `make test` |
+| macOS | Xcode Command Line Tools (`xcode-select --install`); Valgrind does not run on recent macOS, and the test skips it when it is missing | `make test` |
 | Windows | WSL, with the Linux requirements | `make test` |
 
 The native commands were checked on Linux, inside the container, and not on macOS or Windows.
 
+`tests/known-warnings.txt` and `tests/known-memory-errors.txt` list files that are allowed to build with
+warnings or to fail under Valgrind; both are empty.
+
 ## Limitations
 
-- `repetition/Lista-Exercicio1.c` prints its table with a broken format (`%ll2d`): the row of a factorial
-  shows `|%2d|` and the number instead of the factorial. The compiler warns about it.
-- `repetition/Lista-Exercicio5.c` and `repetition-while/ESER1.c` add to a variable that is never set to
-  zero; the results are right with the compiler of the container, by chance.
-- `make test` checks that each program finishes, not what it prints.
-- `list-00` is not part of the `c-exercises` work, and `make` does not build it.
+- `digit_by_digit_sum.c` carries only into the next digit: 099 + 001 prints `0 0 10 0` instead of `1 0 0`.
+- The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
+  results that make no sense, and a menu or loop waits for input that never comes.
+- `make test` compares the output for one input per program; it does not check each program's arithmetic on
+  other inputs.

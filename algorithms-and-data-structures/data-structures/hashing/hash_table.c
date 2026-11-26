@@ -75,7 +75,7 @@ void search(bucket_t *table[]) {
     int n, i;
     printf("Type the value of the element to search for\n->");
     scanf("%d", &n);
-    i = n % MAX;
+    i = (n % MAX + MAX) % MAX;
     for (node_t *aux = table[i]->first; aux != NULL; aux = aux->next) {
         if (aux->value == n) {
             printf("The value is in %d\n", i);
@@ -100,7 +100,7 @@ void push(bucket_t *table[]) {
     printf("Type the value of the element to insert\n->");
     scanf("%d", &new_node->value);
     new_node->next = NULL;
-    i = new_node->value % MAX;
+    i = (new_node->value % MAX + MAX) % MAX;
     if (table[i]->first == NULL) {
         table[i]->first = new_node;
     } else {

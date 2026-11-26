@@ -13,7 +13,9 @@ piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_ta
     piece_t *unknown = add(deck_player, *deck_back);
 
     int *freq_order = frequency(unknown);
-    free(unknown);
+    while (unknown != NULL) {
+        unknown = erase(unknown, unknown->right_number, unknown->left_number);
+    }
     unknown = NULL;
 
     for (i = 0; i < PIECE_MAX; i++) {
@@ -40,7 +42,9 @@ piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_ta
             unknown = add(deck_player, *deck_back);
             free(freq_order);
             freq_order = frequency(unknown);
-            free(unknown);
+            while (unknown != NULL) {
+                unknown = erase(unknown, unknown->right_number, unknown->left_number);
+            }
             unknown = NULL;
 
             i = -1;

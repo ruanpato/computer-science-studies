@@ -231,6 +231,7 @@ int *frequency(piece_t *list_a) {
         for (i = 0; i < PIECE_MAX; i++) {
             freq[i] = i;
         }
+        free(freq_rank);
         return freq;
     }
 
@@ -254,6 +255,7 @@ int *frequency(piece_t *list_a) {
         freq_rank[i] = minind;
     }
 
+    free(freq);
     return freq_rank;
 }
 

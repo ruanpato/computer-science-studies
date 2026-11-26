@@ -28,6 +28,7 @@ piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_ta
                      p->right_number == table_right_number(*deck_table));
 
             if (bool1 || bool2) {
+                free(freq_order);
                 deck_pc = push_table(deck_pc, deck_table, p->right_number, p->left_number);
                 return deck_pc;
             }
@@ -37,6 +38,7 @@ piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_ta
             deck_pc = draw_piece(deck_pc, deck_back);
 
             unknown = add(deck_player, *deck_back);
+            free(freq_order);
             freq_order = frequency(unknown);
             free(unknown);
             unknown = NULL;
@@ -45,6 +47,7 @@ piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_ta
         }
     }
 
+    free(freq_order);
     return deck_pc;
 }
 

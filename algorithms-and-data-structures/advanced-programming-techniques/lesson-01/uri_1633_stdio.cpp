@@ -20,7 +20,7 @@ int cmp(const void *a, const void *b) {
 
 int main(void) {
     int i, n, t;
-    long long int r;
+    long long int ans;
     while (scanf("%d", &n) != EOF) {
         priority_queue<ii, vector<ii>, greater<ii>> Q;
         for (i = 0; i < n; i++)

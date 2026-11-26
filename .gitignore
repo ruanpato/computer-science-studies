@@ -1,0 +1,49 @@
+# Local files that are never committed
+AGENTS.local.md
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# C, C++, Fortran and Pascal build output
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.ppu
+*.gch
+
+# Java
+*.class
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# Haskell
+dist-newstyle/
+.stack-work/
+
+# VHDL (GHDL)
+work-obj*.cf
+*.ghw
+*.vcd

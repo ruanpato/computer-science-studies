@@ -1,0 +1,35 @@
+# Text files are stored with LF line endings.
+* text=auto eol=lf
+
+# Stored with CRLF line endings; kept byte for byte until their area is standardised.
+/algorithms-and-data-structures/data-structures/stack/Pilhas.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition-while/ESER4.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition-while/ESER8.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition-while/ESER9ComEntrada.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition-while/ESER9SemEntrada.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition/Lista-Exercicio3.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition/Lista-Exercicio4.c -text
+/algorithms-and-data-structures/programming-fundamentals/c-exercises/repetition/Lista-Exercicio5.c -text
+/computer-organization/digital-systems/eight-bit-adder/GAP8.vhd -text
+/computer-organization/digital-systems/eight-bit-adder/SUM4Bits.vhd -text
+/computer-organization/digital-systems/eight-bit-adder/SUM8Bits.vhd -text
+/computer-organization/digital-systems/eight-bit-adder/TSUM8Bits.vhd -text
+/computer-organization/digital-systems/eight-bit-adder/UCL8.vhd -text
+/computer-organization/digital-systems/four-bit-adder/Cgp.vhd -text
+/computer-organization/digital-systems/four-bit-adder/ucl.vhd -text
+/computer-organization/digital-systems/gray-code-converters/BinToGray.vhd -text
+/computer-organization/digital-systems/gray-code-converters/GrayToBin.vhd -text
+/computer-organization/digital-systems/gray-code-converters/TBBinToGray.vhd -text
+/computer-organization/digital-systems/gray-code-converters/TBGrayToBim.vhd -text
+/computer-organization/digital-systems/gray-code-converters/TBGrayToBin.vhd -text
+/computer-organization/mips/assembly-exercises/le_vetor.s -text
+/operating-systems/assignment-2/trabalho2.c -text
+/operating-systems/assignment-3/increment_with_mutex_semaphore.c -text
+/operating-systems/assignment-3/increment_with_mutex_variables.c -text
+/operating-systems/assignment-4/trabalho4.c -text
+/self-study/flask-restful-api/resources/extra/insert.sql -text
+/web-development/front-end-project/Home.css -text
+/web-development/front-end-project/Home.html -text
+/web-development/front-end-project/Style.css -text
+/web-development/landing-page/Trabalho1.html -text
+/web-development/personal-page/PersonalPage.html -text

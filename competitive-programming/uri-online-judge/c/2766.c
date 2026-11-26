@@ -4,11 +4,11 @@
 
 int main(){
 	int i;
-	char nome[100];
+	char name[100];
 	for(i = 0; i < 10; i++){
-		scanf("%s", nome);
+		scanf("%s", name);
 		if(i == 2 || i == 6 || i == 8)
-			printf("%s\n", nome);
+			printf("%s\n", name);
 	}
 
 	return 0;

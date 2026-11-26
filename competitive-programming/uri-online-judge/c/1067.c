@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-/*Ruan Pato --- Exercicios do URI Online(www.urionlinejudge.com)
+/*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1067 - Odd Numbers*/
 int main(void){
 	int tot=0,tot2=1;

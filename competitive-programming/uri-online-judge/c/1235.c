@@ -3,27 +3,27 @@
 #include <string.h>
 
 int main(){
-	int qnt, i, j;
-	char v[112], auxv[112];
-	scanf("%d", &qnt);
+	int count, i, j;
+	char v[112], reversed[112];
+	scanf("%d", &count);
 	getchar();
-	while(qnt--){
-		memset(auxv, '\0', sizeof(auxv));
+	while(count--){
+		memset(reversed, '\0', sizeof(reversed));
 		fgets(v, 112, stdin);
 		v[strlen(v)-1] = '\0';
 		
 		for(i = 0, j = strlen(v)/2-1; i <= strlen(v)/2-1; i++){
-			auxv[i] = v[j];
+			reversed[i] = v[j];
 			j--;
 		}
 
 		
 		for(i = strlen(v)/2, j = strlen(v)-1; i < strlen(v); i++){
-			auxv[i] = v[j];
+			reversed[i] = v[j];
 			j--;
 		}
 
-		printf("%s\n", auxv);
+		printf("%s\n", reversed);
 	}
 
 	return 0;

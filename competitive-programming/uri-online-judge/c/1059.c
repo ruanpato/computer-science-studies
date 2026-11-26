@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-/*Ruan Pato --- Exercicios do URI Online(www.urionlinejudge.com)
+/*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1059 - Even numbers --- 11/04/2016 --- 14:14 */
 int main(void){
 	int i;

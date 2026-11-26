@@ -4,20 +4,20 @@
 #include <ctype.h>
 
 int main(){
-	int qnt, i, flagSpace = 1;
+	int count, i, after_space = 1;
 	char v[51];
-	scanf("%d", &qnt);
+	scanf("%d", &count);
 	getchar();
-	while(qnt--){
+	while(count--){
 		fgets(v, 51, stdin);
 		v[strlen(v)-1] = '\0';
-		flagSpace = 1;
+		after_space = 1;
 		for(i = 0; i < strlen(v); i++){
 			if(v[i] == ' '){
-				flagSpace = 1;
-			}else if(flagSpace == 1 && v[i] != ' ' && isalpha(v[i])){
+				after_space = 1;
+			}else if(after_space == 1 && v[i] != ' ' && isalpha(v[i])){
 				printf("%c", v[i]);
-				flagSpace = 0;
+				after_space = 0;
 			}
 		}
 		printf("\n");

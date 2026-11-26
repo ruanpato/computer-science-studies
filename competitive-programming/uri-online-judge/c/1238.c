@@ -3,13 +3,13 @@
 #include <string.h>
 
 int main(){
-	int qnt, aux, i;
+	int count, length, i;
 	char v0[51], v1[51];
-	scanf("%d", &qnt);
-	while(qnt--){
+	scanf("%d", &count);
+	while(count--){
 		scanf("%s %s", v0, v1);
-		aux = strlen(v0) + strlen(v1);
-		for(i = 0; i < aux; i++){
+		length = strlen(v0) + strlen(v1);
+		for(i = 0; i < length; i++){
 			if(i < strlen(v0))
 				printf("%c", v0[i]);
 			if(i < strlen(v1))

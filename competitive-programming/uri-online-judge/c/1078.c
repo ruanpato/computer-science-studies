@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-/*Ruan Pato --- Exercicios do URI Online(www.urionlinejudge.com)
+/*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1078 - Multiplication table --- 11/04/2016 --- 14:22*/
 int main(void){
 	int mt,i;scanf("%d",&mt);

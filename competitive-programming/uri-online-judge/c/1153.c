@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-/*Ruan Pato --- Exercicios do URI Online(www.urionlinejudge.com)
+/*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1153 - Simple factorial --- 11/04/2016 --- 15:58*/
 int main(void){
 	int fator,fator2;

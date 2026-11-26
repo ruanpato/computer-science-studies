@@ -5,24 +5,24 @@
 
 int main(){
 	int i, j, flag = 0;
-	char laugh[51], auxL[51];
+	char laugh[51], vowels[51];
 	scanf("%s", laugh);
-	memset(auxL, '\0', sizeof(auxL));
-	for(i = 0, j = 0; i < strlen(laugh); i++){//remove consoantes
+	memset(vowels, '\0', sizeof(vowels));
+	for(i = 0, j = 0; i < strlen(laugh); i++){//remove the consonants
 		if(laugh[i] == 'a' || laugh[i] == 'e' || laugh[i] == 'i' || laugh[i] == 'o' || laugh[i] == 'u'){
-			auxL[j] = laugh[i];
+			vowels[j] = laugh[i];
 			j++;
 		}
 	}
-	for(i = 0, j = strlen(auxL)-1; i < strlen(auxL); i++){
-		if(auxL[i] == auxL[j])
+	for(i = 0, j = strlen(vowels)-1; i < strlen(vowels); i++){
+		if(vowels[i] == vowels[j])
 			flag++;
 		else
 			break;
 		j--;
 	}
 
-	printf(strlen(auxL) == flag ? "S\n" : "N\n");
+	printf(strlen(vowels) == flag ? "S\n" : "N\n");
 
 
 	return 0;

@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
-/*Ruan Pato --- Exercicios do URI Online(www.urionlinejudge.com)
+/*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1065 - Even Betweeen five Numbers --- 11/04/2016 --- 14:17*/
 int main(void){
-	int i,cont,qnt=5;
-		while(qnt--){
+	int i,counter,count=5;
+		while(count--){
 			scanf("%d",&i);
-			if(i%2==0)cont++;
-		}printf("%d valores pares\n",cont);
+			if(i%2==0)counter++;
+		}printf("%d valores pares\n",counter);
 	return 0;
 }

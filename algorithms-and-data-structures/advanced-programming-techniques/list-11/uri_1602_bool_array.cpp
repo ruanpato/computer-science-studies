@@ -22,10 +22,10 @@ void sieve() {
     memset(is_prime, true, sizeof(is_prime)); // Set all as prime
 
     // Sieve of Eratosthenes
-    for (int i = 2; i * i <= MAX; i++)
+    for (int i = 2; i < MAX; i++)
         if (is_prime[i]) {
             divisors[i] = 2;
-            for (int j = i * i; j < MAX; j += i) {
+            for (int j = i + i; j < MAX; j += i) {
                 is_prime[j] = false; // x--;
                 exponent = 0;
                 rest = j;

@@ -64,12 +64,13 @@ void kruskal();
 // #     Description: This function shows the matrix     # //
 void show_matrix();
 
-void prim(vector<pair<int, int>> adj[], int start);
+void prim(vector<vector<pair<int, int>>> &adj, int start);
 
-void print_graph(vector<pair<int, int>> adj[]);
-void print_vertex_connection(vector<pair<int, int>> adj[], int vertex);
+void print_graph(vector<vector<pair<int, int>>> &adj);
+void print_vertex_connection(vector<vector<pair<int, int>>> &adj, int vertex);
 
-void add_edge(vector<pair<int, int>> adj[], int w, int u, int v); // Add an edge (from the adjacency matrix)
+void add_edge(vector<vector<pair<int, int>>> &adj, int w, int u,
+              int v); // Add an edge (from the adjacency matrix)
 
 // ============== </Function Prototype Area> ============= //
 
@@ -102,10 +103,10 @@ int main() {
     } else { // In an adjacency matrix the rows and the columns are vertices
         e = v;
     }
-    int incidence[e];
+    vector<int> incidence(e);
     for (int i = 0; i < e; i++)
         incidence[i] = -1;
-    vector<pair<int, int>> adj[v];
+    vector<vector<pair<int, int>>> adj(v);
 
     // Read position by position
     for (int i = 0; i < v; i++) {     // Row (vertex) of the matrix
@@ -183,7 +184,8 @@ int main() {
 }
 
 // Undirected graph
-void add_edge(vector<pair<int, int>> adj[], int w, int u, int v) { // Add an edge (from the adjacency matrix)
+void add_edge(vector<vector<pair<int, int>>> &adj, int w, int u,
+              int v) { // Add an edge (from the adjacency matrix)
     adj[u].push_back(make_pair(v, w));
     adj[v].push_back(make_pair(u, w));
     edge_list.push_back(make_pair((long long int)w, make_pair(u, v)));
@@ -215,7 +217,7 @@ void kruskal() {
     cout << "Cost = " << cost << "\n";
 }
 
-void print_graph(vector<pair<int, int>> adj[]) {
+void print_graph(vector<vector<pair<int, int>>> &adj) {
     for (int i = 0; i < v; ++i) {
         // cout << "i= " << adj[i].size() << "\n";
         cout << "[" << i << "] - { ";
@@ -226,14 +228,14 @@ void print_graph(vector<pair<int, int>> adj[]) {
     }
 }
 
-void print_vertex_connection(vector<pair<int, int>> adj[], int vertex) {
+void print_vertex_connection(vector<vector<pair<int, int>>> &adj, int vertex) {
     cout << "Vertex: [" << vertex << "] - {";
     for (auto x : adj[vertex])
         cout << x.first << "(" << x.second << "), ";
     printf("}\n");
 }
 
-void prim(vector<pair<int, int>> adj[], int start) {
+void prim(vector<vector<pair<int, int>>> &adj, int start) {
     vector<bool> in_mst(v, false); // Set all values of the vector to false
     in_mst[start] = true;          // Change the first value of in_mst to true (in this way including in mst)
 

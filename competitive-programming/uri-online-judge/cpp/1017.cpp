@@ -1,12 +1,12 @@
-#include <iostream>
 #include <iomanip>
-//Fuel spent
+#include <iostream>
+// Fuel spent
 using namespace std;
 
-int main(){
-	int time, speed;
-	cin >> time >> speed;
-	std::cout << std::fixed << std::setprecision(3) << ((float)speed*time)/12 << endl;
+int main() {
+    int time, speed;
+    cin >> time >> speed;
+    std::cout << std::fixed << std::setprecision(3) << ((float)speed * time) / 12 << endl;
 
-	return 0;
+    return 0;
 }

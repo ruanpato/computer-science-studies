@@ -3,7 +3,7 @@
 #   make          build all
 #   make test     build all, then run every solution that has a recorded output (check-outputs.sh)
 #   make clean    remove build/
-CXXFLAGS ?= -std=c++17 -Wall -Wextra
+CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
 KNOWN_WARNINGS := $(shell cat known-warnings.txt 2>/dev/null)
 werror = $(if $(filter $(1),$(KNOWN_WARNINGS)),,-Werror)
 

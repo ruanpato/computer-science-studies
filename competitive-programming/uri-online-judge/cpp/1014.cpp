@@ -1,13 +1,13 @@
-#include <iostream>
 #include <iomanip>
-//Consumption
+#include <iostream>
+// Consumption
 using namespace std;
 
-int main(){
-	int x;
-	double y;
-	cin >> x >> y;
-	std::cout << std::fixed << std::setprecision(3) << x/y << " km/l" << endl;
+int main() {
+    int x;
+    double y;
+    cin >> x >> y;
+    std::cout << std::fixed << std::setprecision(3) << x / y << " km/l" << endl;
 
-	return 0;
+    return 0;
 }

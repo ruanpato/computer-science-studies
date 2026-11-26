@@ -1,11 +1,11 @@
 #include <iostream>
-//Extremely Basic
+// Extremely Basic
 using namespace std;
 
-int main(){
-	int a, b;
-	cin >> a >> b;
-	cout << "X = " << a+b << endl;
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << "X = " << a + b << endl;
 
-	return 0;
+    return 0;
 }

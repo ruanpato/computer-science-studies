@@ -1,7 +1,8 @@
-var
-	a, b : integer;
-begin
-	readln(a);
-	readln(b);
-	writeln('X = ',(a+b));
-end.
+
+Var 
+    a, b :   integer;
+Begin
+    readln(a);
+    readln(b);
+    writeln('X = ',(a+b));
+End.

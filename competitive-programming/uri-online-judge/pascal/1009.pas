@@ -1,10 +1,11 @@
 //Wrong Answer 5%
-var
-    Name : string;
-    Salary, Sales : double;
-begin
+
+Var 
+    Name :   string;
+    Salary, Sales :   double;
+Begin
     readln(Name);
     readln(Salary);
     readln(Sales);
-    writeln('TOTAL = R$ ', (Salary+(Sales/100)*15):0:2);
-end.
+    writeln('TOTAL = R$ ', (Salary+(Sales/100)*15):   0:   2);
+End.

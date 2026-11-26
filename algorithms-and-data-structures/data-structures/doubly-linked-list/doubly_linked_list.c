@@ -142,7 +142,6 @@ void pop(list_t *list) {
 }
 
 void push(list_t *list) {
-    int code;
     node_t *new_node = (node_t *)malloc(sizeof(node_t));
     clear_screen();
     do {

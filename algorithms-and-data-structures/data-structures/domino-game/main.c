@@ -2,6 +2,9 @@
 #include "piece_list.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+void clear_screen();
 
 int main(void) {
     int i;
@@ -22,7 +25,7 @@ int main(void) {
 
     while (1) {
         while (1) { // Player's turn
-            system("clear");
+            clear_screen();
             printf("To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.\n");
             printf("\nTable\n");
             print_pieces(deck_table);
@@ -107,4 +110,11 @@ int main(void) {
     }
 
     return 0;
+}
+
+void clear_screen() {
+    const char *term = getenv("TERM");
+    if (term == NULL || strcmp(term, "dumb") != 0) {
+        printf("\033[H\033[2J");
+    }
 }

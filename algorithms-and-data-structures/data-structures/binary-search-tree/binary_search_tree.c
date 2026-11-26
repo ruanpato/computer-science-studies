@@ -191,11 +191,10 @@ void insert_random(node_t **node) {
 
 // A function that clears the screen when called
 void clear_screen() {
-#ifdef WIN32
-    system("cls");
-#else
-    system("clear");
-#endif
+    const char *term = getenv("TERM");
+    if (term == NULL || strcmp(term, "dumb") != 0) {
+        printf("\033[H\033[2J");
+    }
 }
 
 // Function that returns the "largest element of the tree (that is, the rightmost one)

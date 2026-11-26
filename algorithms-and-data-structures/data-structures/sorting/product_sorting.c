@@ -364,11 +364,10 @@ int insertion_sort(list_t *list) {
 }
 
 void clear_screen() {
-#ifdef win32
-    system("cls");
-#elif linux
-    system("clear");
-#endif
+    const char *term = getenv("TERM");
+    if (term == NULL || strcmp(term, "dumb") != 0) {
+        printf("\033[H\033[2J");
+    }
 }
 
 int pop(list_t *list, int flag) {

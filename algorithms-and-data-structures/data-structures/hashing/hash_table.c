@@ -2,13 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #define MAX 8
-#ifdef LINUX
-char cmd[6] = {'c', 'l', 'e', 'a', 'r'};
-#elif WIN32
-char cmd[6] = {'c', 'l', 's'};
-#else
-char cmd[20] = {'c', 'l', 'e', 'a', 'r', ' ', '|', '|', ' ', 'c', 'l', 's'};
-#endif
 
 typedef struct node {
     int value;
@@ -23,6 +16,7 @@ void display(bucket_t *table[]);
 void search(bucket_t *table[]);
 void start(bucket_t *table[]);
 void push(bucket_t *table[]);
+void clear_screen();
 
 int main() {
     int i, op = -1;
@@ -34,15 +28,15 @@ int main() {
                "Exit\n->");
         scanf("%d", &op);
         if (op == 1) {
-            system(cmd);
+            clear_screen();
             push(table);
         } else if (op == 2) {
-            system(cmd);
+            clear_screen();
             search(table);
         } else if (op == 3) {
             display(table);
         } else if (op == 0) {
-            system(cmd);
+            clear_screen();
             printf("Exiting...\n");
         } else {
             printf("\n\n\nInvalid option!\n\n");
@@ -117,4 +111,11 @@ void push(bucket_t *table[]) {
         aux->next = new_node;
     }
     printf("\n");
+}
+
+void clear_screen() {
+    const char *term = getenv("TERM");
+    if (term == NULL || strcmp(term, "dumb") != 0) {
+        printf("\033[H\033[2J");
+    }
 }

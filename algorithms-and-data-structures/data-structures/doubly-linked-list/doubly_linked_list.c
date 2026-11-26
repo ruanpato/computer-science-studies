@@ -90,10 +90,10 @@ list_t *create_list() {
 }
 
 void clear_screen() {
-#ifdef WIN32
-    system("cls");
-#endif
-    system("clear");
+    const char *term = getenv("TERM");
+    if (term == NULL || strcmp(term, "dumb") != 0) {
+        printf("\033[H\033[2J");
+    }
 }
 
 void pop(list_t *list) {

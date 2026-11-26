@@ -18,6 +18,9 @@ Thumbs.db
 build/
 /.run-test/
 
+# Datasets fetched by tools/fetch_dataset.py
+/data/
+
 # C, C++, Fortran and Pascal build output
 *.o
 *.obj

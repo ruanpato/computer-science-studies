@@ -1,0 +1,9 @@
+# Datasets used by the works of this repository. tools/fetch_dataset.py downloads them into data/, which Git
+# ignores, and checks their SHA-256. docs/datasets.md describes the format and lists each dataset.
+#
+# [datasets.<name>]
+# url = "https://..."
+# sha256 = "..."
+# licence = "..."
+# source = "https://..."        # the page with the terms of use
+# file = "..."                   # optional

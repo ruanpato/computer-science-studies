@@ -17,8 +17,8 @@ int binary_search(int *v, int val, int fir, int las);
 void insert_sorted(int *v, int las);
 
 int main() {
-    int *v, siz = 10, i, op = -1, val, fir = 0, las;
-    v = (int *)calloc(sizeof(int), siz); // Allocate a vector
+    int *v, siz = 10, op = -1, val, fir = 0, las;
+    v = (int *)calloc(siz, sizeof(int)); // Allocate a vector
 
     for (las = 0; las < siz; las++) {
         printf("Type a value to vector(remains %d)\n", siz - las);

@@ -1,5 +1,4 @@
 avl-tree/avl_tree.c
-binary-search/binary_search.c
 binary-search-tree/binary_search_tree.c
 domino-game/domino.c
 doubly-linked-list/doubly_linked_list.c

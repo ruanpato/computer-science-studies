@@ -3,7 +3,6 @@
 #include <string.h>
 
 int main() {
-    int a, b, c;
     int count, i, equal, suffix_index;
     char v0[1123], v1[1123], v2[1123];
     scanf("%d", &count);

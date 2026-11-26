@@ -10,6 +10,9 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | `c-cpp` | C, C++, POSIX threads, OpenMP, MPI, ncurses, Free Pascal, Fortran | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, with `uv` for dependencies | [python/Containerfile](python/Containerfile) |
 | `java` | Java, with JUnit | [java/Containerfile](java/Containerfile) |
+| `vhdl` | VHDL, simulated by GHDL, with waveforms as VCD or GHW files | [vhdl/Containerfile](vhdl/Containerfile) |
+| `riscv` | RISC-V assembly, run by RARS, with memory-access traces | [riscv/Containerfile](riscv/Containerfile) |
+| `mips` | MIPS assembly, run by MARS | [mips/Containerfile](mips/Containerfile) |
 
 ## Versions
 
@@ -22,6 +25,9 @@ so their versions are the ones below as long as the digest does not change.
 | `python` | `python:3.14-slim-trixie` | `22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b` |
 | `python` | `ghcr.io/astral-sh/uv:0.13.10` (the `uv` and `uvx` binaries) | `a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f` |
 | `java` | `eclipse-temurin:25.0.5.1_2-jdk` (Ubuntu 26.04.1 LTS) | `ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3` |
+| `vhdl` | `debian:trixie-slim` (Debian 13.8) | `8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
+| `riscv`, `mips` | `eclipse-temurin:25.0.5.1_2-jre` (Ubuntu 26.04.1 LTS) | `4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa` |
+| `riscv` (build stage) | `eclipse-temurin:25.0.5.1_2-jdk` | `ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3` |
 
 | Image | Tool | Version |
 |---|---|---|
@@ -37,9 +43,21 @@ so their versions are the ones below as long as the digest does not change.
 | `python` | uv | 0.13.10 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
+| `vhdl` | GHDL, mcode back end | 5.0.1 (Debian 5.0.1+dfsg-1+b1) |
+| `riscv` | RARS | 1.6, SHA-256 `780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24` |
+| `riscv`, `mips` | OpenJDK runtime (Temurin) | 25.0.5.1+2 LTS |
+| `mips` | MARS | 4.5 (release v.4.5.1), SHA-256 `ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096` |
 
-The JUnit jar is downloaded from Maven Central when the image is built, and the build fails if its SHA-256
-differs from the one above.
+The JUnit, RARS and MARS jars are downloaded when the image is built, and the build fails if a SHA-256
+differs from the one above. They come from Maven Central and from the GitHub releases of
+[RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) and of
+[MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), the repository of one of its authors.
+
+| Simulator | Licence |
+|---|---|
+| GHDL | GPL-2.0-or-later (Debian package) |
+| RARS | MIT |
+| MARS | MIT |
 
 ## Building and testing the images
 
@@ -48,9 +66,11 @@ containers/smoke-test.sh               # build every image and test it
 containers/smoke-test.sh c-cpp java    # only these images
 ```
 
-The script builds each image and, in it, compiles and runs a hello-world for each tool, then one work of
-the repository: a URI Online Judge solution in C, C++ and Pascal, the iterative Fibonacci in Python and
-the bank account in Java. The repository is mounted read-only and the containers run without network.
+The script builds each image and, in it, compiles and runs a hello-world for each tool, then works of the
+repository: a URI Online Judge solution in C, C++ and Pascal, the iterative Fibonacci in Python, the bank
+account in Java, the eight-bit adder and the Gray code converters in VHDL, and the Minesweeper in MIPS
+assembly with a recorded game. Outputs, waveforms and traces are compared with the files in
+`containers/<image>/smoke/expected/`. The repository is mounted read-only and the containers run without network.
 `CONTAINER_ENGINE=podman` selects Podman when both engines are installed. On Windows, run it from Git Bash.
 
 To build one image by hand:
@@ -59,6 +79,62 @@ To build one image by hand:
 docker build --build-arg USER_UID="$(id -u)" --build-arg USER_GID="$(id -g)" \
     --tag computer-science-studies/c-cpp --file containers/c-cpp/Containerfile containers/c-cpp
 ```
+
+## Hardware simulation from the command line
+
+### VHDL
+
+```sh
+ghdl -a adder.vhd adder_tb.vhd                 # analyse
+ghdl -e adder_tb                               # elaborate the testbench
+ghdl -r adder_tb --stop-time=100ns --vcd=wave.vcd --wave=wave.ghw
+vcd-table wave.vcd                             # the waveform as a table of values
+```
+
+`vcd-table` prints the signals of the top-level scope of a VCD file, one row per instant at which one of
+them changes, with times in nanoseconds. Without the date of the VCD header, the table can be compared with
+an expected file.
+
+### RISC-V
+
+```sh
+rars program.s                                 # run, reading standard input
+rars-trace program.trace program.s             # run and record every memory access
+```
+
+`rars` is the RARS command line (`java -jar rars.jar nc`), so its options also work. `rars-trace` writes one
+access per line: `I` for an instruction fetch, `R` for a data read and `W` for a data write, then the address
+and the size in bytes:
+
+```text
+I 0x00400014 4
+R 0x10010000 4
+W 0x10010024 4
+```
+
+Reads made by system calls, such as printing a string, are data reads.
+
+### MIPS
+
+```sh
+mars program.s                                 # run, reading standard input
+```
+
+`mars` is the MARS command line (`java -jar mars.jar nc`). MARS exits with status 0 even when the program
+stops with a runtime error, so a test compares the output.
+
+## Opening the same programs in the graphical tools
+
+These are the native tools; they were not tested on the three systems.
+
+| Tool | For | Linux | macOS | Windows |
+|---|---|---|---|---|
+| [GTKWave](https://gtkwave.github.io/gtkwave/) | the `.vcd` and `.ghw` files written by GHDL | `sudo apt install gtkwave` on Debian and Ubuntu | see the GTKWave site | see the GTKWave site |
+| RARS | RISC-V programs, with the register, memory and cache tools | `java -jar rars1_6.jar` | `java -jar rars1_6.jar` | `java -jar rars1_6.jar` |
+| MARS | MIPS programs, with the same kind of tools | `java -jar Mars4_5.jar` | `java -jar Mars4_5.jar` | `java -jar Mars4_5.jar` |
+
+RARS and MARS need a Java runtime. Their jars are the ones in the table of versions, from the release pages
+linked above.
 
 ## The user inside the images
 

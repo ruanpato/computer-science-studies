@@ -1,2 +1,1 @@
 domino-game/domino
-sorting/product_sorting

@@ -374,7 +374,8 @@ int pop(list_t *list, int flag) {
         if (flag == 1) {
             printf("Type the code of the product to remove: \n-> ");
             scanf("%d", &code);
-            for (to_remove = list->first; to_remove != NULL; to_remove = to_remove->next) {
+            for (to_remove = list->first; to_remove != NULL; to_remove = next_to_remove) {
+                next_to_remove = to_remove->next;
                 if (to_remove->info.code == code) {
                     if (to_remove->prev == NULL && to_remove->next == NULL) {
                         list->first = NULL;

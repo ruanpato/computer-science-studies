@@ -1,0 +1,3 @@
+toolchain = "c-cpp"
+build = "make"
+clean = "make clean"

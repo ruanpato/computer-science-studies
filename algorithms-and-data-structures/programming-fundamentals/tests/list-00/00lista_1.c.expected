@@ -1,0 +1,11 @@
+Quantidade de números: Digite o 1º número: |-------------------|
+| Número | Fatorial |
+| 5      | 120      |
+|-------------------|
+Digite o 2º número: |-------------------|
+| Número | Fatorial |
+| 10     | 3628800  |
+|-------------------|
+Digite o 3º número: |--------------------------------------------------------------|
+| VALOR MAIOR QUE 20, NÃO SUPORTADO POR unsigned long long int |
+|--------------------------------------------------------------|

@@ -13,6 +13,9 @@ list (`list-00`) that redoes some of them with functions and formatted tables.
 
 ## Contents
 
+The README of each folder says what each exercise asks, shows an example of each program and lists what
+its programs do not handle.
+
 | Folder | Topic | Programs |
 |---|---|---|
 | [c-exercises/intro-to-c](c-exercises/intro-to-c/) | sequential programs: read, compute, print | 12 |
@@ -52,7 +55,7 @@ list (`list-00`) that redoes some of them with functions and formatted tables.
 | File | What it does |
 |---|---|
 | `factorial_table.c` | reads how many numbers follow, then prints the factorial of each in a table |
-| `primes_in_range.c` | prints the primes from 92 to 1477 |
+| `primes_in_range.c` | looks for the primes from 92 to 1477 and prints the squares of primes in that range |
 | `letter_grades.c` | reads a code and three marks for 75 students and prints a letter for each mean |
 | `years_until_taller.c` | counts the years until a person growing 3 cm a year passes one growing 2 cm a year |
 | `mean_until_negative.c` | reads numbers until a negative one and prints their mean |
@@ -124,5 +127,6 @@ warnings or to fail under Valgrind; both are empty.
 - `digit_by_digit_sum.c` carries only into the next digit: 099 + 001 prints `0 0 10 0` instead of `1 0 0`.
 - The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
   results that make no sense, and a menu or loop waits for input that never comes.
+- The README of each list names the inputs its programs do not handle.
 - `make test` compares the output for one input per program; it does not check each program's arithmetic on
   other inputs.

@@ -13,6 +13,9 @@ exercícios, e uma lista posterior (`list-00`) que refaz alguns deles com funç�
 
 ## Conteúdo
 
+O README de cada pasta diz o que cada exercício pede, mostra um exemplo de cada programa e lista o que os
+programas dela não tratam.
+
 | Pasta | Assunto | Programas |
 |---|---|---|
 | [c-exercises/intro-to-c](c-exercises/intro-to-c/) | programas sequenciais: ler, calcular, imprimir | 12 |
@@ -52,7 +55,7 @@ exercícios, e uma lista posterior (`list-00`) que refaz alguns deles com funç�
 | Arquivo | O que faz |
 |---|---|
 | `factorial_table.c` | lê quantos números virão e imprime o fatorial de cada um numa tabela |
-| `primes_in_range.c` | imprime os primos de 92 a 1477 |
+| `primes_in_range.c` | procura os primos de 92 a 1477 e imprime os quadrados de primos nesse intervalo |
 | `letter_grades.c` | lê um código e três notas de 75 alunos e imprime um conceito para cada média |
 | `years_until_taller.c` | conta os anos até uma pessoa que cresce 3 cm por ano passar outra que cresce 2 cm |
 | `mean_until_negative.c` | lê números até um negativo e imprime a média |
@@ -125,5 +128,6 @@ ou falhar no Valgrind; as duas listas estão vazias.
   `1 0 0`.
 - Os programas leem com `scanf` e não conferem o que ele devolve, então uma entrada que não é número dá
   resultados sem sentido, e um menu ou laço fica esperando uma entrada que não vem.
+- O README de cada lista aponta as entradas que os programas dela não tratam.
 - `make test` compara a saída para uma entrada por programa; não confere a aritmética de cada programa com
   outras entradas.

@@ -53,12 +53,13 @@ def git(repo, *args) -> str:
     return proc.stdout.decode("utf-8", "replace")
 
 
-def check_message(subject: str, body: str, errors: list, warnings: list, prefix: str = "", portuguese_is_error=False):
+def check_message(subject: str, body: str, errors: list, warnings: list, prefix: str = "", portuguese_is_error=False,
+                  max_length: int = 72):
     if not SUBJECT.match(subject):
         errors.append(f"{prefix}the subject does not follow Conventional Commits (type(scope): subject, "
                       f"lower case, no final period): {subject}")
-    elif len(subject) > 72:
-        warnings.append(f"{prefix}the subject has {len(subject)} characters (at most 72)")
+    elif len(subject) > max_length:
+        warnings.append(f"{prefix}the subject has {len(subject)} characters (at most {max_length})")
     if PORTUGUESE.search(subject.split(": ", 1)[-1]):
         (errors if portuguese_is_error else warnings).append(f"{prefix}the subject looks Portuguese: {subject}")
     if ATTRIBUTION.search(body):
@@ -157,7 +158,8 @@ def main() -> int:
                 errors.append(f"{short}: dated in the future ({c['ai']})")
             if abs(c["ct"] - c["at"]) > 14 * 86400:
                 warnings.append(f"{short}: author and committer dates more than 14 days apart")
-        check_message(c["subject"], c["body"], errors, warnings, prefix=f"{short}: ")
+        # New subjects keep to 72 characters; the coursework subjects stay as they are, up to 100.
+        check_message(c["subject"], c["body"], errors, warnings, prefix=f"{short}: ", max_length=100 if i <= split else 72)
 
     last_of_year = {}
     for c in commits[:split + 1]:

@@ -83,6 +83,16 @@ The tool versions are pinned in the container images, not here.
 - A commit that renames files changes nothing else. A commit that applies a formatter changes nothing else.
 - History is linear: no merge commits.
 
+## Documentation
+
+Every document starts from a template:
+
+| Document | Template |
+|---|---|
+| README of a work, in English and in Portuguese | [templates/work/README.md](../templates/work/README.md) and [templates/work/README.pt-BR.md](../templates/work/README.pt-BR.md) |
+| Concept note, one per topic, in `<area>/notes/` | [templates/concept-note.md](../templates/concept-note.md) |
+| References of an area, in `docs/references/<area>.md` | [templates/references.md](../templates/references.md) |
+
 ## Licences
 
 Code is under the MIT License (`LICENSE`) and text under CC BY 4.0 (`LICENSE-docs`). A folder that carries

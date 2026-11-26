@@ -1,4 +1,5 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "build/minimum_spanning_tree"
 clean = "make clean"

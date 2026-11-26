@@ -2,7 +2,7 @@
 #   make          build all
 #   make test     build all, then run every solution that has a recorded output (check-outputs.sh)
 #   make clean    remove build/
-CFLAGS ?= -std=gnu11 -Wall -Wextra
+CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic
 LDLIBS ?= -lm
 
 SOURCES := $(wildcard *.c)

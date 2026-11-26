@@ -13,6 +13,11 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | `vhdl` | VHDL, simulated by GHDL, with waveforms as VCD or GHW files | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | RISC-V assembly, run by RARS, with memory-access traces | [riscv/Containerfile](riscv/Containerfile) |
 | `mips` | MIPS assembly, run by MARS | [mips/Containerfile](mips/Containerfile) |
+| `go` | Go | [go/Containerfile](go/Containerfile) |
+| `rust` | Rust, with Cargo | [rust/Containerfile](rust/Containerfile) |
+| `haskell` | Haskell, with GHC and Cabal | [haskell/Containerfile](haskell/Containerfile) |
+| `node` | JavaScript and TypeScript on Node.js, with npm | [node/Containerfile](node/Containerfile) |
+| `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versions
 
@@ -28,6 +33,11 @@ so their versions are the ones below as long as the digest does not change.
 | `vhdl` | `debian:trixie-slim` (Debian 13.8) | `8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
 | `riscv`, `mips` | `eclipse-temurin:25.0.5.1_2-jre` (Ubuntu 26.04.1 LTS) | `4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa` |
 | `riscv` (build stage) | `eclipse-temurin:25.0.5.1_2-jdk` | `ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3` |
+| `go` | `golang:1.27.4-trixie` (Debian 13) | `430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee` |
+| `rust` | `rust:1.100.0-slim-trixie` (Debian 13) | `3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2` |
+| `haskell` | `haskell:9.14.1-slim-bookworm` (Debian 12) | `c81e5b148480cd1b72da75b948d49e513787b6f5f768de981a9ef81f82f55e17` |
+| `node` | `node:26.13.1-trixie-slim` (Debian 13) | `abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5` |
+| `r` | `r-base:4.6.2` (Debian testing) | `5e9d21c92dc45630f439aa9931212387d0852227bcfbd1615b10286c4552d12d` |
 
 | Image | Tool | Version |
 |---|---|---|
@@ -47,6 +57,12 @@ so their versions are the ones below as long as the digest does not change.
 | `riscv` | RARS | 1.6, SHA-256 `780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24` |
 | `riscv`, `mips` | OpenJDK runtime (Temurin) | 25.0.5.1+2 LTS |
 | `mips` | MARS | 4.5 (release v.4.5.1), SHA-256 `ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096` |
+| `go` | Go | 1.27.4 |
+| `rust` | rustc and Cargo | 1.100.0 |
+| `haskell` | GHC | 9.14.1 |
+| `haskell` | Cabal | 3.16.1.0 |
+| `node` | Node.js and npm | 26.13.1 and 11.20.0 |
+| `r` | R | 4.6.2 |
 
 The JUnit, RARS and MARS jars are downloaded when the image is built, and the build fails if a SHA-256
 differs from the one above. They come from Maven Central and from the GitHub releases of
@@ -70,8 +86,8 @@ containers/smoke-test.sh c-cpp java    # only these images
 
 The script builds each image and, in it, compiles and runs a hello-world for each tool, then works of the
 repository: a URI Online Judge solution in C, C++ and Pascal, the iterative Fibonacci in Python, the bank
-account in Java, the eight-bit adder and the Gray code converters in VHDL, and the Minesweeper in MIPS
-assembly with a recorded game. Outputs, waveforms and traces are compared with the files in
+account in Java, the eight-bit adder and the Gray code converters in VHDL, the Minesweeper in MIPS
+assembly with a recorded game, and a typecheck of the Haskell exercises. Outputs, waveforms and traces are compared with the files in
 `containers/<image>/smoke/expected/`. The repository is mounted read-only and the containers run without network.
 `CONTAINER_ENGINE=podman` selects Podman when both engines are installed. On Windows, run it from Git Bash.
 
@@ -138,6 +154,17 @@ These are the native tools; they were not tested on the three systems.
 RARS and MARS need a Java runtime. Their jars are the ones in the table of versions, from the release pages
 linked above.
 
+## Dependency caches
+
+The images `go`, `rust`, `haskell`, `node` and `r` keep what their package managers download in `/cache`
+(`GOMODCACHE`, `CARGO_HOME`, `CABAL_DIR`, the npm cache and `R_LIBS_USER` point there) and say so in the
+label `io.github.ruanpato.computer-science-studies.cache`. `./run` mounts a named volume,
+`computer-science-studies-cache-<image>`, on that folder, so that a second run does not download again.
+Downloading needs the network, which a work turns on with `network = true` in its `work.toml`.
+
+Cabal looks up the package index of Hackage even for a package that only needs `base`, so a Haskell work
+built with `cabal` needs `network = true`; `ghc` alone works without the network.
+
 ## The user inside the images
 
 The images run as a user named `dev`, whose user and group ids come from the build arguments `USER_UID`
@@ -153,12 +180,15 @@ not download another one (`UV_PYTHON_DOWNLOADS=never`).
 
 ## Removing the images
 
-Every image carries the label `io.github.ruanpato.computer-science-studies.toolchain`. To list and remove
-them:
+`./run --clean-images` removes the images of this repository and its dependency caches. By hand: every image
+carries the label `io.github.ruanpato.computer-science-studies.toolchain`, and every cache volume is named
+`computer-science-studies-cache-<image>`. To list and remove them:
 
 ```sh
 docker image ls --filter label=io.github.ruanpato.computer-science-studies.toolchain
 docker image rm $(docker image ls --quiet --filter label=io.github.ruanpato.computer-science-studies.toolchain)
+docker volume ls --filter name=computer-science-studies-cache-
+docker volume rm $(docker volume ls --quiet --filter name=computer-science-studies-cache-)
 ```
 
 The build cache is shared with other projects; `docker builder prune` clears all of it, not only the part

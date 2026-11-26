@@ -1,0 +1,100 @@
+[English](README.md) · **Português**
+
+# Bancos de dados
+
+SQL e PL/pgSQL de 2017 e 2018: o esquema de uma loja virtual, e funções e triggers que auditam as mudanças
+numa tabela e aumentam salários. Um arquivo em C de 2019 começa um simulador de SGBD. Os nomes de tabelas e
+colunas estão em português.
+
+| | |
+|---|---|
+| Área | Bancos de dados |
+| Linguagem e ferramentas | SQL e PL/pgSQL no PostgreSQL 17; C11 e GCC para o simulador |
+| Roda em | `c-cpp`, mais o serviço `postgres` |
+
+## Conteúdo
+
+| Pasta | Assunto | Arquivos |
+|---|---|---|
+| [schema](schema/) | DDL: tabelas, chaves primárias e chaves estrangeiras | 1 script |
+| [triggers/functions/atividade1](triggers/functions/atividade1/) | uma trigger de auditoria em PL/pgSQL | 2 scripts, 1 arquivo de texto |
+| [triggers/functions/dados](triggers/functions/dados/) | funções em PL/pgSQL e uma trigger que altera a linha nova | 4 scripts |
+| [triggers](triggers/) | anotações com os dois exercícios de triggers | 1 arquivo de texto |
+| [dbms-simulator](dbms-simulator/) | o começo de um simulador de SGBD | 1 arquivo em C |
+
+| Arquivo | O que faz |
+|---|---|
+| `schema/scriptCriacao.sql` | cria o banco `iMarket2017` e as tabelas `cliente`, `produto`, `endereco` e `pedido`; cada pedido aponta para um cliente, um produto e um endereço |
+| `atividade1/empregado.sql` | cria a tabela `empregado` com oito empregados de exemplo, e a tabela `auditoria` |
+| `atividade1/triggerFunc.sql` | cria a `auditoriaTrig()` e uma trigger que, antes de cada inserção, alteração ou remoção em `empregado`, grava uma linha em `auditoria` com o evento (1, 2 ou 3) e a data |
+| `dados/atualizaN.sql` | `atualizaN(id, percentual)` aumenta o salário de uma linha de `dados` por um percentual |
+| `dados/atualizasalario.plpgsql` | `atualiza10()` aumenta todos os salários de `dados` em 10% |
+| `dados/functionTrigger.sql` | `atualizaN10()`, uma função de trigger que soma 10% ao salário da linha nova |
+| `dados/triggerFunc.sql` | a trigger `impostoSalario`, que roda a `atualizaN10()` antes de cada inserção em `dados` |
+| `triggers/Triggers.txt` | o primeiro exercício de novo, e o segundo: tabelas de voos e de reservas, uma função `transacao()` que desconta os assentos de uma reserva, e o começo da sua trigger |
+| `atividade1/atividades.txt` | uma cópia de `triggers/Triggers.txt` |
+| `dbms-simulator/sgbd.c` | um `main` vazio; o simulador é feito num trabalho posterior |
+
+## Como rodar
+
+### Em um container
+
+Na raiz do repositório:
+
+```sh
+./run databases test       # carrega cada script num banco novo e confere os resultados
+./run --stop-services      # para o PostgreSQL no fim
+```
+
+No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos. Para experimentar os scripts à mão, com o
+serviço no ar:
+
+```sh
+docker compose --profile postgres exec postgres psql -U study study
+```
+
+### Na máquina
+
+Os scripts precisam de um servidor PostgreSQL (o 17 foi testado) e de um usuário que possa criar bancos; o
+simulador precisa de um compilador de C. Nesta pasta:
+
+| Sistema | Requisitos | Carregar e rodar |
+|---|---|---|
+| Linux | `postgresql`, `postgresql-client` e `gcc` do gerenciador de pacotes | veja abaixo |
+| macOS | PostgreSQL do Homebrew (`brew install postgresql@17`) e as Xcode Command Line Tools | veja abaixo |
+| Windows | WSL, com os requisitos do Linux | veja abaixo |
+
+```sh
+createdb store
+psql -v ON_ERROR_STOP=1 -d store -f schema/scriptCriacao.sql
+mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/sgbd dbms-simulator/sgbd.c && build/sgbd
+PGHOST=localhost PGUSER=<usuário> PGPASSWORD=<senha> PGDATABASE=postgres sh tests/run-tests.sh
+```
+
+Esses comandos foram conferidos dentro do container, com o `psql` e o PostgreSQL 17.12, e não numa instalação
+na máquina.
+
+## Testes
+
+O [tests/run-tests.sh](tests/run-tests.sh) cria um banco vazio para cada caso, carrega os scripts em ordem
+com `ON_ERROR_STOP`, roda algumas consultas e compara o que elas imprimem com `tests/<caso>.expected`:
+
+- `schema`: as quatro tabelas e as três chaves estrangeiras de `pedido`;
+- `auditoria`: insere, altera e remove um empregado e lê as três linhas que a trigger gravou;
+- `dados`: roda `atualiza10()` e `atualizaN(2, 50)` em três linhas, insere uma quarta pela trigger e lê os
+  salários.
+
+Depois ele roda o simulador. Uma falha mostra qual script não carregou, com o erro do PostgreSQL, ou a
+diferença em relação à saída esperada.
+
+## Limitações
+
+- As funções em `dados` usam uma tabela chamada `dados` que não está no repositório. O teste cria a menor
+  tabela com que elas funcionam, com um `id` e um `salary`, em [tests/dados-table.sql](tests/dados-table.sql).
+- A trigger de auditoria grava o nome do empregado na coluna `usuario`, e não o usuário do banco.
+- O `CREATE DATABASE iMarket2017` cria o banco, mas o `psql` continua conectado ao banco atual, então as
+  tabelas são criadas nele.
+- O segundo exercício de `triggers/Triggers.txt` não carrega: as anotações usam comentários `//`, a trigger
+  não está terminada e a `transacao()` confere os assentos do primeiro voo que a tabela devolver, e não do
+  voo da reserva.
+- O `sgbd.c` ainda não faz nada.

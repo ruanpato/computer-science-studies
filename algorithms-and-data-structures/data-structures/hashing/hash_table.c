@@ -25,7 +25,7 @@ void start(bucket_t *table[]);
 void push(bucket_t *table[]);
 
 int main() {
-    int i, n, op = -1;
+    int i, op = -1;
     bucket_t *table[MAX];
     start(table);
 
@@ -76,7 +76,6 @@ void search(bucket_t *table[]) {
     printf("Type the value of the element to search for\n->");
     scanf("%d", &n);
     i = n % MAX;
-    node_t *aux = table[i]->first;
     for (node_t *aux = table[i]->first; aux != NULL; aux = aux->next) {
         if (aux->value == i) {
             printf("The value is in %d\n", i);

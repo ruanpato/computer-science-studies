@@ -167,6 +167,43 @@ novo. Baixar precisa de rede, que um trabalho liga com `network = true` no seu `
 O Cabal consulta o índice de pacotes do Hackage mesmo para um pacote que só depende de `base`, então um
 trabalho em Haskell compilado com `cabal` precisa de `network = true`; o `ghc` sozinho funciona sem rede.
 
+## Serviços
+
+Alguns trabalhos precisam de um banco de dados, de um broker de mensagens ou de um servidor web. O
+[`compose.yaml`](../compose.yaml) declara esses serviços, um perfil para cada, e o trabalho lista os que usa
+no seu `work.toml` (`services = ["postgres"]`). Antes de rodar o trabalho, o `./run` sobe esses perfis,
+espera as verificações de saúde e roda o trabalho na rede deles, onde ele chega a cada serviço pelo nome.
+Essa rede não tem acesso à internet, então um trabalho não pode pedir serviços e `network = true` ao mesmo
+tempo.
+
+| Perfil | Nomes na rede | Imagem | Versão | Porta dentro da rede |
+|---|---|---|---|---|
+| `postgres` | `postgres` | `timescale/timescaledb:latest-pg17`, `sha256:2f5e6969faa5cd7f4b075d65f124e30dc50d456b7b807e5c1acd9d51ba7df51c` | PostgreSQL 17.12 com TimescaleDB 2.32.1 | 5432 |
+| `neo4j` | `neo4j` | `neo4j:2026.10.2-community`, `sha256:eedb3acecd599df040cc3eef195f7b2bc723876b12dbef87de470989a3104bf0` | Neo4j 2026.10.2 Community | 7687 (Bolt), 7474 (HTTP) |
+| `mqtt` | `mqtt` | `eclipse-mosquitto:2`, `sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4` | Mosquitto 2.1.4 | 1883 |
+| `web` | `web`, `web-db` | [web/Containerfile](web/Containerfile), a partir de `php:apache`, `sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff`; `mariadb:12.3.3`, `sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3` | PHP 8.6.0 com `mysqli` e `pdo_mysql`, Apache 2.4.71; MariaDB 12.3.3 | 80; 3306 |
+
+- As credenciais estão no `compose.yaml`: usuário `study`, senha `study-local-only` e banco `study` (no
+  Neo4j, usuário `neo4j`). Elas são locais e descartáveis, para serviços que só rodam nesta máquina, e não
+  devem ser reaproveitadas em nenhum outro lugar.
+- O perfil `web` serve o repositório, montado só para leitura, em <http://127.0.0.1:8080/>, e só nesta
+  máquina. O PHP lê a configuração do banco de `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. O `./run`
+  reconstrói a imagem quando `containers/web/` muda.
+- O broker aceita clientes sem senha (`containers/mqtt/mosquitto.conf`), o que só é aceitável porque ele não
+  é publicado fora da rede dos serviços.
+- Os dados ficam em volumes nomeados (`computer-science-studies_postgres-data` e parecidos) entre uma
+  execução e outra.
+
+```sh
+./run --stop-services     # para os serviços, mantendo os dados
+./run --reset-services    # para os serviços e apaga os dados
+docker compose --profile postgres up --detach --wait    # sobe um perfil à mão
+docker compose --profile postgres exec postgres psql -U study study
+```
+
+Os serviços foram testados com o Docker Compose. O Podman precisa do `podman compose` com um provedor de
+compose instalado, e não foi testado com este arquivo.
+
 ## O usuário dentro das imagens
 
 As imagens rodam com um usuário chamado `dev`, cujos ids de usuário e de grupo vêm dos argumentos de

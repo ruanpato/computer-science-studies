@@ -45,7 +45,7 @@ run = "build/cache-sim --policy lru"     # optional; ./run <folder> run appends 
 demo = "sh demo.sh"                      # required when the work has an interface
 clean = "rm -rf build"                   # optional
 network = true                           # optional; containers have no network by default
-services = ["postgres"]                  # optional; services are not started yet
+services = ["postgres"]                  # optional; profiles of compose.yaml
 ```
 
 - The file uses a small part of TOML: one `key = value` per line; strings in double quotes, with the escapes
@@ -57,7 +57,10 @@ services = ["postgres"]                  # optional; services are not started ye
 - A container receives no variable from the host other than the command, `NO_COLOR` when colours are off and
   `TERM` for interactive sessions.
 - `toolchain = "host"` runs the commands on the host with `sh`. Only the image tests in `containers/` use it.
-- A work that lists `services` is refused until the services can be started.
+- `services` names profiles of `compose.yaml` (`postgres`, `neo4j`, `mqtt`, `web`). `./run` starts them
+  before the command and runs the work in their network, which has no internet access; a work cannot ask
+  for both `services` and `network = true`. The profiles, host names and credentials are in
+  [containers/README.md](../containers/README.md#services).
 
 ## Text files
 

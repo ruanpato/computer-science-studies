@@ -17,7 +17,7 @@ int binary_search(int *v, int val, int fir, int las);
 void insert_sorted(int *v, int las);
 
 int main() {
-    int *v, siz = 10, op = -1, val, fir = 0, las;
+    int *v, siz = 10, op = -1, val, fir = 0, las, pos;
     v = (int *)calloc(siz, sizeof(int)); // Allocate a vector
 
     for (las = 0; las < siz; las++) {
@@ -32,7 +32,11 @@ int main() {
         if (op == 1) {
             printf("Type a value to search your position.\n");
             scanf("%d", &val);
-            printf("The value %d is element %d of the vector.\n", val, binary_search(v, val, fir, las) + 1);
+            pos = binary_search(v, val, fir, las - 1);
+            if (pos == -1)
+                printf("The value %d is not in the vector.\n", val);
+            else
+                printf("The value %d is element %d of the vector.\n", val, pos + 1);
         } else if (op == 2)
             display(v, siz);
         else if (op == 0)
@@ -54,6 +58,8 @@ void display(int *v, int siz) {
 
 int binary_search(int *v, int val, int fir, int las) {
     int mid = (fir + las) / 2;
+    if (fir > las)
+        return -1; // Element not found
     if (val < *(v + mid))
         return binary_search(v, val, fir, mid - 1); // The element may be on the left
     else if (val > *(v + mid))

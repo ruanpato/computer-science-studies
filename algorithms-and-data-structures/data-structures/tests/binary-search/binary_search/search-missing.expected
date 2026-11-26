@@ -1,0 +1,28 @@
+Type a value to vector(remains 10)
+Type a value to vector(remains 9)
+Type a value to vector(remains 8)
+Type a value to vector(remains 7)
+Type a value to vector(remains 6)
+Type a value to vector(remains 5)
+Type a value to vector(remains 4)
+Type a value to vector(remains 3)
+Type a value to vector(remains 2)
+Type a value to vector(remains 1)
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Type a value to search your position.
+The value 42 is not in the vector.
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Type a value to search your position.
+The value 0 is not in the vector.
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Type a value to search your position.
+The value 10 is element 10 of the vector.
+1) Search the position of a value.
+2) Show all values.
+0) Exit.

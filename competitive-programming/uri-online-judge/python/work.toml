@@ -1,0 +1,2 @@
+toolchain = "python"
+test = "sh check-outputs.sh"

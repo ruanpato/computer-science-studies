@@ -1,7 +1,6 @@
 avl-tree/avl_tree
 binary-search/binary_search
 binary-search-tree/binary_search_tree
-circular-linked-list/circular_list
 domino-game/domino
 doubly-linked-list/doubly_linked_list
 hashing/hash_table

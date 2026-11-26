@@ -41,6 +41,7 @@ int main() {
             printf("Invalid option!!!\n");
     } while (op != 0);
 
+    free(v);
     return 0;
 }
 

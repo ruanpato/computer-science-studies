@@ -49,8 +49,14 @@ int main() {
         }
 
     } while (op != 0);
-    for (i = 0; i < MAX; i++)
+    for (i = 0; i < MAX; i++) {
+        while (table[i]->first != NULL) {
+            node_t *next = table[i]->first->next;
+            free(table[i]->first);
+            table[i]->first = next;
+        }
         free(table[i]);
+    }
 
     return 0;
 }
@@ -87,8 +93,10 @@ void search(bucket_t *table[]) {
 
 void start(bucket_t *table[]) {
     int i;
-    for (i = 0; i != MAX; i++)
+    for (i = 0; i != MAX; i++) {
         table[i] = (bucket_t *)malloc(sizeof(bucket_t));
+        table[i]->first = NULL;
+    }
 }
 
 void push(bucket_t *table[]) {

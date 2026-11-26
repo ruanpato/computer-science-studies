@@ -56,10 +56,11 @@ int digits(int number) {
 char letter_grade(double mark) {
     if (mark >= 0.0 && mark < 5)
         return 'D';
-    if (mark >= 5.0 && mark <= 6.9)
+    if (mark >= 5.0 && mark < 7.0)
         return 'C';
-    if (mark >= 7.0 && mark <= 8.9)
+    if (mark >= 7.0 && mark < 9.0)
         return 'B';
     if (mark >= 9.0 && mark <= 10)
         return 'A';
+    return '?';
 }

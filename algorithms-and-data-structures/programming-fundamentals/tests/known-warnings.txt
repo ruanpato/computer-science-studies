@@ -1,2 +1,1 @@
-list-00/letter_grades.c
 c-exercises/arrays/maximum_segment_sum.cpp

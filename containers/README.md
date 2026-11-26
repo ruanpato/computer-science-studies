@@ -199,8 +199,9 @@ docker compose --profile postgres up --detach --wait    # start one profile by h
 docker compose --profile postgres exec postgres psql -U study study
 ```
 
-The services were tested with Docker Compose. Podman needs `podman compose` with a compose provider
-installed, and it has not been tested with this file.
+The services were tested with Docker Desktop 29.9.3 and with Podman 5.8.10, rootless, on Windows; in both
+cases Docker Compose 5.7.1 ran the file, called by `podman compose` in the second. `podman-compose` was not
+tried.
 
 ## The user inside the images
 

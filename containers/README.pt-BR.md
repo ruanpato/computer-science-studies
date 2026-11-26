@@ -202,8 +202,9 @@ docker compose --profile postgres up --detach --wait    # sobe um perfil à mão
 docker compose --profile postgres exec postgres psql -U study study
 ```
 
-Os serviços foram testados com o Docker Compose. O Podman precisa do `podman compose` com um provedor de
-compose instalado, e não foi testado com este arquivo.
+Os serviços foram testados com o Docker Desktop 29.9.3 e com o Podman 5.8.10, sem root, no Windows; nos dois
+casos o Docker Compose 5.7.1 rodou o arquivo, chamado pelo `podman compose` no segundo. O `podman-compose` não
+foi experimentado.
 
 ## O usuário dentro das imagens
 

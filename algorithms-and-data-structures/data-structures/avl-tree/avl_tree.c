@@ -41,7 +41,9 @@ int main() {
             printf("\nType the number of elements: ");
             scanf("%d", &n);
             printf("\nType the elements of the tree: ");
-            root = NULL;
+            while (root != NULL) {
+                root = remove_value(root, root->info);
+            }
             for (i = 0; i < n; i++) {
                 scanf("%d", &x);
                 root = insert(root, x);
@@ -74,6 +76,10 @@ int main() {
             break;
         }
     } while (op != 5);
+
+    while (root != NULL) {
+        root = remove_value(root, root->info);
+    }
 
     return 0;
 }

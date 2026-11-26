@@ -1,0 +1,46 @@
+
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Type the number of elements: 
+Type the elements of the tree: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Pre order sequence: 2(BF=0)1(BF=0)3(BF=0)
+
+In order sequence: 1(BF=0)2(BF=0)3(BF=0)
+
+Post order sequence: 1(BF=0)3(BF=0)2(BF=0)
+
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 

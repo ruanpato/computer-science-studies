@@ -1,3 +1,2 @@
-avl-tree/avl_tree
 domino-game/domino
 sorting/product_sorting

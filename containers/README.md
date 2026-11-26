@@ -62,9 +62,11 @@ differs from the one above. They come from Maven Central and from the GitHub rel
 ## Building and testing the images
 
 ```sh
-containers/smoke-test.sh               # build every image and test it
+./run containers test                  # build every image and test it
 containers/smoke-test.sh c-cpp java    # only these images
 ```
+
+`./run` builds an image the first time a work needs it, and again when the files of its folder change.
 
 The script builds each image and, in it, compiles and runs a hello-world for each tool, then works of the
 repository: a URI Online Judge solution in C, C++ and Pascal, the iterative Fibonacci in Python, the bank

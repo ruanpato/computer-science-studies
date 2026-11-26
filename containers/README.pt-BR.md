@@ -62,9 +62,12 @@ SHA-256 for diferente do de cima. Eles vêm do Maven Central e das versões publ
 ## Construir e testar as imagens
 
 ```sh
-containers/smoke-test.sh               # constrói e testa todas as imagens
+./run containers test                  # constrói e testa todas as imagens
 containers/smoke-test.sh c-cpp java    # só estas imagens
 ```
+
+O `./run` constrói uma imagem na primeira vez que um trabalho precisa dela, e de novo quando os arquivos da
+pasta dela mudam.
 
 O script constrói cada imagem e, dentro dela, compila e roda um "olá, mundo" para cada ferramenta e depois
 trabalhos do repositório: uma solução do URI Online Judge em C, C++ e Pascal, o Fibonacci iterativo em

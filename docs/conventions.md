@@ -31,6 +31,34 @@ file says what the result looks like.
 - File names work on Linux, macOS and Windows: no two names that differ only in case, and none of the
   characters `<>:"/\|?*`.
 
+## The work manifest
+
+Every work has a `work.toml` at its root. `./run` (and `.\run.ps1` on Windows PowerShell) reads it to build,
+test and run the work in the image of its toolchain.
+
+```toml
+# A comment.
+toolchain = "c-cpp"                      # an image of containers/, or "host"
+build = "mkdir -p build && make"         # optional
+test = "make test"                       # required
+run = "build/cache-sim --policy lru"     # optional; ./run <folder> run appends its own arguments
+demo = "sh demo.sh"                      # required when the work has an interface
+clean = "rm -rf build"                   # optional
+network = true                           # optional; containers have no network by default
+services = ["postgres"]                  # optional; services are not started yet
+```
+
+- The file uses a small part of TOML: one `key = value` per line; strings in double quotes, with the escapes
+  `\"`, `\\`, `\n` and `\t`; arrays of strings on one line; `true` and `false`; comments after `#`.
+- Each command runs with `sh` in the folder of the work, in a new container of the toolchain image, with the
+  repository mounted at `/work`. What the build writes goes in `build/` inside the work, which Git ignores,
+  so that the next command finds it.
+- `test` runs `build` first. `run` and `demo` also run `build` first, without showing its output.
+- A container receives no variable from the host other than the command, `NO_COLOR` when colours are off and
+  `TERM` for interactive sessions.
+- `toolchain = "host"` runs the commands on the host with `sh`. Only the image tests in `containers/` use it.
+- A work that lists `services` is refused until the services can be started.
+
 ## Text files
 
 - UTF-8, with LF line endings (`.gitattributes`). A few coursework files are stored with CRLF and listed in

@@ -48,10 +48,13 @@ Every work runs in a container, with Docker or Podman, through one command at th
 ```sh
 ./run <folder> test     # build the work and run its tests
 ./run <folder> run      # run the program
+./run <folder> demo     # play a scripted session, without input
 ./run --list            # every work and its toolchain
+./run --all test        # test every work and print a summary
 ```
 
-On Windows PowerShell, use `.\run.ps1` with the same arguments.
+On Windows PowerShell, use `.\run.ps1` with the same arguments. `./run --help` lists every command, and
+[docs/conventions.md](docs/conventions.md) describes the `work.toml` file of a work.
 
 ## Tags
 

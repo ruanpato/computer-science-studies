@@ -49,10 +49,13 @@ Todo trabalho roda em container, com Docker ou Podman, por um único comando na 
 ```sh
 ./run <pasta> test      # compila o trabalho e roda os testes
 ./run <pasta> run       # roda o programa
+./run <pasta> demo      # roda uma sessão roteirizada, sem entrada
 ./run --list            # todos os trabalhos e a toolchain de cada um
+./run --all test        # testa todos os trabalhos e mostra um resumo
 ```
 
-No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos.
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. `./run --help` lista todos os comandos, e
+[docs/conventions.md](docs/conventions.md) descreve o arquivo `work.toml` de um trabalho.
 
 ## Tags
 

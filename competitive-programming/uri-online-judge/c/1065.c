@@ -3,7 +3,7 @@
 /*Ruan Pato --- URI Online Judge exercises(www.urionlinejudge.com)
   1065 - Even Betweeen five Numbers --- 11/04/2016 --- 14:17*/
 int main(void) {
-    int i, counter, count = 5;
+    int i, counter = 0, count = 5;
     while (count--) {
         scanf("%d", &i);
         if (i % 2 == 0)

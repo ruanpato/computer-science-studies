@@ -99,8 +99,7 @@ void clear_screen() {
 void pop(list_t *list) {
     int code;
     clear_screen();
-    node_t *to_remove = (node_t *)malloc(sizeof(node_t));
-    node_t *next;
+    node_t *to_remove, *next;
     if (list->item_count == 0) {
         printf("Empty list!\n");
     } else {

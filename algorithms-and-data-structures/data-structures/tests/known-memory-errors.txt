@@ -2,5 +2,4 @@ avl-tree/avl_tree
 binary-search-tree/binary_search_tree
 domino-game/domino
 doubly-linked-list/doubly_linked_list
-singly-linked-list/product_list
 sorting/product_sorting

@@ -66,6 +66,9 @@ int main() {
         }
 
     } while (option != 0);
+    while (list != NULL) {
+        list = pop(list, list->product.code, &found);
+    }
     return 0;
 }
 

@@ -116,6 +116,7 @@ node_t *pop(node_t *list, int n, bool *found) {
     int count = 0;
     node_t *aux = list, *previous;
     previous = NULL;
+    *found = false;
     for (; aux != NULL; aux = aux->next) {
         if (aux->product.code == n && previous != NULL) {
             previous->next = aux->next;

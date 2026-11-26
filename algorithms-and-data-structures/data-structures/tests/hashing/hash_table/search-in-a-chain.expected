@@ -1,0 +1,56 @@
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
+->
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
+->3
+
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to search for
+->The value is in 3
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to search for
+->
+
+
+The value given is not in this data set
+
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to search for
+->
+
+
+The value given is not in this data set
+
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Exiting...

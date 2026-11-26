@@ -77,7 +77,7 @@ void search(bucket_t *table[]) {
     scanf("%d", &n);
     i = n % MAX;
     for (node_t *aux = table[i]->first; aux != NULL; aux = aux->next) {
-        if (aux->value == i) {
+        if (aux->value == n) {
             printf("The value is in %d\n", i);
             return;
         }

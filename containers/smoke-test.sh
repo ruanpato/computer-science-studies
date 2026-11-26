@@ -47,24 +47,39 @@ check_c_cpp() {
 set -e
 cd /tmp
 cp /work/containers/c-cpp/smoke/* .
-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror hello.c -o hello_c && ./hello_c
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror hello.cpp -o hello_cpp && ./hello_cpp
-gcc -std=c11 -Wall -Wextra -Werror -pthread hello_threads.c -o hello_threads && ./hello_threads
-gcc -std=c11 -Wall -Wextra -Werror -fopenmp hello_openmp.c -o hello_openmp && OMP_NUM_THREADS=2 ./hello_openmp
-mpicc hello_mpi.c -o hello_mpi && mpirun --oversubscribe -n 2 ./hello_mpi | sort
-gcc -std=c11 -Wall -Wextra -Werror hello_ncurses.c -o hello_ncurses -lncurses && ./hello_ncurses
-fpc -v0 hello.pas >/dev/null && ./hello
-gfortran -Wall -Werror hello.f90 -o hello_fortran && ./hello_fortran
-valgrind --quiet --error-exitcode=1 ./hello_c >/dev/null && echo "valgrind: no errors"
-gdb --batch --quiet -ex run ./hello_c 2>&1 | grep -q "hello from C" && echo "gdb: ran the program"
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror hello.c -o hello_c
+./hello_c
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror hello.cpp -o hello_cpp
+./hello_cpp
+gcc -std=c11 -Wall -Wextra -Werror -pthread hello_threads.c -o hello_threads
+./hello_threads
+gcc -std=c11 -Wall -Wextra -Werror -fopenmp hello_openmp.c -o hello_openmp
+OMP_NUM_THREADS=2 ./hello_openmp
+mpicc hello_mpi.c -o hello_mpi
+mpirun --oversubscribe -n 2 ./hello_mpi > mpi.out
+sort mpi.out
+gcc -std=c11 -Wall -Wextra -Werror hello_ncurses.c -o hello_ncurses -lncurses
+./hello_ncurses
+fpc -v0 hello.pas >/dev/null
+./hello
+gfortran -Wall -Werror hello.f90 -o hello_fortran
+./hello_fortran
+valgrind --quiet --error-exitcode=1 ./hello_c >/dev/null
+echo "valgrind: no errors"
+gdb --batch --quiet -ex run ./hello_c > gdb.out 2>&1
+grep -q "hello from C" gdb.out
+echo "gdb: ran the program"
 echo "-- coursework: URI 1024 in C"
 cp /work/competitive-programming/uri-online-judge/c/1024.c /work/competitive-programming/uri-online-judge/c/in/1024in0 .
-gcc 1024.c -o uri1024 && ./uri1024 < 1024in0
+gcc 1024.c -o uri1024
+./uri1024 < 1024in0
 echo "-- coursework: URI 1001 in C++ and in Pascal"
 cp /work/competitive-programming/uri-online-judge/cpp/1001.cpp uri1001.cpp
 cp /work/competitive-programming/uri-online-judge/pascal/1001.pas uri1001.pas
-g++ uri1001.cpp -o uri1001_cpp && printf "10\n9\n" | ./uri1001_cpp
-fpc -v0 uri1001.pas >/dev/null && printf "10\n9\n" | ./uri1001
+g++ uri1001.cpp -o uri1001_cpp
+printf "10\n9\n" | ./uri1001_cpp
+fpc -v0 uri1001.pas >/dev/null
+printf "10\n9\n" | ./uri1001
 '
 }
 
@@ -73,7 +88,8 @@ check_python() {
 set -e
 python /work/containers/python/smoke/hello.py
 uv --version
-uv venv --quiet /tmp/venv && /tmp/venv/bin/python -c "print(\"uv venv: ok\")"
+uv venv --quiet /tmp/venv
+/tmp/venv/bin/python -c "print(\"uv venv: ok\")"
 echo "-- coursework: iterative Fibonacci"
 printf "10\n" | python /work/self-study/algorithms-basics/py_implementations/algorithm/fibonacci_iterativo.py
 echo

@@ -219,7 +219,7 @@ int height(node_t *node) {
 }
 
 node_t *rotate_right(node_t *node) {
-    node_t *aux0 = node->left, *aux1 = node->right;
+    node_t *aux0 = node->left, *aux1 = aux0->right;
 
     aux0->right = node;
     node->left = aux1;
@@ -231,7 +231,7 @@ node_t *rotate_right(node_t *node) {
 }
 
 node_t *rotate_left(node_t *node) {
-    node_t *aux2 = node->right, *aux3 = node->left;
+    node_t *aux2 = node->right, *aux3 = aux2->left;
 
     aux2->left = node;
     node->right = aux3;

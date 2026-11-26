@@ -1,0 +1,70 @@
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Digite o valor do elemento que deseja inserir
+->
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Digite o valor do elemento que deseja inserir
+->
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Chave [0] não possui elementos
+Chave [1] não possui elementos
+Chave [2] não possui elementos
+Chave [3] = 3
+
+Chave [4] não possui elementos
+Chave [5] = 5
+
+Chave [6] não possui elementos
+Chave [7] não possui elementos
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Digite o valor do elemento que deseja buscar
+->O valor está em 3
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Digite o valor do elemento que deseja buscar
+->
+
+
+O valor informado não existe neste conjunto de dados
+
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->
+
+
+Opção inválida!
+
+
+MENU:
+(1) Inserir um elemento
+(2) Procurar um elemento
+(3) Mostrar todos elementos
+(0) Sair
+->Saindo...

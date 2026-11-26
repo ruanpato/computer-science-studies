@@ -1,0 +1,16 @@
+Type the length of vector: Type the name of student:
+->Type the address of student:
+->Type the id of student:
+->Type the name of student:
+->Type the address of student:
+->Type the id of student:
+->|Position [0].
+Adrress(pointer) [0xADDRESS].
+|->Name: Ada Crosby
+|->Student address: Fictional Street, 1
+|-> Student id: 7
+|Position [1].
+Adrress(pointer) [0xADDRESS].
+|->Name: Grace Bytes
+|->Student address: Null Pointer Avenue, 404
+|-> Student id: 42

@@ -1,0 +1,120 @@
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+
+Lista vazia.
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Digite o código do produto: 
+Digite o nome do produto:
+Digite o preço do produto:
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Digite o código do produto: 
+Digite o nome do produto:
+Digite o preço do produto:
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Digite o código do produto: 
+Já existe um produto com este código!
+Digite o código do produto: 
+Digite o nome do produto:
+Digite o preço do produto:
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+PRODUTOS:
+-------------------------------------------------
+Produto 1
+Código: 1
+Nome: Rubber duck.
+Preço: R$ 4.
+-------------------------------------------------
+Produto 2
+Código: 2
+Nome: Coffee.
+Preço: R$ 10.
+-------------------------------------------------
+Produto 3
+Código: 3
+Nome: Tea.
+Preço: R$ 2.
+-------------------------------------------------
+
+
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Digite o código do produto que deseja remover da lista: 
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+PRODUTOS:
+-------------------------------------------------
+Produto 1
+Código: 1
+Nome: Rubber duck.
+Preço: R$ 4.
+-------------------------------------------------
+Produto 2
+Código: 3
+Nome: Tea.
+Preço: R$ 2.
+-------------------------------------------------
+
+
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Digite o código do produto que deseja remover da lista: 
+Código de produto não cadastrado.
+Digite o código do produto que deseja remover da lista: 
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+PRODUTOS:
+-------------------------------------------------
+Produto 1
+Código: 3
+Nome: Tea.
+Preço: R$ 2.
+-------------------------------------------------
+
+
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+
+
+
+Opção inválida
+
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos elementos da lista.
+(0) Para finalizar o programa
+Programa encerrado.

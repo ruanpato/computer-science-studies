@@ -1,0 +1,16 @@
+--->Digite o 1º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 2º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 3º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 4º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 5º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 6º valor de v1(0 caso queira parar de digitar valores para v1).
+->--->Digite o 1º valor de v2(0 caso queira parar de digitar valores para v2).
+->--->Digite o 2º valor de v2(0 caso queira parar de digitar valores para v2).
+->--->Digite o 3º valor de v2(0 caso queira parar de digitar valores para v2).
+->v3[0] = 1
+v3[1] = 2
+v3[2] = 3
+v3[3] = 4
+v3[4] = 5
+v3[5] = 3
+v3[6] = 9

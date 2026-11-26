@@ -1,0 +1,110 @@
+-Quantos produtos essa pilha terá:
+->OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->-Digite o código do produto:
+->-Digite o nome do produto(50 caracteres no máximo):
+->-Digite o preço do produto:
+->
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->-Digite o código do produto:
+->-Digite o nome do produto(50 caracteres no máximo):
+->-Digite o preço do produto:
+->
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Não é possível adicionar, pois a pilha está cheia.
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-------------(Topo)-------------
+-Produto 1:
+-Código: 20
+-Nome: Infinite coffee
+-Preço: 9.99
+--------------------------------
+-Produto 0:
+-Código: 10
+-Nome: Rubber duck
+-Preço: 3.50
+-------------(base)-------------
+
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Elemento do topo removido.
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-------------(Topo)-------------
+-Produto 0:
+-Código: 10
+-Nome: Rubber duck
+-Preço: 3.50
+-------------(base)-------------
+
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Elemento do topo removido.
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Não é possível remover, pois pilha está vazia.
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Opção Inválida.
+
+OPÇÕES DO MENU
+(1) Para inserir um produto na pilha.
+(2) Para excluir um elemento da pilha.
+(3) Para listar todos os campos dos elementos da pilha.
+(0) Para finalizar o programa
+->
+
+-Saindo...
+

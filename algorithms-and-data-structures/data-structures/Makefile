@@ -1,6 +1,6 @@
 # Builds every data structures program into build/, with warnings on.
 #   make          build all
-#   make test     build all, then run each program once with a small input (run-each.sh)
+#   make test     build all, then run each program on its inputs in tests/ and compare (run-tests.sh)
 #   make clean    remove build/
 CFLAGS ?= -std=gnu11 -Wall -Wextra
 LDLIBS ?= -lm
@@ -10,7 +10,7 @@ SINGLE := $(wildcard ArvoreAVL-EDII-Trabalho.c binary-search/*.c binary-search-t
             sorting/*.c stack/*.c)
 PROGRAMS := $(patsubst %.c,build/%,$(SINGLE)) build/domino-game/domino
 
-all: $(PROGRAMS)
+all: $(PROGRAMS) build/tests/fixed-time.so
 
 build/%: %.c
 	@mkdir -p $(dir $@)
@@ -20,8 +20,12 @@ build/domino-game/domino: domino-game/main.c domino-game/domino.c domino-game/li
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -o $@ domino-game/main.c domino-game/domino.c domino-game/lista.c $(LDLIBS)
 
+build/tests/fixed-time.so: tests/fixed-time.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -shared -fPIC -o $@ $<
+
 test: all
-	sh run-each.sh
+	sh run-tests.sh
 
 clean:
 	rm -rf build

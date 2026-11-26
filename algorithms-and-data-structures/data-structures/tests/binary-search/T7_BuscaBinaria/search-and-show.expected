@@ -1,0 +1,40 @@
+Type a value to vector(remains 10)
+Type a value to vector(remains 9)
+Type a value to vector(remains 8)
+Type a value to vector(remains 7)
+Type a value to vector(remains 6)
+Type a value to vector(remains 5)
+Type a value to vector(remains 4)
+Type a value to vector(remains 3)
+Type a value to vector(remains 2)
+Type a value to vector(remains 1)
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Type a value to search your position.
+The value 7 is the 7º element of vector.
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Type a value to search your position.
+The value 1 is the 1º element of vector.
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+|1º = 1|
+|2º = 2|
+|3º = 3|
+|4º = 4|
+|5º = 5|
+|6º = 6|
+|7º = 7|
+|8º = 8|
+|9º = 9|
+|10º = 10|
+1) Search the position of a value.
+2) Show all values.
+0) Exit.
+Invalid option!!!
+1) Search the position of a value.
+2) Show all values.
+0) Exit.

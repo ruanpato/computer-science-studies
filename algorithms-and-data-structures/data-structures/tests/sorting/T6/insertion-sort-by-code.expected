@@ -1,0 +1,139 @@
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite o código do produto: 
+-> Digite o nome do produto: 
+-> Digite o preço do produto: 
+-> OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite o código do produto: 
+-> Digite o nome do produto: 
+-> Digite o preço do produto: 
+-> OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite o código do produto: 
+-> Digite o nome do produto: 
+-> Digite o preço do produto: 
+-> OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.
+-> Produtos: 
+---------------------------------------------------
+Código: 30
+Nome: Tea
+Preço: R$ 2.50
+---------------------------------------------------
+Código: 10
+Nome: Rubber duck
+Preço: R$ 3.50
+---------------------------------------------------
+Código: 20
+Nome: Coffee
+Preço: R$ 9.99
+---------------------------------------------------
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Para ordenar por código digite 0 para ordenar pelo preço 1.
+-> Ordenado por código via Insertion Sort.
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.
+-> Produtos: 
+---------------------------------------------------
+Código: 30
+Nome: Tea
+Preço: R$ 2.50
+---------------------------------------------------
+Código: 20
+Nome: Coffee
+Preço: R$ 9.99
+---------------------------------------------------
+Código: 10
+Nome: Rubber duck
+Preço: R$ 3.50
+---------------------------------------------------
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Deseja busca por código 0 ou por preço 1
+-> Digite o código
+-> Produto encontrado:
+Nome: Rubber duck
+Preço: 4
+Código: 10
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Programa encerrado.

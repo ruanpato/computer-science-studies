@@ -1,0 +1,156 @@
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite a quantidade de números pra gerar aleatóriamente(caso queira 100 digite um valor <= 0)
+-> OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.
+-> Produtos: 
+---------------------------------------------------
+Código: 403
+Nome: Nº1 gerado "aleatoriamente".
+Preço: R$ 621.76
+---------------------------------------------------
+Código: 210
+Nome: Nº2 gerado "aleatoriamente".
+Preço: R$ 806.39
+---------------------------------------------------
+Código: 329
+Nome: Nº3 gerado "aleatoriamente".
+Preço: R$ 300.40
+---------------------------------------------------
+Código: 889
+Nome: Nº4 gerado "aleatoriamente".
+Preço: R$ 469.06
+---------------------------------------------------
+Código: 625
+Nome: Nº5 gerado "aleatoriamente".
+Preço: R$ 242.52
+---------------------------------------------------
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Para ordenar por código digite 0 para ordenar pelo preço 1.
+-> Ordenado por código via Insertion Sort.
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.
+-> Produtos: 
+---------------------------------------------------
+Código: 210
+Nome: Nº2 gerado "aleatoriamente".
+Preço: R$ 806.39
+---------------------------------------------------
+Código: 329
+Nome: Nº3 gerado "aleatoriamente".
+Preço: R$ 300.40
+---------------------------------------------------
+Código: 403
+Nome: Nº1 gerado "aleatoriamente".
+Preço: R$ 621.76
+---------------------------------------------------
+Código: 625
+Nome: Nº5 gerado "aleatoriamente".
+Preço: R$ 242.52
+---------------------------------------------------
+Código: 889
+Nome: Nº4 gerado "aleatoriamente".
+Preço: R$ 469.06
+---------------------------------------------------
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Para ordenar por código digite 0 para ordenar pelo preço 1
+-> Ordenado por código via Selection Sort
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.
+-> Produtos: 
+---------------------------------------------------
+Código: 889
+Nome: Nº4 gerado "aleatoriamente".
+Preço: R$ 469.06
+---------------------------------------------------
+Código: 625
+Nome: Nº5 gerado "aleatoriamente".
+Preço: R$ 242.52
+---------------------------------------------------
+Código: 403
+Nome: Nº1 gerado "aleatoriamente".
+Preço: R$ 621.76
+---------------------------------------------------
+Código: 329
+Nome: Nº3 gerado "aleatoriamente".
+Preço: R$ 300.40
+---------------------------------------------------
+Código: 210
+Nome: Nº2 gerado "aleatoriamente".
+Preço: R$ 806.39
+---------------------------------------------------
+OPÇÕES DO MENU:
+(1) Para inserir um produto na lista.
+(2) Para excluir um elemento da lista.
+(3) Para listar todos os campos dos elementos da lista.
+(4) Para elementos na lista (randomicamente).
+(5) Ordenar via Insertion Sort.
+(6) Ordenar via Selection Sort.
+(7) Ordenar via Quick Sort.(Não implementado)
+(8) Ordenar via Merge Sort.(Não implementado)
+(9) Para buscar um elemento e exibir seus dados com busca binária.
+(11) Apagar todos elementos da lista.
+(0) Para finalizar o programa.
+-> Programa encerrado.

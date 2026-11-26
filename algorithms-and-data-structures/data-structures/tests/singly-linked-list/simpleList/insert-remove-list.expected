@@ -1,0 +1,129 @@
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+
+|   Lista Vazia|
+
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+|   Digite o nome do produto|
+-> |   Digite o preço do produto|
+-> |   Digite o codigo do produto|
+-> 
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+|   Digite o nome do produto|
+-> |   Digite o preço do produto|
+-> |   Digite o codigo do produto|
+-> 
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+--------------------------------
+|   Código: 20|
+|   Produto: Infinite coffee|
+|   Preço: R$ 9.99|
+--------------------------------
+|   Código: 10|
+|   Produto: Rubber duck|
+|   Preço: R$ 3.50|
+--------------------------------
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+|   Digite o codigo do produto que deseja remover|
+-> 
+
+
+|   Operação bem sucedida
+
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+|   Digite o codigo do produto que deseja remover|
+-> 
+
+
+|   Elemento não pertencente à lista
+
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+--------------------------------
+|   Código: 20|
+|   Produto: Infinite coffee|
+|   Preço: R$ 9.99|
+--------------------------------
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+
+|   Opção inválida|
+
+
+
+
+|   OPÇÕES DO MENU:
+|   (1) Para inserir um produto na lista.|
+|   (2) Para excluir um elemento da lista.|
+|   (3) Para listar todos os campos dos elementos da lista.|
+|   (0) Para finalizar o programa.|
+-> 
+
+
+|   Saindo...|
+

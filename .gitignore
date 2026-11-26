@@ -1,5 +1,6 @@
 # Local files that are never committed
 AGENTS.local.md
+checks.local.toml
 .env
 .env.*
 !.env.example

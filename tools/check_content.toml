@@ -1,0 +1,43 @@
+# Findings of tools/check_content.py that were reviewed and are fine to publish. The check always reads
+# this file. Each entry accepts the findings of one rule in the files that match `path`, and, when `match`
+# is given, only those whose text matches it.
+
+[[allow]]
+rule = 'personal\.email'
+path = "self-study/flask-restful-api/resources/extra/insert.sql"
+match = '@(armyspy|teleworm|dayrep|superrito|cuvox|einrot|jourrapide|rhyta|gustr|fleckens)\.'
+# made-up people from a name generator
+
+[[allow]]
+rule = 'personal\.(email|phone|enrolment|cnpj)'
+path = "**/*.lock"
+# versions and checksums in dependency lock files
+
+[[allow]]
+rule = 'personal\.cpf'
+path = "**"
+match = '(\d)\1\1\.\1\1\1\.\1\1\1-\1\1'
+# sample CPF numbers with every digit the same
+
+[[allow]]
+rule = 'personal\.phone'
+path = "object-oriented-programming/store-system/**"
+match = '\+44-20-(7946-0963|1954-1995)'
+# joke numbers in the sample data of the store
+
+[[allow]]
+rule = 'personal\.enrolment'
+path = "**"
+match = '2147483647|2000000001'
+# the largest 32-bit integer and a sample student number
+
+[[allow]]
+rule = 'personal\.cnpj'
+path = "object-oriented-programming/**"
+match = '00\.000\.000/0001-00|11\.111\.111/1111-11|22\.222\.222/2222-22'
+# sample company numbers
+
+[[allow]]
+rule = 'third-party\.minified'
+path = "computer-organization/mips/**/README*"
+# a table of instructions written as HTML on one line

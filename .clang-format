@@ -1,0 +1,7 @@
+# Style of the C and C++ code of this repository (clang-format). docs/conventions.md lists the rest.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 110
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false

@@ -2,18 +2,18 @@
 #include <stdlib.h>
 #define AT_LEAST_ZERO(x) (((x) > (0)) ? (x) : (0))
 
-typedef struct student{
+typedef struct student {
     int number;
     double final_mark;
-}Student;
+} Student;
 
 int digits(int number);
 char letter_grade(double mark);
 
-int main(){
+int main() {
     Student students[75];
-    int i, bigDigit=0, j;
-    for(i=0; i<75; i++){
+    int i, bigDigit = 0, j;
+    for (i = 0; i < 75; i++) {
         printf("Type the student number: ");
         scanf("%d", &students[i].number);
         bigDigit = digits(students[i].number);
@@ -23,20 +23,20 @@ int main(){
 
     // Display
     printf("|----------------------");
-    for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
+    for (j = 0; j < AT_LEAST_ZERO(bigDigit - 11); j++)
         printf("-");
     printf("|\n| NUMBER    | GRADE    |\n");
     printf("|----------------------");
-    for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
+    for (j = 0; j < AT_LEAST_ZERO(bigDigit - 11); j++)
         printf("-");
     printf("|\n");
-    for(i=0; i<75; i++){
+    for (i = 0; i < 75; i++) {
         printf("| %d", students[i].number);
-        for(j=0; j<AT_LEAST_ZERO(9-bigDigit); j++)
+        for (j = 0; j < AT_LEAST_ZERO(9 - bigDigit); j++)
             printf(" ");
         printf(" | %c        |\n", letter_grade(students[i].final_mark));
         printf("|----------------------");
-        for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
+        for (j = 0; j < AT_LEAST_ZERO(bigDigit - 11); j++)
             printf("-");
         printf("|\n");
     }
@@ -44,22 +44,22 @@ int main(){
     return 0;
 }
 
-int digits(int number){
+int digits(int number) {
     int count = 0;
-    while(number != 0){
+    while (number != 0) {
         count++;
         number /= 10;
     }
     return count;
 }
 
-char letter_grade(double mark){
-    if(mark>=0.0 && mark<5)
+char letter_grade(double mark) {
+    if (mark >= 0.0 && mark < 5)
         return 'D';
-    if(mark>=5.0 && mark<=6.9)
+    if (mark >= 5.0 && mark <= 6.9)
         return 'C';
-    if(mark>=7.0 && mark<=8.9)
+    if (mark >= 7.0 && mark <= 8.9)
         return 'B';
-    if(mark>=9.0 && mark<=10)
+    if (mark >= 9.0 && mark <= 10)
         return 'A';
 }

@@ -1,0 +1,3 @@
+toolchain = "c-cpp"
+test = "sh run-each.sh"
+clean = "rm -rf build"

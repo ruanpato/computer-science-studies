@@ -6,3 +6,5 @@
 !*/
 # Ignore .zip
 *.zip
+# What run-each.sh builds
+build/

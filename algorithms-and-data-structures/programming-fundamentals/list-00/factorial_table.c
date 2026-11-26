@@ -13,8 +13,8 @@ int main() {
     unsigned long long int v[n], i, f[n];
 
     // Read the numbers and add the value of digits
-    for (i = 0, vDigits = 0, fDigits = 0; i < n; i++) {
-        printf("Type number %d: ", i + 1);
+    for (i = 0, vDigits = 0, fDigits = 0; i < (unsigned long long int)n; i++) {
+        printf("Type number %llu: ", i + 1);
         scanf("%llu", &v[i]);
 
         // Calls factorial function
@@ -52,7 +52,7 @@ void displayTable(int vDigits, int fDigits, unsigned long long int v, unsigned l
     printf("-|\n| Number | Factorial");
     for (i = 0; i < AT_LEAST_ZERO((fDigits - 9)); i++)
         printf(" ");
-    printf(" |\n| %d", v);
+    printf(" |\n| %llu", v);
     for (i = 0; i < AT_LEAST_ZERO((7 - vDigits)); i++)
         printf(" ");
     printf("| %llu", f);

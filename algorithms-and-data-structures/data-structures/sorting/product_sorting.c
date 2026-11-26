@@ -349,12 +349,6 @@ int insertion_sort(list_t *list) {
             clear_screen();
             printf("Invalid option.\n");
         }
-        if (opt == 1 || opt == 0) {
-            free(I);
-            free(J);
-            free(swap);
-            free(previous);
-        }
     } else {
         clear_screen();
         printf("There are not enough elements to sort.\n");
@@ -657,13 +651,6 @@ int selection_sort(list_t *list) {
         } else {
             clear_screen();
             printf("Invalid option\n");
-        }
-        if (opt == 1 || opt == 0) {
-            free(I);
-            free(J);
-            free(smallest);
-            free(next_i);
-            free(swap);
         }
     } else {
         clear_screen();

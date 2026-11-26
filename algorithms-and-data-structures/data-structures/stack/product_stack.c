@@ -53,6 +53,7 @@ int main() {
         }
     } while (opt != 0);
 
+    free(stack->info);
     free(stack);
 
     return 0;
@@ -63,7 +64,6 @@ void create_stack(product_stack_t *p, int size) {
         (product_t *)malloc(size * sizeof(product_t)); // Allocates the number of products asked for.
     p->info = items;                                   // The list gets what was allocated.
     p->top = -1; // Using _N, where the stack starts at 0, so -1 means an empty stack.
-    free(items);
 }
 
 void display_stack(product_stack_t *stack) {

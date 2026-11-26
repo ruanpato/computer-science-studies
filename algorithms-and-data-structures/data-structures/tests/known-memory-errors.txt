@@ -8,4 +8,3 @@ hashing/hash_table
 singly-linked-list/product_list
 singly-linked-list/sorted_integers
 sorting/product_sorting
-stack/product_stack

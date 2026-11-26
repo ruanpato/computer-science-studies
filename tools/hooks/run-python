@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs a Python script of tools/ with uv, or with a Python 3.11 or newer when uv is not installed.
+if command -v uv >/dev/null 2>&1; then
+    exec uv run --no-project --quiet "$@"
+fi
+for py in python3 python; do
+    if command -v "$py" >/dev/null 2>&1 && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+        exec "$py" "$@"
+    fi
+done
+echo "The checks need uv or Python 3.11 or newer." >&2
+exit 1

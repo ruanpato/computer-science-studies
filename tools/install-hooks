@@ -1,0 +1,22 @@
+#!/bin/sh
+# Makes Git run the checks of tools/hooks before every commit, in this clone only.
+#
+#   tools/install-hooks            # pre-commit: tools/check_content.py --staged
+#                                  # commit-msg: tools/check_commits.py --message-file
+#   tools/install-hooks --remove   # back to Git's default hooks
+#
+# It sets core.hooksPath in the local configuration of the clone (.git/config); nothing else changes.
+set -eu
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+case "${1:-}" in
+    --remove)
+        git -C "$root" config --local --unset core.hooksPath || true
+        echo "The hooks of tools/hooks are off." ;;
+    "")
+        git -C "$root" config --local core.hooksPath tools/hooks
+        echo "Git now runs tools/hooks/pre-commit and tools/hooks/commit-msg in this clone."
+        echo "Rules specific to this machine go in checks.local.toml at the root (ignored by Git)." ;;
+    *)
+        echo "usage: tools/install-hooks [--remove]" >&2
+        exit 2 ;;
+esac

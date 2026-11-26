@@ -1,0 +1,8 @@
+#!/bin/sh
+# Rejects a commit message outside the format of the repository (tools/check_commits.py --message-file).
+root=$(git rev-parse --show-toplevel) || exit 1
+sh "$root/tools/hooks/run-python" "$root/tools/check_commits.py" --message-file "$1" || {
+    echo >&2
+    echo "commit-msg: the message was rejected. Write it as type(scope): subject, in English (see docs/conventions.md)." >&2
+    exit 1
+}

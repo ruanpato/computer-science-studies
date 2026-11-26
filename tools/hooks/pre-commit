@@ -1,0 +1,8 @@
+#!/bin/sh
+# Rejects a commit that stages content which must not be published (tools/check_content.py --staged).
+root=$(git rev-parse --show-toplevel) || exit 1
+sh "$root/tools/hooks/run-python" "$root/tools/check_content.py" --repo "$root" --staged || {
+    echo >&2
+    echo "pre-commit: the commit was stopped by a BLOCK finding above. Fix it, or unstage the file." >&2
+    exit 1
+}

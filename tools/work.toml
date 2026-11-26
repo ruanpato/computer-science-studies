@@ -1,0 +1,3 @@
+# The tests of the scripts in tools/: the content and commit checks, end to end.
+toolchain = "host"
+test = "sh test-checks.sh"

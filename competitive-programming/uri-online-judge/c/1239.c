@@ -33,8 +33,7 @@ int main() {
                 }
             } else {
                 if (v[j] != '\n')
-                    ;
-                printf("%c", v[j]);
+                    printf("%c", v[j]);
             }
         }
     }

@@ -1,10 +1,10 @@
 //Wrong Answer 5%
 var
-    nome : string;
-    sal, com : double;
+    Name : string;
+    Salary, Sales : double;
 begin
-    readln(nome);
-    readln(sal);
-    readln(com);
-    writeln('TOTAL = R$ ', (sal+(com/100)*15):0:2);
+    readln(Name);
+    readln(Salary);
+    readln(Sales);
+    writeln('TOTAL = R$ ', (Salary+(Sales/100)*15):0:2);
 end.

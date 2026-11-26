@@ -1,10 +1,10 @@
 var
-    cod, hora : integer;
-    valor : double;
+    Number, Hours : integer;
+    HourlyRate : double;
 begin
-    readln(cod);
-    readln(hora);
-    readln(valor);
-    writeln('NUMBER = ', cod); 
-    writeln('SALARY = U$ ', (hora*valor):0:2);
+    readln(Number);
+    readln(Hours);
+    readln(HourlyRate);
+    writeln('NUMBER = ', Number); 
+    writeln('SALARY = U$ ', (Hours*HourlyRate):0:2);
 end.

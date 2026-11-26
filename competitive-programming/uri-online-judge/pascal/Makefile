@@ -3,10 +3,8 @@
 #   make test     build all, then run every solution that has a recorded output (check-outputs.sh)
 #   make clean    remove build/
 FPCFLAGS ?= -l- -v0we -Sew
-# Solutions that do not compile, left out of the build.
-BROKEN := 2808.pas
 
-SOURCES := $(filter-out $(BROKEN),$(wildcard *.pas))
+SOURCES := $(wildcard *.pas)
 PROGRAMS := $(patsubst %.pas,build/%,$(SOURCES))
 
 all: $(PROGRAMS)

@@ -9,7 +9,6 @@
 0. Exit
 ->[2J[HType the vertex number.
 ->Vertex: [2] - {1(2), 3(4), }
-[2J[HInvalid option.
 1. Print all graph.
 2. Prim.
 3. Kruskal.

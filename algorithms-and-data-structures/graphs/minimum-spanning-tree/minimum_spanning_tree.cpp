@@ -171,6 +171,7 @@ int main() {
                 print_vertex_connection(adj, start);
             else
                 cout << "Invalid vertex value.\n";
+            break;
         default:
             clear();
             cout << "Invalid option.\n";

@@ -45,6 +45,8 @@ services:
       NEO4J_AUTH: neo4j/study-local-only
     volumes:
       - neo4j-data:/data
+    # The image declares /logs as a volume; in memory, it leaves no unnamed volume behind.
+    tmpfs: [/logs]
     networks: [services]
     healthcheck:
       test: ["CMD-SHELL", "cypher-shell -u neo4j -p study-local-only 'RETURN 1' > /dev/null"]
@@ -59,6 +61,8 @@ services:
     volumes:
       - ./containers/mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - mqtt-data:/mosquitto/data
+    # The broker logs to standard error; /mosquitto/log, declared by the image, stays empty and in memory.
+    tmpfs: [/mosquitto/log]
     networks: [services]
     healthcheck:
       test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/broker/version' -C 1 -W 3 > /dev/null"]

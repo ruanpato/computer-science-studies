@@ -101,6 +101,21 @@ The tool versions are pinned in the container images, not here.
 - A program that reads input has at least one input file with its expected output.
 - A work that implements an algorithm that exists in a library is also compared with that library.
 
+## Checks
+
+Two checks keep the repository publishable. Both only read, and both are tested by `./run tools test`.
+
+| Check | What it looks at |
+|---|---|
+| `tools/check_content.py` | personal data, secrets, images and other binaries, vendored folders and copyright notices of others, in the staged files (`--staged`), in `HEAD` (the default) or in the whole history (`--history`) |
+| `tools/check_commits.py` | identity, dates, message format, a linear history, tags and file names that work on every system; `--message-file` checks one message |
+
+- `tools/install-hooks` makes Git run them before every commit, in one clone: `pre-commit` runs the content
+  check on the staged files and `commit-msg` checks the message. `tools/install-hooks --remove` turns them off.
+- `tools/check_content.toml` accepts findings that were reviewed and are fine to publish.
+- `checks.local.toml`, at the root and ignored by Git, holds rules for one machine; `include = [...]` names
+  more rules files.
+
 ## Commits
 
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), in English: `type(scope): subject`.

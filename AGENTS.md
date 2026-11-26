@@ -171,14 +171,17 @@ For every work:
 ## Checks before every commit
 
 ```sh
+tools/install-hooks                      # once per clone: Git then runs both checks on every commit
 tools/check_content.py --staged          # content that must not be published
 git commit ...
 tools/check_commits.py --since-originals # identity, dates, message format, linear history
 ```
 
-- When `AGENTS.local.md` names a rules file, pass it too: `tools/check_content.py --staged --rules <file>`.
-  The built-in rules cover personal data, secrets and binaries; the rules file adds the checks that are
-  specific to this repository.
+- The scripts run with `uv run tools/<script>.py`, or with Python 3.11 or newer.
+- The built-in rules cover personal data, secrets and binaries. `tools/check_content.toml` lists the
+  findings already reviewed for this repository. Rules specific to a machine or a person go in
+  `checks.local.toml` at the root, which Git ignores; the check reads it, and its `include = [...]` may name
+  other rules files. When `AGENTS.local.md` names a rules file, make sure `checks.local.toml` includes it.
 - A finding marked BLOCK must be fixed before the commit. A finding marked REVIEW is yours to judge:
   fix it, or list it in the hand-off note with the reason it is fine.
 - Never silence a check by editing its rules. If a rule is wrong, say so in the hand-off note.

@@ -175,7 +175,6 @@ node_t *insert(node_t *node, int info) {
 // A function that tries to insert N nodes with pseudo-random keys(info) into the Binary Search Tree
 void insert_random(node_t **node) {
     int i, siz;
-    char aux[112];
     srand(time(NULL));
     clear_screen();
     printf(C_RED

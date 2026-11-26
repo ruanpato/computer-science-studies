@@ -1,4 +1,3 @@
 avl-tree/avl_tree.c
-binary-search-tree/binary_search_tree.c
 domino-game/domino.c
 sorting/product_sorting.c

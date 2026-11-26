@@ -1,3 +1,2 @@
-c-exercises/repetition/mean_until_negative.c
 c-exercises/repetition-while/series_sum.c
 c-exercises/arrays/digit_by_digit_sum.c

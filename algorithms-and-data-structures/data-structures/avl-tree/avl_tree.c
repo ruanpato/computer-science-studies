@@ -104,18 +104,20 @@ node_t *insert(node_t *T, int x) {
         return new_node;
     } else if (x > T->info) { // insert into the right subtree
         T->right = insert(T->right, x);
-        if (balance_factor(T) == -2)
+        if (balance_factor(T) == -2) {
             if (x > T->right->info)
                 T = rr_rotation(T);
             else
                 T = rl_rotation(T);
+        }
     } else if (x < T->info) {
         T->left = insert(T->left, x);
-        if (balance_factor(T) == 2)
+        if (balance_factor(T) == 2) {
             if (x < T->left->info)
                 T = ll_rotation(T);
             else
                 T = lr_rotation(T);
+        }
     }
 
     T->bf = height(T);
@@ -155,18 +157,20 @@ node_t *remove_value(node_t *T, int x) {
                 return T;*/
     } else if (x > T->info) { // Remove from the right subtree
         T->right = remove_value(T->right, x);
-        if (balance_factor(T) == 2)
+        if (balance_factor(T) == 2) {
             if (balance_factor(T->left) >= 0)
                 T = ll_rotation(T);
             else
                 T = lr_rotation(T);
+        }
     } else if (x < T->info) {
         T->left = remove_value(T->left, x);
-        if (balance_factor(T) == -2) // Rebalance on the way back
+        if (balance_factor(T) == -2) { // Rebalance on the way back
             if (balance_factor(T->right) <= 0)
                 T = rr_rotation(T);
             else
                 T = rl_rotation(T);
+        }
     } else {
         // The data to delete was found
         if (T->right != NULL) { // Remove its in-order successor
@@ -180,11 +184,12 @@ node_t *remove_value(node_t *T, int x) {
             T->info = p->info;
             T->right = remove_value(T->right, p->info);
 
-            if (balance_factor(T) == 2) // Rebalance on the way back
+            if (balance_factor(T) == 2) { // Rebalance on the way back
                 if (balance_factor(T->left) >= 0)
                     T = ll_rotation(T);
                 else
                     T = lr_rotation(T);
+            }
         } else
             return (T->left);
     }

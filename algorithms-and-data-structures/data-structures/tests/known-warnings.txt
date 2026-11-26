@@ -1,3 +1,2 @@
-avl-tree/avl_tree.c
 domino-game/domino.c
 sorting/product_sorting.c

@@ -57,6 +57,9 @@ Todo trabalho roda em container, com Docker ou Podman, por um único comando na 
 No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. `./run --help` lista todos os comandos, e
 [docs/conventions.md](docs/conventions.md) descreve o arquivo `work.toml` de um trabalho.
 
+[docs/running.pt-BR.md](docs/running.pt-BR.md) cobre a instalação do Docker ou do Podman no Linux, no macOS e
+no Windows, a primeira execução e a limpeza.
+
 ## Tags
 
 | Tag | O que marca |

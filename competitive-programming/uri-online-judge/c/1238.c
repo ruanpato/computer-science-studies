@@ -10,9 +10,9 @@ int main() {
         scanf("%s %s", v0, v1);
         length = strlen(v0) + strlen(v1);
         for (i = 0; i < length; i++) {
-            if (i < strlen(v0))
+            if (i < (int)strlen(v0))
                 printf("%c", v0[i]);
-            if (i < strlen(v1))
+            if (i < (int)strlen(v1))
                 printf("%c", v1[i]);
         }
         printf("\n");

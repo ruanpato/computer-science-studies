@@ -9,7 +9,7 @@ int main() {
         scanf("%d", &n);
         if (n != 0) {
             scanf("%s", de);
-            for (i = 0, nlso = 'N'; i < strlen(de); i++) {
+            for (i = 0, nlso = 'N'; i < (int)strlen(de); i++) {
                 if (de[i] == 'D') {
                     if (nlso == 'N')
                         nlso = 'L';

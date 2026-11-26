@@ -14,7 +14,7 @@ int main() {
         else
             printf("\n");
 
-        for (j = 0, i = 0, b = 0; j < strlen(v); j++) {
+        for (j = 0, i = 0, b = 0; j < (int)strlen(v); j++) {
             if (v[j] == '_') {
                 if (i == 0) {
                     printf("<i>");

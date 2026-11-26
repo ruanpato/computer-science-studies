@@ -12,7 +12,7 @@ int main() {
         fgets(v, 51, stdin);
         v[strlen(v) - 1] = '\0';
         after_space = 1;
-        for (i = 0; i < strlen(v); i++) {
+        for (i = 0; i < (int)strlen(v); i++) {
             if (v[i] == ' ') {
                 after_space = 1;
             } else if (after_space == 1 && v[i] != ' ' && isalpha(v[i])) {

@@ -17,7 +17,7 @@ int main() {
             if (strcmp(v0, v1) == 0)
                 equal = 1;
         } else if (strlen(v0) > strlen(v1)) {
-            for (i = strlen(v0) - strlen(v1), suffix_index = 0; i < strlen(v0); i++) {
+            for (i = strlen(v0) - strlen(v1), suffix_index = 0; i < (int)strlen(v0); i++) {
                 v2[suffix_index] = v0[i];
                 suffix_index++;
             }

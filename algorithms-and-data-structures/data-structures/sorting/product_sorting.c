@@ -127,6 +127,11 @@ int main() {
 void binary_search(node_t *left, node_t *right, int list_length, int search_by, int code, int price) {
     int i;
     node_t *middle;
+    if (list_length <= 0) {
+        clear_screen();
+        printf("The product cannot be in the list.\n");
+        return;
+    }
     // This part makes binary search possible on the doubly linked list as it was implemented, but it is more
     // efficient on an array, with "indexes"
     for (i = 0, middle = left; i < (int)(list_length / 2); i++) {
@@ -137,9 +142,10 @@ void binary_search(node_t *left, node_t *right, int list_length, int search_by, 
             printf("Product found:\nName: %s\nPrice: %.f\nCode: %d\n", middle->info.name, middle->info.price,
                    middle->info.code);
         } else if (middle->info.code > code) {
-            binary_search(left, middle, (int)(list_length / 2), search_by, code, price);
+            binary_search(left, middle->prev, (int)(list_length / 2), search_by, code, price);
         } else if (middle->info.code < code) {
-            binary_search(middle, right, (int)(list_length / 2), search_by, code, price);
+            binary_search(middle->next, right, list_length - (int)(list_length / 2) - 1, search_by, code,
+                          price);
         } else {
             clear_screen();
             printf("The product cannot be in the list.\n");
@@ -149,9 +155,10 @@ void binary_search(node_t *left, node_t *right, int list_length, int search_by, 
             printf("Product found:\nName: %s\nPrice: %.f\nCode: %d\n", middle->info.name, middle->info.price,
                    middle->info.code);
         } else if (middle->info.price > price) {
-            binary_search(left, middle, (int)(list_length / 2), search_by, code, price);
+            binary_search(left, middle->prev, (int)(list_length / 2), search_by, code, price);
         } else if (middle->info.price < price) {
-            binary_search(middle, right, (int)(list_length / 2), search_by, code, price);
+            binary_search(middle->next, right, list_length - (int)(list_length / 2) - 1, search_by, code,
+                          price);
         } else {
             clear_screen();
             printf("The product cannot be in the list.\n");

@@ -1,0 +1,116 @@
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(11) Erase every element of the list.
+(0) To end the program.
+-> Type the code of the product: 
+-> Type the name of the product: 
+-> Type the price of the product: 
+-> MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(11) Erase every element of the list.
+(0) To end the program.
+-> Type the code of the product: 
+-> Type the name of the product: 
+-> Type the price of the product: 
+-> MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(11) Erase every element of the list.
+(0) To end the program.
+-> Type the code of the product: 
+-> Type the name of the product: 
+-> Type the price of the product: 
+-> MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(11) Erase every element of the list.
+(0) To end the program.
+-> To sort by code type 0, to sort by price 1.
+-> Sorted by code with Insertion Sort.
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(9) To find an element by binary search and show its data.
+(11) Erase every element of the list.
+(0) To end the program.
+-> Search by code 0 or by price 1
+-> Type the code
+-> The product cannot be in the list.
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(9) To find an element by binary search and show its data.
+(11) Erase every element of the list.
+(0) To end the program.
+-> Search by code 0 or by price 1
+-> Type the code
+-> Product found:
+Name: Tea
+Price: 2
+Code: 30
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(9) To find an element by binary search and show its data.
+(11) Erase every element of the list.
+(0) To end the program.
+-> Search by code 0 or by price 1
+-> Type the code
+-> The product cannot be in the list.
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every field of the elements of the list.
+(4) To fill the list (at random).
+(5) Sort with Insertion Sort.
+(6) Sort with Selection Sort.
+(7) Sort with Quick Sort.(Not implemented)
+(8) Sort with Merge Sort.(Not implemented)
+(9) To find an element by binary search and show its data.
+(11) Erase every element of the list.
+(0) To end the program.
+-> Program ended.

@@ -122,7 +122,7 @@ void breadth_first_search(int start, int end) {
     enqueue(start);
 
     // continue till queue is not empty
-    while (queue_begin <= queue_end) {
+    while (queue_begin < queue_end) {
         // dequeue first element from the queue
         i = dequeue();
 

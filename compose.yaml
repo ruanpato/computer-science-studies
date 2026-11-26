@@ -1,0 +1,105 @@
+# Services for the works that need them. A work lists the ones it uses in its work.toml
+# (services = ["postgres"]), and ./run starts them, waits for their health checks and runs the work in the
+# same network. By hand: docker compose --profile postgres up -d --wait
+#
+# Every credential in this file is local and throwaway: it only opens services that run on this machine,
+# in a network without internet access, and it must not be reused anywhere else.
+name: computer-science-studies
+
+networks:
+  services:
+    internal: true
+  published:
+
+volumes:
+  postgres-data:
+  neo4j-data:
+  mqtt-data:
+  web-db-data:
+
+services:
+  postgres:
+    profiles: [postgres]
+    image: docker.io/timescale/timescaledb:latest-pg17@sha256:2f5e6969faa5cd7f4b075d65f124e30dc50d456b7b807e5c1acd9d51ba7df51c
+    environment:
+      POSTGRES_USER: study
+      POSTGRES_PASSWORD: study-local-only
+      POSTGRES_DB: study
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [services]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U study -d study"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  neo4j:
+    profiles: [neo4j]
+    image: docker.io/library/neo4j:2026.10.2-community@sha256:eedb3acecd599df040cc3eef195f7b2bc723876b12dbef87de470989a3104bf0
+    environment:
+      NEO4J_AUTH: neo4j/study-local-only
+    volumes:
+      - neo4j-data:/data
+    networks: [services]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p study-local-only 'RETURN 1' > /dev/null"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  mqtt:
+    profiles: [mqtt]
+    image: docker.io/library/eclipse-mosquitto:2@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+    volumes:
+      - ./containers/mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    networks: [services]
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/broker/version' -C 1 -W 3 > /dev/null"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  web:
+    profiles: [web]
+    build:
+      context: containers/web
+      dockerfile: Containerfile
+    image: computer-science-studies/web
+    volumes:
+      - .:/var/www/html:ro
+    environment:
+      DB_HOST: web-db
+      DB_NAME: study
+      DB_USER: study
+      DB_PASSWORD: study-local-only
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [services, published]
+    depends_on:
+      web-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost/README.md"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  web-db:
+    profiles: [web]
+    image: docker.io/library/mariadb:12.3.3@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
+    environment:
+      MARIADB_ROOT_PASSWORD: study-local-only-root
+      MARIADB_DATABASE: study
+      MARIADB_USER: study
+      MARIADB_PASSWORD: study-local-only
+    volumes:
+      - web-db-data:/var/lib/mysql
+    networks: [services]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

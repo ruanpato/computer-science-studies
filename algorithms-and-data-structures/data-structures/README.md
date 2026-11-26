@@ -13,6 +13,9 @@ trees, most of them with a menu in the terminal.
 
 ## Contents
 
+The README of each folder explains its structure with a diagram, gives the complexity of each operation,
+shows each program run on a recorded input and says what its tests cover.
+
 | Folder | File | What it does |
 |---|---|---|
 | [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `character_addresses.c` | reads characters into an allocated array and prints each position, address and value |

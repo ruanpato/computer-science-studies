@@ -13,6 +13,9 @@ Programas em C sobre ponteiros e alocação dinâmica, pilhas, listas encadeadas
 
 ## Conteúdo
 
+O README de cada pasta explica a estrutura dela com um diagrama, dá a complexidade de cada operação, mostra
+cada programa rodando com uma entrada gravada e diz o que os testes dela cobrem.
+
 | Pasta | Arquivo | O que faz |
 |---|---|---|
 | [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `character_addresses.c` | lê caracteres num vetor alocado e imprime posição, endereço e valor de cada um |

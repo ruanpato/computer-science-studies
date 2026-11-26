@@ -1,41 +1,41 @@
-[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[?][0m[37m Digite a quantidade de números pra gerar aleatóriamente(caso queira 100 digite um valor <= 0)
-[0m[34m[1m-> [21m[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[35m[1m[*] Percurso em ordem: [ [0m[35m[1m57 [0m[35m[1m210 [0m[35m[1m403 [0m[35m[1m410 [0m[35m[1m623 [0m[35m[1m808 [0m[35m[1m817 [0m[35m[1m842 [0m[35m[1m]
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[35m[1m[*] Pré ordem: [ [0m[35m[1m403 [0m[35m[1m57 [0m[35m[1m210 [0m[35m[1m623 [0m[35m[1m410 [0m[35m[1m817 [0m[35m[1m808 [0m[35m[1m842 [0m[35m[1m]
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[35m[1m[*] Pós ordem: [ [0m[35m[1m210 [0m[35m[1m57 [0m[35m[1m410 [0m[35m[1m808 [0m[35m[1m842 [0m[35m[1m817 [0m[35m[1m623 [0m[35m[1m403 [0m[35m[1m]
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[*] Programa encerrado.
+[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[?][0m[37m Type how many numbers to generate at random(for 100 type a value <= 0)
+[0m[34m[1m-> [21m[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[35m[1m[*] In order: [ [0m[35m[1m57 [0m[35m[1m210 [0m[35m[1m403 [0m[35m[1m410 [0m[35m[1m623 [0m[35m[1m808 [0m[35m[1m817 [0m[35m[1m842 [0m[35m[1m]
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[35m[1m[*] Pre order: [ [0m[35m[1m403 [0m[35m[1m57 [0m[35m[1m210 [0m[35m[1m623 [0m[35m[1m410 [0m[35m[1m817 [0m[35m[1m808 [0m[35m[1m842 [0m[35m[1m]
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[35m[1m[*] Post order: [ [0m[35m[1m210 [0m[35m[1m57 [0m[35m[1m410 [0m[35m[1m808 [0m[35m[1m842 [0m[35m[1m817 [0m[35m[1m623 [0m[35m[1m403 [0m[35m[1m]
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[*] Program ended.
 [0m

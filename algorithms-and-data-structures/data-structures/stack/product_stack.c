@@ -1,51 +1,51 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#define TAM 50
+#define NAME_SIZE 50
 
-//Conjunto dos naturais se refere aos números inteiros não negativos {0, 1, 2, 3, ...}.
-//Conjunto dos naturais será referido por _N nos comentários deste código
+//The set of naturals means the non-negative integers {0, 1, 2, 3, ...}.
+//The set of naturals is called _N in the comments of this code
 
-typedef struct _produto{//criação de uma struct tipo produto
-	int cod;
-	char nome[TAM];
-	float preco;
-}tp_produto;
+typedef struct product{//a struct of type product
+	int code;
+	char name[NAME_SIZE];
+	float price;
+}product_t;
 
-typedef struct _pilha{//criação de uma struct tipo pilha
-	tp_produto *info;
-	int topo;
-}tp_pilha;
+typedef struct product_stack{//a struct of type stack
+	product_t *info;
+	int top;
+}product_stack_t;
 
-void _cria(tp_pilha *p, int tamanho);//Função que aloca o espaço para a pilha.
-void _display(tp_pilha *stack);//Função que exibe todos elementos da pilha, se esses existam.
-void _limpa();//Função que limpa a tela (dat UX).
-void _pop(tp_pilha *stack);//Função que remove o elemento do topo da pilha, caso exista elemento para remover.
-void _push(tp_pilha *stack, int qnt);//Função que adiciona um elemento a pilha, caso exista espaço na pilha(dentro do quantidade estipulada no início).
+void create_stack(product_stack_t *p, int size);//Function that allocates the space of the stack.
+void display_stack(product_stack_t *stack);//Function that shows every element of the stack, if there are any.
+void clear_screen();//Function that clears the screen (dat UX).
+void pop(product_stack_t *stack);//Function that removes the element on top of the stack, if there is one to remove.
+void push(product_stack_t *stack, int count);//Function that adds an element to the stack, if the stack has room(within the amount set at the start).
 
 int main(){
-	int opt = -1, qnt = -1;
-	tp_pilha *stack;
-	stack = (tp_pilha*) malloc(sizeof(tp_pilha)); //Aloca espaço para a estrutura pilha
-	_limpa();
-	printf("-Quantos produtos essa pilha terá:\n->");
-	scanf("%d", &qnt);
-	_limpa();
-	_cria(stack, qnt);//Função que aloca o espaço para a quantidade de elementos solicitados
+	int opt = -1, count = -1;
+	product_stack_t *stack;
+	stack = (product_stack_t*) malloc(sizeof(product_stack_t)); //Allocates space for the stack structure
+	clear_screen();
+	printf("-How many products will this stack hold:\n->");
+	scanf("%d", &count);
+	clear_screen();
+	create_stack(stack, count);//Function that allocates the space for the number of elements asked for
 	do{
-	printf("OPÇÕES DO MENU\n(1) Para inserir um produto na pilha.\n(2) Para excluir um elemento da pilha.\n(3) Para listar todos os campos dos elementos da pilha.\n(0) Para finalizar o programa\n->");
+	printf("MENU OPTIONS\n(1) To push a product onto the stack.\n(2) To pop an element from the stack.\n(3) To list every field of the elements of the stack.\n(0) To end the program\n->");
 		scanf("%d", &opt);
 		if(opt == 1)
-			_push(stack, qnt);
+			push(stack, count);
 		else if(opt == 2)
-			_pop(stack);
+			pop(stack);
 		else if(opt == 3)
-			_display(stack);
+			display_stack(stack);
 		else if(opt == 0)
-			printf("\n\n-Saindo...\n\n");
+			printf("\n\n-Exiting...\n\n");
 		else{
-			_limpa();
-			printf("\n\n-Opção Inválida.\n\n");
+			clear_screen();
+			printf("\n\n-Invalid Option.\n\n");
 		}
 	}while(opt != 0);
 
@@ -54,66 +54,66 @@ int main(){
 	return 0;
 }
 
-void _cria(tp_pilha *p, int tamanho){
-	tp_produto *aux = (tp_produto*) malloc(tamanho*sizeof(tp_produto));//Aloca a quantidade de produtos que for solicitada.
-	p->info = aux;//A lista recebe a quantidade que foi alocada.
-	p->topo = -1;//Utilizando _N com base onde a pilha começa em 0, portanto -1 implica em pilha vazia.
-	free(aux);
+void create_stack(product_stack_t *p, int size){
+	product_t *items = (product_t*) malloc(size*sizeof(product_t));//Allocates the number of products asked for.
+	p->info = items;//The list gets what was allocated.
+	p->top = -1;//Using _N, where the stack starts at 0, so -1 means an empty stack.
+	free(items);
 }
 
-void _display(tp_pilha *stack){
+void display_stack(product_stack_t *stack){
 	int i, j;
-	_limpa();
-	if(stack->topo > -1){
+	clear_screen();
+	if(stack->top > -1){
 		printf("\n\n");
-		for(i = stack->topo; i > -1; i--){//Como se está utilizando ainda o _N, só irá imprimir caso exista algum elemento para ser impresso ( >= 0).
-			if(i == stack->topo)
-				printf("-------------(Topo)-------------\n");
+		for(i = stack->top; i > -1; i--){//Since _N is still in use, it only prints when there is an element to print ( >= 0).
+			if(i == stack->top)
+				printf("-------------(Top)--------------\n");
 
-			printf("-Produto %d:\n-Código: %d\n-Nome: ",i, (stack->info + i)->cod);//A variável i serve para percorrer a pilha do topo até a base
+			printf("-Product %d:\n-Code: %d\n-Name: ",i, (stack->info + i)->code);//The variable i walks the stack from the top to the base
 			
-			for(j = 0; j < strlen( (stack->info + i)->nome); j++)
-				printf("%c",(stack->info + i)->nome[j]);
+			for(j = 0; j < strlen( (stack->info + i)->name); j++)
+				printf("%c",(stack->info + i)->name[j]);
 			
-			printf("-Preço: %.2f\n", (stack->info + i)->preco);
+			printf("-Price: %.2f\n", (stack->info + i)->price);
 			if(i > 0)
 				printf("--------------------------------\n");
 		}
 		printf("-------------(base)-------------\n\n\n");
 	}else
-		printf("\n\n-Nada a exibir, pois a pilha está vazia.\n\n");
+		printf("\n\n-Nothing to show, the stack is empty.\n\n");
 }
 
-void _limpa(){//Função de "limpeza"
+void clear_screen(){//"Clearing" function
 	#ifdef WIN32
 		system("cls");
 	#endif
 		system("clear");
 }
 
-void _pop(tp_pilha *stack){
-	_limpa();
-	if(stack->topo >= 0){//Como foi utilizado o _N só existe elemento para remover caso topo seja >= 0.
-		stack->topo--;
-		printf("\n\n-Elemento do topo removido.\n\n");
+void pop(product_stack_t *stack){
+	clear_screen();
+	if(stack->top >= 0){//Since _N is used, there is an element to remove only when top is >= 0.
+		stack->top--;
+		printf("\n\n-Top element removed.\n\n");
 	}else
-		printf("\n\n-Não é possível remover, pois pilha está vazia.\n\n");
+		printf("\n\n-Cannot pop, the stack is empty.\n\n");
 }
 
-void _push(tp_pilha *stack, int qnt){
-	_limpa();
-	if(stack->topo+1 < qnt && qnt > 0){//Só se pode inserir caso o topo+1 seja menor que a quantidade inserida(neste caso topo + 1, pois caso o usuário peça a quantidade 1 ele iria permitir inserir duas vezes já que após a primeira inserção o topo seria 0).
-		stack->topo++;
-		printf("-Digite o código do produto:\n->");
-		scanf("%d", &(stack->info + stack->topo)->cod);
+void push(product_stack_t *stack, int count){
+	clear_screen();
+	if(stack->top+1 < count && count > 0){//It can only push when top+1 is less than the amount given(top + 1 here, because if the user asks for 1 it would allow two pushes, since after the first one top would be 0).
+		stack->top++;
+		printf("-Type the code of the product:\n->");
+		scanf("%d", &(stack->info + stack->top)->code);
 		getchar();
-		printf("-Digite o nome do produto(50 caracteres no máximo):\n->");
-		fgets((stack->info + stack->topo)->nome, TAM, stdin);
-		printf("-Digite o preço do produto:\n->");
-		scanf("%f", &(stack->info + stack->topo)->preco);
+		printf("-Type the name of the product(50 characters at most):\n->");
+		fgets((stack->info + stack->top)->name, NAME_SIZE, stdin);
+		printf("-Type the price of the product:\n->");
+		scanf("%f", &(stack->info + stack->top)->price);
 		printf("\n\n");
 	}
 	else
-		printf("\n\n-Não é possível adicionar, pois a pilha está cheia.\n\n");
+		printf("\n\n-Cannot push, the stack is full.\n\n");
 
 }

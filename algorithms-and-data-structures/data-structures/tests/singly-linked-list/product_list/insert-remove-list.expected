@@ -1,129 +1,129 @@
 
 
 
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
 -> 
 
 
-|   Lista Vazia|
+|   Empty List|
 
 
 
 
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
 -> 
 
-|   Digite o nome do produto|
--> |   Digite o preço do produto|
--> |   Digite o codigo do produto|
--> 
-
-
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
--> 
-
-|   Digite o nome do produto|
--> |   Digite o preço do produto|
--> |   Digite o codigo do produto|
+|   Type the name of the product|
+-> |   Type the price of the product|
+-> |   Type the code of the product|
 -> 
 
 
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
 -> 
 
---------------------------------
-|   Código: 20|
-|   Produto: Infinite coffee|
-|   Preço: R$ 9.99|
---------------------------------
-|   Código: 10|
-|   Produto: Rubber duck|
-|   Preço: R$ 3.50|
---------------------------------
-
-
-
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
--> 
-|   Digite o codigo do produto que deseja remover|
+|   Type the name of the product|
+-> |   Type the price of the product|
+-> |   Type the code of the product|
 -> 
 
 
-|   Operação bem sucedida
-
-
-
-
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
--> 
-|   Digite o codigo do produto que deseja remover|
--> 
-
-
-|   Elemento não pertencente à lista
-
-
-
-
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
 -> 
 
 --------------------------------
-|   Código: 20|
-|   Produto: Infinite coffee|
-|   Preço: R$ 9.99|
+|   Code: 20|
+|   Product: Infinite coffee|
+|   Price: R$ 9.99|
+--------------------------------
+|   Code: 10|
+|   Product: Rubber duck|
+|   Price: R$ 3.50|
 --------------------------------
 
 
 
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
+-> 
+|   Type the code of the product to remove|
 -> 
 
 
-|   Opção inválida|
+|   Operation succeeded
 
 
 
 
-|   OPÇÕES DO MENU:
-|   (1) Para inserir um produto na lista.|
-|   (2) Para excluir um elemento da lista.|
-|   (3) Para listar todos os campos dos elementos da lista.|
-|   (0) Para finalizar o programa.|
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
+-> 
+|   Type the code of the product to remove|
 -> 
 
 
-|   Saindo...|
+|   Element not in the list
+
+
+
+
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
+-> 
+
+--------------------------------
+|   Code: 20|
+|   Product: Infinite coffee|
+|   Price: R$ 9.99|
+--------------------------------
+
+
+
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
+-> 
+
+
+|   Invalid option|
+
+
+
+
+|   MENU OPTIONS:
+|   (1) To insert a product into the list.|
+|   (2) To remove an element from the list.|
+|   (3) To list every field of the elements of the list.|
+|   (0) To end the program.|
+-> 
+
+
+|   Exiting...|
 

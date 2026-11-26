@@ -1,16 +1,16 @@
----> 1 [0]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 2 [1]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 3 [2]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 4 [3]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 5 [4]Digite um valor diferente inteiro(0 caso queira sair).
+---> 1 [0]Type a different integer(0 to stop).
+->---> 2 [1]Type a different integer(0 to stop).
+->---> 3 [2]Type a different integer(0 to stop).
+->---> 4 [3]Type a different integer(0 to stop).
+->---> 5 [4]Type a different integer(0 to stop).
 ->|-------------Realloc-------------|
----> 1 [5]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 2 [6]Digite um valor diferente inteiro(0 caso queira sair).
-->---> 3 [7]Digite um valor diferente inteiro(0 caso queira sair).
-->Posição[0], Endereço[0xADDRESS], Valor[1].
-Posição[1], Endereço[0xADDRESS], Valor[2].
-Posição[2], Endereço[0xADDRESS], Valor[3].
-Posição[3], Endereço[0xADDRESS], Valor[4].
-Posição[4], Endereço[0xADDRESS], Valor[5].
-Posição[5], Endereço[0xADDRESS], Valor[6].
-Posição[6], Endereço[0xADDRESS], Valor[7].
+---> 1 [5]Type a different integer(0 to stop).
+->---> 2 [6]Type a different integer(0 to stop).
+->---> 3 [7]Type a different integer(0 to stop).
+->Position[0], Address[0xADDRESS], Value[1].
+Position[1], Address[0xADDRESS], Value[2].
+Position[2], Address[0xADDRESS], Value[3].
+Position[3], Address[0xADDRESS], Value[4].
+Position[4], Address[0xADDRESS], Value[5].
+Position[5], Address[0xADDRESS], Value[6].
+Position[6], Address[0xADDRESS], Value[7].

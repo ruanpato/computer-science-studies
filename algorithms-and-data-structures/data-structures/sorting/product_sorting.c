@@ -3,191 +3,191 @@
 #include <string.h>
 #include <time.h>
 
-typedef struct _produto{
-	int codigo;
-	char nome[200];
-	float preco;
-}TpProduto;
+typedef struct product{
+	int code;
+	char name[200];
+	float price;
+}product_t;
 
-typedef struct _nodo{
-	TpProduto info;
-	struct _nodo *prev;
-	struct _nodo *next;
-}TpNodo;
+typedef struct node{
+	product_t info;
+	struct node *prev;
+	struct node *next;
+}node_t;
 
-typedef struct _lista{
-	int nItens;
-	TpNodo *first;
-	TpNodo *last;
-}TpLista;
+typedef struct list{
+	int item_count;
+	node_t *first;
+	node_t *last;
+}list_t;
 
-void _binarySearch(TpNodo *left, TpNodo *right, int listLen, int opti, int codigo, int preco);
-TpLista *_criaLista();
-void _destroiLista(TpLista *lista);
-void _display(TpLista *lista, int display);
-int _insertionSort(TpLista *lista);
-void _limpaTela();
-int _pop(TpLista *lista, int flag);
-int _push(TpLista *lista);
-void _preencheLista(TpLista *lista);
-int _selectionSort(TpLista *lista);
-int indice = 1;
+void binary_search(node_t *left, node_t *right, int list_length, int search_by, int code, int price);
+list_t *create_list();
+void destroy_list(list_t *list);
+void display_list(list_t *list, int display);
+int insertion_sort(list_t *list);
+void clear_screen();
+int pop(list_t *list, int flag);
+int push(list_t *list);
+void fill_list(list_t *list);
+int selection_sort(list_t *list);
+int next_index = 1;
 
 int main(){
-	TpLista *lista = _criaLista();
-	int opt, ord = 0, opti, codigo, preco;
+	list_t *list = create_list();
+	int opt, sorted = 0, search_by, code, price;
 
-	_limpaTela();
+	clear_screen();
 	do{
-		printf("OPÇÕES DO MENU:\n(1) Para inserir um produto na lista.\n(2) Para excluir um elemento da lista.\n");
-		printf("(3) Para listar todos os campos dos elementos da lista.\n(4) Para elementos na lista (randomicamente).\n(5) Ordenar via Insertion Sort.\n(6) Ordenar via Selection Sort.\n");
-		printf("(7) Ordenar via Quick Sort.(Não implementado)\n(8) Ordenar via Merge Sort.(Não implementado)\n%s", ord == 1 ? "(9) Para buscar um elemento e exibir seus dados com busca binária.\n(11) Apagar todos elementos da lista." : "(11) Apagar todos elementos da lista.");
-		printf("\n(0) Para finalizar o programa.\n-> ");
+		printf("MENU OPTIONS:\n(1) To insert a product into the list.\n(2) To remove an element from the list.\n");
+		printf("(3) To list every field of the elements of the list.\n(4) To fill the list (at random).\n(5) Sort with Insertion Sort.\n(6) Sort with Selection Sort.\n");
+		printf("(7) Sort with Quick Sort.(Not implemented)\n(8) Sort with Merge Sort.(Not implemented)\n%s", sorted == 1 ? "(9) To find an element by binary search and show its data.\n(11) Erase every element of the list." : "(11) Erase every element of the list.");
+		printf("\n(0) To end the program.\n-> ");
 		scanf("%d", &opt);
 		switch(opt){
 			case 1:
-				ord = _push(lista);
+				sorted = push(list);
 			break;
 			case 2:
-				ord = _pop(lista, 1);
+				sorted = pop(list, 1);
 			break;
 			case 3:
-				_display(lista, 1);
+				display_list(list, 1);
 			break;
 			case 4:
-				_preencheLista(lista);
+				fill_list(list);
 			break;
 			case 5:
-				ord = _insertionSort(lista);
+				sorted = insertion_sort(list);
 			break;
 			case 6:
-				ord = _selectionSort(lista);
+				sorted = selection_sort(list);
 			break;
 			case 7:
-				//_quickSort(lista);
-					_limpaTela();
-					printf("Opção inválida\n");
+				//_quickSort(list);
+					clear_screen();
+					printf("Invalid option\n");
 			break;
 			case 8:
-				//_mergeSort(lista);
-					_limpaTela();
-					printf("Opção inválida\n");
+				//_mergeSort(list);
+					clear_screen();
+					printf("Invalid option\n");
 			break;
 			case 9:
-				if(ord == 1){
-					_limpaTela();
-					printf("Deseja busca por código 0 ou por preço 1\n-> ");
-					scanf("%d", &opti);
-					if(opti == 0){
-						printf("Digite o código\n-> ");
-						scanf("%d", &codigo);
-						_binarySearch(lista->first, lista->last, lista->nItens, opti, codigo, preco);
-					}else if(opti == 1){
-						printf("Deseja busca por código 0 ou por preço 1\n");
-						scanf("%d", &preco);
-						_binarySearch(lista->first, lista->last, lista->nItens, opti, codigo, preco);
+				if(sorted == 1){
+					clear_screen();
+					printf("Search by code 0 or by price 1\n-> ");
+					scanf("%d", &search_by);
+					if(search_by == 0){
+						printf("Type the code\n-> ");
+						scanf("%d", &code);
+						binary_search(list->first, list->last, list->item_count, search_by, code, price);
+					}else if(search_by == 1){
+						printf("Search by code 0 or by price 1\n");
+						scanf("%d", &price);
+						binary_search(list->first, list->last, list->item_count, search_by, code, price);
 					}else{
-						_limpaTela();
-						printf("Opção inválida\n");
+						clear_screen();
+						printf("Invalid option\n");
 					}
 				}else{
-					_limpaTela();
-					printf("Opção inválida\n");
+					clear_screen();
+					printf("Invalid option\n");
 				}
 			break;
 			case 10:
-					//_bubbleSort(lista);
-					_limpaTela();
-					printf("Opção inválida\n");
+					//_bubbleSort(list);
+					clear_screen();
+					printf("Invalid option\n");
 			break;
 			case 11:
-				ord = _pop(lista, 0);
+				sorted = pop(list, 0);
 			break;
 			case 0:
-				_limpaTela();
-				printf("Programa encerrado.\n");
-				_destroiLista(lista);
+				clear_screen();
+				printf("Program ended.\n");
+				destroy_list(list);
 				exit(0);
 			break;
 			default:
-				_limpaTela();
-				printf("Opção inválida!\n");
+				clear_screen();
+				printf("Invalid option!\n");
 		}
 	}while(opt != 0);
-	_destroiLista(lista);
+	destroy_list(list);
 
 	return 0;
 }
 
-void _binarySearch(TpNodo *left, TpNodo *right, int listLen, int opti, int codigo, int preco){
+void binary_search(node_t *left, node_t *right, int list_length, int search_by, int code, int price){
 	int i;
-	TpNodo *getmid;
-	//Essa parte faz com que a busca binária seja possível em lista dupla da maneira que a mesma foi implementada, porém é mais eficiente em vetor usando "indices"
-	for(i = 0, getmid = left; i < (int)(listLen/2); i++){
-		getmid = getmid->next;
+	node_t *middle;
+	//This part makes binary search possible on the doubly linked list as it was implemented, but it is more efficient on an array, with "indexes"
+	for(i = 0, middle = left; i < (int)(list_length/2); i++){
+		middle = middle->next;
 	}
-	if(opti == 0){
-		if(getmid->info.codigo == codigo){
-			printf("Produto encontrado:\nNome: %s\nPreço: %.f\nCódigo: %d\n", getmid->info.nome, getmid->info.preco, getmid->info.codigo);
-		}else if(getmid->info.codigo > codigo){
-			_binarySearch(left, getmid, (int)(listLen/2), opti, codigo, preco);
-		}else if(getmid->info.codigo < codigo){
-			_binarySearch(getmid, right, (int)(listLen/2), opti, codigo, preco);
+	if(search_by == 0){
+		if(middle->info.code == code){
+			printf("Product found:\nName: %s\nPrice: %.f\nCode: %d\n", middle->info.name, middle->info.price, middle->info.code);
+		}else if(middle->info.code > code){
+			binary_search(left, middle, (int)(list_length/2), search_by, code, price);
+		}else if(middle->info.code < code){
+			binary_search(middle, right, (int)(list_length/2), search_by, code, price);
 		}else{
-			_limpaTela();
-			printf("Produto não pode estar na lista.\n");
+			clear_screen();
+			printf("The product cannot be in the list.\n");
 		}
-	}else if(opti == 1){
-		if(getmid->info.preco == preco){
-			printf("Produto encontrado:\nNome: %s\nPreço: %.f\nCódigo: %d\n", getmid->info.nome, getmid->info.preco, getmid->info.codigo);
-		}else if(getmid->info.preco > preco){
-			_binarySearch(left, getmid, (int)(listLen/2), opti, codigo, preco);
-		}else if(getmid->info.preco < preco){
-			_binarySearch(getmid, right, (int)(listLen/2), opti, codigo, preco);
+	}else if(search_by == 1){
+		if(middle->info.price == price){
+			printf("Product found:\nName: %s\nPrice: %.f\nCode: %d\n", middle->info.name, middle->info.price, middle->info.code);
+		}else if(middle->info.price > price){
+			binary_search(left, middle, (int)(list_length/2), search_by, code, price);
+		}else if(middle->info.price < price){
+			binary_search(middle, right, (int)(list_length/2), search_by, code, price);
 		}else{
-			_limpaTela();
-			printf("Produto não pode estar na lista.\n");
+			clear_screen();
+			printf("The product cannot be in the list.\n");
 		}
 	}else{
-		printf("Opção inválida.\n");
+		printf("Invalid option.\n");
 	}
 }
 
-TpLista *_criaLista(){
-	TpLista *auxCria = (TpLista*) malloc(sizeof(TpLista));
-	auxCria->first = NULL;
-	auxCria->last = NULL;
-	auxCria->nItens = 0;
-	return auxCria;
+list_t *create_list(){
+	list_t *new_list = (list_t*) malloc(sizeof(list_t));
+	new_list->first = NULL;
+	new_list->last = NULL;
+	new_list->item_count = 0;
+	return new_list;
 }
 
-void _display(TpLista *lista, int display){
-	TpNodo *nodo;
+void display_list(list_t *list, int display){
+	node_t *node;
 	int opt;
-	_limpaTela();
-	if(lista->nItens == 0){
-		printf("Lista vazia!\n");
+	clear_screen();
+	if(list->item_count == 0){
+		printf("Empty list!\n");
 	}else{
 		if(display == 1){
-			printf("Digite 0 para imprimir do inicio ao fim ou 1 para imprimir do fim para o inicio.\n-> ");
+			printf("Type 0 to print from start to end or 1 to print from end to start.\n-> ");
 			scanf("%d", &opt);
 			if(opt == 0){
-				printf("Produtos: \n---------------------------------------------------\n");
-				for(nodo = lista->first; nodo != NULL; nodo = nodo->next){
-					printf("Código: %d\nNome: %s\nPreço: R$ %.2f\n---------------------------------------------------\n", nodo->info.codigo, nodo->info.nome, nodo->info.preco);
+				printf("Products: \n---------------------------------------------------\n");
+				for(node = list->first; node != NULL; node = node->next){
+					printf("Code: %d\nName: %s\nPrice: R$ %.2f\n---------------------------------------------------\n", node->info.code, node->info.name, node->info.price);
 				}
 			}else if(opt == 1){
-				printf("Produtos: \n---------------------------------------------------\n");
-				for(nodo = lista->last; nodo != NULL; nodo = nodo->prev){
-					printf("Código: %d\nNome: %s\nPreço: R$ %.2f\n---------------------------------------------------\n", nodo->info.codigo, nodo->info.nome, nodo->info.preco);
+				printf("Products: \n---------------------------------------------------\n");
+				for(node = list->last; node != NULL; node = node->prev){
+					printf("Code: %d\nName: %s\nPrice: R$ %.2f\n---------------------------------------------------\n", node->info.code, node->info.name, node->info.price);
 				}
 			}else{
-				printf("Opção inválida\n");
+				printf("Invalid option\n");
 			}
 		}else{
-				printf("Produtos: \n---------------------------------------------------\n");
-				for(nodo = lista->first; nodo != NULL; nodo = nodo->next){
-					printf("Código: %d\nNome: %s\nPreço: R$ %.2f\n---------------------------------------------------\n", nodo->info.codigo, nodo->info.nome, nodo->info.preco);
+				printf("Products: \n---------------------------------------------------\n");
+				for(node = list->first; node != NULL; node = node->next){
+					printf("Code: %d\nName: %s\nPrice: R$ %.2f\n---------------------------------------------------\n", node->info.code, node->info.name, node->info.price);
 				}
 		}
 
@@ -195,160 +195,160 @@ void _display(TpLista *lista, int display){
 	}
 }
 
-void _destroiLista(TpLista *lista){
-	TpNodo *auxRemove, *auxRemoveNext;
-	for(auxRemove = lista->first; auxRemove != NULL; auxRemove = auxRemoveNext){
-		auxRemoveNext = auxRemove->next;
-		if(auxRemove->prev == NULL && auxRemove->next == NULL){
-			lista->first = NULL;
-			lista->last = NULL;
-			lista->nItens--;
-			free(auxRemove);
-		}else if(auxRemove->prev == NULL){
-			lista->first = auxRemove->next;
-			lista->first->prev = NULL;
-			lista->nItens--;
-			free(auxRemove);
-		}else if(auxRemove->next == NULL){
-			lista->last = auxRemove->prev;
-			lista->last->next = NULL;
-			lista->nItens--;
-			free(auxRemove);
+void destroy_list(list_t *list){
+	node_t *to_remove, *next_to_remove;
+	for(to_remove = list->first; to_remove != NULL; to_remove = next_to_remove){
+		next_to_remove = to_remove->next;
+		if(to_remove->prev == NULL && to_remove->next == NULL){
+			list->first = NULL;
+			list->last = NULL;
+			list->item_count--;
+			free(to_remove);
+		}else if(to_remove->prev == NULL){
+			list->first = to_remove->next;
+			list->first->prev = NULL;
+			list->item_count--;
+			free(to_remove);
+		}else if(to_remove->next == NULL){
+			list->last = to_remove->prev;
+			list->last->next = NULL;
+			list->item_count--;
+			free(to_remove);
 		}else{
-			auxRemove->prev->next = auxRemove->next;
-			auxRemove->next->prev = auxRemove->prev;
-			lista->nItens--;
-			free(auxRemove);
+			to_remove->prev->next = to_remove->next;
+			to_remove->next->prev = to_remove->prev;
+			list->item_count--;
+			free(to_remove);
 		}
 	}
-	free(lista);
+	free(list);
 }
 
-int _insertionSort(TpLista *lista){	
-	TpNodo *I , *J, *auxTroca, *auxAnterior;
+int insertion_sort(list_t *list){	
+	node_t *I , *J, *swap, *previous;
 	int opt;
-	_limpaTela();
-	if(lista->nItens >= 2){
-		printf("Para ordenar por código digite 0 para ordenar pelo preço 1.\n-> ");
+	clear_screen();
+	if(list->item_count >= 2){
+		printf("To sort by code type 0, to sort by price 1.\n-> ");
 		scanf("%d", &opt);
 		if(opt == 0){
-			for(I = lista->first->next; I != NULL; I = I->next){
-				for(J = I; J != NULL; J = auxAnterior){//verifica se não é o primeiro elemento e se o atual é menor que o anterior
-					auxAnterior = J->prev;
-					if (J->prev != NULL && J->info.codigo < J->prev->info.codigo){
-						auxTroca = J->prev;
-						if(auxTroca->prev == NULL && J->next == NULL){
-							auxTroca->next = J->next;
-							J->next = auxTroca;
-							J->prev = auxTroca->prev;
+			for(I = list->first->next; I != NULL; I = I->next){
+				for(J = I; J != NULL; J = previous){//checks that it is not the first element and that the current one is smaller than the previous one
+					previous = J->prev;
+					if (J->prev != NULL && J->info.code < J->prev->info.code){
+						swap = J->prev;
+						if(swap->prev == NULL && J->next == NULL){
+							swap->next = J->next;
+							J->next = swap;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->first = J;
-							lista->last = J->next;
-						}else if(auxTroca->prev == NULL){
-							auxTroca->next = J->next;
-							J->next = auxTroca;
+							list->first = J;
+							list->last = J->next;
+						}else if(swap->prev == NULL){
+							swap->next = J->next;
+							J->next = swap;
 							
-							auxTroca->next->prev = auxTroca;
+							swap->next->prev = swap;
 							
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->first = J;
+							list->first = J;
 						}else if(J->next == NULL){
-							auxTroca->next = J->next;
-							auxTroca->prev->next = J;
+							swap->next = J->next;
+							swap->prev->next = J;
 
-							J->next = auxTroca;
+							J->next = swap;
 							
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->last = J->next;
+							list->last = J->next;
 						}else{
-							auxTroca->next = J->next;
-							J->next = auxTroca;
+							swap->next = J->next;
+							J->next = swap;
 
-							auxTroca->prev->next = J;
-							auxTroca->next->prev = auxTroca;
+							swap->prev->next = J;
+							swap->next->prev = swap;
 
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;                                                          
 						}	
 					}
 				}
 			}
-			_limpaTela();
-			printf("Ordenado por código via Insertion Sort.\n");
+			clear_screen();
+			printf("Sorted by code with Insertion Sort.\n");
 			return 1;
 		}else if(opt == 1){
-			for(I = lista->first->next; I != NULL; I = I->next){
-				for(J = I; J != NULL; J = auxAnterior){//verifica se não é o primeiro elemento e se o atual é menor que o anterior
-					auxAnterior = J->prev;
-					if (J->prev != NULL && J->info.preco < J->prev->info.preco){
-						auxTroca = J->prev;
-						if(auxTroca->prev == NULL && J->next == NULL){
-							auxTroca->next = J->next;
-							J->next = auxTroca;
-							J->prev = auxTroca->prev;
+			for(I = list->first->next; I != NULL; I = I->next){
+				for(J = I; J != NULL; J = previous){//checks that it is not the first element and that the current one is smaller than the previous one
+					previous = J->prev;
+					if (J->prev != NULL && J->info.price < J->prev->info.price){
+						swap = J->prev;
+						if(swap->prev == NULL && J->next == NULL){
+							swap->next = J->next;
+							J->next = swap;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->first = J;
-							lista->last = J->next;
-						}else if(auxTroca->prev == NULL){
-							auxTroca->next = J->next;
-							J->next = auxTroca;
+							list->first = J;
+							list->last = J->next;
+						}else if(swap->prev == NULL){
+							swap->next = J->next;
+							J->next = swap;
 							
-							auxTroca->next->prev = auxTroca;
+							swap->next->prev = swap;
 							
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->first = J;
+							list->first = J;
 						}else if(J->next == NULL){
-							auxTroca->next = J->next;
-							auxTroca->prev->next = J;
+							swap->next = J->next;
+							swap->prev->next = J;
 
-							J->next = auxTroca;
+							J->next = swap;
 							
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;
 
-							lista->last = J->next;
+							list->last = J->next;
 						}else{
-							auxTroca->next = J->next;
-							J->next = auxTroca;
+							swap->next = J->next;
+							J->next = swap;
 
-							auxTroca->prev->next = J;
-							auxTroca->next->prev = auxTroca;
+							swap->prev->next = J;
+							swap->next->prev = swap;
 
-							J->prev = auxTroca->prev;
+							J->prev = swap->prev;
 							J->next->prev = J;                                                          
 						}	
 					}
 				}
 			}
-			_limpaTela();
-			printf("Ordenado por preço via Insertion Sort.\n");
+			clear_screen();
+			printf("Sorted by price with Insertion Sort.\n");
 			return 1;
 		}else{
-			_limpaTela();
-			printf("Opção inválida.\n");
+			clear_screen();
+			printf("Invalid option.\n");
 		}
 		if(opt == 1 || opt == 0){	
 			free(I);
 			free(J);
-			free(auxTroca);
-			free(auxAnterior);
+			free(swap);
+			free(previous);
 		}
 	}else{
-		_limpaTela();
-		printf("Não há elementos o suficiente para ordenar.\n");
+		clear_screen();
+		printf("There are not enough elements to sort.\n");
 	}
 	return 0;
 }
 
-void _limpaTela(){
+void clear_screen(){
 	#ifdef win32
 		system("cls");
 	#elif linux
@@ -356,305 +356,305 @@ void _limpaTela(){
 	#endif
 }
 
-int _pop(TpLista *lista, int flag){
-	TpNodo *auxRemove, *auxRemoveNext;
-	int codigo;
-	if(lista->nItens == 0 ){
-		_limpaTela();
-		printf("Lista vazia!\n");
+int pop(list_t *list, int flag){
+	node_t *to_remove, *next_to_remove;
+	int code;
+	if(list->item_count == 0 ){
+		clear_screen();
+		printf("Empty list!\n");
 	}else{
 		if(flag == 1){
-			printf("Digite o código do produto a ser removido: \n-> ");
-			scanf("%d", &codigo);
-			for(auxRemove = lista->first; auxRemove != NULL; auxRemove = auxRemove->next){
-				if(auxRemove->info.codigo == codigo){
-					if(auxRemove->prev == NULL && auxRemove->next == NULL){
-						lista->first = NULL;
-						lista->last = NULL;
-						lista->nItens--;
-						free(auxRemove);
-					}else if(auxRemove->prev == NULL){
-						lista->first = auxRemove->next;
-						lista->first->prev = NULL;
-						lista->nItens--;
-						free(auxRemove);
-					}else if(auxRemove->next == NULL){
-						lista->last = auxRemove->prev;
-						lista->last->next = NULL;
-						lista->nItens--;
-						free(auxRemove);
+			printf("Type the code of the product to remove: \n-> ");
+			scanf("%d", &code);
+			for(to_remove = list->first; to_remove != NULL; to_remove = to_remove->next){
+				if(to_remove->info.code == code){
+					if(to_remove->prev == NULL && to_remove->next == NULL){
+						list->first = NULL;
+						list->last = NULL;
+						list->item_count--;
+						free(to_remove);
+					}else if(to_remove->prev == NULL){
+						list->first = to_remove->next;
+						list->first->prev = NULL;
+						list->item_count--;
+						free(to_remove);
+					}else if(to_remove->next == NULL){
+						list->last = to_remove->prev;
+						list->last->next = NULL;
+						list->item_count--;
+						free(to_remove);
 					}else{
-						auxRemove->prev->next = auxRemove->next;
-						auxRemove->next->prev = auxRemove->prev;
-						lista->nItens--;
-						free(auxRemove);
+						to_remove->prev->next = to_remove->next;
+						to_remove->next->prev = to_remove->prev;
+						list->item_count--;
+						free(to_remove);
 					}
 				}
 			}
-			_limpaTela();
-			printf("Elemento da lista removido com sucesso.\n");
+			clear_screen();
+			printf("Element removed from the list.\n");
 		}else{
-			for(auxRemove = lista->first; auxRemove != NULL; auxRemove = auxRemoveNext){
-				auxRemoveNext = auxRemove->next;
-				if(auxRemove->prev == NULL && auxRemove->next == NULL){
-					lista->first = NULL;
-					lista->last = NULL;
-					lista->nItens--;
-					free(auxRemove);
-				}else if(auxRemove->prev == NULL){
-					lista->first = auxRemove->next;
-					lista->first->prev = NULL;
-					lista->nItens--;
-					free(auxRemove);
-				}else if(auxRemove->next == NULL){
-					lista->last = auxRemove->prev;
-					lista->last->next = NULL;
-					lista->nItens--;
-					free(auxRemove);
+			for(to_remove = list->first; to_remove != NULL; to_remove = next_to_remove){
+				next_to_remove = to_remove->next;
+				if(to_remove->prev == NULL && to_remove->next == NULL){
+					list->first = NULL;
+					list->last = NULL;
+					list->item_count--;
+					free(to_remove);
+				}else if(to_remove->prev == NULL){
+					list->first = to_remove->next;
+					list->first->prev = NULL;
+					list->item_count--;
+					free(to_remove);
+				}else if(to_remove->next == NULL){
+					list->last = to_remove->prev;
+					list->last->next = NULL;
+					list->item_count--;
+					free(to_remove);
 				}else{
-					auxRemove->prev->next = auxRemove->next;
-					auxRemove->next->prev = auxRemove->prev;
-					lista->nItens--;
-					free(auxRemove);
+					to_remove->prev->next = to_remove->next;
+					to_remove->next->prev = to_remove->prev;
+					list->item_count--;
+					free(to_remove);
 				}
 			}
-			_limpaTela();
-			printf("Todos elementos da lista foram apagados.\n");
+			clear_screen();
+			printf("Every element of the list was erased.\n");
 		}
 	}
 	return 0;
 }
 
-int _push(TpLista *lista){
-	TpNodo *aux = (TpNodo*) malloc(sizeof(TpNodo));
-	_limpaTela();
-	printf("Digite o código do produto: \n-> ");
-	scanf("%d", &aux->info.codigo);
-	printf("Digite o nome do produto: \n-> ");
+int push(list_t *list){
+	node_t *aux = (node_t*) malloc(sizeof(node_t));
+	clear_screen();
+	printf("Type the code of the product: \n-> ");
+	scanf("%d", &aux->info.code);
+	printf("Type the name of the product: \n-> ");
 	getchar();
-	fgets(aux->info.nome, 20, stdin);
-	aux->info.nome[strlen(aux->info.nome) - 1] = '\0';
-	printf("Digite o preço do produto: \n-> ");
-	scanf("%f", &aux->info.preco);
+	fgets(aux->info.name, 20, stdin);
+	aux->info.name[strlen(aux->info.name) - 1] = '\0';
+	printf("Type the price of the product: \n-> ");
+	scanf("%f", &aux->info.price);
 
-	if(lista->nItens == 0){//Lista vazia
+	if(list->item_count == 0){//Empty list
 		aux->prev = NULL;
 		aux->next = NULL;
-		lista->first = aux;
-		lista->last = aux;
-		lista->nItens++;
-	}else{//Insere em sequência
-		lista->last->next = aux;
-		aux->prev = lista->last;
+		list->first = aux;
+		list->last = aux;
+		list->item_count++;
+	}else{//Inserts at the end
+		list->last->next = aux;
+		aux->prev = list->last;
 		aux->next = NULL;
-		lista->last = aux;
-		lista->nItens++;
+		list->last = aux;
+		list->item_count++;
 	}
 	return 0;
 }
 
-void _preencheLista(TpLista *lista){
+void fill_list(list_t *list){
 	int i, siz;
 	char aux[112];
 	srand(time(NULL));
-	_limpaTela();
-	printf("Digite a quantidade de números pra gerar aleatóriamente(caso queira 100 digite um valor <= 0)\n-> ");
+	clear_screen();
+	printf("Type how many numbers to generate at random(for 100 type a value <= 0)\n-> ");
 	scanf("%d", &siz);
 	if(siz <= 0)
 		siz = 100;
 	for(i = 0; i < siz; i++){
-		TpNodo *nodo = (TpNodo*) malloc(sizeof(TpNodo));
-		nodo->info.codigo = rand() % 1000;
-		sprintf(aux, "%d", indice);
-		strcpy(nodo->info.nome, "Nº");
-		strcat(nodo->info.nome, aux);
-		strcat(nodo->info.nome, " gerado \"aleatoriamente\".");
-		nodo->info.preco = ((float)(rand() % (1000) - (rand() % 1000)/rand()%100)*100.3)/100.5;
-		if(lista->nItens == 0){//Lista vazia
-			nodo->prev = NULL;
-			nodo->next = NULL;
-			lista->first = nodo;
-			lista->last = nodo;
-			lista->nItens++;
-		}else{//Insere em sequência
-			lista->last->next = nodo;
-			nodo->prev = lista->last;
-			nodo->next = NULL;
-			lista->last = nodo;
-			lista->nItens++;
+		node_t *node = (node_t*) malloc(sizeof(node_t));
+		node->info.code = rand() % 1000;
+		sprintf(aux, "%d", next_index);
+		strcpy(node->info.name, "Nº");
+		strcat(node->info.name, aux);
+		strcat(node->info.name, " gerado \"aleatoriamente\".");
+		node->info.price = ((float)(rand() % (1000) - (rand() % 1000)/rand()%100)*100.3)/100.5;
+		if(list->item_count == 0){//Empty list
+			node->prev = NULL;
+			node->next = NULL;
+			list->first = node;
+			list->last = node;
+			list->item_count++;
+		}else{//Inserts at the end
+			list->last->next = node;
+			node->prev = list->last;
+			node->next = NULL;
+			list->last = node;
+			list->item_count++;
 		}
-		indice++;
+		next_index++;
 	}
 }
 
-int _selectionSort(TpLista *lista){
-	TpNodo *auxTroca, *J, *I, *menor, *Inext;
+int selection_sort(list_t *list){
+	node_t *swap, *J, *I, *smallest, *next_i;
 	int opt;
-	if(lista->nItens >= 2){
-		_limpaTela();
-		printf("Para ordenar por código digite 0 para ordenar pelo preço 1\n-> ");
+	if(list->item_count >= 2){
+		clear_screen();
+		printf("To sort by code type 0, to sort by price 1\n-> ");
 		scanf("%d", &opt);
 		if(opt == 0){
-			for(I = lista->first; I != NULL; I = Inext){
-				menor = I;
+			for(I = list->first; I != NULL; I = next_i){
+				smallest = I;
 				for(J = I->next; J != NULL; J = J->next){
-					if(menor->info.codigo > J->info.codigo)
-						menor = J;
+					if(smallest->info.code > J->info.code)
+						smallest = J;
 				}
-				Inext = I->next;
-				if(menor != I){
-					if(I->prev == NULL && menor->next == NULL){
-						menor->next = I->next;
-						menor->next->prev = menor;
+				next_i = I->next;
+				if(smallest != I){
+					if(I->prev == NULL && smallest->next == NULL){
+						smallest->next = I->next;
+						smallest->next->prev = smallest;
 							
-						I->prev = menor->prev;
+						I->prev = smallest->prev;
 
-						menor->prev = NULL;
+						smallest->prev = NULL;
 
 						I->prev->next = I;
 						I->next = NULL;
 
-						lista->first = menor;
-						lista->last = I;
-					}else if(menor->next == NULL){
-						I->prev->next = menor;
-						menor->next = I->next;
+						list->first = smallest;
+						list->last = I;
+					}else if(smallest->next == NULL){
+						I->prev->next = smallest;
+						smallest->next = I->next;
 
-						menor->next->prev = menor;
+						smallest->next->prev = smallest;
 						I->next = NULL;
 
-						menor->prev->next = I;
-						auxTroca = I->prev;
+						smallest->prev->next = I;
+						swap = I->prev;
 
-						I->prev = menor->prev;
-						menor->prev = auxTroca;
+						I->prev = smallest->prev;
+						smallest->prev = swap;
 
-						lista->last = I;
+						list->last = I;
 					}else if(I->prev == NULL){
-						I->prev = menor->prev;
+						I->prev = smallest->prev;
 						I->prev->next = I;
 
-						menor->prev = NULL;
+						smallest->prev = NULL;
 
-						auxTroca = menor->next;
+						swap = smallest->next;
 
-						menor->next = I->next;
-						menor->next->prev = menor;
+						smallest->next = I->next;
+						smallest->next->prev = smallest;
 
-						I->next = auxTroca;
+						I->next = swap;
 						I->next->prev = I;
 
-						lista->first = menor;  
+						list->first = smallest;  
 					}else{
-						 auxTroca = I->prev;
+						 swap = I->prev;
 
-						 I->prev = menor->prev;
+						 I->prev = smallest->prev;
 						 I->prev->next = I;
 
-						 menor->prev = auxTroca;
-						 menor->prev->next = menor;
+						 smallest->prev = swap;
+						 smallest->prev->next = smallest;
 
-						 auxTroca = menor->next;
+						 swap = smallest->next;
 
-						 menor->next = I->next;
-						 menor->next->prev = menor;
+						 smallest->next = I->next;
+						 smallest->next->prev = smallest;
 
-						 I->next = auxTroca;
+						 I->next = swap;
 						 I->next->prev = I;
 					}
 
 				}
 			}
-			_limpaTela();
-			printf("Ordenado por código via Selection Sort\n");
+			clear_screen();
+			printf("Sorted by code with Selection Sort\n");
 			return 1;
 		}else if(opt == 1){
-			for(I = lista->first; I != NULL; I = Inext){
-				menor = I;
+			for(I = list->first; I != NULL; I = next_i){
+				smallest = I;
 				for(J = I->next; J != NULL; J = J->next){
-					if(menor->info.preco > J->info.preco)
-						menor = J;
+					if(smallest->info.price > J->info.price)
+						smallest = J;
 				}
-				Inext = I->next;
-				if(menor != I){
-					if(I->prev == NULL && menor->next == NULL){
-						menor->next = I->next;
-						menor->next->prev = menor;
+				next_i = I->next;
+				if(smallest != I){
+					if(I->prev == NULL && smallest->next == NULL){
+						smallest->next = I->next;
+						smallest->next->prev = smallest;
 							
-						I->prev = menor->prev;
+						I->prev = smallest->prev;
 
-						menor->prev = NULL;
+						smallest->prev = NULL;
 
 						I->prev->next = I;
 						I->next = NULL;
 
-						lista->first = menor;
-						lista->last = I;
-					}else if(menor->next == NULL){
-						I->prev->next = menor;
-						menor->next = I->next;
+						list->first = smallest;
+						list->last = I;
+					}else if(smallest->next == NULL){
+						I->prev->next = smallest;
+						smallest->next = I->next;
 
-						menor->next->prev = menor;
+						smallest->next->prev = smallest;
 						I->next = NULL;
 
-						menor->prev->next = I;
-						auxTroca = I->prev;
+						smallest->prev->next = I;
+						swap = I->prev;
 
-						I->prev = menor->prev;
-						menor->prev = auxTroca;
+						I->prev = smallest->prev;
+						smallest->prev = swap;
 
-						lista->last = I;
+						list->last = I;
 					}else if(I->prev == NULL){
-						I->prev = menor->prev;
+						I->prev = smallest->prev;
 						I->prev->next = I;
 
-						menor->prev = NULL;
+						smallest->prev = NULL;
 
-						auxTroca = menor->next;
+						swap = smallest->next;
 
-						menor->next = I->next;
-						menor->next->prev = menor;
+						smallest->next = I->next;
+						smallest->next->prev = smallest;
 
-						I->next = auxTroca;
+						I->next = swap;
 						I->next->prev = I;
 
-						lista->first = menor;  
+						list->first = smallest;  
 					}else{
-						 auxTroca = I->prev;
+						 swap = I->prev;
 
-						 I->prev = menor->prev;
+						 I->prev = smallest->prev;
 						 I->prev->next = I;
 
-						 menor->prev = auxTroca;
-						 menor->prev->next = menor;
+						 smallest->prev = swap;
+						 smallest->prev->next = smallest;
 
-						 auxTroca = menor->next;
+						 swap = smallest->next;
 
-						 menor->next = I->next;
-						 menor->next->prev = menor;
+						 smallest->next = I->next;
+						 smallest->next->prev = smallest;
 
-						 I->next = auxTroca;
+						 I->next = swap;
 						 I->next->prev = I;
 					}
 				}
 			}
-			_limpaTela();
-			printf("Ordenado por código via Selection Sort\n");
+			clear_screen();
+			printf("Sorted by code with Selection Sort\n");
 			return 1;
 		}else{
-			_limpaTela();
-			printf("Opção inválida\n");
+			clear_screen();
+			printf("Invalid option\n");
 		}
 		if(opt == 1 || opt == 0){	
 			free(I);
 			free(J);
-			free(menor);
-			free(Inext);
-			free(auxTroca);
+			free(smallest);
+			free(next_i);
+			free(swap);
 		}
 	}else{
-		_limpaTela();
-		printf("Não há elementos o suficiente para ordenar\n");
+		clear_screen();
+		printf("There are not enough elements to sort\n");
 	}
 	return 0;
 }

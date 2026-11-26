@@ -1,70 +1,70 @@
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Digite o valor do elemento que deseja inserir
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
 ->
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Digite o valor do elemento que deseja inserir
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to insert
 ->
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Chave [0] não possui elementos
-Chave [1] não possui elementos
-Chave [2] não possui elementos
-Chave [3] = 3
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Key [0] has no elements
+Key [1] has no elements
+Key [2] has no elements
+Key [3] = 3
 
-Chave [4] não possui elementos
-Chave [5] = 5
+Key [4] has no elements
+Key [5] = 5
 
-Chave [6] não possui elementos
-Chave [7] não possui elementos
-
-MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Digite o valor do elemento que deseja buscar
-->O valor está em 3
+Key [6] has no elements
+Key [7] has no elements
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Digite o valor do elemento que deseja buscar
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to search for
+->The value is in 3
+
+MENU:
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Type the value of the element to search for
 ->
 
 
-O valor informado não existe neste conjunto de dados
+The value given is not in this data set
 
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
 ->
 
 
-Opção inválida!
+Invalid option!
 
 
 MENU:
-(1) Inserir um elemento
-(2) Procurar um elemento
-(3) Mostrar todos elementos
-(0) Sair
-->Saindo...
+(1) Insert an element
+(2) Search for an element
+(3) Show every element
+(0) Exit
+->Exiting...

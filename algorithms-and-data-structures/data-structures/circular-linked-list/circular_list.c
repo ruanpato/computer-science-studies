@@ -2,124 +2,124 @@
 #include <stdlib.h>
 /*Struct---------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-typedef struct EL{
-	int Informacion;
-	struct EL * Cerca;
-} List; 
+typedef struct node{
+	int value;
+	struct node * next;
+} list_t; 
 
-/*Inicializar----------------------------------------------------------------------------------------------------------------------------------------------*/
+/*Initialise-----------------------------------------------------------------------------------------------------------------------------------------------*/
 
-List * Incializacion(){
+list_t * init_list(){
 	return NULL;
 }
 
-/*Insercion--------------------------------------------------------------------------------------------------------------------------------------------*/
+/*Insertion--------------------------------------------------------------------------------------------------------------------------------------------*/
 
-List * Insercion(List * XR, int Informacion){
-	List * n = (List*)malloc(sizeof(List));
-	List * r, * p, * a, * b;
+list_t * insert(list_t * head, int value){
+	list_t * n = (list_t*)malloc(sizeof(list_t));
+	list_t * r, * p, * a, * b;
 	int aux;
 
-	n->Informacion = Informacion;
+	n->value = value;
 
-	if(XR == NULL){
-		XR = n;
-		n->Cerca = n;
-		return XR;
+	if(head == NULL){
+		head = n;
+		n->next = n;
+		return head;
 	}
 
-	if(XR->Cerca == XR){
-		XR->Cerca = n;
-		n->Cerca = XR;
-		if(XR->Informacion < n->Informacion){
-			aux = XR->Informacion;
-			XR->Informacion = n->Informacion;
-			n->Informacion = aux;
+	if(head->next == head){
+		head->next = n;
+		n->next = head;
+		if(head->value < n->value){
+			aux = head->value;
+			head->value = n->value;
+			n->value = aux;
 		}
-		return XR;
+		return head;
 	}
 
-	r = p = XR;
-	r = r->Cerca;
-	for(;r != XR; r = r->Cerca){
+	r = p = head;
+	r = r->next;
+	for(;r != head; r = r->next){
 		p = r;
 	}
 
-	p->Cerca = n;
-	n->Cerca = r;
+	p->next = n;
+	n->next = r;
 
-	a = b = XR;
-	a = a->Cerca;
-	for(;a != XR; a = a->Cerca){
-		if(a->Informacion > b->Informacion){
-			aux = a->Informacion;
-			a->Informacion = b->Informacion;
-			b->Informacion = aux;
+	a = b = head;
+	a = a->next;
+	for(;a != head; a = a->next){
+		if(a->value > b->value){
+			aux = a->value;
+			a->value = b->value;
+			b->value = aux;
 		}
 		b = a;
 	}
 
-	return XR;
+	return head;
 }
 
-/*Borrar------------------------------------------------------------------------------------------------------------------------------------------------*/
+/*Remove------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-List * Borrar(List * XR, int Informacion){
-	List * p, * r;
-	p = r = XR;
-	if(XR->Cerca == XR){
-		if(XR->Informacion == Informacion){
-			free(XR);
-			XR = NULL;
+list_t * erase(list_t * head, int value){
+	list_t * p, * r;
+	p = r = head;
+	if(head->next == head){
+		if(head->value == value){
+			free(head);
+			head = NULL;
 		}
-		return XR;
+		return head;
 	}
 
-	r = r->Cerca;
-	for(;r != XR; r = r->Cerca){
-		if(r->Informacion == Informacion){
-			p->Cerca = r->Cerca;
+	r = r->next;
+	for(;r != head; r = r->next){
+		if(r->value == value){
+			p->next = r->next;
 			free(r);
 			r = NULL;
-			return XR;
+			return head;
 		}
 		p = r;
 	}
-	return XR;
+	return head;
 }
 
-/*Impresion-----------------------------------------------------------------------------------------------------------------------------------------------*/
+/*Printing------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-void Impression(List *XR){
-	List *p = XR;
+void print_list(list_t *head){
+	list_t *p = head;
 	
 	if(p != NULL){
 		do{
-			printf("%d\n", p->Informacion);
-			p = p->Cerca;
-		}while(p != XR);
+			printf("%d\n", p->value);
+			p = p->next;
+		}while(p != head);
 	}else{
-		printf("\nA List esta vazia\n");
+		printf("\nThe list is empty\n");
 	}
 }
 
 /*Main-----------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 int main(){
-	List * XR = Incializacion();
-	XR = Insercion(XR,2);
-	XR = Insercion(XR,1);
-	XR = Insercion(XR,13);
-	XR = Insercion(XR,37);
-	XR = Insercion(XR,559);
-	XR = Insercion(XR,5591);
-	XR = Insercion(XR,1123);
-	Impression(XR);
-	Borrar(XR,5);
-	Borrar(XR,5591);
+	list_t * head = init_list();
+	head = insert(head,2);
+	head = insert(head,1);
+	head = insert(head,13);
+	head = insert(head,37);
+	head = insert(head,559);
+	head = insert(head,5591);
+	head = insert(head,1123);
+	print_list(head);
+	erase(head,5);
+	erase(head,5591);
 	printf("\n/===========================================================================================================================================================/\n\n");
-	Impression(XR);
+	print_list(head);
 	return 0;
 }
 
-/*FIM==========================================================================================================================================================*/
+/*END==========================================================================================================================================================*/

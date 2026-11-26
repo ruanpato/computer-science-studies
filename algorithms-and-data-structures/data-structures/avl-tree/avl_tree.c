@@ -2,75 +2,75 @@
 #include<stdlib.h> 
 
 
-typedef struct nodo{
-    int info; // Informação armazenada na árvore
-    struct nodo *esquerda,*direita; // Nodos em sequência
-    int fb; // Fator de balanceamento
-}nodo;
+typedef struct node{
+    int info; // Information stored in the tree
+    struct node *left,*right; // Next nodes
+    int bf; // Balance factor
+}node_t;
 
-void allFB(nodo *node);
-nodo *inserir(nodo *node,int); // Insere um nodo na árvore
-nodo *Delete(nodo *node,int); // Deleta um nodo da árvore
-void preordem(nodo *node); // Exibe os nodos em prordem
-void emordemFB(nodo *node); //
-void emordem(nodo *node); // Exibe os nodos emordem
-void posordem(nodo *node); // Exibe os nodos em posordem
-int altura(nodo *node); // Retorna a altura da árvore
-nodo *rotacaodireita(nodo *node); // Rotação Right
-nodo *rotacaoesquerda(nodo *node); // Rotação Left
-nodo *RR(nodo *node); // Faz rotação Right-Right
-nodo *LL(nodo *node); // Faz rotaçao Left-Left
-nodo *LR(nodo *node); // Faz rotação Left-Right
-nodo *RL(nodo *node); // Faz rotação Righut-Left
-int FB(nodo *node);
+void update_all_bf(node_t *node);
+node_t *insert(node_t *node,int); // Inserts a node into the tree
+node_t *remove_value(node_t *node,int); // Deletes a node from the tree
+void pre_order(node_t *node); // Shows the nodes in pre order
+void in_order_bf(node_t *node); //
+void in_order(node_t *node); // Shows the nodes in order
+void post_order(node_t *node); // Shows the nodes in post order
+int height(node_t *node); // Returns the height of the tree
+node_t *rotate_right(node_t *node); // Right rotation
+node_t *rotate_left(node_t *node); // Left rotation
+node_t *rr_rotation(node_t *node); // Right-Right rotation
+node_t *ll_rotation(node_t *node); // Left-Left rotation
+node_t *lr_rotation(node_t *node); // Left-Right rotation
+node_t *rl_rotation(node_t *node); // Right-Left rotation
+int balance_factor(node_t *node);
  
 int main(){
-    nodo *root = NULL;
+    node_t *root = NULL;
     int x,n,i,op;
     
     do{
-        printf("\n1)Criar");
-        printf("\n2)Inserir");
-        printf("\n3)Deletar");
-        printf("\n4)Imprimir");
-        printf("\n5)Sair");
-        printf("\n\nInforme a sua escolha: ");
+        printf("\n1)Create");
+        printf("\n2)Insert");
+        printf("\n3)Delete");
+        printf("\n4)Print");
+        printf("\n5)Exit");
+        printf("\n\nType your choice: ");
         scanf("%d",&op);
         
         switch(op){
             case 1:
-                printf("\nInforme o número de elemetos: ");
+                printf("\nType the number of elements: ");
                 scanf("%d",&n);
-                printf("\nEntre com o elementos da árvore: ");
+                printf("\nType the elements of the tree: ");
                 root=NULL;
                 for(i=0;i<n;i++){
                     scanf("%d",&x);
-                    root = inserir(root, x);
+                    root = insert(root, x);
                 }
-                allFB(root);
+                update_all_bf(root);
                 break;
                 
             case 2:
-                printf("\nInforme um dado: ");
+                printf("\nType a value: ");
                 scanf("%d",&x);
-                root = inserir(root,x);
-                allFB(root);
+                root = insert(root,x);
+                update_all_bf(root);
                 break;
                     
             case 3:
-                printf("\nInforme um dado:");
+                printf("\nType a value:");
                 scanf("%d",&x);
-                root = Delete(root,x);
-                allFB(root);
+                root = remove_value(root,x);
+                update_all_bf(root);
                 break;
             
             case 4: 
-                printf("\nSequência em Pré Ordem: ");
-                preordem(root);
-                printf("\n\nSequência Em Ordem: ");
-                emordem(root);
-                printf("\n\nSequência Pós Ordem: ");
-                posordem(root);
+                printf("\nPre order sequence: ");
+                pre_order(root);
+                printf("\n\nIn order sequence: ");
+                in_order(root);
+                printf("\n\nPost order sequence: ");
+                post_order(root);
                 printf("\n");
                 break;
         }
@@ -79,244 +79,244 @@ int main(){
     return 0;
 }
  
-void allFB(nodo *node){   //allFB - Fator de Balanceamento
+void update_all_bf(node_t *node){   //update_all_bf - Balance Factor
     if(node!=NULL){
-        node->fb = altura(node);
-        allFB(node->esquerda);
-        node->fb = altura(node);
-        /*if(node->direita != NULL && node->esquerda != NULL)
-            printf("(FB=%d)Node = %d, (FB=%d)Node->direita = %d, (FB=%d)Node->esquerda = %d\n", node->fb, node->info, node->direita->fb, node->direita->info, node->esquerda->fb, node->esquerda->info);
-        else if(node->esquerda != NULL)
-            printf("(FB=%d)Node = %d, (FB=%d)Node->esquerda = %d\n", node->fb, node->info, node->esquerda->fb, node->esquerda->info);
-        else if(node->direita != NULL)
-            printf("(FB=%d)Node = %d, (FB=%d)Node->direita = %d\n", node->fb, node->info, node->direita->fb, node->direita->info);
+        node->bf = height(node);
+        update_all_bf(node->left);
+        node->bf = height(node);
+        /*if(node->right != NULL && node->left != NULL)
+            printf("(BF=%d)Node = %d, (BF=%d)Node->right = %d, (BF=%d)Node->left = %d\n", node->bf, node->info, node->right->bf, node->right->info, node->left->bf, node->left->info);
+        else if(node->left != NULL)
+            printf("(BF=%d)Node = %d, (BF=%d)Node->left = %d\n", node->bf, node->info, node->left->bf, node->left->info);
+        else if(node->right != NULL)
+            printf("(BF=%d)Node = %d, (BF=%d)Node->right = %d\n", node->bf, node->info, node->right->bf, node->right->info);
         else
-            printf("(FB=%d)Node = %d\n", node->fb, node->info);*/
-        allFB(node->direita);
+            printf("(BF=%d)Node = %d\n", node->bf, node->info);*/
+        update_all_bf(node->right);
     }
 }
 
-nodo *inserir(nodo *T,int x){
+node_t *insert(node_t *T,int x){
     if(T==NULL){
-        nodo *novo = (nodo*) malloc(sizeof(nodo));
-        novo->info = x;
-        novo->esquerda = NULL;
-        novo->direita = NULL;
-        novo->fb = FB(novo);
-        return novo;
+        node_t *new_node = (node_t*) malloc(sizeof(node_t));
+        new_node->info = x;
+        new_node->left = NULL;
+        new_node->right = NULL;
+        new_node->bf = balance_factor(new_node);
+        return new_node;
     }else
-        if(x > T->info){ // insira na subárvore direita
-            T->direita = inserir(T->direita, x);
-            if(FB(T) == -2)
-                if(x > T->direita->info)
-                    T = RR(T);
+        if(x > T->info){ // insert into the right subtree
+            T->right = insert(T->right, x);
+            if(balance_factor(T) == -2)
+                if(x > T->right->info)
+                    T = rr_rotation(T);
                 else
-                    T = RL(T);
+                    T = rl_rotation(T);
         }else
             if(x < T->info){
-                T->esquerda = inserir(T->esquerda, x);
-                if(FB(T) == 2)
-                    if(x < T->esquerda->info)
-                        T = LL(T);
+                T->left = insert(T->left, x);
+                if(balance_factor(T) == 2)
+                    if(x < T->left->info)
+                        T = ll_rotation(T);
                     else
-                        T = LR(T);
+                        T = lr_rotation(T);
             }
         
-        T->fb = altura(T);
+        T->bf = height(T);
         
         return(T);
 }
  
-nodo * Delete(nodo *T,int x){
-    nodo *p;
+node_t * remove_value(node_t *T,int x){
+    node_t *p;
 
     if(T==NULL){
         return T;
 /*    if(x > T->info)
-        T->direita = Delete(T-direita, x);
+        T->right = remove_value(T-right, x);
     else if(x < T->info)
-        T->esquerda = Delete(T->esquerda, x);
+        T->left = remove_value(T->left, x);
     else{
-        if(T->direita == NULL && T->esquerda == NULL){
+        if(T->right == NULL && T->left == NULL){
             free(T);
             T = NULL;
-        }else if(T->esquerda != NULL && T->direita == NULL){
-            nodo *aux = T->esquerda;
-            T = T->esquerda;
+        }else if(T->left != NULL && T->right == NULL){
+            node_t *aux = T->left;
+            T = T->left;
             free(aux);
-        }else if(T->direita != NULL && T->esquerda == NULL){
-            nodo *aux = T->direita;
-            T = T->direita;
+        }else if(T->right != NULL && T->left == NULL){
+            node_t *aux = T->right;
+            T = T->right;
             free(aux);
         }else{
-            nodo *aux = menorNodo(T->direita);
+            node_t *aux = smallest_node(T->right);
             T->info = aux->info;
-            T->direita = Delete(T->direita, aux->info);
+            T->right = remove_value(T->right, aux->info);
         }
     }
 
     if(T==NULL)//{
         return T;*/
     }else
-        if(x > T->info){ // Insira na subárvore esquerda
-            T->direita = Delete(T->direita,x);
-            if(FB(T) == 2)
-                if(FB(T->esquerda) >= 0)
-                    T = LL(T);
+        if(x > T->info){ // Remove from the right subtree
+            T->right = remove_value(T->right,x);
+            if(balance_factor(T) == 2)
+                if(balance_factor(T->left) >= 0)
+                    T = ll_rotation(T);
                 else
-                    T = LR(T);
+                    T = lr_rotation(T);
         }else
             if(x < T->info){
-                T->esquerda = Delete(T->esquerda, x);
-                if(FB(T) == -2)    // Rebalancear durante a conclusão
-                    if(FB(T->direita) <= 0)
-                        T = RR(T);
+                T->left = remove_value(T->left, x);
+                if(balance_factor(T) == -2)    // Rebalance on the way back
+                    if(balance_factor(T->right) <= 0)
+                        T = rr_rotation(T);
                     else
-                        T = RL(T);
+                        T = rl_rotation(T);
             }else{
-                // Os dados a serem excluídos são encontrados
-                if(T->direita != NULL){    // Delete seu sucessor Em Ordem
-                    p = T->direita;
-                //printf("\nSequência em Pré Ordem: ");
-                //preordem(T);
+                // The data to delete was found
+                if(T->right != NULL){    // Remove its in-order successor
+                    p = T->right;
+                //printf("\nPre order sequence: ");
+                //pre_order(T);
                     
-                    while(p->esquerda != NULL)
-                        p = p->esquerda;
+                    while(p->left != NULL)
+                        p = p->left;
                     
                     T->info = p->info;
-                    T->direita = Delete(T->direita, p->info);
+                    T->right = remove_value(T->right, p->info);
                     
-                    if(FB(T)==2)// Rebalancear durante a conclusão
-                        if(FB(T->esquerda)>=0)
-                            T = LL(T);
+                    if(balance_factor(T)==2)// Rebalance on the way back
+                        if(balance_factor(T->left)>=0)
+                            T = ll_rotation(T);
                         else
-                            T = LR(T);\
+                            T = lr_rotation(T);\
                 }
                 else
-                    return(T->esquerda);
+                    return(T->left);
             }
-    T->fb = altura(T);
+    T->bf = height(T);
     return(T);
 }
 
-int altura(nodo *node){
-    int sae,sad;
+int height(node_t *node){
+    int left_height,right_height;
     if(node==NULL)
         return(0);
     
-    if(node->esquerda==NULL)
-        sae=0;
+    if(node->left==NULL)
+        left_height=0;
     else
-        sae=1+node->esquerda->fb;
+        left_height=1+node->left->bf;
         
-    if(node->direita==NULL)
-        sad=0;
+    if(node->right==NULL)
+        right_height=0;
     else
-        sad=1+node->direita->fb;
+        right_height=1+node->right->bf;
     
-    if(sae>sad)
-        return(sae);
+    if(left_height>right_height)
+        return(left_height);
     
-    return(sad);
+    return(right_height);
 }
  
-nodo * rotacaodireita(nodo *node){
-    nodo *aux0 = node->esquerda, *aux1 = node->direita;
+node_t * rotate_right(node_t *node){
+    node_t *aux0 = node->left, *aux1 = node->right;
     
-    aux0->direita = node;
-    node->esquerda = aux1;
+    aux0->right = node;
+    node->left = aux1;
     
-    node->fb = FB(node);
-    aux0->fb = FB(aux0);
+    node->bf = balance_factor(node);
+    aux0->bf = balance_factor(aux0);
 
     return aux0;
 }
  
-nodo * rotacaoesquerda(nodo *node){
-    nodo *aux2 = node->direita, *aux3 = node->esquerda;
+node_t * rotate_left(node_t *node){
+    node_t *aux2 = node->right, *aux3 = node->left;
 
-    aux2->esquerda = node;
-    node->direita = aux3;
+    aux2->left = node;
+    node->right = aux3;
 
-    node->fb = FB(node);
-    aux2->fb = FB(aux2);
+    node->bf = balance_factor(node);
+    aux2->bf = balance_factor(aux2);
 
     return aux2;
 }
  
-nodo * RR(nodo *node){
-    node = rotacaoesquerda(node);
+node_t * rr_rotation(node_t *node){
+    node = rotate_left(node);
     return(node);
 }
  
-nodo * LL(nodo *node){
-    node = rotacaodireita(node);
+node_t * ll_rotation(node_t *node){
+    node = rotate_right(node);
     return(node);
 }
  
-nodo * LR(nodo *node){
-    node->esquerda = rotacaoesquerda(node->esquerda);
-    node = rotacaodireita(node);
+node_t * lr_rotation(node_t *node){
+    node->left = rotate_left(node->left);
+    node = rotate_right(node);
     
     return(node);
 }
  
-nodo * RL(nodo *node){
-    node->direita = rotacaodireita(node->direita);
-    node = rotacaoesquerda(node);
+node_t * rl_rotation(node_t *node){
+    node->right = rotate_right(node->right);
+    node = rotate_left(node);
     return(node);
 }
  
-int FB(nodo *node){   //FB - Fator de Balanceamento
-    int sae,sad; //sae - sub-árvore-esquerda | sad - sub-árvore-direita
+int balance_factor(node_t *node){   //balance_factor - Balance Factor
+    int left_height,right_height; //left_height - left subtree | right_height - right subtree
     if(node==NULL)
         return(0);
  
-    if(node->esquerda==NULL)
-        sae=0;
+    if(node->left==NULL)
+        left_height=0;
     else
-        sae=1+node->esquerda->fb;
+        left_height=1+node->left->bf;
  
-    if(node->direita==NULL)
-        sad=0;
+    if(node->right==NULL)
+        right_height=0;
     else
-        sad=1+node->direita->fb;
+        right_height=1+node->right->bf;
  
-    return(sae-sad);
+    return(left_height-right_height);
 }
  
-// Imprime o percurso preordem 
-void preordem(nodo *node){
+// Prints the pre order walk 
+void pre_order(node_t *node){
     if(node!=NULL){
-        printf("%d(FB=%d)", node->info, node->fb);
-        preordem(node->esquerda);
-        preordem(node->direita);
+        printf("%d(BF=%d)", node->info, node->bf);
+        pre_order(node->left);
+        pre_order(node->right);
     }
 }
  
-// Imprime o percurso emordem 
-void emordem(nodo *node){
+// Prints the in order walk 
+void in_order(node_t *node){
     if(node!=NULL){
-        emordem(node->esquerda);
-        printf("%d(FB=%d)", node->info, node->fb);
-        emordem(node->direita);
+        in_order(node->left);
+        printf("%d(BF=%d)", node->info, node->bf);
+        in_order(node->right);
     }
 }
  
-void emordemFB(nodo *node){
+void in_order_bf(node_t *node){
     if(node!=NULL){
-        emordem(node->esquerda);
-        node->fb = FB(node);
-        //printf("%d(FB=%d)", node->info, node->fb);
-        emordem(node->direita);
+        in_order(node->left);
+        node->bf = balance_factor(node);
+        //printf("%d(BF=%d)", node->info, node->bf);
+        in_order(node->right);
     }
 } 
 
-// Imprime o percurso posordem 
-void posordem(nodo *node){
+// Prints the post order walk 
+void post_order(node_t *node){
     if(node!=NULL){
-        posordem(node->esquerda);
-        posordem(node->direita);
-        printf("%d(FB=%d)", node->info, node->fb);
+        post_order(node->left);
+        post_order(node->right);
+        printf("%d(BF=%d)", node->info, node->bf);
     }
 } 

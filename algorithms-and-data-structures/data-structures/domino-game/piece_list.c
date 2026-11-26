@@ -9,21 +9,21 @@
 #define PIECE_HEIGHT 4
 #define PIECES_PER_LINE 4
 
-typedef struct _pecaDomino{
-	int NumeroDireita;
-	int NumeroEsquerda;
-	struct _pecaDomino *right;
-	struct _pecaDomino *left;
-}TppecaDomino;
+typedef struct piece{
+	int right_number;
+	int left_number;
+	struct piece *right;
+	struct piece *left;
+}piece_t;
 
-TppecaDomino * NovaLista(){
+piece_t * new_list(){
 	return NULL;
 }
 
-void ImprimePecas(TppecaDomino * deck){
+void print_pieces(piece_t * deck){
 	int i, piece_ind;
 	int head_x, head_y;
-	TppecaDomino * p;
+	piece_t * p;
 
 	if(deck == NULL) return;
 
@@ -62,11 +62,11 @@ void ImprimePecas(TppecaDomino * deck){
 			matrix[head_y + i][head_x + 5] = '|';
 		}
 
-		for(i = 0; i < p->NumeroEsquerda; i++){
+		for(i = 0; i < p->left_number; i++){
 			matrix[head_y + number_order[i][0]][head_x + number_order[i][1]] = 'o';
 		}
 
-		for(i = 0; i < p->NumeroDireita; i++){
+		for(i = 0; i < p->right_number; i++){
 			matrix[head_y + number_order[i][0]][head_x + number_order[i][1] + 5] = 'o';
 		}
 	}
@@ -79,16 +79,16 @@ void ImprimePecas(TppecaDomino * deck){
 	free(matrix);
 }
 
-TppecaDomino * TPeca(TppecaDomino * peca){
-	int aux = peca->NumeroDireita;
-	peca->NumeroDireita = peca->NumeroEsquerda;
-	peca->NumeroEsquerda = aux;
-	return peca;
+piece_t * flip_piece(piece_t * piece){
+	int aux = piece->right_number;
+	piece->right_number = piece->left_number;
+	piece->left_number = aux;
+	return piece;
 }
 
-int QntDominos(TppecaDomino * list_a){
+int count_pieces(piece_t * list_a){
 	int i;
-	TppecaDomino * q;
+	piece_t * q;
 	if(list_a == NULL) return 0;
 
 	for(i = 0, q = list_a; q != NULL; q = q->right){
@@ -98,10 +98,10 @@ int QntDominos(TppecaDomino * list_a){
 	return i;
 }
 
-TppecaDomino * EsquerdaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda){
-	TppecaDomino * new_piece = (TppecaDomino*)malloc(sizeof(TppecaDomino));
-	new_piece->NumeroDireita = NumeroDireita;
-	new_piece->NumeroEsquerda =  NumeroEsquerda;
+piece_t * add_left(piece_t * list_a, int right_number, int left_number){
+	piece_t * new_piece = (piece_t*)malloc(sizeof(piece_t));
+	new_piece->right_number = right_number;
+	new_piece->left_number =  left_number;
 
 	if(list_a == NULL){
 		new_piece->right = NULL;
@@ -116,11 +116,11 @@ TppecaDomino * EsquerdaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroE
 	return new_piece;
 }
 
-TppecaDomino * DireitaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda){
-	TppecaDomino * new_piece = (TppecaDomino*)malloc(sizeof(TppecaDomino));
-	TppecaDomino * r;
-	new_piece->NumeroDireita = NumeroDireita;
-	new_piece->NumeroEsquerda = NumeroEsquerda;
+piece_t * add_right(piece_t * list_a, int right_number, int left_number){
+	piece_t * new_piece = (piece_t*)malloc(sizeof(piece_t));
+	piece_t * r;
+	new_piece->right_number = right_number;
+	new_piece->left_number = left_number;
 
 	if(list_a == NULL){
 		new_piece->right = NULL;
@@ -137,64 +137,64 @@ TppecaDomino * DireitaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroEs
 	return list_a;
 }
 
-TppecaDomino * NovaPecas(){ //retorna uma lista com todas as peças do jogo
+piece_t * new_set(){ //returns a list with every piece of the game
 	int i, j;
-	TppecaDomino * deck = NovaLista();
+	piece_t * deck = new_list();
 
 	for(i = 0; i <= 6; i++){
 		for(j = 0; j <= i; j++){
-			deck = EsquerdaAdd(deck, i, j);
+			deck = add_left(deck, i, j);
 		}
 	}
 
 	return deck;
 }
 
-int NumeroEsquerda(TppecaDomino * deck_table){
+int table_left_number(piece_t * deck_table){
 	if(deck_table == NULL) return -1;
-	return deck_table->NumeroEsquerda;
+	return deck_table->left_number;
 }
 
-int NumeroDireta(TppecaDomino * deck_table){
-	TppecaDomino * p;
+int table_right_number(piece_t * deck_table){
+	piece_t * p;
 	if(deck_table == NULL) return -1;
 
 	for(p = deck_table; p->right != NULL; p = p->right);
 
-	return p->NumeroDireita;
+	return p->right_number;
 }
 
-int InGame(TppecaDomino * piece, TppecaDomino * table){
-	// Verifica se é possível jogar: Retorna 0 se não for possível,
-	// -1 para esquerda ou 1 para direita
+int playable(piece_t * piece, piece_t * table){
+	// Checks whether the piece can be played: returns 0 if it cannot,
+	// -1 for the left end or 1 for the right end
 	if(table == NULL) return 1;
 
-	if(piece->NumeroEsquerda == NumeroDireta(table)) return 1;
+	if(piece->left_number == table_right_number(table)) return 1;
 
-	if(piece->NumeroDireita == NumeroDireta(table)){
-		TPeca(piece);
+	if(piece->right_number == table_right_number(table)){
+		flip_piece(piece);
 		return 1;
 	}
 
-	if(piece->NumeroDireita == NumeroEsquerda(table)) return -1;
-	if(piece->NumeroEsquerda == NumeroEsquerda(table)){
-		TPeca(piece);
+	if(piece->right_number == table_left_number(table)) return -1;
+	if(piece->left_number == table_left_number(table)){
+		flip_piece(piece);
 		return -1;
 	}
 
 	return 0;
 }
 
-int _InGame(TppecaDomino * table, TppecaDomino * player, int NumeroDireita, int NumeroEsquerda){
-	//uma reutilização de InGame para poder usar a função apenas com
-	//os números da peça
+int playable_numbers(piece_t * table, piece_t * player, int right_number, int left_number){
+	//a reuse of playable, to call it with only
+	//the numbers of the piece
 
-	TppecaDomino * p;
+	piece_t * p;
 
 	for(p = player; p != NULL; p = p->right){
-		if( (p->NumeroEsquerda == NumeroEsquerda && p->NumeroDireita == NumeroDireita) ||
-				(p->NumeroEsquerda == NumeroDireita && p->NumeroDireita == NumeroEsquerda) ){
-			return InGame(p, table);
+		if( (p->left_number == left_number && p->right_number == right_number) ||
+				(p->left_number == right_number && p->right_number == left_number) ){
+			return playable(p, table);
 		}
 	}
 
@@ -210,8 +210,8 @@ int number_is_in(int * freq_rank, int number){
 	return 0;
 }
 
-int * frequencia(TppecaDomino * list_a){
-	TppecaDomino * p;
+int * frequency(piece_t * list_a){
+	piece_t * p;
 	int i, j;
 	int minval, minind;
 
@@ -230,12 +230,12 @@ int * frequencia(TppecaDomino * list_a){
 	}
 
 	for(p = list_a; p != NULL; p = p->right){
-		if(p->NumeroEsquerda == p->NumeroDireita){
-			freq[p->NumeroEsquerda]++;
+		if(p->left_number == p->right_number){
+			freq[p->left_number]++;
 		}
 		else{
-			freq[p->NumeroEsquerda]++;
-			freq[p->NumeroDireita]++;
+			freq[p->left_number]++;
+			freq[p->right_number]++;
 		}
 	}
 
@@ -253,12 +253,12 @@ int * frequencia(TppecaDomino * list_a){
 	return freq_rank;
 }
 
-TppecaDomino * apaga(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda){
-	TppecaDomino * piece = list_a;
+piece_t * erase(piece_t * list_a, int right_number, int left_number){
+	piece_t * piece = list_a;
 
 	if(piece == NULL) return list_a;
 
-	while(piece->right != NULL && (piece->NumeroDireita != NumeroDireita || piece->NumeroEsquerda != NumeroEsquerda)){
+	while(piece->right != NULL && (piece->right_number != right_number || piece->left_number != left_number)){
 		piece = piece->right;
 	}
 
@@ -285,9 +285,9 @@ TppecaDomino * apaga(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerd
 	return list_a;
 }
 
-TppecaDomino * selecionapeca(TppecaDomino * list_a, TppecaDomino ** deck_back){
-	TppecaDomino * back = *deck_back;
-	int size = QntDominos(*deck_back);
+piece_t * draw_piece(piece_t * list_a, piece_t ** deck_back){
+	piece_t * back = *deck_back;
+	int size = count_pieces(*deck_back);
 	int position, i;
 	srand( (unsigned)time(NULL));
 
@@ -299,8 +299,8 @@ TppecaDomino * selecionapeca(TppecaDomino * list_a, TppecaDomino ** deck_back){
 	}
 
 	if((*deck_back)->left == NULL && (*deck_back)->right == NULL){
-		list_a = EsquerdaAdd(list_a, (*deck_back)->NumeroDireita, (*deck_back)->NumeroEsquerda);
-		*deck_back = apaga((*deck_back), (*deck_back)->NumeroDireita, (*deck_back)->NumeroEsquerda);
+		list_a = add_left(list_a, (*deck_back)->right_number, (*deck_back)->left_number);
+		*deck_back = erase((*deck_back), (*deck_back)->right_number, (*deck_back)->left_number);
 		return list_a;
 	}
 
@@ -308,53 +308,53 @@ TppecaDomino * selecionapeca(TppecaDomino * list_a, TppecaDomino ** deck_back){
 		back = back->right;
 	}
 
-	list_a = EsquerdaAdd(list_a, back->NumeroDireita, back->NumeroEsquerda);
-	*deck_back = apaga((*deck_back), back->NumeroDireita, back->NumeroEsquerda);
+	list_a = add_left(list_a, back->right_number, back->left_number);
+	*deck_back = erase((*deck_back), back->right_number, back->left_number);
 	return list_a;
 }
 
-TppecaDomino * push_table(TppecaDomino * list_a, TppecaDomino ** table, int right_value, int left_value){
-	TppecaDomino * piece = list_a;
+piece_t * push_table(piece_t * list_a, piece_t ** table, int right_value, int left_value){
+	piece_t * piece = list_a;
 
 	if(list_a == NULL) return NULL;
 
-	while(piece->right != NULL && (piece->NumeroDireita != right_value || piece->NumeroEsquerda != left_value)){
+	while(piece->right != NULL && (piece->right_number != right_value || piece->left_number != left_value)){
 		piece = piece->right;
 	}
 
-	if(piece->NumeroDireita != right_value || piece->NumeroEsquerda != left_value){
+	if(piece->right_number != right_value || piece->left_number != left_value){
 		piece = list_a;
-		while(piece->right != NULL && (piece->NumeroDireita != left_value || piece->NumeroEsquerda != right_value)){
+		while(piece->right != NULL && (piece->right_number != left_value || piece->left_number != right_value)){
 			piece = piece->right;
 		}
 	}
 
-	if(InGame(piece, (*table)) == 1){
-		(*table) = DireitaAdd((*table), piece->NumeroDireita, piece->NumeroEsquerda);
-		list_a = apaga(list_a, piece->NumeroDireita, piece->NumeroEsquerda);
+	if(playable(piece, (*table)) == 1){
+		(*table) = add_right((*table), piece->right_number, piece->left_number);
+		list_a = erase(list_a, piece->right_number, piece->left_number);
 		return list_a;
 	}
 
-	if(InGame(piece, (*table)) == -1){
-		(*table) = EsquerdaAdd((*table), piece->NumeroDireita, piece->NumeroEsquerda);
-		list_a = apaga(list_a, piece->NumeroDireita, piece->NumeroEsquerda);
+	if(playable(piece, (*table)) == -1){
+		(*table) = add_left((*table), piece->right_number, piece->left_number);
+		list_a = erase(list_a, piece->right_number, piece->left_number);
 		return list_a;
 	}
 
-	printf("\n\nIMPOSSÍVEL!\n\n");
+	printf("\n\nIMPOSSIBLE!\n\n");
 	return list_a;
 }
 
-TppecaDomino * add(TppecaDomino * list_a, TppecaDomino * list_b){
-	TppecaDomino * n = NovaLista();
-	TppecaDomino * p;
+piece_t * add(piece_t * list_a, piece_t * list_b){
+	piece_t * n = new_list();
+	piece_t * p;
 
 	for(p = list_a; p != NULL; p = p->right){
-		n = DireitaAdd(n, p->NumeroDireita, p->NumeroEsquerda);
+		n = add_right(n, p->right_number, p->left_number);
 	}
 
 	for(p = list_b; p != NULL; p = p->right){
-		n = DireitaAdd(n, p->NumeroDireita, p->NumeroEsquerda);
+		n = add_right(n, p->right_number, p->left_number);
 	}
 
 	return n;

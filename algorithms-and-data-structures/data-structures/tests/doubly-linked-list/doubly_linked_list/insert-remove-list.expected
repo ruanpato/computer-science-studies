@@ -1,120 +1,120 @@
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
 
-Lista vazia.
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Digite o código do produto: 
-Digite o nome do produto:
-Digite o preço do produto:
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Digite o código do produto: 
-Digite o nome do produto:
-Digite o preço do produto:
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Digite o código do produto: 
-Já existe um produto com este código!
-Digite o código do produto: 
-Digite o nome do produto:
-Digite o preço do produto:
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-PRODUTOS:
+Empty list.
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Type the code of the product: 
+Type the name of the product:
+Type the price of the product:
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Type the code of the product: 
+Type the name of the product:
+Type the price of the product:
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Type the code of the product: 
+A product with this code already exists!
+Type the code of the product: 
+Type the name of the product:
+Type the price of the product:
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+PRODUCTS:
 -------------------------------------------------
-Produto 1
-Código: 1
-Nome: Rubber duck.
-Preço: R$ 4.
+Product 1
+Code: 1
+Name: Rubber duck.
+Price: R$ 4.
 -------------------------------------------------
-Produto 2
-Código: 2
-Nome: Coffee.
-Preço: R$ 10.
+Product 2
+Code: 2
+Name: Coffee.
+Price: R$ 10.
 -------------------------------------------------
-Produto 3
-Código: 3
-Nome: Tea.
-Preço: R$ 2.
--------------------------------------------------
-
-
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Digite o código do produto que deseja remover da lista: 
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-PRODUTOS:
--------------------------------------------------
-Produto 1
-Código: 1
-Nome: Rubber duck.
-Preço: R$ 4.
--------------------------------------------------
-Produto 2
-Código: 3
-Nome: Tea.
-Preço: R$ 2.
+Product 3
+Code: 3
+Name: Tea.
+Price: R$ 2.
 -------------------------------------------------
 
 
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Digite o código do produto que deseja remover da lista: 
-Código de produto não cadastrado.
-Digite o código do produto que deseja remover da lista: 
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-PRODUTOS:
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Type the code of the product to remove from the list: 
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+PRODUCTS:
 -------------------------------------------------
-Produto 1
-Código: 3
-Nome: Tea.
-Preço: R$ 2.
+Product 1
+Code: 1
+Name: Rubber duck.
+Price: R$ 4.
+-------------------------------------------------
+Product 2
+Code: 3
+Name: Tea.
+Price: R$ 2.
 -------------------------------------------------
 
 
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Type the code of the product to remove from the list: 
+Product code not registered.
+Type the code of the product to remove from the list: 
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+PRODUCTS:
+-------------------------------------------------
+Product 1
+Code: 3
+Name: Tea.
+Price: R$ 2.
+-------------------------------------------------
+
+
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
 
 
 
-Opção inválida
+Invalid option
 
-OPÇÕES DO MENU:
-(1) Para inserir um produto na lista.
-(2) Para excluir um elemento da lista.
-(3) Para listar todos elementos da lista.
-(0) Para finalizar o programa
-Programa encerrado.
+MENU OPTIONS:
+(1) To insert a product into the list.
+(2) To remove an element from the list.
+(3) To list every element of the list.
+(0) To end the program
+Program ended.

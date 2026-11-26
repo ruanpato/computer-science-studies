@@ -1,39 +1,39 @@
 #include <stdio.h>
 
 typedef struct {
-    char Vetor[112];
-    int Top;
-} PilhaCaractere;
+    char items[112];
+    int top;
+} char_stack_t;
 
-void IniPilha(PilhaCaractere *p){
-    p->Top = -1;
+void init_stack(char_stack_t *p){
+    p->top = -1;
 }
 
-void Push(PilhaCaractere *p, char c){
-    p->Vetor[++p->Top] = c;
+void push(char_stack_t *p, char c){
+    p->items[++p->top] = c;
 }
 
-char Pop(PilhaCaractere *p){
-    return p->Vetor[p->Top--];
+char pop(char_stack_t *p){
+    return p->items[p->top--];
 }
 
 int main(){
     char str[1123];
-    PilhaCaractere p;
+    char_stack_t p;
     int i, j;
 
-    printf("Frase:\n");
+    printf("Sentence:\n");
     fgets(str, 1123, stdin);
 
-    IniPilha(&p);
+    init_stack(&p);
     for(i = j = 0; str[i]; i++){
         if(str[i] == ' ' || str[i] == '\n'){
             while(str[j] != ' ' && str[j] != '\n'){
-                str[j++] = Pop(&p);
+                str[j++] = pop(&p);
             }
             j++;
         } else {
-            Push(&p, str[i]);
+            push(&p, str[i]);
         }
     }
     printf("%s", str);

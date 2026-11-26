@@ -1,7 +1,7 @@
-Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |    |ooo ||    |o o ||o   |ooo ||o   |o o |
 |    |ooo ||    |o o ||    |ooo ||  o |o o |
@@ -10,11 +10,11 @@ Seu deck
 |o o |o o ||o   |o   ||o   |ooo |           
 |o o |o o ||    |  o ||o o |ooo |           
 |---------||---------||---------|           
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |ooo |ooo ||    |ooo ||    |o o ||o   |ooo |
 |o o |o o ||    |ooo ||    |o o ||    |ooo |
@@ -27,11 +27,11 @@ Seu deck
                                             
                                             
                                             
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |o   ||ooo |ooo ||    |ooo ||    |o o |
 |  o |o o ||o o |o o ||    |ooo ||    |o o |
@@ -44,11 +44,11 @@ Seu deck
 |o   |ooo |                                 
 |o o |ooo |                                 
 |---------|                                 
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |    |o   ||o   |o   ||ooo |ooo ||    |ooo |
 |    |    ||  o |o o ||o o |o o ||    |ooo |
@@ -61,11 +61,11 @@ Seu deck
 |o   |o   ||o   |ooo |                      
 |    |  o ||o o |ooo |                      
 |---------||---------|                      
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |ooo |ooo ||    |o   ||o   |o   ||ooo |ooo |
 |ooo |ooo ||    |    ||  o |o o ||o o |o o |
@@ -78,11 +78,11 @@ Seu deck
 |o o |o o ||o   |o   ||o   |ooo |           
 |o o |o o ||    |  o ||o o |ooo |           
 |---------||---------||---------|           
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |ooo ||ooo |ooo ||    |o   ||o   |o   |
 |  o |o o ||ooo |ooo ||    |    ||  o |o o |
@@ -99,11 +99,11 @@ Seu deck
                                             
                                             
                                             
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o o |ooo ||o   |ooo ||ooo |ooo ||    |o   |
 |o o |o o ||  o |o o ||ooo |ooo ||    |    |
@@ -120,11 +120,11 @@ Seu deck
 |o   |ooo |                                 
 |o o |ooo |                                 
 |---------|                                 
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |    |ooo ||o o |ooo ||o   |ooo ||ooo |ooo |
 |    |o o ||o o |o o ||  o |o o ||ooo |ooo |
@@ -141,11 +141,11 @@ Seu deck
 |o   |o   ||o   |ooo |                      
 |    |  o ||o o |ooo |                      
 |---------||---------|                      
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |o o ||    |ooo ||o o |ooo ||o   |ooo |
 |    |o o ||    |o o ||o o |o o ||  o |o o |
@@ -162,11 +162,11 @@ Seu deck
 |o o |o o ||o   |o   ||o   |ooo |           
 |o o |o o ||    |  o ||o o |ooo |           
 |---------||---------||---------|           
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |o   ||o   |o o ||    |ooo ||o o |ooo |
 |    |    ||    |o o ||    |o o ||o o |o o |
@@ -187,11 +187,11 @@ Seu deck
                                             
                                             
                                             
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |o   ||o   |o   ||o   |o o ||    |ooo |
 |    |o o ||    |    ||    |o o ||    |o o |
@@ -212,11 +212,11 @@ Seu deck
 |o   |ooo |                                 
 |o o |ooo |                                 
 |---------|                                 
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |o   ||o   |o   ||o   |o   ||o   |o o |
 |  o |  o ||    |o o ||    |    ||    |o o |
@@ -237,11 +237,11 @@ Seu deck
 |o   |o   ||o   |ooo |                      
 |    |  o ||o o |ooo |                      
 |---------||---------|                      
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o   |ooo ||o   |o   ||o   |o   ||o   |o   |
 |    |o o ||  o |  o ||    |o o ||    |    |
@@ -262,11 +262,11 @@ Seu deck
 |o o |o o ||o   |o   ||o   |ooo |           
 |o o |o o ||    |  o ||o o |ooo |           
 |---------||---------||---------|           
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |o o |ooo ||o   |ooo ||o   |o   ||o   |o   |
 |o o |ooo ||    |o o ||  o |  o ||    |o o |
@@ -291,11 +291,11 @@ Seu deck
                                             
                                             
                                             
-O computador tem 7 peças
-Sua jogada: Para jogar uma peça insira os seus dois números, para pescar insira -1 -1 e para pular a vez -2 -2.
+The computer has 7 pieces
+Your move: To play a piece type its two numbers, to draw type -1 -1 and to pass -2 -2.
 
-Mesa
-Seu deck
+Table
+Your hand
 |---------||---------||---------||---------|
 |ooo |ooo ||o o |ooo ||o   |ooo ||o   |o   |
 |o o |ooo ||o o |ooo ||    |o o ||  o |  o |
@@ -320,5 +320,5 @@ Seu deck
 |o   |ooo |                                 
 |o o |ooo |                                 
 |---------|                                 
-O computador tem 7 peças
-Sua jogada: Você perdeu.
+The computer has 7 pieces
+Your move: You lost.

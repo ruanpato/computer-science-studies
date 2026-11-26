@@ -3,17 +3,17 @@
 
 #define PIECE_MAX 7
 
-TppecaDomino * Pcmove(TppecaDomino * deck_pc, TppecaDomino * deck_player, TppecaDomino ** deck_table, TppecaDomino ** deck_back){
+piece_t * computer_move(piece_t * deck_pc, piece_t * deck_player, piece_t ** deck_table, piece_t ** deck_back){
 
-	TppecaDomino * p;
+	piece_t * p;
 
 	int i;
 	int bool1, bool2;
 
-	TppecaDomino * unknown = add(deck_player, *deck_back);
+	piece_t * unknown = add(deck_player, *deck_back);
 
 
-	int * freq_order = frequencia(unknown);
+	int * freq_order = frequency(unknown);
 	free(unknown);
 	unknown = NULL;
 
@@ -22,22 +22,22 @@ TppecaDomino * Pcmove(TppecaDomino * deck_pc, TppecaDomino * deck_player, Tppeca
 		for(p = deck_pc; p != NULL; p = p->right){
 
 
-			bool1 = (int)p->NumeroDireita == freq_order[i] &&
-				(*deck_table == NULL || p->NumeroEsquerda == NumeroEsquerda(*deck_table) || p->NumeroEsquerda == NumeroDireta(*deck_table));
-			bool2 = (int)p->NumeroEsquerda == freq_order[i] &&
-				(*deck_table == NULL || p->NumeroDireita == NumeroEsquerda(*deck_table) || p->NumeroDireita == NumeroDireta(*deck_table));
+			bool1 = (int)p->right_number == freq_order[i] &&
+				(*deck_table == NULL || p->left_number == table_left_number(*deck_table) || p->left_number == table_right_number(*deck_table));
+			bool2 = (int)p->left_number == freq_order[i] &&
+				(*deck_table == NULL || p->right_number == table_left_number(*deck_table) || p->right_number == table_right_number(*deck_table));
 
 			if(bool1 || bool2){
-				deck_pc = push_table(deck_pc, deck_table, p->NumeroDireita, p->NumeroEsquerda);
+				deck_pc = push_table(deck_pc, deck_table, p->right_number, p->left_number);
 				return deck_pc;
 			}
 		}
 
 		if(i == PIECE_MAX - 1 && *deck_back != NULL){
-			deck_pc = selecionapeca(deck_pc, deck_back);
+			deck_pc = draw_piece(deck_pc, deck_back);
 
 			unknown = add(deck_player, *deck_back);
-			freq_order = frequencia(unknown);
+			freq_order = frequency(unknown);
 			free(unknown);
 			unknown = NULL;
 
@@ -48,11 +48,11 @@ TppecaDomino * Pcmove(TppecaDomino * deck_pc, TppecaDomino * deck_player, Tppeca
 	return deck_pc;
 }
 
-int possibilidadedejogo(TppecaDomino * deck_a, TppecaDomino * deck_table, TppecaDomino * deck_back){
-	TppecaDomino * p;
+int can_play(piece_t * deck_a, piece_t * deck_table, piece_t * deck_back){
+	piece_t * p;
 
 	for(p = deck_a; p != NULL; p = p->right){
-		if(InGame(p, deck_table)) return 1;
+		if(playable(p, deck_table)) return 1;
 	}
 
 	return 0;

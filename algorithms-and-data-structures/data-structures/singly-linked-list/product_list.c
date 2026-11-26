@@ -2,139 +2,139 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-#define MAX 50
+#define NAME_SIZE 50
 
-typedef struct produto{
-	int codigo;
-	char nome[MAX];
-	float preco;
+typedef struct product{
+	int code;
+	char name[NAME_SIZE];
+	float price;
 
-} tp_produto;
+} product_t;
 
-typedef struct nodo{
-	tp_produto produto;
-	struct nodo* prox;
-} tp_nodo;
+typedef struct node{
+	product_t product;
+	struct node* next;
+} node_t;
 
-void display(tp_nodo* li);
-tp_nodo* _cria();
-tp_nodo* _pop(tp_nodo* li, int n, bool* verificador, int numElementos);
-tp_nodo* _push(tp_nodo* li, tp_produto prod);
-void registerProduct(tp_produto* produto);
-int _sizList(tp_nodo* li);
+void display(node_t* list);
+node_t* create_node();
+node_t* pop(node_t* list, int n, bool* found, int element_count);
+node_t* push(node_t* list, product_t prod);
+void register_product(product_t* product);
+int list_size(node_t* list);
 
 
 int main(){
-	bool verificador;
-	int opc, codigo, numElementos;
-	tp_nodo* li;
-	li = NULL;
-	tp_produto aux_produto;
+	bool found;
+	int option, code, element_count;
+	node_t* list;
+	list = NULL;
+	product_t new_product;
 	do{
-		printf("\n\n\n|   OPÇÕES DO MENU:\n|   (1) Para inserir um produto na lista.|\n|   (2) Para excluir um elemento da lista.|\n|   (3) Para listar todos os campos dos elementos da lista.|\n|   (0) Para finalizar o programa.|\n-> ");		
-		scanf("%d", &opc);
-		switch(opc){
+		printf("\n\n\n|   MENU OPTIONS:\n|   (1) To insert a product into the list.|\n|   (2) To remove an element from the list.|\n|   (3) To list every field of the elements of the list.|\n|   (0) To end the program.|\n-> ");		
+		scanf("%d", &option);
+		switch(option){
 			case 1:{
 				getchar();
-				registerProduct(&aux_produto);
-				li = _push(li, aux_produto);
+				register_product(&new_product);
+				list = push(list, new_product);
 				break;
 			}case 2:{
-				printf("\n|   Digite o codigo do produto que deseja remover|\n-> ");
-				scanf("%d", &codigo);
-				numElementos = _sizList(li);
-				li = _pop(li, codigo, &verificador, numElementos);
-				if(verificador){
-					printf("\n\n\n|   Operação bem sucedida\n\n");
+				printf("\n|   Type the code of the product to remove|\n-> ");
+				scanf("%d", &code);
+				element_count = list_size(list);
+				list = pop(list, code, &found, element_count);
+				if(found){
+					printf("\n\n\n|   Operation succeeded\n\n");
 				}
 				else{
-					printf("\n\n\n|   Elemento não pertencente à lista\n\n");
+					printf("\n\n\n|   Element not in the list\n\n");
 				}
 			break;
 			}case 3:{
-				display(li);
+				display(list);
 			break;
 			}
 			case 0:{
-				printf("\n\n\n|   Saindo...|\n\n");
+				printf("\n\n\n|   Exiting...|\n\n");
 			break;
 			}default:{
-				printf("\n\n\n|   Opção inválida|\n\n");
+				printf("\n\n\n|   Invalid option|\n\n");
 			}
 		}
 
-	} while(opc != 0);
+	} while(option != 0);
 	return 0;
 }
 
-tp_nodo* _push(tp_nodo* li, tp_produto prod){
-	tp_nodo* novoNode = (tp_nodo*) malloc(sizeof(tp_nodo));
-	novoNode->produto = prod;
- 	novoNode->prox = li;
+node_t* push(node_t* list, product_t prod){
+	node_t* new_node = (node_t*) malloc(sizeof(node_t));
+	new_node->product = prod;
+ 	new_node->next = list;
 }
 
-void registerProduct(tp_produto* produto){
-	printf("\n\n|   Digite o nome do produto|\n-> ");
-	fgets(produto->nome, 50, stdin);
-	produto->nome[strlen(produto->nome) - 1] = '\0';
-	printf("|   Digite o preço do produto|\n-> ");
-	scanf("%f", &produto->preco);
-	printf("|   Digite o codigo do produto|\n-> ");
-	scanf("%d", &produto->codigo);
+void register_product(product_t* product){
+	printf("\n\n|   Type the name of the product|\n-> ");
+	fgets(product->name, 50, stdin);
+	product->name[strlen(product->name) - 1] = '\0';
+	printf("|   Type the price of the product|\n-> ");
+	scanf("%f", &product->price);
+	printf("|   Type the code of the product|\n-> ");
+	scanf("%d", &product->code);
 }
 
 
-void display(tp_nodo* li){
-	tp_nodo* aux = li;
-	if(li == NULL)
-		printf("\n\n\n|   Lista Vazia|\n\n");
+void display(node_t* list){
+	node_t* aux = list;
+	if(list == NULL)
+		printf("\n\n\n|   Empty List|\n\n");
 	else{
 		printf("\n\n--------------------------------\n");
-		for(aux; aux != NULL; aux = aux->prox){
-			printf("|   Código: %d|\n", aux->produto.codigo);
-			printf("|   Produto: %s|\n", aux->produto.nome);
-			printf("|   Preço: R$ %.2f|\n", aux->produto.preco);
+		for(aux; aux != NULL; aux = aux->next){
+			printf("|   Code: %d|\n", aux->product.code);
+			printf("|   Product: %s|\n", aux->product.name);
+			printf("|   Price: R$ %.2f|\n", aux->product.price);
 			printf("--------------------------------\n");
 		}
 	}
 }
 
-int _sizList(tp_nodo* li){
+int list_size(node_t* list){
 	int count;
-	for(li; li != NULL; li = li->prox)
+	for(list; list != NULL; list = list->next)
 		count++;
 
 	return count;
 }
 
-tp_nodo* _pop(tp_nodo* li, int n, bool* verificador, int numElementos){
+node_t* pop(node_t* list, int n, bool* found, int element_count){
 	int count = 0;
-	tp_nodo* aux = li, *aux_anterior, *t_aux;
-	aux_anterior = NULL;
-	for(aux; aux != NULL; aux = aux->prox){
-		if(aux->produto.codigo == n && aux_anterior != NULL){
-			aux_anterior->prox = aux->prox;
+	node_t* aux = list, *previous, *temp;
+	previous = NULL;
+	for(aux; aux != NULL; aux = aux->next){
+		if(aux->product.code == n && previous != NULL){
+			previous->next = aux->next;
 			free(aux);
-			*verificador = true;
-			return li;
-		}else if(aux->produto.codigo == n && aux_anterior == NULL){
-			li = aux->prox;
+			*found = true;
+			return list;
+		}else if(aux->product.code == n && previous == NULL){
+			list = aux->next;
 			free(aux);
-			*verificador = true;
-			return li;
+			*found = true;
+			return list;
 		}
 		else{
 			count++;
-			*verificador = false;
+			*found = false;
 		}
-		aux_anterior = aux;
+		previous = aux;
 	}
-	return li;
+	return list;
 }
 
-tp_nodo* _cria(){
-	tp_nodo* li = (tp_nodo*) malloc(sizeof(tp_nodo));
-	li->prox = NULL;
-	return li;
+node_t* create_node(){
+	node_t* list = (node_t*) malloc(sizeof(node_t));
+	list->next = NULL;
+	return list;
 
 }

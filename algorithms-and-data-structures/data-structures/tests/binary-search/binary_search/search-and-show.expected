@@ -12,25 +12,25 @@ Type a value to vector(remains 1)
 2) Show all values.
 0) Exit.
 Type a value to search your position.
-The value 7 is the 7º element of vector.
+The value 7 is element 7 of the vector.
 1) Search the position of a value.
 2) Show all values.
 0) Exit.
 Type a value to search your position.
-The value 1 is the 1º element of vector.
+The value 1 is element 1 of the vector.
 1) Search the position of a value.
 2) Show all values.
 0) Exit.
-|1º = 1|
-|2º = 2|
-|3º = 3|
-|4º = 4|
-|5º = 5|
-|6º = 6|
-|7º = 7|
-|8º = 8|
-|9º = 9|
-|10º = 10|
+|1 = 1|
+|2 = 2|
+|3 = 3|
+|4 = 4|
+|5 = 5|
+|6 = 6|
+|7 = 7|
+|8 = 8|
+|9 = 9|
+|10 = 10|
 1) Search the position of a value.
 2) Show all values.
 0) Exit.

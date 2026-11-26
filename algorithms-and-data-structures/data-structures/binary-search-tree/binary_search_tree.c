@@ -42,145 +42,145 @@
 #define C_lWHI "\x1b[97m"    //Light White font color
 //</#### Appearence defines ####>//
 
-typedef struct ArvBin{
+typedef struct tree_node{
 	int info;
-	struct ArvBin *esq;
-	struct ArvBin *dir;
-}NO;
+	struct tree_node *left;
+	struct tree_node *right;
+}node_t;
 
-//Uma função para fazer o percurso EmOrdem na Árvore de Busca Binária
-void emordem(NO *raiz);
-//Imprimir Árvore "2D" [Não implementada ainda]
+//A function that walks the Binary Search Tree in order
+void in_order(node_t *root);
+//Print the tree in "2D" [Not implemented yet]
 
-//Imprimir Árvore com parênteses(Tipo diagarama de Venn) [Não implementada ainda]
+//Print the tree with parentheses(Like a Venn diagram) [Not implemented yet]
 
-//Função para iniciar a árvore
-void iniciaArvore(NO **raiz);
-//Uma função para inserir um novo nó com uma dada chave (info) na Árvore de Busca Binária
-NO *insere(NO *no, int info);
-//Uma função para tentar inserir uma quantidade N de nós com chaves(info) pseudoaleatórias na Árvore de Busca Binária
-void insereAleatorio(NO **no);
-//Uma função para limpar a tela quando chamada
-void _limpaTela();
-//Um função para criar um novo nó na Árvore de Busca Binária.
-NO *novoNo(int item);
-//Pré Ordem.
-void preOrdem(NO *no);
-//Pós Ordem.
-void posOrdem(NO *no);
-//Remove o nodo desejado caso encontre.
-void removeNodo(NO **pRaiz, int numero);
-//Função que retorna o "maior elemento da árvore (ou seja o mais da direita).
-NO *MaiorNodoDir(NO **no);
-//Função que retorna o menor elemento da árvore (ou seja o mais da esquerda).
-NO *MenorNodoEsq(NO **no);
+//Function that starts the tree
+void init_tree(node_t **root);
+//A function that inserts a new node with a given key (info) into the Binary Search Tree
+node_t *insert(node_t *node, int info);
+//A function that tries to insert N nodes with pseudo-random keys(info) into the Binary Search Tree
+void insert_random(node_t **node);
+//A function that clears the screen when called
+void clear_screen();
+//A function that creates a new node of the Binary Search Tree.
+node_t *new_node(int item);
+//Pre order.
+void pre_order(node_t *node);
+//Post order.
+void post_order(node_t *node);
+//Removes the given node if it finds it.
+void remove_node(node_t **root, int number);
+//Function that returns the "largest element of the tree (that is, the rightmost one).
+node_t *largest_node(node_t **node);
+//Function that returns the smallest element of the tree (that is, the leftmost one).
+node_t *smallest_node(node_t **node);
 
 int main(){
-	int opcao, valor, opt;
-	NO *raiz = NULL;
-    raiz = insere(raiz, 1);
-    raiz = NULL;
-    _limpaTela();
+	int option, value, opt;
+	node_t *root = NULL;
+    root = insert(root, 1);
+    root = NULL;
+    clear_screen();
     do{
-    	printf(C_RED C_BOLDon"[1]" C_DEF C_WHI " Inserir na árvore.\n" C_RED C_BOLDon "[2]" C_DEF C_WHI " Remover da árvore.\n" C_RED C_BOLDon "[3]" C_DEF C_WHI " Para elementos na ABB (randomicamente).\n" C_RED C_BOLDon "[4]" C_DEF C_WHI " Exibir em ordem simétrica.\n" C_RED C_BOLDon "[5]" C_DEF C_WHI " Exibir em pré ordem.\n" C_RED C_BOLDon "[6]" C_DEF C_WHI " Exibir em pós ordem.\n" C_RED C_BOLDon "[0]" C_DEF C_WHI" Encerrar programa.\n" C_BLU C_BOLDon "-> "C_DEF);
-    	scanf("%d", &opcao);
-    	if(opcao == 1){
-            _limpaTela();
-    		printf(C_lGRE C_BOLDon "[?] Digite o valor a ser inserido na árvore.\n" C_BLU "-> " C_DEF);
-    		scanf("%d", &valor);
-    		raiz = insere(raiz, valor);
-    	}else if(opcao == 2){
-            _limpaTela();
-            printf(C_RED C_BOLDon "[?] Digite o valor que deseja remover da árvore\n" C_BLU "-> " C_DEF);
+    	printf(C_RED C_BOLDon"[1]" C_DEF C_WHI " Insert into the tree.\n" C_RED C_BOLDon "[2]" C_DEF C_WHI " Remove from the tree.\n" C_RED C_BOLDon "[3]" C_DEF C_WHI " Fill the BST (at random).\n" C_RED C_BOLDon "[4]" C_DEF C_WHI " Show in order.\n" C_RED C_BOLDon "[5]" C_DEF C_WHI " Show in pre order.\n" C_RED C_BOLDon "[6]" C_DEF C_WHI " Show in post order.\n" C_RED C_BOLDon "[0]" C_DEF C_WHI" End the program.\n" C_BLU C_BOLDon "-> "C_DEF);
+    	scanf("%d", &option);
+    	if(option == 1){
+            clear_screen();
+    		printf(C_lGRE C_BOLDon "[?] Type the value to insert into the tree.\n" C_BLU "-> " C_DEF);
+    		scanf("%d", &value);
+    		root = insert(root, value);
+    	}else if(option == 2){
+            clear_screen();
+            printf(C_RED C_BOLDon "[?] Type the value to remove from the tree\n" C_BLU "-> " C_DEF);
             scanf("%d", &opt);
-            removeNodo(&raiz, opt);
-    	}else if(opcao == 3){
-            _limpaTela();
-            insereAleatorio(&raiz);
-    	}else if(opcao == 4){
-            _limpaTela();
-            if(raiz != NULL){
-                printf(C_MAG C_BOLDon "[*] Percurso em ordem: [ " C_DEF);
-                emordem(raiz);
+            remove_node(&root, opt);
+    	}else if(option == 3){
+            clear_screen();
+            insert_random(&root);
+    	}else if(option == 4){
+            clear_screen();
+            if(root != NULL){
+                printf(C_MAG C_BOLDon "[*] In order: [ " C_DEF);
+                in_order(root);
                 printf(C_MAG C_BOLDon "]\n" C_DEF);
             }else{
-                printf(C_RED C_BOLDon "[!] A árvore está vazia!\n" C_DEF);
+                printf(C_RED C_BOLDon "[!] The tree is empty!\n" C_DEF);
             }
-        }else if(opcao == 5){
-            _limpaTela();
-            if(raiz != NULL){
-        		printf(C_MAG C_BOLDon "[*] Pré ordem: [ " C_DEF);
-        		preOrdem(raiz);
+        }else if(option == 5){
+            clear_screen();
+            if(root != NULL){
+        		printf(C_MAG C_BOLDon "[*] Pre order: [ " C_DEF);
+        		pre_order(root);
         		printf(C_MAG C_BOLDon "]\n" C_DEF);
             }else{
-                printf(C_RED C_BOLDon "[!] A árvore está vazia!\n" C_DEF);
+                printf(C_RED C_BOLDon "[!] The tree is empty!\n" C_DEF);
             }
-    	}else if(opcao == 6){
-            _limpaTela();
-            if(raiz != NULL){
-                printf(C_MAG C_BOLDon "[*] Pós ordem: [ " C_DEF);
-                posOrdem(raiz);
+    	}else if(option == 6){
+            clear_screen();
+            if(root != NULL){
+                printf(C_MAG C_BOLDon "[*] Post order: [ " C_DEF);
+                post_order(root);
                 printf(C_MAG C_BOLDon "]\n" C_DEF);
             }else{
-                printf(C_RED C_BOLDon "[!]A árvore está vazia!\n" C_DEF);
+                printf(C_RED C_BOLDon "[!]The tree is empty!\n" C_DEF);
             }
-        }else if(opcao == 0){
-    		_limpaTela();
-    		printf(C_RED C_BOLDon "[*] Programa encerrado.\n" C_DEF);
+        }else if(option == 0){
+    		clear_screen();
+    		printf(C_RED C_BOLDon "[*] Program ended.\n" C_DEF);
     	}else{
-    		_limpaTela();
-    		printf(C_RED C_BOLDon "[!] Opção inválida.\n" C_DEF);
+    		clear_screen();
+    		printf(C_RED C_BOLDon "[!] Invalid option.\n" C_DEF);
     	}
-    }while(opcao != 0);
+    }while(option != 0);
 
 	return 0;
 }
 
-//Uma função para fazer o percurso EmOrdem na Árvore de Busca Binária
-void emordem(NO *raiz){
-	if(raiz != NULL){
-		emordem(raiz->esq);
-		printf(C_MAG C_BOLDon "%d " C_DEF, raiz->info);
-		emordem(raiz->dir);
+//A function that walks the Binary Search Tree in order
+void in_order(node_t *root){
+	if(root != NULL){
+		in_order(root->left);
+		printf(C_MAG C_BOLDon "%d " C_DEF, root->info);
+		in_order(root->right);
 	}
 }
 
-//Função para iniciar a árvore
-void iniciaArvore(NO **raiz){
-    *raiz = NULL;
+//Function that starts the tree
+void init_tree(node_t **root){
+    *root = NULL;
 }
 
-//Uma função para inserir um novo nó com uma dada chave (info) na Árvore de Busca Binária
-NO *insere(NO *no, int info){
-	// Se a árvore estiver vazia, retorne um novo nó
-    if (no == NULL) return novoNo(info);
+//A function that inserts a new node with a given key (info) into the Binary Search Tree
+node_t *insert(node_t *node, int info){
+	// If the tree is empty, return a new node
+    if (node == NULL) return new_node(info);
 
-    // Caso contrário, volte pela árvore 
-    if (info < no->info)
-        no->esq  = insere(no->esq, info);
-    else if (info > no->info)
-        no->dir = insere(no->dir, info);
+    // Otherwise, go down the tree 
+    if (info < node->info)
+        node->left  = insert(node->left, info);
+    else if (info > node->info)
+        node->right = insert(node->right, info);
 
-    // retorna o ponteiro do nó (inalterado)
-    return no;
+    // returns the pointer of the node (unchanged)
+    return node;
 }
 
 
-//Uma função para tentar inserir uma quantidade N de nós com chaves(info) pseudoaleatórias na Árvore de Busca Binária
-void insereAleatorio(NO **no){
+//A function that tries to insert N nodes with pseudo-random keys(info) into the Binary Search Tree
+void insert_random(node_t **node){
     int i, siz;
     char aux[112];
     srand(time(NULL));
-    _limpaTela();
-    printf(C_RED "[?]" C_DEF C_WHI " Digite a quantidade de números pra gerar aleatóriamente(caso queira 100 digite um valor <= 0)\n" C_DEF C_BLU C_BOLDon "-> " C_BOLDoff C_DEF);
+    clear_screen();
+    printf(C_RED "[?]" C_DEF C_WHI " Type how many numbers to generate at random(for 100 type a value <= 0)\n" C_DEF C_BLU C_BOLDon "-> " C_BOLDoff C_DEF);
     scanf("%d", &siz);
     siz = siz <= 0 ? 100 : siz;
     for(i = 0; i < siz; i++)
-        *no = insere(*no, (rand() % 1000));
+        *node = insert(*node, (rand() % 1000));
 }
 
-//Uma função para limpar a tela quando chamada
-void _limpaTela(){
+//A function that clears the screen when called
+void clear_screen(){
 	#ifdef WIN32
 		system("cls");
 	#else
@@ -188,97 +188,97 @@ void _limpaTela(){
 	#endif
 }
 
-//Função que retorna o "maior elemento da árvore (ou seja o mais da direita)
-NO *MaiorNodoDir(NO **no){
-    if((*no)->dir != NULL){
-       return MaiorNodoDir(&(*no)->dir);
+//Function that returns the "largest element of the tree (that is, the rightmost one)
+node_t *largest_node(node_t **node){
+    if((*node)->right != NULL){
+       return largest_node(&(*node)->right);
     }else{
-       NO *aux = *no; 
-       if((*no)->esq != NULL){
-          *no = (*no)->esq;
+       node_t *aux = *node; 
+       if((*node)->left != NULL){
+          *node = (*node)->left;
         }else{
-            *no = NULL;
+            *node = NULL;
             return aux;
         }
     }
 }
 
-//Função que retorna o menor elemento da árvore (ou seja o mais da esquerda)
-NO *MenorNodoEsq(NO **no){
-    if((*no)->esq != NULL){
-       return MenorNodoEsq(&(*no)->esq);
+//Function that returns the smallest element of the tree (that is, the leftmost one)
+node_t *smallest_node(node_t **node){
+    if((*node)->left != NULL){
+       return smallest_node(&(*node)->left);
     }else{
-        NO *aux = *no; 
-        if((*no)->dir != NULL){
-          *no = (*no)->dir;
+        node_t *aux = *node; 
+        if((*node)->right != NULL){
+          *node = (*node)->right;
         }else{
-          *no = NULL;
+          *node = NULL;
         }
         return aux;
     }
 }
 
-//Um função para criar um novo nó na Árvore de Busca Binária
-NO *novoNo(int item){
-	NO *temp = (NO *) malloc(sizeof(NO));
+//A function that creates a new node of the Binary Search Tree
+node_t *new_node(int item){
+	node_t *temp = (node_t *) malloc(sizeof(node_t));
 	temp->info = item;
-	temp->esq = temp->dir = NULL;
+	temp->left = temp->right = NULL;
 	return temp;
 }
 
-//Pré Ordem
-void preOrdem(NO *no){
-    if(no != NULL){
-        printf(C_MAG C_BOLDon "%d " C_DEF, no->info);
-        preOrdem(no->esq);
-        preOrdem(no->dir);
+//Pre order
+void pre_order(node_t *node){
+    if(node != NULL){
+        printf(C_MAG C_BOLDon "%d " C_DEF, node->info);
+        pre_order(node->left);
+        pre_order(node->right);
     }
 }
 
-//Pós Ordem
-void posOrdem(NO *no){
-    if(no != NULL){
-        posOrdem(no->esq);
-        posOrdem(no->dir);
-        printf(C_MAG C_BOLDon "%d " C_DEF, no->info);
+//Post order
+void post_order(node_t *node){
+    if(node != NULL){
+        post_order(node->left);
+        post_order(node->right);
+        printf(C_MAG C_BOLDon "%d " C_DEF, node->info);
     }
 }
 
-//Remove o nodo desejado caso encontre.
-void removeNodo(NO **raiz, int info){
-    if(*raiz == NULL){
-        _limpaTela();
-        printf(C_RED C_BOLDon "[!] Informação não encontrada na árvore!\n" C_DEF);
+//Removes the given node if it finds it.
+void remove_node(node_t **root, int info){
+    if(*root == NULL){
+        clear_screen();
+        printf(C_RED C_BOLDon "[!] Value not found in the tree!\n" C_DEF);
         return;
     }
-    if(info < (*raiz)->info)
-        removeNodo(&(*raiz)->esq, info);
+    if(info < (*root)->info)
+        remove_node(&(*root)->left, info);
     else{
-        if(info > (*raiz)->info)
-          removeNodo(&(*raiz)->dir, info);
+        if(info > (*root)->info)
+          remove_node(&(*root)->right, info);
         else{
-            NO *auxRemove = *raiz;
-            if (((*raiz)->esq == NULL) && ((*raiz)->dir == NULL)){
-                free(auxRemove);
-                (*raiz) = NULL; 
+            node_t *to_remove = *root;
+            if (((*root)->left == NULL) && ((*root)->right == NULL)){
+                free(to_remove);
+                (*root) = NULL; 
             }
             else{
-                if ((*raiz)->esq == NULL){
-                    (*raiz) = (*raiz)->dir;
-                    auxRemove->dir = NULL;
-                    free(auxRemove); auxRemove = NULL;
+                if ((*root)->left == NULL){
+                    (*root) = (*root)->right;
+                    to_remove->right = NULL;
+                    free(to_remove); to_remove = NULL;
                 }
             else{
-                if((*raiz)->dir == NULL){
-                    (*raiz) = (*raiz)->esq;
-                    auxRemove->esq = NULL;
-                    free(auxRemove); auxRemove = NULL;
+                if((*root)->right == NULL){
+                    (*root) = (*root)->left;
+                    to_remove->left = NULL;
+                    free(to_remove); to_remove = NULL;
                 }else{
-                   auxRemove = MaiorNodoDir(&(*raiz)->esq);
-                   auxRemove->esq = (*raiz)->esq; //auxRemove = MenorNodoEsq(&(*raiz)->dir); //Também funcionaria
-                   auxRemove->dir = (*raiz)->dir;
-                   (*raiz)->esq = (*raiz)->dir = NULL;
-                   free((*raiz));  *raiz = auxRemove;  auxRemove = NULL;   
+                   to_remove = largest_node(&(*root)->left);
+                   to_remove->left = (*root)->left; //to_remove = smallest_node(&(*root)->right); //Would also work
+                   to_remove->right = (*root)->right;
+                   (*root)->left = (*root)->right = NULL;
+                   free((*root));  *root = to_remove;  to_remove = NULL;   
                    }
                 }
             }

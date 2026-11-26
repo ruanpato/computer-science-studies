@@ -1,12 +1,12 @@
---->Digite o 1º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 2º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 3º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 4º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 5º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 6º valor de v1(0 caso queira parar de digitar valores para v1).
-->--->Digite o 1º valor de v2(0 caso queira parar de digitar valores para v2).
-->--->Digite o 2º valor de v2(0 caso queira parar de digitar valores para v2).
-->--->Digite o 3º valor de v2(0 caso queira parar de digitar valores para v2).
+--->Type value 1 of v1(0 to stop typing values for v1).
+->--->Type value 2 of v1(0 to stop typing values for v1).
+->--->Type value 3 of v1(0 to stop typing values for v1).
+->--->Type value 4 of v1(0 to stop typing values for v1).
+->--->Type value 5 of v1(0 to stop typing values for v1).
+->--->Type value 6 of v1(0 to stop typing values for v1).
+->--->Type value 1 of v2(0 to stop typing values for v2).
+->--->Type value 2 of v2(0 to stop typing values for v2).
+->--->Type value 3 of v2(0 to stop typing values for v2).
 ->v3[0] = 1
 v3[1] = 2
 v3[2] = 3

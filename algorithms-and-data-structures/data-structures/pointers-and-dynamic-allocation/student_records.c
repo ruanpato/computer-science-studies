@@ -3,33 +3,33 @@
 #include <string.h>
 
 typedef struct{
-	char nome[50];
-	char endereco[100];
-	int matricula;
-}estudante;
+	char name[50];
+	char address[100];
+	int id_number;
+}student_t;
 
 int main(){
-	int qnt, i;
-	estudante *v;
+	int count, i;
+	student_t *v;
 	printf("Type the length of vector: ");
-	scanf("%d", &qnt);
+	scanf("%d", &count);
 	getchar();
-	v = (estudante*) malloc(sizeof(estudante)*qnt);
+	v = (student_t*) malloc(sizeof(student_t)*count);
 
-	for(i = 0; i < qnt; i++){
+	for(i = 0; i < count; i++){
 		printf("Type the name of student:\n->");
-		fgets((v+i)->nome, 50, stdin);
-		(v+i)->nome[strlen((v+i)->nome)-1] = '\0';
+		fgets((v+i)->name, 50, stdin);
+		(v+i)->name[strlen((v+i)->name)-1] = '\0';
 		printf("Type the address of student:\n->");
-		fgets((v+i)->endereco, 100, stdin);
-		(v+i)->endereco[strlen((v+i)->endereco)-1] = '\0';
+		fgets((v+i)->address, 100, stdin);
+		(v+i)->address[strlen((v+i)->address)-1] = '\0';
 		printf("Type the id of student:\n->");
-		scanf("%d", &(v+i)->matricula);
+		scanf("%d", &(v+i)->id_number);
 		getchar();
 	}
 
-	for(i = 0; i < qnt; i++){
-		printf("|Position [%d].\nAdrress(pointer) [%p].\n|->Name: %s\n|->Student address: %s\n|-> Student id: %d\n", i, v+i, (v+i)->nome, (v+i)->endereco, (v+i)->matricula);
+	for(i = 0; i < count; i++){
+		printf("|Position [%d].\nAddress(pointer) [%p].\n|->Name: %s\n|->Student address: %s\n|-> Student id: %d\n", i, v+i, (v+i)->name, (v+i)->address, (v+i)->id_number);
 		
 	}
 	

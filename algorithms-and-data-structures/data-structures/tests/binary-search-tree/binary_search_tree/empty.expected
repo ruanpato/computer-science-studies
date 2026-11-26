@@ -1,42 +1,42 @@
-[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[!] A árvore está vazia!
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[!] A árvore está vazia!
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[!]A árvore está vazia!
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[?] Digite o valor que deseja remover da árvore
-[34m-> [0m[31m[1m[!] Informação não encontrada na árvore!
-[0m[31m[1m[1][0m[37m Inserir na árvore.
-[31m[1m[2][0m[37m Remover da árvore.
-[31m[1m[3][0m[37m Para elementos na ABB (randomicamente).
-[31m[1m[4][0m[37m Exibir em ordem simétrica.
-[31m[1m[5][0m[37m Exibir em pré ordem.
-[31m[1m[6][0m[37m Exibir em pós ordem.
-[31m[1m[0][0m[37m Encerrar programa.
-[34m[1m-> [0m[31m[1m[*] Programa encerrado.
+[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[!] The tree is empty!
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[!] The tree is empty!
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[!]The tree is empty!
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[?] Type the value to remove from the tree
+[34m-> [0m[31m[1m[!] Value not found in the tree!
+[0m[31m[1m[1][0m[37m Insert into the tree.
+[31m[1m[2][0m[37m Remove from the tree.
+[31m[1m[3][0m[37m Fill the BST (at random).
+[31m[1m[4][0m[37m Show in order.
+[31m[1m[5][0m[37m Show in pre order.
+[31m[1m[6][0m[37m Show in post order.
+[31m[1m[0][0m[37m End the program.
+[34m[1m-> [0m[31m[1m[*] Program ended.
 [0m

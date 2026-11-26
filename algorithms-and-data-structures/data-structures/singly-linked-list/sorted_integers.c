@@ -1,79 +1,79 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct List {
-	int Valor;
-	struct List *Proximo;
-} List;
+typedef struct list {
+	int value;
+	struct list *next;
+} list_t;
 
-List *Ini(){
+list_t *init_list(){
 	return NULL;
 }
 
-List *Insere(List *l, int Valor){
-	List *Novo, *al = l;
-	List *Ultimo = Ini();
+list_t *insert(list_t *list, int value){
+	list_t *new_node, *cur = list;
+	list_t *previous = init_list();
 
-	while(al != NULL && al->Valor < Valor){
-		Ultimo = al;
-		al = al->Proximo;
+	while(cur != NULL && cur->value < value){
+		previous = cur;
+		cur = cur->next;
 	}
 
-	Novo = malloc(sizeof(List));
-	Novo->Valor = Valor;
+	new_node = malloc(sizeof(list_t));
+	new_node->value = value;
 
-	if(Ultimo == NULL){
-		Novo->Proximo = al;
-		return Novo;
+	if(previous == NULL){
+		new_node->next = cur;
+		return new_node;
 	}
 
-	Novo->Proximo = Ultimo->Proximo;
-	Ultimo->Proximo = Novo;
+	new_node->next = previous->next;
+	previous->next = new_node;
 
-	return l;
+	return list;
 }
 
-List *Apaga(List *l, int Valor){
-	List *al = l;
-	List *Ultimo = Ini();
+list_t *erase(list_t *list, int value){
+	list_t *cur = list;
+	list_t *previous = init_list();
 
-	if(l == NULL) return l;
+	if(list == NULL) return list;
 
-	while(al != NULL && al->Valor != Valor){
-		Ultimo = al;
-		al = al->Proximo;
+	while(cur != NULL && cur->value != value){
+		previous = cur;
+		cur = cur->next;
 	}
 
-	if(al != NULL){
-		if(Ultimo == NULL){
-			al = al->Proximo; free(l);
-			return al;
+	if(cur != NULL){
+		if(previous == NULL){
+			cur = cur->next; free(list);
+			return cur;
 		}
-		Ultimo->Proximo = al->Proximo;
-		free(al);
+		previous->next = cur->next;
+		free(cur);
 	}
 
-	return l;
+	return list;
 }
 
 
 int main(){
 	int n;
-	List *al, *l = Ini();
+	list_t *cur, *list = init_list();
 
-	printf("Preencha a lista com inteiros (digite 0 para prosseguir): ");
+	printf("Fill the list with integers (type 0 to go on): ");
 	while(scanf("%d", &n), n){
-		l = Insere(l, n);
+		list = insert(list, n);
 	}
 
-	printf("Apagar valores inseridos (digite 0 para prosseguir): ");
+	printf("Erase inserted values (type 0 to go on): ");
 	while(scanf("%d", &n), n){
-		l = Apaga(l, n);
+		list = erase(list, n);
 	}
 
-	printf("Valores ordenados\n");
-	for(al = l; al != NULL; al = al->Proximo){
-		printf("%s%d", al == l ? "" : " ",al->Valor);
+	printf("Sorted values\n");
+	for(cur = list; cur != NULL; cur = cur->next){
+		printf("%s%d", cur == list ? "" : " ",cur->value);
 	}
 	printf("\n");
 

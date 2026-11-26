@@ -1,110 +1,110 @@
--Quantos produtos essa pilha terá:
-->OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
-->-Digite o código do produto:
-->-Digite o nome do produto(50 caracteres no máximo):
-->-Digite o preço do produto:
+-How many products will this stack hold:
+->MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
+->-Type the code of the product:
+->-Type the name of the product(50 characters at most):
+->-Type the price of the product:
 ->
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
-->-Digite o código do produto:
-->-Digite o nome do produto(50 caracteres no máximo):
-->-Digite o preço do produto:
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
+->-Type the code of the product:
+->-Type the name of the product(50 characters at most):
+->-Type the price of the product:
 ->
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Não é possível adicionar, pois a pilha está cheia.
+-Cannot push, the stack is full.
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--------------(Topo)-------------
--Produto 1:
--Código: 20
--Nome: Infinite coffee
--Preço: 9.99
+-------------(Top)--------------
+-Product 1:
+-Code: 20
+-Name: Infinite coffee
+-Price: 9.99
 --------------------------------
--Produto 0:
--Código: 10
--Nome: Rubber duck
--Preço: 3.50
+-Product 0:
+-Code: 10
+-Name: Rubber duck
+-Price: 3.50
 -------------(base)-------------
 
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Elemento do topo removido.
+-Top element removed.
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--------------(Topo)-------------
--Produto 0:
--Código: 10
--Nome: Rubber duck
--Preço: 3.50
+-------------(Top)--------------
+-Product 0:
+-Code: 10
+-Name: Rubber duck
+-Price: 3.50
 -------------(base)-------------
 
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Elemento do topo removido.
+-Top element removed.
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Não é possível remover, pois pilha está vazia.
+-Cannot pop, the stack is empty.
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Opção Inválida.
+-Invalid Option.
 
-OPÇÕES DO MENU
-(1) Para inserir um produto na pilha.
-(2) Para excluir um elemento da pilha.
-(3) Para listar todos os campos dos elementos da pilha.
-(0) Para finalizar o programa
+MENU OPTIONS
+(1) To push a product onto the stack.
+(2) To pop an element from the stack.
+(3) To list every field of the elements of the stack.
+(0) To end the program
 ->
 
--Saindo...
+-Exiting...
 

@@ -3,8 +3,8 @@
 /*Variables dictionary:
 	v = vector of values;
 	siz = size of vector;
-	auxSiz = it's a auxiliar to insert values in vector;
-	i = auxiliar variable;
+	auxSiz = an auxiliary to insert values into the vector;
+	i = auxiliary variable;
 	op = option of menu;
 	val = value to search position;
 	fir = first position;
@@ -13,8 +13,8 @@
 */
 
 void display(int *v, int siz);
-int BSR(int *v, int val, int fir, int las);
-void insertV(int *v, int las);
+int binary_search(int *v, int val, int fir, int las);
+void insert_sorted(int *v, int las);
 
 int main(){
 	int *v, siz = 10, i, op = -1, val, fir = 0, las;
@@ -23,7 +23,7 @@ int main(){
 	for(las = 0; las < siz; las++){
 				printf("Type a value to vector(remains %d)\n",siz-las);
 				scanf("%d",v+las);
-				insertV(v, las);
+				insert_sorted(v, las);
 	}
 
 	do{	
@@ -32,7 +32,7 @@ int main(){
 		if(op == 1){
 			printf("Type a value to search your position.\n");
 			scanf("%d",&val);
-			printf("The value %d is the %dº element of vector.\n", val, BSR(v, val, fir, las)+1);
+			printf("The value %d is element %d of the vector.\n", val, binary_search(v, val, fir, las)+1);
 		}else if(op == 2)
 			display(v, siz);
 		else if(op == 0)
@@ -47,23 +47,23 @@ int main(){
 void display(int *v, int siz){
 	int i;
 	for (i = 0; i < siz; i++){
-		printf("|%dº = %d|\n", i+1, *(v+i));
+		printf("|%d = %d|\n", i+1, *(v+i));
 	}
 }
 
-int BSR(int *v, int val, int fir, int las){
+int binary_search(int *v, int val, int fir, int las){
 	int mid = (fir + las)/2;
 	if(val < *(v + mid))
-		return BSR(v, val, fir, mid - 1);//Elemento possivelmente está a esquerda
+		return binary_search(v, val, fir, mid - 1);//The element may be on the left
 	else if(val > *(v + mid))
-		return BSR(v, val, mid + 1, las);//Elemento possivelmente está a direita
+		return binary_search(v, val, mid + 1, las);//The element may be on the right
 	else if(val == *(v+mid))
-		return mid;//Elemento encontrado
+		return mid;//Element found
 	else
-		return -1;//Elemento não encontrado
+		return -1;//Element not found
 }
 
-void insertV(int *v, int las){
+void insert_sorted(int *v, int las){
 	int i, j, act;
 	las = las+1;
 

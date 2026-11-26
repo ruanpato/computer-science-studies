@@ -2,19 +2,19 @@
 #include <stdlib.h>
 
 int main(){
-	int qnt, i;
+	int length, i;
 	char *v;
 	printf("Type the length of vector: ");
-	scanf("%d\n", &qnt);
-	v = (char*) malloc(sizeof(char)*qnt);
+	scanf("%d\n", &length);
+	v = (char*) malloc(sizeof(char)*length);
 
-	for (i = 0; i < qnt; i++){
+	for (i = 0; i < length; i++){
 		scanf("%c", (v+i));
 		getchar();
 	}
 
-	for (i = 0; i < qnt; i++)
-		printf("Posição[%d], Endereço[%p], Valor[%c].\n", i, v+i, *(v+i));
+	for (i = 0; i < length; i++)
+		printf("Position[%d], Address[%p], Value[%c].\n", i, v+i, *(v+i));
 	
 	free(v);
 	return 0;

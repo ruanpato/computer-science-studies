@@ -1,5 +1,5 @@
-#ifndef LISTA_H
-#define LISTA_H
+#ifndef PIECE_LIST_H
+#define PIECE_LIST_H
 
 
 #include <stdlib.h>
@@ -9,45 +9,45 @@
 #define PIECE_MAX 7
 #define INF 1123
 
-typedef struct _pecaDomino{
-	int NumeroDireita;
-	int NumeroEsquerda;
-	struct _pecaDomino *right;
-	struct _pecaDomino *left;
-}TppecaDomino;
+typedef struct piece{
+	int right_number;
+	int left_number;
+	struct piece *right;
+	struct piece *left;
+}piece_t;
 
-TppecaDomino * NovaLista();
+piece_t * new_list();
 
-void ImprimePecas(TppecaDomino * deck);
+void print_pieces(piece_t * deck);
 
-TppecaDomino * TPeca(TppecaDomino * peca);
+piece_t * flip_piece(piece_t * piece);
 
-int QntDominos(TppecaDomino * list_a);
+int count_pieces(piece_t * list_a);
 
-TppecaDomino * EsquerdaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda);
+piece_t * add_left(piece_t * list_a, int right_number, int left_number);
 
-TppecaDomino * DireitaAdd(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda);
+piece_t * add_right(piece_t * list_a, int right_number, int left_number);
 
-TppecaDomino * NovaPecas();
+piece_t * new_set();
 
-int NumeroEsquerda(TppecaDomino * deck_table);
+int table_left_number(piece_t * deck_table);
 
-int NumeroDireta(TppecaDomino * deck_table);
+int table_right_number(piece_t * deck_table);
 
-int InGame(TppecaDomino * piece, TppecaDomino * table);
+int playable(piece_t * piece, piece_t * table);
 
-int _InGame(TppecaDomino * table, TppecaDomino * player, int NumeroDireita, int NumeroEsquerda);
+int playable_numbers(piece_t * table, piece_t * player, int right_number, int left_number);
 
 int number_is_in(int * freq_rank, int number);
 
-int * frequencia(TppecaDomino * list_a);
+int * frequency(piece_t * list_a);
 
-TppecaDomino * apaga(TppecaDomino * list_a, int NumeroDireita, int NumeroEsquerda);
+piece_t * erase(piece_t * list_a, int right_number, int left_number);
 
-TppecaDomino * selecionapeca(TppecaDomino * list_a, TppecaDomino ** deck_back);
+piece_t * draw_piece(piece_t * list_a, piece_t ** deck_back);
 
-TppecaDomino * push_table(TppecaDomino * list_a, TppecaDomino ** table, int right_value, int left_value);
+piece_t * push_table(piece_t * list_a, piece_t ** table, int right_value, int left_value);
 
-TppecaDomino * add(TppecaDomino * list_a, TppecaDomino * list_b);
+piece_t * add(piece_t * list_a, piece_t * list_b);
 
 #endif

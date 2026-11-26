@@ -1,30 +1,30 @@
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe o número de elemetos: 
-Entre com o elementos da árvore: 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type the number of elements: 
+Type the elements of the tree: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Sequência em Pré Ordem: 4(FB=2)2(FB=1)1(FB=0)1(FB=0)6(FB=1)5(FB=0)7(FB=0)
+Type your choice: 
+Pre order sequence: 4(BF=2)2(BF=1)1(BF=0)1(BF=0)6(BF=1)5(BF=0)7(BF=0)
 
-Sequência Em Ordem: 1(FB=0)2(FB=1)1(FB=0)4(FB=2)5(FB=0)6(FB=1)7(FB=0)
+In order sequence: 1(BF=0)2(BF=1)1(BF=0)4(BF=2)5(BF=0)6(BF=1)7(BF=0)
 
-Sequência Pós Ordem: 1(FB=0)1(FB=0)2(FB=1)5(FB=0)7(FB=0)6(FB=1)4(FB=2)
+Post order sequence: 1(BF=0)1(BF=0)2(BF=1)5(BF=0)7(BF=0)6(BF=1)4(BF=2)
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
+Type your choice: 

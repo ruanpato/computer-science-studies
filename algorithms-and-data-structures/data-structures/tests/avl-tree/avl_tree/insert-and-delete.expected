@@ -1,95 +1,95 @@
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado: 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado: 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado: 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado: 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value: 
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Sequência em Pré Ordem: 10(FB=2)5(FB=1)3(FB=0)15(FB=0)
+Type your choice: 
+Pre order sequence: 10(BF=2)5(BF=1)3(BF=0)15(BF=0)
 
-Sequência Em Ordem: 3(FB=0)5(FB=1)10(FB=2)15(FB=0)
+In order sequence: 3(BF=0)5(BF=1)10(BF=2)15(BF=0)
 
-Sequência Pós Ordem: 3(FB=0)5(FB=1)15(FB=0)10(FB=2)
+Post order sequence: 3(BF=0)5(BF=1)15(BF=0)10(BF=2)
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado:
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value:
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Sequência em Pré Ordem: 5(FB=1)3(FB=0)15(FB=0)
+Type your choice: 
+Pre order sequence: 5(BF=1)3(BF=0)15(BF=0)
 
-Sequência Em Ordem: 3(FB=0)5(FB=1)15(FB=0)
+In order sequence: 3(BF=0)5(BF=1)15(BF=0)
 
-Sequência Pós Ordem: 3(FB=0)15(FB=0)5(FB=1)
+Post order sequence: 3(BF=0)15(BF=0)5(BF=1)
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Informe um dado:
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+Type your choice: 
+Type a value:
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
-Sequência em Pré Ordem: 5(FB=1)3(FB=0)15(FB=0)
+Type your choice: 
+Pre order sequence: 5(BF=1)3(BF=0)15(BF=0)
 
-Sequência Em Ordem: 3(FB=0)5(FB=1)15(FB=0)
+In order sequence: 3(BF=0)5(BF=1)15(BF=0)
 
-Sequência Pós Ordem: 3(FB=0)15(FB=0)5(FB=1)
+Post order sequence: 3(BF=0)15(BF=0)5(BF=1)
 
-1)Criar
-2)Inserir
-3)Deletar
-4)Imprimir
-5)Sair
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
 
-Informe a sua escolha: 
+Type your choice: 

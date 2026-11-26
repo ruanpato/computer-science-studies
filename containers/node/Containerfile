@@ -1,0 +1,24 @@
+# Node.js toolchain, with npm.
+# Dependencies are cached in /cache, which ./run mounts as a named volume, so that a second run is fast.
+# Versions are recorded in containers/README.md.
+FROM docker.io/library/node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+
+LABEL org.opencontainers.image.title="computer-science-studies node" \
+      org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies" \
+      io.github.ruanpato.computer-science-studies.toolchain="node" \
+      io.github.ruanpato.computer-science-studies.cache="/cache"
+
+ENV npm_config_cache=/cache/npm \
+    npm_config_update_notifier=false
+
+# A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+    if [ -n "${existing}" ]; then userdel --remove "${existing}"; fi; \
+    getent group "${USER_GID}" >/dev/null || groupadd --gid "${USER_GID}" dev; \
+    useradd --no-log-init --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash dev; \
+    mkdir -p /cache && chown "${USER_UID}:${USER_GID}" /cache
+
+USER dev
+WORKDIR /work

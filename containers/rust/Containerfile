@@ -1,0 +1,24 @@
+# Rust toolchain: rustc and Cargo.
+# Dependencies are cached in /cache, which ./run mounts as a named volume, so that a second run is fast.
+# Versions are recorded in containers/README.md.
+FROM docker.io/library/rust:1.100.0-slim-trixie@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2
+
+LABEL org.opencontainers.image.title="computer-science-studies rust" \
+      org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies" \
+      io.github.ruanpato.computer-science-studies.toolchain="rust" \
+      io.github.ruanpato.computer-science-studies.cache="/cache"
+
+ENV CARGO_HOME=/cache/cargo \
+    PATH=/usr/local/cargo/bin:$PATH
+
+# A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+    if [ -n "${existing}" ]; then userdel --remove "${existing}"; fi; \
+    getent group "${USER_GID}" >/dev/null || groupadd --gid "${USER_GID}" dev; \
+    useradd --no-log-init --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash dev; \
+    mkdir -p /cache && chown "${USER_UID}:${USER_GID}" /cache
+
+USER dev
+WORKDIR /work

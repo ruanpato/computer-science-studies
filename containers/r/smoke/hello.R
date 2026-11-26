@@ -1,0 +1,5 @@
+greeting <- function(name) paste("hello from", name)
+cat(greeting(paste("R", getRversion())), "\n")
+stopifnot(greeting("R") == "hello from R")
+stopifnot(sum(1:10) == 55)
+cat("checks: ok\n")

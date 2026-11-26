@@ -1,0 +1,3 @@
+toolchain = "vhdl"
+test = "sh test.sh"
+clean = "rm -rf build"

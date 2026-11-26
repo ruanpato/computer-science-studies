@@ -23,6 +23,15 @@ CREATE TABLE produto(
     img_promo VARCHAR(40) NOT NULL
 );
 
+CREATE TABLE endereco(
+	id_ender SERIAL CONSTRAINT pk_endereco PRIMARY KEY,
+	cep INTEGER NOT NULL,
+	rua VARCHAR(50) NOT NULL,
+	numero VARCHAR(5) NOT NULL,
+	cidade VARCHAR(20) NOT NULL,
+	estado VARCHAR(20) NOT NULL
+);
+
 CREATE TABLE pedido(
 	id_pedido SERIAL CONSTRAINT pk_pedido PRIMARY KEY,
 	data_entrega DATE NOT NULL,
@@ -34,13 +43,4 @@ CREATE TABLE pedido(
 	CONSTRAINT fk_pedido_produto FOREIGN KEY(codp) REFERENCES produto(codp),
 	id_ender INTEGER NOT NULL,
 	CONSTRAINT fk_endereco FOREIGN KEY(id_ender) REFERENCES endereco(id_ender)
-);
-
-CREATE TABLE endereco(
-	id_ender SERIAL CONSTRAINT pk_endereco PRIMARY KEY,
-	cep INTEGER NOT NULL,
-	rua VARCHAR(50) NOT NULL,
-	numero VARCHAR(5) NOT NULL,
-	cidade VARCHAR(20) NOT NULL,
-	estado VARCHAR(20) NOT NULL
 );

@@ -1,4 +1,3 @@
 avl-tree/avl_tree
-binary-search-tree/binary_search_tree
 domino-game/domino
 sorting/product_sorting

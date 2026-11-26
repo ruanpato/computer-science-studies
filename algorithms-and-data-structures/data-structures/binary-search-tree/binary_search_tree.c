@@ -78,8 +78,6 @@ node_t *smallest_node(node_t **node);
 int main() {
     int option, value, opt;
     node_t *root = NULL;
-    root = insert(root, 1);
-    root = NULL;
     clear_screen();
     do {
         printf(C_RED C_BOLDon "[1]" C_DEF C_WHI " Insert into the tree.\n" C_RED C_BOLDon "[2]" C_DEF C_WHI

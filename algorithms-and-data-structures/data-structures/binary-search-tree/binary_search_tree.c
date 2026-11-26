@@ -139,6 +139,10 @@ int main() {
         }
     } while (option != 0);
 
+    while (root != NULL) {
+        remove_node(&root, root->info);
+    }
+
     return 0;
 }
 

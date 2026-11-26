@@ -9,6 +9,8 @@ LABEL_TOOLCHAIN=io.github.ruanpato.computer-science-studies.toolchain
 LABEL_HASH=io.github.ruanpato.computer-science-studies.source-hash
 LABEL_CACHE=io.github.ruanpato.computer-science-studies.cache
 CACHE_VOLUME_PREFIX=computer-science-studies-cache-
+SERVICE_PROFILES="postgres neo4j mqtt web"
+SERVICES_NETWORK=computer-science-studies_services
 
 usage() {
     cat <<'EOF'
@@ -22,6 +24,8 @@ Usage:
   ./run --list                  every work and its toolchain
   ./run --all test              test every work and print a summary
   ./run --clean-images          remove the images and dependency caches of this repository
+  ./run --stop-services         stop the services of compose.yaml, keeping their data
+  ./run --reset-services        stop the services and delete their data
   ./run --help                  this text
 
 Options:
@@ -158,8 +162,15 @@ load_work() { # folder
     esac
     NETWORK=$(toml_get "$WORK_TOML" network || echo false)
     SERVICES=$(toml_get "$WORK_TOML" services || true)
-    [ -z "$SERVICES" ] \
-        || fail "$WORK needs services ($(echo $SERVICES)), and ./run does not start services yet."
+    SERVICES=$(echo $SERVICES)
+    for service in $SERVICES; do
+        case " $SERVICE_PROFILES " in
+            *" $service "*) ;;
+            *) fail "$WORK/work.toml names the service '$service'; the services of compose.yaml are: $SERVICE_PROFILES." ;;
+        esac
+    done
+    [ -z "$SERVICES" ] || [ "$NETWORK" != true ] \
+        || fail "$WORK asks for both services and network = true; a work runs in one network, so choose one."
 }
 
 # ---------------------------------------------------------------- images
@@ -183,6 +194,31 @@ ensure_image() { # toolchain
         || fail "The $1 image did not build; the output above says why."
 }
 
+# ---------------------------------------------------------------- services
+
+compose() { # compose arguments...
+    "$ENGINE" compose --project-directory "$MOUNT_ROOT" --file "$MOUNT_ROOT/compose.yaml" "$@"
+}
+
+start_services() { # profiles...
+    find_engine
+    "$ENGINE" compose version > /dev/null 2>&1 \
+        || fail "$ENGINE has no compose command. Install Docker Compose (with Docker) or podman-compose (with Podman)."
+    info "Starting the services: $*"
+    ss_profiles=
+    for p in "$@"; do ss_profiles="$ss_profiles --profile $p"; done
+    # shellcheck disable=SC2086
+    compose $ss_profiles up --detach --wait --quiet-pull --build > /dev/null \
+        || fail "The services ($*) did not start; '$ENGINE compose --profile <name> logs' shows why."
+}
+
+cmd_services() { # down | reset
+    find_engine
+    set --
+    for p in $SERVICE_PROFILES; do set -- "$@" --profile "$p"; done
+    if [ "$SERVICES_COMMAND" = reset ]; then compose "$@" down --volumes; else compose "$@" down; fi
+}
+
 # ---------------------------------------------------------------- running a command
 
 quote_args() { # prints the arguments quoted for sh
@@ -199,13 +235,18 @@ in_work() { # mode (batch|stdin|tty), command
         return
     fi
     ensure_image "$TOOLCHAIN"
+    [ -z "$SERVICES" ] || start_services $SERVICES || return
     # An image that keeps downloaded dependencies names the folder in a label; a named volume holds it.
     iw_cache=$("$ENGINE" image inspect --format "{{ index .Config.Labels \"$LABEL_CACHE\" }}" "$PREFIX/$TOOLCHAIN" 2>/dev/null || true)
     set -- run --rm --volume "$MOUNT_ROOT:/work" --workdir "/work/$WORK" --env WORK_COMMAND
     case "$iw_cache" in
         /*) set -- "$@" --volume "$CACHE_VOLUME_PREFIX$TOOLCHAIN:$iw_cache" ;;
     esac
-    [ "$NETWORK" = true ] || set -- "$@" --network none
+    # A work with services joins their network, which has no internet access; any other work has no network
+    # unless it asks for one.
+    if [ -n "$SERVICES" ]; then set -- "$@" --network "$SERVICES_NETWORK"
+    elif [ "$NETWORK" != true ]; then set -- "$@" --network none
+    fi
     [ "$ENGINE" != podman ] || set -- "$@" --userns=keep-id
     [ -z "${NO_COLOR:-}" ] && [ "$COLOR" = yes ] || set -- "$@" --env NO_COLOR=1
     case "$iw_mode" in
@@ -321,6 +362,8 @@ case "${1:-}" in
     --list) cmd_list ;;
     --all) shift; cmd_all "${1:-}" ;;
     --clean-images) cmd_clean_images ;;
+    --stop-services) SERVICES_COMMAND=down; cmd_services ;;
+    --reset-services) SERVICES_COMMAND=reset; cmd_services ;;
     -*) fail "Unknown option '$1'. Run ./run --help." ;;
     *)
         [ $# -ge 2 ] || fail "Name a command after the folder: build, test, run, demo, shell or clean."

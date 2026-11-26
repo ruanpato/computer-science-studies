@@ -12,6 +12,8 @@ $LabelToolchain = 'io.github.ruanpato.computer-science-studies.toolchain'
 $LabelHash = 'io.github.ruanpato.computer-science-studies.source-hash'
 $LabelCache = 'io.github.ruanpato.computer-science-studies.cache'
 $CacheVolumePrefix = 'computer-science-studies-cache-'
+$ServiceProfiles = @('postgres', 'neo4j', 'mqtt', 'web')
+$ServicesNetwork = 'computer-science-studies_services'
 
 $Usage = @'
 Usage:
@@ -24,6 +26,8 @@ Usage:
   .\run.ps1 --list                  every work and its toolchain
   .\run.ps1 --all test              test every work and print a summary
   .\run.ps1 --clean-images          remove the images and dependency caches of this repository
+  .\run.ps1 --stop-services         stop the services of compose.yaml, keeping their data
+  .\run.ps1 --reset-services        stop the services and delete their data
   .\run.ps1 --help                  this text
 
 Options:
@@ -158,10 +162,46 @@ function Read-Work([string]$Folder) {
         Stop-Run "$($script:Work)/work.toml names the toolchain '$($script:Toolchain)'; the known ones are: $($known -join ' ')."
     }
     $script:Network = Get-TomlValue $script:WorkToml 'network'
-    $services = @(Get-TomlValue $script:WorkToml 'services')
-    if ($services.Count -gt 0 -and $services[0]) {
-        Stop-Run "$($script:Work) needs services ($($services -join ' ')), and run.ps1 does not start services yet."
+    $script:Services = @(Get-TomlValue $script:WorkToml 'services' | Where-Object { $_ })
+    foreach ($s in $script:Services) {
+        if ($ServiceProfiles -notcontains $s) {
+            Stop-Run "$($script:Work)/work.toml names the service '$s'; the services of compose.yaml are: $($ServiceProfiles -join ' ')."
+        }
     }
+    if ($script:Services.Count -gt 0 -and $script:Network -eq 'true') {
+        Stop-Run "$($script:Work) asks for both services and network = true; a work runs in one network, so choose one."
+    }
+}
+
+# ---------------------------------------------------------------- services
+
+function Invoke-Compose([string[]]$ComposeArgs) {
+    & $script:Engine compose --project-directory $Root --file (Join-Path $Root 'compose.yaml') @ComposeArgs
+}
+
+function Start-Services([string[]]$Profiles) {
+    Find-Engine
+    & $script:Engine compose version *> $null
+    if ($LASTEXITCODE -ne 0) {
+        Stop-Run "$($script:Engine) has no compose command. Install Docker Compose (with Docker) or podman-compose (with Podman)."
+    }
+    Write-Info "Starting the services: $($Profiles -join ' ')"
+    $a = @()
+    foreach ($p in $Profiles) { $a += @('--profile', $p) }
+    Invoke-Compose ($a + @('up', '--detach', '--wait', '--quiet-pull', '--build')) | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Stop-Run "The services ($($Profiles -join ' ')) did not start; '$($script:Engine) compose --profile <name> logs' shows why."
+    }
+}
+
+function Stop-Services([bool]$DeleteData) {
+    Find-Engine
+    $a = @()
+    foreach ($p in $ServiceProfiles) { $a += @('--profile', $p) }
+    $a += 'down'
+    if ($DeleteData) { $a += '--volumes' }
+    Invoke-Compose $a
+    $script:Status = $LASTEXITCODE
 }
 
 # ---------------------------------------------------------------- images
@@ -230,11 +270,15 @@ function Invoke-InWork([string]$Mode, [string]$Command) {
         return
     }
     Initialize-Image $script:Toolchain
+    if ($script:Services.Count -gt 0) { Start-Services $script:Services }
     $a = @('run', '--rm', '--volume', "${Root}:/work", '--workdir', "/work/$($script:Work)", '--env', 'WORK_COMMAND')
     # An image that keeps downloaded dependencies names the folder in a label; a named volume holds it.
     $cache = Get-ImageLabel $script:Toolchain $LabelCache
     if ($cache -and $cache.StartsWith('/')) { $a += @('--volume', "$CacheVolumePrefix$($script:Toolchain):$cache") }
-    if ($script:Network -ne 'true') { $a += @('--network', 'none') }
+    # A work with services joins their network, which has no internet access; any other work has no network
+    # unless it asks for one.
+    if ($script:Services.Count -gt 0) { $a += @('--network', $ServicesNetwork) }
+    elseif ($script:Network -ne 'true') { $a += @('--network', 'none') }
     if ($script:Engine -eq 'podman') { $a += '--userns=keep-id' }
     if (-not $UseColor) { $a += @('--env', 'NO_COLOR=1') }
     if ($Mode -eq 'stdin') {
@@ -370,6 +414,8 @@ switch -Regex ($first) {
     '^--list$' { Show-List; break }
     '^--all$' { Invoke-All $(if ($Arguments.Count -gt 1) { $Arguments[1] } else { '' }); break }
     '^--clean-images$' { Remove-Images; break }
+    '^--stop-services$' { Stop-Services $false; break }
+    '^--reset-services$' { Stop-Services $true; break }
     '^-' { Stop-Run "Unknown option '$first'. Run .\run.ps1 --help." }
     default {
         if ($Arguments.Count -lt 2) { Stop-Run 'Name a command after the folder: build, test, run, demo, shell or clean.' }

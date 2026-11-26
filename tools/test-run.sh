@@ -22,6 +22,31 @@ rm -rf "$fixtures"
 mkdir -p "$fixtures/c-hello" "$fixtures/python-hello" "$fixtures/java-hello" "$fixtures/failing-test" "$fixtures/failing-build" \
          "$fixtures/go-cache"
 
+mkdir -p "$fixtures/with-mqtt" "$fixtures/unknown-service"
+cat > "$fixtures/with-mqtt/reach.py" <<'EOF'
+import socket
+
+with socket.create_connection(("mqtt", 1883), timeout=5):
+    print("reached the broker")
+try:
+    socket.getaddrinfo("example.org", 443)
+except OSError:
+    print("no internet in the services network")
+else:
+    raise SystemExit("the services network reached the internet")
+EOF
+cat > "$fixtures/with-mqtt/work.toml" <<'EOF'
+# A work with a service: it reaches the broker by its name and nothing outside the services network.
+toolchain = "python"
+services = ["mqtt"]
+test = "python reach.py"
+EOF
+cat > "$fixtures/unknown-service/work.toml" <<'EOF'
+toolchain = "python"
+services = ["redis"]
+test = "true"
+EOF
+
 cat > "$fixtures/go-cache/work.toml" <<'EOF'
 # A work whose image keeps a dependency cache: the test leaves a mark in the cache and finds it on the next run.
 toolchain = "go"
@@ -193,6 +218,11 @@ scenarios() { # runner name, runner command...
         sh -c '"$@" '"$fixtures"'/go-cache clean >/dev/null && "$@" '"$fixtures"'/go-cache test' sh "$@"
     check "$name: the dependency cache is kept between runs" 0 "cache kept" "$@" "$fixtures/go-cache" test
     "$@" "$fixtures/go-cache" clean > /dev/null 2>&1
+    check "$name: a work with a service reaches it, and only it" 0 "no internet in the services network" \
+        "$@" "$fixtures/with-mqtt" test
+    check "$name: an unknown service is refused" nonzero "the services of compose.yaml are" \
+        "$@" "$fixtures/unknown-service" test
+    check "$name: --stop-services stops them" 0 "" "$@" --stop-services
     if [ "$quick" = no ]; then
         check "$name: --all test runs every work, reports the failures and exits with an error" nonzero "works, 2 failed." \
             "$@" --all test

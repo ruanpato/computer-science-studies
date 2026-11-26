@@ -286,7 +286,7 @@ int balance_factor(node_t *node) { // balance_factor - Balance Factor
 // Prints the pre order walk
 void pre_order(node_t *node) {
     if (node != NULL) {
-        printf("%d(BF=%d)", node->info, node->bf);
+        printf("%d(BF=%d)", node->info, balance_factor(node));
         pre_order(node->left);
         pre_order(node->right);
     }
@@ -296,7 +296,7 @@ void pre_order(node_t *node) {
 void in_order(node_t *node) {
     if (node != NULL) {
         in_order(node->left);
-        printf("%d(BF=%d)", node->info, node->bf);
+        printf("%d(BF=%d)", node->info, balance_factor(node));
         in_order(node->right);
     }
 }
@@ -305,7 +305,7 @@ void in_order_bf(node_t *node) {
     if (node != NULL) {
         in_order(node->left);
         node->bf = balance_factor(node);
-        // printf("%d(BF=%d)", node->info, node->bf);
+        // printf("%d(BF=%d)", node->info, balance_factor(node));
         in_order(node->right);
     }
 }
@@ -315,6 +315,6 @@ void post_order(node_t *node) {
     if (node != NULL) {
         post_order(node->left);
         post_order(node->right);
-        printf("%d(BF=%d)", node->info, node->bf);
+        printf("%d(BF=%d)", node->info, balance_factor(node));
     }
 }

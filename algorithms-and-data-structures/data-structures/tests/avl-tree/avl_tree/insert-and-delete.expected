@@ -38,32 +38,11 @@ Type a value:
 5)Exit
 
 Type your choice: 
-Pre order sequence: 10(BF=2)5(BF=1)3(BF=0)15(BF=0)
+Pre order sequence: 10(BF=1)5(BF=1)3(BF=0)15(BF=0)
 
-In order sequence: 3(BF=0)5(BF=1)10(BF=2)15(BF=0)
+In order sequence: 3(BF=0)5(BF=1)10(BF=1)15(BF=0)
 
-Post order sequence: 3(BF=0)5(BF=1)15(BF=0)10(BF=2)
-
-1)Create
-2)Insert
-3)Delete
-4)Print
-5)Exit
-
-Type your choice: 
-Type a value:
-1)Create
-2)Insert
-3)Delete
-4)Print
-5)Exit
-
-Type your choice: 
-Pre order sequence: 5(BF=1)3(BF=0)15(BF=0)
-
-In order sequence: 3(BF=0)5(BF=1)15(BF=0)
-
-Post order sequence: 3(BF=0)15(BF=0)5(BF=1)
+Post order sequence: 3(BF=0)5(BF=1)15(BF=0)10(BF=1)
 
 1)Create
 2)Insert
@@ -80,11 +59,32 @@ Type a value:
 5)Exit
 
 Type your choice: 
-Pre order sequence: 5(BF=1)3(BF=0)15(BF=0)
+Pre order sequence: 5(BF=0)3(BF=0)15(BF=0)
 
-In order sequence: 3(BF=0)5(BF=1)15(BF=0)
+In order sequence: 3(BF=0)5(BF=0)15(BF=0)
 
-Post order sequence: 3(BF=0)15(BF=0)5(BF=1)
+Post order sequence: 3(BF=0)15(BF=0)5(BF=0)
+
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Type a value:
+1)Create
+2)Insert
+3)Delete
+4)Print
+5)Exit
+
+Type your choice: 
+Pre order sequence: 5(BF=0)3(BF=0)15(BF=0)
+
+In order sequence: 3(BF=0)5(BF=0)15(BF=0)
+
+Post order sequence: 3(BF=0)15(BF=0)5(BF=0)
 
 1)Create
 2)Insert

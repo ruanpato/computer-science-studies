@@ -5,7 +5,7 @@ def add_medals(country, medals):
     if country not in medal_table:  # Adds the country to the table if it is not there
         medal_table[country] = medals
     else:
-        total = tuple()  # Builds a tuple for the sum
+        total = ()  # Builds a tuple for the sum
         for i, j in zip(medal_table[country], medals):
             total += (i + j,)
         medal_table[country] = total
@@ -30,4 +30,4 @@ for i, j in sorted(medal_table.items()):
 print("Quadro de Medalhas")
 for i, j in sorted(by_medals.items())[::-1]:
     for h in j:
-        print("{} {} {} {}".format(h, i[0], i[1], i[2]))
+        print(f"{h} {i[0]} {i[1]} {i[2]}")

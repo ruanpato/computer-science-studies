@@ -1,0 +1,26 @@
+# Java toolchain: a JDK and the JUnit Platform console launcher.
+# Versions are recorded in containers/README.md.
+FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3
+
+LABEL org.opencontainers.image.title="computer-science-studies java" \
+      org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies" \
+      io.github.ruanpato.computer-science-studies.toolchain="java"
+
+ARG JUNIT_VERSION=6.1.3
+ARG JUNIT_SHA256=e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec
+ADD https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/${JUNIT_VERSION}/junit-platform-console-standalone-${JUNIT_VERSION}.jar \
+    /opt/junit/junit-platform-console-standalone.jar
+RUN echo "${JUNIT_SHA256}  /opt/junit/junit-platform-console-standalone.jar" | sha256sum -c - \
+ && chmod 0644 /opt/junit/junit-platform-console-standalone.jar
+ENV JUNIT_JAR=/opt/junit/junit-platform-console-standalone.jar
+
+# A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+    if [ -n "${existing}" ]; then userdel --remove "${existing}"; fi; \
+    getent group "${USER_GID}" >/dev/null || groupadd --gid "${USER_GID}" dev; \
+    useradd --no-log-init --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash dev
+
+USER dev
+WORKDIR /work

@@ -1,0 +1,30 @@
+# RISC-V toolchain: the RARS simulator, run from the command line, and rars-trace, which records the data
+# memory accesses of a run. Versions are recorded in containers/README.md.
+FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
+
+ARG RARS_SHA256=780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24
+ADD https://github.com/TheThirdOne/rars/releases/download/v1.6/rars1_6.jar /opt/rars/rars.jar
+RUN echo "${RARS_SHA256}  /opt/rars/rars.jar" | sha256sum -c -
+COPY RarsTrace.java /tmp/trace/
+RUN javac -Xlint:-removal -Xlint:-deprecation -cp /opt/rars/rars.jar -d /opt/rars/trace /tmp/trace/RarsTrace.java
+
+FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+
+LABEL org.opencontainers.image.title="computer-science-studies riscv"       org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies"       io.github.ruanpato.computer-science-studies.toolchain="riscv"
+
+COPY --from=build /opt/rars /opt/rars
+RUN chmod -R a+rX /opt/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar /opt/rars/rars.jar nc "$@"\n' > /usr/local/bin/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -cp /opt/rars/rars.jar:/opt/rars/trace RarsTrace "$@"\n' > /usr/local/bin/rars-trace  && chmod 0755 /usr/local/bin/rars /usr/local/bin/rars-trace
+
+# A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+    if [ -n "${existing}" ]; then userdel --remove "${existing}"; fi; \
+    getent group "${USER_GID}" >/dev/null || groupadd --gid "${USER_GID}" dev; \
+    useradd --no-log-init --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash dev
+
+USER dev
+WORKDIR /work
+
+# Java keeps user preferences here; creating it keeps the simulators from logging that they created it.
+RUN mkdir -p /home/dev/.java/.userPrefs

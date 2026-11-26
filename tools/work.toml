@@ -1,3 +1,3 @@
-# The tests of the scripts in tools/: the content and commit checks, end to end.
+# The tests of the scripts in tools/: the content and commit checks end to end, and the dataset fetcher.
 toolchain = "host"
-test = "sh test-checks.sh"
+test = "sh test-checks.sh && sh hooks/run-python test_fetch_dataset.py"

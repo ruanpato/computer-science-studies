@@ -69,6 +69,9 @@ void print_pieces(piece_t *deck) {
         printf("%s\n", matrix[i]);
     }
 
+    for (i = 0; i < PIECE_HEIGHT * 10; i++) {
+        free(matrix[i]);
+    }
     free(matrix);
 }
 

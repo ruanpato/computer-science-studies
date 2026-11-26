@@ -1,0 +1,15 @@
+ table_name 
+------------
+ cliente
+ endereco
+ pedido
+ produto
+(4 rows)
+
+      conname      | from_table | to_table 
+-------------------+------------+----------
+ fk_endereco       | pedido     | endereco
+ fk_pedido_cliente | pedido     | cliente
+ fk_pedido_produto | pedido     | produto
+(3 rows)
+

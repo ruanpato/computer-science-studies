@@ -1,0 +1,7 @@
+ empregado_id | salario | evento | usuario | today 
+--------------+---------+--------+---------+-------
+            9 | 4000.00 |      1 | Iara    | t
+            9 | 4400.00 |      2 | Iara    | t
+            9 | 4400.00 |      3 | Iara    | t
+(3 rows)
+

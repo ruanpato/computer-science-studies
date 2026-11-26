@@ -190,8 +190,11 @@ node_t *remove_value(node_t *T, int x) {
                 else
                     T = lr_rotation(T);
             }
-        } else
-            return (T->left);
+        } else {
+            p = T->left;
+            free(T);
+            return (p);
+        }
     }
     T->bf = height(T);
     return (T);

@@ -21,7 +21,6 @@ void clear();
 int main() {
     int op, i, j;
     char a = 'a';
-    bool noth = false;
     memset(visited, 0, MAX);
 
     do {

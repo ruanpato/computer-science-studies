@@ -1,1 +1,0 @@
-c-exercises/arrays/maximum_segment_sum.cpp

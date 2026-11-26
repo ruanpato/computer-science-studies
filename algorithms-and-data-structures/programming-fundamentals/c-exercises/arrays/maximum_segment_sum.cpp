@@ -1,9 +1,10 @@
 #include <stdio.h>
+#include <vector>
 int main() {
     int count = 0, i, j, sum, largest = 0;
     printf("Type the length of the sequence:\n");
     scanf("%d", &count);
-    int a[count + 1];
+    std::vector<int> a(count + 1);
     printf("Type the sequence:\n");
     for (i = 0; i < count; i++) {
         scanf("%d", &a[i]);

@@ -1,4 +1,7 @@
-# ruff settings of the Python solutions. EXE002 is left out: a Windows drive mounted into a container shows
-# every file as executable, so the rule would fire on files that Git keeps with mode 644.
+# ruff settings of the Python solutions.
+# - EXE002: a Windows drive mounted into a container shows every file as executable, so the rule would fire
+#   on files that Git keeps with mode 644.
+# - UP031: several solutions print floats with %d, which truncates them; format specifiers would reject a
+#   float there, so the percent formats stay as they were written.
 [lint]
-ignore = ["EXE002"]
+ignore = ["EXE002", "UP031"]

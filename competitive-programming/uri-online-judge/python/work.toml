@@ -1,2 +1,2 @@
 toolchain = "python"
-test = "sh check-outputs.sh"
+test = "sh check-outputs.sh && ruff check . && ruff format --check ."

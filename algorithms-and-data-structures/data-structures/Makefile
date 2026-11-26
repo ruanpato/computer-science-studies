@@ -5,7 +5,7 @@
 CFLAGS ?= -std=gnu11 -Wall -Wextra
 LDLIBS ?= -lm
 
-SINGLE := $(wildcard ArvoreAVL-EDII-Trabalho.c binary-search/*.c binary-search-tree/*.c circular-linked-list/*.c \
+SINGLE := $(wildcard avl-tree/*.c binary-search/*.c binary-search-tree/*.c circular-linked-list/*.c \
             doubly-linked-list/*.c hashing/*.c pointers-and-dynamic-allocation/*.c singly-linked-list/*.c \
             sorting/*.c stack/*.c)
 PROGRAMS := $(patsubst %.c,build/%,$(SINGLE)) build/domino-game/domino
@@ -16,9 +16,9 @@ build/%: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 
-build/domino-game/domino: domino-game/main.c domino-game/domino.c domino-game/lista.c domino-game/domino.h domino-game/lista.h
+build/domino-game/domino: domino-game/main.c domino-game/domino.c domino-game/piece_list.c domino-game/domino.h domino-game/piece_list.h
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ domino-game/main.c domino-game/domino.c domino-game/lista.c $(LDLIBS)
+	$(CC) $(CFLAGS) -o $@ domino-game/main.c domino-game/domino.c domino-game/piece_list.c $(LDLIBS)
 
 build/tests/fixed-time.so: tests/fixed-time.c
 	@mkdir -p $(dir $@)

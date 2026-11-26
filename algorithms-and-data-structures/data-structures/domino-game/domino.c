@@ -1,4 +1,4 @@
-#include "lista.h"
+#include "piece_list.h"
 #include <stdio.h>
 
 #define PIECE_MAX 7

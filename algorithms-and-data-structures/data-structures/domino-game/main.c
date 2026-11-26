@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "lista.h"
+#include "piece_list.h"
 #include "domino.h"
 
 int main(void){

@@ -1,0 +1,55 @@
+#!/usr/bin/awk -f
+# Prints the signals of the top-level scope of a VCD waveform as a table, one row per instant at which at
+# least one of them changes. Times are in nanoseconds when the timescale allows it.
+#
+#   vcd-table wave.vcd
+#
+# The table leaves out the date and the tool version of the VCD header, so it can be compared with an
+# expected file.
+
+function flush() {
+    if (!changed) return
+    line = sprintf("%s", fmt_time(now))
+    for (i = 1; i <= n; i++) line = line " " (id[i] in value ? value[id[i]] : "x")
+    print line
+    changed = 0
+}
+
+function fmt_time(t) {
+    if (unit == "fs") return t / 1000000
+    if (unit == "ps") return t / 1000
+    if (unit == "ns") return t
+    return t unit
+}
+
+BEGIN { depth = 0; n = 0; header = 0; defs = 1; unit = "" }
+
+defs && /\$timescale/ { in_scale = 1 }
+defs && in_scale {
+    for (f = 1; f <= NF; f++) {
+        if ($f ~ /^[0-9]+$/) { mult = $f; continue }
+        if ($f ~ /^[0-9]+[a-z]+$/) { mult = $f + 0; sub(/^[0-9]+/, "", $f); unit = $f; continue }
+        if ($f ~ /^(s|ms|us|ns|ps|fs)$/) unit = $f
+    }
+    if ($0 ~ /\$end/) { in_scale = 0; if (mult != 1) unit = "" }
+    next
+}
+defs && /^\$scope/ { depth++; next }
+defs && /^\$upscope/ { depth--; next }
+defs && /^\$var/ && depth == 1 {
+    n++; id[n] = $4; name[n] = $5
+    next
+}
+defs && /^\$enddefinitions/ {
+    defs = 0
+    printf "time%s", (unit == "fs" || unit == "ps" || unit == "ns") ? "_ns" : ""
+    for (i = 1; i <= n; i++) printf " %s", name[i]
+    printf "\n"
+    next
+}
+defs { next }
+
+/^#/ { flush(); now = substr($0, 2) + 0; next }
+/^b/ { v = substr($1, 2); key = $2; if (value[key] != v) { value[key] = v; changed = 1 }; next }
+/^[01xzXZuUwWlLhH-]./ { v = substr($0, 1, 1); key = substr($0, 2); if (value[key] != v) { value[key] = v; changed = 1 }; next }
+END { flush() }

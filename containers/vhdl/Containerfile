@@ -1,0 +1,21 @@
+# VHDL toolchain: the GHDL simulator, which writes waveforms as VCD or GHW files.
+# Versions are recorded in containers/README.md.
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+
+LABEL org.opencontainers.image.title="computer-science-studies vhdl"       org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies"       io.github.ruanpato.computer-science-studies.toolchain="vhdl"
+
+RUN apt-get update  && apt-get install -y --no-install-recommends ghdl make  && rm -rf /var/lib/apt/lists/*
+
+# vcd-table prints a VCD waveform as a table of values, so a simulation can be compared with an expected file.
+COPY --chmod=0755 vcd-table /usr/local/bin/vcd-table
+
+# A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG USER_UID=1000
+ARG USER_GID=1000
+RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \
+    if [ -n "${existing}" ]; then userdel --remove "${existing}"; fi; \
+    getent group "${USER_GID}" >/dev/null || groupadd --gid "${USER_GID}" dev; \
+    useradd --no-log-init --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash dev
+
+USER dev
+WORKDIR /work

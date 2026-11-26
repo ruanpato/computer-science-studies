@@ -10,6 +10,8 @@ $Root = $PSScriptRoot
 $Prefix = 'computer-science-studies'
 $LabelToolchain = 'io.github.ruanpato.computer-science-studies.toolchain'
 $LabelHash = 'io.github.ruanpato.computer-science-studies.source-hash'
+$LabelCache = 'io.github.ruanpato.computer-science-studies.cache'
+$CacheVolumePrefix = 'computer-science-studies-cache-'
 
 $Usage = @'
 Usage:
@@ -21,7 +23,7 @@ Usage:
   .\run.ps1 <folder> clean          remove what the build created
   .\run.ps1 --list                  every work and its toolchain
   .\run.ps1 --all test              test every work and print a summary
-  .\run.ps1 --clean-images          remove the images built for this repository
+  .\run.ps1 --clean-images          remove the images and dependency caches of this repository
   .\run.ps1 --help                  this text
 
 Options:
@@ -182,19 +184,25 @@ function Get-SourceHash([string]$Dir) {
     return (($sha.ComputeHash($stream.ToArray()) | ForEach-Object { $_.ToString('x2') }) -join '')
 }
 
+# The value of a label of a toolchain image, or '' when the image or the label does not exist. The labels
+# come back as JSON: a Go template with quotes would not survive Windows PowerShell's quoting.
+function Get-ImageLabel([string]$Toolchain, [string]$Name) {
+    $labels = & $script:Engine image inspect --format '{{json .Config.Labels}}' "$Prefix/$Toolchain" 2> $null
+    if ($LASTEXITCODE -ne 0 -or -not $labels) { return '' }
+    $parsed = $labels | Out-String | ConvertFrom-Json
+    if (-not $parsed) { return '' }
+    $property = $parsed.PSObject.Properties[$Name]
+    if ($property) { return "$($property.Value)".Trim() }
+    return ''
+}
+
 function Initialize-Image([string]$Toolchain) {
     Find-Engine
     $dir = Join-Path (Join-Path $Root 'containers') $Toolchain
     $want = Get-SourceHash $dir
-    # The labels come back as JSON: a Go template with quotes would not survive Windows PowerShell's quoting.
-    $have = ''
-    $labels = & $script:Engine image inspect --format '{{json .Config.Labels}}' "$Prefix/$Toolchain" 2> $null
-    if ($LASTEXITCODE -eq 0 -and $labels) {
-        $property = ($labels | Out-String | ConvertFrom-Json).PSObject.Properties[$LabelHash]
-        if ($property) { $have = $property.Value }
-    }
-    if ("$have".Trim() -eq $want) { return }
-    if ("$have".Trim() -eq '') { Write-Info "Building the $Toolchain image (first use; this takes a while)" }
+    $have = Get-ImageLabel $Toolchain $LabelHash
+    if ($have -eq $want) { return }
+    if ($have -eq '') { Write-Info "Building the $Toolchain image (first use; this takes a while)" }
     else { Write-Info "Rebuilding the $Toolchain image (its files changed)" }
     & $script:Engine build --quiet --label "$LabelHash=$want" --build-arg "USER_UID=$HostUid" --build-arg "USER_GID=$HostGid" `
         --tag "$Prefix/$Toolchain" --file (Join-Path $dir 'Containerfile') $dir | Out-Null
@@ -223,6 +231,9 @@ function Invoke-InWork([string]$Mode, [string]$Command) {
     }
     Initialize-Image $script:Toolchain
     $a = @('run', '--rm', '--volume', "${Root}:/work", '--workdir', "/work/$($script:Work)", '--env', 'WORK_COMMAND')
+    # An image that keeps downloaded dependencies names the folder in a label; a named volume holds it.
+    $cache = Get-ImageLabel $script:Toolchain $LabelCache
+    if ($cache -and $cache.StartsWith('/')) { $a += @('--volume', "$CacheVolumePrefix$($script:Toolchain):$cache") }
     if ($script:Network -ne 'true') { $a += @('--network', 'none') }
     if ($script:Engine -eq 'podman') { $a += '--userns=keep-id' }
     if (-not $UseColor) { $a += @('--env', 'NO_COLOR=1') }
@@ -338,8 +349,15 @@ function Invoke-All([string]$Action) {
 function Remove-Images {
     Find-Engine
     $images = @(& $script:Engine image ls --quiet --filter "label=$LabelToolchain")
-    if ($images.Count -eq 0 -or -not $images[0]) { 'No image of this repository to remove.'; return }
-    & $script:Engine image rm @images
+    if ($images.Count -eq 0 -or -not $images[0]) { 'No image of this repository to remove.' }
+    else {
+        & $script:Engine image rm @images
+        $script:Status = $LASTEXITCODE
+        if ($script:Status -ne 0) { return }
+    }
+    $volumes = @(& $script:Engine volume ls --quiet --filter "name=$CacheVolumePrefix")
+    if ($volumes.Count -eq 0 -or -not $volumes[0]) { 'No dependency cache of this repository to remove.'; return }
+    & $script:Engine volume rm @volumes
     $script:Status = $LASTEXITCODE
 }
 

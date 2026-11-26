@@ -7,6 +7,8 @@ ROOT=$(cd "$(dirname "$0")" && pwd)
 PREFIX=computer-science-studies
 LABEL_TOOLCHAIN=io.github.ruanpato.computer-science-studies.toolchain
 LABEL_HASH=io.github.ruanpato.computer-science-studies.source-hash
+LABEL_CACHE=io.github.ruanpato.computer-science-studies.cache
+CACHE_VOLUME_PREFIX=computer-science-studies-cache-
 
 usage() {
     cat <<'EOF'
@@ -19,7 +21,7 @@ Usage:
   ./run <folder> clean          remove what the build created
   ./run --list                  every work and its toolchain
   ./run --all test              test every work and print a summary
-  ./run --clean-images          remove the images built for this repository
+  ./run --clean-images          remove the images and dependency caches of this repository
   ./run --help                  this text
 
 Options:
@@ -197,7 +199,12 @@ in_work() { # mode (batch|stdin|tty), command
         return
     fi
     ensure_image "$TOOLCHAIN"
+    # An image that keeps downloaded dependencies names the folder in a label; a named volume holds it.
+    iw_cache=$("$ENGINE" image inspect --format "{{ index .Config.Labels \"$LABEL_CACHE\" }}" "$PREFIX/$TOOLCHAIN" 2>/dev/null || true)
     set -- run --rm --volume "$MOUNT_ROOT:/work" --workdir "/work/$WORK" --env WORK_COMMAND
+    case "$iw_cache" in
+        /*) set -- "$@" --volume "$CACHE_VOLUME_PREFIX$TOOLCHAIN:$iw_cache" ;;
+    esac
     [ "$NETWORK" = true ] || set -- "$@" --network none
     [ "$ENGINE" != podman ] || set -- "$@" --userns=keep-id
     [ -z "${NO_COLOR:-}" ] && [ "$COLOR" = yes ] || set -- "$@" --env NO_COLOR=1
@@ -289,9 +296,17 @@ cmd_all() { # action
 cmd_clean_images() {
     find_engine
     images=$("$ENGINE" image ls --quiet --filter "label=$LABEL_TOOLCHAIN")
-    if [ -z "$images" ]; then echo "No image of this repository to remove."; return 0; fi
-    # shellcheck disable=SC2086
-    "$ENGINE" image rm $images
+    if [ -z "$images" ]; then echo "No image of this repository to remove."
+    else
+        # shellcheck disable=SC2086
+        "$ENGINE" image rm $images || return
+    fi
+    volumes=$("$ENGINE" volume ls --quiet --filter "name=$CACHE_VOLUME_PREFIX")
+    if [ -z "$volumes" ]; then echo "No dependency cache of this repository to remove."
+    else
+        # shellcheck disable=SC2086
+        "$ENGINE" volume rm $volumes
+    fi
 }
 
 # ---------------------------------------------------------------- main

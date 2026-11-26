@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 typedef struct {
-    char items[112];
+    char items[1123];
     int top;
 } char_stack_t;
 

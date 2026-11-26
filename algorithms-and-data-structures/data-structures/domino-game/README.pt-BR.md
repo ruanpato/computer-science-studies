@@ -9,7 +9,7 @@ percorrer nós de lista.
 | | |
 |---|---|
 | Área | [Estruturas de dados](../README.pt-BR.md) |
-| Linguagem e ferramentas | C (GNU C11), Make |
+| Linguagem e ferramentas | C11, Make |
 | Roda em | `c-cpp` |
 
 ## O que pede
@@ -53,7 +53,8 @@ de uma peça para jogá-la, `-1 -1` para comprar do monte e `-2 -2` para passar 
 ## Conceitos
 
 - **Lista duplamente encadeada.** Cada peça é um nó com ponteiros para o anterior e o próximo
-  (`lista.h`). A mesa cresce pelas duas pontas, o que uma lista duplamente encadeada faz em tempo constante.
+  (`piece_list.h`). A mesa cresce pelas duas pontas, o que uma lista duplamente encadeada faz em tempo
+  constante.
 - **Mover nós entre listas.** Comprar e jogar tiram um nó de uma lista e o ligam em outra.
 - **A jogada do computador** (`domino.c`): ele ordena os números pela frequência com que aparecem nas peças
   que ele não vê (a sua mão e o monte), joga a primeira peça dele que encaixa na mesa nessa ordem e compra
@@ -61,17 +62,23 @@ de uma peça para jogá-la, `-1 -1` para comprar do monte e `-2 -2` para passar 
 
 ## Testes
 
-O programa é compilado por `make` e por `./run ... test`, mas não é executado: ele distribui as peças ao
-acaso e espera o jogador.
+Duas partidas gravadas rodam com os testes da área, com o relógio fixo para que as peças sejam
+distribuídas sempre do mesmo jeito (veja o [README da área](../README.pt-BR.md#testes)): em
+`draw-everything` você compra até o monte acabar e perde, e em `play-then-pass` você joga uma peça e depois
+passa a vez enquanto o computador joga. As duas também rodam no Valgrind.
+
+```sh
+./run algorithms-and-data-structures/data-structures test
+```
 
 ## Limitações
 
 - A partida acaba assim que o monte fica vazio depois de uma jogada do computador, mesmo que algum jogador
   ainda pudesse jogar; aí ganha a mão menor.
 - Quando o computador joga a última peça e o monte ainda tem peças, o jogo continua até o monte acabar.
-- A tela é limpa com `system("clear")`, que precisa de um terminal que conheça o comando `clear`.
+- A tela é limpa com uma sequência ANSI, que um terminal sem suporte a ANSI imprime como texto.
 - Entradas inválidas, como uma letra onde se espera um número, não são tratadas.
-- Não há testes automáticos das regras.
+- Os testes são duas partidas inteiras; nenhum teste confere uma regra sozinha.
 
 ## Créditos
 

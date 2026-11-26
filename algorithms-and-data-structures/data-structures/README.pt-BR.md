@@ -8,35 +8,34 @@ Programas em C sobre ponteiros e alocação dinâmica, pilhas, listas encadeadas
 | | |
 |---|---|
 | Área | Algoritmos e estruturas de dados |
-| Linguagem e ferramentas | C (GNU C11), GCC e Make |
+| Linguagem e ferramentas | C11; GCC, Make, clang-format e Valgrind |
 | Roda em | `c-cpp` |
 
 ## Conteúdo
 
 | Pasta | Arquivo | O que faz |
 |---|---|---|
-| [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `T2_Exercicio1.c` | lê caracteres num vetor alocado e imprime posição, endereço e valor de cada um |
-| | `T2_Exercicio2.c` | aloca um vetor de registros de alunos (nome, endereço, número) e imprime cada um com o seu endereço |
-| | `T2_Exercicio3.c` | aumenta um vetor de inteiros com `realloc` até ser digitado 0 |
-| | `T2_Exercicio4.c` | lê dois vetores de inteiros e monta a união deles num terceiro |
-| [stack](stack/) | `Pilhas.c` | inverte cada palavra de uma frase com uma pilha de caracteres |
-| | `stack.c` | uma pilha de produtos num vetor, com menu para empilhar, desempilhar e listar |
-| [singly-linked-list](singly-linked-list/) | `Aula4.c` | uma lista ordenada de inteiros: insere valores, remove alguns e imprime |
-| | `simpleList.c` | uma lista de produtos, com menu para inserir, remover e listar |
-| [doubly-linked-list](doubly-linked-list/) | `doubleList.c` | uma lista duplamente encadeada de produtos, com menu para inserir, remover e listar |
-| [circular-linked-list](circular-linked-list/) | `ListaCircular.c` | uma lista circular de inteiros: inserção, remoção e impressão de um conjunto fixo de valores |
-| [sorting](sorting/) | `T6.c` | uma lista de produtos preenchida ao acaso, ordenada por inserção ou seleção pelo código ou pelo preço, e depois buscada por busca binária |
-| [binary-search](binary-search/) | `T7_BuscaBinaria.c` | lê dez valores, mantém-nos ordenados por inserção e acha a posição de um valor por busca binária |
-| [hashing](hashing/) | `Hash.c` | uma tabela hash de inteiros com oito posições e encadeamento, com menu para inserir, buscar e listar |
-| [binary-search-tree](binary-search-tree/) | `arvBin.c` | uma árvore binária de busca: insere, remove, insere ao acaso e imprime em ordem, pré-ordem e pós-ordem |
-| (esta pasta) | `ArvoreAVL-EDII-Trabalho.c` | uma árvore AVL: insere, remove e imprime cada nó com o seu fator de balanceamento |
-| [domino-game](domino-game/) | `main.c`, `domino.c`, `lista.c` | [uma partida de dominó contra o computador](domino-game/README.pt-BR.md), com as peças em listas duplamente encadeadas |
+| [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `character_addresses.c` | lê caracteres num vetor alocado e imprime posição, endereço e valor de cada um |
+| | `student_records.c` | aloca um vetor de registros de alunos (nome, endereço, número) e imprime cada um com o seu endereço |
+| | `growing_array.c` | aumenta um vetor de inteiros com `realloc` até ser digitado 0 |
+| | `join_arrays.c` | lê dois vetores de inteiros e junta os dois num terceiro |
+| [stack](stack/) | `reverse_words.c` | inverte cada palavra de uma frase com uma pilha de caracteres |
+| | `product_stack.c` | uma pilha de produtos num vetor, com menu para empilhar, desempilhar e listar |
+| [singly-linked-list](singly-linked-list/) | `sorted_integers.c` | uma lista ordenada de inteiros: insere valores, remove alguns e imprime |
+| | `product_list.c` | uma lista de produtos, com menu para inserir, remover e listar |
+| [doubly-linked-list](doubly-linked-list/) | `doubly_linked_list.c` | uma lista duplamente encadeada de produtos, com menu para inserir, remover e listar |
+| [circular-linked-list](circular-linked-list/) | `circular_list.c` | uma lista circular de inteiros: inserção, remoção e impressão de um conjunto fixo de valores |
+| [sorting](sorting/) | `product_sorting.c` | uma lista duplamente encadeada de produtos, digitados ou gerados ao acaso, ordenada por inserção ou seleção pelo código ou pelo preço, e depois buscada por busca binária |
+| [binary-search](binary-search/) | `binary_search.c` | lê dez valores, mantém-nos ordenados por inserção e acha a posição de um valor por busca binária |
+| [hashing](hashing/) | `hash_table.c` | uma tabela hash de inteiros com oito posições e encadeamento, com menu para inserir, buscar e listar |
+| [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | uma árvore binária de busca: insere, remove, insere ao acaso e imprime em ordem, pré-ordem e pós-ordem |
+| [avl-tree](avl-tree/) | `avl_tree.c` | uma árvore AVL: insere, remove e imprime cada nó com o seu fator de balanceamento |
+| [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [uma partida de dominó contra o computador](domino-game/README.pt-BR.md), com as peças em listas duplamente encadeadas |
 
 ## Como rodar
 
-A pasta inteira é um trabalho só: `make` compila todos os programas em `build/`, com os avisos ligados, e
-`make test` também roda cada programa uma vez com uma entrada pequena que percorre o menu até a saída, e
-confere que ele termina. O dominó é compilado e não é executado.
+A pasta é um trabalho só. `make` compila todos os programas em `build/` com `-Wall -Wextra -Wpedantic` e
+para em qualquer aviso, e `make test` roda os testes descritos abaixo.
 
 Em container, na raiz do repositório:
 
@@ -44,21 +43,66 @@ Em container, na raiz do repositório:
 ./run algorithms-and-data-structures/data-structures test
 ```
 
-Nativo, nesta pasta, com GCC (ou Clang) e Make instalados:
+Um programa à mão, nesta pasta: `make build/hashing/hash_table && build/hashing/hash_table`.
+
+Nativo, nesta pasta:
 
 | Sistema | Requisitos | Compilar e rodar |
 |---|---|---|
-| Linux | `gcc` e `make` do gerenciador de pacotes | `make test` |
-| macOS | Xcode Command Line Tools (`xcode-select --install`) | `make test` |
+| Linux | `gcc`, `make` e `valgrind` do gerenciador de pacotes | `make test` |
+| macOS | Xcode Command Line Tools (`xcode-select --install`) e GNU coreutils, para o `timeout`; o Valgrind não roda nos macOS recentes, e o teste o pula quando ele falta | `make test` |
 | Windows | WSL, com os requisitos do Linux | `make test` |
 
 Os comandos nativos foram conferidos no Linux, dentro do container, e não no macOS nem no Windows.
 
+## Testes
+
+O [run-tests.sh](run-tests.sh) roda cada programa com cada entrada de `tests/<programa>/` e compara o que
+ele imprime com a saída gravada ao lado: `tests/stack/reverse_words/long-word.in` é uma entrada de
+`build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 37 casos. Uma falha mostra o
+caso, o código de saída ou as primeiras linhas da diferença.
+
+- Os programas rodam com `TERM=dumb`, em que limpar a tela não imprime nada.
+- O programa de ordenação, a árvore que insere ao acaso e o dominó alimentam o `rand()` com o relógio. O
+  [tests/fixed-time.c](tests/fixed-time.c), carregado com `LD_PRELOAD`, faz o `time()` devolver sempre o
+  mesmo instante, então eles sorteiam os mesmos números em toda execução.
+- Os endereços que os programas de ponteiros imprimem aparecem como `0xADDRESS`.
+- Quando o Valgrind está instalado, cada caso também roda nele com a verificação de vazamentos, e falha em
+  qualquer erro de memória ou vazamento.
+
+`tests/known-warnings.txt` e `tests/known-memory-errors.txt` listam arquivos que podem compilar com avisos
+ou falhar no Valgrind; as duas listas estão vazias.
+
+```sh
+./run algorithms-and-data-structures/data-structures test
+sh run-tests.sh --record    # nesta pasta, depois do make: grava os .expected a partir dos programas
+```
+
 ## Limitações
 
-- Todos os programas compilam, mas nove deles com avisos do compilador, entre eles `sorting/T6.c` (9),
-  `ArvoreAVL-EDII-Trabalho.c` (6) e `singly-linked-list/simpleList.c` (6).
-- `sorting/T6.c` mostra quick sort e merge sort no menu, mas eles não estão implementados.
-- Vários programas limpam a tela com `system("clear")` ou `system("cls")`, e os menus ficam em laço
-  infinito quando a entrada acaba sem a opção de sair.
-- `make test` confere que cada programa termina, não o que ele imprime.
+- `circular_list.c` faz uma passada de trocas depois de cada inserção, então a lista que ele imprime não
+  fica ordenada (`37 559 13 5591 2 1123 1`). A remoção dele não remove a cabeça de uma lista com mais de um
+  nó.
+- `join_arrays.c` escreve o segundo vetor depois do primeiro e mantém os valores repetidos.
+- Em `avl_tree.c`, o campo `bf` guarda a altura de cada nó; as rotações escrevem nele um fator de
+  balanceamento, e a atualização das alturas depois de cada operação escreve a altura de volta. Um valor
+  que já está na árvore não é inserido de novo.
+- `product_sorting.c` mostra quick sort e merge sort no menu, mas eles não estão implementados. A busca por
+  preço lê um número inteiro, então só acha produtos de preço inteiro. Os nomes dos produtos que ele gera
+  estão em português: `Nº1 gerado "aleatoriamente".`
+- `hash_table.c` imprime os valores que já estão numa posição antes de acrescentar um novo nela.
+- Os nomes dos produtos são lidos com `fgets` em tamanhos fixos (20 caracteres na lista duplamente
+  encadeada e no programa de ordenação); um nome maior é cortado, e o resto da linha é lido como a resposta
+  seguinte.
+- `reverse_words.c` inverte uma palavra quando vem depois dela um espaço ou o fim da linha, então a última
+  palavra de uma frase sem quebra de linha no fim fica como está.
+- Os programas leem com `scanf` e não conferem o que ele devolve, então uma entrada que não é número dá
+  resultados sem sentido, e um menu fica esperando uma entrada que não vem.
+- Os menus limpam a tela com uma sequência ANSI, que um terminal sem suporte a ANSI imprime como texto.
+- No macOS o `LD_PRELOAD` não vale, então os casos que sorteiam números dão outros números e falham.
+
+## Créditos
+
+- `avl-tree/avl_tree.c`: o código inicial veio com o trabalho.
+- `binary-search-tree/binary_search_tree.c`: o código inicial veio com o trabalho.
+- O dominó lista os créditos dele [no README dele](domino-game/README.pt-BR.md).

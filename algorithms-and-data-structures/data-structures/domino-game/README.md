@@ -9,7 +9,7 @@ and walking list nodes.
 | | |
 |---|---|
 | Area | [Data structures](../README.md) |
-| Language and tools | C (GNU C11), Make |
+| Language and tools | C11, Make |
 | Runs in | `c-cpp` |
 
 ## What it asks
@@ -53,7 +53,7 @@ numbers of a piece to play it, `-1 -1` to draw from the pile and `-2 -2` to pass
 ## Concepts
 
 - **Doubly linked list.** Each piece is a node with pointers to the previous and the next one
-  (`lista.h`). The table grows at both ends, which is what a doubly linked list does in constant time.
+  (`piece_list.h`). The table grows at both ends, which is what a doubly linked list does in constant time.
 - **Moving nodes between lists.** Drawing and playing take a node out of one list and link it into another.
 - **The computer's move** (`domino.c`): it ranks the numbers by how often they appear in the pieces it
   cannot see (your hand and the pile), plays the first of its pieces that fits the table in that order, and
@@ -61,8 +61,14 @@ numbers of a piece to play it, `-1 -1` to draw from the pile and `-2 -2` to pass
 
 ## Tests
 
-The program is built by `make` and `./run ... test`, but not run: it deals the pieces at random and waits
-for the player.
+Two recorded games run with the tests of the area, with the clock fixed so that the pieces are dealt the
+same way every time (see the [README of the area](../README.md#tests)): in `draw-everything` you draw
+until the pile is empty and lose, and in `play-then-pass` you play one piece and then pass while the
+computer plays. Both also run under Valgrind.
+
+```sh
+./run algorithms-and-data-structures/data-structures test
+```
 
 ## Limitations
 
@@ -70,9 +76,9 @@ for the player.
   play; the smaller hand then wins.
 - When the computer plays its last piece while the pile still has pieces, the game goes on until the pile
   is empty.
-- The screen is cleared with `system("clear")`, which needs a terminal that knows the `clear` command.
+- The screen is cleared with an ANSI sequence, which a terminal without ANSI support prints as text.
 - Invalid input, such as a letter where a number is expected, is not handled.
-- There are no automated tests of the rules.
+- The tests are two whole games; no test checks a rule on its own.
 
 ## Credits
 

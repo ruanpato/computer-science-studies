@@ -8,35 +8,34 @@ trees, most of them with a menu in the terminal.
 | | |
 |---|---|
 | Area | Algorithms and data structures |
-| Language and tools | C (GNU C11), GCC and Make |
+| Language and tools | C11; GCC, Make, clang-format and Valgrind |
 | Runs in | `c-cpp` |
 
 ## Contents
 
 | Folder | File | What it does |
 |---|---|---|
-| [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `T2_Exercicio1.c` | reads characters into an allocated array and prints each position, address and value |
-| | `T2_Exercicio2.c` | allocates an array of student records (name, address, number) and prints each with its address |
-| | `T2_Exercicio3.c` | grows an array of integers with `realloc` until a 0 is typed |
-| | `T2_Exercicio4.c` | reads two arrays of integers and builds their union in a third |
-| [stack](stack/) | `Pilhas.c` | reverses each word of a sentence with a stack of characters |
-| | `stack.c` | a stack of products in an array, with a menu to push, pop and list |
-| [singly-linked-list](singly-linked-list/) | `Aula4.c` | a sorted list of integers: insert values, then remove some, then print |
-| | `simpleList.c` | a list of products, with a menu to insert, remove and list |
-| [doubly-linked-list](doubly-linked-list/) | `doubleList.c` | a doubly linked list of products, with a menu to insert, remove and list |
-| [circular-linked-list](circular-linked-list/) | `ListaCircular.c` | a circular list of integers: insertion, removal and printing of a fixed set of values |
-| [sorting](sorting/) | `T6.c` | a list of products filled at random, sorted by insertion or selection sort on code or price, then searched by binary search |
-| [binary-search](binary-search/) | `T7_BuscaBinaria.c` | reads ten values, keeps them sorted by insertion, and finds the position of a value by binary search |
-| [hashing](hashing/) | `Hash.c` | a hash table of integers with eight buckets and chaining, with a menu to insert, search and list |
-| [binary-search-tree](binary-search-tree/) | `arvBin.c` | a binary search tree: insert, remove, insert at random and print in, pre and post order |
-| (this folder) | `ArvoreAVL-EDII-Trabalho.c` | an AVL tree: insert, delete and print each node with its balance factor |
-| [domino-game](domino-game/) | `main.c`, `domino.c`, `lista.c` | [a game of dominoes against the computer](domino-game/README.md), with the pieces in doubly linked lists |
+| [pointers-and-dynamic-allocation](pointers-and-dynamic-allocation/) | `character_addresses.c` | reads characters into an allocated array and prints each position, address and value |
+| | `student_records.c` | allocates an array of student records (name, address, number) and prints each with its address |
+| | `growing_array.c` | grows an array of integers with `realloc` until a 0 is typed |
+| | `join_arrays.c` | reads two arrays of integers and joins them in a third |
+| [stack](stack/) | `reverse_words.c` | reverses each word of a sentence with a stack of characters |
+| | `product_stack.c` | a stack of products in an array, with a menu to push, pop and list |
+| [singly-linked-list](singly-linked-list/) | `sorted_integers.c` | a sorted list of integers: insert values, then remove some, then print |
+| | `product_list.c` | a list of products, with a menu to insert, remove and list |
+| [doubly-linked-list](doubly-linked-list/) | `doubly_linked_list.c` | a doubly linked list of products, with a menu to insert, remove and list |
+| [circular-linked-list](circular-linked-list/) | `circular_list.c` | a circular list of integers: insertion, removal and printing of a fixed set of values |
+| [sorting](sorting/) | `product_sorting.c` | a doubly linked list of products, typed or filled at random, sorted by insertion or selection sort on code or price, then searched by binary search |
+| [binary-search](binary-search/) | `binary_search.c` | reads ten values, keeps them sorted by insertion, and finds the position of a value by binary search |
+| [hashing](hashing/) | `hash_table.c` | a hash table of integers with eight buckets and chaining, with a menu to insert, search and list |
+| [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | a binary search tree: insert, remove, insert at random and print in, pre and post order |
+| [avl-tree](avl-tree/) | `avl_tree.c` | an AVL tree: insert, delete and print each node with its balance factor |
+| [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [a game of dominoes against the computer](domino-game/README.md), with the pieces in doubly linked lists |
 
 ## How to run
 
-The whole folder is one work: `make` builds every program into `build/`, with warnings on, and `make test`
-also runs each program once with a small input that walks its menu to the exit, and checks that it
-finishes. The domino game is built and not run.
+The folder is one work. `make` builds every program into `build/` with `-Wall -Wextra -Wpedantic` and stops
+on any warning, and `make test` runs the tests described below.
 
 In a container, from the root of the repository:
 
@@ -44,21 +43,64 @@ In a container, from the root of the repository:
 ./run algorithms-and-data-structures/data-structures test
 ```
 
-Natively, in this folder, with GCC (or Clang) and Make installed:
+One program by hand, in this folder: `make build/hashing/hash_table && build/hashing/hash_table`.
+
+Natively, in this folder:
 
 | System | Requirements | Build and run |
 |---|---|---|
-| Linux | `gcc` and `make` from the package manager | `make test` |
-| macOS | Xcode Command Line Tools (`xcode-select --install`) | `make test` |
+| Linux | `gcc`, `make` and `valgrind` from the package manager | `make test` |
+| macOS | Xcode Command Line Tools (`xcode-select --install`) and GNU coreutils, for `timeout`; Valgrind does not run on recent macOS, and the test skips it when it is missing | `make test` |
 | Windows | WSL, with the Linux requirements | `make test` |
 
 The native commands were checked on Linux, inside the container, and not on macOS or Windows.
 
+## Tests
+
+[run-tests.sh](run-tests.sh) runs each program on every input in `tests/<program>/` and compares what it
+prints with the recorded output next to it: `tests/stack/reverse_words/long-word.in` is an input of
+`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 37 cases. A failure shows
+the case, the exit status or the first lines of the difference.
+
+- The programs run with `TERM=dumb`, where clearing the screen prints nothing.
+- The sorting program, the tree that inserts at random and the domino game seed `rand()` with the clock.
+  [tests/fixed-time.c](tests/fixed-time.c), loaded with `LD_PRELOAD`, makes `time()` return the same
+  moment, so they draw the same numbers on every run.
+- The addresses printed by the pointer programs are written as `0xADDRESS`.
+- When Valgrind is installed, each case also runs under it with the leak check, and fails on any memory
+  error or leak.
+
+`tests/known-warnings.txt` and `tests/known-memory-errors.txt` list files that are allowed to build with
+warnings or to fail under Valgrind; both are empty.
+
+```sh
+./run algorithms-and-data-structures/data-structures test
+sh run-tests.sh --record    # in this folder, after make: write the .expected files from the programs
+```
+
 ## Limitations
 
-- Every program builds, but nine of them with compiler warnings, among them `sorting/T6.c` (9),
-  `ArvoreAVL-EDII-Trabalho.c` (6) and `singly-linked-list/simpleList.c` (6).
-- `sorting/T6.c` lists quick sort and merge sort in its menu, but they are not implemented.
-- Several programs clear the screen with `system("clear")` or `system("cls")`, and the menus loop forever
-  when the input ends without the exit option.
-- `make test` checks that each program finishes, not what it prints.
+- `circular_list.c` makes one pass of swaps after each insertion, so the list it prints is not sorted
+  (`37 559 13 5591 2 1123 1`). Its removal cannot remove the head of a list with more than one node.
+- `join_arrays.c` writes the second array after the first and keeps repeated values.
+- In `avl_tree.c` the field `bf` holds the height of each node; the rotations write a balance factor in it,
+  and the update of the heights after each operation writes the height back. A value that is already in
+  the tree is not inserted again.
+- `product_sorting.c` lists quick sort and merge sort in its menu, but they are not implemented. The search
+  by price reads a whole number, so it finds only products with a whole price. The names of the products
+  it generates are in Portuguese: `Nº1 gerado "aleatoriamente".`
+- `hash_table.c` prints the values already in a bucket before it adds a new one to it.
+- The names of products are read with `fgets` into fixed sizes (20 characters in the doubly linked list and
+  in the sorting program); a longer name is cut, and the rest of the line is read as the next answer.
+- `reverse_words.c` reverses a word when a space or the end of the line follows it, so the last word of a
+  sentence without a final newline stays as it is.
+- The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
+  results that make no sense, and a menu waits for input that never comes.
+- The menus clear the screen with an ANSI sequence, which a terminal without ANSI support prints as text.
+- On macOS, `LD_PRELOAD` does not apply, so the cases that draw random numbers give other numbers and fail.
+
+## Credits
+
+- `avl-tree/avl_tree.c`: The starter code came with the assignment.
+- `binary-search-tree/binary_search_tree.c`: The starter code came with the assignment.
+- The domino game lists its own credits in [its README](domino-game/README.md).

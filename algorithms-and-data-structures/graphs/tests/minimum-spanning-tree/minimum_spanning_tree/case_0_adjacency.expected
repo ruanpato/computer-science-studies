@@ -44,7 +44,8 @@
 3 - 5    6
 0 - 1    7
 1 - 4    7
-Cost = 30
+4 - 6    9
+Cost = 39
 1. Print all graph.
 2. Prim.
 3. Kruskal.

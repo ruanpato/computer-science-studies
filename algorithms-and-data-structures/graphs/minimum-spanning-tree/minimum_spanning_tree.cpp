@@ -204,7 +204,7 @@ void kruskal() {
     sort(edge_list.begin(), edge_list.end());
 
     cout << "  Edge     Weight      \n";
-    for (int i = 0; i < e; i++) { // edges
+    for (size_t i = 0; i < edge_list.size(); i++) { // edges
         edge = edge_list[i];
         if (!uf.is_same_set(edge.second.first, edge.second.second)) {
             cost += edge.first;

@@ -1,22 +1,72 @@
-# URI C
+**English** · [Português](README.pt-BR.md)
 
-Diretório criado para armazenar as soluções em C dos problemas encontrados no [URI Online Judge](urionlinejudge.com.br).
+# URI Online Judge solutions in C
 
-## Padrões
+Solutions in C to problems of the URI Online Judge, now beecrowd, written while training for programming
+contests. Each file is named after the number of its problem.
 
-* **Exemplos:**
-  * **Código fonte das soluções:**
-    * 0123.c (número do problema do uri seguido pela estensão da linguagem) 
-  * **Arquivos de entrada (estes devem estar dentro de um subdiretório chamado "in"):**
-    * 0123in0 (0 no final corresponde ao "id da entrada", sendo que esse é iniciado por padrão em zero e vai até N)
+| | |
+|---|---|
+| Area | Competitive programming |
+| Language and tools | C (GNU C11), GCC and Make |
+| Runs in | `c-cpp` |
 
-Os códigos devem ser compilados sem alterar o nome padrão do arquivo gerado, onde este deve-se chamar a.out, pois será ignorado pelo .gitignore
+## Layout
 
-## Feito com
+- `<problem>.c`: the solution; a few names add a word after the number (`1050DDD.c`, `1052Month.c`).
+- `in/<problem>in<n>`: an input for the solution, numbered from 0.
+- `out/<problem>out<n>`: the output the solution prints for the input with the same number.
 
-* [GNU-GCC](https://gcc.gnu.org/) - GNU-GCC coleção de compiladores (neste caso apenas o gcc) 
+## The solutions of 2016
 
+| Problem | Name | Language | Input and output recorded | Notes |
+|---|---|---|---|---|
+| 1050 | DDD | C | yes | |
+| 1052 | Month | C | yes | |
+| 1059 | Even Numbers | C | yes (no input) | |
+| 1064 | Positives and Average | C | yes | |
+| 1065 | Even Between Five Numbers | C | input only | the counter starts without a value, so the count is wrong |
+| 1067 | Odd Numbers | C | yes | |
+| 1078 | Multiplication Table | C | yes | |
+| 1115 | S Sequence | C | yes (no input) | the program adds 1/1 + 1/2 + ... + 1/100; the number in the file name was not checked against the judge |
+| 1145 | Logical Sequence 2 | C | yes | |
+| 1150 | Exceeding Z | C | yes | |
+| 1151 | Easy Fibonacci | C | yes | |
+| 1153 | Simple Factorial | C | yes | it also prints each factor before the factorial |
+| 1165 | Prime Number | C | yes | |
 
-## Autor
+The names are the ones written in the comments of the solutions (and in the file names of 1050 and 1052).
+They were not checked against the site of the judge.
 
-* **Ruan Pato** - *Codes* - [Ruan Pato](https://github.com/ruanpato)
+The folder also holds the later solutions 1024, 1234, 1235, 1238, 1239, 1241, 1272, 1437, 1930, 1987, 2242,
+2252, 2766 and 2808; inputs for some of them are in `in/`.
+
+## How to run
+
+`make` builds every solution into `build/`, with warnings on, and `make test` also runs each solution that
+has a recorded output and compares what it prints with that output.
+
+In a container, from the root of the repository:
+
+```sh
+./run competitive-programming/uri-online-judge/c test
+```
+
+Natively, in this folder, with GCC (or Clang) and Make installed:
+
+| System | Requirements | Build and run |
+|---|---|---|
+| Linux | `gcc` and `make` from the package manager | `make test` |
+| macOS | Xcode Command Line Tools (`xcode-select --install`) | `make test` |
+| Windows | WSL, with the Linux requirements | `make test` |
+
+One solution with its input: `make build/1064 && build/1064 < in/1064in0`.
+
+The native commands were checked on Linux, inside the container, and not on macOS or Windows.
+
+## Limitations
+
+- The recorded outputs describe what each solution prints today, including the extra lines of 1153; they
+  were not checked against the judge.
+- 1065 has no recorded output, because what it prints depends on a variable that is never set.
+- Several of the later solutions build with compiler warnings.

@@ -88,7 +88,7 @@ int main() {
                     scanf("%d", &code);
                     binary_search(list->first, list->last, list->item_count, search_by, code, price);
                 } else if (search_by == 1) {
-                    printf("Search by code 0 or by price 1\n");
+                    printf("Type the price\n-> ");
                     scanf("%d", &price);
                     binary_search(list->first, list->last, list->item_count, search_by, code, price);
                 } else {
@@ -654,7 +654,7 @@ int selection_sort(list_t *list) {
                 }
             }
             clear_screen();
-            printf("Sorted by code with Selection Sort\n");
+            printf("Sorted by price with Selection Sort\n");
             return 1;
         } else {
             clear_screen();

@@ -52,7 +52,7 @@ MENU OPTIONS:
 (11) Erase every element of the list.
 (0) To end the program.
 -> To sort by code type 0, to sort by price 1
--> Sorted by code with Selection Sort
+-> Sorted by price with Selection Sort
 MENU OPTIONS:
 (1) To insert a product into the list.
 (2) To remove an element from the list.

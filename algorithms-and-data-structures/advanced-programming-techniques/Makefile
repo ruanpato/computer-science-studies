@@ -5,9 +5,9 @@
 CXXFLAGS ?= -std=gnu++17 -Wall -Wextra
 
 # Files that do not compile: unfinished stubs without a main or with a syntax error, and two drafts.
-BROKEN := lesson-01/uri1633.cpp lesson-09/uva109.cpp $(wildcard list-07/*.cpp) \
-          list-08/1148uri.cpp list-08/1423uri.cpp list-08/1655uri.cpp list-08/1972uri.cpp \
-          $(wildcard list-09/*.cpp) list-12/1406uri.cpp list-12/1859uri.cpp
+BROKEN := lesson-01/uri_1633_stdio.cpp lesson-09/uva_109.cpp $(wildcard list-07/*.cpp) \
+          list-08/uri_1148.cpp list-08/uri_1423.cpp list-08/uri_1655.cpp list-08/uri_1972.cpp \
+          $(wildcard list-09/*.cpp) list-12/uri_1406.cpp list-12/uri_1859.cpp
 
 SOURCES := $(filter-out $(BROKEN),$(wildcard lesson-*/*.cpp list-*/*.cpp))
 PROGRAMS := $(patsubst %.cpp,build/%,$(SOURCES))

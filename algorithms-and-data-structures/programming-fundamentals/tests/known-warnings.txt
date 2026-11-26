@@ -1,0 +1,4 @@
+c-exercises/repetition/factorial_table.c
+list-00/factorial_table.c
+list-00/letter_grades.c
+c-exercises/arrays/maximum_segment_sum.cpp

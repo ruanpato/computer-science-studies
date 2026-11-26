@@ -14,6 +14,7 @@ int G[MAX][MAX], queue_aux[MAX], v, e, n,
     matrix_type; // n == number_of_vertices, if matrix_type == 0 is adjacency, else is incidence
 void breadth_first_search(int start, int end);
 void depth_first_search(int start, int end);
+bool adjacent(int i, int j);
 int dequeue();
 void enqueue(int i);
 void clear();
@@ -92,6 +93,16 @@ void clear() {
     std::cout << "\x1B[2J\x1B[H";
 }
 
+// Whether vertices i and j share an edge, in either kind of matrix
+bool adjacent(int i, int j) {
+    if (matrix_type == 0)
+        return G[i][j] == 1;
+    for (int k = 0; k < e; k++)
+        if (i != j && G[i][k] && G[j][k])
+            return true;
+    return false;
+}
+
 void breadth_first_search(int start, int end) {
     int i, j;
     memset(visited, false, MAX);
@@ -116,7 +127,7 @@ void breadth_first_search(int start, int end) {
         i = dequeue();
 
         for (j = 0; j < v; j++) {
-            if (visited[j] == 0 && G[i][j] == 1) {
+            if (visited[j] == 0 && adjacent(i, j)) {
                 // mark vertex as visited
                 visited[j] = 1;
                 if (j == end)

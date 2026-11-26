@@ -41,3 +41,8 @@ match = '00\.000\.000/0001-00|11\.111\.111/1111-11|22\.222\.222/2222-22'
 rule = 'third-party\.minified'
 path = "computer-organization/mips/**/README*"
 # a table of instructions written as HTML on one line
+
+[[allow]]
+rule = 'image\.extension'
+path = "web-development/placeholder.svg"
+# a grey rectangle written as SVG text, in place of the photographs removed from the pages

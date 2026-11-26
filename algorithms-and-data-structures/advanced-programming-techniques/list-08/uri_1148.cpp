@@ -6,7 +6,7 @@
 
 using namespace std;
 
-int int main(){
-	
-	return 0;
+int int main() {
+
+    return 0;
 }

@@ -2,7 +2,7 @@
 #   make          build every solution that compiles
 #   make test     build them, then run each case in tests/ and compare (run-tests.sh)
 #   make clean    remove build/
-CXXFLAGS ?= -std=gnu++17 -Wall -Wextra
+CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
 
 # Files that do not compile: unfinished stubs without a main or with a syntax error, and two drafts.
 BROKEN := lesson-01/uri_1633_stdio.cpp lesson-09/uva_109.cpp $(wildcard list-07/*.cpp) \

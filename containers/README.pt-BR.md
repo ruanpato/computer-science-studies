@@ -48,6 +48,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `c-cpp` | ncurses | 6.5 (6.5+20250216-2) |
 | `c-cpp` | Open MPI | 5.0.7 |
 | `c-cpp` | Free Pascal | 3.2.2 |
+| `c-cpp` | ptop, o formatador do Free Pascal | 3.2.2 |
 | `c-cpp` | GNU Fortran | 14.2.0 |
 | `c-cpp` | clang-format | 19.1.7 |
 | `c-cpp` | Cliente do PostgreSQL (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |

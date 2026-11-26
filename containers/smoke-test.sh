@@ -62,6 +62,7 @@ sort mpi.out
 gcc -std=c11 -Wall -Wextra -Werror hello_ncurses.c -o hello_ncurses -lncurses
 ./hello_ncurses
 fpc -v0 hello.pas >/dev/null
+ptop hello.pas hello_formatted.pas >/dev/null
 ./hello
 gfortran -Wall -Werror hello.f90 -o hello_fortran
 ./hello_fortran

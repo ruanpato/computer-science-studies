@@ -1,4 +1,4 @@
-# C and C++ toolchain, with Free Pascal, GNU Fortran and the PostgreSQL client.
+# C and C++ toolchain, with Free Pascal and its formatter ptop, GNU Fortran and the PostgreSQL client.
 # Versions are recorded in containers/README.md.
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
@@ -12,7 +12,7 @@ RUN apt-get update \
       libncurses-dev \
       postgresql-client \
       openmpi-bin libopenmpi-dev \
-      fp-compiler gfortran \
+      fp-compiler fp-utils gfortran \
  && rm -rf /var/lib/apt/lists/*
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.

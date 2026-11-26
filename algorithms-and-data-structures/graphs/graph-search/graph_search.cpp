@@ -10,9 +10,9 @@ using namespace std;
 priority_queue<int, std::vector<int>, std::greater<int>> pq;
 bool visited[MAX];
 int queue_begin, queue_end;
-int G[MAX][MAX], queue_aux[MAX], v, e, n, matrix_type; // n == number_of_vertix, if matrix_type == 0 is adjacency, else is incidence
-void buscaLargura(int begining, int end);
-void buscaProfundidade(int begining, int end);
+int G[MAX][MAX], queue_aux[MAX], v, e, n, matrix_type; // n == number_of_vertices, if matrix_type == 0 is adjacency, else is incidence
+void breadth_first_search(int start, int end);
+void depth_first_search(int start, int end);
 int dequeue();
 void enqueue(int i);
 void clear();
@@ -38,7 +38,7 @@ int main(){
         }
     }while(op != 0);
 
-    cout << "Type the number of vertix: ";
+    cout << "Type the number of vertices: ";
     cin >> v;
     if(op == 2){
         cout << "Type the number of edges: ";
@@ -62,20 +62,20 @@ int main(){
         }
     }
     do{
-        cout << "To exit press -1 to start and destination vertix" << endl << "Type the start vertix: ";
+        cout << "To exit, type -1 as the start and destination vertices" << endl << "Type the start vertex: ";
         cin >> i;
-        cout << "Type the destination vertix: ";
+        cout << "Type the destination vertex: ";
         cin >> j;
         if(i != -1 && j != -1){
             while(!pq.empty())
                 pq.pop();
             cout << "Depth-first search:" << endl;
-            buscaProfundidade(i, j);
+            depth_first_search(i, j);
             memset(visited, 0, MAX);
             while(!pq.empty())
                 pq.pop();
             cout << endl << "Breadth-first search:" << endl;
-            buscaLargura(i, j);
+            breadth_first_search(i, j);
             memset(visited, 0, MAX);
         }
     }while(i != -1 && j != -1);
@@ -88,7 +88,7 @@ void clear() {
     std::cout << "\x1B[2J\x1B[H";
 }
 
-void buscaLargura(int begining, int end){
+void breadth_first_search(int start, int end){
     int i, j;
     memset(visited, false, MAX);
 
@@ -98,13 +98,13 @@ void buscaLargura(int begining, int end){
     for(i = 0; i < MAX; i++)
         visited[i] = 0;
 
-    visited[begining] = 1;
+    visited[start] = 1;
 
     // Print the current node
-    cout << "Actual node: " << begining << "\nFrontier: {";
+    cout << "Current node: " << start << "\nFrontier: {";
 
     //enqueue visited vertex
-    enqueue(begining);
+    enqueue(start);
 
     //continue till queue is not empty
     while(queue_begin <= queue_end) {
@@ -119,7 +119,7 @@ void buscaLargura(int begining, int end){
                     printf("(%d), ", j);
                 else
                     printf("%d, ", j);
-                //push vertex into stack
+                //push vertex into the queue
                 enqueue(j);
             }
         }
@@ -138,33 +138,33 @@ int dequeue(){
     return queue_aux[index];
 }
 
-void buscaProfundidade(int begining, int end){
+void depth_first_search(int start, int end){
     int j, i;
 
-    visited[begining]=true;
+    visited[start]=true;
 
     if(matrix_type==0){
-        if(begining == end){
-            printf("(%d), ", begining);
+        if(start == end){
+            printf("(%d), ", start);
         }else{
-            printf("%d, ", begining);
+            printf("%d, ", start);
         }
 
         for(i=0; i < v; i++)
-           if(!visited[i] && G[begining][i]==1){
-                buscaProfundidade(i, end);
+           if(!visited[i] && G[start][i]==1){
+                depth_first_search(i, end);
             }
     }else{
-        if(begining == end){
-            printf("(%d), ", begining);
+        if(start == end){
+            printf("(%d), ", start);
         }else{
-            printf("%d, ", begining);
+            printf("%d, ", start);
         }
 
         for(i=0; i < e; i++){
-            if(G[begining][i]){
+            if(G[start][i]){
                 for(j=0; j < v; j++)
-                    if(G[j][i] && j != begining){
+                    if(G[j][i] && j != start){
                         pq.push(j);
                     }
             }
@@ -173,7 +173,7 @@ void buscaProfundidade(int begining, int end){
             if (visited[pq.top()]){
                 pq.pop();
             }else if(!visited[pq.top()])
-                buscaProfundidade(pq.top(), end);
+                depth_first_search(pq.top(), end);
         }
     }
 }

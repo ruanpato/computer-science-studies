@@ -90,6 +90,7 @@ check_python() {
     run python '
 set -e
 python /work/containers/python/smoke/hello.py
+ruff --version
 uv --version
 uv venv --quiet /tmp/venv
 /tmp/venv/bin/python -c "print(\"uv venv: ok\")"

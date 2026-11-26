@@ -8,7 +8,7 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | Image | For | Containerfile |
 |---|---|---|
 | `c-cpp` | C, C++, POSIX threads, OpenMP, MPI, ncurses, Free Pascal, Fortran, the PostgreSQL client | [c-cpp/Containerfile](c-cpp/Containerfile) |
-| `python` | Python, with `uv` for dependencies | [python/Containerfile](python/Containerfile) |
+| `python` | Python, with `uv` for dependencies and `ruff` for format and lint | [python/Containerfile](python/Containerfile) |
 | `java` | Java, with JUnit | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulated by GHDL, with waveforms as VCD or GHW files | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | RISC-V assembly, run by RARS, with memory-access traces | [riscv/Containerfile](riscv/Containerfile) |
@@ -29,6 +29,7 @@ so their versions are the ones below as long as the digest does not change.
 | `c-cpp` | `debian:trixie-slim` (Debian 13.8) | `8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
 | `python` | `python:3.14-slim-trixie` | `22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b` |
 | `python` | `ghcr.io/astral-sh/uv:0.13.10` (the `uv` and `uvx` binaries) | `a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f` |
+| `python` | `ghcr.io/astral-sh/ruff:0.17.6` (the `ruff` binary) | `2671e9bf3e50c24a88e731f209f9bf01c0360da6857ae36bca680b222efc3528` |
 | `java` | `eclipse-temurin:25.0.5.1_2-jdk` (Ubuntu 26.04.1 LTS) | `ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3` |
 | `vhdl` | `debian:trixie-slim` (Debian 13.8) | `8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
 | `riscv`, `mips` | `eclipse-temurin:25.0.5.1_2-jre` (Ubuntu 26.04.1 LTS) | `4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa` |
@@ -54,6 +55,7 @@ so their versions are the ones below as long as the digest does not change.
 | `c-cpp` | PostgreSQL client (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |
 | `python` | Python | 3.14.10 |
 | `python` | uv | 0.13.10 |
+| `python` | ruff | 0.17.6 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `vhdl` | GHDL, mcode back end | 5.0.1 (Debian 5.0.1+dfsg-1+b1) |

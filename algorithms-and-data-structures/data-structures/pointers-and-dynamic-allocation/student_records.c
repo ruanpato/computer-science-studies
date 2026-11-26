@@ -31,7 +31,7 @@ int main() {
     for (i = 0; i < count; i++) {
         printf("|Position [%d].\nAddress(pointer) [%p].\n|->Name: %s\n|->Student address: %s\n|-> Student "
                "id: %d\n",
-               i, v + i, (v + i)->name, (v + i)->address, (v + i)->id_number);
+               i, (void *)(v + i), (v + i)->name, (v + i)->address, (v + i)->id_number);
     }
 
     free(v);

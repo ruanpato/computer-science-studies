@@ -4,8 +4,6 @@ binary-search-tree/binary_search_tree.c
 domino-game/domino.c
 doubly-linked-list/doubly_linked_list.c
 hashing/hash_table.c
-pointers-and-dynamic-allocation/growing_array.c
-pointers-and-dynamic-allocation/student_records.c
 singly-linked-list/product_list.c
 sorting/product_sorting.c
 stack/product_stack.c

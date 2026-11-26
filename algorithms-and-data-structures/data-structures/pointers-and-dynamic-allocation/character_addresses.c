@@ -14,7 +14,7 @@ int main() {
     }
 
     for (i = 0; i < length; i++)
-        printf("Position[%d], Address[%p], Value[%c].\n", i, v + i, *(v + i));
+        printf("Position[%d], Address[%p], Value[%c].\n", i, (void *)(v + i), *(v + i));
 
     free(v);
     return 0;

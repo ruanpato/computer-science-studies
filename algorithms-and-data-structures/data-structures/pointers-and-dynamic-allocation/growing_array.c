@@ -19,7 +19,7 @@ int main() {
     } while (*(v + i - 1) != 0);
 
     for (capacity = 0; capacity < i - 1; capacity++)
-        printf("Position[%d], Address[%p], Value[%d].\n", capacity, v + capacity, *(v + capacity));
+        printf("Position[%d], Address[%p], Value[%d].\n", capacity, (void *)(v + capacity), *(v + capacity));
 
     free(v);
     return 0;

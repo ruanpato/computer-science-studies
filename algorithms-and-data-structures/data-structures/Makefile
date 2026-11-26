@@ -2,7 +2,7 @@
 #   make          build all
 #   make test     build all, then run each program on its inputs in tests/ and compare (run-tests.sh)
 #   make clean    remove build/
-CFLAGS ?= -std=gnu11 -Wall -Wextra
+CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic
 LDLIBS ?= -lm
 
 SINGLE := $(wildcard avl-tree/*.c binary-search/*.c binary-search-tree/*.c circular-linked-list/*.c \

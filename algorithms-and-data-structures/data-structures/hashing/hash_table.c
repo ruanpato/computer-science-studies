@@ -3,107 +3,108 @@
 #include <string.h>
 #define MAX 8
 #ifdef LINUX
-    char cmd[6] = {'c','l','e','a','r'};
+char cmd[6] = {'c', 'l', 'e', 'a', 'r'};
 #elif WIN32
-    char cmd[6] = {'c','l','s'};
+char cmd[6] = {'c', 'l', 's'};
 #else
-    char cmd[20] = {'c','l','e','a','r',' ','|','|',' ','c','l','s'};
+char cmd[20] = {'c', 'l', 'e', 'a', 'r', ' ', '|', '|', ' ', 'c', 'l', 's'};
 #endif
 
-typedef struct node{
+typedef struct node {
     int value;
     struct node *next;
-}node_t;
+} node_t;
 
-
-typedef struct bucket{
+typedef struct bucket {
     node_t *first;
-}bucket_t;
+} bucket_t;
 
 void display(bucket_t *table[]);
 void search(bucket_t *table[]);
 void start(bucket_t *table[]);
 void push(bucket_t *table[]);
 
-int main(){
-    int i, n, op=-1;
+int main() {
+    int i, n, op = -1;
     bucket_t *table[MAX];
     start(table);
 
-    do{
-        printf("\nMENU:\n(1) Insert an element\n(2) Search for an element\n(3) Show every element\n(0) Exit\n->");
-        scanf("%d",&op);
-        if(op == 1){
+    do {
+        printf("\nMENU:\n(1) Insert an element\n(2) Search for an element\n(3) Show every element\n(0) "
+               "Exit\n->");
+        scanf("%d", &op);
+        if (op == 1) {
             system(cmd);
             push(table);
-        }else if(op == 2){
+        } else if (op == 2) {
             system(cmd);
             search(table);
-        }else if(op == 3){
+        } else if (op == 3) {
             display(table);
-        }else if(op == 0){
+        } else if (op == 0) {
             system(cmd);
             printf("Exiting...\n");
-        }else{
+        } else {
             printf("\n\n\nInvalid option!\n\n");
         }
 
-    }while(op != 0);
+    } while (op != 0);
     for (i = 0; i < MAX; i++)
         free(table[i]);
 
     return 0;
 }
 
-void display(bucket_t *table[]){
+void display(bucket_t *table[]) {
     int i;
     node_t *aux;
-    for (i = 0; i != MAX; i++){
-        if(table[i]->first != NULL){
-            printf("Key [%d] = ",i);
-            for (aux = table[i]->first; aux != NULL; aux = aux->next){
-                printf("%d\n",aux->value);
+    for (i = 0; i != MAX; i++) {
+        if (table[i]->first != NULL) {
+            printf("Key [%d] = ", i);
+            for (aux = table[i]->first; aux != NULL; aux = aux->next) {
+                printf("%d\n", aux->value);
             }
             printf("\n");
-        }else{
+        } else {
             printf("Key [%d] has no elements\n", i);
         }
     }
 }
 
-void search(bucket_t *table[]){
+void search(bucket_t *table[]) {
     int n, i;
     printf("Type the value of the element to search for\n->");
-    scanf("%d",&n); i = n % MAX;
+    scanf("%d", &n);
+    i = n % MAX;
     node_t *aux = table[i]->first;
-    for(node_t *aux = table[i]->first; aux != NULL; aux = aux->next){
-        if(aux->value == i){
-            printf("The value is in %d\n",i);
-            return ;
+    for (node_t *aux = table[i]->first; aux != NULL; aux = aux->next) {
+        if (aux->value == i) {
+            printf("The value is in %d\n", i);
+            return;
         }
     }
-    printf("\n\n\nThe value given is not in this data set\n\n");   
+    printf("\n\n\nThe value given is not in this data set\n\n");
 }
 
-void start(bucket_t *table[]){
+void start(bucket_t *table[]) {
     int i;
-    for(i = 0; i != MAX; i++)
-        table[i] = (bucket_t*)malloc(sizeof(bucket_t));
+    for (i = 0; i != MAX; i++)
+        table[i] = (bucket_t *)malloc(sizeof(bucket_t));
 }
 
-void push(bucket_t *table[]){
+void push(bucket_t *table[]) {
     int i;
     node_t *aux = NULL;
-    node_t *new_node = (node_t*)malloc(sizeof(node_t));
+    node_t *new_node = (node_t *)malloc(sizeof(node_t));
     printf("Type the value of the element to insert\n->");
-    scanf("%d",&new_node->value);
+    scanf("%d", &new_node->value);
     new_node->next = NULL;
     i = new_node->value % MAX;
-    if(table[i]->first == NULL){
+    if (table[i]->first == NULL) {
         table[i]->first = new_node;
-    }else{
-        for(aux = table[i]->first; aux != NULL; aux = aux->next)
-            printf("%d\n",aux->value);
+    } else {
+        for (aux = table[i]->first; aux != NULL; aux = aux->next)
+            printf("%d\n", aux->value);
     }
     printf("\n");
 }

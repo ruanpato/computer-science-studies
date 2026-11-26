@@ -3,57 +3,58 @@
 
 #define PIECE_MAX 7
 
-piece_t * computer_move(piece_t * deck_pc, piece_t * deck_player, piece_t ** deck_table, piece_t ** deck_back){
+piece_t *computer_move(piece_t *deck_pc, piece_t *deck_player, piece_t **deck_table, piece_t **deck_back) {
 
-	piece_t * p;
+    piece_t *p;
 
-	int i;
-	int bool1, bool2;
+    int i;
+    int bool1, bool2;
 
-	piece_t * unknown = add(deck_player, *deck_back);
+    piece_t *unknown = add(deck_player, *deck_back);
 
+    int *freq_order = frequency(unknown);
+    free(unknown);
+    unknown = NULL;
 
-	int * freq_order = frequency(unknown);
-	free(unknown);
-	unknown = NULL;
+    for (i = 0; i < PIECE_MAX; i++) {
 
-	for(i = 0; i < PIECE_MAX; i++){
+        for (p = deck_pc; p != NULL; p = p->right) {
 
-		for(p = deck_pc; p != NULL; p = p->right){
+            bool1 = (int)p->right_number == freq_order[i] &&
+                    (*deck_table == NULL || p->left_number == table_left_number(*deck_table) ||
+                     p->left_number == table_right_number(*deck_table));
+            bool2 = (int)p->left_number == freq_order[i] &&
+                    (*deck_table == NULL || p->right_number == table_left_number(*deck_table) ||
+                     p->right_number == table_right_number(*deck_table));
 
+            if (bool1 || bool2) {
+                deck_pc = push_table(deck_pc, deck_table, p->right_number, p->left_number);
+                return deck_pc;
+            }
+        }
 
-			bool1 = (int)p->right_number == freq_order[i] &&
-				(*deck_table == NULL || p->left_number == table_left_number(*deck_table) || p->left_number == table_right_number(*deck_table));
-			bool2 = (int)p->left_number == freq_order[i] &&
-				(*deck_table == NULL || p->right_number == table_left_number(*deck_table) || p->right_number == table_right_number(*deck_table));
+        if (i == PIECE_MAX - 1 && *deck_back != NULL) {
+            deck_pc = draw_piece(deck_pc, deck_back);
 
-			if(bool1 || bool2){
-				deck_pc = push_table(deck_pc, deck_table, p->right_number, p->left_number);
-				return deck_pc;
-			}
-		}
+            unknown = add(deck_player, *deck_back);
+            freq_order = frequency(unknown);
+            free(unknown);
+            unknown = NULL;
 
-		if(i == PIECE_MAX - 1 && *deck_back != NULL){
-			deck_pc = draw_piece(deck_pc, deck_back);
+            i = -1;
+        }
+    }
 
-			unknown = add(deck_player, *deck_back);
-			freq_order = frequency(unknown);
-			free(unknown);
-			unknown = NULL;
-
-			i = -1;
-		}
-	}
-
-	return deck_pc;
+    return deck_pc;
 }
 
-int can_play(piece_t * deck_a, piece_t * deck_table, piece_t * deck_back){
-	piece_t * p;
+int can_play(piece_t *deck_a, piece_t *deck_table, piece_t *deck_back) {
+    piece_t *p;
 
-	for(p = deck_a; p != NULL; p = p->right){
-		if(playable(p, deck_table)) return 1;
-	}
+    for (p = deck_a; p != NULL; p = p->right) {
+        if (playable(p, deck_table))
+            return 1;
+    }
 
-	return 0;
+    return 0;
 }

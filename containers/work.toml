@@ -1,0 +1,3 @@
+# Image smoke tests: they build every toolchain image and run a hello-world and works of the repository in each.
+toolchain = "host"
+test = "sh smoke-test.sh"

@@ -1,0 +1,315 @@
+#!/bin/sh
+# One command to build, test and run any work of this repository in its container image.
+# Run ./run --help for the commands. run.ps1 does the same on Windows PowerShell.
+set -eu
+
+ROOT=$(cd "$(dirname "$0")" && pwd)
+PREFIX=computer-science-studies
+LABEL_TOOLCHAIN=io.github.ruanpato.computer-science-studies.toolchain
+LABEL_HASH=io.github.ruanpato.computer-science-studies.source-hash
+
+usage() {
+    cat <<'EOF'
+Usage:
+  ./run <folder> build          build the work
+  ./run <folder> test           build the work and run its tests
+  ./run <folder> run [args...]  run the program, with standard input attached
+  ./run <folder> demo           play the scripted session of the work, without input
+  ./run <folder> shell          open a shell in the image of the work
+  ./run <folder> clean          remove what the build created
+  ./run --list                  every work and its toolchain
+  ./run --all test              test every work and print a summary
+  ./run --clean-images          remove the images built for this repository
+  ./run --help                  this text
+
+Options:
+  --no-color                    plain output (also NO_COLOR=1)
+
+The engine is Docker or Podman, whichever is installed; CONTAINER_ENGINE=docker or podman chooses one.
+A work is a folder with a work.toml file; docs/conventions.md describes it.
+EOF
+}
+
+# ---------------------------------------------------------------- output
+
+COLOR=yes
+[ -t 1 ] || COLOR=no
+[ -z "${NO_COLOR:-}" ] || COLOR=no
+for arg in "$@"; do [ "$arg" != "--no-color" ] || COLOR=no; done
+
+paint() { # colour code, text
+    if [ "$COLOR" = yes ]; then printf '\033[%sm%s\033[0m' "$1" "$2"; else printf '%s' "$2"; fi
+}
+info() { printf '%s %s\n' "$(paint 36 '==')" "$*" >&2; }
+fail() { printf '%s %s\n' "$(paint 31 'error:')" "$*" >&2; exit 1; }
+
+# ---------------------------------------------------------------- host
+
+case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*)
+        # Docker Desktop on Windows, from Git Bash: Windows paths and no MSYS path conversion.
+        export MSYS_NO_PATHCONV=1
+        MOUNT_ROOT=$(cd "$ROOT" && pwd -W)
+        HOST_UID=1000 HOST_GID=1000 ;;
+    *)
+        MOUNT_ROOT=$ROOT
+        HOST_UID=$(id -u) HOST_GID=$(id -g) ;;
+esac
+
+sha256() {
+    if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1
+    else shasum -a 256 | cut -d' ' -f1
+    fi
+}
+
+ENGINE=
+find_engine() {
+    [ -z "$ENGINE" ] || return 0
+    if [ -n "${CONTAINER_ENGINE:-}" ]; then
+        command -v "$CONTAINER_ENGINE" >/dev/null 2>&1 \
+            || fail "CONTAINER_ENGINE is '$CONTAINER_ENGINE', but no such command was found."
+        ENGINE=$CONTAINER_ENGINE
+    elif command -v docker >/dev/null 2>&1; then ENGINE=docker
+    elif command -v podman >/dev/null 2>&1; then ENGINE=podman
+    else fail "No container engine found. Install Docker or Podman, or set CONTAINER_ENGINE."
+    fi
+    "$ENGINE" info >/dev/null 2>&1 \
+        || fail "$ENGINE is installed but not running. Start it (Docker Desktop: open the app; Podman: podman machine start) and try again."
+}
+
+# ---------------------------------------------------------------- work.toml
+
+# Prints the value of a key of a work.toml: a string, the items of an array of strings separated by
+# newlines, or a bare value such as true. Exits with 1 when the key is absent.
+toml_get() { # file, key
+    awk -v key="$2" '
+        function unescape(s,    out, i, c) {
+            out = ""
+            for (i = 1; i <= length(s); i++) {
+                c = substr(s, i, 1)
+                if (c == "\\") {
+                    i++; c = substr(s, i, 1)
+                    if (c == "n") c = "\n"; else if (c == "t") c = "\t"
+                }
+                out = out c
+            }
+            return out
+        }
+        function quoted(v, start,    i, c, s) {  # the string that opens at v[start]; sets END_AT
+            s = ""
+            for (i = start + 1; i <= length(v); i++) {
+                c = substr(v, i, 1)
+                if (c == "\\") { s = s c substr(v, i + 1, 1); i++; continue }
+                if (c == "\"") break
+                s = s c
+            }
+            END_AT = i
+            return unescape(s)
+        }
+        /^[ \t]*(#|$)/ { next }
+        {
+            eq = index($0, "=")
+            if (!eq) next
+            k = substr($0, 1, eq - 1); gsub(/^[ \t]+|[ \t]+$/, "", k)
+            if (k != key) next
+            v = substr($0, eq + 1); sub(/^[ \t]+/, "", v)
+            found = 1
+            if (substr(v, 1, 1) == "\"") { print quoted(v, 1); exit }
+            if (substr(v, 1, 1) == "[") {
+                for (i = 2; i <= length(v); i++) {
+                    c = substr(v, i, 1)
+                    if (c == "]") break
+                    if (c == "\"") { print quoted(v, i); i = END_AT }
+                }
+                exit
+            }
+            sub(/[ \t]*#.*$/, "", v); sub(/[ \t]+$/, "", v)
+            print v
+            exit
+        }
+        END { exit found ? 0 : 1 }
+    ' "$1"
+}
+
+TOOLCHAINS=
+known_toolchains() {
+    [ -n "$TOOLCHAINS" ] || TOOLCHAINS=$(cd "$ROOT/containers" && for d in */; do
+        [ -f "$d/Containerfile" ] && printf '%s ' "${d%/}"; done)
+    printf '%s' "$TOOLCHAINS"
+}
+
+# Resolves a folder argument to a path relative to the repository root, and reads its work.toml.
+load_work() { # folder
+    [ -d "$1" ] || fail "No folder named '$1'."
+    abs=$(cd "$1" && pwd)
+    case "$abs" in
+        "$ROOT") fail "The repository root is not a work. Name a folder with a work.toml." ;;
+        "$ROOT"/*) WORK=${abs#"$ROOT"/} ;;
+        *) fail "'$1' is outside this repository." ;;
+    esac
+    WORK_TOML=$ROOT/$WORK/work.toml
+    [ -f "$WORK_TOML" ] || fail "$WORK has no work.toml. A work declares its toolchain and commands there (see docs/conventions.md)."
+    TOOLCHAIN=$(toml_get "$WORK_TOML" toolchain) || fail "$WORK/work.toml does not name a toolchain."
+    case " $(known_toolchains)host " in
+        *" $TOOLCHAIN "*) ;;
+        *) fail "$WORK/work.toml names the toolchain '$TOOLCHAIN'; the known ones are: $(known_toolchains)host." ;;
+    esac
+    NETWORK=$(toml_get "$WORK_TOML" network || echo false)
+    SERVICES=$(toml_get "$WORK_TOML" services || true)
+    [ -z "$SERVICES" ] \
+        || fail "$WORK needs services ($(echo $SERVICES)), and ./run does not start services yet."
+}
+
+# ---------------------------------------------------------------- images
+
+source_hash() { # toolchain folder
+    (cd "$1" && find . -type f ! -path './smoke/*' | LC_ALL=C sort | while IFS= read -r f; do cat "$f"; done) | sha256
+}
+
+ensure_image() { # toolchain
+    find_engine
+    dir=$ROOT/containers/$1
+    want=$(source_hash "$dir")
+    have=$("$ENGINE" image inspect --format "{{ index .Config.Labels \"$LABEL_HASH\" }}" "$PREFIX/$1" 2>/dev/null || true)
+    [ "$have" != "$want" ] || return 0
+    if [ -z "$have" ]; then info "Building the $1 image (first use; this takes a while)"
+    else info "Rebuilding the $1 image (its files changed)"
+    fi
+    "$ENGINE" build --quiet --label "$LABEL_HASH=$want" \
+        --build-arg "USER_UID=$HOST_UID" --build-arg "USER_GID=$HOST_GID" \
+        --tag "$PREFIX/$1" --file "$MOUNT_ROOT/containers/$1/Containerfile" "$MOUNT_ROOT/containers/$1" >/dev/null \
+        || fail "The $1 image did not build; the output above says why."
+}
+
+# ---------------------------------------------------------------- running a command
+
+quote_args() { # prints the arguments quoted for sh
+    for a in "$@"; do printf " '%s'" "$(printf '%s' "$a" | sed "s/'/'\\\\''/g")"; done
+}
+
+# Runs a shell command in the work folder, in the image of its toolchain (or on the host for "host").
+# The command travels in the WORK_COMMAND variable; nothing else from the host environment does.
+# POSIX sh has no local variables, so the names here start with iw_ to stay apart from the caller's.
+in_work() { # mode (batch|stdin|tty), command
+    iw_mode=$1 iw_command=$2
+    if [ "$TOOLCHAIN" = host ]; then
+        (cd "$ROOT/$WORK" && WORK_COMMAND=$iw_command sh -c 'IFS=; set -f; eval $WORK_COMMAND')
+        return
+    fi
+    ensure_image "$TOOLCHAIN"
+    set -- run --rm --volume "$MOUNT_ROOT:/work" --workdir "/work/$WORK" --env WORK_COMMAND
+    [ "$NETWORK" = true ] || set -- "$@" --network none
+    [ "$ENGINE" != podman ] || set -- "$@" --userns=keep-id
+    [ -z "${NO_COLOR:-}" ] && [ "$COLOR" = yes ] || set -- "$@" --env NO_COLOR=1
+    case "$iw_mode" in
+        stdin) if [ -t 0 ] && [ -t 1 ]; then set -- "$@" -it --env TERM; else set -- "$@" -i; fi ;;
+        tty) set -- "$@" -it --env TERM ;;
+    esac
+    WORK_COMMAND=$iw_command "$ENGINE" "$@" "$PREFIX/$TOOLCHAIN" sh -c 'IFS=; set -f; eval $WORK_COMMAND'
+}
+
+# Runs one action of the loaded work.
+do_action() { # action, extra args...
+    action=$1; shift
+    case "$action" in
+        build | test | run | demo | clean) ;;
+        shell)
+            [ "$TOOLCHAIN" != host ] || fail "$WORK runs on the host; there is no image to open."
+            in_work tty 'exec bash'
+            return ;;
+        *) fail "Unknown command '$action'. Run ./run --help." ;;
+    esac
+    command=$(toml_get "$WORK_TOML" "$action" || true)
+    build=$(toml_get "$WORK_TOML" build || true)
+    # Each step returns its status explicitly: under ./run --all, set -e does not apply here.
+    case "$action" in
+        clean)
+            if [ -z "$command" ]; then info "$WORK declares no clean command; nothing to do."; return 0; fi
+            in_work batch "$command" || return ;;
+        test)
+            [ -n "$command" ] || fail "$WORK declares no test command in its work.toml."
+            if [ -n "$build" ]; then info "$WORK: build"; in_work batch "$build" || return; fi
+            info "$WORK: test"
+            in_work batch "$command" || return ;;
+        demo)
+            [ -n "$command" ] || fail "$WORK declares no demo command in its work.toml."
+            if [ -n "$build" ]; then in_work batch "$build" >/dev/null || return; fi
+            in_work batch "$command" </dev/null || return ;;
+        build)
+            [ -n "$command" ] || { info "$WORK declares no build command; nothing to build."; return 0; }
+            in_work batch "$command" || return ;;
+        run)
+            [ -n "$command" ] || fail "$WORK declares no run command in its work.toml."
+            if [ -n "$build" ]; then in_work batch "$build" >/dev/null || return; fi
+            in_work stdin "$command$(quote_args "$@")" || return ;;
+    esac
+}
+
+# ---------------------------------------------------------------- whole repository
+
+list_works() {
+    (cd "$ROOT" && find . -name work.toml -type f ! -path './.git/*' ! -path '*/node_modules/*' \
+        | sed 's#^\./##; s#/work\.toml$##' | LC_ALL=C sort)
+}
+
+cmd_list() {
+    works=$(list_works)
+    if [ -z "$works" ]; then echo "No work has a work.toml yet."; return 0; fi
+    printf '%-60s %s\n' "WORK" "TOOLCHAIN"
+    for w in $works; do
+        printf '%-60s %s\n' "$w" "$(toml_get "$ROOT/$w/work.toml" toolchain || echo '?')"
+    done
+}
+
+cmd_all() { # action
+    [ "${1:-}" = test ] || fail "Only './run --all test' is supported."
+    works=$(list_works)
+    [ -n "$works" ] || { echo "No work has a work.toml yet."; return 0; }
+    results= failed=0
+    for w in $works; do
+        start=$(date +%s)
+        if (load_work "$ROOT/$w" && do_action test); then status=ok; else status=FAILED; failed=$((failed + 1)); fi
+        results="$results$w $status $(( $(date +%s) - start ))
+"
+    done
+    echo
+    printf '%-60s %-8s %s\n' "WORK" "RESULT" "SECONDS"
+    printf '%s' "$results" | while read -r w status secs; do
+        [ -n "$w" ] || continue
+        if [ "$status" = ok ]; then shown=$(paint 32 "$(printf '%-8s' ok)")
+        else shown=$(paint 31 "$(printf '%-8s' FAILED)")
+        fi
+        printf '%-60s %s %s\n' "$w" "$shown" "$secs"
+    done
+    total=$(printf '%s' "$results" | grep -c . || true)
+    echo
+    if [ "$failed" -eq 0 ]; then echo "$total works, all passed."; else echo "$total works, $failed failed."; return 1; fi
+}
+
+cmd_clean_images() {
+    find_engine
+    images=$("$ENGINE" image ls --quiet --filter "label=$LABEL_TOOLCHAIN")
+    if [ -z "$images" ]; then echo "No image of this repository to remove."; return 0; fi
+    # shellcheck disable=SC2086
+    "$ENGINE" image rm $images
+}
+
+# ---------------------------------------------------------------- main
+
+for arg do
+    shift
+    [ "$arg" = "--no-color" ] || set -- "$@" "$arg"
+done
+
+case "${1:-}" in
+    "" | -h | --help | help) usage ;;
+    --list) cmd_list ;;
+    --all) shift; cmd_all "${1:-}" ;;
+    --clean-images) cmd_clean_images ;;
+    -*) fail "Unknown option '$1'. Run ./run --help." ;;
+    *)
+        [ $# -ge 2 ] || fail "Name a command after the folder: build, test, run, demo, shell or clean."
+        folder=$1 action=$2; shift 2
+        load_work "$folder"
+        do_action "$action" "$@" ;;
+esac

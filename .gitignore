@@ -13,6 +13,10 @@ AGENTS.local.md
 .DS_Store
 Thumbs.db
 
+# What ./run builds inside a work, and the works that the runner test creates
+build/
+/.run-test/
+
 # C, C++, Fortran and Pascal build output
 *.o
 *.obj

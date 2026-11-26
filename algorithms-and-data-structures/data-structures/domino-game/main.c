@@ -93,5 +93,18 @@ int main(void) {
     else
         printf("Draw!\n");
 
+    while (deck_player != NULL) {
+        deck_player = erase(deck_player, deck_player->right_number, deck_player->left_number);
+    }
+    while (deck_pc != NULL) {
+        deck_pc = erase(deck_pc, deck_pc->right_number, deck_pc->left_number);
+    }
+    while (deck_table != NULL) {
+        deck_table = erase(deck_table, deck_table->right_number, deck_table->left_number);
+    }
+    while (deck_back != NULL) {
+        deck_back = erase(deck_back, deck_back->right_number, deck_back->left_number);
+    }
+
     return 0;
 }

@@ -6,11 +6,13 @@ This guide takes a machine with nothing installed to a passing test of a work, a
 nothing of this repository left on it. Every work runs in a container, so the only requirements are Git and a
 container engine: Docker or Podman.
 
-**What was checked, and where.** Every command of this repository (`./run`, `run.ps1`, the clean-up
-commands) was run on Windows 11 with Docker Desktop 29.9.3 and Docker Compose 5.7.1 on WSL 2, from Git Bash
-and from Windows PowerShell 5.1. The install steps, on every system, and everything about Podman, come from
-the official documentation linked in each step and were not run for this guide; the Windows machine already
-had WSL 2, Docker Desktop and Git installed.
+**What was checked, and where.** Every command of this repository (`./run`, `run.ps1`, the services, the
+clean-up commands) was run on Windows 11, from Git Bash and from Windows PowerShell 5.1, with two engines:
+Docker Desktop 29.9.3 with Docker Compose 5.7.1, and Podman 5.8.10 in a rootless machine on WSL 2, whose
+`podman compose` called that same Docker Compose. Podman was installed for this guide with the Windows
+commands of section 2. The other install steps, and every step on Linux and macOS, come from the official
+documentation linked in each step and were not run; the Windows machine already had WSL 2, Docker Desktop
+and Git installed.
 
 ## 1. What you need
 
@@ -42,7 +44,7 @@ docker run --rm hello-world     # or: podman run --rm hello-world
 
 - **Docker**: install Docker Desktop (<https://docs.docker.com/desktop/>) and open it once.
 - **Podman**: install Podman (<https://podman.io/docs/installation>, or Podman Desktop from
-  <https://podman-desktop.io/>), then create and start the virtual machine it runs in:
+  <https://podman-desktop.io/>) and a compose provider, then create and start the virtual machine it runs in:
 
 ```sh
 podman machine init
@@ -64,8 +66,17 @@ Both engines run Linux containers in a virtual machine, under WSL 2 or Hyper-V.
    ```
 
 2. Install **Docker Desktop** (<https://docs.docker.com/desktop/>) and keep the WSL 2 back end, its default.
-   On Windows Pro, Enterprise and Education, Docker Desktop can use Hyper-V instead. Or install **Podman
-   Desktop** (<https://podman-desktop.io/>), which creates a Podman machine on WSL 2.
+   On Windows Pro, Enterprise and Education, Docker Desktop can use Hyper-V instead. Or install **Podman**,
+   with `winget` or with Podman Desktop (<https://podman-desktop.io/>), and create its machine on WSL 2:
+
+   ```powershell
+   winget install --id RedHat.Podman --exact
+   podman machine init
+   podman machine start
+   ```
+
+   Open a new terminal after the install, so that `podman` is on the `PATH`. `podman compose` uses a compose
+   provider it finds on the machine, such as the Docker Compose of Docker Desktop, or `podman-compose`.
 3. Install **Git for Windows** (<https://git-scm.com/downloads/win>). It brings Git Bash, where `./run` works
    as on Linux. Without it, `run.ps1` does the same from PowerShell.
 
@@ -172,7 +183,10 @@ Finally, delete the folder of the clone, which holds the `build/` folders of the
   repository belong to your user.
 - On macOS and Windows, Podman runs in a machine that `podman machine start` must start after each reboot;
   Docker Desktop starts its own when it opens. `./run` says which one is not running.
-- `podman compose` needs a compose provider installed. The services were tested with Docker Compose only.
+- `podman compose` needs a compose provider installed. The services were tested with Docker Compose, called
+  by Docker and by `podman compose`; `podman-compose` was not tried.
+- With Docker Desktop running, `podman machine start` warns that it cannot take the Docker API pipe. The
+  `podman` command works all the same, and `./run` uses it directly.
 
 ### Linux, macOS and Windows
 

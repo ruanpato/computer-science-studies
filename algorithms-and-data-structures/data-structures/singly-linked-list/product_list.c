@@ -74,6 +74,7 @@ node_t *push(node_t *list, product_t prod) {
     node_t *new_node = (node_t *)malloc(sizeof(node_t));
     new_node->product = prod;
     new_node->next = list;
+    return new_node;
 }
 
 void register_product(product_t *product) {

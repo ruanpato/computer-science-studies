@@ -1,0 +1,85 @@
+[English](README.md) · **Português**
+
+# Desenvolvimento web
+
+As primeiras páginas web, de 2017: HTML e CSS escritos à mão, uma página pessoal em duas versões, as telas de
+um projeto de front-end e um formulário de contato enviado a um script PHP. As páginas estão em português.
+
+| | |
+|---|---|
+| Área | Desenvolvimento web |
+| Linguagem e ferramentas | HTML, CSS, PHP; Apache com PHP 8.6 no container |
+| Roda em | `python` para o teste, mais o serviço `web` |
+
+## Conteúdo
+
+| Pasta | Assunto | Arquivos |
+|---|---|---|
+| [html-basics](html-basics/) | primeiras páginas: títulos, parágrafos, listas, uma tabela, imagens e links | 2 páginas |
+| [personal-page](personal-page/) | uma página pessoal com uma tabela de trabalhos e uma lista de interesses | 1 página |
+| [landing-page](landing-page/) | a mesma página pessoal com mais uma lista | 1 página |
+| [forms-and-php](forms-and-php/) | um formulário de contato estilizado com CSS e enviado a um script PHP | 1 página, 1 folha de estilo, 1 script |
+| [front-end-project](front-end-project/) | as telas de um site: uma página inicial com um campo de busca e formulários de cadastro e de login | 4 páginas, 5 folhas de estilo |
+
+| Arquivo | O que é |
+|---|---|
+| `html-basics/Index.html` | títulos de três níveis e parágrafos de Lorem Ipsum |
+| `html-basics/basic.html` | uma página com uma lista de navegação, listas ordenadas e não ordenadas, uma tabela, imagens e links para outros sites |
+| `personal-page/PersonalPage.html` | informações gerais, uma tabela de trabalhos com o assunto e a descrição de cada um, e uma lista de interesses |
+| `landing-page/Trabalho1.html` | a página pessoal com uma lista de pontos fortes no fim |
+| `forms-and-php/Form.html` | um formulário de contato (nome, e-mail, assunto, mensagem) cujo botão envia para o `program.php` |
+| `forms-and-php/program.php` | imprime "Hello World" em letras feitas de `#`, 123 vezes; não lê os campos do formulário |
+| `front-end-project/Home.html` | a página inicial: um cabeçalho com um campo de busca e um link para cadastro ou login |
+| `front-end-project/SignUpLogin.html` | um formulário de cadastro e um de login na mesma página |
+| `front-end-project/LogIn.html`, `SignUp.html` | os formulários de login e de cadastro, cada um na sua página |
+
+As fotos e outras imagens que as páginas mostravam não estão no repositório. Cada página mostra o
+[placeholder.svg](placeholder.svg), um retângulo cinza, no lugar delas, e os favicons também apontam para ele.
+
+## Como rodar
+
+### Em um container
+
+Na raiz do repositório:
+
+```sh
+./run web-development test     # sobe o serviço web e confere cada página e o formulário
+./run --stop-services          # para o serviço no fim
+```
+
+Enquanto o serviço `web` está no ar, as páginas ficam em <http://127.0.0.1:8080/web-development/>, por
+exemplo <http://127.0.0.1:8080/web-development/forms-and-php/Form.html>. Ele serve o repositório inteiro, só
+para leitura, e só nesta máquina. No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
+
+### Na máquina
+
+As páginas HTML abrem direto no navegador, a partir do arquivo. O formulário precisa de PHP para responder:
+na raiz do repositório, sirva com o servidor embutido do PHP e abra os mesmos endereços na porta 8000.
+
+| Sistema | Requisitos | Servir as páginas |
+|---|---|---|
+| Linux | `php-cli` do gerenciador de pacotes | `php -S 127.0.0.1:8000` |
+| macOS | PHP do Homebrew (`brew install php`) | `php -S 127.0.0.1:8000` |
+| Windows | PHP de [windows.php.net](https://windows.php.net/download/), no `PATH` | `php -S 127.0.0.1:8000` |
+
+Com o servidor no ar, `python3 web-development/tests/check_pages.py http://127.0.0.1:8000` roda o teste
+contra ele. O servidor embutido foi conferido dentro da imagem do container, com o PHP 8.6.0, e não no macOS
+nem no Windows.
+
+## Testes
+
+O [tests/check_pages.py](tests/check_pages.py) pede ao servidor web cada página e depois cada arquivo local
+que ela referencia (folhas de estilo, imagens, ícones, outras páginas e os `url(...)` das folhas de estilo),
+e falha em qualquer resposta diferente de 200. Links para outros sites são listados e não seguidos, porque a
+rede dos serviços não tem acesso à internet. Depois ele preenche o formulário de contato, envia como um
+navegador enviaria e espera a saída do `program.php`, o que mostra que o PHP rodou no servidor.
+
+## Limitações
+
+- O formulário envia os campos, mas o `program.php` os ignora e imprime sempre o mesmo texto. As quebras de
+  linha só aparecem no código-fonte da página, porque o navegador lê a saída como HTML.
+- As telas de cadastro e de login do projeto de front-end não têm elemento de formulário nem script, então
+  os botões não fazem nada.
+- `front-end-project/Home.css` e `SignUpLogin.css` não são usados por nenhuma página; `Home.html` e
+  `SignUpLogin.html` usam a `Style.css`.
+- O projeto de front-end é completado num trabalho posterior.

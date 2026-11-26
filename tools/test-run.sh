@@ -19,7 +19,15 @@ trap 'rm -rf "$fixtures" "$out"' EXIT INT TERM
 # ---------------------------------------------------------------- the works
 
 rm -rf "$fixtures"
-mkdir -p "$fixtures/c-hello" "$fixtures/python-hello" "$fixtures/java-hello" "$fixtures/failing-test" "$fixtures/failing-build"
+mkdir -p "$fixtures/c-hello" "$fixtures/python-hello" "$fixtures/java-hello" "$fixtures/failing-test" "$fixtures/failing-build" \
+         "$fixtures/go-cache"
+
+cat > "$fixtures/go-cache/work.toml" <<'EOF'
+# A work whose image keeps a dependency cache: the test leaves a mark in the cache and finds it on the next run.
+toolchain = "go"
+test = "if [ -f /cache/run-test-mark ]; then echo 'cache kept'; else touch /cache/run-test-mark && echo 'cache new'; fi"
+clean = "rm -f /cache/run-test-mark"
+EOF
 
 cat > "$fixtures/c-hello/hello.c" <<'EOF'
 #include <stdio.h>
@@ -181,6 +189,10 @@ scenarios() { # runner name, runner command...
     else
         passed=$((passed + 1)); echo "ok      $name: build/ is gone after clean"
     fi
+    check "$name: the dependency cache starts empty after clean" 0 "cache new" \
+        sh -c '"$@" '"$fixtures"'/go-cache clean >/dev/null && "$@" '"$fixtures"'/go-cache test' sh "$@"
+    check "$name: the dependency cache is kept between runs" 0 "cache kept" "$@" "$fixtures/go-cache" test
+    "$@" "$fixtures/go-cache" clean > /dev/null 2>&1
     if [ "$quick" = no ]; then
         check "$name: --all test runs every work, reports the failures and exits with an error" nonzero "works, 2 failed." \
             "$@" --all test

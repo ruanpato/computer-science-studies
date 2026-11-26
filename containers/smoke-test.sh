@@ -29,7 +29,7 @@ case "$(uname -s)" in
         uid="$(id -u)" gid="$(id -g)" check_owner=yes ;;
 esac
 
-images="${*:-c-cpp python java vhdl riscv mips}"
+images="${*:-c-cpp python java vhdl riscv mips go rust haskell node r}"
 failed=""
 
 build() {
@@ -166,6 +166,60 @@ echo "the game matches the recorded output"
 '
 }
 
+check_go() {
+    run go '
+set -e
+go version
+cp -r /work/containers/go/smoke /tmp/go && cd /tmp/go
+go vet ./...
+go test ./...
+go run .
+'
+}
+
+check_rust() {
+    run rust '
+set -e
+rustc --version
+cp -r /work/containers/rust/smoke /tmp/rust && cd /tmp/rust
+cargo test --offline --quiet
+cargo run --offline --quiet
+'
+}
+
+check_haskell() {
+    run haskell '
+set -e
+ghc --numeric-version
+cabal --numeric-version
+mkdir /tmp/hs && cd /tmp/hs
+ghc -v0 -o hello /work/containers/haskell/smoke/Main.hs -outputdir .
+./hello
+echo "-- coursework: the Haskell exercises typecheck"
+cp /work/programming-languages/exercises/*.hs .
+for f in *.hs; do [ "$f" = Main.hs ] || ghc -fno-code -v0 -Wno-x-partial "$f"; done
+echo "the exercises typecheck"
+'
+}
+
+check_node() {
+    run node '
+set -e
+node --version
+cd /work/containers/node/smoke
+node hello.mjs
+node --test --test-reporter=dot hello.test.mjs
+echo "node --test: passed"
+'
+}
+
+check_r() {
+    run r '
+set -e
+Rscript /work/containers/r/smoke/hello.R
+'
+}
+
 check_owner() {
     [ "$check_owner" = yes ] || { echo "file owner: not checked on Windows"; return 0; }
     out="$(mktemp -d)"
@@ -177,7 +231,7 @@ check_owner() {
 
 for image in $images; do
     case "$image" in
-        c-cpp | python | java | vhdl | riscv | mips) ;;
+        c-cpp | python | java | vhdl | riscv | mips | go | rust | haskell | node | r) ;;
         *) echo "Unknown image: $image" >&2; exit 2 ;;
     esac
     if build "$image" && "check_$(echo "$image" | tr - _)" && check_owner "$image"; then

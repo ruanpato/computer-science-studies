@@ -1,6 +1,6 @@
 #include <stdio.h>
 int main() {
-    int count = 0, a[112], b[112], c[1123], i = 0;
+    int count = 0, a[112], b[112], c[1123] = {0}, i = 0;
     scanf("%d", &count);
     for (i = 0; i < count; i++) {
         scanf("%d", &a[i]);

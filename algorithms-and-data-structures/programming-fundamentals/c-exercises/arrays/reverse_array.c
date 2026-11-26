@@ -1,15 +1,15 @@
 #include <stdio.h>
 int main(){
-	int i=0;
-	printf("Digite o tamanho do vetor:\n");
-	scanf("%d",&i);
-	int vet[i],qnt=0;
-	printf("Digite os valores\n");
-	for(qnt=0;qnt<i;qnt++){
-		scanf("%d",&vet[qnt]);
+	int size=0;
+	printf("Type the length of the array:\n");
+	scanf("%d",&size);
+	int values[size],count=0;
+	printf("Type the values\n");
+	for(count=0;count<size;count++){
+		scanf("%d",&values[count]);
 	}
-	while(qnt--){
-		printf("%d\n",vet[qnt]);
+	while(count--){
+		printf("%d\n",values[count]);
 	}
 	return 0;
 }

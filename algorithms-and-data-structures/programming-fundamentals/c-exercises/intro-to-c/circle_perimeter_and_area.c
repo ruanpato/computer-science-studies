@@ -1,8 +1,8 @@
 #include <stdio.h>
 #define PI 3.14159265
 int main(){
-   double raio;
-   scanf("%lf",&raio);
-   printf("Perímetro: %.3lf, Área: %.3lf\n",(2*PI*raio),(PI*(raio*raio)) );
+   double radius;
+   scanf("%lf",&radius);
+   printf("Perimeter: %.3lf, Area: %.3lf\n",(2*PI*radius),(PI*(radius*radius)) );
    return 0;
 }

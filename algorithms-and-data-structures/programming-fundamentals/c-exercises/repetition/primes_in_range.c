@@ -1,13 +1,13 @@
 #include <stdio.h>
 int main(void){
-	int a=92,inicio,limit,prim;
+	int a=92,divisor,limit,divisors;
 	while(a<1478){
-		for(inicio=1,limit=a,prim=0;inicio<limit;inicio++){
-			if(a%inicio==0){
-				prim++;
+		for(divisor=1,limit=a,divisors=0;divisor<limit;divisor++){
+			if(a%divisor==0){
+				divisors++;
 			}
 		}
-		if(prim==2){
+		if(divisors==2){
 				printf("%d\n",a);
 			}
 		a++;

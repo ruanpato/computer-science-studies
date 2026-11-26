@@ -1,42 +1,42 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define MAIORQ0(x) (((x) > (0)) ? (x) : (0))
+#define AT_LEAST_ZERO(x) (((x) > (0)) ? (x) : (0))
 
-typedef struct tp_Aluno{
-    int matricula;
-    double notaFinal;
-}Aluno;
+typedef struct student{
+    int number;
+    double final_mark;
+}Student;
 
 int digits(int number);
-char conceito(double nota);
+char letter_grade(double mark);
 
 int main(){
-    Aluno alunos[75];
+    Student students[75];
     int i, bigDigit=0, j;
     for(i=0; i<75; i++){
-        printf("Digite a matricula do aluno: ");
-        scanf("%d", &alunos[i].matricula);
-        bigDigit = digits(alunos[i].matricula);
-        printf("Digite a nota do aluno: ");
-        scanf("%lf", &alunos[i].notaFinal);
+        printf("Type the student number: ");
+        scanf("%d", &students[i].number);
+        bigDigit = digits(students[i].number);
+        printf("Type the student's mark: ");
+        scanf("%lf", &students[i].final_mark);
     }
 
     // Display
     printf("|----------------------");
-    for(j=0; j<MAIORQ0(bigDigit-11); j++)
+    for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
         printf("-");
-    printf("|\n| MATRICULA | CONCEITO |\n");
+    printf("|\n| NUMBER    | GRADE    |\n");
     printf("|----------------------");
-    for(j=0; j<MAIORQ0(bigDigit-11); j++)
+    for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
         printf("-");
     printf("|\n");
     for(i=0; i<75; i++){
-        printf("| %d", alunos[i].matricula);
-        for(j=0; j<MAIORQ0(9-bigDigit); j++)
+        printf("| %d", students[i].number);
+        for(j=0; j<AT_LEAST_ZERO(9-bigDigit); j++)
             printf(" ");
-        printf(" | %c        |\n", conceito(alunos[i].notaFinal));
+        printf(" | %c        |\n", letter_grade(students[i].final_mark));
         printf("|----------------------");
-        for(j=0; j<MAIORQ0(bigDigit-11); j++)
+        for(j=0; j<AT_LEAST_ZERO(bigDigit-11); j++)
             printf("-");
         printf("|\n");
     }
@@ -53,13 +53,13 @@ int digits(int number){
     return count;
 }
 
-char conceito(double nota){
-    if(nota>=0.0 && nota<5)
+char letter_grade(double mark){
+    if(mark>=0.0 && mark<5)
         return 'D';
-    if(nota>=5.0 && nota<=6.9)
+    if(mark>=5.0 && mark<=6.9)
         return 'C';
-    if(nota>=7.0 && nota<=8.9)
+    if(mark>=7.0 && mark<=8.9)
         return 'B';
-    if(nota>=9.0 && nota<=10)
+    if(mark>=9.0 && mark<=10)
         return 'A';
 }

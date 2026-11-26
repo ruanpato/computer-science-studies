@@ -4,11 +4,11 @@
 		int a,b;
 		scanf("%d %d",&a,&b);
 			if (a==b){
-				printf("Números iguais\n");
+				printf("Equal numbers\n");
 			}else if(a>b){
-				printf("%d é o maior número\n",a);
+				printf("%d is the larger number\n",a);
 			}else{
-				printf("%d é o maior número\n",b);
+				printf("%d is the larger number\n",b);
 			}
 		return 0;
 	}

@@ -1,40 +1,40 @@
 #include <stdio.h>
 	int main(void){
-		int teste=8,outro=8,cont=1;char barra= '/';
+		int remaining=8,spaces=8,rows=1;char stroke= '/';
 		printf("+/\\");
-		while(teste--){
-			printf("%c",barra);
-			if(barra=='/')barra='\\';
-			else if(barra=='\\')barra='/';
-		}printf("+\n |");barra=' ';
-		while(outro--){
-			printf("%c",barra);
-			if(outro==0)printf("| \n");
-		}printf("+/\\");teste=8;barra='/';
-		while(teste--){
-			printf("%c",barra);
-			if(barra=='/')barra='\\';
-			else if(barra=='\\')barra='/';	
-		}printf("+\n+/");teste=9;barra='\\';
-		while(teste--){
-			printf("%c",barra);
-			if(barra=='/')barra='\\';
-			else if(barra=='\\')barra='/';	
+		while(remaining--){
+			printf("%c",stroke);
+			if(stroke=='/')stroke='\\';
+			else if(stroke=='\\')stroke='/';
+		}printf("+\n |");stroke=' ';
+		while(spaces--){
+			printf("%c",stroke);
+			if(spaces==0)printf("| \n");
+		}printf("+/\\");remaining=8;stroke='/';
+		while(remaining--){
+			printf("%c",stroke);
+			if(stroke=='/')stroke='\\';
+			else if(stroke=='\\')stroke='/';	
+		}printf("+\n+/");remaining=9;stroke='\\';
+		while(remaining--){
+			printf("%c",stroke);
+			if(stroke=='/')stroke='\\';
+			else if(stroke=='\\')stroke='/';	
 		}
-		printf("+\n |");barra=' ';outro=8;cont=0;
-		while(outro--){
-			printf("%c",barra);
-			if(outro==0){
-				printf("| \n");cont++;
-				if(cont!=5){
-					printf(" |");outro=8;
+		printf("+\n |");stroke=' ';spaces=8;rows=0;
+		while(spaces--){
+			printf("%c",stroke);
+			if(spaces==0){
+				printf("| \n");rows++;
+				if(rows!=5){
+					printf(" |");spaces=8;
 				}
 			}
-		}printf("+/");teste=9;barra='\\';
-		while(teste--){
-			printf("%c",barra);
-			if(barra=='/')barra='\\';
-			else if(barra=='\\')barra='/';	
+		}printf("+/");remaining=9;stroke='\\';
+		while(remaining--){
+			printf("%c",stroke);
+			if(stroke=='/')stroke='\\';
+			else if(stroke=='\\')stroke='/';	
 		}printf("+\n");
 		return 0;
 	} 

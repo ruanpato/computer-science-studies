@@ -1,22 +1,22 @@
 #include <stdio.h>
 int main(void){
-	int Qnt;
-	long long int fat,fatorial,tofactor=1;
-	scanf("%d",&Qnt);
-		while(Qnt--){
-			scanf("%lld",&fatorial);
-			fat=fatorial;tofactor=1;
-				while(tofactor<fat){
-					fatorial*=tofactor;
-					tofactor++;
+	int count;
+	long long int number,factorial,factor=1;
+	scanf("%d",&count);
+		while(count--){
+			scanf("%lld",&factorial);
+			number=factorial;factor=1;
+				while(factor<number){
+					factorial*=factor;
+					factor++;
 				}
-			if(fatorial>4294967296 && fatorial>0){//2^32
+			if(factorial>4294967296 && factorial>0){//2^32
 				printf("---------------------------------------------------------");
-				printf("\n|%lld!|Fatorial excede o limite de long int ou e negativo|\n",fat);
+				printf("\n|%lld!|Factorial exceeds the limit of long int or is negative|\n",number);
 				printf("---------------------------------------------------------\n");	
-			}else if(fatorial<=4294967296 && fatorial>0){
+			}else if(factorial<=4294967296 && factorial>0){
 				printf("---------------------------------------------------------");
-				printf("\n|%ll2d|%ld|\n",fat,fatorial);
+				printf("\n|%ll2d|%ld|\n",number,factorial);
 				printf("---------------------------------------------------------\n");
 			}
 		}

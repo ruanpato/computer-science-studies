@@ -1,9 +1,9 @@
 #include <stdio.h>
 
 int main(void){
-	double valores,tot;int media=0;
-	while(scanf("%lf",&valores), valores>=0){
-		tot+=valores;media++;
-	}printf("Media aritimetica: %.2lf\n",tot/media);
+	double value,total;int count=0;
+	while(scanf("%lf",&value), value>=0){
+		total+=value;count++;
+	}printf("Arithmetic mean: %.2lf\n",total/count);
 	return 0;
 }

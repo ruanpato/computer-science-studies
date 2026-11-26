@@ -1,7 +1,7 @@
 #include <stdio.h>
 int main(){
-   double numero;
-   scanf("%lf",&numero);
-   printf("Número: %.2lf,Antecessor: %.2lf, Sucessor: %.2lf\n",numero,numero-1,numero+1);
+   double number;
+   scanf("%lf",&number);
+   printf("Number: %.2lf,Predecessor: %.2lf, Successor: %.2lf\n",number,number-1,number+1);
    return 0;
 }

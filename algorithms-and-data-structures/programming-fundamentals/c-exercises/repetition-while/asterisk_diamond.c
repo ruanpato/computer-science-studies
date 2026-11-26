@@ -1,29 +1,29 @@
 #include <stdio.h>
 
 int main(void){
-	int tamanho=0,Qnt=0,cont=0,aux;
-	scanf("%d",&Qnt);tamanho=Qnt;
-	while(tamanho--){
-		cont=1;aux=Qnt-tamanho;
-			while(cont<=tamanho){
+	int size=0,count=0,counter=0,aux;
+	scanf("%d",&count);size=count;
+	while(size--){
+		counter=1;aux=count-size;
+			while(counter<=size){
 				printf(" ");
-				cont++;
+				counter++;
 			}
 			while(aux--){
 				printf("*");
 			}printf("\n");
 	}
-	while(tamanho<Qnt){
-		cont=Qnt-tamanho-2;aux=Qnt-cont;
-		if(cont>0){
+	while(size<count){
+		counter=count-size-2;aux=count-counter;
+		if(counter>0){
 			while(aux--){
 				printf(" ");
 			}
-			while(cont--){
+			while(counter--){
 				printf("*");
 			}printf("\n");
 		}
-		tamanho++;
+		size++;
 	}
 	return 0;
 }

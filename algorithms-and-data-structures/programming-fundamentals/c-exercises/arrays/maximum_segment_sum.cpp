@@ -1,21 +1,21 @@
 #include <stdio.h>
 int main(){
-	int Qnt = 0, i, i2, aux, maior = 0;
-	printf("Digite o tamanho da sequência:\n");
-	scanf("%d", &Qnt);
-	int a[Qnt+1];
-	printf("Digite a sequência:\n");
-	for(i = 0;i < Qnt;i++){
+	int count = 0, i, j, sum, largest = 0;
+	printf("Type the length of the sequence:\n");
+	scanf("%d", &count);
+	int a[count+1];
+	printf("Type the sequence:\n");
+	for(i = 0;i < count;i++){
 		scanf("%d", &a[i]);
 	}
-	for(i = 0;i < Qnt;i++){
-		aux = 0;
-		for(i2 = i;i2 < Qnt;i2++){
-			aux += a[i2];
-			if(maior < aux){
-				maior = aux;
+	for(i = 0;i < count;i++){
+		sum = 0;
+		for(j = i;j < count;j++){
+			sum += a[j];
+			if(largest < sum){
+				largest = sum;
 			}
 		}
-	}printf("A soma do segmento é: %d\n",maior);
+	}printf("The sum of the segment is: %d\n",largest);
 	return 0;
 }

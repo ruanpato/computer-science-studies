@@ -4,14 +4,14 @@
 		int a;
 		scanf("%d",&a);
 			if (a%2==0){
-				printf("Número par e ");
+				printf("Even number and ");
 			}else{
-				printf("Numero impar e ");
+				printf("Odd number and ");
 			}
 			if (a>0){
-				printf("positivo\n");
+				printf("positive\n");
 			}else{
-				printf("negativo\n");
+				printf("negative\n");
 			}
 		return 0;
 	}

@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(){
-	int ans, v;
-	double i;
-	for(i=0, ans=0; 1; i=i+1){
-		scanf("%d", &v);
-		if(v<0)	break;
-		ans+=v;
-	}printf("%lf\n", (ans/i));
+	int sum, value;
+	double count;
+	for(count=0, sum=0; 1; count=count+1){
+		scanf("%d", &value);
+		if(value<0)	break;
+		sum+=value;
+	}printf("%lf\n", (sum/count));
 
 	return 0;
 }

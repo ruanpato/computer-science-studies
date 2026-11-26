@@ -1,0 +1,75 @@
+[English](README.md) · **Português**
+
+# Estudos de ciência da computação
+
+Trabalhos e projetos de estudo de ciência da computação: os fundamentos, construídos e documentados. Os
+trabalhos foram escritos entre 2016 e 2022, durante a graduação e no treino para competições de programação,
+e mantêm as datas originais. Tudo o que entrou depois leva a data em que foi escrito. Isto é um registro de
+estudo.
+
+Os meus trabalhos e estudos foram organizados aqui, e alguns foram refeitos, aprimorados ou recriados, com
+ajuda de IA.
+
+## Conteúdo
+
+| Área | O que há aqui | Linguagens |
+|---|---|---|
+| [Algoritmos e estruturas de dados](algorithms-and-data-structures/) | As primeiras listas de exercícios em C; listas encadeadas, pilhas, hashing, ordenação, busca binária, árvores binárias de busca e árvores AVL, e um jogo de dominó sobre listas encadeadas; buscas em grafos e árvores geradoras mínimas; anotações de aula e listas de problemas de técnicas avançadas de programação. | C, C++, Python |
+| [Programação competitiva](competitive-programming/) | Soluções de problemas do URI Online Judge, escritas no treino para a Maratona de Programação (ICPC). | C, C++, Pascal, Python |
+| [Programação orientada a objetos](object-oriented-programming/) | Classes e objetos, herança e interfaces (folha de pagamento, publicações, um zoológico) e um sistema de loja. | Java |
+| [Desenvolvimento web](web-development/) | As primeiras páginas em HTML, uma landing page, uma página pessoal, um formulário processado em PHP e um projeto de front-end. | HTML, CSS, PHP |
+| [Bancos de dados](databases/) | Um esquema e exercícios de gatilhos e funções. A pasta do simulador de SGBD tem só um esqueleto vazio. | SQL, PL/pgSQL, C |
+| [Engenharia de software](software-engineering/) | Um sistema de agendamento para uma clínica veterinária. | PHP, MySQL, JavaScript |
+| [Organização de computadores](computer-organization/) | Sistemas digitais em VHDL (conversores de código Gray, somadores de 4 e 8 bits); MIPS: campo minado em assembly e exercícios. | VHDL, assembly MIPS, C |
+| [Sistemas operacionais](operating-systems/) | Concorrência com threads POSIX: prevenção de deadlock, o jantar dos filósofos, mutexes e semáforos, média iterativa e o barbeiro dorminhoco. | C |
+| [Redes de computadores](computer-networks/) | As primeiras etapas de um protocolo de roteamento por vetor de distâncias, que está incompleto. | C |
+| [Segurança](security/) | Um problema de RSA e um tutorial sobre assinar commits do Git com chaves GPG. | C, JavaScript |
+| [Computação gráfica](computer-graphics/) | Uma cena em three.js e arquivos de estudo. A cena precisa de modelos 3D que não estão incluídos, então não roda como está. | JavaScript |
+| [Probabilidade e estatística](probability-and-statistics/) | Uma calculadora de distribuição binomial: uma ferramenta de linha de comando em C, e versões em Fortran e web não terminadas. | C, Fortran, TypeScript |
+| [Linguagens de programação](programming-languages/) | Exercícios de programação funcional. | Haskell |
+| [Estudo por conta própria](self-study/) | Pequenas implementações e uma primeira API REST, escritas enquanto eu aprendia. | Python, C |
+
+## Linha do tempo
+
+| Ano | Escrito naquele ano |
+|---|---|
+| 2016 | Fundamentos de programação, estruturas de dados, sistemas digitais, programação competitiva |
+| 2017 | Estruturas de dados, programação orientada a objetos, desenvolvimento web, bancos de dados, programação competitiva |
+| 2018 | Estruturas de dados, programação orientada a objetos, MIPS, bancos de dados, programação competitiva |
+| 2019 | Técnicas avançadas de programação, grafos, estruturas de dados, fundamentos de programação, MIPS, bancos de dados, engenharia de software, computação gráfica, programação competitiva, estudo por conta própria |
+| 2020 | Sistemas operacionais, MIPS, estudo por conta própria |
+| 2021 | Sistemas operacionais, segurança |
+| 2022 | Redes de computadores, probabilidade e estatística, linguagens de programação |
+| 2026 | O repositório passa a ser organizado por assunto, e os trabalhos novos chegam em ondas: veja os [milestones](https://github.com/ruanpato/computer-science-studies/milestones) |
+
+## Como rodar
+
+Todo trabalho roda em container, com Docker ou Podman, por um único comando na raiz:
+
+```sh
+./run <pasta> test      # compila o trabalho e roda os testes
+./run <pasta> run       # roda o programa
+./run --list            # todos os trabalhos e a toolchain de cada um
+```
+
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos.
+
+## Tags
+
+| Tag | O que marca |
+|---|---|
+| `coursework-2016` … `coursework-2022` | O repositório no fim de cada ano dos trabalhos |
+| [`coursework-complete`](https://github.com/ruanpato/computer-science-studies/tree/coursework-complete) | Os trabalhos como foram escritos entre 2016 e 2022 |
+| `wave-0` … `wave-3` | O fim de cada onda de trabalho |
+
+## Convenções
+
+Os nomes, a organização dos arquivos, o estilo de código por linguagem e as mensagens de commit estão em
+[docs/conventions.md](docs/conventions.md). As mensagens de commit seguem o
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+
+## Licenças
+
+- Código: licença MIT, em [LICENSE](LICENSE).
+- Texto (READMEs, notas e demais documentos): CC BY 4.0, em [LICENSE-docs](LICENSE-docs).
+- Uma pasta que tem o seu próprio `LICENSE` mantém o dela.

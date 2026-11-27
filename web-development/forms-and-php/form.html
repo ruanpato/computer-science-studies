@@ -1,35 +1,33 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Meu Form</title>
+    <link rel="stylesheet" type="text/css" href="form.css" />
+  </head>
 
-<head>
-	<meta charset="utf-8">
-	<title>Meu Form</title>
-	<link rel="stylesheet" type="text/css" href="form.css">
-</head>
-
-<body>
-
-	<form name="my-form" method="post" action="program.php">
-	<div class="box">
-		<h1>Formulário de contato :</h1>
-		<label>
-			<span>Nome :</span>
-			<input type="text" class="input-text" name="name"/>
-		</label>
-		<label>
-			<span>Email :</span>
-			<input type="text" class="input-text" name="email"/>
-		</label>
-		<label>
-			<span>Assunto :</span>
-			<input type="text" class="input-text" name="subject"/>
-		</label>
-		<label>
-			<span>Mensagem :</span>
-			<textarea class="message" name="feedback"></textarea>
-			<input type="submit" class="button" value="Enviar"/>
-		</label>
-	</div>
-
-</body>
+  <body>
+    <form name="my-form" method="post" action="program.php">
+      <div class="box">
+        <h1>Formulário de contato :</h1>
+        <label>
+          <span>Nome :</span>
+          <input type="text" class="input-text" name="name" />
+        </label>
+        <label>
+          <span>Email :</span>
+          <input type="text" class="input-text" name="email" />
+        </label>
+        <label>
+          <span>Assunto :</span>
+          <input type="text" class="input-text" name="subject" />
+        </label>
+        <label>
+          <span>Mensagem :</span>
+          <textarea class="message" name="feedback"></textarea>
+        </label>
+        <input type="submit" class="button" value="Enviar" />
+      </div>
+    </form>
+  </body>
 </html>

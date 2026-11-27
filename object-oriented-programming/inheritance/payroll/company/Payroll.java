@@ -34,6 +34,7 @@ public class Payroll {
                     break;
                 default:
                     System.out.println("Invalid option");
+                    continue;
             }
             company.register(emp); // Passing an object that was upcast
             System.out.println(

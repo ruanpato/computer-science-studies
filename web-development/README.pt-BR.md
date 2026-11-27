@@ -23,15 +23,15 @@ um projeto de front-end e um formulário de contato enviado a um script PHP. As 
 
 | Arquivo | O que é |
 |---|---|
-| `html-basics/Index.html` | títulos de três níveis e parágrafos de Lorem Ipsum |
+| `html-basics/index.html` | títulos de três níveis e parágrafos de Lorem Ipsum |
 | `html-basics/basic.html` | uma página com uma lista de navegação, listas ordenadas e não ordenadas, uma tabela, imagens e links para outros sites |
-| `personal-page/PersonalPage.html` | informações gerais, uma tabela de trabalhos com o assunto e a descrição de cada um, e uma lista de interesses |
-| `landing-page/Trabalho1.html` | a página pessoal com uma lista de pontos fortes no fim |
-| `forms-and-php/Form.html` | um formulário de contato (nome, e-mail, assunto, mensagem) cujo botão envia para o `program.php` |
+| `personal-page/personal-page.html` | informações gerais, uma tabela de trabalhos com o assunto e a descrição de cada um, e uma lista de interesses |
+| `landing-page/assignment-1.html` | a página pessoal com uma lista de pontos fortes no fim |
+| `forms-and-php/form.html` | um formulário de contato (nome, e-mail, assunto, mensagem) cujo botão envia para o `program.php` |
 | `forms-and-php/program.php` | imprime "Hello World" em letras feitas de `#`, 123 vezes; não lê os campos do formulário |
-| `front-end-project/Home.html` | a página inicial: um cabeçalho com um campo de busca e um link para cadastro ou login |
-| `front-end-project/SignUpLogin.html` | um formulário de cadastro e um de login na mesma página |
-| `front-end-project/LogIn.html`, `SignUp.html` | os formulários de login e de cadastro, cada um na sua página |
+| `front-end-project/home.html` | a página inicial: um cabeçalho com um campo de busca e um link para cadastro ou login |
+| `front-end-project/sign-up-log-in.html` | um formulário de cadastro e um de login na mesma página |
+| `front-end-project/log-in.html`, `sign-up.html` | os formulários de login e de cadastro, cada um na sua página |
 
 As fotos e outras imagens que as páginas mostravam não estão no repositório. Cada página mostra o
 [placeholder.svg](placeholder.svg), um retângulo cinza, no lugar delas, e os favicons também apontam para ele.
@@ -48,7 +48,7 @@ Na raiz do repositório:
 ```
 
 Enquanto o serviço `web` está no ar, as páginas ficam em <http://127.0.0.1:8080/web-development/>, por
-exemplo <http://127.0.0.1:8080/web-development/forms-and-php/Form.html>. Ele serve o repositório inteiro, só
+exemplo <http://127.0.0.1:8080/web-development/forms-and-php/form.html>. Ele serve o repositório inteiro, só
 para leitura, e só nesta máquina. No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 
 ### Na máquina
@@ -80,6 +80,6 @@ navegador enviaria e espera a saída do `program.php`, o que mostra que o PHP ro
   linha só aparecem no código-fonte da página, porque o navegador lê a saída como HTML.
 - As telas de cadastro e de login do projeto de front-end não têm elemento de formulário nem script, então
   os botões não fazem nada.
-- `front-end-project/Home.css` e `SignUpLogin.css` não são usados por nenhuma página; `Home.html` e
-  `SignUpLogin.html` usam a `Style.css`.
+- `front-end-project/home.css` e `sign-up-log-in.css` não são usados por nenhuma página; `home.html` e
+  `sign-up-log-in.html` usam a `style.css`.
 - O projeto de front-end é completado num trabalho posterior.

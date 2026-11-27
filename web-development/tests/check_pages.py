@@ -161,18 +161,18 @@ def main():
                         check(urllib.parse.urljoin(target, css_ref), target[len(BASE):])
 
     # Submit the contact form once, as a browser would, and expect the page that program.php prints.
-    form_page = urllib.parse.urljoin(BASE, "forms-and-php/Form.html")
+    form_page = urllib.parse.urljoin(BASE, "forms-and-php/form.html")
     form = Form()
     form.feed(get(form_page)[2].decode("utf-8", errors="replace"))
     if form.action is None:
-        failures.append("forms-and-php/Form.html: the form names no action")
+        failures.append("forms-and-php/form.html: the form names no action")
     else:
         fields = {name: f"sample {name}" for name in form.fields}
         status, _, body = post(urllib.parse.urljoin(form_page, form.action), fields)
         if status != 200 or b"<?php" in body or b"#   #" not in body:
-            failures.append(f"forms-and-php/Form.html: the form answered {status} without the output of the script")
+            failures.append(f"forms-and-php/form.html: the form answered {status} without the output of the script")
         else:
-            print(f"forms-and-php/Form.html: submitted {', '.join(fields)} to {form.action}, which ran on the server")
+            print(f"forms-and-php/form.html: submitted {', '.join(fields)} to {form.action}, which ran on the server")
             compare(f"forms-and-php/{form.action}", body.decode("utf-8", errors="replace"), failures)
 
     print(f"{len(pages)} pages and {len(checked) - len(pages)} referenced files checked")

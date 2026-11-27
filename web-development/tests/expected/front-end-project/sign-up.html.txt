@@ -1,8 +1,8 @@
 title: M8 - Sign Up
-reference: SignUp.css
+reference: sign-up.css
 reference: ../placeholder.svg
 reference: ../placeholder.svg
-reference: Home.html
+reference: home.html
 alt: M8
 title: M8
 reference: ../placeholder.svg

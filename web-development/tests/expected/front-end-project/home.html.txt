@@ -1,10 +1,10 @@
 title: Nome a definir
-reference: Style.css
+reference: style.css
 reference: ../placeholder.svg
 reference: ../placeholder.svg
 placeholder: CEP
 alt: logo
 title: logo
 reference: ../placeholder.svg
-reference: SignUpLogin.html
+reference: sign-up-log-in.html
 text: Sign Up/Login

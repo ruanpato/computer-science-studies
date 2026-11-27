@@ -23,15 +23,15 @@ front-end project, and a contact form sent to a PHP script. The pages are in Por
 
 | File | What it is |
 |---|---|
-| `html-basics/Index.html` | headings of three levels and paragraphs of Lorem Ipsum |
+| `html-basics/index.html` | headings of three levels and paragraphs of Lorem Ipsum |
 | `html-basics/basic.html` | a page with a navigation list, ordered and unordered lists, a table, images and links to other sites |
-| `personal-page/PersonalPage.html` | general information, a table of works with the subject and a description of each, and a list of interests |
-| `landing-page/Trabalho1.html` | the personal page with a list of strengths added at the end |
-| `forms-and-php/Form.html` | a contact form (name, e-mail, subject, message) whose button posts to `program.php` |
+| `personal-page/personal-page.html` | general information, a table of works with the subject and a description of each, and a list of interests |
+| `landing-page/assignment-1.html` | the personal page with a list of strengths added at the end |
+| `forms-and-php/form.html` | a contact form (name, e-mail, subject, message) whose button posts to `program.php` |
 | `forms-and-php/program.php` | prints "Hello World" in letters made of `#`, 123 times; it does not read the fields of the form |
-| `front-end-project/Home.html` | the home page: a header with a search field and a link to sign up or log in |
-| `front-end-project/SignUpLogin.html` | a sign-up form and a log-in form on one page |
-| `front-end-project/LogIn.html`, `SignUp.html` | the log-in and the sign-up forms on pages of their own |
+| `front-end-project/home.html` | the home page: a header with a search field and a link to sign up or log in |
+| `front-end-project/sign-up-log-in.html` | a sign-up form and a log-in form on one page |
+| `front-end-project/log-in.html`, `sign-up.html` | the log-in and the sign-up forms on pages of their own |
 
 The photographs and other images the pages showed are not in the repository. Each page shows
 [placeholder.svg](placeholder.svg), a grey rectangle, in their place, and the favicons point to it too.
@@ -48,7 +48,7 @@ From the root of the repository:
 ```
 
 While the `web` service runs, the pages are at <http://127.0.0.1:8080/web-development/>, for example
-<http://127.0.0.1:8080/web-development/forms-and-php/Form.html>. It serves the whole repository read-only,
+<http://127.0.0.1:8080/web-development/forms-and-php/form.html>. It serves the whole repository read-only,
 and only on this machine. On Windows PowerShell, use `.\run.ps1` with the same arguments.
 
 ### Natively
@@ -80,6 +80,6 @@ the output of `program.php`, which shows that PHP ran on the server.
   only show in the page source, since the browser reads the output as HTML.
 - The sign-up and log-in screens of the front-end project have no form element and no script, so their
   buttons do nothing.
-- `front-end-project/Home.css` and `SignUpLogin.css` are not linked from any page; `Home.html` and
-  `SignUpLogin.html` use `Style.css`.
+- `front-end-project/home.css` and `sign-up-log-in.css` are not linked from any page; `home.html` and
+  `sign-up-log-in.html` use `style.css`.
 - The front-end project is completed in a later work.

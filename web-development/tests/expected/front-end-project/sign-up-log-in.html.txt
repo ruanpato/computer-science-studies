@@ -1,5 +1,5 @@
 title: Cadastrar-se ou Logar
-reference: Style.css
+reference: style.css
 reference: ../placeholder.svg
 reference: ../placeholder.svg
 text: Inscreva-se

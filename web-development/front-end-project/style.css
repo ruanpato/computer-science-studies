@@ -1,129 +1,128 @@
 /*Removes default browser margins*/
-*{
-	box-sizing: border-box;
-	font-family: Verdana;
-	margin: 0;
-	padding: 0;
+* {
+  box-sizing: border-box;
+  font-family: Verdana;
+  margin: 0;
+  padding: 0;
 }
 
-head, body{
-	background-color: #D3D3D3;
+head,
+body {
+  background-color: #d3d3d3;
 }
 
-.clear{
-	overflow: auto;
-}	
-
-.wrapper{
-	padding: 6px 8px;
-	margin: auto;
-	width: 100%; 
-	max-width: 900px;
+.clear {
+  overflow: auto;
 }
 
-.input-search{
-	padding: 6px 8px;
-	width: 100%;
-	height: 30px;
-	margin-top: 24px;
-	border: 0;
-	border-radius: 3px;
+.wrapper {
+  padding: 6px 8px;
+  margin: auto;
+  width: 100%;
+  max-width: 900px;
 }
 
-.search{
-	padding: 6px 8px;
-	display: inline-block;
-	width: 80%;
+.input-search {
+  padding: 6px 8px;
+  width: 100%;
+  height: 30px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 3px;
 }
 
-.side{
-	padding: 6px 8px;
-	display: inline-block;
-	float: right;
+.search {
+  padding: 6px 8px;
+  display: inline-block;
+  width: 80%;
 }
 
-.header{
-	background-color: #87CEEB;
-	padding: 10px 15px;
+.side {
+  padding: 6px 8px;
+  display: inline-block;
+  float: right;
 }
 
-.header h1{
-	padding: 10px 15px;
-	height: 80px;
+.header {
+  background-color: #87ceeb;
+  padding: 10px 15px;
 }
 
-
-.log-sign{
-	padding: 6px 8px;
-	float: right;
-	margin-top: 0px;
-	font-size: 12;
+.header h1 {
+  padding: 10px 15px;
+  height: 80px;
 }
 
-.log-sign a{
-	padding: 6px 8px;
-	text-decoration: none;
-	color: white;
-	padding: 0px 15px 0px 0px;
+.log-sign {
+  padding: 6px 8px;
+  float: right;
+  margin-top: 0px;
+  font-size: 12;
 }
 
-.all-content{
-	margin: auto;
-	width: 80%;
+.log-sign a {
+  padding: 6px 8px;
+  text-decoration: none;
+  color: white;
+  padding: 0px 15px 0px 0px;
 }
 
-.container-1{
-	padding: 14px 16px;
-	width: 500px;
-	float: left;
+.all-content {
+  margin: auto;
+  width: 80%;
 }
 
-.container-2{
-	padding: 14px 16px;
-	border-style: solid;
-	border-width: 3px;
-	border-color: #444444;
-	border-radius: 8px; 
-	width: 500px;
-	float: left;
+.container-1 {
+  padding: 14px 16px;
+  width: 500px;
+  float: left;
 }
 
-.input-text{
-	padding: 6px 8px;
-	width: 100%;
-	margin-top: 24px;
-	border: 0;
-	border-radius: 3px;
+.container-2 {
+  padding: 14px 16px;
+  border-style: solid;
+  border-width: 3px;
+  border-color: #444444;
+  border-radius: 8px;
+  width: 500px;
+  float: left;
 }
 
-h3{
-	text-align: center;
+.input-text {
+  padding: 6px 8px;
+  width: 100%;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 3px;
 }
 
-.button{
-	background-color: white;
-	color: black;
-	border-radius: 3px;
-	padding: 5px 10px;
-	width: 250px;
-	text-align: center;
-	text-decoration: none;
-	font-size: 18px;
-	color: #333;
-	text-shadow: none; /* Prevent inheritence from `body` */
-	background-color: #fff;
-	border: 1px solid #fff;
-	display: block;
-	margin: auto;
-	margin-top: 24px;
+h3 {
+  text-align: center;
 }
 
+.button {
+  background-color: white;
+  color: black;
+  border-radius: 3px;
+  padding: 5px 10px;
+  width: 250px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 18px;
+  color: #333;
+  text-shadow: none; /* Prevent inheritence from `body` */
+  background-color: #fff;
+  border: 1px solid #fff;
+  display: block;
+  margin: auto;
+  margin-top: 24px;
+}
 
-.footer{
-	padding: 6px 8px;
-	background-color: #444444;
-	height: 30px;
-	width: 100%;
-	position: absolute;
-	margin: 0px 0px 0px; /* height of your footer */
+.footer {
+  padding: 6px 8px;
+  background-color: #444444;
+  height: 30px;
+  width: 100%;
+  position: absolute;
+  margin: 0px 0px 0px; /* height of your footer */
 }

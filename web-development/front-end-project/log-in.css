@@ -1,50 +1,51 @@
-head, body{
-	box-sizing: border-box;
-	font-family: Verdana;
-	background-color: #D3D3D3;
-	margin: 0;
-	padding: 0;
+head,
+body {
+  box-sizing: border-box;
+  font-family: Verdana;
+  background-color: #d3d3d3;
+  margin: 0;
+  padding: 0;
 }
 
-img{
-	width: 100%;
-	max-width: 200px;
-	margin-left: 500px;
-	margin-right: 500px;
+img {
+  width: 100%;
+  max-width: 200px;
+  margin-left: 500px;
+  margin-right: 500px;
 }
 
-.header h1{
-	padding: 10px 15px;
-	float: left;
+.header h1 {
+  padding: 10px 15px;
+  float: left;
 }
 
-.content{
-	padding: 10px 95px;
-	background-color: #1CA2F1;
-	margin: 50px;
-	margin-left: 100px;
+.content {
+  padding: 10px 95px;
+  background-color: #1ca2f1;
+  margin: 50px;
+  margin-left: 100px;
 }
 
-.input-text{
-	overflow: auto;
-	padding: 6px 8px;
-	width: 60%;
-	margin-top: 24px;
-	margin-left: 20%;
-	margin-right: 20%;
-	border: 0;
-	border-radius: 3px;
+.input-text {
+  overflow: auto;
+  padding: 6px 8px;
+  width: 60%;
+  margin-top: 24px;
+  margin-left: 20%;
+  margin-right: 20%;
+  border: 0;
+  border-radius: 3px;
 }
 
-.button{
-	background-color: white;
-    border: none;
-    color: black;
-    padding: 5px 10px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 16px;
-    margin-top: 24px;
-    margin-left: 575px;
-    margin-right: 575px;
+.button {
+  background-color: white;
+  border: none;
+  color: black;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  margin-top: 24px;
+  margin-left: 575px;
+  margin-right: 575px;
 }

@@ -1,13 +1,13 @@
-*{
-	box-sizing: border-box;
-	font-family: Verdana;
-	margin: 0;
-	padding: 0;
-	background-color: #D3D3D3;
+* {
+  box-sizing: border-box;
+  font-family: Verdana;
+  margin: 0;
+  padding: 0;
+  background-color: #d3d3d3;
 }
 
-.avvs{
-  color:black;
+.avvs {
+  color: black;
   background-color: white;
   border-style: solid;
   border-color: #444444;
@@ -15,21 +15,21 @@
   border-radius: 10px;
 }
 
-.container-1{
+.container-1 {
   width: 500px;
   float: left;
 }
 
-.container-2{
+.container-2 {
   border-style: solid;
   border-width: 3px;
   border-color: #444444;
-  border-radius: 8px; 
+  border-radius: 8px;
   width: 500px;
   float: left;
 }
 
-.input-text{
+.input-text {
   padding: 6px 8px;
   width: 400px;
   margin-top: 24px;
@@ -37,24 +37,23 @@
   border-radius: 3px;
 }
 
-.button{
-    background-color: white;
-    color: black;
-    border-radius: 3px;
-    padding: 5px 10px;
-    width: 250px;
-    margin-top: 24px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 18px;
-    color: #333;
-    text-shadow: none; /* Prevent inheritence from `body` */
-    background-color: #fff;
-    border: 1px solid #fff;
+.button {
+  background-color: white;
+  color: black;
+  border-radius: 3px;
+  padding: 5px 10px;
+  width: 250px;
+  margin-top: 24px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 18px;
+  color: #333;
+  text-shadow: none; /* Prevent inheritence from `body` */
+  background-color: #fff;
+  border: 1px solid #fff;
 }
 
-
-.footer{
+.footer {
   background-color: #444444;
   height: 30px;
   width: 100%;

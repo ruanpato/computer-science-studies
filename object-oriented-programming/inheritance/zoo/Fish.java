@@ -29,6 +29,7 @@ class Fish extends Animal {
                         + getEnvironment()
                         + "\nSpeed: "
                         + getSpeed()
-                        + " m/s");
+                        + " m/s\nFeature: "
+                        + getFeature());
     }
 }

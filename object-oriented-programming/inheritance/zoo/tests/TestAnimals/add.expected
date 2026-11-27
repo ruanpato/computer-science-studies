@@ -122,6 +122,7 @@ Legs: 0
 Colour: Cinzenta
 Environment: Mar
 Speed: 1.5 m/s
+Feature: Barbatanas e cauda.
 ------------------------------
 Animal: Peixe-palhaço
 Length: 10 cm
@@ -129,6 +130,7 @@ Legs: 0
 Colour: Cinzenta
 Environment: Mar
 Speed: 0.5 m/s
+Feature: Listras
 ------------------------------
 
 

@@ -22,7 +22,7 @@ public class Fish extends Animal {
         System.out.println("Legs: " + this.legs);
         System.out.println("Colour: " + this.colour);
         System.out.println("Environment: " + this.environment);
-        System.out.println("Speed" + this.speed + " m/s");
-        System.out.println("Feature" + this.feature);
+        System.out.println("Speed: " + this.speed + " m/s");
+        System.out.println("Feature: " + this.feature);
     }
 }

@@ -12,8 +12,8 @@ Length: 300 cm
 Legs: 0
 Colour: cinzenta
 Environment: mar
-Speed1.5 m/s
-FeatureBarbatanas e cauda.
+Speed: 1.5 m/s
+Feature: Barbatanas e cauda.
 ------------------------------------------
 Animal: Urso-do-canadá
 Length: 180 cm

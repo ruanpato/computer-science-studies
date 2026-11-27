@@ -21,9 +21,7 @@ text: Lista Ordenada:
 text: do{
 text: Wake=1;
 text: Sleep=0;
-text: }while Wake
-text: <
-text: 2;
+text: }while Wake<2;
 text: Uma dessas opções é um site incrível com um design inovador e um exemplo que muitos querem seguir
 text: Opcão 1
 text: Opção 2
@@ -54,7 +52,6 @@ text: .
 text: .
 text: Obviamente que é a opção 2 o site do qual falavamos.
 text: Tabela de coisas
-text: São coisas
 text: Coisas
 text: Coisa1
 text: Coisa2
@@ -68,3 +65,4 @@ text: 69%
 text: 00%
 text: 13%
 text: 37%
+text: São coisas

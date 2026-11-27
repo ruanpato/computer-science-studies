@@ -20,7 +20,8 @@ passed=0 failed=0
 mkdir -p build/test-support
 javac -encoding UTF-8 -Xlint:all -Werror -d build/test-support test-support/TerminalInput.java || exit 1
 
-for input in $(find . -path ./build -prune -o -path '*/tests/*/*.in' -print | sed 's#^\./##' | LC_ALL=C sort); do
+inputs=$(find . -path ./build -prune -o -path '*/tests/*/*.in' -print | sed 's#^\./##' | LC_ALL=C sort)
+for input in $inputs; do
     main_dir=${input%/*}
     main=${main_dir##*/}
     folder=${main_dir%/tests/*}
@@ -28,8 +29,8 @@ for input in $(find . -path ./build -prune -o -path '*/tests/*/*.in' -print | se
     name=$folder/$main/$(basename "$input" .in)
     status=0
     timeout 10 java -Dstdout.encoding=UTF-8 -Duser.language=en -Duser.country=US \
-        -cp "build/$folder:build/test-support" TerminalInput "$main" < "$input" > build/actual.raw 2> /dev/null \
-        || status=$?
+        -cp "build/$folder:build/test-support" TerminalInput "$main" \
+        < "$input" > build/actual.raw 2> /dev/null || status=$?
     sed 's/\x1b\[[0-9;]*[A-Za-z]//g' build/actual.raw > build/actual.out
     [ "$status" -eq 0 ] || printf '[exit status %s]\n' "$status" >> build/actual.out
     if [ "$record" = yes ]; then

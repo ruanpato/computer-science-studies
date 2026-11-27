@@ -9,9 +9,8 @@ set -u
 cd "$(dirname "$0")"
 mode="--dry-run --set-exit-if-changed"
 [ "${1:-}" = --fix ] && mode="--replace"
-files=$(find . -name '*.java' -not -path './build/*' \
-    -not -path './classes-and-objects/Medicine.java' -not -path './exercises/quadratic-equation/Program.java' \
-    | LC_ALL=C sort)
+files=$(find . -name '*.java' -not -path './build/*' -not -path './classes-and-objects/Medicine.java' \
+    -not -path './exercises/quadratic-equation/Program.java' | LC_ALL=C sort)
 # shellcheck disable=SC2086
 if google-java-format --aosp --skip-reflowing-long-strings $mode $files; then
     echo "All Java sources are formatted."

@@ -17,23 +17,23 @@ in Portuguese.
 | Folder | Topic | Files |
 |---|---|---|
 | [schema](schema/) | DDL: tables, primary keys and foreign keys | 1 script |
-| [triggers/functions/atividade1](triggers/functions/atividade1/) | an audit trigger in PL/pgSQL | 2 scripts, 1 text file |
-| [triggers/functions/dados](triggers/functions/dados/) | functions in PL/pgSQL and a trigger that changes the new row | 4 scripts |
+| [triggers/functions/audit-trigger](triggers/functions/audit-trigger/) | an audit trigger in PL/pgSQL | 2 scripts, 1 text file |
+| [triggers/functions/salary-raise](triggers/functions/salary-raise/) | functions in PL/pgSQL and a trigger that changes the new row | 4 scripts |
 | [triggers](triggers/) | notes with both trigger exercises | 1 text file |
 | [dbms-simulator](dbms-simulator/) | the start of a DBMS simulator | 1 C file |
 
 | File | What it does |
 |---|---|
-| `schema/scriptCriacao.sql` | creates the database `iMarket2017` and the tables `cliente`, `produto`, `endereco` and `pedido`; each order points to a customer, a product and an address |
-| `atividade1/empregado.sql` | creates the table `empregado` with eight sample employees, and the table `auditoria` |
-| `atividade1/triggerFunc.sql` | creates `auditoriaTrig()` and a trigger that, before each insert, update or delete on `empregado`, writes a row to `auditoria` with the event (1, 2 or 3) and the date |
-| `dados/atualizaN.sql` | `atualizaN(id, percent)` raises the salary of one row of `dados` by a percentage |
-| `dados/atualizasalario.plpgsql` | `atualiza10()` raises every salary in `dados` by 10% |
-| `dados/functionTrigger.sql` | `atualizaN10()`, a trigger function that adds 10% to the salary of the new row |
-| `dados/triggerFunc.sql` | the trigger `impostoSalario`, which runs `atualizaN10()` before each insert on `dados` |
-| `triggers/Triggers.txt` | the first exercise again, and the second: tables of flights and bookings, a function `transacao()` that takes the seats of a booking, and the start of its trigger |
-| `atividade1/atividades.txt` | a copy of `triggers/Triggers.txt` |
-| `dbms-simulator/sgbd.c` | an empty `main`; the simulator is built in a later work |
+| `schema/create_schema.sql` | creates the database `iMarket2017` and the tables `cliente`, `produto`, `endereco` and `pedido`; each order points to a customer, a product and an address |
+| `audit-trigger/employee.sql` | creates the table `empregado` with eight sample employees, and the table `auditoria` |
+| `audit-trigger/trigger_func.sql` | creates `auditoriaTrig()` and a trigger that, before each insert, update or delete on `empregado`, writes a row to `auditoria` with the event (1, 2 or 3) and the date |
+| `salary-raise/update_n.sql` | `atualizaN(id, percent)` raises the salary of one row of `dados` by a percentage |
+| `salary-raise/update_salary.sql` | `atualiza10()` raises every salary in `dados` by 10% |
+| `salary-raise/function_trigger.sql` | `atualizaN10()`, a trigger function that adds 10% to the salary of the new row |
+| `salary-raise/trigger_func.sql` | the trigger `impostoSalario`, which runs `atualizaN10()` before each insert on `dados` |
+| `triggers/trigger_exercises.txt` | the first exercise again, and the second: tables of flights and bookings, a function `transacao()` that takes the seats of a booking, and the start of its trigger |
+| `audit-trigger/trigger_exercises.txt` | a copy of `triggers/trigger_exercises.txt` |
+| `dbms-simulator/dbms.c` | an empty `main`; the simulator is built in a later work |
 
 ## How to run
 
@@ -66,8 +66,8 @@ needs a C compiler. In this folder:
 
 ```sh
 createdb store
-psql -v ON_ERROR_STOP=1 -d store -f schema/scriptCriacao.sql
-mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/sgbd dbms-simulator/sgbd.c && build/sgbd
+psql -v ON_ERROR_STOP=1 -d store -f schema/create_schema.sql
+mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/dbms dbms-simulator/dbms.c && build/dbms
 PGHOST=localhost PGUSER=<user> PGPASSWORD=<password> PGDATABASE=postgres sh tests/run-tests.sh
 ```
 
@@ -90,11 +90,11 @@ difference from the expected output.
 ## Limitations
 
 - The functions in `dados` use a table named `dados` that is not in the repository. The test creates the
-  smallest one they work on, with an `id` and a `salary`, in [tests/dados-table.sql](tests/dados-table.sql).
+  smallest one they work on, with an `id` and a `salary`, in [tests/data_table.sql](tests/data_table.sql).
 - The audit trigger writes the name of the employee in the column `usuario`, not the database user.
 - `CREATE DATABASE iMarket2017` creates the database, but `psql` stays connected to the current one, so the
   tables are created there.
-- The second exercise of `triggers/Triggers.txt` does not load: the notes use `//` comments, the trigger is
+- The second exercise of `triggers/trigger_exercises.txt` does not load: the notes use `//` comments, the trigger is
   not finished, and `transacao()` checks the seats of whichever flight the table returns first, not of the
   flight of the booking.
-- `sgbd.c` does nothing yet.
+- `dbms.c` does nothing yet.

@@ -1,6 +1,6 @@
 # The SQL scripts load into new databases of the postgres service; the simulator stub builds with GCC.
 toolchain = "c-cpp"
 services = ["postgres"]
-build = "mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/sgbd dbms-simulator/sgbd.c"
+build = "mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/dbms dbms-simulator/dbms.c"
 test = "sh tests/run-tests.sh"
 clean = "rm -rf build"

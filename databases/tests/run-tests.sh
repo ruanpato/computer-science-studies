@@ -45,19 +45,19 @@ check() { : > "$out"; case_run "$@" || failed=$((failed + 1)); }
 
 # The second exercise is only in the notes, whose comments start with //: load it from its heading on, without
 # those lines.
-sed -n '/^\/\/Atividade 2/,$p' triggers/Triggers.txt | grep -v '^//' > "$out.flights.sql"
+sed -n '/^\/\/Atividade 2/,$p' triggers/trigger_exercises.txt | grep -v '^//' > "$out.flights.sql"
 
-check schema schema/scriptCriacao.sql tests/exercise-schema.sql
-check auditoria triggers/functions/atividade1/empregado.sql triggers/functions/atividade1/triggerFunc.sql \
-    tests/exercise-auditoria.sql
-check dados tests/dados-table.sql triggers/functions/dados/atualizaN.sql \
-    triggers/functions/dados/atualizasalario.plpgsql triggers/functions/dados/functionTrigger.sql \
-    triggers/functions/dados/triggerFunc.sql tests/exercise-dados.sql
-check flights "$out.flights.sql" tests/exercise-flights.sql
+check schema schema/create_schema.sql tests/exercise_schema.sql
+check audit triggers/functions/audit-trigger/employee.sql triggers/functions/audit-trigger/trigger_func.sql \
+    tests/exercise_audit.sql
+check data tests/data_table.sql triggers/functions/salary-raise/update_n.sql \
+    triggers/functions/salary-raise/update_salary.sql triggers/functions/salary-raise/function_trigger.sql \
+    triggers/functions/salary-raise/trigger_func.sql tests/exercise_data.sql
+check flights "$out.flights.sql" tests/exercise_flights.sql
 
 echo "-- the simulator"
-if [ -x build/sgbd ] && build/sgbd; then echo "ok      build/sgbd ran and exited with 0"
-else echo "FAILED  build/sgbd"; failed=$((failed + 1)); fi
+if [ -x build/dbms ] && build/dbms; then echo "ok      build/dbms ran and exited with 0"
+else echo "FAILED  build/dbms"; failed=$((failed + 1)); fi
 
 [ "$failed" -eq 0 ] || { echo "$failed failed."; exit 1; }
 echo "every script loaded on an empty database"

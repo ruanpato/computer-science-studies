@@ -17,23 +17,23 @@ colunas estão em português.
 | Pasta | Assunto | Arquivos |
 |---|---|---|
 | [schema](schema/) | DDL: tabelas, chaves primárias e chaves estrangeiras | 1 script |
-| [triggers/functions/atividade1](triggers/functions/atividade1/) | uma trigger de auditoria em PL/pgSQL | 2 scripts, 1 arquivo de texto |
-| [triggers/functions/dados](triggers/functions/dados/) | funções em PL/pgSQL e uma trigger que altera a linha nova | 4 scripts |
+| [triggers/functions/audit-trigger](triggers/functions/audit-trigger/) | uma trigger de auditoria em PL/pgSQL | 2 scripts, 1 arquivo de texto |
+| [triggers/functions/salary-raise](triggers/functions/salary-raise/) | funções em PL/pgSQL e uma trigger que altera a linha nova | 4 scripts |
 | [triggers](triggers/) | anotações com os dois exercícios de triggers | 1 arquivo de texto |
 | [dbms-simulator](dbms-simulator/) | o começo de um simulador de SGBD | 1 arquivo em C |
 
 | Arquivo | O que faz |
 |---|---|
-| `schema/scriptCriacao.sql` | cria o banco `iMarket2017` e as tabelas `cliente`, `produto`, `endereco` e `pedido`; cada pedido aponta para um cliente, um produto e um endereço |
-| `atividade1/empregado.sql` | cria a tabela `empregado` com oito empregados de exemplo, e a tabela `auditoria` |
-| `atividade1/triggerFunc.sql` | cria a `auditoriaTrig()` e uma trigger que, antes de cada inserção, alteração ou remoção em `empregado`, grava uma linha em `auditoria` com o evento (1, 2 ou 3) e a data |
-| `dados/atualizaN.sql` | `atualizaN(id, percentual)` aumenta o salário de uma linha de `dados` por um percentual |
-| `dados/atualizasalario.plpgsql` | `atualiza10()` aumenta todos os salários de `dados` em 10% |
-| `dados/functionTrigger.sql` | `atualizaN10()`, uma função de trigger que soma 10% ao salário da linha nova |
-| `dados/triggerFunc.sql` | a trigger `impostoSalario`, que roda a `atualizaN10()` antes de cada inserção em `dados` |
-| `triggers/Triggers.txt` | o primeiro exercício de novo, e o segundo: tabelas de voos e de reservas, uma função `transacao()` que desconta os assentos de uma reserva, e o começo da sua trigger |
-| `atividade1/atividades.txt` | uma cópia de `triggers/Triggers.txt` |
-| `dbms-simulator/sgbd.c` | um `main` vazio; o simulador é feito num trabalho posterior |
+| `schema/create_schema.sql` | cria o banco `iMarket2017` e as tabelas `cliente`, `produto`, `endereco` e `pedido`; cada pedido aponta para um cliente, um produto e um endereço |
+| `audit-trigger/employee.sql` | cria a tabela `empregado` com oito empregados de exemplo, e a tabela `auditoria` |
+| `audit-trigger/trigger_func.sql` | cria a `auditoriaTrig()` e uma trigger que, antes de cada inserção, alteração ou remoção em `empregado`, grava uma linha em `auditoria` com o evento (1, 2 ou 3) e a data |
+| `salary-raise/update_n.sql` | `atualizaN(id, percentual)` aumenta o salário de uma linha de `dados` por um percentual |
+| `salary-raise/update_salary.sql` | `atualiza10()` aumenta todos os salários de `dados` em 10% |
+| `salary-raise/function_trigger.sql` | `atualizaN10()`, uma função de trigger que soma 10% ao salário da linha nova |
+| `salary-raise/trigger_func.sql` | a trigger `impostoSalario`, que roda a `atualizaN10()` antes de cada inserção em `dados` |
+| `triggers/trigger_exercises.txt` | o primeiro exercício de novo, e o segundo: tabelas de voos e de reservas, uma função `transacao()` que desconta os assentos de uma reserva, e o começo da sua trigger |
+| `audit-trigger/trigger_exercises.txt` | uma cópia de `triggers/trigger_exercises.txt` |
+| `dbms-simulator/dbms.c` | um `main` vazio; o simulador é feito num trabalho posterior |
 
 ## Como rodar
 
@@ -66,8 +66,8 @@ simulador precisa de um compilador de C. Nesta pasta:
 
 ```sh
 createdb store
-psql -v ON_ERROR_STOP=1 -d store -f schema/scriptCriacao.sql
-mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/sgbd dbms-simulator/sgbd.c && build/sgbd
+psql -v ON_ERROR_STOP=1 -d store -f schema/create_schema.sql
+mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/dbms dbms-simulator/dbms.c && build/dbms
 PGHOST=localhost PGUSER=<usuário> PGPASSWORD=<senha> PGDATABASE=postgres sh tests/run-tests.sh
 ```
 
@@ -90,11 +90,11 @@ diferença em relação à saída esperada.
 ## Limitações
 
 - As funções em `dados` usam uma tabela chamada `dados` que não está no repositório. O teste cria a menor
-  tabela com que elas funcionam, com um `id` e um `salary`, em [tests/dados-table.sql](tests/dados-table.sql).
+  tabela com que elas funcionam, com um `id` e um `salary`, em [tests/data_table.sql](tests/data_table.sql).
 - A trigger de auditoria grava o nome do empregado na coluna `usuario`, e não o usuário do banco.
 - O `CREATE DATABASE iMarket2017` cria o banco, mas o `psql` continua conectado ao banco atual, então as
   tabelas são criadas nele.
-- O segundo exercício de `triggers/Triggers.txt` não carrega: as anotações usam comentários `//`, a trigger
+- O segundo exercício de `triggers/trigger_exercises.txt` não carrega: as anotações usam comentários `//`, a trigger
   não está terminada e a `transacao()` confere os assentos do primeiro voo que a tabela devolver, e não do
   voo da reserva.
-- O `sgbd.c` ainda não faz nada.
+- O `dbms.c` ainda não faz nada.

@@ -46,8 +46,8 @@ class Publication {
         this.annualFee = annualFee;
     }
 
-    public void setPublisherCode(double annualFee) {
-        this.annualFee = annualFee;
+    public void setPublisherCode(int publisherCode) {
+        this.publisherCode = publisherCode;
     }
 
     public String getName() {

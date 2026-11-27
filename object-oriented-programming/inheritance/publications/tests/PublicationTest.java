@@ -6,6 +6,13 @@ class PublicationTest {
     private static final double CENTS = 0.005;
 
     @Test
+    void aPublicationKeepsTheCodeOfItsPublisher() {
+        Publication publication = new Publication("Analitica do zentido", 15.32, 2);
+
+        assertEquals(2, publication.getPublisherCode());
+    }
+
+    @Test
     void theAnnualFeeOfAMonthlyPublicationIsTwelveIssues() {
         Publication publication = new Publication("Analitica do zentido", 15.32, 2);
 

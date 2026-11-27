@@ -1,0 +1,12 @@
+Digite o número da conta
+Digite seu nome
+Digite seu saldo
+Número da conta: 42
+Nome: Ada Crosby
+Saldo: R$ 100.00
+Para realizar uma operação digite o seu número respectivo:
+1 - Saque
+2 - Depósito
+6 - Sair
+Digite um valor para saque
+[exit status 1]

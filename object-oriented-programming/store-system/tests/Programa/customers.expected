@@ -1,0 +1,166 @@
+
+
+|   Menu principal|
+|   1) Menu de bebidas.|
+|   2) Menu de clientes.|
+|   3) Menu de funcionários.|
+|   0) Sair|
+
+
+
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Dados do cliente 1|
+|   Nome: Coltrane|
+|   CPF: 000.000.000-00|
+|   Fiado: Sim|
+|   Telefone: +1-001-709-1967|
+
+
+|   Dados do cliente 2|
+|   Nome: Charlie Sheen|
+|   CPF: 123-456-789-10|
+|   Fiado: Não|
+|   Telefone: +1-911-910-9798|
+
+
+|   Dados do cliente 3|
+|   Nome: Palindrumus sumurdnilaP|
+|   CPF: 0123-456-654-3210|
+|   Fiado: Sim|
+|   Telefone: +1221-5555-1221|
+
+
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Digite os dados novo cliente:|
+|   Nome: |
+|   CPF: |
+|   Telefone: |
+|   Pode vender fiado para o cliente(1 para sim ou qualquer outro número para não):
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Dados do cliente 1|
+|   Nome: Coltrane|
+|   CPF: 000.000.000-00|
+|   Fiado: Sim|
+|   Telefone: +1-555-012-3456|
+
+
+|   Dados do cliente 2|
+|   Nome: Charlie Sheen|
+|   CPF: 123-456-789-10|
+|   Fiado: Não|
+|   Telefone: +1-911-910-9798|
+
+
+|   Dados do cliente 3|
+|   Nome: Palindrumus sumurdnilaP|
+|   CPF: 0123-456-654-3210|
+|   Fiado: Sim|
+|   Telefone: +1221-5555-1221|
+
+
+|   Dados do cliente 4|
+|   Nome: Maria|
+|   CPF: 111.111.111-11|
+|   Fiado: Sim|
+|   Telefone: +1-555-012-3456|
+
+
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Digite o nome do cliente para alterar a sua confiabilidade nele: |
+
+
+
+|   Dados do cliente |
+|   Nome: Charlie Sheen|
+|   CPF: 123-456-789-10|
+|   Fiado: Não|
+|   Telefone: +1-911-910-9798|
+
+
+
+|   Agora o cliente pode comprar fiado.
+
+
+|   Dados do cliente |
+|   Nome: Charlie Sheen|
+|   CPF: 123-456-789-10|
+|   Fiado: Sim|
+|   Telefone: +1-911-910-9798|
+
+
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Digite o nome do cliente para alterar a sua confiabilidade nele: |
+
+
+|   Cliente não encontrado(a).|
+
+
+|   Menu de clientes|
+|   1) Cadastrar um cliente.|
+|   2) Ver todos clientes.|
+|   3) Alterar a confiabilidade de um cliente
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Menu principal|
+|   1) Menu de bebidas.|
+|   2) Menu de clientes.|
+|   3) Menu de funcionários.|
+|   0) Sair|
+
+
+
+
+|   Saindo...|
+
+

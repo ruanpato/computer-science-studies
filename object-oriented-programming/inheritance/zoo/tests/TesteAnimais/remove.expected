@@ -1,0 +1,200 @@
+
+
+|   MENU DE OPÇÕES|
+|   (1) Adicionar animal ao zoológico.|
+|   (2) Remover um animal do Zoo.|
+|   (3) Exibir todos animais cadastrados.|
+|   (4) Exibir todos mamiferos cadastrados.|
+|   (5) Exibir todos peixes cadastrados.|
+|   (6) Exibir todos os seres cadastrados no Zooloógico.|
+|   (0) Sair.
+->
+
+|   MENO DE CADASTRO|
+|   (1) Cadastrar um Animal.|
+|   (2) Cadastrar um mamífero.|
+|   (3) Cadastrar um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+|   Nome:
+->|   Cor:
+->|   Ambiente:
+->|   Comprimento:
+->|   Velocidade:
+->|   Patas:
+->
+
+|   MENO DE CADASTRO|
+|   (1) Cadastrar um Animal.|
+|   (2) Cadastrar um mamífero.|
+|   (3) Cadastrar um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   MENU DE OPÇÕES|
+|   (1) Adicionar animal ao zoológico.|
+|   (2) Remover um animal do Zoo.|
+|   (3) Exibir todos animais cadastrados.|
+|   (4) Exibir todos mamiferos cadastrados.|
+|   (5) Exibir todos peixes cadastrados.|
+|   (6) Exibir todos os seres cadastrados no Zooloógico.|
+|   (0) Sair.
+->
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   Digite o nome do animal que deseja remover do Zoo.|
+->
+
+
+
+Animal: Gato
+Comprimento: 40 cm
+Patas: 4
+Cor: Preto
+Ambiente: Casa
+Velocidade: 3.5 m/s
+|   Removido com sucesso!|
+
+
+
+
+|   Animal não encontrado!|
+
+
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   Digite o nome do animal que deseja remover do Zoo.|
+->
+
+
+|   Animal não encontrado!|
+
+
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   Digite o nome do mamífero que deseja remover do Zoo.|
+->
+
+
+
+Animal: Urso-do-canadá
+Comprimento: 180 cm
+Patas: 4
+Cor: Vermelho
+Ambiente: Terra
+Velocidade: 0.5 m/s
+Alimento: Terra
+|   Removido com sucesso!|
+
+
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   Digite o nome do mamífero que deseja remover do Zoo.|
+->
+
+
+
+Animal: Tubarão
+Comprimento: 300 cm
+Patas: 0
+Cor: Cinzenta
+Ambiente: Mar
+Velocidade: 1.5 m/s
+|   Removido com sucesso!|
+
+
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+
+|   Opção inválida.|
+
+
+
+|   MENO DE CADASTRO|
+|   (1) Remover um Animal.|
+|   (2) Remover um mamífero.|
+|   (3) Remover um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->
+
+|   MENU DE OPÇÕES|
+|   (1) Adicionar animal ao zoológico.|
+|   (2) Remover um animal do Zoo.|
+|   (3) Exibir todos animais cadastrados.|
+|   (4) Exibir todos mamiferos cadastrados.|
+|   (5) Exibir todos peixes cadastrados.|
+|   (6) Exibir todos os seres cadastrados no Zooloógico.|
+|   (0) Sair.
+->
+
+|   Zoo: 
+------------------------------
+Animal: Camelo
+Comprimento: 150 cm
+Patas: 4
+Cor: Amarelo
+Ambiente: Terra
+Velocidade: 2.5 m/s
+------------------------------
+
+|   Não há mamíferos cadastrados.|
+------------------------------
+
+
+|   Não há mamíferos cadastrados.|
+------------------------------
+
+
+
+|   MENU DE OPÇÕES|
+|   (1) Adicionar animal ao zoológico.|
+|   (2) Remover um animal do Zoo.|
+|   (3) Exibir todos animais cadastrados.|
+|   (4) Exibir todos mamiferos cadastrados.|
+|   (5) Exibir todos peixes cadastrados.|
+|   (6) Exibir todos os seres cadastrados no Zooloógico.|
+|   (0) Sair.
+->
+
+
+|   Saindo...|
+
+

@@ -5,7 +5,9 @@
 set -u
 cd "$(dirname "$0")"
 failed="" unexpected=0
-for dir in $(find . -name '*.java' -not -path './build/*' -exec dirname {} \; | sed 's#^\./##' | LC_ALL=C sort -u); do
+dirs=$(find . -name '*.java' -not -path './build/*' -not -path '*/tests/*' -not -path './test-support/*' \
+    -exec dirname {} \; | sed 's#^\./##' | LC_ALL=C sort -u)
+for dir in $dirs; do
     if javac -encoding UTF-8 -d "build/$dir" "$dir"/*.java > "build-$$.log" 2>&1; then
         status=builds
     else

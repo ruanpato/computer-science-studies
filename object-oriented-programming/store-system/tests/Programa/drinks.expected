@@ -1,0 +1,286 @@
+
+
+|   Menu principal|
+|   1) Menu de bebidas.|
+|   2) Menu de clientes.|
+|   3) Menu de funcionários.|
+|   0) Sair|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Dados da bebida 1|
+|   Nome: Whisky|
+|   Teor alcoólico: 48.8%|
+|   Quantidade: 900.0ml|
+|   Preço: 300.5|
+|   Quantidade em estoque: 15|
+
+
+|   Dados da bebida 2|
+|   Nome: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Teor alcoólico: 11,5%|
+|   Quantidade: 750.0ml|
+|   Preço: 21.99|
+|   Quantidade em estoque: 41|
+
+
+|   Dados da bebida 3|
+|   Nome: Corote|
+|   Teor alcoólico: 100%|
+|   Quantidade: 500.0ml|
+|   Preço: 1.5|
+|   Quantidade em estoque: 150|
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Digite o nome da bebida que deseja ver os dados: |
+
+|   Dados da bebida |
+|   Nome: Corote|
+|   Teor alcoólico: 100%|
+|   Quantidade: 500.0ml|
+|   Preço: 1.5|
+|   Quantidade em estoque: 150|
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Digite o nome da bebida que deseja ver os dados: |
+|   Bebida não encontrada.|
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Digite o nome da bebida: |
+
+
+
+|   Bebida não encontrada.|
+
+
+
+
+|   Bebida não encontrada.|
+
+
+
+
+|   Bebida encontrada, quantidade em estoque: 150|
+Qual a quantidade solicitada: 
+
+|   Valor total: 15|
+|   Venda efetuada.|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Digite o nome da bebida: |
+
+
+
+|   Bebida encontrada, quantidade em estoque: 15|
+Qual a quantidade solicitada: 
+
+|   Quantidade em estoque inferior a solicitada.|
+|   Quantidade em estoque: 15|
+|   Quantidade solicitada: 100|
+|   Venda não efetuada.|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Digite o nome da bebida: |
+
+
+
+|   Bebida não encontrada.|
+
+
+
+
+|   Bebida não encontrada.|
+
+
+
+
+|   Bebida encontrada, quantidade em estoque: 140|
+Qual a quantidade solicitada: 
+
+|   Estoque atualizado com sucesso|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Digite os dados da bebida:|
+|   Nome: |
+|   Teor alcoólico: |
+|   Quantidade (Em ml): |
+|   Quantidade em estoque: |
+|   Preço: $|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+|   Dados da bebida 1|
+|   Nome: Whisky|
+|   Teor alcoólico: 48.8%|
+|   Quantidade: 900.0ml|
+|   Preço: 300.5|
+|   Quantidade em estoque: 15|
+
+
+|   Dados da bebida 2|
+|   Nome: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Teor alcoólico: 11,5%|
+|   Quantidade: 750.0ml|
+|   Preço: 21.99|
+|   Quantidade em estoque: 41|
+
+
+|   Dados da bebida 3|
+|   Nome: Corote|
+|   Teor alcoólico: 100%|
+|   Quantidade: 500.0ml|
+|   Preço: 1.5|
+|   Quantidade em estoque: 145|
+
+
+|   Dados da bebida 4|
+|   Nome: Cachaça|
+|   Teor alcoólico: 40%|
+|   Quantidade: 1000.0ml|
+|   Preço: 12.5|
+|   Quantidade em estoque: 7|
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Opção inválida|
+
+
+
+
+|   Menu de bebidas|
+|   1) Cadastrar uma nova bebida.|
+|   2) Vender uma bebida.|
+|   3) Repor estoque de uma bebida.|
+|   4) Ver os dados de todas bebidas cadastradas.|
+|   5) Ver os dados de uma bebida especifica.|
+|   0) Voltar ao menu principal.|
+|   1938) Encerrar Programa|
+
+
+
+
+|   Menu principal|
+|   1) Menu de bebidas.|
+|   2) Menu de clientes.|
+|   3) Menu de funcionários.|
+|   0) Sair|
+
+
+
+
+|   Saindo...|
+
+

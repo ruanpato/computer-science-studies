@@ -37,8 +37,9 @@ GCC da imagem `c-cpp`.
 ## Como rodar
 
 A pasta inteira é um trabalho só. `build.sh` compila cada pasta com `javac` em `build/<pasta>` e confere que
-as pastas que não compilam são exatamente as de `known-build-failures.txt`. `run-each.sh` roda cada ponto de
-entrada uma vez, com uma entrada pequena que chega à saída, e confere que ele termina.
+as pastas que não compilam são exatamente as de `known-build-failures.txt`. `run-tests.sh` roda cada
+programa com as entradas da pasta `tests` ao lado dele e compara o que ele imprime com a saída
+gravada.
 
 Em container, na raiz do repositório:
 
@@ -50,9 +51,9 @@ Nativo, nesta pasta, com um JDK instalado:
 
 | Sistema | Requisitos | Compilar e rodar |
 |---|---|---|
-| Linux | um JDK, por exemplo `openjdk-25-jdk` ou Temurin | `sh build.sh && sh run-each.sh` |
-| macOS | um JDK, por exemplo Temurin | `sh build.sh && sh run-each.sh` |
-| Windows | WSL com um JDK, ou Git Bash com um JDK no `PATH` | `sh build.sh && sh run-each.sh` |
+| Linux | um JDK, por exemplo `openjdk-25-jdk` ou Temurin | `sh build.sh && sh run-tests.sh` |
+| macOS | um JDK, por exemplo Temurin | `sh build.sh && sh run-tests.sh` |
+| Windows | WSL com um JDK, ou Git Bash com um JDK no `PATH` | `sh build.sh && sh run-tests.sh` |
 
 Um programa à mão: `javac -d build/store-system store-system/*.java && java -cp build/store-system Programa`.
 
@@ -69,5 +70,4 @@ Três pastas não compilam como foram escritas, e estão em `known-build-failure
 Também:
 
 - `exercises/bank-account`: sacar encerra o programa com uma exceção, porque a mensagem usa o formato `%2.f`.
-- `run-each.sh` confere que cada programa termina, não o que ele imprime.
 - `inheritance/payroll` mistura vários exercícios numa pasta só.

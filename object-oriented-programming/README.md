@@ -37,8 +37,9 @@ GCC in the `c-cpp` image.
 ## How to run
 
 The whole folder is one work. `build.sh` compiles each folder with `javac` into `build/<folder>`, and checks
-that the folders that do not build are exactly the ones in `known-build-failures.txt`. `run-each.sh` runs
-each entry point once, with a small input that reaches its exit, and checks that it finishes.
+that the folders that do not build are exactly the ones in `known-build-failures.txt`. `run-tests.sh` runs
+each program on the inputs in the `tests` folder next to it and compares what it prints with the recorded
+output.
 
 In a container, from the root of the repository:
 
@@ -50,9 +51,9 @@ Natively, in this folder, with a JDK installed:
 
 | System | Requirements | Build and run |
 |---|---|---|
-| Linux | a JDK, for example `openjdk-25-jdk` or Temurin | `sh build.sh && sh run-each.sh` |
-| macOS | a JDK, for example Temurin | `sh build.sh && sh run-each.sh` |
-| Windows | WSL with a JDK, or Git Bash with a JDK on the `PATH` | `sh build.sh && sh run-each.sh` |
+| Linux | a JDK, for example `openjdk-25-jdk` or Temurin | `sh build.sh && sh run-tests.sh` |
+| macOS | a JDK, for example Temurin | `sh build.sh && sh run-tests.sh` |
+| Windows | WSL with a JDK, or Git Bash with a JDK on the `PATH` | `sh build.sh && sh run-tests.sh` |
 
 One program by hand: `javac -d build/store-system store-system/*.java && java -cp build/store-system Programa`.
 
@@ -70,5 +71,4 @@ Also:
 
 - `exercises/bank-account`: taking money out stops the program with an exception, because the message uses
   the format `%2.f`.
-- `run-each.sh` checks that each program finishes, not what it prints.
 - `inheritance/payroll` mixes several exercises in one folder.

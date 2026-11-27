@@ -1,0 +1,25 @@
+Zoo:
+------------------------------------------
+Animal: Camelo
+Comprimento: 150 cm
+Patas: 4
+Cor: Amarelo
+Ambiente: Terra
+Velocidade: 2.0 m/s
+------------------------------------------
+Animal: Tubarão
+Comprimento: 300 cm
+Patas: 4
+Cor: cinzenta
+Ambiente: mar
+Velocidade1.5 m/s
+CaracterísticaBarbatanas e cauda.
+------------------------------------------
+Animal: Urso-do-canadá
+Comprimento: 180 cm
+Patas: 4
+Cor: Vermelho
+Ambiente: Terra
+Velocidade: 5.0 m/s
+Alimento: Mel
+------------------------------------------

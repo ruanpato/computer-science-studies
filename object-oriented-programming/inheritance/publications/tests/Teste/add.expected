@@ -1,0 +1,199 @@
+|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   Cadastrar Publicação|
+|   Digite o nome. |
+->|   Digite o preço do exemplar. |
+->|   Digite o código da editora. |
+->
+
+|   Editora não cadastrada!|
+|  Caso deseje cancelar o cadastro digite -1|
+|   Digite o código da editora. |
+->|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   Cadastrar Publicação|
+|   Digite o nome. |
+->|   Digite o preço do exemplar. |
+->|   Digite o código da editora. |
+->|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   Cadastrar Publicação|
+|   Digite o nome. |
+->|   Digite o preço do exemplar. |
+->|   Digite o código da editora. |
+->|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+
+|   Digite o código da editora.|
+->|   Digite o nome da editora.|
+-> |   Digite o CNPJ da editora.|
+-> |MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+
+|   Digite o código da editora.|
+->
+
+
+|   Código inválido! Código -1 reservado pelo sistema.
+
+
+
+|   Digite o código da editora.|
+->|   Digite o nome da editora.|
+-> |   Digite o CNPJ da editora.|
+-> |MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+
+|   Digite o código da editora.|
+->|   Digite o nome da editora.|
+-> |   Digite o CNPJ da editora.|
+-> 
+
+
+|   Código inválido!|
+
+|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   EDITORAS: |
+------------------------------
+|   Código: 1|
+|   Nome: Borzz|
+|   CNPJ: 11.111.111/1111-11|
+------------------------------
+|   Código: 2|
+|   Nome: Brazziliense|
+|   CNPJ: 22.222.222/2222-22|
+------------------------------
+|   Código: 3|
+|   Nome: Editora Três|
+|   CNPJ: não informado|
+------------------------------
+|   Código: 4|
+|   Nome: Outra|
+|   CNPJ: 44|
+------------------------------
+|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   Publicacoes: 
+------------------------------
+PUBLICAÇÕES MENSAIS: 
+|   Código da editora: 0|
+|   Nome: Analitica do zentido|
+|   Preço do exemplar: R$ 15.32|
+|   Valor anuidade: R$ 183.84|
+------------------------------
+|   Código da editora: 0|
+|   Nome: Automóvéu|
+|   Preço do exemplar: R$ 2.32|
+|   Valor anuidade: R$ 27.84|
+------------------------------
+|   Código da editora: 0|
+|   Nome: |
+|   Preço do exemplar: R$ 10|
+|   Valor anuidade: R$ 120|
+------------------------------
+PUBLICAÇÕES SEMANAIS: 
+|   Código da editora: 0|
+|   Nome: What é MarkZismu|
+|   Preço do exemplar: R$ 0|
+|   Valor anuidade (com as entregas): R$ 0|
+|   Valor das entregas: R$ 0|
+------------------------------
+|   Código da editora: 0|
+|   Nome: Engenharia da Engenharia|
+|   Preço do exemplar: R$ 1000.32|
+|   Valor anuidade (com as entregas): R$ 54617.47|
+|   Valor das entregas: R$ 50.02|
+------------------------------
+|   Código da editora: 0|
+|   Nome: |
+|   Preço do exemplar: R$ 2|
+|   Valor anuidade (com as entregas): R$ 109.2|
+|   Valor das entregas: R$ 0.1|
+------------------------------
+|MENU DE OPÇÕES|
+|   (1) Cadastrar uma publicação mensal.|
+|   (2) Cadastrar uma publicação semanal.|
+|   (3) Cadastrar uma editora.|
+|   (4) Mostrar todas publicações mensais.|
+|   (5) Mostrar todas publicações semanais.|
+|   (6) Mostrar todas publicações.|
+|   (7) Mostrar todas editoras.|
+|   (0) Encerrar.|
+
+
+|   Encerrado programa...|
+
+

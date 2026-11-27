@@ -1,0 +1,19 @@
+
+
+|   MENU DE OPÇÕES|
+|   (1) Adicionar animal ao zoológico.|
+|   (2) Remover um animal do Zoo.|
+|   (3) Exibir todos animais cadastrados.|
+|   (4) Exibir todos mamiferos cadastrados.|
+|   (5) Exibir todos peixes cadastrados.|
+|   (6) Exibir todos os seres cadastrados no Zooloógico.|
+|   (0) Sair.
+->
+
+|   MENO DE CADASTRO|
+|   (1) Cadastrar um Animal.|
+|   (2) Cadastrar um mamífero.|
+|   (3) Cadastrar um peixe.|
+|   (0) Voltar ao menu anterior|
+|   (1945) Encerrar programa.
+->

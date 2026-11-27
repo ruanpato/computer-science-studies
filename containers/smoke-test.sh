@@ -107,6 +107,8 @@ cd /tmp
 javac -Werror -d classes -cp "$JUNIT_JAR" /work/containers/java/smoke/Greeting.java /work/containers/java/smoke/GreetingTest.java
 java -cp classes Greeting
 java -jar "$JUNIT_JAR" execute --disable-banner --details=summary --class-path classes --select-class GreetingTest
+google-java-format --version
+google-java-format --aosp --dry-run --set-exit-if-changed /work/containers/java/smoke/Greeting.java /work/containers/java/smoke/GreetingTest.java
 echo "-- coursework: bank account (deposit menu and exit)"
 javac -d bank /work/object-oriented-programming/exercises/bank-account/Account.java /work/object-oriented-programming/exercises/bank-account/Program.java
 printf "42\nAda Crosby\n100\n2\n6\n" | java -cp bank Program

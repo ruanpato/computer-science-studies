@@ -9,7 +9,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 |---|---|---|
 | `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint | [python/Containerfile](python/Containerfile) |
-| `java` | Java, com JUnit | [java/Containerfile](java/Containerfile) |
+| `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória | [riscv/Containerfile](riscv/Containerfile) |
 | `mips` | assembly MIPS, rodado pelo MARS | [mips/Containerfile](mips/Containerfile) |
@@ -58,6 +58,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `python` | ruff | 0.17.6 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
+| `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |
 | `vhdl` | GHDL, back end mcode | 5.0.1 (Debian 5.0.1+dfsg-1+b1) |
 | `riscv` | RARS | 1.6, SHA-256 `780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24` |
 | `riscv`, `mips` | OpenJDK runtime (Temurin) | 25.0.5.1+2 LTS |
@@ -69,8 +70,9 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `node` | Node.js e npm | 26.13.1 e 11.20.0 |
 | `r` | R | 4.6.2 |
 
-Os jars do JUnit, do RARS e do MARS são baixados quando a imagem é construída, e a construção falha se um
-SHA-256 for diferente do de cima. Eles vêm do Maven Central e das versões publicadas no GitHub do
+Os jars do JUnit, do google-java-format, do RARS e do MARS são baixados quando a imagem é construída, e a
+construção falha se um SHA-256 for diferente do de cima. Eles vêm do Maven Central e das versões publicadas
+no GitHub do [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), do
 [RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) e do
 [MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), o repositório de um dos seus autores.
 

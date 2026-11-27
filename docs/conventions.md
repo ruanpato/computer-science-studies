@@ -74,7 +74,7 @@ services = ["postgres"]                  # optional; profiles of compose.yaml
 |---|---|---|---|---|---|
 | C | C11, `-Wall -Wextra -Wpedantic`, no warnings | `clang-format` | Valgrind or AddressSanitizer clean | `snake_case` functions and variables, `UPPER_CASE` macros | expected input and output files, run by `make test` |
 | C++ | C++17, `-Wall -Wextra`, no warnings | `clang-format` | AddressSanitizer clean | `snake_case` functions, `PascalCase` types | expected files or a test binary, run by `make test` |
-| Java | the JDK of the `java` image | `google-java-format` | compiles without warnings | Java conventions, one public class per file | JUnit |
+| Java | the JDK of the `java` image | `google-java-format --aosp` (four spaces, as in `.editorconfig`) | compiles without warnings | Java conventions, one public class per file | JUnit |
 | Python | the Python of the `python` image, type hints | `ruff format` | `ruff check` | PEP 8 | `pytest` |
 | Go | modules | `gofmt` | `go vet` | Go conventions | `go test` |
 | Rust | stable | `rustfmt` | `clippy` without warnings | Rust conventions | `cargo test` |

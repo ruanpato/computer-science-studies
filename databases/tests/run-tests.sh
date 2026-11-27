@@ -1,20 +1,33 @@
 #!/bin/sh
-# Loads each SQL script into a new, empty database of the postgres service, then compares what a few
-# queries print with tests/<case>.expected. Run it from the folder of the work, in the services network.
-# It drops and creates the databases test_<case>, and imarket2017, which the schema creates.
+# Loads the SQL scripts of each case into a new, empty database of the postgres service, then compares what
+# its queries print with tests/<case>.expected. The cases are in tests/cases.sh. Run it in the services
+# network. It drops and creates the databases test_<case>, and imarket2017, which the schema creates.
 #
-#   sh tests/run-tests.sh            # every case
-#   sh tests/run-tests.sh --record   # write the .expected files from the current output
+#   sh tests/run-tests.sh [<work>]            every case, or the cases of one work
+#   sh tests/run-tests.sh --record [<work>]   write the .expected files from the current output
 set -u
+cd "$(dirname "$0")/.."
+. tests/cases.sh
 
 # The local, throwaway credentials of compose.yaml.
 export PGHOST="${PGHOST:-postgres}" PGUSER="${PGUSER:-study}" PGPASSWORD="${PGPASSWORD:-study-local-only}"
 export PGDATABASE="${PGDATABASE:-study}" PGOPTIONS="-c client_min_messages=warning"
-record=no
-[ "${1:-}" != --record ] || record=yes
+record=no works=$SQL_WORKS
+for arg in "$@"; do
+    case $arg in
+    --record) record=yes ;;
+    *)
+        case " $SQL_WORKS " in
+        *" $arg "*) works=$arg ;;
+        *) echo "usage: sh tests/run-tests.sh [--record] [<work>], with <work> one of: $SQL_WORKS" >&2; exit 2 ;;
+        esac
+        ;;
+    esac
+done
 failed=0
 out=$(mktemp)
-trap 'rm -f "$out" "$out.flights.sql"' EXIT
+trap 'rm -f "$out" "$out.exercise_2.sql"' EXIT
+exercise_2 "$out.exercise_2.sql"
 
 sql() { psql -X -q -v ON_ERROR_STOP=1 "$@"; }
 
@@ -41,26 +54,15 @@ case_run() { # name, script files... ; the last one is the exercise that prints
     rm -f "$out.diff"
 }
 
-check() { : > "$out"; case_run "$@" || failed=$((failed + 1)); }
-
-# The second exercise is only in the notes, whose comments start with //: load it from its heading on, without
-# those lines.
-sed -n '/^\/\/Exercise 2/,$p' triggers/trigger_exercises.txt | grep -v '^//' > "$out.flights.sql"
-
-check schema store-schema/create_schema.sql tests/exercise_schema.sql
-check audit triggers/functions/audit-trigger/employee.sql triggers/functions/audit-trigger/trigger_func.sql \
-    tests/exercise_audit.sql
-check data tests/data_table.sql triggers/functions/salary-raise/update_n.sql \
-    triggers/functions/salary-raise/update_salary.sql triggers/functions/salary-raise/function_trigger.sql \
-    triggers/functions/salary-raise/trigger_func.sql tests/exercise_data.sql
-check flights "$out.flights.sql" tests/exercise_flights.sql
-
-echo "-- the simulator"
-if clang-format --dry-run --Werror dbms-simulator/dbms.c 2> /dev/null; then echo "ok      dbms.c follows .clang-format"
-else echo "FAILED  dbms.c does not follow .clang-format; clang-format -i dbms-simulator/dbms.c formats it"
-    failed=$((failed + 1)); fi
-if [ -x build/dbms ] && build/dbms; then echo "ok      build/dbms ran and exited with 0"
-else echo "FAILED  build/dbms"; failed=$((failed + 1)); fi
+for work in $works; do
+    cases "$work" "$out.exercise_2.sql" > "$out.cases"
+    while read -r line; do
+        : > "$out"
+        # shellcheck disable=SC2086 # the line holds the name and the files, split on spaces
+        case_run $line < /dev/null || failed=$((failed + 1))
+    done < "$out.cases"
+    rm -f "$out.cases"
+done
 
 [ "$failed" -eq 0 ] || { echo "$failed failed."; exit 1; }
 echo "every script loaded on an empty database"

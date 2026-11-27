@@ -1,0 +1,259 @@
+# The tags of the technique index. build_index.py reads this file, writes the generated part of
+# README.md and README.pt-BR.md, and checks that every solution file of the folders below is tagged.
+#
+# A file is named "<folder>:<file>", with <folder> one of the keys of [folders]. Each technique lists the
+# files whose code uses it as their main technique. Files that are not solutions are listed under [state]
+# and appear either in a technique, when their code or a comment in them names it, or under the topic of
+# their list.
+
+[folders]
+uri-c = "competitive-programming/uri-online-judge/c"
+uri-cpp = "competitive-programming/uri-online-judge/cpp"
+uri-pascal = "competitive-programming/uri-online-judge/pascal"
+uri-python = "competitive-programming/uri-online-judge/python"
+apt = "algorithms-and-data-structures/advanced-programming-techniques"
+
+[state]
+stub = [
+    "uri-cpp:1022.cpp",
+    "apt:list-01/uri_1107.cpp", "apt:list-01/uri_1266.cpp", "apt:list-01/uri_1467.cpp",
+    "apt:list-01/uri_1578.cpp", "apt:list-01/uri_2066.cpp", "apt:list-01/uva_10284.cpp",
+    "apt:list-01/uva_11221.cpp", "apt:list-01/uva_11498.cpp", "apt:list-01/uva_161.cpp",
+    "apt:list-01/uva_573.cpp",
+    "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1215.cpp", "apt:list-03/uri_1587.cpp",
+    "apt:list-03/uri_1835.cpp", "apt:list-03/uri_2018.cpp",
+    "apt:list-04/uri_1843.cpp", "apt:list-04/uva_10026.cpp", "apt:list-04/uva_183.cpp",
+    "apt:list-10/uri_1323.cpp", "apt:list-10/uri_1475.cpp", "apt:list-10/uri_1580.cpp",
+    "apt:list-10/uri_1687.cpp", "apt:list-10/uri_1839.cpp",
+    "apt:list-11/uri_1356.cpp", "apt:list-11/uri_1904.cpp",
+    "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp",
+    "apt:list-12/uri_1904.cpp",
+]
+does-not-compile = [
+    "apt:lesson-09/uva_109.cpp",
+    "apt:list-07/uva_10147.cpp", "apt:list-07/uva_10369.cpp", "apt:list-07/uva_10600.cpp",
+    "apt:list-07/uva_1174.cpp",
+    "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp",
+    "apt:list-08/uri_1972.cpp",
+    "apt:list-09/uri_1362.cpp", "apt:list-09/uri_1447.cpp", "apt:list-09/uri_1490.cpp",
+    "apt:list-09/uri_2914.cpp", "apt:list-09/uva_11380.cpp",
+    "apt:list-12/uri_1406.cpp", "apt:list-12/uri_1859.cpp",
+]
+
+[[technique]]
+id = "arithmetic"
+en = "Input, output and arithmetic"
+pt = "Entrada, saída e aritmética"
+when_en = """When the answer is a formula of the input: read the values, compute, and print in the exact \
+format the problem asks for, with the number of decimal places it gives. Integer division and the \
+remainder split a quantity into units, as seconds into hours, minutes and seconds."""
+when_pt = """Quando a resposta é uma fórmula da entrada: ler os valores, calcular e imprimir no formato exato \
+que o problema pede, com o número de casas decimais que ele dá. A divisão inteira e o resto separam uma \
+quantidade em unidades, como segundos em horas, minutos e segundos."""
+files = [
+    "uri-c:1930.c",
+    "uri-cpp:1001.cpp", "uri-cpp:1003.cpp", "uri-cpp:1004.cpp", "uri-cpp:1005.cpp", "uri-cpp:1006.cpp",
+    "uri-cpp:1007.cpp", "uri-cpp:1008.cpp", "uri-cpp:1009.cpp", "uri-cpp:1010.cpp", "uri-cpp:1013.cpp",
+    "uri-cpp:1014.cpp", "uri-cpp:1016.cpp", "uri-cpp:1017.cpp", "uri-cpp:1019.cpp", "uri-cpp:1020.cpp",
+    "uri-pascal:1001.pas", "uri-pascal:1003.pas", "uri-pascal:1004.pas", "uri-pascal:1005.pas",
+    "uri-pascal:1006.pas", "uri-pascal:1007.pas", "uri-pascal:1008.pas", "uri-pascal:1009.pas",
+    "uri-pascal:1010.pas", "uri-pascal:1014.pas", "uri-pascal:1016.pas", "uri-pascal:1017.pas",
+    "uri-python:1001.py", "uri-python:1003.py", "uri-python:1004.py", "uri-python:1005.py",
+    "uri-python:1006.py", "uri-python:1007.py", "uri-python:1008.py", "uri-python:1009.py",
+    "uri-python:1010.py", "uri-python:1013.py", "uri-python:1014.py", "uri-python:1016.py",
+    "uri-python:1017.py", "uri-python:1019.py", "uri-python:1020.py", "uri-python:2749.py",
+]
+
+[[technique]]
+id = "ad-hoc"
+en = "Ad hoc: conditions and loops"
+pt = "Ad hoc: condições e laços"
+when_en = """When the problem names its own rule and no known technique fits: translate the rule into \
+conditions and loops, and test it on the limits of the input, such as the first and last values."""
+when_pt = """Quando o problema dá a sua própria regra e nenhuma técnica conhecida se encaixa: traduzir a regra \
+em condições e laços, e testá-la nos limites da entrada, como o primeiro e o último valor."""
+files = [
+    "uri-c:1050DDD.c", "uri-c:1052Month.c", "uri-c:1059.c", "uri-c:1064.c", "uri-c:1065.c", "uri-c:1067.c",
+    "uri-c:1078.c", "uri-c:1145.c", "uri-c:1150.c", "uri-c:2766.c",
+    "uri-python:1035.py", "uri-python:1037.py", "uri-python:1038.py", "uri-python:1040.py",
+    "uri-python:2717.py",
+]
+
+[[technique]]
+id = "mathematics"
+en = "Mathematics: sequences and formulas"
+pt = "Matemática: sequências e fórmulas"
+when_en = """When the answer is a sum, a sequence or the root of an equation: write the closed formula or the \
+recurrence, and mind the cases it does not cover, such as a negative discriminant or a division by zero."""
+when_pt = """Quando a resposta é uma soma, uma sequência ou a raiz de uma equação: escrever a fórmula fechada ou \
+a recorrência, e cuidar dos casos que ela não cobre, como um discriminante negativo ou uma divisão por zero."""
+files = [
+    "uri-c:1115.c", "uri-c:1151.c", "uri-c:1153.c",
+    "uri-cpp:1022.cpp",
+    "uri-python:1036.py",
+]
+
+[[technique]]
+id = "number-theory"
+en = "Number theory"
+pt = "Teoria dos números"
+when_en = """When the problem is about divisibility, primes or fractions: the sieve of Eratosthenes finds every \
+prime up to a limit in O(n log log n), Euclid's algorithm gives the greatest common divisor in O(log n), \
+and the digits of a number tell whether 3 divides it."""
+when_pt = """Quando o problema trata de divisibilidade, primos ou frações: o crivo de Eratóstenes encontra \
+todos os primos até um limite em O(n log log n), o algoritmo de Euclides dá o máximo divisor comum em \
+O(log n), e os dígitos de um número dizem se 3 o divide."""
+files = [
+    "uri-c:1165.c", "uri-c:1987.c",
+    "apt:list-11/uri_1602_bitset.cpp", "apt:list-11/uri_1602_bool_array.cpp", "apt:list-11/uri_1634.cpp",
+]
+
+[[technique]]
+id = "geometry"
+en = "Geometry"
+pt = "Geometria"
+when_en = """When the input is made of points, lengths or positions on a board: areas, volumes and distances \
+come from formulas, the signs of the coordinates give the quadrant of a point, and a convex hull is the \
+smallest convex polygon around a set of points."""
+when_pt = """Quando a entrada é feita de pontos, medidas ou posições num tabuleiro: áreas, volumes e distâncias \
+vêm de fórmulas, os sinais das coordenadas dão o quadrante de um ponto, e a envoltória convexa é o menor \
+polígono convexo em volta de um conjunto de pontos."""
+files = [
+    "uri-c:2808.c",
+    "uri-cpp:1002.cpp", "uri-cpp:1011.cpp", "uri-cpp:1012.cpp", "uri-cpp:1015.cpp",
+    "uri-pascal:1002.pas", "uri-pascal:1011.pas", "uri-pascal:1012.pas", "uri-pascal:1015.pas",
+    "uri-pascal:2808.pas",
+    "uri-python:1002.py", "uri-python:1011.py", "uri-python:1012.py", "uri-python:1015.py",
+    "uri-python:1041.py",
+    "apt:lesson-09/uva_109.cpp",
+]
+
+[[technique]]
+id = "strings"
+en = "Strings"
+pt = "Cadeias de caracteres"
+when_en = """When the input is text: walk the characters once with an index, keep the state the rule needs \
+(inside a word, inside a tag, the next case to use), and read whole lines when spaces matter."""
+when_pt = """Quando a entrada é texto: percorrer os caracteres uma vez com um índice, guardar o estado que a regra \
+pede (dentro de uma palavra, dentro de uma marcação, a próxima caixa a usar) e ler linhas inteiras quando os \
+espaços importam."""
+files = [
+    "uri-c:1024.c", "uri-c:1234.c", "uri-c:1235.c", "uri-c:1238.c", "uri-c:1239.c", "uri-c:1241.c",
+    "uri-c:1272.c", "uri-c:2242.c",
+    "uri-python:2765.py",
+]
+
+[[technique]]
+id = "simulation"
+en = "Simulation"
+pt = "Simulação"
+when_en = """When the problem describes a process step by step and the steps are few enough: keep its state in \
+variables and apply each step as written, as a robot that turns left or right."""
+when_pt = """Quando o problema descreve um processo passo a passo e os passos são poucos: guardar o estado dele em \
+variáveis e aplicar cada passo como está escrito, como um robô que vira à esquerda ou à direita."""
+files = [
+    "uri-c:1437.c",
+]
+
+[[technique]]
+id = "greedy"
+en = "Greedy algorithms"
+pt = "Algoritmos gulosos"
+when_en = """When taking the best choice at each step leads to the best answer overall, which has to be shown \
+for each problem: the largest banknote first, or the shortest waiting job first, kept in a priority queue \
+so that each choice costs O(log n)."""
+when_pt = """Quando escolher o melhor a cada passo leva à melhor resposta no todo, o que precisa ser mostrado em \
+cada problema: a cédula de maior valor primeiro, ou o trabalho mais curto da fila primeiro, guardado numa fila de \
+prioridade para que cada escolha custe O(log n)."""
+files = [
+    "uri-cpp:1018.cpp", "uri-cpp:1021.cpp",
+    "uri-python:1018.py", "uri-python:1021.py",
+    "apt:lesson-01/uri_1633.cpp", "apt:lesson-01/uri_1633_stdio.cpp", "apt:list-02/uri_1851.cpp",
+]
+
+[[technique]]
+id = "sorting"
+en = "Sorting and selection"
+pt = "Ordenação e seleção"
+when_en = """When the answer is the input in an order, or its largest elements: sort in O(n log n), with a key \
+or a comparison that encodes the order of the problem, or select the largest element k times when k is \
+small."""
+when_pt = """Quando a resposta é a entrada numa ordem, ou os seus maiores elementos: ordenar em O(n log n), com uma \
+chave ou uma comparação que traduz a ordem do problema, ou escolher o maior elemento k vezes quando k é \
+pequeno."""
+files = [
+    "uri-c:2252.c",
+    "apt:list-02/uri_2018.py",
+]
+
+[[technique]]
+id = "data-structures"
+en = "Data structures: sets, maps and Fenwick trees"
+pt = "Estruturas de dados: conjuntos, mapas e árvores de Fenwick"
+when_en = """When the same questions are asked many times: a set keeps distinct values in order, a map counts \
+or groups by key, both in O(log n) per operation, and a Fenwick tree answers prefix sums and point updates \
+in O(log n)."""
+when_pt = """Quando as mesmas perguntas são feitas muitas vezes: um conjunto guarda valores distintos em ordem, um \
+mapa conta ou agrupa por chave, os dois em O(log n) por operação, e uma árvore de Fenwick responde somas de \
+prefixos e atualizações de um ponto em O(log n)."""
+files = [
+    "apt:lesson-02/uri_1804.cpp",
+    "apt:list-02/uri_1215.cpp", "apt:list-02/uri_1861_one_map.cpp", "apt:list-02/uri_1861_two_maps.cpp",
+]
+
+[[technique]]
+id = "shortest-paths"
+en = "Graphs: shortest paths"
+pt = "Grafos: caminhos mínimos"
+when_en = """When the input is a weighted graph and the question is the cheapest way between vertices: \
+Dijkstra's algorithm with a priority queue, in O((V + E) log V), for weights that are not negative; \
+Bellman-Ford, in O(VE), when they can be; Floyd-Warshall, in O(V^3), for every pair of vertices."""
+when_pt = """Quando a entrada é um grafo com pesos e a pergunta é o caminho mais barato entre vértices: o \
+algoritmo de Dijkstra com fila de prioridade, em O((V + E) log V), para pesos que não são negativos; \
+Bellman-Ford, em O(VE), quando podem ser; Floyd-Warshall, em O(V^3), para todos os pares de vértices."""
+files = [
+    "apt:list-08/uri_1391.cpp",
+    "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp",
+    "apt:list-08/uri_1972.cpp",
+]
+
+# Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
+[[list]]
+folder = "apt:list-01"
+en = "ad hoc"
+pt = "ad hoc"
+
+[[list]]
+folder = "apt:list-03"
+en = "Fenwick trees and union-find"
+pt = "árvores de Fenwick e união-busca"
+
+[[list]]
+folder = "apt:list-04"
+en = "backtracking, greedy algorithms, divide and conquer"
+pt = "backtracking, algoritmos gulosos, divisão e conquista"
+
+[[list]]
+folder = "apt:list-07"
+en = "graphs"
+pt = "grafos"
+
+[[list]]
+folder = "apt:list-09"
+en = "Ford-Fulkerson, bipartite matching, flows"
+pt = "Ford-Fulkerson, emparelhamento bipartido, fluxos"
+
+[[list]]
+folder = "apt:list-10"
+en = ""
+pt = ""
+
+[[list]]
+folder = "apt:list-11"
+en = ""
+pt = ""
+
+[[list]]
+folder = "apt:list-12"
+en = ""
+pt = ""

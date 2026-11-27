@@ -1,0 +1,2 @@
+toolchain = "python"
+test = "python3 build_index.py --check && ruff check . && ruff format --check ."

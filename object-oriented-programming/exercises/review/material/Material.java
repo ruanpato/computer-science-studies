@@ -1,49 +1,49 @@
 public class Material{
-	private int codigo;
-	private String nome;
-	private int qtdEstoque;
+	private int code;
+	private String name;
+	private int stockQuantity;
 
-	public void exibeDadosMaterial(){
-		System.out.println("Código: "+this.codigo+"\nNome: "+this.nome+"\nQuantidade em estoque: "+this.qtdEstoque);
+	public void showMaterialData(){
+		System.out.println("Code: "+this.code+"\nName: "+this.name+"\nQuantity in stock: "+this.stockQuantity);
 	}
 
-	public Material(String auxNome, int auxCodigo){
-		this.nome = auxNome;
-		this.codigo = auxCodigo;
-		this.qtdEstoque = 0;
+	public Material(String auxName, int auxCode){
+		this.name = auxName;
+		this.code = auxCode;
+		this.stockQuantity = 0;
 	}
 
-	public Material(int auxCodigo, String auxNome, int auxQtdEstoque){
-		this.codigo = auxCodigo;
-		this.nome = auxNome;
-		this.qtdEstoque = auxQtdEstoque;
+	public Material(int auxCode, String auxName, int auxStockQuantity){
+		this.code = auxCode;
+		this.name = auxName;
+		this.stockQuantity = auxStockQuantity;
 	}
 
-	public void setQtdEstoque(int auxQtdEstoque){
-		this.qtdEstoque = auxQtdEstoque;
+	public void setStockQuantity(int auxStockQuantity){
+		this.stockQuantity = auxStockQuantity;
 	}
 
-	public void setNome(String auxNome){
-		this.nome = auxNome;
+	public void setName(String auxName){
+		this.name = auxName;
 	}
 
-	public void retirar(int qtdRetirada){
-		if(qtdRetirada>0){			
-			if(this.qtdEstoque>=qtdRetirada){
-				this.qtdEstoque -= qtdRetirada;
-				System.out.println("Retirado com sucesso");
+	public void takeOut(int quantityTakenOut){
+		if(quantityTakenOut>0){			
+			if(this.stockQuantity>=quantityTakenOut){
+				this.stockQuantity -= quantityTakenOut;
+				System.out.println("Taken out");
 			}else{
-				System.out.println("Quantidade em estoque insuficiente!!");
-				System.out.println("Quantidade disponível em estoque: "+this.qtdEstoque);
+				System.out.println("Not enough in stock!!");
+				System.out.println("Quantity available in stock: "+this.stockQuantity);
 			}
 		}else{
-			System.out.println("Valor solicitado de retirada invalido!!!");
+			System.out.println("Invalid quantity requested to take out!!!");
 		}
 	}
 
-	public void abastecer(int qtdAbastecimento){
-		this.qtdEstoque += qtdAbastecimento;
-		System.out.println("Quantidade atual em estoque: "+this.qtdEstoque);
+	public void restock(int quantityRestocked){
+		this.stockQuantity += quantityRestocked;
+		System.out.println("Quantity in stock now: "+this.stockQuantity);
 	}
 
 }

@@ -2,20 +2,20 @@ import java.util.Scanner;
 
 class JArray{
 	public static void main(String[] args) {
-		int[] vet;
-		int tamVet,i,somaVet=0,maior,menor;
+		int[] array;
+		int arrayLength,i,arraySum=0,largest,smallest;
 		Scanner in = new Scanner(System.in);
 		System.out.println("Type a length of your array:");
-		tamVet = in.nextInt();
-		vet = new int[tamVet];
-		for(i=tamVet-1;i>=0;i--){
+		arrayLength = in.nextInt();
+		array = new int[arrayLength];
+		for(i=arrayLength-1;i>=0;i--){
 			System.out.println("Type a integer number:");
-			vet[i] = in.nextInt();
-			somaVet += vet[i];
+			array[i] = in.nextInt();
+			arraySum += array[i];
 		}
-		for (i=0;i<tamVet;i++){
+		for (i=0;i<arrayLength;i++){
 			
 		}
-		System.out.println("Value of sum: "+somaVet);
+		System.out.println("Value of sum: "+arraySum);
 	}
 }

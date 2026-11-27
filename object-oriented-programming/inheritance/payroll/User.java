@@ -1,10 +1,10 @@
 public class User extends Person{
-	private int senha;
+	private int password;
 	private String email;
 	
-	public User(String nome, int idade, int senha, String email){
-		super(nome, idade);
-		this.senha=senha;
+	public User(String name, int age, int password, String email){
+		super(name, age);
+		this.password=password;
 		this.email=email;
 	}
 	
@@ -13,17 +13,17 @@ public class User extends Person{
 		return super.toString()+" Email: "+this.email;
 	}
 	
-	public boolean acessar(String email, int senha){
+	public boolean access(String email, int password){
 		if(this.email.equals(email)){
-			if(this.senha==senha){
-				System.out.println("Acesso permitido!");
+			if(this.password==password){
+				System.out.println("Access granted!");
 				return true;
 			}else{
-				System.out.println("Senha incorreta!");
+				System.out.println("Wrong password!");
 				return false;
 			}
 		}else {
-			System.out.println("Email incorreto!");
+			System.out.println("Wrong email!");
 			return false;
 		}
 	}

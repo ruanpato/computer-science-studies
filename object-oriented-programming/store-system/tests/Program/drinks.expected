@@ -1,286 +1,286 @@
 
 
-|   Menu principal|
-|   1) Menu de bebidas.|
-|   2) Menu de clientes.|
-|   3) Menu de funcionários.|
-|   0) Sair|
+|   Main menu|
+|   1) Drinks menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Dados da bebida 1|
-|   Nome: Whisky|
-|   Teor alcoólico: 48.8%|
-|   Quantidade: 900.0ml|
-|   Preço: 300.5|
-|   Quantidade em estoque: 15|
+|   Data of drink 1|
+|   Name: Whisky|
+|   Alcohol content: 48.8%|
+|   Quantity: 900.0ml|
+|   Price: 300.5|
+|   Quantity in stock: 15|
 
 
-|   Dados da bebida 2|
-|   Nome: Mixtus Artis Cabernet Sauvignon Merlot 2017|
-|   Teor alcoólico: 11,5%|
-|   Quantidade: 750.0ml|
-|   Preço: 21.99|
-|   Quantidade em estoque: 41|
+|   Data of drink 2|
+|   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Alcohol content: 11,5%|
+|   Quantity: 750.0ml|
+|   Price: 21.99|
+|   Quantity in stock: 41|
 
 
-|   Dados da bebida 3|
-|   Nome: Corote|
-|   Teor alcoólico: 100%|
-|   Quantidade: 500.0ml|
-|   Preço: 1.5|
-|   Quantidade em estoque: 150|
+|   Data of drink 3|
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 150|
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Digite o nome da bebida que deseja ver os dados: |
+|   Enter the name of the drink whose data you want to see: |
 
-|   Dados da bebida |
-|   Nome: Corote|
-|   Teor alcoólico: 100%|
-|   Quantidade: 500.0ml|
-|   Preço: 1.5|
-|   Quantidade em estoque: 150|
+|   Data of drink |
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 150|
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Digite o nome da bebida que deseja ver os dados: |
-|   Bebida não encontrada.|
+|   Enter the name of the drink whose data you want to see: |
+|   Drink not found.|
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Digite o nome da bebida: |
+|   Enter the name of the drink: |
 
 
 
-|   Bebida não encontrada.|
+|   Drink not found.|
 
 
 
 
-|   Bebida não encontrada.|
+|   Drink not found.|
 
 
 
 
-|   Bebida encontrada, quantidade em estoque: 150|
-Qual a quantidade solicitada: 
+|   Drink found, quantity in stock: 150|
+What quantity is requested: 
 
-|   Valor total: 15|
-|   Venda efetuada.|
+|   Total: 15|
+|   Sale made.|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Digite o nome da bebida: |
+|   Enter the name of the drink: |
 
 
 
-|   Bebida encontrada, quantidade em estoque: 15|
-Qual a quantidade solicitada: 
+|   Drink found, quantity in stock: 15|
+What quantity is requested: 
 
-|   Quantidade em estoque inferior a solicitada.|
-|   Quantidade em estoque: 15|
-|   Quantidade solicitada: 100|
-|   Venda não efetuada.|
+|   Less in stock than requested.|
+|   Quantity in stock: 15|
+|   Quantity requested: 100|
+|   Sale not made.|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Digite o nome da bebida: |
+|   Enter the name of the drink: |
 
 
 
-|   Bebida não encontrada.|
+|   Drink not found.|
 
 
 
 
-|   Bebida não encontrada.|
+|   Drink not found.|
 
 
 
 
-|   Bebida encontrada, quantidade em estoque: 140|
-Qual a quantidade solicitada: 
+|   Drink found, quantity in stock: 140|
+What quantity is requested: 
 
-|   Estoque atualizado com sucesso|
+|   Stock updated|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Digite os dados da bebida:|
-|   Nome: |
-|   Teor alcoólico: |
-|   Quantidade (Em ml): |
-|   Quantidade em estoque: |
-|   Preço: $|
+|   Enter the data of the drink:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Quantity in stock: |
+|   Price: $|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Dados da bebida 1|
-|   Nome: Whisky|
-|   Teor alcoólico: 48.8%|
-|   Quantidade: 900.0ml|
-|   Preço: 300.5|
-|   Quantidade em estoque: 15|
+|   Data of drink 1|
+|   Name: Whisky|
+|   Alcohol content: 48.8%|
+|   Quantity: 900.0ml|
+|   Price: 300.5|
+|   Quantity in stock: 15|
 
 
-|   Dados da bebida 2|
-|   Nome: Mixtus Artis Cabernet Sauvignon Merlot 2017|
-|   Teor alcoólico: 11,5%|
-|   Quantidade: 750.0ml|
-|   Preço: 21.99|
-|   Quantidade em estoque: 41|
+|   Data of drink 2|
+|   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Alcohol content: 11,5%|
+|   Quantity: 750.0ml|
+|   Price: 21.99|
+|   Quantity in stock: 41|
 
 
-|   Dados da bebida 3|
-|   Nome: Corote|
-|   Teor alcoólico: 100%|
-|   Quantidade: 500.0ml|
-|   Preço: 1.5|
-|   Quantidade em estoque: 145|
+|   Data of drink 3|
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 145|
 
 
-|   Dados da bebida 4|
-|   Nome: Cachaça|
-|   Teor alcoólico: 40%|
-|   Quantidade: 1000.0ml|
-|   Preço: 12.5|
-|   Quantidade em estoque: 7|
+|   Data of drink 4|
+|   Name: Cachaça|
+|   Alcohol content: 40%|
+|   Quantity: 1000.0ml|
+|   Price: 12.5|
+|   Quantity in stock: 7|
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Opção inválida|
+|   Invalid option|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Menu principal|
-|   1) Menu de bebidas.|
-|   2) Menu de clientes.|
-|   3) Menu de funcionários.|
-|   0) Sair|
+|   Main menu|
+|   1) Drinks menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
 
 
 
 
-|   Saindo...|
+|   Exiting...|
 
 

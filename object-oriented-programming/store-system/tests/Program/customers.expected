@@ -1,166 +1,166 @@
 
 
-|   Menu principal|
-|   1) Menu de bebidas.|
-|   2) Menu de clientes.|
-|   3) Menu de funcionários.|
-|   0) Sair|
+|   Main menu|
+|   1) Drinks menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
 
 
 
 
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Dados do cliente 1|
-|   Nome: Coltrane|
+|   Data of customer 1|
+|   Name: Coltrane|
 |   CPF: 000.000.000-00|
-|   Fiado: Sim|
-|   Telefone: +1-001-709-1967|
+|   On credit: Yes|
+|   Phone: +1-001-709-1967|
 
 
-|   Dados do cliente 2|
-|   Nome: Charlie Sheen|
+|   Data of customer 2|
+|   Name: Charlie Sheen|
 |   CPF: 123-456-789-10|
-|   Fiado: Não|
-|   Telefone: +1-911-910-9798|
+|   On credit: No|
+|   Phone: +1-911-910-9798|
 
 
-|   Dados do cliente 3|
-|   Nome: Palindrumus sumurdnilaP|
+|   Data of customer 3|
+|   Name: Palindrumus sumurdnilaP|
 |   CPF: 0123-456-654-3210|
-|   Fiado: Sim|
-|   Telefone: +1221-5555-1221|
+|   On credit: Yes|
+|   Phone: +1221-5555-1221|
 
 
 
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Digite os dados novo cliente:|
-|   Nome: |
+|   Enter the data of the new customer:|
+|   Name: |
 |   CPF: |
-|   Telefone: |
-|   Pode vender fiado para o cliente(1 para sim ou qualquer outro número para não):
+|   Phone: |
+|   Can the customer buy on credit(1 for yes or any other number for no):
 
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
-|   Dados do cliente 1|
-|   Nome: Coltrane|
+|   Data of customer 1|
+|   Name: Coltrane|
 |   CPF: 000.000.000-00|
-|   Fiado: Sim|
-|   Telefone: +1-555-012-3456|
+|   On credit: Yes|
+|   Phone: +1-555-012-3456|
 
 
-|   Dados do cliente 2|
-|   Nome: Charlie Sheen|
+|   Data of customer 2|
+|   Name: Charlie Sheen|
 |   CPF: 123-456-789-10|
-|   Fiado: Não|
-|   Telefone: +1-911-910-9798|
+|   On credit: No|
+|   Phone: +1-911-910-9798|
 
 
-|   Dados do cliente 3|
-|   Nome: Palindrumus sumurdnilaP|
+|   Data of customer 3|
+|   Name: Palindrumus sumurdnilaP|
 |   CPF: 0123-456-654-3210|
-|   Fiado: Sim|
-|   Telefone: +1221-5555-1221|
+|   On credit: Yes|
+|   Phone: +1221-5555-1221|
 
 
-|   Dados do cliente 4|
-|   Nome: Maria|
+|   Data of customer 4|
+|   Name: Maria|
 |   CPF: 111.111.111-11|
-|   Fiado: Sim|
-|   Telefone: +1-555-012-3456|
+|   On credit: Yes|
+|   Phone: +1-555-012-3456|
 
 
 
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Digite o nome do cliente para alterar a sua confiabilidade nele: |
+|   Enter the name of the customer to change how much you trust them: |
 
 
 
-|   Dados do cliente |
-|   Nome: Charlie Sheen|
+|   Data of customer |
+|   Name: Charlie Sheen|
 |   CPF: 123-456-789-10|
-|   Fiado: Não|
-|   Telefone: +1-911-910-9798|
+|   On credit: No|
+|   Phone: +1-911-910-9798|
 
 
 
-|   Agora o cliente pode comprar fiado.
+|   Now the customer can buy on credit.
 
 
-|   Dados do cliente |
-|   Nome: Charlie Sheen|
+|   Data of customer |
+|   Name: Charlie Sheen|
 |   CPF: 123-456-789-10|
-|   Fiado: Sim|
-|   Telefone: +1-911-910-9798|
+|   On credit: Yes|
+|   Phone: +1-911-910-9798|
 
 
 
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
-
-
-
-
-|   Digite o nome do cliente para alterar a sua confiabilidade nele: |
-
-
-|   Cliente não encontrado(a).|
-
-
-|   Menu de clientes|
-|   1) Cadastrar um cliente.|
-|   2) Ver todos clientes.|
-|   3) Alterar a confiabilidade de um cliente
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Menu principal|
-|   1) Menu de bebidas.|
-|   2) Menu de clientes.|
-|   3) Menu de funcionários.|
-|   0) Sair|
+|   Enter the name of the customer to change how much you trust them: |
+
+
+|   Customer not found.|
+
+
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Saindo...|
+|   Main menu|
+|   1) Drinks menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
 
 

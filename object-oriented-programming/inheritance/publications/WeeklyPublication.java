@@ -1,40 +1,40 @@
 import java.text.*;
 
 class WeeklyPublication extends Publication{
-	private double taxaEntrega;
+	private double deliveryFee;
 
-	public WeeklyPublication(String nome, double precoExemplar, int codEditora){
-		super(nome, precoExemplar, codEditora);
-		setTaxaEntrega(precoExemplar);
+	public WeeklyPublication(String name, double issuePrice, int publisherCode){
+		super(name, issuePrice, publisherCode);
+		setDeliveryFee(issuePrice);
 	}
 
-	public void calcularTaxaEntregas(){
-		setTaxaEntrega( (getPrecoExemplar() * 0.05) );
-	}
-
-	@Override
-	public void calcularAnuidade(){
-		setValorAnuidade( ( (getPrecoExemplar() + getTaxaEntrega() ) *52) );
-	}
-
-	public void setTaxaEntrega(double taxaEntrega){
-		this.taxaEntrega = taxaEntrega;
-	}
-
-	public double getTaxaEntrega(){
-		return this.taxaEntrega;
+	public void calculateDeliveryFees(){
+		setDeliveryFee( (getIssuePrice() * 0.05) );
 	}
 
 	@Override
-	public void imprimirDados(){
+	public void calculateAnnualFee(){
+		setAnnualFee( ( (getIssuePrice() + getDeliveryFee() ) *52) );
+	}
+
+	public void setDeliveryFee(double deliveryFee){
+		this.deliveryFee = deliveryFee;
+	}
+
+	public double getDeliveryFee(){
+		return this.deliveryFee;
+	}
+
+	@Override
+	public void printData(){
 		DecimalFormat df = new DecimalFormat("0.##");
 		String dx;
-		dx = df.format(getPrecoExemplar());
-		System.out.print("|   Código da editora: " + getCodEditora() + "|\n|   Nome: " + getNome() + "|\n|   Preço do exemplar: R$ " + dx);
-		dx = df.format(getValorAnuidade());
-		System.out.print("|\n|   Valor anuidade (com as entregas): R$ " + dx);
-		dx = df.format(getTaxaEntrega());
-		System.out.println("|\n|   Valor das entregas: R$ " + dx + "|");
+		dx = df.format(getIssuePrice());
+		System.out.print("|   Publisher code: " + getPublisherCode() + "|\n|   Name: " + getName() + "|\n|   Issue price: R$ " + dx);
+		dx = df.format(getAnnualFee());
+		System.out.print("|\n|   Annual fee (with the deliveries): R$ " + dx);
+		dx = df.format(getDeliveryFee());
+		System.out.println("|\n|   Deliveries: R$ " + dx + "|");
 	}
 
 }

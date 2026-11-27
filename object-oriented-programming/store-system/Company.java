@@ -1,45 +1,45 @@
 import java.util.*;
 
 class Company{
-	public String nomeFantasiaEmpresa;
-	public String cnpjEmpresa;
-	public String telefoneEmpresa;
+	public String companyTradeName;
+	public String companyCnpj;
+	public String companyPhone;
 
 	Scanner in = new Scanner(System.in);
 
-	public Company(String nomeFantasiaEmpresa, String cnpjEmpresa, String telefoneEmpresa){
-		this.nomeFantasiaEmpresa = nomeFantasiaEmpresa;
-		this.cnpjEmpresa = cnpjEmpresa;
-		this.telefoneEmpresa = telefoneEmpresa;
+	public Company(String companyTradeName, String companyCnpj, String companyPhone){
+		this.companyTradeName = companyTradeName;
+		this.companyCnpj = companyCnpj;
+		this.companyPhone = companyPhone;
 	}
 
 	public String toString(){
-		return "\n|   Nome fantasia: " + this.nomeFantasiaEmpresa + "|\n|   CNPJ: " + this.cnpjEmpresa + "|\n";
+		return "\n|   Trade name: " + this.companyTradeName + "|\n|   CNPJ: " + this.companyCnpj + "|\n";
 	}
 
-	public void mostraEmpresas(ArrayList<Company> empresas){
+	public void showCompanies(ArrayList<Company> companies){
 		int i;
-		for (i = 0; i < empresas.size(); i++){
-			Company aux = empresas.get(i);
-			String dados = aux.toString();
-			System.out.println("\n|   Dados da empresa " + (i+1) + "|" + dados);
+		for (i = 0; i < companies.size(); i++){
+			Company aux = companies.get(i);
+			String data = aux.toString();
+			System.out.println("\n|   Data of company " + (i+1) + "|" + data);
 		}
 	}
 
-	public void mostraEmpresa(String cnpj, ArrayList<Company> empresas){//busca por cnpj
+	public void showCompany(String cnpj, ArrayList<Company> companies){//search by cnpj
 		int find = 0, i;
-		for (i = 0; i < empresas.size(); i++){
-			Company aux = empresas.get(i);
-			if(aux.cnpjEmpresa.equals(cnpj)){
-				String dados = aux.toString();
-				System.out.println("\n|   Dados da empresa " + "|" + dados);
+		for (i = 0; i < companies.size(); i++){
+			Company aux = companies.get(i);
+			if(aux.companyCnpj.equals(cnpj)){
+				String data = aux.toString();
+				System.out.println("\n|   Data of company " + "|" + data);
 				find++;
 			}else{
 
 			}
 		}
 		if(find == 0)
-			System.out.println("|   Não existe empresa associada ao CNPJ indicado.|");
+			System.out.println("|   No company has the CNPJ given.|");
 	}
 
 }

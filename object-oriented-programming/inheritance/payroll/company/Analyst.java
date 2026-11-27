@@ -3,12 +3,12 @@ import java.util.Scanner;
 public class Analyst extends Employee{
 
 	@Override
-	public double definirBeneficios(double total){
-		double economia = 0.0;
+	public double defineBenefits(double total){
+		double savings = 0.0;
 		Scanner scan = new Scanner(System.in);
-		System.out.println("Entre com o valor economizado no projeto: ");
-		economia = scan.nextDouble();
-		total += (0.10 * economia);
+		System.out.println("Enter the amount saved in the project: ");
+		savings = scan.nextDouble();
+		total += (0.10 * savings);
 		return total;
 	}
 }

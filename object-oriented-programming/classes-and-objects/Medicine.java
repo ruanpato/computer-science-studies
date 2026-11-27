@@ -1,75 +1,75 @@
 import java.util.*;
 
 class Medicine{
-	// #### Atributos #### //
-	private static int seqCodMedicamento = 0;
-	private int codMedicamento;
-	private String nomeMedicamento;
-	private double precoVendaMedicamento;
-	private Date dataValidadeMedicamento;
-	private Laboratory laboratorioMedicamento;
-	private boolean receitaObrigatoriaMedicamento;
-	private int qtdEstoqueMedicamento;
-	// #### Atributos #### //
+	// #### Attributes #### //
+	private static int medicineCodeSequence = 0;
+	private int medicineCode;
+	private String medicineName;
+	private double medicineSalePrice;
+	private Date medicineExpiryDate;
+	private Laboratory medicineLaboratory;
+	private boolean medicinePrescriptionRequired;
+	private int medicineStockQuantity;
+	// #### Attributes #### //
 
 	Scanner in = new Scanner(System.in);
 
-	// ***** Métodos ***** //
-	private Medicine(String nomeMedicamento, double precoVendaMedicamento, boolean receitaObrigatoriaMedicamento, int qtdEstoqueMedicamento){
-		this.codMedicamento = seqCodMedicamento++;
-		this.nomeMedicamento = nomeMedicamento;
-		this.precoVendaMedicamento = precoVendaMedicamento;
-		this.receitaObrigatoriaMedicamento = receitaObrigatoriaMedicamento;
-		this.qtdEstoqueMedicamento = qtdEstoqueMedicamento;
-		laboratorioMedicamento = new Laboratory("OldQuimica", "LABORATÓRIO OLD QUÍMICA COM. E IND. LTDA.", "00.000.000/0001-00", "Nº 0000-0.000.000-0", "RUA DE EXEMPLO, 123 - CIDADE - UF", "00) 0000-0000");
-		dataValidadeMedicamento = new Date("27", "03", "2019");
+	// ***** Methods ***** //
+	private Medicine(String medicineName, double medicineSalePrice, boolean medicinePrescriptionRequired, int medicineStockQuantity){
+		this.medicineCode = medicineCodeSequence++;
+		this.medicineName = medicineName;
+		this.medicineSalePrice = medicineSalePrice;
+		this.medicinePrescriptionRequired = medicinePrescriptionRequired;
+		this.medicineStockQuantity = medicineStockQuantity;
+		medicineLaboratory = new Laboratory("OldQuimica", "LABORATÓRIO OLD QUÍMICA COM. E IND. LTDA.", "00.000.000/0001-00", "Nº 0000-0.000.000-0", "RUA DE EXEMPLO, 123 - CIDADE - UF", "00) 0000-0000");
+		medicineExpiryDate = new Date("27", "03", "2019");
 	}
 
-	private void reajustarPrecoVendaMedicamento(double percentual){
-		this.precoVendaMedicamento += this.precoVendaMedicamento*percentual;
-		System.out.println("|   Novo preço do medicamento: R$%2.lf|"+this.precoVendaMedicamento);
+	private void adjustMedicineSalePrice(double percentage){
+		this.medicineSalePrice += this.medicineSalePrice*percentage;
+		System.out.println("|   New price of the medicine: R$%2.lf|"+this.medicineSalePrice);
 	}
 
-	private void venderMedicamento(int quantidade){
-		boolean receita;
-		if(this.receitaObrigatoriaMedicamento == true){
-			System.out.println("|   O medicamento selecionado só pode ser vendido sob receita médica!|\n|   O cliente possui receita médica para o mesmo ?(1 - Sim ou 2 - Não)|");
-			receita = in.nextBoolean();
-			if(receita == true){
-				if(this.qtdEstoqueMedicamento >= quantidade){
-					this.qtdEstoqueMedicamento -= quantidade;
-					System.out.println("|   Venda efetuada com sucesso!|");
+	private void sellMedicine(int quantity){
+		boolean prescription;
+		if(this.medicinePrescriptionRequired == true){
+			System.out.println("|   The selected medicine can only be sold with a prescription!|\n|   Does the customer have a prescription for it ?(1 - Yes or 2 - No)|");
+			prescription = in.nextBoolean();
+			if(prescription == true){
+				if(this.medicineStockQuantity >= quantity){
+					this.medicineStockQuantity -= quantity;
+					System.out.println("|   Sale made!|");
 				}else{
-					System.out.println("|   Quantidade solicitada superior ao estoque!|\n|   Quantidade em estoque:" + this.qtdEstoqueMedicamento);
+					System.out.println("|   Quantity requested above the stock!|\n|   Quantity in stock:" + this.medicineStockQuantity);
 				}
 			}else{
-				System.out.println("|  Venda cancelada!|");
+				System.out.println("|  Sale cancelled!|");
 			}
 		}else{
-			if(this.qtdEstoqueMedicamento >= quantidade){
-				this.qtdEstoqueMedicamento -= quantidade;
-				System.out.println("|   Venda efetuada com sucesso!|");
+			if(this.medicineStockQuantity >= quantity){
+				this.medicineStockQuantity -= quantity;
+				System.out.println("|   Sale made!|");
 			}else{
-				System.out.println("|   Quantidade solicitada superior ao estoque!|\n|   Quantidade em estoque:" + this.qtdEstoqueMedicamento);
+				System.out.println("|   Quantity requested above the stock!|\n|   Quantity in stock:" + this.medicineStockQuantity);
 			}
 		}
 	}
 
-	private void comprarMedicamento(int quantidade){
-		this.qtdEstoqueMedicamento = quantidade;
-		System.out.println("|   Estoque abastecido!|");
+	private void buyMedicine(int quantity){
+		this.medicineStockQuantity = quantity;
+		System.out.println("|   Stock restocked!|");
 	}
 
-	private void mostraDadosMedicamento(){
-		System.out.printf("|   Medicamento:\n|   Código: %d\n|   Nome: %s\n|   Preço de venda: %lf\n", this.codMedicamento, this.nomeMedicamento, this.precoVendaMedicamento);
-		this.laboratorioMedicamento.mostraLaboratorio();
-		this.dataValidadeMedicamento.mostraData();
-		if(receitaObrigatoriaMedicamento == true)
-			System.out.println("|   Receita obrigatória: Sim");
+	private void showMedicineData(){
+		System.out.printf("|   Medicine:\n|   Code: %d\n|   Name: %s\n|   Sale price: %lf\n", this.medicineCode, this.medicineName, this.medicineSalePrice);
+		this.medicineLaboratory.showLaboratory();
+		this.medicineExpiryDate.showDate();
+		if(medicinePrescriptionRequired == true)
+			System.out.println("|   Prescription required: Yes");
 		else
-			System.out.println("|   Receita obrigatória: Não");
-		System.out.println("|   Quantidade em estoque:" + this.qtdEstoqueMedicamento;);
+			System.out.println("|   Prescription required: No");
+		System.out.println("|   Quantity in stock:" + this.medicineStockQuantity;);
 	}
-	// ***** Métodos ***** //
+	// ***** Methods ***** //
 
 }

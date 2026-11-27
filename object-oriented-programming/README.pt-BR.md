@@ -63,7 +63,7 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 Três pastas não compilam como foram escritas, e estão em `known-build-failures.txt`:
 
-- `classes-and-objects`: `Medicamento.java` tem um `;` sobrando dentro de uma chamada (linha 71).
+- `classes-and-objects`: `Medicine.java` tem um `;` sobrando dentro de uma chamada (linha 71).
 - `exercises/quadratic-equation`: `Program.main` não tem tipo de retorno e não é `static`.
 - `inheritance/payroll/shapes`: as figuras não implementam o método de `AreaCalculable`.
 

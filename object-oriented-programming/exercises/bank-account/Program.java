@@ -2,50 +2,50 @@ import java.util.Scanner;
 
 class Program{
 	public static void main(String[] args){
-		Account c1=new Account();
+		Account a1=new Account();
 		Scanner in = new Scanner(System.in);
-		int deposito=0,opcoes=-1;
-		double saque;
+		int deposit=0,option=-1;
+		double withdrawal;
 
-		System.out.println("Digite o número da conta");
-		c1.numero = in.nextInt();
+		System.out.println("Enter the account number");
+		a1.number = in.nextInt();
 		in.nextLine();
 		
-		System.out.println("Digite seu nome");
-		c1.dono = in.nextLine();
+		System.out.println("Enter your name");
+		a1.owner = in.nextLine();
 		
-		System.out.println("Digite seu saldo");
-		c1.saldo = in.nextDouble();
+		System.out.println("Enter your balance");
+		a1.balance = in.nextDouble();
 		
-		System.out.println("Número da conta: "+c1.numero);
-		System.out.println("Nome: "+c1.dono);
-		System.out.printf("Saldo: R$ %.2f\n",c1.saldo);
+		System.out.println("Account number: "+a1.number);
+		System.out.println("Name: "+a1.owner);
+		System.out.printf("Balance: R$ %.2f\n",a1.balance);
 
 			do{
-				//Menu de opções
-				System.out.println("Para realizar uma operação digite o seu número respectivo:\n1 - Saque\n2 - Depósito\n6 - Sair");
-				opcoes = in.nextInt();
+				//Options menu
+				System.out.println("To carry out an operation enter its number:\n1 - Withdraw\n2 - Deposit\n6 - Exit");
+				option = in.nextInt();
 
-				//Saque:
-				if(opcoes==1){
-					System.out.println("Digite um valor para saque");
-					saque = in.nextDouble();	
-					if(saque>0){
-						c1.sacar(saque);
+				//Withdrawal:
+				if(option==1){
+					System.out.println("Enter an amount to withdraw");
+					withdrawal = in.nextDouble();	
+					if(withdrawal>0){
+						a1.withdraw(withdrawal);
 					}else{
-						System.out.println("Valor inválido!!");
+						System.out.println("Invalid amount!!");
 					}
 				}
 
-				//Depósito
-				else if(opcoes==2){
+				//Deposit
+				else if(option==2){
 
 				}
 
-				//Saída
-				else if(opcoes==6){
-					System.out.println("Saindo...\nMuito obrigado por utilizar nossos serviços");
+				//Exit
+				else if(option==6){
+					System.out.println("Exiting...\nThank you very much for using our services");
 				}
-			}while(opcoes!=6);
+			}while(option!=6);
 	}
 }

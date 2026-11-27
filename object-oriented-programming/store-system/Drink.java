@@ -2,163 +2,163 @@ import java.util.*;
 import java.text.DecimalFormat;
 
 class Drink{
-	public String nomeBebida;
-	public String teorAlcoolicoBebida;
-	public double quantidadeBebida;//Em ml
-	public int estoqueBebida;
-	public double preco;
+	public String drinkName;
+	public String drinkAlcoholContent;
+	public double drinkQuantity;//In ml
+	public int drinkStock;
+	public double price;
 
 	Scanner in = new Scanner(System.in);
 
-	public Drink(String nomeBebida, String teorAlcoolicoBebida, double quantidadeBebida, int estoqueBebida,double preco){
-		this.nomeBebida = nomeBebida;
-		this.teorAlcoolicoBebida = teorAlcoolicoBebida;
-		this.quantidadeBebida = quantidadeBebida;
-		this.estoqueBebida = estoqueBebida;
-		this.preco = preco;
+	public Drink(String drinkName, String drinkAlcoholContent, double drinkQuantity, int drinkStock,double price){
+		this.drinkName = drinkName;
+		this.drinkAlcoholContent = drinkAlcoholContent;
+		this.drinkQuantity = drinkQuantity;
+		this.drinkStock = drinkStock;
+		this.price = price;
 	}
 
-	public boolean confereEstoque(int valor){
-		if(valor > this.estoqueBebida)
+	public boolean checkStock(int amount){
+		if(amount > this.drinkStock)
 			return false;
 		else
 			return true;
 	}
 
-	public void menuBebidas(ArrayList<Drink> bebidas){
-		int opc;
+	public void drinksMenu(ArrayList<Drink> drinks){
+		int option;
 		do{
-			System.out.print("\n\n|   Menu de bebidas|\n|   1) Cadastrar uma nova bebida.|\n|   2) Vender uma bebida.|\n|   3) Repor estoque de uma bebida.|\n|   4) Ver os dados de todas bebidas cadastradas.|\n|   5) Ver os dados de uma bebida especifica.|\n|   0) Voltar ao menu principal.|\n|   1938) Encerrar Programa|\n\n\n");
-			opc = in.nextInt();
-			switch(opc){
+			System.out.print("\n\n|   Drinks menu|\n|   1) Register a new drink.|\n|   2) Sell a drink.|\n|   3) Restock a drink.|\n|   4) See the data of every registered drink.|\n|   5) See the data of one drink.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+			option = in.nextInt();
+			switch(option){
 				case 1:
-					bebidas.add(cadastraBebida());
+					drinks.add(registerDrink());
 					break;
 				case 2:
-					vendeBebida(bebidas);
+					sellDrink(drinks);
 					break;
 				case 3:
-					compraBebida(bebidas);
+					buyDrink(drinks);
 					break;
 				case 4:
-					mostraBebidas(bebidas);
+					showDrinks(drinks);
 					break;
 				case 5:
-					mostraBebida(bebidas);
+					showDrink(drinks);
 					break;
 				case 0:
 
 					break;
 				case 1938:
-					System.out.println("\n\n|   Saindo...|\n\n");
+					System.out.println("\n\n|   Exiting...|\n\n");
 					System.exit(0);
 					break;
 				default:
-					System.out.println("\n\n|   Opção inválida|\n\n");
+					System.out.println("\n\n|   Invalid option|\n\n");
 			}
-		}while(opc != 0);
+		}while(option != 0);
 	}
 
-	public Drink cadastraBebida(){
-		String nomeBe, teorBe;
-		double qntBe, precoBe;
-		int estBe;
-		System.out.print("\n\n|   Digite os dados da bebida:|\n|   Nome: ");
-		nomeBe = in.nextLine();
-		nomeBe = in.nextLine();
-		System.out.print("|\n|   Teor alcoólico: ");
-		teorBe = in.nextLine();
-		System.out.print("|\n|   Quantidade (Em ml): ");
-		qntBe = in.nextDouble();
-		System.out.print("|\n|   Quantidade em estoque: ");
-		estBe = in.nextInt();
-		System.out.print("|\n|   Preço: $");
-		precoBe = in.nextDouble();
+	public Drink registerDrink(){
+		String nameDr, contentDr;
+		double quantityDr, priceDr;
+		int stockDr;
+		System.out.print("\n\n|   Enter the data of the drink:|\n|   Name: ");
+		nameDr = in.nextLine();
+		nameDr = in.nextLine();
+		System.out.print("|\n|   Alcohol content: ");
+		contentDr = in.nextLine();
+		System.out.print("|\n|   Quantity (In ml): ");
+		quantityDr = in.nextDouble();
+		System.out.print("|\n|   Quantity in stock: ");
+		stockDr = in.nextInt();
+		System.out.print("|\n|   Price: $");
+		priceDr = in.nextDouble();
 		System.out.print("|\n\n\n");
-		return new Drink(nomeBe, teorBe, qntBe, estBe, precoBe);
+		return new Drink(nameDr, contentDr, quantityDr, stockDr, priceDr);
 	}
 
-	public void compraBebida(ArrayList<Drink> bebidas){
-		String nome;
-		int i, qnt;
-		System.out.print("\n|   Digite o nome da bebida: ");
-		nome = in.nextLine();
-		nome = in.nextLine();
+	public void buyDrink(ArrayList<Drink> drinks){
+		String name;
+		int i, quantity;
+		System.out.print("\n|   Enter the name of the drink: ");
+		name = in.nextLine();
+		name = in.nextLine();
 		System.out.println("|\n");
-		for(i = 0; i < bebidas.size(); i++){
-			Drink aux = bebidas.get(i);
-			if(aux.nomeBebida.equals(nome)){
-				System.out.print("\n\n|   Bebida encontrada, quantidade em estoque: " + aux.estoqueBebida + "|\nQual a quantidade solicitada: ");
-				qnt = in.nextInt();
-				aux.estoqueBebida += qnt;
-				System.out.println("\n\n|   Estoque atualizado com sucesso|\n\n");
+		for(i = 0; i < drinks.size(); i++){
+			Drink aux = drinks.get(i);
+			if(aux.drinkName.equals(name)){
+				System.out.print("\n\n|   Drink found, quantity in stock: " + aux.drinkStock + "|\nWhat quantity is requested: ");
+				quantity = in.nextInt();
+				aux.drinkStock += quantity;
+				System.out.println("\n\n|   Stock updated|\n\n");
 			}else{
-				System.out.print("\n\n|   Bebida não encontrada.|\n\n\n");
+				System.out.print("\n\n|   Drink not found.|\n\n\n");
 			}
 		}
 	}
 
-	public void vendeBebida(ArrayList<Drink> bebidas){
-		String nome;
-		int i, qnt;
-		System.out.print("\n|   Digite o nome da bebida: ");
-		nome = in.nextLine();
-		nome = in.nextLine();
+	public void sellDrink(ArrayList<Drink> drinks){
+		String name;
+		int i, quantity;
+		System.out.print("\n|   Enter the name of the drink: ");
+		name = in.nextLine();
+		name = in.nextLine();
 		System.out.println("|\n");
-		for(i = 0; i < bebidas.size(); i++){
-			Drink aux = bebidas.get(i);
-			if(aux.nomeBebida.equals(nome)){
-				System.out.print("\n\n|   Bebida encontrada, quantidade em estoque: " + aux.estoqueBebida + "|\nQual a quantidade solicitada: ");
-				qnt = in.nextInt();
-				if(aux.confereEstoque(qnt)){
+		for(i = 0; i < drinks.size(); i++){
+			Drink aux = drinks.get(i);
+			if(aux.drinkName.equals(name)){
+				System.out.print("\n\n|   Drink found, quantity in stock: " + aux.drinkStock + "|\nWhat quantity is requested: ");
+				quantity = in.nextInt();
+				if(aux.checkStock(quantity)){
 					DecimalFormat auxFormatValue = new DecimalFormat("0.##");
-					String value = auxFormatValue.format((aux.preco*qnt));
-					aux.estoqueBebida -= qnt;
-					System.out.print("\n\n|   Valor total: " + value + "|\n|   Venda efetuada.|\n\n\n");
+					String value = auxFormatValue.format((aux.price*quantity));
+					aux.drinkStock -= quantity;
+					System.out.print("\n\n|   Total: " + value + "|\n|   Sale made.|\n\n\n");
 				}else{
-					System.out.print("\n\n|   Quantidade em estoque inferior a solicitada.|\n|   Quantidade em estoque: " + aux.estoqueBebida + "|\n|   Quantidade solicitada: " + qnt + "|\n|   Venda não efetuada.|\n\n\n");
+					System.out.print("\n\n|   Less in stock than requested.|\n|   Quantity in stock: " + aux.drinkStock + "|\n|   Quantity requested: " + quantity + "|\n|   Sale not made.|\n\n\n");
 					break;
 				}
 			}else{
-				System.out.print("\n\n|   Bebida não encontrada.|\n\n\n");
+				System.out.print("\n\n|   Drink not found.|\n\n\n");
 			}
 		}
 	}
 
 	public String toString(){
-		return "\n|   Nome: " + this.nomeBebida + "|\n|   Teor alcoólico: " + this.teorAlcoolicoBebida
-		+ "%|\n|   Quantidade: " + this.quantidadeBebida + "ml|\n|   Preço: " + this.preco
-		+ "|\n|   Quantidade em estoque: " + this.estoqueBebida + "|\n";
+		return "\n|   Name: " + this.drinkName + "|\n|   Alcohol content: " + this.drinkAlcoholContent
+		+ "%|\n|   Quantity: " + this.drinkQuantity + "ml|\n|   Price: " + this.price
+		+ "|\n|   Quantity in stock: " + this.drinkStock + "|\n";
 	}
 
-	public void mostraBebidas(ArrayList<Drink> bebidas){
+	public void showDrinks(ArrayList<Drink> drinks){
 		int i;
-		for (i = 0; i < bebidas.size(); i++){
-			Drink aux = bebidas.get(i);
-			String dados = aux.toString();
-			System.out.println("\n|   Dados da bebida " + (i+1) + "|" + dados);
+		for (i = 0; i < drinks.size(); i++){
+			Drink aux = drinks.get(i);
+			String data = aux.toString();
+			System.out.println("\n|   Data of drink " + (i+1) + "|" + data);
 		}
 	}
 
-	public void mostraBebida(ArrayList<Drink> bebidas){//busca por cnpj
+	public void showDrink(ArrayList<Drink> drinks){//search by cnpj
 		int find = 0, i;
-		String nomeBe;
-		System.out.print("\n\n|   Digite o nome da bebida que deseja ver os dados: ");
-		nomeBe = in.nextLine();
-		nomeBe = in.nextLine();
+		String nameDr;
+		System.out.print("\n\n|   Enter the name of the drink whose data you want to see: ");
+		nameDr = in.nextLine();
+		nameDr = in.nextLine();
 		System.out.println("|");
-		for (i = 0; i < bebidas.size(); i++){
-			Drink aux = bebidas.get(i);
-			if(aux.nomeBebida.equals(nomeBe)){
-				String dados = aux.toString();
-				System.out.println("\n|   Dados da bebida " + "|" + dados);
+		for (i = 0; i < drinks.size(); i++){
+			Drink aux = drinks.get(i);
+			if(aux.drinkName.equals(nameDr)){
+				String data = aux.toString();
+				System.out.println("\n|   Data of drink " + "|" + data);
 				find++;
 			}else{
 
 			}
 		}
 		if(find == 0)
-			System.out.println("|   Bebida não encontrada.|");
+			System.out.println("|   Drink not found.|");
 	}
 
 }

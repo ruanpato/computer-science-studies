@@ -1,4 +1,4 @@
 class Rectangle implements AreaCalculable{
-	float altura;
-	float largura;
+	float height;
+	float width;
 }

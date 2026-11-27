@@ -1,28 +1,28 @@
 class Student{
-    int matricula;
-    String nome;
-    Course[] disciplinas = new Course[4];
-    int qtdD = 0;  
+    int enrolmentNumber;
+    String name;
+    Course[] courses = new Course[4];
+    int courseCount = 0;  
 
-    public Student(int matricula, String nome){
-		this.matricula = matricula;
-		this.nome = nome;
+    public Student(int enrolmentNumber, String name){
+		this.enrolmentNumber = enrolmentNumber;
+		this.name = name;
     }
  
-    public void matricular(Course d){
-        this.disciplinas[this.qtdD] = d;
-        this.qtdD++;
+    public void enrol(Course d){
+        this.courses[this.courseCount] = d;
+        this.courseCount++;
     }
  
     public String toString(){
         return
-            "\nNome: " + this.nome +
-            "\nMatrícula: " + this.matricula +
-            "\nDisciplinas: " + this.qtdD;
+            "\nName: " + this.name +
+            "\nEnrolment number: " + this.enrolmentNumber +
+            "\nCourses: " + this.courseCount;
     }
  
-    public void listarDisciplinas(){
-        for(Course d : this.disciplinas){
+    public void listCourses(){
+        for(Course d : this.courses){
             if(d != null)
                 System.out.println(d);
         }

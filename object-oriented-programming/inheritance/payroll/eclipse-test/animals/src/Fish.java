@@ -1,28 +1,28 @@
 public class Fish extends Animal{
-	private String caracteristica;
+	private String feature;
 
-	public Fish(String nome, String caracteristica, int comprimento, double velocidade){
-		super(nome,"cinzenta","mar",comprimento,velocidade,0);
-		this.caracteristica = caracteristica;
+	public Fish(String name, String feature, int length, double speed){
+		super(name,"cinzenta","mar",length,speed,0);
+		this.feature = feature;
 	}
 	
-	void alteraCaracteristica(String caracteristica){
-		this.caracteristica = caracteristica;
+	void changeFeature(String feature){
+		this.feature = feature;
 	}
 
-	// retorna a características de um determinado peixe;
-	String caracteristica(){
-		return this.caracteristica;
+	// returns the features of a given fish;
+	String feature(){
+		return this.feature;
 	}
 
-	//Imprimir dados
-	void dados(){
-		System.out.println("Animal: "+this.nome);
-		System.out.println("Comprimento: "+this.comprimento+" cm");
-		System.out.println("Patas: "+this.patas);
-		System.out.println("Cor: "+this.cor);
-		System.out.println("Ambiente: "+this.ambiente);
-		System.out.println("Velocidade: "+this.velocidade+" m/s");
-		System.out.println("Característica: "+this.caracteristica);
+	//Print data
+	void printData(){
+		System.out.println("Animal: "+this.name);
+		System.out.println("Length: "+this.length+" cm");
+		System.out.println("Legs: "+this.legs);
+		System.out.println("Colour: "+this.colour);
+		System.out.println("Environment: "+this.environment);
+		System.out.println("Speed: "+this.speed+" m/s");
+		System.out.println("Feature: "+this.feature);
 	}
 }

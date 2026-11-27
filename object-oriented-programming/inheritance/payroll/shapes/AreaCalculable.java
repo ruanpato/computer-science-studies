@@ -1,3 +1,3 @@
 interface AreaCalculable{
-	double calculaArea();
+	double calculateArea();
 }

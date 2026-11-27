@@ -1,19 +1,19 @@
 
-Nome: Pebledona
-Matrícula: 2000000001
-Disciplinas: 3
+Name: Pebledona
+Enrolment number: 2000000001
+Courses: 3
 
-Disciplina: Algoritmos e Programação
-Código: 11
-Créditos: 4
-Disciplina concluída
+Course: Algoritmos e Programação
+Code: 11
+Credits: 4
+Course completed
 
-Disciplina: Programação I
-Código: 13
-Créditos: 4
-Disciplina concluída
+Course: Programação I
+Code: 13
+Credits: 4
+Course completed
 
-Disciplina: Programação II
-Código: 14
-Créditos: 4
-Em andamento
+Course: Programação II
+Code: 14
+Credits: 4
+In progress

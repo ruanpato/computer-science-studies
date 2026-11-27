@@ -1,19 +1,19 @@
 
 
-|   MENU DE OPÇÕES|
-|   (1) Adicionar animal ao zoológico.|
-|   (2) Remover um animal do Zoo.|
-|   (3) Exibir todos animais cadastrados.|
-|   (4) Exibir todos mamiferos cadastrados.|
-|   (5) Exibir todos peixes cadastrados.|
-|   (6) Exibir todos os seres cadastrados no Zooloógico.|
-|   (0) Sair.
+|   OPTIONS MENU|
+|   (1) Add an animal to the zoo.|
+|   (2) Remove an animal from the Zoo.|
+|   (3) Show every registered animal.|
+|   (4) Show every registered mammal.|
+|   (5) Show every registered fish.|
+|   (6) Show every creature registered in the Zoo.|
+|   (0) Exit.
 ->
 
-|   MENO DE CADASTRO|
-|   (1) Cadastrar um Animal.|
-|   (2) Cadastrar um mamífero.|
-|   (3) Cadastrar um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Register an Animal.|
+|   (2) Register a mammal.|
+|   (3) Register a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->

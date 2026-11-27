@@ -1,24 +1,24 @@
 public class Tweet{
-	private String autor;
-	private String mensagem;
-	protected int data;
+	private String author;
+	private String message;
+	protected int date;
 	public String hash;
 
 	public void retweet(){
-		System.out.println("Autor: "+this.autor+"\nMensagem: RT "+this.mensagem+"\nData: "+this.data+"\nHash: "+this.hash); 
+		System.out.println("Author: "+this.author+"\nMessage: RT "+this.message+"\nDate: "+this.date+"\nHash: "+this.hash); 
 	}
 
 	//Getters
-	public String getAutor(){
-		return autor;
+	public String getAuthor(){
+		return author;
 	}
 
-	public String getMensagem(){
-		return mensagem;
+	public String getMessage(){
+		return message;
 	}
 
-	public int getData(){
-		return data;
+	public int getDate(){
+		return date;
 	}
 
 	public String getHash(){
@@ -26,16 +26,16 @@ public class Tweet{
 	}
 
 	//Setters
-	public void setAutor(String auxAutor){
-		this.autor = auxAutor;
+	public void setAuthor(String auxAuthor){
+		this.author = auxAuthor;
 	}
 
-	public void setMensagem(String auxMensagem){
-		this.mensagem = auxMensagem;
+	public void setMessage(String auxMessage){
+		this.message = auxMessage;
 	}
 
-	public void setData(int auxData){
-		this.data = auxData;
+	public void setDate(int auxDate){
+		this.date = auxDate;
 	}
 
 	public void setHash(String auxHash){

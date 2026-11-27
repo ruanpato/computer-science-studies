@@ -1,21 +1,21 @@
 class Fish extends Animal{
-	private String caracteristica;
+	private String feature;
 
-	public Fish(String nome, String caracteristica, int comprimento, double velocidade){
-		super(nome, "Cinzenta", "Mar", comprimento, velocidade, 0);
-		setCaracteristica(caracteristica);
+	public Fish(String name, String feature, int length, double speed){
+		super(name, "Cinzenta", "Mar", length, speed, 0);
+		setFeature(feature);
 	}
 
-	public void setCaracteristica(String caracteristica){
-		this.caracteristica = caracteristica;
+	public void setFeature(String feature){
+		this.feature = feature;
 	}
 
-	public String getCaracteristica(){ // retorna as características de um determinado peixe;
-		return this.caracteristica;
+	public String getFeature(){ // returns the features of a given fish;
+		return this.feature;
 	}
 
 	@Override
-	public void dados(){ // imprimir na tela todos os dados
-		System.out.println("Animal: " + getNome() + "\nComprimento: " + getComprimento() + " cm\nPatas: " + getPatas() + "\nCor: " + getCor() + "\nAmbiente: " + getAmbiente() + "\nVelocidade: " + getVelocidade() + " m/s");
+	public void printData(){ // print every piece of data on the screen
+		System.out.println("Animal: " + getName() + "\nLength: " + getLength() + " cm\nLegs: " + getLegs() + "\nColour: " + getColour() + "\nEnvironment: " + getEnvironment() + "\nSpeed: " + getSpeed() + " m/s");
 	}
 }

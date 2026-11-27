@@ -1,29 +1,29 @@
 public class Mammal extends Animal{
-	private String alimento;
+	private String food;
 
-	public Mammal(String nome, String cor, String alimento, int comprimento, double velocidade, int patas){
-		super(nome,cor,"Terra",comprimento,velocidade,0);
-		this.alimento = alimento;
+	public Mammal(String name, String colour, String food, int length, double speed, int legs){
+		super(name,colour,"Terra",length,speed,0);
+		this.food = food;
 	}
 
-	void alteraAlimento(String alimento){
-		this.alimento = alimento;
+	void changeFood(String food){
+		this.food = food;
 	}
 
-	// retorna o alimento de um determindado uso
-	String alimento(){
-		return this.alimento;
+	// returns the food of a given bear
+	String food(){
+		return this.food;
 	}
 
-	// imprimir na tela todos os dados
-	void dados(){
-		System.out.println("Animal: "+this.nome);
-		System.out.println("Comprimento: "+this.comprimento+" cm");
-		System.out.println("Patas: "+this.patas);
-		System.out.println("Cor: "+this.cor);
-		System.out.println("Ambiente: "+this.ambiente);
-		System.out.println("Velocidade: "+this.velocidade+" m/s");
-		System.out.println("Alimento: "+this.alimento);
+	// print every piece of data on the screen
+	void printData(){
+		System.out.println("Animal: "+this.name);
+		System.out.println("Length: "+this.length+" cm");
+		System.out.println("Legs: "+this.legs);
+		System.out.println("Colour: "+this.colour);
+		System.out.println("Environment: "+this.environment);
+		System.out.println("Speed: "+this.speed+" m/s");
+		System.out.println("Food: "+this.food);
 	} 
 
 }

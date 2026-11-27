@@ -1,36 +1,36 @@
 import java.util.*;
 
 class Publisher{
-	private int codEditora;
-	private String nome;
+	private int publisherCode;
+	private String name;
 	private String cnpj;
 
 	Scanner in = new Scanner(System.in);
 
-	public Publisher(int codEditora, String nome, String cnpj){
-		setCodEditora(codEditora);
-		setNome(nome);
+	public Publisher(int publisherCode, String name, String cnpj){
+		setPublisherCode(publisherCode);
+		setName(name);
 		setCNPJ(cnpj);
 	}
 
-	public void setCodEditora(int codEditora){
-		this.codEditora = codEditora;
+	public void setPublisherCode(int publisherCode){
+		this.publisherCode = publisherCode;
 	}
 
-	public void setNome(String nome){
-		this.nome = nome;
+	public void setName(String name){
+		this.name = name;
 	}
 
 	public void setCNPJ(String cnpj){
 		this.cnpj = cnpj;
 	}
 
-	public int getCodEditora(){
-		return this.codEditora;
+	public int getPublisherCode(){
+		return this.publisherCode;
 	}
 
-	public String getNome(){
-		return this.nome;
+	public String getName(){
+		return this.name;
 	}
 
 	public String getCNPJ(){

@@ -1,26 +1,26 @@
 
 
-|   Menu principal|
-|   1) Menu de bebidas.|
-|   2) Menu de clientes.|
-|   3) Menu de funcionários.|
-|   0) Sair|
+|   Main menu|
+|   1) Drinks menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
 
 
 
 
-|   Menu de bebidas|
-|   1) Cadastrar uma nova bebida.|
-|   2) Vender uma bebida.|
-|   3) Repor estoque de uma bebida.|
-|   4) Ver os dados de todas bebidas cadastradas.|
-|   5) Ver os dados de uma bebida especifica.|
-|   0) Voltar ao menu principal.|
-|   1938) Encerrar Programa|
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
 
 
 
 
-|   Saindo...|
+|   Exiting...|
 
 

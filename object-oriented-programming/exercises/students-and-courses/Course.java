@@ -1,30 +1,30 @@
 class Course{
-    int codigo;
-    String nome;
-    int creditos;
-    boolean concluida = false;
+    int code;
+    String name;
+    int credits;
+    boolean completed = false;
  
     public Course(){}
  
-    public Course(int codigo, String nome, int creditos, boolean concluida)
+    public Course(int code, String name, int credits, boolean completed)
     {
-        this.codigo = codigo;
-        this.nome = nome;
-        this.creditos = creditos;
-        this.concluida = concluida;
+        this.code = code;
+        this.name = name;
+        this.credits = credits;
+        this.completed = completed;
     }
  
     public String toString()
     {
         return
-            "\nDisciplina: " + this.nome +
-            "\nCódigo: " + this.codigo +
-            "\nCréditos: " + this.creditos +
-            (this.concluida ? "\nDisciplina concluída" : "\nEm andamento");
+            "\nCourse: " + this.name +
+            "\nCode: " + this.code +
+            "\nCredits: " + this.credits +
+            (this.completed ? "\nCourse completed" : "\nIn progress");
     }
  
-    public void encerrar()
+    public void close()
     {
-        this.concluida = true;
+        this.completed = true;
     }
 }

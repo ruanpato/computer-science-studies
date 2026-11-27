@@ -1,15 +1,15 @@
 class Account{
-	int numero;
-	String dono;
-	double saldo;
+	int number;
+	String owner;
+	double balance;
 
-	public boolean sacar(double valorSaque){
-		if (valorSaque<=this.saldo){
-			this.saldo-=valorSaque;
-			System.out.printf("Saque efetuado com sucesso.\nSaldo restante: R$ %2.f",this.saldo);
+	public boolean withdraw(double amount){
+		if (amount<=this.balance){
+			this.balance-=amount;
+			System.out.printf("Withdrawal made.\nBalance left: R$ %2.f",this.balance);
 			return true;
 		}else{
-			System.out.println("Saldo insuficiente.");
+			System.out.println("Not enough balance.");
 			return false;
 		}
 	}

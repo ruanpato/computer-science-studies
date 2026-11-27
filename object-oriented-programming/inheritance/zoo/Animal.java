@@ -1,69 +1,69 @@
 class Animal{
-	private String nome;
-	private int comprimento;
-	private String cor;
-	private String ambiente;
-	private double velocidade;
-	private int patas;	
+	private String name;
+	private int length;
+	private String colour;
+	private String environment;
+	private double speed;
+	private int legs;	
 
-	public Animal(String nome, String cor, String ambiente, int comprimento, double velocidade, int patas){
-		setNome(nome);
-		setCor(cor);
-		setAmbiente(ambiente);
-		setComprimento(comprimento);
-		setVelocidade(velocidade);
-		setPatas(patas);
+	public Animal(String name, String colour, String environment, int length, double speed, int legs){
+		setName(name);
+		setColour(colour);
+		setEnvironment(environment);
+		setLength(length);
+		setSpeed(speed);
+		setLegs(legs);
 	}
 
-	public void setNome(String nome){
-		this.nome = nome;
+	public void setName(String name){
+		this.name = name;
 	}
 
-	public void setCor(String cor){
-		this.cor = cor;
+	public void setColour(String colour){
+		this.colour = colour;
 	}
 
-	public void setAmbiente(String ambiente){
-		this.ambiente = ambiente;
+	public void setEnvironment(String environment){
+		this.environment = environment;
 	}
 
-	public void setComprimento(int comprimento){
-		this.comprimento = comprimento;
+	public void setLength(int length){
+		this.length = length;
 	}
 
-	public void setVelocidade(double velocidade){
-		this.velocidade = velocidade;
+	public void setSpeed(double speed){
+		this.speed = speed;
 	}
 
-	public void setPatas(int patas){
-		this.patas = patas;
+	public void setLegs(int legs){
+		this.legs = legs;
 	}
 
-	public String getNome(){
-		return this.nome;
+	public String getName(){
+		return this.name;
 	}
 
-	public int getComprimento(){
-		return this.comprimento;
+	public int getLength(){
+		return this.length;
 	}
 	
-	public int getPatas(){
-		return this.patas;
+	public int getLegs(){
+		return this.legs;
 	}
 
-	public String getCor(){
-		return this.cor;
+	public String getColour(){
+		return this.colour;
 	}
 
-	public String getAmbiente(){
-		return this.ambiente;
+	public String getEnvironment(){
+		return this.environment;
 	}
 
-	public double getVelocidade(){
-		return this.velocidade;
+	public double getSpeed(){
+		return this.speed;
 	}
 
-	public void dados(){
-		System.out.println("Animal: " + getNome() + "\nComprimento: " + getComprimento() + " cm\nPatas: " + getPatas() + "\nCor: " + getCor() + "\nAmbiente: " + getAmbiente() + "\nVelocidade: " + getVelocidade() + " m/s");
+	public void printData(){
+		System.out.println("Animal: " + getName() + "\nLength: " + getLength() + " cm\nLegs: " + getLegs() + "\nColour: " + getColour() + "\nEnvironment: " + getEnvironment() + "\nSpeed: " + getSpeed() + " m/s");
 	}
 }

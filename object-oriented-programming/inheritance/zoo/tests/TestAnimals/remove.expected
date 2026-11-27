@@ -1,200 +1,200 @@
 
 
-|   MENU DE OPÇÕES|
-|   (1) Adicionar animal ao zoológico.|
-|   (2) Remover um animal do Zoo.|
-|   (3) Exibir todos animais cadastrados.|
-|   (4) Exibir todos mamiferos cadastrados.|
-|   (5) Exibir todos peixes cadastrados.|
-|   (6) Exibir todos os seres cadastrados no Zooloógico.|
-|   (0) Sair.
+|   OPTIONS MENU|
+|   (1) Add an animal to the zoo.|
+|   (2) Remove an animal from the Zoo.|
+|   (3) Show every registered animal.|
+|   (4) Show every registered mammal.|
+|   (5) Show every registered fish.|
+|   (6) Show every creature registered in the Zoo.|
+|   (0) Exit.
 ->
 
-|   MENO DE CADASTRO|
-|   (1) Cadastrar um Animal.|
-|   (2) Cadastrar um mamífero.|
-|   (3) Cadastrar um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Register an Animal.|
+|   (2) Register a mammal.|
+|   (3) Register a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
-|   Nome:
-->|   Cor:
-->|   Ambiente:
-->|   Comprimento:
-->|   Velocidade:
-->|   Patas:
-->
-
-|   MENO DE CADASTRO|
-|   (1) Cadastrar um Animal.|
-|   (2) Cadastrar um mamífero.|
-|   (3) Cadastrar um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   Name:
+->|   Colour:
+->|   Environment:
+->|   Length:
+->|   Speed:
+->|   Legs:
 ->
 
-|   MENU DE OPÇÕES|
-|   (1) Adicionar animal ao zoológico.|
-|   (2) Remover um animal do Zoo.|
-|   (3) Exibir todos animais cadastrados.|
-|   (4) Exibir todos mamiferos cadastrados.|
-|   (5) Exibir todos peixes cadastrados.|
-|   (6) Exibir todos os seres cadastrados no Zooloógico.|
-|   (0) Sair.
+|   REGISTRATION MENU|
+|   (1) Register an Animal.|
+|   (2) Register a mammal.|
+|   (3) Register a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   OPTIONS MENU|
+|   (1) Add an animal to the zoo.|
+|   (2) Remove an animal from the Zoo.|
+|   (3) Show every registered animal.|
+|   (4) Show every registered mammal.|
+|   (5) Show every registered fish.|
+|   (6) Show every creature registered in the Zoo.|
+|   (0) Exit.
 ->
 
-|   Digite o nome do animal que deseja remover do Zoo.|
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
+->
+
+|   Enter the name of the animal to remove from the Zoo.|
 ->
 
 
 
 Animal: Gato
-Comprimento: 40 cm
-Patas: 4
-Cor: Preto
-Ambiente: Casa
-Velocidade: 3.5 m/s
-|   Removido com sucesso!|
+Length: 40 cm
+Legs: 4
+Colour: Preto
+Environment: Casa
+Speed: 3.5 m/s
+|   Removed!|
 
 
 
 
-|   Animal não encontrado!|
+|   Animal not found!|
 
 
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
-|   Digite o nome do animal que deseja remover do Zoo.|
+|   Enter the name of the animal to remove from the Zoo.|
 ->
 
 
-|   Animal não encontrado!|
+|   Animal not found!|
 
 
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
-|   Digite o nome do mamífero que deseja remover do Zoo.|
+|   Enter the name of the mammal to remove from the Zoo.|
 ->
 
 
 
 Animal: Urso-do-canadá
-Comprimento: 180 cm
-Patas: 4
-Cor: Vermelho
-Ambiente: Terra
-Velocidade: 0.5 m/s
-Alimento: Terra
-|   Removido com sucesso!|
+Length: 180 cm
+Legs: 4
+Colour: Vermelho
+Environment: Terra
+Speed: 0.5 m/s
+Food: Terra
+|   Removed!|
 
 
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
-|   Digite o nome do mamífero que deseja remover do Zoo.|
+|   Enter the name of the mammal to remove from the Zoo.|
 ->
 
 
 
 Animal: Tubarão
-Comprimento: 300 cm
-Patas: 0
-Cor: Cinzenta
-Ambiente: Mar
-Velocidade: 1.5 m/s
-|   Removido com sucesso!|
+Length: 300 cm
+Legs: 0
+Colour: Cinzenta
+Environment: Mar
+Speed: 1.5 m/s
+|   Removed!|
 
 
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
 
-|   Opção inválida.|
+|   Invalid option.|
 
 
 
-|   MENO DE CADASTRO|
-|   (1) Remover um Animal.|
-|   (2) Remover um mamífero.|
-|   (3) Remover um peixe.|
-|   (0) Voltar ao menu anterior|
-|   (1945) Encerrar programa.
+|   REGISTRATION MENU|
+|   (1) Remove an Animal.|
+|   (2) Remove a mammal.|
+|   (3) Remove a fish.|
+|   (0) Back to the previous menu|
+|   (1945) Close the program.
 ->
 
-|   MENU DE OPÇÕES|
-|   (1) Adicionar animal ao zoológico.|
-|   (2) Remover um animal do Zoo.|
-|   (3) Exibir todos animais cadastrados.|
-|   (4) Exibir todos mamiferos cadastrados.|
-|   (5) Exibir todos peixes cadastrados.|
-|   (6) Exibir todos os seres cadastrados no Zooloógico.|
-|   (0) Sair.
+|   OPTIONS MENU|
+|   (1) Add an animal to the zoo.|
+|   (2) Remove an animal from the Zoo.|
+|   (3) Show every registered animal.|
+|   (4) Show every registered mammal.|
+|   (5) Show every registered fish.|
+|   (6) Show every creature registered in the Zoo.|
+|   (0) Exit.
 ->
 
 |   Zoo: 
 ------------------------------
 Animal: Camelo
-Comprimento: 150 cm
-Patas: 4
-Cor: Amarelo
-Ambiente: Terra
-Velocidade: 2.5 m/s
+Length: 150 cm
+Legs: 4
+Colour: Amarelo
+Environment: Terra
+Speed: 2.5 m/s
 ------------------------------
 
-|   Não há mamíferos cadastrados.|
-------------------------------
-
-
-|   Não há mamíferos cadastrados.|
+|   No mammals registered.|
 ------------------------------
 
 
+|   No mammals registered.|
+------------------------------
 
-|   MENU DE OPÇÕES|
-|   (1) Adicionar animal ao zoológico.|
-|   (2) Remover um animal do Zoo.|
-|   (3) Exibir todos animais cadastrados.|
-|   (4) Exibir todos mamiferos cadastrados.|
-|   (5) Exibir todos peixes cadastrados.|
-|   (6) Exibir todos os seres cadastrados no Zooloógico.|
-|   (0) Sair.
+
+
+|   OPTIONS MENU|
+|   (1) Add an animal to the zoo.|
+|   (2) Remove an animal from the Zoo.|
+|   (3) Show every registered animal.|
+|   (4) Show every registered mammal.|
+|   (5) Show every registered fish.|
+|   (6) Show every creature registered in the Zoo.|
+|   (0) Exit.
 ->
 
 
-|   Saindo...|
+|   Exiting...|
 
 

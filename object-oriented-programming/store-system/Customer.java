@@ -1,110 +1,110 @@
 import java.util.*;
 
 class Customer{
-	public String nomeCliente;
-	public String cpfCliente;
-	public boolean confiabilidadeCliente;
-	public String telefoneCliente;
+	public String customerName;
+	public String customerCpf;
+	public boolean customerReliability;
+	public String customerPhone;
 
 	Scanner in = new Scanner(System.in);
 
-	public Customer(String nomeCliente, String cpfCliente, boolean confiabilidadeCliente, String telefoneCliente){
-		this.nomeCliente = nomeCliente;
-		this.cpfCliente = cpfCliente;
-		this.confiabilidadeCliente = confiabilidadeCliente;
-		this.telefoneCliente = telefoneCliente;
+	public Customer(String customerName, String customerCpf, boolean customerReliability, String customerPhone){
+		this.customerName = customerName;
+		this.customerCpf = customerCpf;
+		this.customerReliability = customerReliability;
+		this.customerPhone = customerPhone;
 	}
 
 	public String toString(){
-		String auxFiado = (this.confiabilidadeCliente == true) ? "Sim" : "Não";
-		return "\n|   Nome: " + this.nomeCliente + "|\n|   CPF: " + this.cpfCliente
-		+ "|\n|   Fiado: " + auxFiado + "|\n|   Telefone: " + this.telefoneCliente + "|\n";
+		String auxCredit = (this.customerReliability == true) ? "Yes" : "No";
+		return "\n|   Name: " + this.customerName + "|\n|   CPF: " + this.customerCpf
+		+ "|\n|   On credit: " + auxCredit + "|\n|   Phone: " + this.customerPhone + "|\n";
 	}
 
-	public void mostraClientes(ArrayList<Customer> clientes){
+	public void showCustomers(ArrayList<Customer> customers){
 		int i;
-		for (i = 0; i < clientes.size(); i++){
-			Customer aux = clientes.get(i);
-			String dados = aux.toString();
-			System.out.println("\n|   Dados do cliente " + (i+1) + "|" + dados);
+		for (i = 0; i < customers.size(); i++){
+			Customer aux = customers.get(i);
+			String data = aux.toString();
+			System.out.println("\n|   Data of customer " + (i+1) + "|" + data);
 		}
 	}
 
-	public void mostraCliente(String nomeCli, ArrayList<Customer> clientes){//busca por cnpj
+	public void showCustomer(String nameCu, ArrayList<Customer> customers){//search by cnpj
 		int find = 0, i;
-		for (i = 0; i < clientes.size(); i++){
-			Customer aux = clientes.get(i);
-			if(aux.nomeCliente.equals(nomeCli)){
-				String dados = aux.toString();
-				System.out.println("\n|   Dados do cliente " + "|" + dados);
+		for (i = 0; i < customers.size(); i++){
+			Customer aux = customers.get(i);
+			if(aux.customerName.equals(nameCu)){
+				String data = aux.toString();
+				System.out.println("\n|   Data of customer " + "|" + data);
 				find++;
 			}else{
 
 			}
 		}
 		if(find == 0)
-			System.out.println("|   Cliente não encontrado(a).|");
+			System.out.println("|   Customer not found.|");
 	}
 
-	public void menuCliente(ArrayList<Customer> clientes){
-		int opc;
+	public void customerMenu(ArrayList<Customer> customers){
+		int option;
 		do{
-			System.out.print("\n\n|   Menu de clientes|\n|   1) Cadastrar um cliente.|\n|   2) Ver todos clientes.|\n|   3) Alterar a confiabilidade de um cliente\n|   0) Voltar ao menu principal.|\n|   1938) Encerrar Programa|\n\n\n");
-			opc = in.nextInt();
-			switch(opc){
+			System.out.print("\n\n|   Customers menu|\n|   1) Register a customer.|\n|   2) See every customer.|\n|   3) Change how reliable a customer is\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+			option = in.nextInt();
+			switch(option){
 				case 1:
-					clientes.add(adicionaCliente(clientes));
+					customers.add(addCustomer(customers));
 					break;
 				case 2:
-					mostraClientes(clientes);
+					showCustomers(customers);
 					break;
 				case 3:
-					alteraConfiabilidade(clientes);
+					changeReliability(customers);
 					break;
 				case 0:
 
 					break;
 				case 1938:
-					System.out.println("\n\n|   Saindo...|\n\n");
+					System.out.println("\n\n|   Exiting...|\n\n");
 					System.exit(0);
 					break;
 				default:
-					System.out.println("\n\n|   Opção inválida|\n\n");
+					System.out.println("\n\n|   Invalid option|\n\n");
 			}
-		}while(opc != 0);
+		}while(option != 0);
 	}
 
-	public Customer adicionaCliente(ArrayList<Customer> clientes){
-		String nomeCliente, cpfCliente, telefoneFuncionario, cpfFuncionario;
-		int boleaCliente;
-		boolean confiabilidadeCliente;
-		System.out.print("\n|   Digite os dados novo cliente:|\n|   Nome: ");
-		nomeCliente = in.nextLine();
-		nomeCliente = in.nextLine();
+	public Customer addCustomer(ArrayList<Customer> customers){
+		String customerName, customerCpf, employeePhone, employeeCpf;
+		int customerBoolean;
+		boolean customerReliability;
+		System.out.print("\n|   Enter the data of the new customer:|\n|   Name: ");
+		customerName = in.nextLine();
+		customerName = in.nextLine();
 		System.out.print("|\n|   CPF: ");
-		cpfCliente = in.nextLine();
-		System.out.print("|\n|   Telefone: ");
-		telefoneCliente = in.nextLine();
-		System.out.print("|\n|   Pode vender fiado para o cliente(1 para sim ou qualquer outro número para não):");
-		boleaCliente = in.nextInt();
-		confiabilidadeCliente = (boleaCliente == 1) ? true : false;
-		return (new Customer(nomeCliente, cpfCliente, confiabilidadeCliente, telefoneCliente));
+		customerCpf = in.nextLine();
+		System.out.print("|\n|   Phone: ");
+		customerPhone = in.nextLine();
+		System.out.print("|\n|   Can the customer buy on credit(1 for yes or any other number for no):");
+		customerBoolean = in.nextInt();
+		customerReliability = (customerBoolean == 1) ? true : false;
+		return (new Customer(customerName, customerCpf, customerReliability, customerPhone));
 	}
 
-	public void alteraConfiabilidade(ArrayList<Customer> clientes){
+	public void changeReliability(ArrayList<Customer> customers){
 		int find = 0, i;
-		String nomeCli;
-		System.out.print("\n\n|   Digite o nome do cliente para alterar a sua confiabilidade nele: ");
-		nomeCli = in.nextLine();
-		nomeCli = in.nextLine();
+		String nameCu;
+		System.out.print("\n\n|   Enter the name of the customer to change how much you trust them: ");
+		nameCu = in.nextLine();
+		nameCu = in.nextLine();
 		System.out.print("|\n\n\n");
-		for (i = 0; i < clientes.size(); i++){
-			Customer aux = clientes.get(i);
-			if(aux.nomeCliente.equals(nomeCli)){
-				mostraCliente(nomeCli, clientes);
-				aux.confiabilidadeCliente = (aux.confiabilidadeCliente == true) ? false : true;
-				System.out.println("\n\n|   Agora o cliente " + ((aux.confiabilidadeCliente == true) ? "pode" : "não pode mais") + " comprar fiado.\n");
-				mostraCliente(nomeCli, clientes);
+		for (i = 0; i < customers.size(); i++){
+			Customer aux = customers.get(i);
+			if(aux.customerName.equals(nameCu)){
+				showCustomer(nameCu, customers);
+				aux.customerReliability = (aux.customerReliability == true) ? false : true;
+				System.out.println("\n\n|   Now the customer " + ((aux.customerReliability == true) ? "can" : "can no longer") + " buy on credit.\n");
+				showCustomer(nameCu, customers);
 				find++;
 				break;
 			}else{
@@ -112,7 +112,7 @@ class Customer{
 			}
 		}
 		if(find == 0)
-			System.out.println("|   Cliente não encontrado(a).|");
+			System.out.println("|   Customer not found.|");
 	}
 
 }

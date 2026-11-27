@@ -63,7 +63,7 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 Three folders do not build as they were written, and are listed in `known-build-failures.txt`:
 
-- `classes-and-objects`: `Medicamento.java` has a stray `;` inside a call (line 71).
+- `classes-and-objects`: `Medicine.java` has a stray `;` inside a call (line 71).
 - `exercises/quadratic-equation`: `Program.main` has no return type and is not `static`.
 - `inheritance/payroll/shapes`: the shapes do not implement the method of `AreaCalculable`.
 

@@ -1,26 +1,26 @@
 import java.util.*;
 
 class Laboratory{
-	private static int seqLaboratorio = 0;
-	private int codLaboratorio;
-	private String nomeFantasiaLaboratorio;
-	private String razaoSocialLaboratorio;
-	private String cnpjLaboratorio;
-	private String inscricaoEstadualLaboratorio;
-	private String enderecoLaboratorio;
-	private String telefoneLaboratorio;
+	private static int laboratorySequence = 0;
+	private int laboratoryCode;
+	private String laboratoryTradeName;
+	private String laboratoryCompanyName;
+	private String laboratoryCnpj;
+	private String laboratoryStateRegistration;
+	private String laboratoryAddress;
+	private String laboratoryPhone;
 	
-	private Laboratory(String nomeFantasiaLaboratorio, String razaoSocialLaboratorio, String cnpjLaboratorio, String inscricaoEstadualLaboratorio, String enderecoLaboratorio, String telefoneLaboratorio){
-		this.codLaboratorio = seqLaboratorio++;
-		this.nomeFantasiaLaboratorio = nomeFantasiaLaboratorio;
-		this.razaoSocialLaboratorio = razaoSocialLaboratorio;
-		this.cnpjLaboratorio = cnpjLaboratorio;
-		this.inscricaoEstadualLaboratorio = inscricaoEstadualLaboratorio;
-		this.enderecoLaboratorio = enderecoLaboratorio;
-		this.telefoneLaboratorio = telefoneLaboratorio;
+	private Laboratory(String laboratoryTradeName, String laboratoryCompanyName, String laboratoryCnpj, String laboratoryStateRegistration, String laboratoryAddress, String laboratoryPhone){
+		this.laboratoryCode = laboratorySequence++;
+		this.laboratoryTradeName = laboratoryTradeName;
+		this.laboratoryCompanyName = laboratoryCompanyName;
+		this.laboratoryCnpj = laboratoryCnpj;
+		this.laboratoryStateRegistration = laboratoryStateRegistration;
+		this.laboratoryAddress = laboratoryAddress;
+		this.laboratoryPhone = laboratoryPhone;
 	}
 
-	private void mostraLaboratorio(){
-		System.out.printf("|   Laboratório: %s|\n"+this.nomeFantasiaLaboratorio);
+	private void showLaboratory(){
+		System.out.printf("|   Laboratory: %s|\n"+this.laboratoryTradeName);
 	}
 }

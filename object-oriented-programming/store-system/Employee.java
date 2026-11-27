@@ -1,87 +1,87 @@
 import java.util.*;
 
 class Employee{
-	public static int seqIdFuncionario = 0;
-	public int idFuncionario;
-	public String nomeFuncionario;
-	public String cargoFuncionario;
-	public String telefoneFuncionario;
-	public String cpfFuncionario;
-	public double salarioFuncionario;
-	public String dataContratacao;
+	public static int employeeIdSequence = 0;
+	public int employeeId;
+	public String employeeName;
+	public String employeeRole;
+	public String employeePhone;
+	public String employeeCpf;
+	public double employeeSalary;
+	public String hiringDate;
 
 	Scanner in = new Scanner(System.in);
 
-	public Employee(String nomeFuncionario, String cargoFuncionario, String telefoneFuncionario, String cpfFuncionario, double salarioFuncionario, String dataContratacao){
-		this.idFuncionario = this.seqIdFuncionario++;
-		this.nomeFuncionario = nomeFuncionario;
-		this.cargoFuncionario = cargoFuncionario;
-		this.telefoneFuncionario = telefoneFuncionario;
-		this.cpfFuncionario = cpfFuncionario;
-		this.salarioFuncionario = salarioFuncionario;
-		this.dataContratacao = dataContratacao;
+	public Employee(String employeeName, String employeeRole, String employeePhone, String employeeCpf, double employeeSalary, String hiringDate){
+		this.employeeId = this.employeeIdSequence++;
+		this.employeeName = employeeName;
+		this.employeeRole = employeeRole;
+		this.employeePhone = employeePhone;
+		this.employeeCpf = employeeCpf;
+		this.employeeSalary = employeeSalary;
+		this.hiringDate = hiringDate;
 	}
 
 	public String toString(){
-		return "\n|   ID: " + this.idFuncionario + "|\n|   Nome: " + this.nomeFuncionario
-		+ "|\n|   Cargo: " + this.cargoFuncionario + "|\n|   Telefone: " + this.telefoneFuncionario
-		+ "|\n|   CPF: " + this.cpfFuncionario + "|\n|   Salário: " + this.salarioFuncionario
-		+ "|\n|   Data de contratação: " + this.dataContratacao + "|\n";
+		return "\n|   ID: " + this.employeeId + "|\n|   Name: " + this.employeeName
+		+ "|\n|   Role: " + this.employeeRole + "|\n|   Phone: " + this.employeePhone
+		+ "|\n|   CPF: " + this.employeeCpf + "|\n|   Salary: " + this.employeeSalary
+		+ "|\n|   Hiring date: " + this.hiringDate + "|\n";
 	}
 
-	public void mostraFuncionarios(ArrayList<Employee> bodegueiros){
+	public void showEmployees(ArrayList<Employee> bodegaKeepers){
 		int i;
-		for(i = 0; i < bodegueiros.size(); i++){
-			Employee aux = bodegueiros.get(i);
-			String dados = aux.toString();
-			System.out.println("\n|   Dados do funcionário " + (i+1) + "|" + dados);
+		for(i = 0; i < bodegaKeepers.size(); i++){
+			Employee aux = bodegaKeepers.get(i);
+			String data = aux.toString();
+			System.out.println("\n|   Data of employee " + (i+1) + "|" + data);
 		}
 	}
 
-	public void menuFuncionarios(ArrayList<Employee> funcionarios){
-		int opc;
+	public void employeesMenu(ArrayList<Employee> employees){
+		int option;
 		do{
-			System.out.print("\n\n|   Menu de funcionários|\n|   1) Cadastrar um funcionário.|\n|   2) Ver todos funcionários.|\n|   0) Voltar ao menu principal.|\n|   1938) Encerrar Programa|\n\n\n");
-			opc = in.nextInt();
-			switch(opc){
+			System.out.print("\n\n|   Employees menu|\n|   1) Register an employee.|\n|   2) See every employee.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+			option = in.nextInt();
+			switch(option){
 				case 1:
-					funcionarios.add(contrataFuncionario(funcionarios));
+					employees.add(hireEmployee(employees));
 					break;
 				case 2:
-					mostraFuncionarios(funcionarios);
+					showEmployees(employees);
 					break;
 				case 0:
 
 					break;
 				case 1938:
-					System.out.println("\n\n|   Saindo...|\n\n");
+					System.out.println("\n\n|   Exiting...|\n\n");
 					System.exit(0);
 					break;
 				default:
-					System.out.println("\n\n|   Opção inválida|\n\n");
+					System.out.println("\n\n|   Invalid option|\n\n");
 			}
-		}while(opc != 0);
+		}while(option != 0);
 	}
 
-	public Employee contrataFuncionario(ArrayList<Employee> bodegueiros){
-		String nomeFuncionario, cargoFuncionario, telefoneFuncionario, cpfFuncionario, dataContratacao;
-		double salarioFuncionario;
-		System.out.print("\n|   Digite os dados novo funcionário:|\n|   Nome: ");
-		nomeFuncionario = in.nextLine();
-		nomeFuncionario = in.nextLine();
-		System.out.print("|\n|   Cargo: ");
-		cargoFuncionario = in.nextLine();
-		System.out.print("|\n|   Telefone: ");
-		telefoneFuncionario = in.nextLine();
+	public Employee hireEmployee(ArrayList<Employee> bodegaKeepers){
+		String employeeName, employeeRole, employeePhone, employeeCpf, hiringDate;
+		double employeeSalary;
+		System.out.print("\n|   Enter the data of the new employee:|\n|   Name: ");
+		employeeName = in.nextLine();
+		employeeName = in.nextLine();
+		System.out.print("|\n|   Role: ");
+		employeeRole = in.nextLine();
+		System.out.print("|\n|   Phone: ");
+		employeePhone = in.nextLine();
 		System.out.print("|\n|   CPF: ");
-		cpfFuncionario = in.nextLine();
-		System.out.print("|\n|   Salário: ");
-		salarioFuncionario = in.nextDouble();
-		System.out.println("|\n|   Data de contratação: ");
-		dataContratacao = in.nextLine();
-		dataContratacao = in.nextLine();
+		employeeCpf = in.nextLine();
+		System.out.print("|\n|   Salary: ");
+		employeeSalary = in.nextDouble();
+		System.out.println("|\n|   Hiring date: ");
+		hiringDate = in.nextLine();
+		hiringDate = in.nextLine();
 		System.out.println("|");
-		return (new Employee(nomeFuncionario, cargoFuncionario, telefoneFuncionario, cpfFuncionario, salarioFuncionario, dataContratacao));
+		return (new Employee(employeeName, employeeRole, employeePhone, employeeCpf, employeeSalary, hiringDate));
 	}
 
 

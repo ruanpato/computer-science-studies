@@ -1,199 +1,199 @@
-|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   Cadastrar Publicação|
-|   Digite o nome. |
-->|   Digite o preço do exemplar. |
-->|   Digite o código da editora. |
+|   Register Publication|
+|   Enter the name. |
+->|   Enter the issue price. |
+->|   Enter the publisher code. |
 ->
 
-|   Editora não cadastrada!|
-|  Caso deseje cancelar o cadastro digite -1|
-|   Digite o código da editora. |
-->|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|   Publisher not registered!|
+|  To cancel the registration enter -1|
+|   Enter the publisher code. |
+->|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   Cadastrar Publicação|
-|   Digite o nome. |
-->|   Digite o preço do exemplar. |
-->|   Digite o código da editora. |
-->|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|   Register Publication|
+|   Enter the name. |
+->|   Enter the issue price. |
+->|   Enter the publisher code. |
+->|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   Cadastrar Publicação|
-|   Digite o nome. |
-->|   Digite o preço do exemplar. |
-->|   Digite o código da editora. |
-->|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
-
-
-
-|   Digite o código da editora.|
-->|   Digite o nome da editora.|
--> |   Digite o CNPJ da editora.|
--> |MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|   Register Publication|
+|   Enter the name. |
+->|   Enter the issue price. |
+->|   Enter the publisher code. |
+->|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
 
-|   Digite o código da editora.|
+|   Enter the publisher code.|
+->|   Enter the name of the publisher.|
+-> |   Enter the CNPJ of the publisher.|
+-> |OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
+
+
+
+|   Enter the publisher code.|
 ->
 
 
-|   Código inválido! Código -1 reservado pelo sistema.
+|   Invalid code! Code -1 is reserved by the system.
 
 
 
-|   Digite o código da editora.|
-->|   Digite o nome da editora.|
--> |   Digite o CNPJ da editora.|
--> |MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|   Enter the publisher code.|
+->|   Enter the name of the publisher.|
+-> |   Enter the CNPJ of the publisher.|
+-> |OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
 
-|   Digite o código da editora.|
-->|   Digite o nome da editora.|
--> |   Digite o CNPJ da editora.|
+|   Enter the publisher code.|
+->|   Enter the name of the publisher.|
+-> |   Enter the CNPJ of the publisher.|
 -> 
 
 
-|   Código inválido!|
+|   Invalid code!|
 
-|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   EDITORAS: |
+|   PUBLISHERS: |
 ------------------------------
-|   Código: 1|
-|   Nome: Borzz|
+|   Code: 1|
+|   Name: Borzz|
 |   CNPJ: 11.111.111/1111-11|
 ------------------------------
-|   Código: 2|
-|   Nome: Brazziliense|
+|   Code: 2|
+|   Name: Brazziliense|
 |   CNPJ: 22.222.222/2222-22|
 ------------------------------
-|   Código: 3|
-|   Nome: Editora Três|
+|   Code: 3|
+|   Name: Editora Três|
 |   CNPJ: não informado|
 ------------------------------
-|   Código: 4|
-|   Nome: Outra|
+|   Code: 4|
+|   Name: Outra|
 |   CNPJ: 44|
 ------------------------------
-|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   Publicacoes: 
+|   Publications: 
 ------------------------------
-PUBLICAÇÕES MENSAIS: 
-|   Código da editora: 0|
-|   Nome: Analitica do zentido|
-|   Preço do exemplar: R$ 15.32|
-|   Valor anuidade: R$ 183.84|
+MONTHLY PUBLICATIONS: 
+|   Publisher code: 0|
+|   Name: Analitica do zentido|
+|   Issue price: R$ 15.32|
+|   Annual fee: R$ 183.84|
 ------------------------------
-|   Código da editora: 0|
-|   Nome: Automóvéu|
-|   Preço do exemplar: R$ 2.32|
-|   Valor anuidade: R$ 27.84|
+|   Publisher code: 0|
+|   Name: Automóvéu|
+|   Issue price: R$ 2.32|
+|   Annual fee: R$ 27.84|
 ------------------------------
-|   Código da editora: 0|
-|   Nome: |
-|   Preço do exemplar: R$ 10|
-|   Valor anuidade: R$ 120|
+|   Publisher code: 0|
+|   Name: |
+|   Issue price: R$ 10|
+|   Annual fee: R$ 120|
 ------------------------------
-PUBLICAÇÕES SEMANAIS: 
-|   Código da editora: 0|
-|   Nome: What é MarkZismu|
-|   Preço do exemplar: R$ 0|
-|   Valor anuidade (com as entregas): R$ 0|
-|   Valor das entregas: R$ 0|
+WEEKLY PUBLICATIONS: 
+|   Publisher code: 0|
+|   Name: What é MarkZismu|
+|   Issue price: R$ 0|
+|   Annual fee (with the deliveries): R$ 0|
+|   Deliveries: R$ 0|
 ------------------------------
-|   Código da editora: 0|
-|   Nome: Engenharia da Engenharia|
-|   Preço do exemplar: R$ 1000.32|
-|   Valor anuidade (com as entregas): R$ 54617.47|
-|   Valor das entregas: R$ 50.02|
+|   Publisher code: 0|
+|   Name: Engenharia da Engenharia|
+|   Issue price: R$ 1000.32|
+|   Annual fee (with the deliveries): R$ 54617.47|
+|   Deliveries: R$ 50.02|
 ------------------------------
-|   Código da editora: 0|
-|   Nome: |
-|   Preço do exemplar: R$ 2|
-|   Valor anuidade (com as entregas): R$ 109.2|
-|   Valor das entregas: R$ 0.1|
+|   Publisher code: 0|
+|   Name: |
+|   Issue price: R$ 2|
+|   Annual fee (with the deliveries): R$ 109.2|
+|   Deliveries: R$ 0.1|
 ------------------------------
-|MENU DE OPÇÕES|
-|   (1) Cadastrar uma publicação mensal.|
-|   (2) Cadastrar uma publicação semanal.|
-|   (3) Cadastrar uma editora.|
-|   (4) Mostrar todas publicações mensais.|
-|   (5) Mostrar todas publicações semanais.|
-|   (6) Mostrar todas publicações.|
-|   (7) Mostrar todas editoras.|
-|   (0) Encerrar.|
+|OPTIONS MENU|
+|   (1) Register a monthly publication.|
+|   (2) Register a weekly publication.|
+|   (3) Register a publisher.|
+|   (4) Show every monthly publication.|
+|   (5) Show every weekly publication.|
+|   (6) Show every publication.|
+|   (7) Show every publisher.|
+|   (0) Close.|
 
 
-|   Encerrado programa...|
+|   Closing program...|
 
 

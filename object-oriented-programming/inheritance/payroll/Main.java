@@ -1,14 +1,14 @@
 public class Main{
 	public static void main(String[] args) {
 		
-		Person pessoa = new Person("Priscila", 15);
-		System.out.println(pessoa);
+		Person person = new Person("Priscila", 15);
+		System.out.println(person);
 		
-		User pessoa2 = new User("Pedro", 18, 12345, "[removed]");
-		System.out.println(pessoa2);
+		User person2 = new User("Pedro", 18, 12345, "[removed]");
+		System.out.println(person2);
 		
-		pessoa2.comparaIdadeCom(pessoa);
-		pessoa2.acessar("[removed]", 12345);
+		person2.compareAgeWith(person);
+		person2.access("[removed]", 12345);
 		
 	}
 }

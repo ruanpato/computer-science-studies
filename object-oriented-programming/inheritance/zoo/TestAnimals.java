@@ -3,43 +3,43 @@ import java.util.*;
 class TestAnimals{
 	Scanner in = new Scanner(System.in);
 
-	public void displayZoo(ArrayList<Animal> animais, ArrayList<Mammal> mamiferos, ArrayList<Fish> peixes, int opc){
+	public void displayZoo(ArrayList<Animal> animals, ArrayList<Mammal> mammals, ArrayList<Fish> fishes, int option){
 		int i;
-		if( ((animais.size() + mamiferos.size() + peixes.size()) != 0) ? true : false ){
+		if( ((animals.size() + mammals.size() + fishes.size()) != 0) ? true : false ){
 			System.out.println("\n\n|   Zoo: \n------------------------------");
-			if(opc == 3 || opc == 6){
-				for (i = 0; i < animais.size(); i++){
-					Animal auxAnimais = animais.get(i);
-					auxAnimais.dados();
+			if(option == 3 || option == 6){
+				for (i = 0; i < animals.size(); i++){
+					Animal auxAnimal = animals.get(i);
+					auxAnimal.printData();
 					System.out.println("------------------------------");
 				}
-				if( (animais.size() == 0) ? true : false )
-					System.out.println("\n|   Não há animais cadastrados.|\n------------------------------\n");
+				if( (animals.size() == 0) ? true : false )
+					System.out.println("\n|   No animals registered.|\n------------------------------\n");
 			}
-			if(opc == 4 || opc == 6){
-				for (i = 0; i < mamiferos.size(); i++){
-					Mammal auxMamiferos = mamiferos.get(i);
-					auxMamiferos.dados();
+			if(option == 4 || option == 6){
+				for (i = 0; i < mammals.size(); i++){
+					Mammal auxMammal = mammals.get(i);
+					auxMammal.printData();
 					System.out.println("------------------------------");
 				}
-				if( (mamiferos.size() == 0) ? true : false )
-					System.out.println("\n|   Não há mamíferos cadastrados.|\n------------------------------\n");
+				if( (mammals.size() == 0) ? true : false )
+					System.out.println("\n|   No mammals registered.|\n------------------------------\n");
 			}
-			if(opc == 5 || opc == 6){
-				for (i = 0; i < peixes.size(); i++){
-					Fish auxPeixes = peixes.get(i);
-					auxPeixes.dados();
+			if(option == 5 || option == 6){
+				for (i = 0; i < fishes.size(); i++){
+					Fish auxFish = fishes.get(i);
+					auxFish.printData();
 					System.out.println("------------------------------");
 				}
-				if( (peixes.size() == 0) ? true : false )
-					System.out.println("\n|   Não há mamíferos cadastrados.|\n------------------------------\n");
+				if( (fishes.size() == 0) ? true : false )
+					System.out.println("\n|   No mammals registered.|\n------------------------------\n");
 			}
 		}else{
-			System.out.println("\n\n|   Não há animais cadastrados.|\n");
+			System.out.println("\n\n|   No animals registered.|\n");
 		}
 	}
 
-	public void limpaConso(){/*
+	public void clearConsole(){/*
 		if(System.getProperty("os.name").equals("Linux"))
 			Runtime.getruntime.exec("clear");
 		else
@@ -48,196 +48,196 @@ class TestAnimals{
     	System.out.flush();  
 	}
 
-	public void menuCadastroAnimal(ArrayList<Animal> animais, ArrayList<Mammal> mamiferos, ArrayList<Fish> peixes, TestAnimals auxInterface){
-		int opt, comprimento, patas;
-		String nome, cor, ambienteOrAlimentoOrCaracteristica;
-		double velocidade;
+	public void animalRegistrationMenu(ArrayList<Animal> animals, ArrayList<Mammal> mammals, ArrayList<Fish> fishes, TestAnimals auxInterface){
+		int opt, length, legs;
+		String name, colour, environmentOrFoodOrFeature;
+		double speed;
 		do{
-			System.out.print("\n\n|   MENO DE CADASTRO|\n|   (1) Cadastrar um Animal.|\n|   (2) Cadastrar um mamífero.|\n|   (3) Cadastrar um peixe.|\n|   (0) Voltar ao menu anterior|\n|   (1945) Encerrar programa.\n->");
+			System.out.print("\n\n|   REGISTRATION MENU|\n|   (1) Register an Animal.|\n|   (2) Register a mammal.|\n|   (3) Register a fish.|\n|   (0) Back to the previous menu|\n|   (1945) Close the program.\n->");
 			opt = in.nextInt();
 			switch(opt){
 				case 1:
-					auxInterface.limpaConso();
-					System.out.print("\n|   Nome:\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					System.out.print("|   Cor:\n->");
-					cor = in.nextLine();
-					System.out.print("|   Ambiente:\n->");
-					ambienteOrAlimentoOrCaracteristica = in.nextLine();
-					System.out.print("|   Comprimento:\n->");
-					comprimento = in.nextInt();
-					System.out.print("|   Velocidade:\n->");
-					velocidade = in.nextDouble();
-					System.out.print("|   Patas:\n->");
-					patas = in.nextInt();
-					animais.add(new Animal(nome, cor, ambienteOrAlimentoOrCaracteristica, comprimento, velocidade, patas));
+					auxInterface.clearConsole();
+					System.out.print("\n|   Name:\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					System.out.print("|   Colour:\n->");
+					colour = in.nextLine();
+					System.out.print("|   Environment:\n->");
+					environmentOrFoodOrFeature = in.nextLine();
+					System.out.print("|   Length:\n->");
+					length = in.nextInt();
+					System.out.print("|   Speed:\n->");
+					speed = in.nextDouble();
+					System.out.print("|   Legs:\n->");
+					legs = in.nextInt();
+					animals.add(new Animal(name, colour, environmentOrFoodOrFeature, length, speed, legs));
 				break;
 				case 2:
-					auxInterface.limpaConso();
-					System.out.print("\n|   Nome:\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					System.out.print("|   Cor:\n->");
-					cor = in.nextLine();
-					System.out.print("|   Alimento:\n->");
-					ambienteOrAlimentoOrCaracteristica = in.nextLine();
-					System.out.print("|   Comprimento:\n->");
-					comprimento = in.nextInt();
-					System.out.print("|   Velocidade:\n->");
-					velocidade = in.nextDouble();
-					System.out.print("|   Patas:\n->");
-					patas = in.nextInt();
-					mamiferos.add(new Mammal(nome, cor, ambienteOrAlimentoOrCaracteristica, comprimento, velocidade, patas));
+					auxInterface.clearConsole();
+					System.out.print("\n|   Name:\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					System.out.print("|   Colour:\n->");
+					colour = in.nextLine();
+					System.out.print("|   Food:\n->");
+					environmentOrFoodOrFeature = in.nextLine();
+					System.out.print("|   Length:\n->");
+					length = in.nextInt();
+					System.out.print("|   Speed:\n->");
+					speed = in.nextDouble();
+					System.out.print("|   Legs:\n->");
+					legs = in.nextInt();
+					mammals.add(new Mammal(name, colour, environmentOrFoodOrFeature, length, speed, legs));
 				break;
 				case 3:
-					auxInterface.limpaConso();
-					System.out.print("\n|   Nome:\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					System.out.print("|   Caracteristica:\n->");
-					ambienteOrAlimentoOrCaracteristica = in.nextLine();
-					System.out.print("|   Comprimento:\n->");
-					comprimento = in.nextInt();
-					System.out.print("|   Velocidade:\n->");
-					velocidade = in.nextDouble();
-					peixes.add(new Fish(nome, ambienteOrAlimentoOrCaracteristica, comprimento, velocidade));
+					auxInterface.clearConsole();
+					System.out.print("\n|   Name:\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					System.out.print("|   Feature:\n->");
+					environmentOrFoodOrFeature = in.nextLine();
+					System.out.print("|   Length:\n->");
+					length = in.nextInt();
+					System.out.print("|   Speed:\n->");
+					speed = in.nextDouble();
+					fishes.add(new Fish(name, environmentOrFoodOrFeature, length, speed));
 				break;
 				case 0:
-					auxInterface.limpaConso();
+					auxInterface.clearConsole();
 				break;
 				case 1945:
 					System.exit(0);
 				break;
 				default:
-					System.out.println("\n\n\n|   Opção inválida.|\n");
+					System.out.println("\n\n\n|   Invalid option.|\n");
 			}
 		}while(opt != 0);
 	}
 
-	public void menuRemocaoAnimal(ArrayList<Animal> animais, ArrayList<Mammal> mamiferos, ArrayList<Fish> peixes, TestAnimals auxInterface){
+	public void animalRemovalMenu(ArrayList<Animal> animals, ArrayList<Mammal> mammals, ArrayList<Fish> fishes, TestAnimals auxInterface){
 		int opt, i, hlp;
-		String nome;
+		String name;
 		do{
 			hlp = 0;
-			System.out.print("\n\n|   MENO DE CADASTRO|\n|   (1) Remover um Animal.|\n|   (2) Remover um mamífero.|\n|   (3) Remover um peixe.|\n|   (0) Voltar ao menu anterior|\n|   (1945) Encerrar programa.\n->");
+			System.out.print("\n\n|   REGISTRATION MENU|\n|   (1) Remove an Animal.|\n|   (2) Remove a mammal.|\n|   (3) Remove a fish.|\n|   (0) Back to the previous menu|\n|   (1945) Close the program.\n->");
 			opt = in.nextInt();
 			switch(opt){
 				case 1:
-					System.out.print("\n\n|   Digite o nome do animal que deseja remover do Zoo.|\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					for (i = 0; i < animais.size(); i++){
-						Animal auxAnimais = animais.get(i);
-						if (auxAnimais.getNome().equals(nome)){
+					System.out.print("\n\n|   Enter the name of the animal to remove from the Zoo.|\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					for (i = 0; i < animals.size(); i++){
+						Animal auxAnimal = animals.get(i);
+						if (auxAnimal.getName().equals(name)){
 							System.out.println("\n\n\n");
-							auxAnimais.dados();
-							animais.remove(auxAnimais);
-							System.out.println("|   Removido com sucesso!|\n");
+							auxAnimal.printData();
+							animals.remove(auxAnimal);
+							System.out.println("|   Removed!|\n");
 							break;
 						}else{
 							hlp = 1;
 						}
 					}
 					if(hlp != 0)
-						System.out.println("\n\n\n|   Animal não encontrado!|\n");
+						System.out.println("\n\n\n|   Animal not found!|\n");
 				break;
 				case 2:
-					System.out.print("\n\n|   Digite o nome do mamífero que deseja remover do Zoo.|\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					for (i = 0; i < mamiferos.size(); i++){
-						Mammal auxMamiferos = mamiferos.get(i);
-						if (auxMamiferos.getNome().equals(nome)){
+					System.out.print("\n\n|   Enter the name of the mammal to remove from the Zoo.|\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					for (i = 0; i < mammals.size(); i++){
+						Mammal auxMammal = mammals.get(i);
+						if (auxMammal.getName().equals(name)){
 							System.out.println("\n\n\n");
-							auxMamiferos.dados();
-							mamiferos.remove(auxMamiferos);
-							System.out.println("|   Removido com sucesso!|\n");
+							auxMammal.printData();
+							mammals.remove(auxMammal);
+							System.out.println("|   Removed!|\n");
 							break;
 						}else{
 							hlp = 1;
 						}
 					}
 					if(hlp != 0)
-						System.out.println("\n\n\n|   Animal não encontrado!|\n");
+						System.out.println("\n\n\n|   Animal not found!|\n");
 				break;
 				case 3:
-					System.out.print("\n\n|   Digite o nome do mamífero que deseja remover do Zoo.|\n->");
-					nome = in.nextLine();
-					nome = in.nextLine();
-					for (i = 0; i < peixes.size(); i++){
-						Fish auxPeixes = peixes.get(i);
-						if (auxPeixes.getNome().equals(nome)){
+					System.out.print("\n\n|   Enter the name of the mammal to remove from the Zoo.|\n->");
+					name = in.nextLine();
+					name = in.nextLine();
+					for (i = 0; i < fishes.size(); i++){
+						Fish auxFish = fishes.get(i);
+						if (auxFish.getName().equals(name)){
 							System.out.println("\n\n\n");
-							auxPeixes.dados();
-							peixes.remove(auxPeixes);
-							System.out.println("|   Removido com sucesso!|\n");
+							auxFish.printData();
+							fishes.remove(auxFish);
+							System.out.println("|   Removed!|\n");
 							break;
 						}else{
 							hlp = 1;
 						}
 					}
 					if(hlp != 0)
-						System.out.println("\n\n\n|   Animal não encontrado!|\n");
+						System.out.println("\n\n\n|   Animal not found!|\n");
 				break;
 				case 0:
-					auxInterface.limpaConso();
+					auxInterface.clearConsole();
 				break;
 				case 1945:
 					System.exit(0);
 				break;
 				default:
-					System.out.println("\n\n\n|   Opção inválida.|\n");
+					System.out.println("\n\n\n|   Invalid option.|\n");
 			}
 		}while(opt != 0);
 	}
 
 	public static void main(String[] args) {
 		Scanner in = new Scanner(System.in);
-		ArrayList<Animal> animais = new ArrayList<>();
-		ArrayList<Mammal> mamiferos = new ArrayList<>();
-		ArrayList<Fish> peixes = new ArrayList<>();
+		ArrayList<Animal> animals = new ArrayList<>();
+		ArrayList<Mammal> mammals = new ArrayList<>();
+		ArrayList<Fish> fishes = new ArrayList<>();
 		TestAnimals auxInterface = new TestAnimals();
-		animais.add(new Animal("Camelo", "Amarelo", "Terra", 150, 2.5, 4));
-		mamiferos.add(new Mammal("Urso-do-canadá", "Vermelho", "Terra", 180, 0.5, 4));
-		peixes.add(new Fish("Tubarão", "Barbatanas e cauda.", 300, 1.5));
-		int opc = 1;
+		animals.add(new Animal("Camelo", "Amarelo", "Terra", 150, 2.5, 4));
+		mammals.add(new Mammal("Urso-do-canadá", "Vermelho", "Terra", 180, 0.5, 4));
+		fishes.add(new Fish("Tubarão", "Barbatanas e cauda.", 300, 1.5));
+		int option = 1;
 		do{
-			System.out.print("\n\n|   MENU DE OPÇÕES|\n|   (1) Adicionar animal ao zoológico.|\n|   (2) Remover um animal do Zoo.|\n|   (3) Exibir todos animais cadastrados.|\n|   (4) Exibir todos mamiferos cadastrados.|\n|   (5) Exibir todos peixes cadastrados.|\n|   (6) Exibir todos os seres cadastrados no Zooloógico.|\n|   (0) Sair.\n->");
-			opc = in.nextInt();
-			switch(opc){
+			System.out.print("\n\n|   OPTIONS MENU|\n|   (1) Add an animal to the zoo.|\n|   (2) Remove an animal from the Zoo.|\n|   (3) Show every registered animal.|\n|   (4) Show every registered mammal.|\n|   (5) Show every registered fish.|\n|   (6) Show every creature registered in the Zoo.|\n|   (0) Exit.\n->");
+			option = in.nextInt();
+			switch(option){
 				case 1:
-					auxInterface.limpaConso();
-					auxInterface.menuCadastroAnimal(animais, mamiferos, peixes, auxInterface);
+					auxInterface.clearConsole();
+					auxInterface.animalRegistrationMenu(animals, mammals, fishes, auxInterface);
 				break;
 				case 2:
-					auxInterface.limpaConso();
-					auxInterface.menuRemocaoAnimal(animais, mamiferos, peixes, auxInterface);
+					auxInterface.clearConsole();
+					auxInterface.animalRemovalMenu(animals, mammals, fishes, auxInterface);
 				break;
 				case 3:
-					auxInterface.limpaConso();
-					auxInterface.displayZoo(animais, mamiferos, peixes, opc);
+					auxInterface.clearConsole();
+					auxInterface.displayZoo(animals, mammals, fishes, option);
 				break;
 				case 4:
-					auxInterface.limpaConso();
-					auxInterface.displayZoo(animais, mamiferos, peixes, opc);
+					auxInterface.clearConsole();
+					auxInterface.displayZoo(animals, mammals, fishes, option);
 				break;
 				case 5:
-					auxInterface.limpaConso();
-					auxInterface.displayZoo(animais, mamiferos, peixes, opc);
+					auxInterface.clearConsole();
+					auxInterface.displayZoo(animals, mammals, fishes, option);
 				break;
 				case 6:
-					auxInterface.limpaConso();
-					auxInterface.displayZoo(animais, mamiferos, peixes, opc);
+					auxInterface.clearConsole();
+					auxInterface.displayZoo(animals, mammals, fishes, option);
 				break;
 				case 0:
-					System.out.println("\n\n\n|   Saindo...|\n\n");
+					System.out.println("\n\n\n|   Exiting...|\n\n");
 					System.exit(0);
 				break;
 				default:
-					System.out.println("\n\n\n|   Opção inválida.|\n\n");
+					System.out.println("\n\n\n|   Invalid option.|\n\n");
 			}
-		}while(opc != 0);
+		}while(option != 0);
 	}
 
 }

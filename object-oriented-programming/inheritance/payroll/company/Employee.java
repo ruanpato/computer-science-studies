@@ -2,13 +2,13 @@ import java.util.Scanner;
 
 public abstract class Employee{
 
-	public double definirSalario(){
-		double salario = 0.0;
+	public double defineSalary(){
+		double salary = 0.0;
 		Scanner scan = new Scanner(System.in);
-		System.out.println("Entre com o valor do salário");
-		salario = scan.nextDouble();
-		return salario;
+		System.out.println("Enter the salary");
+		salary = scan.nextDouble();
+		return salary;
 	}
 
-	public abstract double definirBeneficios(double total);
+	public abstract double defineBenefits(double total);
 }

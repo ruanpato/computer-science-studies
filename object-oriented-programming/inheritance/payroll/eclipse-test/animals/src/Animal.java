@@ -1,52 +1,52 @@
 public class Animal{
-	protected String nome;
-	protected int comprimento;
-	protected int patas;
-	protected String cor;
-	protected String ambiente;
-	protected double velocidade;
+	protected String name;
+	protected int length;
+	protected int legs;
+	protected String colour;
+	protected String environment;
+	protected double speed;
 
-	//Construtor
-	public Animal(String nome, String cor, String ambiente, int comprimento, double velocidade, int patas){
-		this.nome = nome;
-		this.cor = cor;
-		this.ambiente = ambiente;
-		this.comprimento = comprimento;
-		this.velocidade = velocidade;
-		this.patas = 4;
-	}
-
-	void alteraNome(String nome){
-		this.nome = nome;
-	}
-	
-	void alteraComprimento(int comprimento){
-		this.comprimento = comprimento;
-	}
-	
-	void alteraPatas(int patas){
-		this.patas = patas;
+	//Constructor
+	public Animal(String name, String colour, String environment, int length, double speed, int legs){
+		this.name = name;
+		this.colour = colour;
+		this.environment = environment;
+		this.length = length;
+		this.speed = speed;
+		this.legs = 4;
 	}
 
-	void alteraCor(String cor){
-		this.cor = cor;
+	void changeName(String name){
+		this.name = name;
 	}
 	
-	void alteraAmbiente(String ambiente){
-		this.ambiente = ambiente;
+	void changeLength(int length){
+		this.length = length;
+	}
+	
+	void changeLegs(int legs){
+		this.legs = legs;
 	}
 
-	void alteraVelocidade(double velocidade){
-		this.velocidade = velocidade;
+	void changeColour(String colour){
+		this.colour = colour;
 	}
 	
-	void dados(){
-		System.out.println("Animal: "+this.nome);
-		System.out.println("Comprimento: "+this.comprimento+" cm");
-		System.out.println("Patas: "+this.patas);
-		System.out.println("Cor: "+this.cor);
-		System.out.println("Ambiente: "+this.ambiente);
-		System.out.println("Velocidade: "+this.velocidade+" m/s");
+	void changeEnvironment(String environment){
+		this.environment = environment;
+	}
+
+	void changeSpeed(double speed){
+		this.speed = speed;
+	}
+	
+	void printData(){
+		System.out.println("Animal: "+this.name);
+		System.out.println("Length: "+this.length+" cm");
+		System.out.println("Legs: "+this.legs);
+		System.out.println("Colour: "+this.colour);
+		System.out.println("Environment: "+this.environment);
+		System.out.println("Speed: "+this.speed+" m/s");
 	}
 
 }

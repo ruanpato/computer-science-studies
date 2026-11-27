@@ -1,22 +1,22 @@
 class Mammal extends Animal{
-	private String alimento;
+	private String food;
 
-	public Mammal(String nome, String cor, String alimento,int comprimento, double velocidade, int patas){
-		super(nome, cor, "Terra", comprimento, velocidade, patas);
-		setAlimento(alimento);
+	public Mammal(String name, String colour, String food,int length, double speed, int legs){
+		super(name, colour, "Terra", length, speed, legs);
+		setFood(food);
 	}
 
-	public void setAlimento(String alimento){
-		this.alimento = alimento;
+	public void setFood(String food){
+		this.food = food;
 	}
 
-	public String getAlimento(){
-		return this.alimento;
+	public String getFood(){
+		return this.food;
 	}
 
 	@Override
-	public void dados(){
-		System.out.println("Animal: " + getNome() + "\nComprimento: " + getComprimento() + " cm\nPatas: " + getPatas() + "\nCor: " + getCor() + "\nAmbiente: " + getAmbiente() + "\nVelocidade: " + getVelocidade() + " m/s\nAlimento: " + getAlimento());
+	public void printData(){
+		System.out.println("Animal: " + getName() + "\nLength: " + getLength() + " cm\nLegs: " + getLegs() + "\nColour: " + getColour() + "\nEnvironment: " + getEnvironment() + "\nSpeed: " + getSpeed() + " m/s\nFood: " + getFood());
 	}
 
 }

@@ -2,9 +2,9 @@ import java.util.*;
 
 class Ternary{
 	public static void main(String[] args) {
-		int media;
+		int average;
 		Scanner in = new Scanner(System.in);
-		media = in.nextInt();
-		System.out.println(media < 4 ? "Reprovado" : media >= 7 ? "Aprovado" : "Final");
+		average = in.nextInt();
+		System.out.println(average < 4 ? "Failed" : average >= 7 ? "Passed" : "Final");
 	}
 }

@@ -2,62 +2,62 @@ import java.util.*;
 import java.text.*;
 
 class Publication{
-	private String nome;
-	private double precoExemplar;
-	protected double valorAnuidade;
-	private int codEditora;
+	private String name;
+	private double issuePrice;
+	protected double annualFee;
+	private int publisherCode;
 
 	Scanner in = new Scanner(System.in);
 
-	public Publication(String nome, double precoExemplar, int codEditora){
-		setNome(nome);
-		setPrecoExemplar(precoExemplar);
-		setCodEditora(codEditora);
+	public Publication(String name, double issuePrice, int publisherCode){
+		setName(name);
+		setIssuePrice(issuePrice);
+		setPublisherCode(publisherCode);
 	}
 
-	public void calcularAnuidade(){
-		setValorAnuidade( (getPrecoExemplar()*12 ));
+	public void calculateAnnualFee(){
+		setAnnualFee( (getIssuePrice()*12 ));
 	}
 
-	public void imprimirDados(){
+	public void printData(){
 		DecimalFormat df = new DecimalFormat("0.##");
 		String dx;
-		dx = df.format(getPrecoExemplar());
-		System.out.print("|   Código da editora: " + getCodEditora() + "|\n|   Nome: " + getNome() + "|\n|   Preço do exemplar: R$ " + dx);
-		dx = df.format(getValorAnuidade());
-		System.out.print("|\n|   Valor anuidade: R$ " + dx + "|\n");
+		dx = df.format(getIssuePrice());
+		System.out.print("|   Publisher code: " + getPublisherCode() + "|\n|   Name: " + getName() + "|\n|   Issue price: R$ " + dx);
+		dx = df.format(getAnnualFee());
+		System.out.print("|\n|   Annual fee: R$ " + dx + "|\n");
 	}
 
-	public void setNome(String nome){
-		this.nome = nome;
+	public void setName(String name){
+		this.name = name;
 	}
 
-	public void setPrecoExemplar(double precoExemplar){
-		this.precoExemplar = precoExemplar;
+	public void setIssuePrice(double issuePrice){
+		this.issuePrice = issuePrice;
 	}
 
-	public void setValorAnuidade(double valorAnuidade){
-		this.valorAnuidade = valorAnuidade;
+	public void setAnnualFee(double annualFee){
+		this.annualFee = annualFee;
 	}
 
-	public void setCodEditora(double valorAnuidade){
-		this.valorAnuidade = valorAnuidade;
+	public void setPublisherCode(double annualFee){
+		this.annualFee = annualFee;
 	}
 
-	public String getNome(){
-		return this.nome;
+	public String getName(){
+		return this.name;
 	}
 
-	public double getPrecoExemplar(){
-		return this.precoExemplar;
+	public double getIssuePrice(){
+		return this.issuePrice;
 	}
 
-	public double getValorAnuidade(){
-		return this.valorAnuidade;
+	public double getAnnualFee(){
+		return this.annualFee;
 	}
 
-	public int getCodEditora(){
-		return this.codEditora;
+	public int getPublisherCode(){
+		return this.publisherCode;
 	}
 
 }

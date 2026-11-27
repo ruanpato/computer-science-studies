@@ -1,17 +1,17 @@
 import java.util.*;
 
 class Date{
-	private int mesData;
-	private int diaData;
-	private int anoData;
+	private int dateMonth;
+	private int dateDay;
+	private int dateYear;
 
-	private Date(int mesData, int diaData, int anoData){
-		this.diaData = diaData;
-		this.mesData = mesData;
-		this.anoData = anoData;
+	private Date(int dateMonth, int dateDay, int dateYear){
+		this.dateDay = dateDay;
+		this.dateMonth = dateMonth;
+		this.dateYear = dateYear;
 	}
 
-	private void mostraData(){
-		System.out.printf("|   Validade: %s:%s:%s|\n", this.dia, this.mes, this.ano);
+	private void showDate(){
+		System.out.printf("|   Expiry: %s:%s:%s|\n", this.day, this.month, this.year);
 	}
 }

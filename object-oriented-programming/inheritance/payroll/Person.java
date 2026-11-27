@@ -1,23 +1,23 @@
 public class Person{
-	protected int idade;
-	protected String nome;
+	protected int age;
+	protected String name;
 	
 	
-	public Person(String nome, int idade){
-		this.idade=idade;
-		this.nome=nome;
+	public Person(String name, int age){
+		this.age=age;
+		this.name=name;
 	}
 
 	@Override
 	public String toString(){
-		return "Idade: "+this.idade+" Nome: "+this.nome;
+		return "Age: "+this.age+" Name: "+this.name;
 	}
 	
-	public void comparaIdadeCom(Person pp){
-		if(this.idade > pp.idade)
-			System.out.println(this.nome+" é mais velho!");
+	public void compareAgeWith(Person pp){
+		if(this.age > pp.age)
+			System.out.println(this.name+" is older!");
 		else
-			System.out.println(pp.nome+" é mais velho!");
+			System.out.println(pp.name+" is older!");
 	}
 	
 }

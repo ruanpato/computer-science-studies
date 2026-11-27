@@ -41,4 +41,3 @@ text: Sistemas de informação
 text: Paradigmas de Ling. de Prog.
 text: Sistemas Multimidia
 text: Coloração de Grafos
-text: '

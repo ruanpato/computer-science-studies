@@ -15,23 +15,23 @@ primeiros exercícios de console a um pequeno sistema de loja com menus.
 
 | Pasta | Ponto de entrada | O que mostra |
 |---|---|---|
-| [exercises/input](exercises/input/) | `Scan`, `Teste1` | leitura de números e texto do console com `Scanner` |
-| [exercises/bank-account](exercises/bank-account/) | `Programa` | uma classe com atributos e métodos, `Conta`, usada por um menu |
+| [exercises/input](exercises/input/) | `Scan`, `Test1` | leitura de números e texto do console com `Scanner` |
+| [exercises/bank-account](exercises/bank-account/) | `Program` | uma classe com atributos e métodos, `Account`, usada por um menu |
 | [exercises/arrays](exercises/arrays/) | `JArray` | vetores |
-| [exercises/students-and-courses](exercises/students-and-courses/) | `Programa` | objetos que guardam outros objetos: alunos e disciplinas |
-| [exercises/quadratic-equation](exercises/quadratic-equation/) | `Programa` | uma classe que resolve uma equação do segundo grau; não compila |
+| [exercises/students-and-courses](exercises/students-and-courses/) | `Program` | objetos que guardam outros objetos: alunos e disciplinas |
+| [exercises/quadratic-equation](exercises/quadratic-equation/) | `Program` | uma classe que resolve uma equação do segundo grau; não compila |
 | [exercises/review](exercises/review/) | nenhum | duas classes com getters e setters: `Material` e `Tweet` |
 | [classes-and-objects](classes-and-objects/) | nenhum | composição: um medicamento com um laboratório e uma data de validade; não compila |
-| [store-system](store-system/) | `Programa` | uma loja com bebidas, clientes, empresas e funcionários em listas, com menus |
-| [inheritance/zoo](inheritance/zoo/) | `TesteAnimais` | herança: `Animal`, com `Mamifero` e `Peixe`, gerenciados por menus |
-| [inheritance/publications](inheritance/publications/) | `Teste` | herança e sobrescrita: uma publicação semanal que muda o cálculo da anuidade |
-| [inheritance/payroll](inheritance/payroll/) | `Principal`, `Ternario` | `Usuario` estende `Pessoa` e sobrescreve `toString`; o operador ternário |
-| [inheritance/payroll/Empresa](inheritance/payroll/Empresa/) | `FolhaPagamento` | polimorfismo: uma folha de pagamento de programadores, analistas e gerentes vistos como empregados |
-| [inheritance/payroll/Interface](inheritance/payroll/Interface/) | nenhum | uma interface para figuras com área; não compila |
-| [inheritance/payroll/TrabsonMesmo](inheritance/payroll/TrabsonMesmo/) | `Program`, `TesteAnimais` | outra versão da hierarquia de animais |
-| [inheritance/payroll/testeEclipse](inheritance/payroll/testeEclipse/) | `TesteAnimais`, `HelloWorld` | a mesma hierarquia de animais e um primeiro programa, como projetos do Eclipse |
+| [store-system](store-system/) | `Program` | uma loja com bebidas, clientes, empresas e funcionários em listas, com menus |
+| [inheritance/zoo](inheritance/zoo/) | `TestAnimals` | herança: `Animal`, com `Mammal` e `Fish`, gerenciados por menus |
+| [inheritance/publications](inheritance/publications/) | `Test` | herança e sobrescrita: uma publicação semanal que muda o cálculo da anuidade |
+| [inheritance/payroll](inheritance/payroll/) | `Main`, `Ternary` | `User` estende `Person` e sobrescreve `toString`; o operador ternário |
+| [inheritance/payroll/company](inheritance/payroll/company/) | `Payroll` | polimorfismo: uma folha de pagamento de programadores, analistas e gerentes vistos como empregados |
+| [inheritance/payroll/shapes](inheritance/payroll/shapes/) | nenhum | uma interface para figuras com área; não compila |
+| [inheritance/payroll/actual-assignment](inheritance/payroll/actual-assignment/) | `Program`, `TestAnimals` | outra versão da hierarquia de animais |
+| [inheritance/payroll/eclipse-test](inheritance/payroll/eclipse-test/) | `TestAnimals`, `HelloWorld` | a mesma hierarquia de animais e um primeiro programa, como projetos do Eclipse |
 
-`inheritance/payroll` também tem `Ternario.c` e `Ternario2.c`, o operador ternário em C; eles compilam com o
+`inheritance/payroll` também tem `ternary.c` e `ternary_2.c`, o operador ternário em C; eles compilam com o
 GCC da imagem `c-cpp`.
 
 ## Como rodar
@@ -55,7 +55,7 @@ Nativo, nesta pasta, com um JDK instalado:
 | macOS | um JDK, por exemplo Temurin | `sh build.sh && sh run-tests.sh` |
 | Windows | WSL com um JDK, ou Git Bash com um JDK no `PATH` | `sh build.sh && sh run-tests.sh` |
 
-Um programa à mão: `javac -d build/store-system store-system/*.java && java -cp build/store-system Programa`.
+Um programa à mão: `javac -d build/store-system store-system/*.java && java -cp build/store-system Program`.
 
 Os comandos nativos foram conferidos no Linux, dentro do container, e não no macOS nem no Windows.
 
@@ -64,8 +64,8 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 Três pastas não compilam como foram escritas, e estão em `known-build-failures.txt`:
 
 - `classes-and-objects`: `Medicamento.java` tem um `;` sobrando dentro de uma chamada (linha 71).
-- `exercises/quadratic-equation`: `Programa.main` não tem tipo de retorno e não é `static`.
-- `inheritance/payroll/Interface`: as figuras não implementam o método de `AreaCalculavel`.
+- `exercises/quadratic-equation`: `Program.main` não tem tipo de retorno e não é `static`.
+- `inheritance/payroll/shapes`: as figuras não implementam o método de `AreaCalculable`.
 
 Também:
 

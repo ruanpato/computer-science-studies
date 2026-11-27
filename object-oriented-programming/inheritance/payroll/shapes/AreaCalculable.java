@@ -1,0 +1,3 @@
+interface AreaCalculable{
+	double calculaArea();
+}

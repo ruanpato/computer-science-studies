@@ -1,0 +1,15 @@
+import java.util.Scanner;
+
+public class Manager extends Employee{
+
+	@Override
+	public double definirBeneficios(double total){
+		double bonus = 0.0;
+		Scanner scan = new Scanner(System.in);
+		System.out.println("Entre com o valor do bônus: ");
+		bonus = scan.nextDouble();
+		total += bonus;
+		return total;
+	}
+
+}

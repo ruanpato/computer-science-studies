@@ -1,3 +1,0 @@
-interface AreaCalculavel{
-	double calculaArea();
-}

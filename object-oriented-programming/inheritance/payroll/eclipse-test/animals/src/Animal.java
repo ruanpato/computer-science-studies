@@ -14,7 +14,7 @@ public class Animal {
         this.environment = environment;
         this.length = length;
         this.speed = speed;
-        this.legs = 4;
+        this.legs = legs;
     }
 
     void changeName(String name) {

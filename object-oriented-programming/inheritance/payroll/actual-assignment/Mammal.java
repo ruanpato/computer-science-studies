@@ -2,7 +2,7 @@ public class Mammal extends Animal {
     private String food;
 
     public Mammal(String name, String colour, String food, int length, double speed, int legs) {
-        super(name, colour, "Terra", length, speed, 0);
+        super(name, colour, "Terra", length, speed, legs);
         this.food = food;
     }
 

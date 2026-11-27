@@ -9,4 +9,11 @@ To carry out an operation enter its number:
 2 - Deposit
 6 - Exit
 Enter an amount to withdraw
-[exit status 1]
+Withdrawal made.
+Balance left: R$ 70.00
+To carry out an operation enter its number:
+1 - Withdraw
+2 - Deposit
+6 - Exit
+Exiting...
+Thank you very much for using our services

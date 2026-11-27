@@ -1,0 +1,10 @@
+{
+  "name": "computer-science-studies-web-tools",
+  "private": true,
+  "description": "The formatter and the validators of the HTML and CSS works, installed in the node image.",
+  "dependencies": {
+    "csstree-validator": "4.0.1",
+    "html-validate": "11.21.1",
+    "prettier": "3.10.1"
+  }
+}

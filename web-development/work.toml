@@ -1,4 +1,4 @@
 # The pages, served by the web service; the test loads each one and submits the form.
-toolchain = "python"
+toolchain = "node"
 services = ["web"]
-test = "python tests/check_pages.py"
+test = "python3 tests/check_pages.py"

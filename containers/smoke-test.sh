@@ -215,6 +215,13 @@ cd /work/containers/node/smoke
 node hello.mjs
 node --test --test-reporter=dot hello.test.mjs
 echo "node --test: passed"
+echo "prettier $(prettier --version), html-validate $(html-validate --version), $(python3 --version), $(php --version | head -n 1)"
+prettier --check hello.html hello.css
+html-validate hello.html && echo "html-validate: hello.html is valid"
+csstree-validator hello.css && echo "csstree-validator: hello.css is valid"
+php hello.php
+php-cs-fixer --version
+php-cs-fixer check --rules=@PSR12 --using-cache=no --show-progress=none hello.php > /dev/null && echo "php-cs-fixer: hello.php follows PSR-12"
 '
 }
 

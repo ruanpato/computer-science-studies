@@ -16,7 +16,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, com GHC e Cabal | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript e TypeScript no Node.js, com npm | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versões
@@ -68,11 +68,17 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `haskell` | GHC | 9.14.1 |
 | `haskell` | Cabal | 3.16.1.0 |
 | `node` | Node.js e npm | 26.13.1 e 11.20.0 |
+| `node` | prettier, html-validate e csstree-validator, do npm (travados em [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 11.21.1 e 4.0.1 |
+| `node` | Python, para os testes de páginas | 3.13.5 (Debian 3.13.5-1) |
+| `node` | PHP de linha de comando | 8.4.28 (Debian 8.4.28-1~deb13u1) |
+| `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |
 | `r` | R | 4.6.2 |
 
-Os jars do JUnit, do google-java-format, do RARS e do MARS são baixados quando a imagem é construída, e a
-construção falha se um SHA-256 for diferente do de cima. Eles vêm do Maven Central e das versões publicadas
-no GitHub do [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), do
+Os jars do JUnit, do google-java-format, do RARS e do MARS e o phar do php-cs-fixer são baixados quando a
+imagem é construída, e a construção falha se um SHA-256 for diferente do de cima. Eles vêm do Maven Central e
+das versões publicadas no GitHub do
+[google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), do
+[php-cs-fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/tag/v3.95.29), do
 [RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) e do
 [MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), o repositório de um dos seus autores.
 

@@ -39,7 +39,7 @@ class TestAnimals {
                 }
                 if ((fishes.size() == 0) ? true : false)
                     System.out.println(
-                            "\n|   No mammals registered.|\n------------------------------\n");
+                            "\n|   No fish registered.|\n------------------------------\n");
             }
         } else {
             System.out.println("\n\n|   No animals registered.|\n");
@@ -142,7 +142,7 @@ class TestAnimals {
         do {
             hlp = 1;
             System.out.print(
-                    "\n\n|   REGISTRATION MENU|\n|   (1) Remove an Animal.|\n|   (2) Remove a mammal.|\n|   (3) Remove a fish.|\n|   (0) Back to the previous menu|\n|   (1945) Close the program.\n->");
+                    "\n\n|   REMOVAL MENU|\n|   (1) Remove an Animal.|\n|   (2) Remove a mammal.|\n|   (3) Remove a fish.|\n|   (0) Back to the previous menu|\n|   (1945) Close the program.\n->");
             opt = in.nextInt();
             switch (opt) {
                 case 1:
@@ -187,7 +187,7 @@ class TestAnimals {
                     break;
                 case 3:
                     System.out.print(
-                            "\n\n|   Enter the name of the mammal to remove from the Zoo.|\n->");
+                            "\n\n|   Enter the name of the fish to remove from the Zoo.|\n->");
                     name = in.nextLine();
                     name = in.nextLine();
                     for (i = 0; i < fishes.size(); i++) {

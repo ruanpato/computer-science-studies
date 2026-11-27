@@ -43,7 +43,7 @@
 |   (0) Exit.
 ->
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -66,7 +66,7 @@ Speed: 3.5 m/s
 
 
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -82,7 +82,7 @@ Speed: 3.5 m/s
 
 
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -106,7 +106,7 @@ Food: Terra
 
 
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -114,7 +114,7 @@ Food: Terra
 |   (1945) Close the program.
 ->
 
-|   Enter the name of the mammal to remove from the Zoo.|
+|   Enter the name of the fish to remove from the Zoo.|
 ->
 
 
@@ -129,7 +129,7 @@ Speed: 1.5 m/s
 
 
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -142,7 +142,7 @@ Speed: 1.5 m/s
 
 
 
-|   REGISTRATION MENU|
+|   REMOVAL MENU|
 |   (1) Remove an Animal.|
 |   (2) Remove a mammal.|
 |   (3) Remove a fish.|
@@ -174,7 +174,7 @@ Speed: 2.5 m/s
 ------------------------------
 
 
-|   No mammals registered.|
+|   No fish registered.|
 ------------------------------
 
 

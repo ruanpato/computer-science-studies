@@ -9,18 +9,20 @@
 # program that stops with an error leaves the line "[exit status N]" at the end of its output, and the
 # error message goes to the standard error, which is not compared.
 #
-#   sh run-tests.sh            compare
-#   sh run-tests.sh --record   write the .expected files from the current programs
+#   sh run-tests.sh [<work>]             compare, for every work of the area or for one
+#   sh run-tests.sh --record [<work>]    write the .expected files from the current programs
 set -u
 cd "$(dirname "$0")"
-record=no
-[ "${1:-}" = --record ] && record=yes
+record=no scope=.
+for arg in "$@"; do
+    if [ "$arg" = --record ]; then record=yes; else scope=$arg; fi
+done
 passed=0 failed=0
 
 mkdir -p build/test-support
 javac -encoding UTF-8 -Xlint:all -Werror -d build/test-support test-support/TerminalInput.java || exit 1
 
-inputs=$(find . -path ./build -prune -o -path '*/tests/*/*.in' -print | sed 's#^\./##' | LC_ALL=C sort)
+inputs=$(find "$scope" -path ./build -prune -o -path '*/tests/*/*.in' -print | sed 's#^\./##' | LC_ALL=C sort)
 for input in $inputs; do
     main_dir=${input%/*}
     main=${main_dir##*/}

@@ -1,0 +1,5 @@
+toolchain = "java"
+build = "cd ../.. && sh build.sh inheritance/zoo"
+test = "cd ../.. && sh test-work.sh inheritance/zoo"
+run = "cd ../.. && sh run-main.sh inheritance/zoo TestAnimals"
+clean = "cd ../.. && rm -rf build/inheritance/zoo build/unit-tests/inheritance/zoo"

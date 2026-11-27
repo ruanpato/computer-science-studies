@@ -1,0 +1,5 @@
+toolchain = "java"
+build = "cd .. && sh build.sh store-system"
+test = "cd .. && sh test-work.sh store-system"
+run = "cd .. && sh run-main.sh store-system Program"
+clean = "cd .. && rm -rf build/store-system build/unit-tests/store-system"

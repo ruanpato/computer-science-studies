@@ -1,4 +1,0 @@
-toolchain = "java"
-build = "sh build.sh"
-test = "sh run-tests.sh && sh run-unit-tests.sh && sh check-format.sh"
-clean = "rm -rf build"

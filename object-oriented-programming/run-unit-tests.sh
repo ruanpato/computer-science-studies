@@ -1,14 +1,16 @@
 #!/bin/sh
 # Compiles and runs the JUnit tests of each program folder, <folder>/tests/*.java, against the classes that
-# build.sh compiled into build/<folder>. JUNIT_JAR names the JUnit Platform Console Standalone jar; the
-# java image sets it. Run it after build.sh.
+# build.sh compiled into build/<folder>, for every work of the area or for the one named as argument.
+# JUNIT_JAR names the JUnit Platform Console Standalone jar; the java image sets it. Run it after build.sh.
+#
+#   sh run-unit-tests.sh [<work>]
 set -u
 cd "$(dirname "$0")"
 if [ -z "${JUNIT_JAR:-}" ]; then
     echo "JUNIT_JAR is not set: point it at junit-platform-console-standalone.jar"
     exit 1
 fi
-folders=$(find . -path ./build -prune -o -path '*/tests/*.java' -print \
+folders=$(find "${1:-.}" -path ./build -prune -o -path '*/tests/*.java' -print \
     | sed 's#^\./##; s#/tests/[^/]*$##' | LC_ALL=C sort -u)
 failed=0
 for folder in $folders; do

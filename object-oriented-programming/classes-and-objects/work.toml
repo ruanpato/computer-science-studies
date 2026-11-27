@@ -1,0 +1,4 @@
+toolchain = "java"
+build = "cd .. && sh build.sh classes-and-objects"
+test = "cd .. && sh test-work.sh classes-and-objects"
+clean = "cd .. && rm -rf build/classes-and-objects build/unit-tests/classes-and-objects"

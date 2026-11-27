@@ -1,0 +1,5 @@
+toolchain = "java"
+build = "cd ../.. && sh build.sh inheritance/payroll"
+test = "cd ../.. && sh test-work.sh inheritance/payroll"
+run = "cd ../.. && sh run-main.sh inheritance/payroll"
+clean = "cd ../.. && rm -rf build/inheritance/payroll build/unit-tests/inheritance/payroll"

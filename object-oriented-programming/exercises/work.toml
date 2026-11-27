@@ -1,0 +1,5 @@
+toolchain = "java"
+build = "cd .. && sh build.sh exercises"
+test = "cd .. && sh test-work.sh exercises"
+run = "cd .. && sh run-main.sh exercises"
+clean = "cd .. && rm -rf build/exercises build/unit-tests/exercises"

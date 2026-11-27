@@ -16,7 +16,7 @@ colunas, funções e triggers estão em inglês; as linhas de exemplo estão com
 
 | Pasta | Assunto | Arquivos |
 |---|---|---|
-| [schema](schema/) | DDL: tabelas, chaves primárias e chaves estrangeiras | 1 script |
+| [store-schema](store-schema/) | DDL: tabelas, chaves primárias e chaves estrangeiras | 1 script |
 | [triggers/functions/audit-trigger](triggers/functions/audit-trigger/) | uma trigger de auditoria em PL/pgSQL | 2 scripts, 1 arquivo de texto |
 | [triggers/functions/salary-raise](triggers/functions/salary-raise/) | funções em PL/pgSQL e uma trigger que altera a linha nova | 4 scripts |
 | [triggers](triggers/) | anotações com os dois exercícios de triggers | 1 arquivo de texto |
@@ -24,7 +24,7 @@ colunas, funções e triggers estão em inglês; as linhas de exemplo estão com
 
 | Arquivo | O que faz |
 |---|---|
-| `schema/create_schema.sql` | cria o banco `iMarket2017` e as tabelas `customer`, `product`, `address` e `purchase_order`; cada pedido aponta para um cliente, um produto e um endereço |
+| `store-schema/create_schema.sql` | cria o banco `iMarket2017` e as tabelas `customer`, `product`, `address` e `purchase_order`; cada pedido aponta para um cliente, um produto e um endereço |
 | `audit-trigger/employee.sql` | cria a tabela `employee` com oito empregados de exemplo, e a tabela `audit` |
 | `audit-trigger/trigger_func.sql` | cria a `audit_trig()` e a trigger `audit_trigger` que, antes de cada inserção, alteração ou remoção em `employee`, grava uma linha em `audit` com o evento (1, 2 ou 3) e a data |
 | `salary-raise/update_n.sql` | `update_n(id, percentual)` aumenta o salário de uma linha de `data` por um percentual |
@@ -66,7 +66,7 @@ simulador precisa de um compilador de C. Nesta pasta:
 
 ```sh
 createdb store
-psql -v ON_ERROR_STOP=1 -d store -f schema/create_schema.sql
+psql -v ON_ERROR_STOP=1 -d store -f store-schema/create_schema.sql
 mkdir -p build && gcc -std=c11 -Wall -Wextra -Wpedantic -o build/dbms dbms-simulator/dbms.c && build/dbms
 PGHOST=localhost PGUSER=<usuário> PGPASSWORD=<senha> PGDATABASE=postgres sh tests/run-tests.sh
 ```

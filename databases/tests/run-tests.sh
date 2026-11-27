@@ -47,7 +47,7 @@ check() { : > "$out"; case_run "$@" || failed=$((failed + 1)); }
 # those lines.
 sed -n '/^\/\/Exercise 2/,$p' triggers/trigger_exercises.txt | grep -v '^//' > "$out.flights.sql"
 
-check schema schema/create_schema.sql tests/exercise_schema.sql
+check schema store-schema/create_schema.sql tests/exercise_schema.sql
 check audit triggers/functions/audit-trigger/employee.sql triggers/functions/audit-trigger/trigger_func.sql \
     tests/exercise_audit.sql
 check data tests/data_table.sql triggers/functions/salary-raise/update_n.sql \

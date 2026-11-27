@@ -16,7 +16,7 @@ columns, functions and triggers are in English; the sample rows are as written, 
 
 | Folder | Topic | Files |
 |---|---|---|
-| [schema](schema/) | DDL: tables, primary keys and foreign keys | 1 script |
+| [store-schema](store-schema/) | DDL: tables, primary keys and foreign keys | 1 script |
 | [triggers/functions/audit-trigger](triggers/functions/audit-trigger/) | an audit trigger in PL/pgSQL | 2 scripts, 1 text file |
 | [triggers/functions/salary-raise](triggers/functions/salary-raise/) | functions in PL/pgSQL and a trigger that changes the new row | 4 scripts |
 | [triggers](triggers/) | notes with both trigger exercises | 1 text file |
@@ -24,7 +24,7 @@ columns, functions and triggers are in English; the sample rows are as written, 
 
 | File | What it does |
 |---|---|
-| `schema/create_schema.sql` | creates the database `iMarket2017` and the tables `customer`, `product`, `address` and `purchase_order`; each order points to a customer, a product and an address |
+| `store-schema/create_schema.sql` | creates the database `iMarket2017` and the tables `customer`, `product`, `address` and `purchase_order`; each order points to a customer, a product and an address |
 | `audit-trigger/employee.sql` | creates the table `employee` with eight sample employees, and the table `audit` |
 | `audit-trigger/trigger_func.sql` | creates `audit_trig()` and the trigger `audit_trigger` that, before each insert, update or delete on `employee`, writes a row to `audit` with the event (1, 2 or 3) and the date |
 | `salary-raise/update_n.sql` | `update_n(id, percent)` raises the salary of one row of `data` by a percentage |
@@ -66,7 +66,7 @@ needs a C compiler. In this folder:
 
 ```sh
 createdb store
-psql -v ON_ERROR_STOP=1 -d store -f schema/create_schema.sql
+psql -v ON_ERROR_STOP=1 -d store -f store-schema/create_schema.sql
 mkdir -p build && gcc -std=c11 -Wall -Wextra -Wpedantic -o build/dbms dbms-simulator/dbms.c && build/dbms
 PGHOST=localhost PGUSER=<user> PGPASSWORD=<password> PGDATABASE=postgres sh tests/run-tests.sh
 ```

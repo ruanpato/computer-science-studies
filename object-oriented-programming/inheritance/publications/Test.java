@@ -156,6 +156,7 @@ class Test {
                 System.out.println(
                         "\n\n|   Publisher not registered!|\n|  To cancel the registration enter -1|");
         } while (checkPublisherCode(publishers, publisherCode) != true);
+        in.nextLine(); // the rest of the line of the publisher code
         if (publisherCode != -1) {
             weeklyPublications.add(new WeeklyPublication(name, issuePrice, publisherCode));
             WeeklyPublication auxWeeklyPublication =
@@ -183,6 +184,7 @@ class Test {
                         "\n\n|   Publisher not registered!|\n|  To cancel the registration enter -1|");
             }
         } while (checkPublisherCode(publishers, publisherCode) != true);
+        in.nextLine(); // the rest of the line of the publisher code
         if (publisherCode != -1) {
             publications.add(new Publication(name, issuePrice, publisherCode));
             Publication auxPublication = publications.get((publications.size() - 1));

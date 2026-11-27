@@ -140,7 +140,7 @@ class TestAnimals {
         int opt, i, hlp;
         String name;
         do {
-            hlp = 0;
+            hlp = 1;
             System.out.print(
                     "\n\n|   REGISTRATION MENU|\n|   (1) Remove an Animal.|\n|   (2) Remove a mammal.|\n|   (3) Remove a fish.|\n|   (0) Back to the previous menu|\n|   (1945) Close the program.\n->");
             opt = in.nextInt();
@@ -157,6 +157,7 @@ class TestAnimals {
                             auxAnimal.printData();
                             animals.remove(auxAnimal);
                             System.out.println("|   Removed!|\n");
+                            hlp = 0;
                             break;
                         } else {
                             hlp = 1;
@@ -176,6 +177,7 @@ class TestAnimals {
                             auxMammal.printData();
                             mammals.remove(auxMammal);
                             System.out.println("|   Removed!|\n");
+                            hlp = 0;
                             break;
                         } else {
                             hlp = 1;
@@ -195,6 +197,7 @@ class TestAnimals {
                             auxFish.printData();
                             fishes.remove(auxFish);
                             System.out.println("|   Removed!|\n");
+                            hlp = 0;
                             break;
                         } else {
                             hlp = 1;

@@ -83,7 +83,7 @@ class Drink {
 
     public void buyDrink(ArrayList<Drink> drinks) {
         String name;
-        int i, quantity;
+        int i, quantity, find = 0;
         System.out.print("\n|   Enter the name of the drink: ");
         name = in.nextLine();
         name = in.nextLine();
@@ -91,6 +91,7 @@ class Drink {
         for (i = 0; i < drinks.size(); i++) {
             Drink aux = drinks.get(i);
             if (aux.drinkName.equals(name)) {
+                find++;
                 System.out.print(
                         "\n\n|   Drink found, quantity in stock: "
                                 + aux.drinkStock
@@ -98,15 +99,14 @@ class Drink {
                 quantity = in.nextInt();
                 aux.drinkStock += quantity;
                 System.out.println("\n\n|   Stock updated|\n\n");
-            } else {
-                System.out.print("\n\n|   Drink not found.|\n\n\n");
             }
         }
+        if (find == 0) System.out.print("\n\n|   Drink not found.|\n\n\n");
     }
 
     public void sellDrink(ArrayList<Drink> drinks) {
         String name;
-        int i, quantity;
+        int i, quantity, find = 0;
         System.out.print("\n|   Enter the name of the drink: ");
         name = in.nextLine();
         name = in.nextLine();
@@ -114,6 +114,7 @@ class Drink {
         for (i = 0; i < drinks.size(); i++) {
             Drink aux = drinks.get(i);
             if (aux.drinkName.equals(name)) {
+                find++;
                 System.out.print(
                         "\n\n|   Drink found, quantity in stock: "
                                 + aux.drinkStock
@@ -133,10 +134,9 @@ class Drink {
                                     + "|\n|   Sale not made.|\n\n\n");
                     break;
                 }
-            } else {
-                System.out.print("\n\n|   Drink not found.|\n\n\n");
             }
         }
+        if (find == 0) System.out.print("\n\n|   Drink not found.|\n\n\n");
     }
 
     public String toString() {

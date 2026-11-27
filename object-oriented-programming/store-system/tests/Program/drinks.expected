@@ -99,16 +99,6 @@
 
 
 
-|   Drink not found.|
-
-
-
-
-|   Drink not found.|
-
-
-
-
 |   Drink found, quantity in stock: 150|
 What quantity is requested: 
 
@@ -159,20 +149,30 @@ What quantity is requested:
 
 
 
-|   Drink not found.|
-
-
-
-
-|   Drink not found.|
-
-
-
-
 |   Drink found, quantity in stock: 140|
 What quantity is requested: 
 
 |   Stock updated|
+
+
+
+
+|   Drinks menu|
+|   1) Register a new drink.|
+|   2) Sell a drink.|
+|   3) Restock a drink.|
+|   4) See the data of every registered drink.|
+|   5) See the data of one drink.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the drink: |
+
+
+
+|   Drink not found.|
 
 
 

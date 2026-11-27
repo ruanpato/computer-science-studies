@@ -1,4 +1,1 @@
-
-public interface HelloScreen {
-	
-}
+public interface HelloScreen {}

@@ -1,3 +1,1 @@
-class Circle implements AreaCalculable{
-	
-}
+class Circle implements AreaCalculable {}

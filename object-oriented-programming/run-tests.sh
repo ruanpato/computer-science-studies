@@ -18,7 +18,7 @@ record=no
 passed=0 failed=0
 
 mkdir -p build/test-support
-javac -encoding UTF-8 -d build/test-support test-support/TerminalInput.java || exit 1
+javac -encoding UTF-8 -Xlint:all -Werror -d build/test-support test-support/TerminalInput.java || exit 1
 
 for input in $(find . -path ./build -prune -o -path '*/tests/*/*.in' -print | sed 's#^\./##' | LC_ALL=C sort); do
     main_dir=${input%/*}

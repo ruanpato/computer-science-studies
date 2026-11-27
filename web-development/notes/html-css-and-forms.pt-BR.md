@@ -7,7 +7,7 @@ que diz como cada parte aparece, e ela pode enviar o que uma pessoa digita para 
 meio de um formulário. Este texto acompanha os três pelas páginas desta área.
 
 **Antes de ler:** o que são um arquivo, uma pasta e uma URL, e como um navegador abre uma página.
-**Neste repositório:** o trabalho de [desenvolvimento web](../README.pt-BR.md): as primeiras páginas, a
+**Neste repositório:** os trabalhos de [desenvolvimento web](../README.pt-BR.md): as primeiras páginas, a
 página pessoal, o formulário de contato e as telas do projeto de front-end.
 
 ## A estrutura de uma página

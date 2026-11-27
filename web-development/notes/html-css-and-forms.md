@@ -7,7 +7,7 @@ each part looks, and it can send what a person types to a program on a server th
 follows the three through the pages of this area.
 
 **Before reading:** what a file, a folder and a URL are, and how a browser opens a page.
-**In this repository:** the [web development](../README.md) work: the first pages, the personal page, the
+**In this repository:** the works of [web development](../README.md): the first pages, the personal page, the
 contact form and the screens of the front-end project.
 
 ## The structure of a page

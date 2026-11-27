@@ -76,7 +76,8 @@ DECLARE
     r RECORD;
 BEGIN
     SELECT * INTO r
-    FROM available_flights;
+    FROM available_flights
+    WHERE num_flight = NEW.num_flight;
     IF (r.number_of_free_seats >= NEW.passenger) THEN
         UPDATE available_flights
         SET number_of_free_seats = number_of_free_seats - NEW.passenger, price = price + 50.0

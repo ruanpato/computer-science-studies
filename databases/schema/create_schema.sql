@@ -1,46 +1,46 @@
 CREATE DATABASE iMarket2017;
 
-CREATE TABLE cliente(
-	codc SERIAL CONSTRAINT pk_cliente PRIMARY KEY,
-	nome VARCHAR(50) NOT NULL ,
+CREATE TABLE customer(
+	customer_code SERIAL CONSTRAINT pk_customer PRIMARY KEY,
+	name VARCHAR(50) NOT NULL ,
 	email VARCHAR (30) NOT NULL,
-	senha VARCHAR(30) NOT NULL,
+	password VARCHAR(30) NOT NULL,
 	cpf BIGINT NOT NULL
 );
 
-CREATE TABLE produto(
-    codp INTEGER CONSTRAINT pk_produto PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    descricao VARCHAR(400) NOT NULL,
-    cor VARCHAR(15) NOT NULL,
-    estoque INTEGER NOT NULL,
-    peso VARCHAR(10) NOT NULL,
-    categoria VARCHAR(15) NOT NULL,
-    preco REAL NOT NULL,
-    marca VARCHAR(20) NOT NULL,
-    promocao CHAR(1) NOT NULL,
+CREATE TABLE product(
+    product_code INTEGER CONSTRAINT pk_product PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(400) NOT NULL,
+    color VARCHAR(15) NOT NULL,
+    stock INTEGER NOT NULL,
+    weight VARCHAR(10) NOT NULL,
+    category VARCHAR(15) NOT NULL,
+    price REAL NOT NULL,
+    brand VARCHAR(20) NOT NULL,
+    promotion CHAR(1) NOT NULL,
     img_list VARCHAR(40) NOT NULL,
     img_promo VARCHAR(40) NOT NULL
 );
 
-CREATE TABLE endereco(
-	id_ender SERIAL CONSTRAINT pk_endereco PRIMARY KEY,
-	cep INTEGER NOT NULL,
-	rua VARCHAR(50) NOT NULL,
-	numero VARCHAR(5) NOT NULL,
-	cidade VARCHAR(20) NOT NULL,
-	estado VARCHAR(20) NOT NULL
+CREATE TABLE address(
+	address_id SERIAL CONSTRAINT pk_address PRIMARY KEY,
+	postal_code INTEGER NOT NULL,
+	street VARCHAR(50) NOT NULL,
+	number VARCHAR(5) NOT NULL,
+	city VARCHAR(20) NOT NULL,
+	state VARCHAR(20) NOT NULL
 );
 
-CREATE TABLE pedido(
-	id_pedido SERIAL CONSTRAINT pk_pedido PRIMARY KEY,
-	data_entrega DATE NOT NULL,
-	data_compra DATE NOT NULL,
-	valor_final REAL NOT NULL,
-	codc INTEGER NOT NULL,
-	CONSTRAINT fk_pedido_cliente FOREIGN KEY(codc) REFERENCES cliente(codc),
-	codp INTEGER NOT NULL,
-	CONSTRAINT fk_pedido_produto FOREIGN KEY(codp) REFERENCES produto(codp),
-	id_ender INTEGER NOT NULL,
-	CONSTRAINT fk_endereco FOREIGN KEY(id_ender) REFERENCES endereco(id_ender)
+CREATE TABLE purchase_order(
+	order_id SERIAL CONSTRAINT pk_purchase_order PRIMARY KEY,
+	delivery_date DATE NOT NULL,
+	purchase_date DATE NOT NULL,
+	final_value REAL NOT NULL,
+	customer_code INTEGER NOT NULL,
+	CONSTRAINT fk_purchase_order_customer FOREIGN KEY(customer_code) REFERENCES customer(customer_code),
+	product_code INTEGER NOT NULL,
+	CONSTRAINT fk_purchase_order_product FOREIGN KEY(product_code) REFERENCES product(product_code),
+	address_id INTEGER NOT NULL,
+	CONSTRAINT fk_address FOREIGN KEY(address_id) REFERENCES address(address_id)
 );

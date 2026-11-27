@@ -2,5 +2,5 @@
 -- seats and prices of the flights and the bookings the trigger let in.
 INSERT INTO bookings VALUES (1, current_date, 5, 0);
 INSERT INTO bookings VALUES (2, current_date, 5, 0);
-SELECT num_flight, numberoffreeseats, price FROM availableflights ORDER BY num_flight;
+SELECT num_flight, number_of_free_seats, price FROM available_flights ORDER BY num_flight;
 SELECT num_flight, passenger FROM bookings ORDER BY num_flight;

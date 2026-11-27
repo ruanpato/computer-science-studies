@@ -1,8 +1,8 @@
- num_flight | numberoffreeseats | price 
-------------+-------------------+-------
-          0 |               100 |    10
-          1 |                 5 |  1140
-          2 |                -2 | 10140
+ num_flight | number_of_free_seats | price 
+------------+----------------------+-------
+          0 |                  100 |    10
+          1 |                    5 |  1140
+          2 |                   -2 | 10140
 (3 rows)
 
  num_flight | passenger 

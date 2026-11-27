@@ -1,6 +1,6 @@
-CREATE FUNCTION atualiza10()
+CREATE FUNCTION update_10()
 RETURNS void AS $$
 	BEGIN
-		UPDATE dados SET salary = salary*1.1;
+		UPDATE data SET salary = salary*1.1;
 	END;
 $$ LANGUAGE plpgsql;

@@ -45,7 +45,7 @@ check() { : > "$out"; case_run "$@" || failed=$((failed + 1)); }
 
 # The second exercise is only in the notes, whose comments start with //: load it from its heading on, without
 # those lines.
-sed -n '/^\/\/Atividade 2/,$p' triggers/trigger_exercises.txt | grep -v '^//' > "$out.flights.sql"
+sed -n '/^\/\/Exercise 2/,$p' triggers/trigger_exercises.txt | grep -v '^//' > "$out.flights.sql"
 
 check schema schema/create_schema.sql tests/exercise_schema.sql
 check audit triggers/functions/audit-trigger/employee.sql triggers/functions/audit-trigger/trigger_func.sql \

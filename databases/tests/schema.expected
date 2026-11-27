@@ -1,15 +1,15 @@
- table_name 
-------------
- cliente
- endereco
- pedido
- produto
+   table_name   
+----------------
+ address
+ customer
+ product
+ purchase_order
 (4 rows)
 
-      conname      | from_table | to_table 
--------------------+------------+----------
- fk_endereco       | pedido     | endereco
- fk_pedido_cliente | pedido     | cliente
- fk_pedido_produto | pedido     | produto
+          conname           |   from_table   | to_table 
+----------------------------+----------------+----------
+ fk_address                 | purchase_order | address
+ fk_purchase_order_customer | purchase_order | customer
+ fk_purchase_order_product  | purchase_order | product
 (3 rows)
 

@@ -85,7 +85,7 @@ class Customer {
     }
 
     public Customer addCustomer(ArrayList<Customer> customers) {
-        String customerName, customerCpf, employeePhone, employeeCpf;
+        String customerName, customerCpf, customerPhone;
         int customerBoolean;
         boolean customerReliability;
         System.out.print("\n|   Enter the data of the new customer:|\n|   Name: ");

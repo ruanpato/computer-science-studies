@@ -1,79 +1,81 @@
-*{
-	margin: 0;
-	padding: 0;
+* {
+  margin: 0;
+  padding: 0;
 }
 
-body{
-	background: #161712;
-	font-size: 100%;
-	font-family: Arial, Helvetica, Sans-Serif;
+body {
+  background: #161712;
+  font-size: 100%;
+  font-family: Arial, Helvetica, Sans-Serif;
 }
 
-form, input, select, textarea{
-	color: #ffffff;
+form,
+input,
+select,
+textarea {
+  color: #ffffff;
 }
 
-div.box{
-	margin: 0 auto;
-	width: 500px;
-	background: #222222;
-	position: relative;
-	top: 50px;
-	border: 2px solid #262626;
+div.box {
+  margin: 0 auto;
+  width: 500px;
+  background: #222222;
+  position: relative;
+  top: 50px;
+  border: 2px solid #262626;
 }
 
-div.box h1{
-	font-size: 18px;
-	text-transform: uppercase;
-	padding: 5px/*top*/ 0px/*right*/ 5px/*bottom*/ 0px/*left*/;
-	border-top: 1px solid #161712;
-	border-bottom: 1px solid #161712;
+div.box h1 {
+  font-size: 18px;
+  text-transform: uppercase;
+  padding: 5px /*top*/ 0px /*right*/ 5px /*bottom*/ 0px /*left*/;
+  border-top: 1px solid #161712;
+  border-bottom: 1px solid #161712;
 }
 
-div.box label{
-	width: 100%;
-	display: block;
-	background: #1C1C1C;
-	border-bottom: 1px solid #161712;
-	border-top: 1px solid #262626;
-	padding: 10px 0px 10px 0px;
+div.box label {
+  width: 100%;
+  display: block;
+  background: #1c1c1c;
+  border-bottom: 1px solid #161712;
+  border-top: 1px solid #262626;
+  padding: 10px 0px 10px 0px;
 }
 
-div.box label span{
-	display: block;
-	color: #BBBBBB;
-	font-size: 12px;
-	float: left;
-	width: 100px;
-	padding: 5px 20px 0px 5px;
-	text-align: right;
+div.box label span {
+  display: block;
+  color: #bbbbbb;
+  font-size: 12px;
+  float: left;
+  width: 100px;
+  padding: 5px 20px 0px 5px;
+  text-align: right;
 }
 
-div.box .input-text{
- 	padding: 10px;
- 	width: 200px;	
- 	background: #262626;
- 	border: 1px double #333333;
+div.box .input-text {
+  padding: 10px;
+  width: 200px;
+  background: #262626;
+  border: 1px double #333333;
 }
 
-div.box .message{
- 	padding: 7px;
- 	width: 350px;	
- 	background: #262626;
- 	border-top: 1px double #171717;
- 	border-bottom: : 1px double #333333;
- 	overflow: hidden;
- 	height: 150px;
+div.box .message {
+  padding: 7px;
+  width: 350px;
+  background: #262626;
+  border-top: 1px double #171717;
+  border-bottom: 1px double #333333;
+  overflow: hidden;
+  height: 150px;
 }
 
-
-div.box .button{
-	margin-bottom: 10px;
-	padding: 4px/*Height*/ 7px/*Width*/;
-	background: #800000;
-	width: 100px;
-	border: 0;
-	position: relative;
-	top: 10px;
-	left: 395px;
+div.box .button {
+  margin-bottom: 10px;
+  padding: 4px /*Height*/ 7px /*Width*/;
+  background: #800000;
+  width: 100px;
+  border: 0;
+  position: relative;
+  top: 10px;
+  left: 395px;
 }

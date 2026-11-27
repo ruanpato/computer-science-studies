@@ -1,4 +1,2 @@
-# These two files do not parse as they were written: a declaration of form.css has two colons, and the
-# form of form.html is never closed.
-forms-and-php/form.css
+# Does not parse as it was written: its form is never closed.
 forms-and-php/form.html

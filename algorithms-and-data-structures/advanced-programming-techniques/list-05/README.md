@@ -1,6 +1,6 @@
 # Lista 05
 
-**Programação dinamica** - Apresentação 04/03/2019(mm/dd/yyyy)
+**Programação dinamica**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1203](https://www.urionlinejudge.com.br/judge/pt/problems/view/1203) - Pontes de São Petersburgo

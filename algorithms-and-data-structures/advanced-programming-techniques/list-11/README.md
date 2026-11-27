@@ -1,6 +1,5 @@
 # Lista 11
 
-**Apresentação 06/12/2019(mm/dd/yyyy)**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1356](https://www.urionlinejudge.com.br/judge/pt/problems/view/1356) - Júpiter Ataca!

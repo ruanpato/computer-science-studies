@@ -1,6 +1,5 @@
 # Lista 12
 
-**Apresentação 06/19/2019(mm/dd/yyyy)**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1127](https://www.urionlinejudge.com.br/judge/pt/problems/view/1127) - Plágio Musical

@@ -1,6 +1,6 @@
 # Lista 06
 
-**BFS, DFS e Dijkstra** - Apresentação 04/17/2019(mm/dd/yyyy)
+**BFS, DFS e Dijkstra**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1298](https://www.urionlinejudge.com.br/judge/pt/problems/view/1298) - Corrija o labirinto

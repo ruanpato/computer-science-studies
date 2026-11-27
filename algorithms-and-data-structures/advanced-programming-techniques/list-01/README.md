@@ -1,6 +1,6 @@
 # Lista 01
 
-**Ad-hoc** - Apresentação 03/08/2019(mm/dd/yyyy)
+**Ad-hoc**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1107](https://www.urionlinejudge.com.br/judge/pt/problems/view/1107) - Escultura à Laser

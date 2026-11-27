@@ -1,6 +1,6 @@
 # Lista 09
 
-**Ford–Fulkerson, Emparelhamento Bipartido, fluxo** - Apresentação 05/24/2019(mm/dd/yyyy)
+**Ford–Fulkerson, Emparelhamento Bipartido, fluxo**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1362](https://www.urionlinejudge.com.br/judge/pt/problems/view/1362) - Minha Camiseta Me Serve

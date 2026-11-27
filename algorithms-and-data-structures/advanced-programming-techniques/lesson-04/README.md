@@ -1,4 +1,4 @@
-# Aula 04/26/2019
+# Lição 4
 
 Algoritmhs today:
 * **Dijkstra** complexity O((n+m) log n) don't work in edges with negative value

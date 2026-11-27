@@ -1,6 +1,5 @@
 # Lista 10
 
-**Apresentação 05/31/2019(mm/dd/yyyy)**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1323](https://www.urionlinejudge.com.br/judge/pt/problems/view/1323) - Feynman

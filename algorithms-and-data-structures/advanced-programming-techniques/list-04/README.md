@@ -1,6 +1,6 @@
 # Lista 04
 
-**Backtracking, Greedy(Guloso), Divisão e conquista** - Apresentação 03/29/2019(mm/dd/yyyy)
+**Backtracking, Greedy(Guloso), Divisão e conquista**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1843](https://www.urionlinejudge.com.br/judge/pt/problems/view/1843) - O Enigma do Príncipe

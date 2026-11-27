@@ -1,6 +1,6 @@
 # Lista 07
 
-**Grafos** - Apresentação 04/24/2019(mm/dd/yyyy)
+**Grafos**
 * [UVA Online Judge](https://uva.onlinejudge.org/)
   * **Problemas:**
     * [1174](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3615) - IP-TV

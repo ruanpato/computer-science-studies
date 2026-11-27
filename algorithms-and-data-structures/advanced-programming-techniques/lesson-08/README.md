@@ -1,4 +1,4 @@
-# Aula 06/19/2019
+# Lição 8
 Geometria computacional
 
 * **Anotações:**

@@ -1,4 +1,4 @@
-# Aula 05/24/2019
+# Lição 6
 
 * **Anotações:**
   * [Onze](https://www.urionlinejudge.com.br/judge/pt/problems/view/1494) - PD

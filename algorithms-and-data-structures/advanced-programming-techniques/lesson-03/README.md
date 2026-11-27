@@ -1,4 +1,4 @@
-# Aula 04/17/2019
+# Lição 3
 
 MST Minimum spanning tree: Kruskal || Prim
 

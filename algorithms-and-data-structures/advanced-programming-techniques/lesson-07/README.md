@@ -1,4 +1,4 @@
-# Aula 06/12/2019
+# Lição 7
 
 * **Anotações:**
 	* **Suffix Array\*  Suffix Tree:**

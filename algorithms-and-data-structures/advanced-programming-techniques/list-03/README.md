@@ -1,6 +1,6 @@
 # Lista 03
 
-**Bit tree, M.U.F(Disjoint Set's ||  Union Find) problems** - Apresentação 03/27/2019(mm/dd/yyyy)
+**Bit tree, M.U.F(Disjoint Set's ||  Union Find) problems**
 * [URI Online Judge](https://www.urionlinejudge.com.br)
   * **Problemas:**
     * [1112](https://www.urionlinejudge.com.br/judge/pt/problems/view/1112) - Schweisen

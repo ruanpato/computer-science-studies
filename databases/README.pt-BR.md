@@ -3,8 +3,8 @@
 # Bancos de dados
 
 SQL e PL/pgSQL de 2017 e 2018: o esquema de uma loja virtual, e funções e triggers que auditam as mudanças
-numa tabela e aumentam salários. Um arquivo em C de 2019 começa um simulador de SGBD. Os nomes de tabelas e
-colunas estão em português.
+numa tabela e aumentam salários. Um arquivo em C de 2019 começa um simulador de SGBD. Os nomes de tabelas,
+colunas, funções e triggers estão em inglês; as linhas de exemplo estão como foram escritas, em português.
 
 | | |
 |---|---|
@@ -24,14 +24,14 @@ colunas estão em português.
 
 | Arquivo | O que faz |
 |---|---|
-| `schema/create_schema.sql` | cria o banco `iMarket2017` e as tabelas `cliente`, `produto`, `endereco` e `pedido`; cada pedido aponta para um cliente, um produto e um endereço |
-| `audit-trigger/employee.sql` | cria a tabela `empregado` com oito empregados de exemplo, e a tabela `auditoria` |
-| `audit-trigger/trigger_func.sql` | cria a `auditoriaTrig()` e uma trigger que, antes de cada inserção, alteração ou remoção em `empregado`, grava uma linha em `auditoria` com o evento (1, 2 ou 3) e a data |
-| `salary-raise/update_n.sql` | `atualizaN(id, percentual)` aumenta o salário de uma linha de `dados` por um percentual |
-| `salary-raise/update_salary.sql` | `atualiza10()` aumenta todos os salários de `dados` em 10% |
-| `salary-raise/function_trigger.sql` | `atualizaN10()`, uma função de trigger que soma 10% ao salário da linha nova |
-| `salary-raise/trigger_func.sql` | a trigger `impostoSalario`, que roda a `atualizaN10()` antes de cada inserção em `dados` |
-| `triggers/trigger_exercises.txt` | o primeiro exercício de novo, e o segundo: tabelas de voos e de reservas, uma função `transacao()` que desconta os assentos de uma reserva, e o começo da sua trigger |
+| `schema/create_schema.sql` | cria o banco `iMarket2017` e as tabelas `customer`, `product`, `address` e `purchase_order`; cada pedido aponta para um cliente, um produto e um endereço |
+| `audit-trigger/employee.sql` | cria a tabela `employee` com oito empregados de exemplo, e a tabela `audit` |
+| `audit-trigger/trigger_func.sql` | cria a `audit_trig()` e a trigger `audit_trigger` que, antes de cada inserção, alteração ou remoção em `employee`, grava uma linha em `audit` com o evento (1, 2 ou 3) e a data |
+| `salary-raise/update_n.sql` | `update_n(id, percentual)` aumenta o salário de uma linha de `data` por um percentual |
+| `salary-raise/update_salary.sql` | `update_10()` aumenta todos os salários de `data` em 10% |
+| `salary-raise/function_trigger.sql` | `update_n_10()`, uma função de trigger que soma 10% ao salário da linha nova |
+| `salary-raise/trigger_func.sql` | a trigger `salary_tax`, que roda a `update_n_10()` antes de cada inserção em `data` |
+| `triggers/trigger_exercises.txt` | o primeiro exercício de novo, e o segundo: as tabelas `available_flights` e `bookings`, uma função `transaction()` que desconta os assentos de uma reserva do seu voo ou a recusa, e a trigger `purchase` que a roda antes de cada reserva |
 | `audit-trigger/trigger_exercises.txt` | uma cópia de `triggers/trigger_exercises.txt` |
 | `dbms-simulator/dbms.c` | um `main` vazio; o simulador é feito num trabalho posterior |
 
@@ -67,7 +67,7 @@ simulador precisa de um compilador de C. Nesta pasta:
 ```sh
 createdb store
 psql -v ON_ERROR_STOP=1 -d store -f schema/create_schema.sql
-mkdir -p build && gcc -std=c11 -Wall -Wextra -o build/dbms dbms-simulator/dbms.c && build/dbms
+mkdir -p build && gcc -std=c11 -Wall -Wextra -Wpedantic -o build/dbms dbms-simulator/dbms.c && build/dbms
 PGHOST=localhost PGUSER=<usuário> PGPASSWORD=<senha> PGDATABASE=postgres sh tests/run-tests.sh
 ```
 
@@ -79,22 +79,25 @@ na máquina.
 O [tests/run-tests.sh](tests/run-tests.sh) cria um banco vazio para cada caso, carrega os scripts em ordem
 com `ON_ERROR_STOP`, roda algumas consultas e compara o que elas imprimem com `tests/<caso>.expected`:
 
-- `schema`: as quatro tabelas e as três chaves estrangeiras de `pedido`;
-- `auditoria`: insere, altera e remove um empregado e lê as três linhas que a trigger gravou;
-- `dados`: roda `atualiza10()` e `atualizaN(2, 50)` em três linhas, insere uma quarta pela trigger e lê os
-  salários.
+- `schema`: as quatro tabelas e as três chaves estrangeiras de `purchase_order`;
+- `audit`: insere, altera e remove um empregado e lê as três linhas que a trigger gravou;
+- `data`: roda `update_10()` e `update_n(2, 50)` em três linhas, insere uma quarta pela trigger e lê os
+  salários;
+- `flights`: carrega o segundo exercício das anotações, sem as linhas que começam com `//`, reserva cinco
+  assentos no voo 1, que tem dez livres, e cinco no voo 2, que tem três, e lê os assentos, os preços e as
+  reservas: a primeira entra e a segunda é recusada.
 
-Depois ele roda o simulador. Uma falha mostra qual script não carregou, com o erro do PostgreSQL, ou a
-diferença em relação à saída esperada.
+Depois ele confere que o `dbms.c` segue o [.clang-format](../.clang-format) e roda o simulador. Uma falha
+mostra qual script não carregou, com o erro do PostgreSQL, ou a diferença em relação à saída esperada.
 
 ## Limitações
 
-- As funções em `dados` usam uma tabela chamada `dados` que não está no repositório. O teste cria a menor
-  tabela com que elas funcionam, com um `id` e um `salary`, em [tests/data_table.sql](tests/data_table.sql).
-- A trigger de auditoria grava o nome do empregado na coluna `usuario`, e não o usuário do banco.
+- As funções em `salary-raise` usam uma tabela chamada `data` que não está no repositório. O teste cria a
+  menor tabela com que elas funcionam, com um `id` e um `salary`, em
+  [tests/data_table.sql](tests/data_table.sql).
+- A trigger de auditoria grava o nome do empregado na coluna `user_name`, e não o usuário do banco.
 - O `CREATE DATABASE iMarket2017` cria o banco, mas o `psql` continua conectado ao banco atual, então as
   tabelas são criadas nele.
-- O segundo exercício de `triggers/trigger_exercises.txt` não carrega: as anotações usam comentários `//`, a trigger
-  não está terminada e a `transacao()` confere os assentos do primeiro voo que a tabela devolver, e não do
-  voo da reserva.
+- As anotações em `trigger_exercises.txt` marcam cada exercício com uma linha `//`, que não é SQL, então elas
+  só carregam sem essas linhas.
 - O `dbms.c` ainda não faz nada.

@@ -14,7 +14,7 @@ record=no
 [ "${1:-}" != --record ] || record=yes
 failed=0
 out=$(mktemp)
-trap 'rm -f "$out"' EXIT
+trap 'rm -f "$out" "$out.flights.sql"' EXIT
 
 sql() { psql -X -q -v ON_ERROR_STOP=1 "$@"; }
 
@@ -43,12 +43,17 @@ case_run() { # name, script files... ; the last one is the exercise that prints
 
 check() { : > "$out"; case_run "$@" || failed=$((failed + 1)); }
 
+# The second exercise is only in the notes, whose comments start with //: load it from its heading on, without
+# those lines.
+sed -n '/^\/\/Atividade 2/,$p' triggers/Triggers.txt | grep -v '^//' > "$out.flights.sql"
+
 check schema schema/scriptCriacao.sql tests/exercise-schema.sql
 check auditoria triggers/functions/atividade1/empregado.sql triggers/functions/atividade1/triggerFunc.sql \
     tests/exercise-auditoria.sql
 check dados tests/dados-table.sql triggers/functions/dados/atualizaN.sql \
     triggers/functions/dados/atualizasalario.plpgsql triggers/functions/dados/functionTrigger.sql \
     triggers/functions/dados/triggerFunc.sql tests/exercise-dados.sql
+check flights "$out.flights.sql" tests/exercise-flights.sql
 
 echo "-- the simulator"
 if [ -x build/sgbd ] && build/sgbd; then echo "ok      build/sgbd ran and exited with 0"

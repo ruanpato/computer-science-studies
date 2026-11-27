@@ -1,4 +1,3 @@
 html-basics/basic.html
-html-basics/index.html
 landing-page/assignment-1.html
 personal-page/personal-page.html

@@ -22,14 +22,14 @@ img{
 	float: left;
 }
 
-.cont{
+.content{
 	padding: 10px 95px;
 	background-color: #1CA2F1;
 	margin: 50px;
 	margin-left: 100px;
 }
 
-.input_text{
+.input-text{
 	padding: 6px 8px;
 	width: 500px;
 	margin-top: 24px;

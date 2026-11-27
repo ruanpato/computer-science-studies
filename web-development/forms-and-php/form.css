@@ -13,7 +13,7 @@ form, input, select, textarea{
 	color: #ffffff;
 }
 
-div.caixa{
+div.box{
 	margin: 0 auto;
 	width: 500px;
 	background: #222222;
@@ -22,15 +22,15 @@ div.caixa{
 	border: 2px solid #262626;
 }
 
-div.caixa h1{
+div.box h1{
 	font-size: 18px;
 	text-transform: uppercase;
-	padding: 5px/*cima*/ 0px/*direita*/ 5px/*baixo*/ 0px/*esquerda*/;
+	padding: 5px/*top*/ 0px/*right*/ 5px/*bottom*/ 0px/*left*/;
 	border-top: 1px solid #161712;
 	border-bottom: 1px solid #161712;
 }
 
-div.caixa label{
+div.box label{
 	width: 100%;
 	display: block;
 	background: #1C1C1C;
@@ -39,7 +39,7 @@ div.caixa label{
 	padding: 10px 0px 10px 0px;
 }
 
-div.caixa label span{
+div.box label span{
 	display: block;
 	color: #BBBBBB;
 	font-size: 12px;
@@ -49,14 +49,14 @@ div.caixa label span{
 	text-align: right;
 }
 
-div.caixa .input_text{
+div.box .input-text{
  	padding: 10px;
  	width: 200px;	
  	background: #262626;
  	border: 1px double #333333;
 }
 
-div.caixa .message{
+div.box .message{
  	padding: 7px;
  	width: 350px;	
  	background: #262626;
@@ -67,9 +67,9 @@ div.caixa .message{
 }
 
 
-div.caixa .button{
+div.box .button{
 	margin-bottom: 10px;
-	padding: 4px/*Altura*/ 7px/*Largura*/;
+	padding: 4px/*Height*/ 7px/*Width*/;
 	background: #800000;
 	width: 100px;
 	border: 0;

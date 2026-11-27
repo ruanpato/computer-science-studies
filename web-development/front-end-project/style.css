@@ -21,7 +21,7 @@ head, body{
 	max-width: 900px;
 }
 
-.input_search{
+.input-search{
 	padding: 6px 8px;
 	width: 100%;
 	height: 30px;
@@ -30,13 +30,13 @@ head, body{
 	border-radius: 3px;
 }
 
-.busca{
+.search{
 	padding: 6px 8px;
 	display: inline-block;
 	width: 80%;
 }
 
-.lateral{
+.side{
 	padding: 6px 8px;
 	display: inline-block;
 	float: right;
@@ -53,32 +53,32 @@ head, body{
 }
 
 
-.logSign{
+.log-sign{
 	padding: 6px 8px;
 	float: right;
 	margin-top: 0px;
 	font-size: 12;
 }
 
-.logSign a{
+.log-sign a{
 	padding: 6px 8px;
 	text-decoration: none;
 	color: white;
 	padding: 0px 15px 0px 0px;
 }
 
-.allCont{
+.all-content{
 	margin: auto;
 	width: 80%;
 }
 
-.container1{
+.container-1{
 	padding: 14px 16px;
 	width: 500px;
 	float: left;
 }
 
-.container2{
+.container-2{
 	padding: 14px 16px;
 	border-style: solid;
 	border-width: 3px;
@@ -88,7 +88,7 @@ head, body{
 	float: left;
 }
 
-.input_text{
+.input-text{
 	padding: 6px 8px;
 	width: 100%;
 	margin-top: 24px;
@@ -125,5 +125,5 @@ h3{
 	height: 30px;
 	width: 100%;
 	position: absolute;
-	margin: 0px 0px 0px; /* altura do seu footer */
+	margin: 0px 0px 0px; /* height of your footer */
 }

@@ -1,5 +1,0 @@
-# The pages, served by the web service; the test checks their format, validates them, loads each one and
-# submits the form.
-toolchain = "node"
-services = ["web"]
-test = "sh tests/check_style.sh && sh tests/validate.sh && python3 tests/check_pages.py"

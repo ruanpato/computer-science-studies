@@ -2,12 +2,15 @@
 # Validates every page with html-validate, in the rules of .htmlvalidate.json, and every stylesheet with
 # csstree-validator. The files listed in tests/known-invalid.txt do not validate as they were written; the
 # script fails when a file fails that is not on that list, or when one on the list starts to validate.
-# Run it from the folder of the work; it needs html-validate and csstree-validator.
+# With the folder of a work as argument, it checks only that work. It needs html-validate and
+# csstree-validator.
+#
+#   sh tests/validate.sh [<work>]
 set -u
 cd "$(dirname "$0")/.."
 unexpected=0 invalid=""
 log=$(mktemp)
-for file in $(find . -name '*.html' -o -name '*.css' | sed 's#^\./##' | LC_ALL=C sort); do
+for file in $(find "${1:-.}" -name '*.html' -o -name '*.css' | sed 's#^\./##' | LC_ALL=C sort); do
     case "$file" in
         *.html) html-validate --formatter text "$file" > "$log" 2>&1 ;;
         *.css) csstree-validator "$file" > "$log" 2>&1 ;;

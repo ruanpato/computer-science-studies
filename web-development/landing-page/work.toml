@@ -1,0 +1,4 @@
+toolchain = "node"
+services = ["web"]
+test = "cd .. && sh tests/test-work.sh landing-page"
+run = "cd .. && sh tests/open.sh landing-page"

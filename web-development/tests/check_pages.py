@@ -10,9 +10,10 @@ each piece of its text and each alt, title, placeholder and value attribute, wit
 and the local files it references; and what the form script answers with
 tests/expected/forms-and-php/program.php.txt.
 
-    python tests/check_pages.py              # from the folder of the work, in the services network
-    python tests/check_pages.py URL          # against another server, e.g. http://127.0.0.1:8080
-    python tests/check_pages.py --record     # write the snapshots from the pages as they are
+    python tests/check_pages.py                    # every work of the area, in the services network
+    python tests/check_pages.py --work html-basics # the pages of one work
+    python tests/check_pages.py URL                # against another server, e.g. http://127.0.0.1:8080
+    python tests/check_pages.py --record           # write the snapshots from the pages as they are
 """
 
 import difflib
@@ -27,7 +28,8 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parent.parent
 EXPECTED = WORK / "tests" / "expected"
 RECORD = "--record" in sys.argv[1:]
-ARGS = [arg for arg in sys.argv[1:] if arg != "--record"]
+SCOPE = sys.argv[sys.argv.index("--work") + 1] if "--work" in sys.argv[1:] else ""
+ARGS = [arg for arg in sys.argv[1:] if arg not in ("--record", "--work", SCOPE)]
 BASE = (ARGS[0] if ARGS else "http://web").rstrip("/") + "/web-development/"
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)")
 
@@ -134,7 +136,7 @@ def main():
             return None
         return kind, body
 
-    pages = sorted(p.relative_to(WORK).as_posix() for p in WORK.rglob("*.html"))
+    pages = sorted(p.relative_to(WORK).as_posix() for p in (WORK / SCOPE).rglob("*.html"))
     for page in pages:
         page_url = urllib.parse.urljoin(BASE, page)
         result = check(page_url, page)
@@ -161,6 +163,9 @@ def main():
                         check(urllib.parse.urljoin(target, css_ref), target[len(BASE):])
 
     # Submit the contact form once, as a browser would, and expect the page that program.php prints.
+    if SCOPE not in ("", "forms-and-php"):
+        report(pages, checked, external, failures)
+        return
     form_page = urllib.parse.urljoin(BASE, "forms-and-php/form.html")
     form = Form()
     form.feed(get(form_page)[2].decode("utf-8", errors="replace"))
@@ -175,6 +180,10 @@ def main():
             print(f"forms-and-php/form.html: submitted {', '.join(fields)} to {form.action}, which ran on the server")
             compare(f"forms-and-php/{form.action}", body.decode("utf-8", errors="replace"), failures)
 
+    report(pages, checked, external, failures)
+
+
+def report(pages, checked, external, failures):
     print(f"{len(pages)} pages and {len(checked) - len(pages)} referenced files checked")
     for ref in sorted(external):
         print(f"not followed (another site): {ref}")

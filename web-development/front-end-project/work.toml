@@ -1,0 +1,4 @@
+toolchain = "node"
+services = ["web"]
+test = "cd .. && sh tests/test-work.sh front-end-project"
+run = "cd .. && sh tests/open.sh front-end-project"

@@ -1,23 +1,33 @@
 #!/bin/sh
-# Checks that the pages and stylesheets are formatted by prettier and the PHP script follows PSR-12, as
-# php-cs-fixer checks it. Run it from the folder of the work; it needs prettier and php-cs-fixer.
+# Checks that the pages and stylesheets of every work of the area, or of the work named as argument, are
+# formatted by prettier, and that the PHP scripts follow PSR-12, as php-cs-fixer checks it. It needs
+# prettier and php-cs-fixer.
 #
-#   sh tests/check_style.sh          check
-#   sh tests/check_style.sh --fix    format the files in place
+#   sh tests/check_style.sh [<work>]          check
+#   sh tests/check_style.sh --fix [<work>]    format the files in place
 set -u
 cd "$(dirname "$0")/.."
+fix=no scope=.
+for arg in "$@"; do
+    if [ "$arg" = --fix ]; then fix=yes; else scope=$arg; fi
+done
 status=0
-if [ "${1:-}" = --fix ]; then
-    prettier --write --log-level warn "**/*.html" "**/*.css" || status=1
-    php-cs-fixer fix --rules=@PSR12 --using-cache=no --show-progress=none forms-and-php/program.php || status=1
+php=$(find "$scope" -name '*.php' | sed 's#^\./##' | LC_ALL=C sort)
+if [ "$fix" = yes ]; then
+    prettier --write --log-level warn --no-error-on-unmatched-pattern \
+        "$scope/**/*.html" "$scope/**/*.css" || status=1
+    for file in $php; do
+        php-cs-fixer fix --rules=@PSR12 --using-cache=no --show-progress=none "$file" || status=1
+    done
     exit "$status"
 fi
-prettier --check "**/*.html" "**/*.css" || status=1
-if php-cs-fixer check --rules=@PSR12 --using-cache=no --show-progress=none forms-and-php/program.php \
-        > /dev/null 2>&1; then
-    echo "forms-and-php/program.php follows PSR-12"
-else
-    echo "forms-and-php/program.php does not follow PSR-12; sh tests/check_style.sh --fix formats it"
-    status=1
-fi
+prettier --check --no-error-on-unmatched-pattern "$scope/**/*.html" "$scope/**/*.css" || status=1
+for file in $php; do
+    if php-cs-fixer check --rules=@PSR12 --using-cache=no --show-progress=none "$file" > /dev/null 2>&1; then
+        echo "$file follows PSR-12"
+    else
+        echo "$file does not follow PSR-12; sh tests/check_style.sh --fix formats it"
+        status=1
+    fi
+done
 exit "$status"

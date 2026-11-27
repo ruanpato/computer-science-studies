@@ -8,7 +8,7 @@ o código escrito para um tipo geral também funcione para cada tipo mais espec�
 essas ideias pelos programas em Java desta área.
 
 **Antes de ler:** variáveis, métodos, condicionais e laços em Java ou em C.
-**Neste repositório:** o trabalho de [programação orientada a objetos](../README.pt-BR.md): a conta
+**Neste repositório:** os trabalhos de [programação orientada a objetos](../README.pt-BR.md): a conta
 bancária, os alunos e disciplinas, o zoológico, as publicações, a folha de pagamento e a loja.
 
 ## Classes e objetos
@@ -266,7 +266,7 @@ sobre isso.
 ## Erros comuns
 
 Todos estes estavam nos programas desta área. Os cinco primeiros foram corrigidos e são cobertos por
-testes; o último está descrito nas limitações do trabalho.
+testes; o último está descrito nas limitações dos trabalhos que o têm.
 
 - **Um setter que grava outro atributo.** `setPublisherCode(double annualFee)` guardava o argumento na
   anuidade, então toda publicação tinha código de editora 0. O parâmetro e o atributo de um setter devem ter

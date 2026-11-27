@@ -8,7 +8,7 @@ also works for every more specific one. This note follows those ideas through th
 area.
 
 **Before reading:** variables, methods, conditionals and loops in Java or in C.
-**In this repository:** the [object-oriented programming](../README.md) work: the bank account, the
+**In this repository:** the works of [object-oriented programming](../README.md): the bank account, the
 students and courses, the zoo, the publications, the payroll and the store.
 
 ## Classes and objects
@@ -264,7 +264,7 @@ about it.
 ## Common mistakes
 
 All of these were in the programs of this area. The first five were fixed and are covered by tests; the
-last one is described in the limitations of the work.
+last one is described in the limitations of the works that have it.
 
 - **A setter that writes another field.** `setPublisherCode(double annualFee)` stored its argument in the
   annual fee, so every publication had publisher code 0. A setter's parameter and field should share a

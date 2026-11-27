@@ -47,6 +47,9 @@ Each file is named after its judge and the number of its problem, such as `uri_1
 What a solution prints is the output format its problem asks for, so the words it prints stay in Portuguese
 where the problem is in Portuguese; the names in the code are in English.
 
+The [technique index](../../competitive-programming/techniques/README.md) lists the solutions, stubs and
+drafts of these lists and lessons by technique, with those of the URI Online Judge works.
+
 ## How to run
 
 The folder is one work. `make` builds every file that compiles into `build/` with `-Wall -Wextra -Wpedantic`

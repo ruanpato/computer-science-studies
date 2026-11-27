@@ -24,3 +24,6 @@ From the root of the repository:
 
 Each file is named after the number of its problem, so the same problem in two languages has the same
 number: 1001 to 1021 are solved in C++, in Python and, most of them, in Pascal.
+
+The [technique index](../techniques/README.md) lists these solutions, and those of advanced programming
+techniques, by the technique each one uses.

@@ -47,6 +47,9 @@ Cada arquivo tem no nome o seu juiz e o número do seu problema, como `uri_1215.
 O que uma solução imprime é o formato de saída que o problema pede, então as palavras impressas ficam em
 português quando o problema é em português; os nomes no código estão em inglês.
 
+O [índice de técnicas](../../competitive-programming/techniques/README.pt-BR.md) lista as soluções, os
+esboços e os rascunhos destas listas e aulas por técnica, com os dos trabalhos do URI Online Judge.
+
 ## Como rodar
 
 A pasta é um trabalho só. O `make` compila todos os arquivos que compilam em `build/` com

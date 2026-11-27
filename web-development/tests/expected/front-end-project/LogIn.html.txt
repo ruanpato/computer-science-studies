@@ -1,0 +1,11 @@
+title: M8 - Sign Up
+reference: LogIn.css
+reference: ../placeholder.svg
+reference: ../placeholder.svg
+reference: Home.html
+alt: M8
+title: M8
+reference: ../placeholder.svg
+placeholder: Email
+placeholder: Password
+value: Login

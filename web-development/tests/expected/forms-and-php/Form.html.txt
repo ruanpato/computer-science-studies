@@ -1,0 +1,8 @@
+title: Meu Form
+reference: Form.css
+text: Formulário de contato :
+text: Nome :
+text: Email :
+text: Assunto :
+text: Mensagem :
+value: Enviar

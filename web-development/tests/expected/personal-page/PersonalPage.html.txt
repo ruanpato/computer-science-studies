@@ -1,0 +1,44 @@
+title: Ruan Pato
+text: Informações gerais
+text: Nome: Ruan Pato
+text: Contato: +55 00 00000-0000
+text: Formação: Bacharelado em Ciência da computação
+reference: ../placeholder.svg
+title: Não é imagem pessoal
+text: Trabalhos
+text: Trabalho:
+text: Componente curricular:
+text: Descrição:
+text: Sistema NuBank
+text: Algoritmos e programação
+text: Um sistema para gerenciar operações de cartão de crédito, que além das operações básicas mostra o que foi gasto para usuário por categorias, baseado no site:
+text: https://www.nubank.com.br
+text: Jogo do dominó
+text: Algoritmos e programação
+text: Foi feito utilizando a linguagem de programação C um jogo de dominó duplo-seis, onde se utilizou ascii art para representar as peças do jogo e foi implementado uma "inteligência artificial" para o "bot" que o jogador enfrenta ao jogar
+text: Algoritmos de ordenação(QuickSort e RadixSort)
+text: Estrutura de dados 1
+text: Implementou-se na linguagem C os algoritmos de ordenação, em um código de pronto visando o aprendizado de entender o código de outras pessoas, também foi feito um relatório sobre o trabalho
+text: Jogo par impar
+text: Circuitos Digitais
+text: O jogo par ou ímpar foi implementado em um circuito em protoboard
+text: Conversor de ASCII para Braille
+text: Circuitos Digitais
+text: Construiu-se um circuito digital no Proteus que realiza a leitura de um texto(ASCII) de até 8 caracters e acende as leds respectivas ao texto em Braille(6 leds por letra)
+text: Controle de uma Máquina de Vendas
+text: Sistemas Digitais
+text: Foi implementado em VHDL um sistema que libera ou não a venda em uma máquina de refrigerantes
+text: MIPS Monociclo
+text: Sistemas Digitais
+text: Foi implementado em VHDL um microprocessador monociclo de arquitetura MIPS
+text: Interesses:
+text: Inteligência Artificial
+text: Computação Móvel
+text: Tópicos Esp. em Engenharia de Softw.
+text: Tópicos Esp. em Qualidade de Softw.
+text: Tópicos Esp. em Segurança
+text: Sistemas de informação
+text: Paradigmas de Ling. de Prog.
+text: Sistemas Multimidia
+text: Coloração de Grafos
+text: '

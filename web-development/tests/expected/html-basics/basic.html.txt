@@ -1,0 +1,70 @@
+title: Um site básico
+text: Esse é o título
+text: Aqui deveria estar um Lorem Ipsum, mas
+text: a ideia
+text: era escrever um texto próprio :/
+text: E também não poderia ter fotos pessoais:/
+reference: ../placeholder.svg
+title: Não é imagem pessoal
+text: Não é uma imagem pessoal acima
+text: Logo abaixo é possível ver minha reação sobre ter que escrever algo(usar a criatividade)
+reference: ../placeholder.svg
+title: Continua não sendo uma imagem pessoal
+text: Continua não sendo uma imagem pessoal
+text: Porém quando eu estiver deitado querendo dormir:
+reference: ../placeholder.svg
+title: Mindblown
+text: Lista não ordenada:
+text: Cofee
+text: Plz more cofee
+text: Lista Ordenada:
+text: do{
+text: Wake=1;
+text: Sleep=0;
+text: }while Wake
+text: <
+text: 2;
+text: Uma dessas opções é um site incrível com um design inovador e um exemplo que muitos querem seguir
+text: Opcão 1
+text: Opção 2
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: .
+text: Obviamente que é a opção 2 o site do qual falavamos.
+text: Tabela de coisas
+text: São coisas
+text: Coisas
+text: Coisa1
+text: Coisa2
+text: Coisa3
+text: Coisa4
+text: $500
+text: $640
+text: $650
+text: $8000
+text: 69%
+text: 00%
+text: 13%
+text: 37%

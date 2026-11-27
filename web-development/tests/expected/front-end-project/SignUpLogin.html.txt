@@ -1,0 +1,13 @@
+title: Cadastrar-se ou Logar
+reference: Style.css
+reference: ../placeholder.svg
+reference: ../placeholder.svg
+text: Inscreva-se
+placeholder: Nome completo
+placeholder: CPF
+placeholder: Email
+value: Confirmar inscrição
+text: Login
+placeholder: Usuário
+placeholder: Senha
+value: Buscar

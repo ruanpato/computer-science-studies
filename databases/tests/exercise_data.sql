@@ -2,4 +2,6 @@
 SELECT update_10();
 SELECT update_n(2, 50);
 INSERT INTO data VALUES (4, 4000);
-SELECT id, salary FROM data ORDER BY id;
+SELECT id, salary
+FROM data
+ORDER BY id;

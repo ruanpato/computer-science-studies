@@ -1,69 +1,93 @@
 //Exercise 1
-CREATE TABLE employee( id int not null primary key, name varchar, cpf CHAR(12) NOT NULL, department_number SMALLINT NOT NULL, salary DECIMAL(10,2), supervisor CHAR(12) );
-INSERT INTO employee VALUES(1, 'Arlindo', '12345678', 1, 1500, 'God');
-INSERT INTO employee VALUES(2, 'Bianca', '12344321', 0, 2500, 'God');
-INSERT INTO employee VALUES(3, 'César', '87654321', 0, 3500, 'God');
-INSERT INTO employee VALUES(4, 'Daiana', '01010101', 0, 5500, 'God');
-INSERT INTO employee VALUES(5, 'Euclides', '10101010', 1, 2000, 'God');
-INSERT INTO employee VALUES(6, 'Fátima', '12344321', 0, 2500, 'God');
-INSERT INTO employee VALUES(7, 'Gêngis Khan', '11621227', 6500, 3500, 'God');
-INSERT INTO employee VALUES(8, 'Helen', '99999999', 1, 7500, 'God');
+CREATE TABLE employee (
+    id INT NOT NULL PRIMARY KEY,
+    name VARCHAR,
+    cpf CHAR(12) NOT NULL,
+    department_number SMALLINT NOT NULL,
+    salary DECIMAL(10, 2),
+    supervisor CHAR(12)
+);
 
-CREATE TABLE audit(
-	employee_id int, 
-	cpf CHAR(12) NOT NULL, 
-	department_number SMALLINT NOT NULL, 
-	salary DECIMAL(10,2 ), 
-	supervisor CHAR(12), 
-	event int, 
-	user_name varchar, 
-	date date
+INSERT INTO employee VALUES (1, 'Arlindo', '12345678', 1, 1500, 'God');
+INSERT INTO employee VALUES (2, 'Bianca', '12344321', 0, 2500, 'God');
+INSERT INTO employee VALUES (3, 'César', '87654321', 0, 3500, 'God');
+INSERT INTO employee VALUES (4, 'Daiana', '01010101', 0, 5500, 'God');
+INSERT INTO employee VALUES (5, 'Euclides', '10101010', 1, 2000, 'God');
+INSERT INTO employee VALUES (6, 'Fátima', '12344321', 0, 2500, 'God');
+INSERT INTO employee VALUES (7, 'Gêngis Khan', '11621227', 6500, 3500, 'God');
+INSERT INTO employee VALUES (8, 'Helen', '99999999', 1, 7500, 'God');
+
+CREATE TABLE audit (
+    employee_id INT,
+    cpf CHAR(12) NOT NULL,
+    department_number SMALLINT NOT NULL,
+    salary DECIMAL(10, 2),
+    supervisor CHAR(12),
+    event INT,
+    user_name VARCHAR,
+    date DATE
 );
 
 CREATE FUNCTION audit_trig()
-RETURNS trigger AS $$
-	BEGIN
-	IF (TG_OP = 'INSERT') THEN
-		INSERT INTO audit VALUES(NEW.id, NEW.cpf, NEW.department_number, NEW.salary, NEW.supervisor, 1, NEW.name, current_date);
-		RETURN NEW;
-	ELSIF (TG_OP = 'UPDATE') THEN
-		INSERT INTO audit VALUES(NEW.id, NEW.cpf, NEW.department_number, NEW.salary, NEW.supervisor, 2, NEW.name, current_date);
-		RETURN NEW;
-	ELSIF (TG_OP = 'DELETE') THEN
-		INSERT INTO audit VALUES(OLD.id, OLD.cpf, OLD.department_number, OLD.salary, OLD.supervisor, 3, OLD.name, current_date);
-		RETURN OLD;
-	END IF;
-
-	END;
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (TG_OP = 'INSERT') THEN
+        INSERT INTO audit
+        VALUES (NEW.id, NEW.cpf, NEW.department_number, NEW.salary, NEW.supervisor, 1, NEW.name, CURRENT_DATE);
+        RETURN NEW;
+    ELSIF (TG_OP = 'UPDATE') THEN
+        INSERT INTO audit
+        VALUES (NEW.id, NEW.cpf, NEW.department_number, NEW.salary, NEW.supervisor, 2, NEW.name, CURRENT_DATE);
+        RETURN NEW;
+    ELSIF (TG_OP = 'DELETE') THEN
+        INSERT INTO audit
+        VALUES (OLD.id, OLD.cpf, OLD.department_number, OLD.salary, OLD.supervisor, 3, OLD.name, CURRENT_DATE);
+        RETURN OLD;
+    END IF;
+END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER audit_trigger BEFORE INSERT OR UPDATE OR DELETE ON employee
-	FOR EACH ROW EXECUTE PROCEDURE audit_trig();
+CREATE TRIGGER audit_trigger
+BEFORE INSERT OR UPDATE OR DELETE ON employee
+FOR EACH ROW EXECUTE PROCEDURE audit_trig();
 
 
 //Exercise 2
-CREATE TABLE available_flights(num_flight int, date date, number_of_free_seats int , price float);
-CREATE TABLE bookings(num_flight int, date date , passenger int , price float);
+CREATE TABLE available_flights (
+    num_flight INT,
+    date DATE,
+    number_of_free_seats INT,
+    price FLOAT
+);
+CREATE TABLE bookings (
+    num_flight INT,
+    date DATE,
+    passenger INT,
+    price FLOAT
+);
 
-INSERT INTO available_flights VALUES(0, current_date, 100, 10);
-INSERT INTO available_flights VALUES(1, current_date, 10, 1090);
-INSERT INTO available_flights VALUES(2, current_date, 3, 10090);
+INSERT INTO available_flights VALUES (0, CURRENT_DATE, 100, 10);
+INSERT INTO available_flights VALUES (1, CURRENT_DATE, 10, 1090);
+INSERT INTO available_flights VALUES (2, CURRENT_DATE, 3, 10090);
 
 CREATE FUNCTION transaction()
-RETURNS trigger AS $$
-	DECLARE
-		r record;
-	BEGIN
-		SELECT * INTO r FROM available_flights;
-		IF(r.number_of_free_seats >= NEW.passenger) THEN
-			UPDATE available_flights SET number_of_free_seats=number_of_free_seats-NEW.passenger, price=price+50.0 WHERE num_flight = New.num_flight;
-			RETURN NEW;
-		ELSE
-			RETURN NULL;
-		END IF;
-
-	END;
+RETURNS TRIGGER AS $$
+DECLARE
+    r RECORD;
+BEGIN
+    SELECT * INTO r
+    FROM available_flights;
+    IF (r.number_of_free_seats >= NEW.passenger) THEN
+        UPDATE available_flights
+        SET number_of_free_seats = number_of_free_seats - NEW.passenger, price = price + 50.0
+        WHERE num_flight = NEW.num_flight;
+        RETURN NEW;
+    ELSE
+        RETURN NULL;
+    END IF;
+END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER purchase BEFORE INSERT ON bookings
-	FOR EACH ROW EXECUTE PROCEDURE transaction();
+CREATE TRIGGER purchase
+BEFORE INSERT ON bookings
+FOR EACH ROW EXECUTE PROCEDURE transaction();

@@ -56,6 +56,9 @@ check data tests/data_table.sql triggers/functions/salary-raise/update_n.sql \
 check flights "$out.flights.sql" tests/exercise_flights.sql
 
 echo "-- the simulator"
+if clang-format --dry-run --Werror dbms-simulator/dbms.c 2> /dev/null; then echo "ok      dbms.c follows .clang-format"
+else echo "FAILED  dbms.c does not follow .clang-format; clang-format -i dbms-simulator/dbms.c formats it"
+    failed=$((failed + 1)); fi
 if [ -x build/dbms ] && build/dbms; then echo "ok      build/dbms ran and exited with 0"
 else echo "FAILED  build/dbms"; failed=$((failed + 1)); fi
 

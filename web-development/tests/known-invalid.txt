@@ -1,9 +1,7 @@
-front-end-project/home.css
 front-end-project/home.html
 front-end-project/log-in.html
 front-end-project/sign-up-log-in.html
 front-end-project/sign-up.html
-front-end-project/style.css
 html-basics/basic.html
 html-basics/index.html
 landing-page/assignment-1.html

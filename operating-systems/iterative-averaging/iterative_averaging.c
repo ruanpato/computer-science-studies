@@ -85,8 +85,10 @@ int main(int argc, char** argv) {
         pthread_barrier_wait (&barrier);
     }
 
+    // Each iteration writes into the other array, so after an even number of them the result is in values.
+    double* result = (iterations % 2 == 1) ? next_values : values;
     for(int i=0;i<=n+1;i++) {
-        printf("%f , ",*(next_values+i));
+        printf("%f , ",*(result+i));
     }
     printf("\n");
     return 0;

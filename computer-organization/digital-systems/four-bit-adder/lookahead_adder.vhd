@@ -1,29 +1,29 @@
-entity UL is
-	port(X, Y : in bit_vector(3 downto 0);
-		 C : in bit;
-		 S : out bit_vector(3 downto 0);
-		 Gen, Prop : out bit); 
-end UL;
+entity lookahead_adder is
+	port(x, y : in bit_vector(3 downto 0);
+		 carry_in : in bit;
+		 sum : out bit_vector(3 downto 0);
+		 group_generate, group_propagate : out bit); 
+end lookahead_adder;
 
-architecture AUL of UL is
+architecture dataflow of lookahead_adder is
 
-	component Cgp 
-		port(X, Y : in bit_vector(3 downto 0);
-		M, N : out bit_vector(3 downto 0));
-	end component Cgp;
+	component generate_propagate 
+		port(x, y : in bit_vector(3 downto 0);
+		gen, prop : out bit_vector(3 downto 0));
+	end component generate_propagate;
 
-	signal G, P : bit_vector(3 downto 0);
+	signal gen, prop : bit_vector(3 downto 0);
 
 begin
 
-	x0 : Cgp PorT MAP(X, Y, G, P);
+	gp : generate_propagate PorT MAP(x, y, gen, prop);
 
-	S(0) <= C xor P(0);
-	S(1) <= ((C and P(0)) or G(0)) xor P(1);
-	S(2) <= P(2) xor ((C and P(0) and P(1)) or (P(1) and G(0)) or G(1));
-	S(3) <= P(3) xor ((C and P(0) and P(1) and P(2)) or (P(1) and P(2) and G(0)) or (P(2) and G(1)) or G(2));
-	Gen <= (G(1) AND P(2) AND P(3)) OR (G(0) AND P(1) AND P(2) AND P(3)) OR (G(2) AND P(3)) OR G(3);
-	Prop <= P(0) AND P(1) AND P(2) AND P(3);
+	sum(0) <= carry_in xor prop(0);
+	sum(1) <= ((carry_in and prop(0)) or gen(0)) xor prop(1);
+	sum(2) <= prop(2) xor ((carry_in and prop(0) and prop(1)) or (prop(1) and gen(0)) or gen(1));
+	sum(3) <= prop(3) xor ((carry_in and prop(0) and prop(1) and prop(2)) or (prop(1) and prop(2) and gen(0)) or (prop(2) and gen(1)) or gen(2));
+	group_generate <= (gen(1) AND prop(2) AND prop(3)) OR (gen(0) AND prop(1) AND prop(2) AND prop(3)) OR (gen(2) AND prop(3)) OR gen(3);
+	group_propagate <= prop(0) AND prop(1) AND prop(2) AND prop(3);
 
-end architecture AUL;
+end architecture dataflow;
 

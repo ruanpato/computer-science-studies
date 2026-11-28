@@ -1,10 +1,10 @@
-entity GAP8 is
+entity generate_propagate_8 is
 	port(x, y : in bit_vector(3 downto 0);
-	     T, U : out bit_vector(3 downto 0));
-end entity GAP8;
+	     gen, prop : out bit_vector(3 downto 0));
+end entity generate_propagate_8;
 
-architecture AGAP8 of GAP8 is
+architecture dataflow of generate_propagate_8 is
 begin
-	U <= x xor y;
-	T <= x and y;
-end architecture AGAP8;
+	prop <= x xor y;
+	gen <= x and y;
+end architecture dataflow;

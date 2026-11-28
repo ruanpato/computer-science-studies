@@ -1,26 +1,26 @@
-entity UCL8 is
+entity lookahead_unit_8 is
 	port(x, y : in bit_vector(3 downto 0);
-		 Ci : in bit;
-		 z : out bit_vector(3 downto 1);
-		 Ct : out bit); 
-end entity UCL8;
+		 carry_in : in bit;
+		 carry : out bit_vector(3 downto 1);
+		 carry_out : out bit); 
+end entity lookahead_unit_8;
 
-architecture AUCL8 of UCL8 is
+architecture dataflow of lookahead_unit_8 is
 
-	component GAP8
+	component generate_propagate_8
 		port(x, y : in bit_vector(3 downto 0);
-		T, U : out bit_vector(3 downto 0));
-	end component GAP8;
+		gen, prop : out bit_vector(3 downto 0));
+	end component generate_propagate_8;
 
-	signal T, U : bit_vector(3 downto 0);
+	signal gen, prop : bit_vector(3 downto 0);
 
 begin
 
-	x0 : GAP8 PorT MAP(x, y, T, U);
+	gp : generate_propagate_8 PorT MAP(x, y, gen, prop);
 
-	z(1) <= T(0) or (U(0) and Ci);
-	z(2) <= T(1) or (U(1) and (T(0) or (U(0) and Ci)));
-	z(3) <= T(2) or (U(2) and (T(1) or (U(1) and (T(0) or (U(0) and Ci)))));
-	Ct   <= T(3) or (U(3) and (T(2) or (U(2) and (T(1) or (U(1) and (T(0) or (U(0) and Ci)))))));
+	carry(1) <= gen(0) or (prop(0) and carry_in);
+	carry(2) <= gen(1) or (prop(1) and (gen(0) or (prop(0) and carry_in)));
+	carry(3) <= gen(2) or (prop(2) and (gen(1) or (prop(1) and (gen(0) or (prop(0) and carry_in)))));
+	carry_out   <= gen(3) or (prop(3) and (gen(2) or (prop(2) and (gen(1) or (prop(1) and (gen(0) or (prop(0) and carry_in)))))));
 
-end architecture AUCL8;
+end architecture dataflow;

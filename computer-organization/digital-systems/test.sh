@@ -27,23 +27,23 @@ simulate() { # testbench, stop time, name of the expected table
 
 step "eight-bit adder: analyse" ghdl_a eight-bit-adder/generate_propagate_8.vhd eight-bit-adder/lookahead_unit_8.vhd eight-bit-adder/adder_4_bits.vhd \
     eight-bit-adder/adder_8_bits.vhd eight-bit-adder/adder_8_bits_tb.vhd
-step "eight-bit adder: elaborate SUM8Bits" ghdl_e SUM8Bits
-step "eight-bit adder: elaborate the testbench TSUM8Bits" ghdl_e TSUM8Bits
-step "eight-bit adder: the waveform matches expected/eight-bit-adder.txt" simulate TSUM8Bits 120ns eight-bit-adder
+step "eight-bit adder: elaborate adder_8_bits" ghdl_e adder_8_bits
+step "eight-bit adder: elaborate the testbench adder_8_bits_tb" ghdl_e adder_8_bits_tb
+step "eight-bit adder: the waveform matches expected/eight-bit-adder.txt" simulate adder_8_bits_tb 120ns eight-bit-adder
 
 step "Gray code converters: analyse" ghdl_a gray-code-converters/binary_to_gray.vhd gray-code-converters/gray_to_binary.vhd \
     gray-code-converters/binary_to_gray_tb.vhd gray-code-converters/gray_to_binary_tb.vhd
-step "Gray code converters: elaborate BinToGray" ghdl_e BinToGray
-step "Gray code converters: elaborate GrayToBin" ghdl_e GrayToBin
-step "Gray code converters: elaborate the testbench TBBinToGray" ghdl_e TBBinToGray
-step "Gray code converters: elaborate the testbench TBGrayToBin" ghdl_e TBGrayToBin
-step "binary to Gray: the waveform matches expected/binary-to-gray.txt" simulate TBBinToGray 170ns binary-to-gray
-step "Gray to binary: the waveform matches expected/gray-to-binary.txt" simulate TBGrayToBin 170ns gray-to-binary
+step "Gray code converters: elaborate binary_to_gray" ghdl_e binary_to_gray
+step "Gray code converters: elaborate gray_to_binary" ghdl_e gray_to_binary
+step "Gray code converters: elaborate the testbench binary_to_gray_tb" ghdl_e binary_to_gray_tb
+step "Gray code converters: elaborate the testbench gray_to_binary_tb" ghdl_e gray_to_binary_tb
+step "binary to Gray: the waveform matches expected/binary-to-gray.txt" simulate binary_to_gray_tb 170ns binary-to-gray
+step "Gray to binary: the waveform matches expected/gray-to-binary.txt" simulate gray_to_binary_tb 170ns gray-to-binary
 
 step "four-bit adder: analyse" ghdl_a four-bit-adder/generate_propagate.vhd four-bit-adder/lookahead_adder.vhd four-bit-adder/lookahead_adder_tb.vhd
-step "four-bit adder: elaborate UL" ghdl_e UL
-step "four-bit adder: elaborate the testbench TSoma" ghdl_e TSoma
-step "four-bit adder: the waveform matches expected/four-bit-adder.txt" simulate TSoma 120ns four-bit-adder
+step "four-bit adder: elaborate lookahead_adder" ghdl_e lookahead_adder
+step "four-bit adder: elaborate the testbench lookahead_adder_tb" ghdl_e lookahead_adder_tb
+step "four-bit adder: the waveform matches expected/four-bit-adder.txt" simulate lookahead_adder_tb 120ns four-bit-adder
 
 echo
 echo "$passed steps passed, $failed failed."

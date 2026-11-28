@@ -1,10 +1,10 @@
-entity Cgp is
-	port(X, Y : in bit_vector(3 downto 0); 
-	M, N : out bit_vector(3 downto 0));
-end Cgp;
+entity generate_propagate is
+	port(x, y : in bit_vector(3 downto 0); 
+	gen, prop : out bit_vector(3 downto 0));
+end generate_propagate;
 
-architecture ACgp of Cgp is
+architecture dataflow of generate_propagate is
 begin
-	N <= X xor Y;
-	M <= X and Y;
-end architecture ACgp;
+	prop <= x xor y;
+	gen <= x and y;
+end architecture dataflow;

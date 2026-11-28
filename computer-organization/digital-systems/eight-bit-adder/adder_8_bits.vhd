@@ -1,21 +1,21 @@
-entity SUM8Bits is
+entity adder_8_bits is
 	port(x, y : in bit_vector(7 downto 0);
-	       Ci : in bit;
-		R : out bit_vector(7 downto 0);
-	       Ct : out bit);
-end entity SUM8Bits;
+	       carry_in : in bit;
+		sum : out bit_vector(7 downto 0);
+	       carry_out : out bit);
+end entity adder_8_bits;
 
-architecture ASUM8Bits of SUM8Bits is
+architecture structural of adder_8_bits is
 
-	component SUM4Bits is
+	component adder_4_bits is
 		port(x, y : in bit_vector(3 downto 0);
-		       Ci : in bit;
-		        R : out bit_vector(3 downto 0);
-		       Ct : out bit);
-	end component SUM4Bits;
+		       carry_in : in bit;
+		        sum : out bit_vector(3 downto 0);
+		       carry_out : out bit);
+	end component adder_4_bits;
 
-	signal Ct0 : bit;
+	signal carry_middle : bit;
 begin 
-	m0 : SUM4Bits port map (x(3 downto 0), y(3 downto 0), Ci, R(3 downto 0), Ct0);
-	m1 : SUM4Bits port map (x(7 downto 4), y(7 downto 4), Ct0, R(7 downto 4), Ct);
-end architecture ASUM8bits;
+	low : adder_4_bits port map (x(3 downto 0), y(3 downto 0), carry_in, sum(3 downto 0), carry_middle);
+	high : adder_4_bits port map (x(7 downto 4), y(7 downto 4), carry_middle, sum(7 downto 4), carry_out);
+end architecture structural;

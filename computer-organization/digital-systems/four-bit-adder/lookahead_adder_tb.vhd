@@ -1,22 +1,22 @@
-entity TSoma is
-	end entity TSoma;
+entity lookahead_adder_tb is
+	end entity lookahead_adder_tb;
 
-architecture ATSoma of TSoma is
+architecture stimulus of lookahead_adder_tb is
 
 
-	component UL is
-		port(X, Y : in bit_vector(3 downto 0);
-			 C : in bit;
-			 S : out bit_vector(3 downto 0);
-			 Gen, Prop : out bit); 
-	end component UL;
+	component lookahead_adder is
+		port(x, y : in bit_vector(3 downto 0);
+			 carry_in : in bit;
+			 sum : out bit_vector(3 downto 0);
+			 group_generate, group_propagate : out bit); 
+	end component lookahead_adder;
 
-	signal X, Y, S : bit_vector(3 downto 0);
-	signal Z, Cre, BT: bit;
+	signal x, y, sum : bit_vector(3 downto 0);
+	signal carry_in, group_generate, group_propagate: bit;
 
 begin 
 
-	X <= "0000",
+	x <= "0000",
 		 "0010" after 10 ns,
 		 "0001" after 20 ns,
 		 "0100" after 30 ns,
@@ -29,7 +29,7 @@ begin
 		 "0100" after 100 ns,
 		 "0000" after 110 ns;
 
-	Y <= "0000",
+	y <= "0000",
 		 "0001" after 10 ns,
 		 "1000" after 20 ns,
 		 "0010" after 30 ns,
@@ -42,7 +42,7 @@ begin
 		 "0001" after 100 ns,
 		 "0000" after 110 ns;
 
-	Z <= '0',
+	carry_in <= '0',
 		 '0' after 10 ns,
 		 '0' after 20 ns,
 		 '0' after 30 ns,
@@ -55,6 +55,6 @@ begin
 		 '0' after 100 ns,
 		 '0' after 110 ns;
 
-	M : UL PORT MAP (X, Y, Z, S, Cre, BT);
+	adder : lookahead_adder PORT MAP (x, y, carry_in, sum, group_generate, group_propagate);
 
-end architecture ATSoma;
+end architecture stimulus;

@@ -1,17 +1,17 @@
-entity TSUM8Bits is
-end entity TSUM8Bits;
+entity adder_8_bits_tb is
+end entity adder_8_bits_tb;
 
-architecture TASUM8Bits of TSUM8Bits is
+architecture stimulus of adder_8_bits_tb is
 
-	component SUM8Bits is
+	component adder_8_bits is
 		port(x, y : in bit_vector(7 downto 0);
-			 Ci : in bit;
-			 R : out bit_vector(7 downto 0);
-			 Ct : out bit);
-	end component SUM8Bits;
+			 carry_in : in bit;
+			 sum : out bit_vector(7 downto 0);
+			 carry_out : out bit);
+	end component adder_8_bits;
 
-	signal x, y, R : bit_vector(7 downto 0);
-	signal Ci, Ct : bit;
+	signal x, y, sum : bit_vector(7 downto 0);
+	signal carry_in, carry_out : bit;
 
 begin
 
@@ -37,9 +37,9 @@ begin
 		 "00000000" after 88 ns,
 		 "00000000" after 99 ns;
 
-	Ci <= '0',
+	carry_in <= '0',
 		   '1' after 77 ns;
 
-	M : SUM8Bits port map (x, y, Ci, R, Ct);
+	adder : adder_8_bits port map (x, y, carry_in, sum, carry_out);
 
-end architecture TASUM8Bits;
+end architecture stimulus;

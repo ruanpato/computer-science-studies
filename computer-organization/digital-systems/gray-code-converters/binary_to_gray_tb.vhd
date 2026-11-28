@@ -1,19 +1,19 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity TBBinToGray is
+entity binary_to_gray_tb is
 end entity;
 
-architecture TBBinToGray_arch of TBBinToGray is
-	component BinToGray is
+architecture stimulus of binary_to_gray_tb is
+	component binary_to_gray is
 		port (
-		BIN  : in std_logic_vector(3 downto 0);
-		GRAY : out std_logic_vector(3 downto 0)
+		binary  : in std_logic_vector(3 downto 0);
+		gray : out std_logic_vector(3 downto 0)
 		);
 	end component;
-	signal BIN, GRAY : std_logic_vector(3 downto 0);
+	signal binary, gray : std_logic_vector(3 downto 0);
 	begin
-		BIN <= "0000",
+		binary <= "0000",
 		"0001" after 10 ns,
 		"0010" after 20 ns,
 		"0011" after 30 ns,
@@ -29,5 +29,5 @@ architecture TBBinToGray_arch of TBBinToGray is
 		"1101" after 130 ns,
 		"1110" after 140 ns,
 		"1111" after 150 ns;
-	R: BinToGray port map(BIN, GRAY);
+	converter: binary_to_gray port map(binary, gray);
 end architecture;

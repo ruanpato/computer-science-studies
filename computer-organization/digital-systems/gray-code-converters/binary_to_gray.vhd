@@ -1,17 +1,17 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity BinToGray is
+entity binary_to_gray is
 	port(
-	BIN :  in  std_logic_vector(3 downto 0);
-	GRAY : out std_logic_vector(3 downto 0)
+	binary :  in  std_logic_vector(3 downto 0);
+	gray : out std_logic_vector(3 downto 0)
 	);
 end entity;
 
-architecture BinToGray_arch of BinToGray is
+architecture dataflow of binary_to_gray is
 begin
-	GRAY(3) <= BIN(3);
-	GRAY(2) <= BIN(3) xor BIN(2);
-	GRAY(1) <= BIN(2) xor BIN(1);
-	GRAY(0) <= BIN(1) xor BIN(0);
+	gray(3) <= binary(3);
+	gray(2) <= binary(3) xor binary(2);
+	gray(1) <= binary(2) xor binary(1);
+	gray(0) <= binary(1) xor binary(0);
 end architecture;

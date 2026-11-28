@@ -1,22 +1,22 @@
-entity SUM4Bits is
+entity adder_4_bits is
 	port(x, y : in bit_vector(3 downto 0);
-	       Ci : in bit;
-	        R : out bit_vector(3 downto 0);
-	       Ct : out bit);
-end entity SUM4Bits;
+	       carry_in : in bit;
+	        sum : out bit_vector(3 downto 0);
+	       carry_out : out bit);
+end entity adder_4_bits;
 
-architecture ASUM4Bits of SUM4Bits is
-	component UCL8 is
+architecture structural of adder_4_bits is
+	component lookahead_unit_8 is
 		port(x, y : in bit_vector(3 downto 0);
-		       Ci : in bit;
-			z : out bit_vector(3 downto 1);
-		       Ct : out bit); 
-	end component UCL8;
-	signal z : bit_vector(3 downto 1);
+		       carry_in : in bit;
+			carry : out bit_vector(3 downto 1);
+		       carry_out : out bit); 
+	end component lookahead_unit_8;
+	signal carry : bit_vector(3 downto 1);
 begin
-	m : UCL8 port map (x, y, Ci, z, Ct);
-	R(0) <= x(0) xor y(0) xor Ci;
-	R(1) <= x(1) xor y(1) xor z(1);
-	R(2) <= x(2) xor y(2) xor z(2);
-	R(3) <= x(3) xor y(3) xor z(3);
-end architecture ASUM4Bits;
+	lookahead : lookahead_unit_8 port map (x, y, carry_in, carry, carry_out);
+	sum(0) <= x(0) xor y(0) xor carry_in;
+	sum(1) <= x(1) xor y(1) xor carry(1);
+	sum(2) <= x(2) xor y(2) xor carry(2);
+	sum(3) <= x(3) xor y(3) xor carry(3);
+end architecture structural;

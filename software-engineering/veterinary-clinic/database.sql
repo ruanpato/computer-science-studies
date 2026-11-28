@@ -136,7 +136,7 @@ CREATE TABLE `user` (
   `user_birth_date` date NOT NULL,
   `user_email` varchar(150) NOT NULL,
   `user_name` varchar(150) NOT NULL COMMENT 'Full name',
-  `user_password` varchar(256) NOT NULL COMMENT 'sha256',
+  `user_password` varchar(256) NOT NULL COMMENT 'password_hash',
   `user_type` varchar(45) NOT NULL,
   `user_phone` varchar(45) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

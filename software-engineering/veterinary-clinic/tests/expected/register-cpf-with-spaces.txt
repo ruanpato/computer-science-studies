@@ -2,7 +2,7 @@
 == POST register.php input-name=Doutora Pulga input-cpf=111 444 777 35 input-phone=49999990000 input-birth-date=2001-02-03 input-email=pulga input-password=coceira input-password-confirmation=coceira btn-register=
 status: 302 -> index.php
 text: Array ( [user] => 11144477735 )
-== SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone FROM user ORDER BY user_cpf
-row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1
-row: 11144477735	2001-02-03	pulga	Doutora Pulga	Cliente	49999990000
-row: 123	2000-06-12	cliente	cliente0	Cliente	1
+== SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone, LEFT(user_password, 4) FROM user ORDER BY user_cpf
+row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1	$2y$
+row: 11144477735	2001-02-03	pulga	Doutora Pulga	Cliente	49999990000	$2y$
+row: 123	2000-06-12	cliente	cliente0	Cliente	1	$2y$

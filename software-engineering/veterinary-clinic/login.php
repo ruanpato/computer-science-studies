@@ -12,7 +12,6 @@ if (isset($_POST['btn-log-in'])) {
     $email = $_POST['input-email'];
     $upass = $_POST['input-password'];
 
-    $password = hash('sha256', $upass); // password hashing using SHA256
     $stmt = $conn->prepare("SELECT user_email, user_password, user_type, user_cpf FROM `user` WHERE user_email= ?");
     $stmt->bind_param("s", $email);
     /* execute query */
@@ -24,7 +23,7 @@ if (isset($_POST['btn-log-in'])) {
     $row = mysqli_fetch_array($res, MYSQLI_ASSOC);
 
     $count = $res->num_rows;
-    if ($count == 1 && $row['user_password'] == $password) {
+    if ($count == 1 && password_verify($upass, $row['user_password'])) {
         if($row['user_type']!="Cliente"){
             $_SESSION['user'] = $row['user_cpf'];
             header("Location: appointments.php");

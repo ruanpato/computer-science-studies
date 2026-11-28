@@ -44,7 +44,7 @@ loads: index.php 200
 loads: login.php 200
 loads: register.php 200
 loads: cat_logo_100.png 404
-== SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone FROM user ORDER BY user_cpf
-row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1
-row: 123	2000-06-12	cliente	cliente0	Cliente	1
-row: 52998224725	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	49999990000
+== SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone, LEFT(user_password, 4) FROM user ORDER BY user_cpf
+row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1	$2y$
+row: 123	2000-06-12	cliente	cliente0	Cliente	1	$2y$
+row: 52998224725	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	49999990000	$2y$

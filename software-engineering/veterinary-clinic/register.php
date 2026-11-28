@@ -57,8 +57,8 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
         $count_errors = 0;
     }
 
-    // hash password with SH    A256;
-    $password_hash = hash('sha256', $password);
+    // hash the password with the default algorithm of password_hash
+    $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
     if(validateCpf($cpf)){ // If the CPF is valid
         $cpf = preg_replace('/[^0-9]/', '', $cpf); // Keeps only the digits, as validateCpf reads them

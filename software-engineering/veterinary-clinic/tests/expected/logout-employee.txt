@@ -30,9 +30,4 @@ loads: login.php 200
 loads: registro.php 200
 loads: cat_logo_100.png 404
 == GET logout.php
-status: 200
-text: Fatal error
-text: : Uncaught Error: Call to undefined function mysql_query() in /var/www/html/software-engineering/veterinary-clinic/logout.php:8 Stack trace: #0 {main} thrown in
-text: /var/www/html/software-engineering/veterinary-clinic/logout.php
-text: on line
-text: 8
+status: 302 -> agendamentos.php

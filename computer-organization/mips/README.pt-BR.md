@@ -26,7 +26,6 @@ endereçamento de vetores e matrizes na memória e rotinas chamadas com `jal`.
 | [assembly-exercises/for_loop.s](assembly-exercises/for_loop.s) | o laço `A[x] = B[x] + x` sobre dois vetores de dez palavras |
 | [assembly-exercises/menu.s](assembly-exercises/menu.s) | um primeiro menu do campo minado, que mostra os tamanhos do campo |
 | [assembly-exercises/midi.s](assembly-exercises/midi.s) | toca um som MIDI com a syscall 31 |
-| [assembly-exercises/README.md](assembly-exercises/README.md) | anotações em português sobre os formatos de instrução e as convenções de registradores |
 | [minesweeper/main.s](minesweeper/main.s) | o jogo de campo minado |
 | [c-versions/](c-versions/README.pt-BR.md) | versões em C do exercício de vetor e do jogo, um trabalho à parte |
 | [tests/](tests/) | as entradas gravadas, as saídas esperadas e o script que as compara |

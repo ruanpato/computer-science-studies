@@ -26,7 +26,6 @@ and matrices, and routines called with `jal`.
 | [assembly-exercises/for_loop.s](assembly-exercises/for_loop.s) | the loop `A[x] = B[x] + x` over two vectors of ten words |
 | [assembly-exercises/menu.s](assembly-exercises/menu.s) | a first menu of the minesweeper, which shows the field sizes |
 | [assembly-exercises/midi.s](assembly-exercises/midi.s) | plays one MIDI note with syscall 31 |
-| [assembly-exercises/README.md](assembly-exercises/README.md) | notes in Portuguese on the instruction formats and the register conventions |
 | [minesweeper/main.s](minesweeper/main.s) | the minesweeper game |
 | [c-versions/](c-versions/README.md) | C versions of the vector exercise and of the game, a work of their own |
 | [tests/](tests/) | the recorded inputs, the expected outputs and the script that compares them |

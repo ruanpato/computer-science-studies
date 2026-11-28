@@ -16,6 +16,7 @@ typedef struct philosopher {
 
 philosopher_info philosophers[AMOUNT_OF_PHILOSOPHERS_NAMES];
 sem_t desk; // Semaphore 
+pthread_mutex_t counters = PTHREAD_MUTEX_INITIALIZER; // guards the three counters below
 sem_t forks[AMOUNT_OF_PHILOSOPHERS_NAMES]; // Forks semaphore (used instead mutexes)
 int amount_of_philosophers=0, philosophers_eating=0, 
 philosopher_already_eat=0, flag_read=0, most_eating=0;
@@ -171,14 +172,18 @@ void clean_screen() {
 
 void eat(philosopher_info current) {
     // Eating
+    pthread_mutex_lock(&counters);
     printf("[INFO]     ! PHILOSOPHERS EATING: %d\n", ++philosophers_eating);
     most_eating = most_eating > philosophers_eating ? most_eating : philosophers_eating;
+    pthread_mutex_unlock(&counters);
 	printf("[EATING]   @ {%d} %s IS EATING\n", current.id, current.name);
 
 	sleep(2); // Sleep to "fill" the thread
 	printf("[FINISHED] # {%d} %s HAS FINISHED EATING\n", current.id, current.name);
+    pthread_mutex_lock(&counters);
     --philosophers_eating;
     ++philosopher_already_eat;
+    pthread_mutex_unlock(&counters);
 }
 
 void take_forks(philosopher_info current) {

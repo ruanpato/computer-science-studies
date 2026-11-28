@@ -8,6 +8,10 @@
       
     .text
     
+    # main: for x from 0 to 9, writes B[x] + x into A[x].
+    #   uses: $s0 = address of A, $s1 = address of B, $s2 = x, $t0 = loop condition,
+    #         $t1 = 4x, $t2 = B[x] + x, $t3 = address of B[x], then of A[x]
+    #   ends after the last instruction, without the exit syscall
     main:
       la $s0, vector_A         # s0 holds the address of A[0]
       la $s1, vector_B         # s1 holds the address of B[0]

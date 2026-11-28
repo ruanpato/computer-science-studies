@@ -10,6 +10,8 @@
 	msg_select_position:		.asciiz "Select a position of the minefield:\n-> "
 	field_option:		.byte
 .text
+	# main: calls menu, then ends the program with syscall 10.
+	#   changes: $v0, $ra
 	main:										# "main function"
 		jal menu								# "Calls the menu function"
 
@@ -17,6 +19,9 @@
 		li $v0, 10								# 
 		syscall									# 
 
+	# menu: shows the field sizes, reads the option into field_option with syscall 8 and prints it.
+	#   in: nothing; out: field_option
+	#   changes: $v0, $a0, $a1, $t0; returns with jr $ra
 	menu:										# "Menu function"
 		# Shows the message to choose the size
 		li $v0, 4								# 

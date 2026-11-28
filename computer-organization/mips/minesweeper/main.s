@@ -39,6 +39,11 @@
 .text
 jal		main				                        # jump to main and save position to $ra
 
+# main: reads the field size, places and counts the bombs, then runs the game.
+#   in:  nothing (reads the option character from the keyboard)
+#   out: $s0 = n, $s1 = n*n, system_matrix with bombs and counts; does not return
+#   changes: $s0, $s1, $s2 = 0 (not read anywhere else), $a0, $a1, $v0; the routines it calls change the rest
+#   stack: does not save $ra; if game_menu returned it would fall through to exit (in practice the game ends in exit)
 main:
         # Select option #
         la		$a0, msg_select_option                  # Load the address of the .asciiz array with the option selection message
@@ -72,6 +77,11 @@ main:
 exit:   li      $v0, 10                             # $v0 = 10 Argument to end execution via syscall (MARS)
         syscall                                     # End execution
  
+# option_to_n: turns the option character into the size of the field.
+#   in:  $s0 = option character ('a', 'b' or 'c', in either case)
+#   out: $s0 = n, $s1 = n*n
+#   changes: $t0
+#   stack: leaf, does not save $ra; any other character falls through to option_a (n = 5)
 option_to_n:                                        # Take the option (a character) and convert it to N: a=5, b=7, c=9
     # Select option #
     li      $t0, 'a'                                # Load in $t0 to compare
@@ -103,6 +113,11 @@ option_to_n:                                        # Take the option (a charact
 
 
 
+# select_play_again: asks whether to play again; 0 ends the program, anything else restarts main.
+#   in:  nothing (reads an integer from the keyboard)
+#   out: does not return: jumps to exit or to main
+#   changes: $a0, $v0
+#   stack: does not save $ra; never reached, since its only reference (in main) is commented out
 select_play_again:
     la      $a0, msg_play_again                                             # load the message address into a0
     li      $v0, 4                                                          # Syscall to print a string
@@ -112,6 +127,11 @@ select_play_again:
     beq     $v0, $zero, exit                                                # If the option is zero, call the function that ends execution
     j       main                                                            # Otherwise go to main
 
+# game_menu: sets up the play state and enters the move loop.
+#   in:  $s1 = n*n, $s5 = number of bombs (from calculate_bombs); $s0 = n is read by the routines it calls
+#   out: i_pos = j_pos = 0, $s3 = 0, $s4 = n*n - bombs (safe cells), $t9 = '9', $s6 = user_matrix, $s7 = system_matrix
+#   changes: $t0, $t9, $s3, $s4, $s6, $s7, plus what menu_loop changes
+#   stack: saves $ra on the stack around jal menu_loop; menu_loop never returns, so the lines after it do not run
 game_menu:
     addi        $t0, $zero, 0                                               # i = 0
     sw          $t0, i_pos                                                  # i_pos = 0
@@ -130,6 +150,13 @@ game_menu:
     
     jr          $ra                                                         # return to $ra
     
+    # menu_loop: one move per pass: shows the board, reads row and column, checks the move; loops with j.
+    #   in:  $s0 = n, $s4 = safe cells, $t9 = '9', move_count in memory
+    #   out: does not return; the game leaves through victory_end or bomb_ends_game (both jump to exit)
+    #   changes: $s3 = move_count, $t0 = row - 1, $t1 = column - 1 (passed to check_move), $a0, $v0,
+    #            plus what print_user_matrix and check_move change
+    #   stack: saves $ra on the stack around each jal; when check_move jumps to invalid_option the pushed $ra
+    #          is never popped, so each invalid move leaves one word on the stack
     menu_loop:
         lw          $s3, move_count                                         # Load the move count and check whether it equals total positions minus bombs
         beq         $s3, $s4, victory_end                                   # If every possible valid move was made
@@ -168,6 +195,16 @@ game_menu:
 
         j       menu_loop                                                   # Back to the loop
         
+    # check_move: plays cell (i, j): a bomb ends the game, otherwise the cell is revealed and the move counted.
+    #   in:  $t0 = i, $t1 = j (0-based), $s0 = n, $s3 = moves so far, $s4 = safe cells, $t9 = '9'
+    #   out: i_pos = i, j_pos = j, $v0 = i, $v1 = j; on a valid move the user cell gets the system cell,
+    #        and $s3 and move_count go up by one
+    #   changes: $t0 (byte offset), $t1, $t2 (cell addresses), $t3, $t4 (cell values), $s6 (left = user_matrix),
+    #            $a0, $a1, $v0, $v1
+    #   stack: does not save $ra itself (bomb_ends_game saves it around its two print calls); returns with jr $ra
+    #          only after a valid move that does not win; otherwise it jumps to bomb_ends_game or victory_end
+    #          (both end in exit) or to invalid_option (back to menu_loop)
+    #   note: the cells are read before the range check, and the check (n < i, n < j) lets i == n or j == n through
     check_move:
         sw      $t0, i_pos                                                  # Save i in i_pos
         sw      $t1, j_pos                                                  # Save i in j_pos
@@ -255,6 +292,11 @@ game_menu:
             syscall
             j       exit
 
+# print_user_matrix: prints user_matrix with column and row indices and separator lines.
+#   in:  $s0 = n
+#   out: nothing (screen output only)
+#   changes: $t0, $t1, $t3, $t4, $s3 (= n*i in the row loop), $s7 = user_matrix, $a0, $v0
+#   stack: saves $ra on the stack around each of its three jal calls
 print_user_matrix:
     # Print a line break
     li     $a0, '\n'                                        # Load the line break character into $a0
@@ -292,6 +334,11 @@ print_user_matrix:
 
     jr      $ra                                             # Return to the address in $ra
     
+    # print_user_matrix_rows: prints rows $t0 to n-1, each as "index |v|v|...|" plus a separator line; loops with j.
+    #   in:  $t0 = first row (0 from print_user_matrix), $s0 = n, $s7 = matrix address
+    #   out: $t0 = n
+    #   changes: $t0, $t1, $t4, $s3 = n*i, $a0, $v0
+    #   stack: saves $ra on the stack around its two jal calls; returns through end_print_user_matrix_rows
     print_user_matrix_rows:
         addi    $t1, $zero, 0                                    # j = 0
         mult    $s0, $t0                                         # n*i
@@ -330,6 +377,11 @@ print_user_matrix:
 
         j       print_user_matrix_rows                           # Back to the loop
 
+    # print_user_matrix_values: prints the cells of one row as characters, each followed by '|'.
+    #   in:  $t1 = first column (0), $s3 = n*i, $s7 = matrix address, $s0 = n
+    #   out: $t1 = n
+    #   changes: $t1, $t4, $a0, $v0
+    #   stack: leaf, does not save $ra; loops with j and returns through end_print_user_matrix_values
     print_user_matrix_values:
         beq     $t1, $s0, end_print_user_matrix_values           # j == n
 
@@ -354,6 +406,11 @@ print_user_matrix:
     end_print_user_matrix_rows:
         jr      $ra                                              # Return to the calling address in $ra
 
+    # print_user_matrix_column_indices: prints the column header " 1 2 ... n".
+    #   in:  $t0 = 0, $s0 = n
+    #   out: $t0 = 0 again
+    #   changes: $t0, $a0, $v0
+    #   stack: leaf, does not save $ra
     print_user_matrix_column_indices:
         li     $a0, ' '                                         # Load the space character into $a0
         li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
@@ -366,6 +423,12 @@ print_user_matrix:
         add     $t0, $zero, $zero                               # Reset $t0 to 0
         jr      $ra                                             # Go back to the return address
 
+    # print_user_matrix_separator: branches (beq, not jal) to the print_separator_size_N routine for n,
+    #   which returns straight to this routine's caller.
+    #   in:  $s0 = n
+    #   out: nothing (screen output only)
+    #   changes: $a0 (and $v0 in print_separator_size_N)
+    #   stack: does not save $ra; if n is not 5, 7 or 9 it falls through to print_system_matrix
     print_user_matrix_separator:
         li      $a0, 5                                      # Load 5 into $a0 to compare
         beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
@@ -374,6 +437,11 @@ print_user_matrix:
         li      $a0, 9                                      # Load 9 into $a0 to compare
         beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
+# print_system_matrix: prints system_matrix with column and row indices and separator lines.
+#   in:  $s0 = n
+#   out: nothing (screen output only)
+#   changes: $t0, $t1, $t3, $t4, $s3 (= n*i in the row loop), $s7 = system_matrix, $a0, $v0
+#   stack: saves $ra on the stack around each of its three jal calls
 print_system_matrix:
     # Print a line break
     li     $a0, '\n'                                        # Load the line break character into $a0
@@ -411,6 +479,11 @@ print_system_matrix:
 
     jr      $ra                                             # Return to the address in $ra
     
+    # print_system_matrix_rows: prints rows $t0 to n-1, each as "index |v|v|...|" plus a separator line; loops with j.
+    #   in:  $t0 = first row (0 from print_system_matrix), $s0 = n, $s7 = matrix address
+    #   out: $t0 = n
+    #   changes: $t0, $t1, $t4, $s3 = n*i, $a0, $v0
+    #   stack: saves $ra on the stack around its two jal calls; returns through end_print_system_matrix_rows
     print_system_matrix_rows:
         addi    $t1, $zero, 0                                    # j = 0
         mult    $s0, $t0                                         # n*i
@@ -449,6 +522,11 @@ print_system_matrix:
 
         j       print_system_matrix_rows                         # Back to the loop
 
+    # print_system_matrix_values: prints the cells of one row as characters, each followed by '|'.
+    #   in:  $t1 = first column (0), $s3 = n*i, $s7 = matrix address, $s0 = n
+    #   out: $t1 = n
+    #   changes: $t1, $t4, $a0, $v0
+    #   stack: leaf, does not save $ra; loops with j and returns through end_print_system_matrix_values
     print_system_matrix_values:
         beq     $t1, $s0, end_print_system_matrix_values         # j == n
 
@@ -473,6 +551,11 @@ print_system_matrix:
     end_print_system_matrix_rows:
         jr      $ra                                              # Return to the calling address in $ra
 
+    # print_system_matrix_column_indices: prints the column header " 1 2 ... n".
+    #   in:  $t0 = 0, $s0 = n
+    #   out: $t0 = 0 again
+    #   changes: $t0, $a0, $v0
+    #   stack: leaf, does not save $ra
     print_system_matrix_column_indices:
         li     $a0, ' '                                         # Load the space character into $a0
         li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
@@ -485,6 +568,12 @@ print_system_matrix:
         add     $t0, $zero, $zero                               # Reset $t0 to 0
         jr      $ra                                             # Go back to the return address
 
+    # print_system_matrix_separator: branches (beq, not jal) to the print_separator_size_N routine for n,
+    #   which returns straight to this routine's caller.
+    #   in:  $s0 = n
+    #   out: nothing (screen output only)
+    #   changes: $a0 (and $v0 in print_separator_size_N)
+    #   stack: does not save $ra; if n is not 5, 7 or 9 it falls through to print_separator_size_5
     print_system_matrix_separator:
         li      $a0, 5                                      # Load 5 into $a0 to compare
         beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
@@ -493,24 +582,45 @@ print_system_matrix:
         li      $a0, 9                                      # Load 9 into $a0 to compare
         beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
+# print_separator_size_5: prints msg_bar_5, the separator line for a 5x5 field.
+#   in:  nothing
+#   out: nothing (screen output only)
+#   changes: $a0, $v0
+#   stack: leaf, does not save $ra; reached by beq from the separator routines, returns to their caller
 print_separator_size_5:
     la      $a0, msg_bar_5                                      # Load the address of msg_bar_5 into $a0
     li      $v0, 4                                              # Call to print a string
     syscall
     jr      $ra                                                 # Go back to the return address in $ra
 
+# print_separator_size_7: prints msg_bar_7, the separator line for a 7x7 field.
+#   in:  nothing
+#   out: nothing (screen output only)
+#   changes: $a0, $v0
+#   stack: leaf, does not save $ra; reached by beq from the separator routines, returns to their caller
 print_separator_size_7:
     la      $a0, msg_bar_7                                      # Load the address of msg_bar_7 into $a0
     li      $v0, 4                                              # Call to print a string
     syscall
     jr      $ra                                                 # Go back to the return address in $ra
 
+# print_separator_size_9: prints msg_bar_9, the separator line for a 9x9 field.
+#   in:  nothing
+#   out: nothing (screen output only)
+#   changes: $a0, $v0
+#   stack: leaf, does not save $ra; reached by beq from the separator routines, returns to their caller
 print_separator_size_9:
     la      $a0, msg_bar_9                                      # Load the address of msg_bar_9 into $a0
     li      $v0, 4                                              # Call to print a string
     syscall
     jr      $ra                                                 # Go back to the return address in $ra
 
+# calculate_bombs: writes into each non-bomb cell of system_matrix its number of neighbouring bombs
+#   ('0' to '8') and counts the bombs.
+#   in:  $s0 = n, system_matrix with the bombs as '9' (from insere_bombas)
+#   out: $s5 = number of bombs, system_matrix updated
+#   changes: $t0-$t9, $s3, $s5, $s6, $s7 = system_matrix, $a0
+#   stack: saves $ra on the stack around each jal to the check_* routines; returns through end_calculation
 calculate_bombs:
     addi    $t0, $zero, 0                       # Start i
     addi    $t1, $zero, 0                       # Start j
@@ -598,6 +708,11 @@ calculate_bombs:
         addi    $s5, $s5, 1                                             # Bomb counter incremented
         j   increment_calculate_bombs_columns_loop                      # Increment
 
+    # check_above: checks the upper neighbour (i-1 >= 0) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i-1 >= 0)
     check_above:
         addi    $t5, $t0, -1                        # i-1
@@ -606,6 +721,11 @@ calculate_bombs:
         beq     $t7, $zero, check_nine              # If i-1 >= 0
         jr      $ra                                 # Return;
 
+    # check_below: checks the lower neighbour (i+1 < n) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i+1 < n)
     check_below:
         addi    $t5, $t0, 1                         # i+1
@@ -614,6 +734,11 @@ calculate_bombs:
         bne     $t7, $zero, check_nine              # If i+1 < n
         jr      $ra                                 # Return;
 
+    # check_left: checks the left neighbour (j-1 >= 0) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(j-1 >= 0)
     check_left:
         addi    $t5, $t0, 0                         # i
@@ -628,6 +753,12 @@ calculate_bombs:
         #    beq     $t7, $zero, check_nine          # If i-1 >= 0
         #    jr      $ra                             # Return;
 
+    # check_right: checks the right neighbour (j+1 < n) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
+    #   note: its first test, i < n, is always true here
     # if(i < n && j+1 < n)
     check_right:
         addi    $t5, $t0, 0                         # i
@@ -640,6 +771,11 @@ calculate_bombs:
             bne     $t7, $zero, check_nine          # If j+1 < n
             jr      $ra                             # Return;
     
+    # check_upper_left_diagonal: checks the upper-left neighbour (i-1 >= 0, j-1 >= 0) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i-1 >= 0 && j-1 >= 0)
     check_upper_left_diagonal:
         addi    $t5, $t0, -1                    # i-1
@@ -652,6 +788,11 @@ calculate_bombs:
             beq     $t7, $zero, check_nine      # If j-1 >= 0
             jr      $ra                         # Return;
     
+    # check_lower_left_diagonal: checks the lower-left neighbour (i+1 < n, j-1 >= 0) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i+1 < n && j-1 >= 0)
     check_lower_left_diagonal:
         addi    $t5, $t0, 1                     # i+1
@@ -664,6 +805,11 @@ calculate_bombs:
             beq     $t7, $zero, check_nine      # If j-1 >= 0
             jr      $ra                         # Return;
 
+    # check_upper_right_diagonal: checks the upper-right neighbour (i-1 >= 0, j+1 < n) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i-1 >= 0 && j+1 < n)
     check_upper_right_diagonal:
         addi    $t5, $t0, -1                    # i-1
@@ -676,6 +822,11 @@ calculate_bombs:
             bne     $t7, $zero, check_nine      # If j+1 < n
             jr      $ra                         # Return;
 
+    # check_lower_right_diagonal: checks the lower-right neighbour (i+1 < n, j+1 < n) through check_nine.
+    #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
+    #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
+    #   changes: $t5, $t6 (neighbour i, j), $t7; check_nine/check_insertion also change $t8, $a0, $s6
+    #   stack: leaf, does not save $ra; jr $ra, or branches to check_nine, which returns to the caller
     # if(i+1 < n && j+1 < n)
     check_lower_right_diagonal:
         addi    $t5, $t0, 1                     # i+1
@@ -688,6 +839,11 @@ calculate_bombs:
             bne     $t7, $zero, check_nine      # If j+1 < n
             jr      $ra                         # Return;
 
+    # check_nine: reads system_matrix at ($t5, $t6); if it holds '9', goes on to check_insertion.
+    #   in:  $t5 = row, $t6 = column, $s0 = n, $s7 = system_matrix, $t9 = '9'
+    #   out: through check_insertion, $s6 goes up by one if the cell is a bomb
+    #   changes: $t7 (address), $t8 (cell value)
+    #   stack: leaf, reached by branch from the check_* routines; its jr $ra returns to their caller
     check_nine:
         mult    $t5, $s0                        # i*n
         mflo    $t7                             # t7 = i*n
@@ -698,6 +854,11 @@ calculate_bombs:
         beq     $t9, $t8, check_insertion       # Go to insertion
         jr      $ra                             # Return;
 
+    # check_insertion: turns $s6 into the next digit character ('0' -> '1' ... '7' -> '8') via increment_1..8.
+    #   in:  $s6 = current count character
+    #   out: $s6 = count + 1 (unchanged if it is already '8')
+    #   changes: $a0, $s6
+    #   stack: leaf, reached by branch from check_nine; increment_1..8 are reached by beq and return with jr $ra
     check_insertion:
         li      $a0, '0'                        # load 0 to compare
         beq     $a0, $s6, increment_1           # $s6 becomes '1'

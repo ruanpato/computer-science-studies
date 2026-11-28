@@ -227,6 +227,19 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
                             <label for="input-email">Email</label>
                             <input type="text" name="input-email" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($email); ?>">
                         </div>
+                        <!-- Password error -->
+                        <?php
+                            if (isset($password_error_msg)) {
+
+                                ?>
+                                <div class="form-group">
+                                    <div class="alert alert-danger">
+                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $password_error_msg; ?>
+                                    </div>
+                                </div>
+                                <?php
+                            }
+                        ?>
                         <!--Password-->
                         <div class="form-group">
                             <label for="input-password">Senha</label>

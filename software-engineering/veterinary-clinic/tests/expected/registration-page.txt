@@ -25,9 +25,9 @@ field: input input-birth-date type=date value=<br /> <b>Deprecated</b>: htmlspec
 text: Email
 field: input input-email type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>228</b><br />
 text: Senha
-field: input input-password type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>233</b><br />
+field: input input-password type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>246</b><br />
 text: Confirmar senha
-field: input input-password-confirmation type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>238</b><br />
+field: input input-password-confirmation type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>251</b><br />
 field: button btn-register type=submit
 text: Confirmar cadastro
 text: Já possui uma conta ?

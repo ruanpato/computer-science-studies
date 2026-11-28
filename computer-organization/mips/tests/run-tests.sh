@@ -28,7 +28,7 @@ check() { # name, description, command...
 check trab-for "vector A holds B[x] + x after the loop" \
     mars 0x10010000-0x10010024 assembly-exercises/trabFor.asm
 check midi "the MIDI test plays a note and prints nothing" mars assembly-exercises/midi.s
-check menu "the menu of the field sizes reads option a" sh -c 'mars assembly-exercises/menu.s < tests/input/menu.in'
+check menu "the menu shows the field sizes and reads an option" sh -c 'mars assembly-exercises/menu.s < tests/input/menu.in'
 for input in tests/input/minesweeper-*.in; do
     name=$(basename "$input" .in)
     check "$name" "a recorded game" sh -c "mars minesweeper/main.s < $input"

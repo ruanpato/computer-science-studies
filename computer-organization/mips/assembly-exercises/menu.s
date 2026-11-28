@@ -1,10 +1,10 @@
-'''
-    Registradores preservados           |   Registradores Não preservados
-        Salvos: $s0~$s7                 |       Temporários: $t0~$t7
-    Apontador para pilha: $sp           |       Argumentos: $a0~$a3       
-    Endereço de retorno: $ra            |   Valores de retorno: $v0~$v1
-Pilha acima do apontador para a pilha   | Pilha abaixo do apontador para pilha
-'''
+#
+    # Registradores preservados           |   Registradores Não preservados
+        # Salvos: $s0~$s7                 |       Temporários: $t0~$t7
+    # Apontador para pilha: $sp           |       Argumentos: $a0~$a3       
+    # Endereço de retorno: $ra            |   Valores de retorno: $v0~$v1
+# Pilha acima do apontador para a pilha   | Pilha abaixo do apontador para pilha
+#
 .data
 	msgSelectFieldSize: .asciiz "Selecione o tamanho do campo:\na) 5x5\nb) 7x7\nc) 9x9\n-> "
 	msgSelectPos:		.asciiz "Selecione uma posição do campo minado:\n-> "
@@ -36,10 +36,10 @@ Pilha acima do apontador para a pilha   | Pilha abaixo do apontador para pilha
 		syscall									# 
 
         # Condicional
-        '''
-        slt $t3, $s5, $zero                     # Teste se k($s5) é == 0($zero)
-        bne $t3, $zero, kEzero                  # Se K == 0 vai para kEzero
-        '''
+        #
+        # slt $t3, $s5, $zero                     # Teste se k($s5) é == 0($zero)
+        # bne $t3, $zero, kEzero                  # Se K == 0 vai para kEzero
+        #
 
 		
 		jr $ra									# 

@@ -209,25 +209,15 @@ void * philosopher(void * philosopher) {
     put_forks(actual_philosopher);
 }
 
-// Code bellow this line was extracted from:
-// https://www.geeksforgeeks.org/shuffle-a-given-array-using-fisher-yates-shuffle-algorithm/
+// Shuffles the list of names (Fisher-Yates), seeded with the clock, so that each run seats other philosophers.
 void randomize () {
     int i, j;
-    // Use a different seed value so that  
-    // we don't get same result each time 
-    // we run this program 
-    srand (time(NULL));  
-  
-    // Start from the last element and swap  
-    // one by one. We don't need to run for  
-    // the first element that's why i > 0  
+    srand (time(NULL));
+    // From the last name down to the second, swap each one with a name at or before it.
     for (i = (AMOUNT_OF_PHILOSOPHERS_NAMES - 1); i > 0; i--) {
-        // Pick a random index from 0 to i
         j = (rand() % (i + 1))%AMOUNT_OF_PHILOSOPHERS_NAMES;
-        // Swap arr[i] with the element
-        // at random index
         swap(i, j);
-    }  
+    }
 }
 
 void swap(int i, int j) { 

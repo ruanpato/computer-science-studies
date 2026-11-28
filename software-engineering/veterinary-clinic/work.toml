@@ -1,5 +1,5 @@
 # The pages run in the web service, against the database of the same service.
 toolchain = "node"
 services = ["web"]
-test = "sh tests/load.sh && echo 'ok      database.sql loaded into the database of the web service'"
+test = "sh tests/run-tests.sh"
 run = "sh tests/load.sh && sh tests/open.sh"

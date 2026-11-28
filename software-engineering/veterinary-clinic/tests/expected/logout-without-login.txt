@@ -1,0 +1,3 @@
+# The logout page opened without logging in.
+== GET logout.php
+status: 302 -> login.php

@@ -1,0 +1,25 @@
+# The consultation page, with its placeholder texts.
+== GET atendimento.php
+status: 200
+title: Document
+reference: cat_logo_100.png
+text: Perfil
+text: Consultas
+text: Agendamentos
+text: Sair
+text: TEXTO 0
+text: TEXTO 1
+text: TEXTO 2
+text: TEXTO 3
+text: Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illo dolore laboriosam necessitatibus dolorem quo ad, praesentium excepturi doloremque ab eum odio quasi laborum aliquam vitae modi veritatis? Deleniti, debitis?
+form: post teste.php
+text: Dinheiro
+field: input  type=text placeholder=
+text: Status
+field: select
+text: Em andamento
+text: Concluido
+text: Descrição da Eleição
+field: textarea descricao placeholder=O pato é inutil
+text: Enviar
+loads: cat_logo_100.png 404

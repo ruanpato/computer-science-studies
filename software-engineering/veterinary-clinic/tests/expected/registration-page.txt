@@ -1,0 +1,8 @@
+# The registration page asks for the data of a new client.
+== GET registro.php
+status: 200
+text: Parse error
+text: : syntax error, unexpected token "{" in
+text: /var/www/html/software-engineering/veterinary-clinic/registro.php
+text: on line
+text: 23

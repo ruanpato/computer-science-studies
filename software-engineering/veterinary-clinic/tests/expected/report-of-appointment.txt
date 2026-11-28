@@ -1,0 +1,102 @@
+# An employee picks appointment 4 and opens its report.
+== POST login.php input-email=teste input-senha=local-only btn-entrar=
+status: 302 -> agendamentos.php
+reference: style.css
+reference: cat_logo.png
+title: Entrar
+reference: index.php
+reference: cat_logo.png
+reference: login.php
+text: Entrar
+reference: registro.php
+text: Registrar-se
+form: post login.php
+reference: index.php
+reference: cat_logo_100.png
+text: Entrar
+text: Email
+field: input input-email type=text
+text: Senha
+field: input input-senha type=password
+field: button btn-entrar type=submit
+text: Entrar
+text: Não possui uma conta ?
+reference: registro.php
+text: Registre-se
+loads: style.css 200
+loads: cat_logo.png 404
+loads: index.php 200
+loads: login.php 200
+loads: registro.php 200
+loads: cat_logo_100.png 404
+== POST agendamentos.php btn-registro=4
+status: 302 -> relatorio.php
+reference: cat_logo.png
+title: Agendamentos
+reference: agendamentos.php
+reference: cat_logo.png
+reference: agendamentos.php
+text: Agendamentos
+reference: relatorios.php
+text: Relatórios
+reference: perfil.php
+text: Perfil
+reference: index.php
+text: Sair
+text: Consultas em aberto: 2
+text: Consultas fechadas: 1
+text: Id
+text: Data Horário
+text: Status
+text: Dono
+text: Animal
+text: Espécie
+field: button btn-relatorio type=submit
+text: 6
+text: 2019-06-30 00:00:00
+text: Em Aberto
+text: cliente0
+text: animal0
+text: especie0
+field: button btn-relatorio type=submit
+text: 4
+text: 2019-06-27 11:00:00
+text: Em Aberto
+text: cliente0
+text: animal0
+text: especie0
+field: button btn-relatorio type=submit
+text: 5
+text: 2019-06-26 00:00:00
+text: Em débito
+text: cliente0
+text: animal0
+text: especie0
+loads: cat_logo.png 404
+loads: agendamentos.php 200
+loads: relatorios.php 404
+loads: perfil.php 404
+loads: index.php 200
+== GET relatorio.php
+status: 200
+reference: cat_logo.png
+title: Atendimento
+reference: cat_logo.png
+reference: agendamentos.php
+text: Agendamentos
+reference: relatorios.php
+text: Relatórios
+reference: perfil.php
+text: Perfil
+reference: index.php
+text: Sair
+text: Fatal error
+text: : Uncaught Error: Undefined constant "aux" in /var/www/html/software-engineering/veterinary-clinic/relatorio.php:66 Stack trace: #0 {main} thrown in
+text: /var/www/html/software-engineering/veterinary-clinic/relatorio.php
+text: on line
+text: 66
+loads: cat_logo.png 404
+loads: agendamentos.php 200
+loads: relatorios.php 404
+loads: perfil.php 404
+loads: index.php 200

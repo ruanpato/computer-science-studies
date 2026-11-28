@@ -1,0 +1,18 @@
+# A second registration with the CPF and the e-mail of the first is refused.
+== POST registro.php input-nome=Gertrudes Ronrom input-cpf=52998224725 input-telefone=49999990000 input-data=2001-02-03 input-email=gertrudes input-senha=novelos input-confirma_senha=novelos btn-cadastrar=
+status: 200
+text: Parse error
+text: : syntax error, unexpected token "{" in
+text: /var/www/html/software-engineering/veterinary-clinic/registro.php
+text: on line
+text: 23
+== POST registro.php input-nome=Severino Latido input-cpf=52998224725 input-telefone=49999990000 input-data=2001-02-03 input-email=gertrudes input-senha=ossinho input-confirma_senha=ossinho btn-cadastrar=
+status: 200
+text: Parse error
+text: : syntax error, unexpected token "{" in
+text: /var/www/html/software-engineering/veterinary-clinic/registro.php
+text: on line
+text: 23
+== SQL SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario FROM Usuario ORDER BY cpf_usuario
+row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1
+row: 123	2000-06-12	cliente	cliente0	Cliente	1

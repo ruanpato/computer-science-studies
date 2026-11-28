@@ -1,0 +1,38 @@
+# An employee who is logged in opens the logout page.
+== POST login.php input-email=teste input-senha=local-only btn-entrar=
+status: 302 -> agendamentos.php
+reference: style.css
+reference: cat_logo.png
+title: Entrar
+reference: index.php
+reference: cat_logo.png
+reference: login.php
+text: Entrar
+reference: registro.php
+text: Registrar-se
+form: post login.php
+reference: index.php
+reference: cat_logo_100.png
+text: Entrar
+text: Email
+field: input input-email type=text
+text: Senha
+field: input input-senha type=password
+field: button btn-entrar type=submit
+text: Entrar
+text: Não possui uma conta ?
+reference: registro.php
+text: Registre-se
+loads: style.css 200
+loads: cat_logo.png 404
+loads: index.php 200
+loads: login.php 200
+loads: registro.php 200
+loads: cat_logo_100.png 404
+== GET logout.php
+status: 200
+text: Fatal error
+text: : Uncaught Error: Call to undefined function mysql_query() in /var/www/html/software-engineering/veterinary-clinic/logout.php:8 Stack trace: #0 {main} thrown in
+text: /var/www/html/software-engineering/veterinary-clinic/logout.php
+text: on line
+text: 8

@@ -227,6 +227,7 @@ void randomize () {
 
 void swap(int i, int j) { 
     char temp[MAX_NAME_LENGTH];
+    if (i == j) return; // a name swapped with itself stays as it is
     strcpy(temp, philosophers_names[i]);
     strcpy(philosophers_names[i], philosophers_names[j]);
     strcpy(philosophers_names[j], temp);

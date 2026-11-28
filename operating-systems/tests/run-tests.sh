@@ -65,6 +65,10 @@ check philosopher-retry "an amount below 2 is asked again" philosophers '1\n2\n'
 check philosopher-helgrind "five philosophers share their counters without a data race, under Helgrind" sh -c '
     printf "5\n" | valgrind --tool=helgrind --log-file=build/philosopher.helgrind build/philosopher > /dev/null
     echo "$(grep -c "Possible data race" build/philosopher.helgrind) possible data races"'
+check philosopher-asan "shuffling the names copies no string onto itself, under AddressSanitizer" sh -c '
+    gcc -std=gnu11 -g -fsanitize=address,undefined -o build/philosopher-asan dining-philosophers/philosopher.c -lpthread
+    printf "2\n" | build/philosopher-asan > build/philosopher-asan.out 2>&1
+    echo "$(grep -c "ERROR: AddressSanitizer\|runtime error" build/philosopher-asan.out) sanitizer reports"'
 
 check increment-semaphore "three threads take turns adding 1 up to 100, then the program exits with 1" sh -c '
     timeout 30 build/increment_with_mutex_semaphore; echo "exit $?"'

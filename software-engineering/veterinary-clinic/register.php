@@ -1,7 +1,7 @@
 <?php
 ob_start();
 session_start();
-$name=NULL;$cpf=NULL;$mobile=NULL;$birth_date=NULL;$email=NULL;$password=NULL;
+$name="";$cpf="";$mobile="";$birth_date="";$email="";$password="";
 
 function validateCpf($cpf) {
  

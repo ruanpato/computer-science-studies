@@ -15,19 +15,19 @@ reference: index.php
 reference: cat_logo_100.png
 text: Registrar-se
 text: Nome Completo
-field: input input-name type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>183</b><br />
+field: input input-name type=text value=
 text: CPF
-field: input input-cpf type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>201</b><br />
+field: input input-cpf type=text value=
 text: Celular
-field: input input-phone type=number value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>206</b><br />
+field: input input-phone type=number value=
 text: Data de nascimento
-field: input input-birth-date type=date value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>211</b><br />
+field: input input-birth-date type=date value=
 text: Email
-field: input input-email type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>229</b><br />
+field: input input-email type=text value=
 text: Senha
-field: input input-password type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>247</b><br />
+field: input input-password type=password value=
 text: Confirmar senha
-field: input input-password-confirmation type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/register.php</b> on line <b>252</b><br />
+field: input input-password-confirmation type=password value=
 field: button btn-register type=submit
 text: Confirmar cadastro
 text: Já possui uma conta ?

@@ -1,5 +1,5 @@
 # A client registers with a valid CPF and a new e-mail.
-== POST registro.php input-nome=Gertrudes Ronrom input-cpf=52998224725 input-telefone=49999990000 input-data=2001-02-03 input-email=gertrudes input-senha=novelos input-confirma_senha=novelos btn-cadastrar=
+== POST register.php input-nome=Gertrudes Ronrom input-cpf=52998224725 input-telefone=49999990000 input-data=2001-02-03 input-email=gertrudes input-senha=novelos input-confirma_senha=novelos btn-cadastrar=
 status: 200
 reference: style.css
 reference: cat_logo.png
@@ -8,9 +8,9 @@ reference: index.php
 reference: cat_logo.png
 reference: login.php
 text: Entrar
-reference: registro.php
+reference: register.php
 text: Registrar-se
-form: post registro.php
+form: post register.php
 reference: index.php
 reference: cat_logo_100.png
 text: Registrar-se
@@ -37,7 +37,7 @@ loads: style.css 200
 loads: cat_logo.png 404
 loads: index.php 200
 loads: login.php 200
-loads: registro.php 200
+loads: register.php 200
 loads: cat_logo_100.png 404
 == SQL SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario FROM Usuario ORDER BY cpf_usuario
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1

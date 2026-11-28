@@ -21,7 +21,7 @@ if (!isset($_SESSION['user'])) {
         if($query['tipo_usuario']=="Cliente"){
             header("Location: agenda.php");         # Cliente page
         }else{
-            header("Location: agendamentos.php");   # Funcionarios page
+            header("Location: appointments.php");   # Funcionarios page
         }
     }else{
         die('Não foi possível conectar com o banco de dados: ' . $conn->error);

@@ -36,7 +36,7 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
           <ul class="navbar-nav mr-auto">
             <!-- Agendamentos -->
             <li class="nav-item">
-                <a href="agendamentos.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
+                <a href="appointments.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
             </li>
             <!-- Relatórios -->
             <li class="nav-item">

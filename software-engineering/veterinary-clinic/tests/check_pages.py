@@ -65,44 +65,44 @@ CASES = [
     (
         "login-employee",
         "An employee who logs in goes to the appointments, which count and list theirs.",
-        [("POST", "login.php", EMPLOYEE), ("GET", "agendamentos.php")],
+        [("POST", "login.php", EMPLOYEE), ("GET", "appointments.php")],
     ),
     (
         "appointments-without-login",
         "The appointments page opened without logging in.",
-        [("GET", "agendamentos.php")],
+        [("GET", "appointments.php")],
     ),
     (
         "report-of-appointment",
         "An employee picks appointment 4 and opens its report.",
-        [("POST", "login.php", EMPLOYEE), ("POST", "agendamentos.php", {"btn-registro": "4"}), ("GET", "relatorio.php")],
+        [("POST", "login.php", EMPLOYEE), ("POST", "appointments.php", {"btn-registro": "4"}), ("GET", "report.php")],
     ),
-    ("report-without-login", "The report page opened without logging in.", [("GET", "relatorio.php")]),
-    ("consultation", "The consultation page, with its placeholder texts.", [("GET", "atendimento.php")]),
-    ("registration-page", "The registration page asks for the data of a new client.", [("GET", "registro.php")]),
+    ("report-without-login", "The report page opened without logging in.", [("GET", "report.php")]),
+    ("consultation", "The consultation page, with its placeholder texts.", [("GET", "consultation.php")]),
+    ("registration-page", "The registration page asks for the data of a new client.", [("GET", "register.php")]),
     (
         "register-new-client",
         "A client registers with a valid CPF and a new e-mail.",
-        [("POST", "registro.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")), ("SQL", USERS)],
+        [("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")), ("SQL", USERS)],
     ),
     (
         "register-taken-cpf-and-email",
         "A second registration with the CPF and the e-mail of the first is refused.",
         [
-            ("POST", "registro.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")),
-            ("POST", "registro.php", registration("Severino Latido", "52998224725", "gertrudes", "ossinho", "ossinho")),
+            ("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")),
+            ("POST", "register.php", registration("Severino Latido", "52998224725", "gertrudes", "ossinho", "ossinho")),
             ("SQL", USERS),
         ],
     ),
     (
         "register-invalid-cpf-and-passwords",
         "A registration with a CPF of repeated digits and two different passwords is refused.",
-        [("POST", "registro.php", registration("Bartolomeu Bigodes", "11111111111", "bigodes", "sardinha", "sardinha2")), ("SQL", USERS)],
+        [("POST", "register.php", registration("Bartolomeu Bigodes", "11111111111", "bigodes", "sardinha", "sardinha2")), ("SQL", USERS)],
     ),
     (
         "register-cpf-with-spaces",
         "A client registers with a valid CPF written in groups, with spaces.",
-        [("POST", "registro.php", registration("Doutora Pulga", "111 444 777 35", "pulga", "coceira", "coceira")), ("SQL", USERS)],
+        [("POST", "register.php", registration("Doutora Pulga", "111 444 777 35", "pulga", "coceira", "coceira")), ("SQL", USERS)],
     ),
     ("logout-without-login", "The logout page opened without logging in.", [("GET", "logout.php")]),
     (
@@ -113,7 +113,7 @@ CASES = [
     (
         "logout-with-parameter",
         "An employee opens logout.php?logout, and then the appointments page.",
-        [("POST", "login.php", EMPLOYEE), ("GET", "logout.php?logout"), ("GET", "agendamentos.php")],
+        [("POST", "login.php", EMPLOYEE), ("GET", "logout.php?logout"), ("GET", "appointments.php")],
     ),
 ]
 

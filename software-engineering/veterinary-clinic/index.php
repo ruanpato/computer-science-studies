@@ -26,7 +26,7 @@
                         <a href="login.php" class="btn btn-primary" role="button" aria-pressed="true">Entrar</a>
                     </li>
                     <li class="nav-item">
-                        <a href="registro.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
+                        <a href="register.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
                     </li>
                 </ul>
             </div>

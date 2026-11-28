@@ -27,7 +27,7 @@ if (isset($_POST['btn-entrar'])) {
     if ($count == 1 && $row['senha_usuario'] == $password) {
         if($row['tipo_usuario']!="Cliente"){
             $_SESSION['user'] = $row['cpf_usuario'];
-            header("Location: agendamentos.php");
+            header("Location: appointments.php");
         }else{
 
         }
@@ -61,7 +61,7 @@ if (isset($_POST['btn-entrar'])) {
                         <a href="login.php" class="btn btn-primary" role="button" aria-pressed="true">Entrar</a>
                     </li>
                     <li class="nav-item">
-                        <a href="registro.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
+                        <a href="register.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
                     </li>
                 </ul>
             </div>
@@ -111,7 +111,7 @@ if (isset($_POST['btn-entrar'])) {
                         </div>
 
                         <!-- Texto você já possui conta e link -->
-                        <p class="text-center">Não possui uma conta ? <a href="registro.php">Registre-se</a></p>
+                        <p class="text-center">Não possui uma conta ? <a href="register.php">Registre-se</a></p>
                     </form>
                 </div>
             </div>

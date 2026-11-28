@@ -1,6 +1,6 @@
 # An employee opens logout.php?logout, and then the appointments page.
 == POST login.php input-email=teste input-senha=local-only btn-entrar=
-status: 302 -> agendamentos.php
+status: 302 -> appointments.php
 reference: style.css
 reference: cat_logo.png
 title: Entrar
@@ -8,7 +8,7 @@ reference: index.php
 reference: cat_logo.png
 reference: login.php
 text: Entrar
-reference: registro.php
+reference: register.php
 text: Registrar-se
 form: post login.php
 reference: index.php
@@ -21,25 +21,25 @@ field: input input-senha type=password
 field: button btn-entrar type=submit
 text: Entrar
 text: Não possui uma conta ?
-reference: registro.php
+reference: register.php
 text: Registre-se
 loads: style.css 200
 loads: cat_logo.png 404
 loads: index.php 200
 loads: login.php 200
-loads: registro.php 200
+loads: register.php 200
 loads: cat_logo_100.png 404
 == GET logout.php?logout
 status: 302 -> login.php
-== GET agendamentos.php
+== GET appointments.php
 status: 200
 text: Warning
 text: : Undefined array key "user" in
-text: /var/www/html/software-engineering/veterinary-clinic/agendamentos.php
+text: /var/www/html/software-engineering/veterinary-clinic/appointments.php
 text: on line
 text: 9
 text: Fatal error
-text: : Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /var/www/html/software-engineering/veterinary-clinic/agendamentos.php:10 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/agendamentos.php(10): mysqli_query(Object(mysqli), 'SELECT COUNT(*)...') #1 {main} thrown in
-text: /var/www/html/software-engineering/veterinary-clinic/agendamentos.php
+text: : Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /var/www/html/software-engineering/veterinary-clinic/appointments.php:10 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/appointments.php(10): mysqli_query(Object(mysqli), 'SELECT COUNT(*)...') #1 {main} thrown in
+text: /var/www/html/software-engineering/veterinary-clinic/appointments.php
 text: on line
 text: 10

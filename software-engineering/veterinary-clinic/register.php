@@ -155,7 +155,7 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
                         <a href="login.php" class="btn btn-primary" role="button" aria-pressed="true">Entrar</a>
                     </li>
                     <li class="nav-item">
-                        <a href="registro.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
+                        <a href="register.php" class="btn btn-secondary" role="button" aria-pressed="true">Registrar-se</a>
                     </li>
                 </ul>
             </div>
@@ -168,7 +168,7 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
         <div class="container">
             <div class="row">
                 <div class="col-md-4 offset-md-4 form-div registro">
-                    <form action="registro.php" method="post">
+                    <form action="register.php" method="post">
                         <!-- Logo -->
                         <div class="form-group" center>
                             <a href="index.php">

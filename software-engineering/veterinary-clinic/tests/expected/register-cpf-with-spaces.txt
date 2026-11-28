@@ -1,9 +1,9 @@
 # A client registers with a valid CPF written in groups, with spaces.
-== POST registro.php input-nome=Doutora Pulga input-cpf=111 444 777 35 input-telefone=49999990000 input-data=2001-02-03 input-email=pulga input-senha=coceira input-confirma_senha=coceira btn-cadastrar=
+== POST register.php input-nome=Doutora Pulga input-cpf=111 444 777 35 input-telefone=49999990000 input-data=2001-02-03 input-email=pulga input-senha=coceira input-confirma_senha=coceira btn-cadastrar=
 status: 200
 text: Fatal error
-text: : Uncaught mysqli_sql_exception: Data too long for column 'cpf_usuario' at row 1 in /var/www/html/software-engineering/veterinary-clinic/registro.php:92 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/registro.php(92): mysqli_stmt->execute() #1 {main} thrown in
-text: /var/www/html/software-engineering/veterinary-clinic/registro.php
+text: : Uncaught mysqli_sql_exception: Data too long for column 'cpf_usuario' at row 1 in /var/www/html/software-engineering/veterinary-clinic/register.php:92 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/register.php(92): mysqli_stmt->execute() #1 {main} thrown in
+text: /var/www/html/software-engineering/veterinary-clinic/register.php
 text: on line
 text: 92
 == SQL SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario FROM Usuario ORDER BY cpf_usuario

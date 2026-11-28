@@ -1,5 +1,5 @@
 # The consultation page, with its placeholder texts.
-== GET atendimento.php
+== GET consultation.php
 status: 200
 title: Document
 reference: cat_logo_100.png

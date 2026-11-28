@@ -24,7 +24,7 @@ if (isset($_SESSION)){
 
 if (isset($_POST['btn-registro'])) {
     $_SESSION['register_selected']=$_POST['btn-registro'];
-    header("Location: relatorio.php");
+    header("Location: report.php");
 }
 ?>
 
@@ -43,7 +43,7 @@ if (isset($_POST['btn-registro'])) {
 <body>
     <!-- Nav -->
     <nav class="navbar navbar-expand-lg bg-primary navbar-light">
-        <a class="navbar-brand" href="agendamentos.php">
+        <a class="navbar-brand" href="appointments.php">
             <img style="width:30px;" src="cat_logo.png"></img>
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
@@ -54,7 +54,7 @@ if (isset($_POST['btn-registro'])) {
           <ul class="navbar-nav mr-auto">
             <!-- Agendamentos -->
             <li class="nav-item">
-                <a href="agendamentos.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
+                <a href="appointments.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
             </li>
             <!-- Relatórios -->
             <li class="nav-item">

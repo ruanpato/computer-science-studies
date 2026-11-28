@@ -1,6 +1,6 @@
 # An employee who logs in goes to the appointments, which count and list theirs.
 == POST login.php input-email=teste input-senha=local-only btn-entrar=
-status: 302 -> agendamentos.php
+status: 302 -> appointments.php
 reference: style.css
 reference: cat_logo.png
 title: Entrar
@@ -8,7 +8,7 @@ reference: index.php
 reference: cat_logo.png
 reference: login.php
 text: Entrar
-reference: registro.php
+reference: register.php
 text: Registrar-se
 form: post login.php
 reference: index.php
@@ -21,21 +21,21 @@ field: input input-senha type=password
 field: button btn-entrar type=submit
 text: Entrar
 text: Não possui uma conta ?
-reference: registro.php
+reference: register.php
 text: Registre-se
 loads: style.css 200
 loads: cat_logo.png 404
 loads: index.php 200
 loads: login.php 200
-loads: registro.php 200
+loads: register.php 200
 loads: cat_logo_100.png 404
-== GET agendamentos.php
+== GET appointments.php
 status: 200
 reference: cat_logo.png
 title: Agendamentos
-reference: agendamentos.php
+reference: appointments.php
 reference: cat_logo.png
-reference: agendamentos.php
+reference: appointments.php
 text: Agendamentos
 reference: relatorios.php
 text: Relatórios
@@ -73,7 +73,7 @@ text: cliente0
 text: animal0
 text: especie0
 loads: cat_logo.png 404
-loads: agendamentos.php 200
+loads: appointments.php 200
 loads: relatorios.php 404
 loads: perfil.php 404
 loads: index.php 200

@@ -244,14 +244,15 @@ void destroy_list(list_t *list) {
 }
 
 int insertion_sort(list_t *list) {
-    node_t *I, *J, *swap, *previous;
+    node_t *I, *J, *swap, *previous, *next_i;
     int opt;
     clear_screen();
     if (list->item_count >= 2) {
         printf("To sort by code type 0, to sort by price 1.\n-> ");
         scanf("%d", &opt);
         if (opt == 0) {
-            for (I = list->first->next; I != NULL; I = I->next) {
+            for (I = list->first->next; I != NULL; I = next_i) {
+                next_i = I->next; // I may move back, so the loop goes on from the node after its old place
                 for (J = I; J != NULL; J = previous) { // checks that it is not the first element and that the
                                                        // current one is smaller than the previous one
                     previous = J->prev;
@@ -302,7 +303,8 @@ int insertion_sort(list_t *list) {
             printf("Sorted by code with Insertion Sort.\n");
             return 1;
         } else if (opt == 1) {
-            for (I = list->first->next; I != NULL; I = I->next) {
+            for (I = list->first->next; I != NULL; I = next_i) {
+                next_i = I->next; // I may move back, so the loop goes on from the node after its old place
                 for (J = I; J != NULL; J = previous) { // checks that it is not the first element and that the
                                                        // current one is smaller than the previous one
                     previous = J->prev;

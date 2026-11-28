@@ -1,9 +1,9 @@
 
-Entre com o tamanho do vetor: 
-Entre com o elemento do indice 0: 
-Entre com o elemento do indice 1: 
-Entre com o elemento do indice 2: 
-Entre com o elemento do indice 3: 
-Entre com o elemento do indice 4: 
-Maior valor: 12
-Indice do menor valor: 1
+Enter the size of the vector: 
+Enter the element of index 0: 
+Enter the element of index 1: 
+Enter the element of index 2: 
+Enter the element of index 3: 
+Enter the element of index 4: 
+Largest value: 12
+Index of the smallest value: 1

@@ -1,5 +1,5 @@
 
-Digite qual o tamanho que deseja que a matriz tenha
+Enter the size you want the matrix to have
 a) 5x5
 b) 7x7
 c) 9x9
@@ -22,9 +22,9 @@ Entre com a semente da funcao Rand:
   |-------------|
 7 |?|?|?|?|?|?|?|
   |-------------|
-Digite a linha (1 a n):
+Enter the row (1 to n):
 -> 
-Digite a coluna (1 a n):
+Enter the column (1 to n):
 -> Exception in thread "MIPS" java.lang.NullPointerException: Cannot invoke "String.trim()" because "input" is null
 	at mars.util.SystemIO.readInteger(SystemIO.java:102)
 	at mars.mips.instructions.syscalls.SyscallReadInt.simulate(SyscallReadInt.java:57)

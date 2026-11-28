@@ -1,4 +1,4 @@
-Selecione o tamanho do campo:
+Select the size of the field:
 a) 5x5
 b) 7x7
 c) 9x9

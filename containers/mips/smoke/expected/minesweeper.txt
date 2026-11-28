@@ -1,5 +1,5 @@
 
-Digite qual o tamanho que deseja que a matriz tenha
+Enter the size you want the matrix to have
 a) 5x5
 b) 7x7
 c) 9x9
@@ -18,9 +18,9 @@ Entre com a semente da funcao Rand:
   |---------|
 5 |?|?|?|?|?|
   |---------|
-Digite a linha (1 a n):
+Enter the row (1 to n):
 -> 
-Digite a coluna (1 a n):
+Enter the column (1 to n):
 -> 
    1 2 3 4 5
   |---------|
@@ -46,6 +46,6 @@ Digite a coluna (1 a n):
   |---------|
 5 |1|1|1|1|1|
   |---------|
-Você Perdeu !
-Jogadas antes da bomba: 0
+You lost!
+Moves before the bomb: 0
 

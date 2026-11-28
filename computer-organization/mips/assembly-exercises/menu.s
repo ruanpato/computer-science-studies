@@ -1,44 +1,44 @@
 #
-    # Registradores preservados           |   Registradores Não preservados
-        # Salvos: $s0~$s7                 |       Temporários: $t0~$t7
-    # Apontador para pilha: $sp           |       Argumentos: $a0~$a3       
-    # Endereço de retorno: $ra            |   Valores de retorno: $v0~$v1
-# Pilha acima do apontador para a pilha   | Pilha abaixo do apontador para pilha
+    # Preserved registers                 |   Registers not preserved
+        # Saved: $s0~$s7                  |       Temporaries: $t0~$t7
+    # Stack pointer: $sp                  |       Arguments: $a0~$a3       
+    # Return address: $ra                 |   Return values: $v0~$v1
+# Stack above the stack pointer          | Stack below the stack pointer
 #
 .data
-	msgSelectFieldSize: .asciiz "Selecione o tamanho do campo:\na) 5x5\nb) 7x7\nc) 9x9\n-> "
-	msgSelectPos:		.asciiz "Selecione uma posição do campo minado:\n-> "
-	fieldOption:		.byte
+	msg_select_field_size: .asciiz "Select the size of the field:\na) 5x5\nb) 7x7\nc) 9x9\n-> "
+	msg_select_position:		.asciiz "Select a position of the minefield:\n-> "
+	field_option:		.byte
 .text
-	main:										# "Função main"
-		jal menu								# "Chama a função menu"
+	main:										# "main function"
+		jal menu								# "Calls the menu function"
 
-		# Avisa o sistema que o programa chegou ao fim "como return 0; no final de uma função main em C".
+		# Tells the system that the program ended, "like return 0; at the end of a main function in C".
 		li $v0, 10								# 
 		syscall									# 
 
-	menu:										# "Função Menu"
-		# Exibe a mensagem de escolha do tamanho
+	menu:										# "Menu function"
+		# Shows the message to choose the size
 		li $v0, 4								# 
-		la $a0, msgSelectFieldSize				# 
-		syscall									# Imprime a mensagem
+		la $a0, msg_select_field_size				# 
+		syscall									# Prints the message
 		
-		# Recebe o caractere respectivo ao tamanho selecionado
+		# Reads the character of the selected size
 		li $v0, 8								# 
-		la $a0, fieldOption						# 
+		la $a0, field_option						# 
 		li $a1, 1								# 
 		syscall									# 
 		move $t0, $v0							# 
 		
-		# Mostra a escolha
+		# Shows the choice
 		li $v0, 4								# 
-		la $a0, fieldOption						# 
+		la $a0, field_option						# 
 		syscall									# 
 
-        # Condicional
+        # Condition
         #
-        # slt $t3, $s5, $zero                     # Teste se k($s5) é == 0($zero)
-        # bne $t3, $zero, kEzero                  # Se K == 0 vai para kEzero
+        # slt $t3, $s5, $zero                     # Tests whether k($s5) == 0($zero)
+        # bne $t3, $zero, k_is_zero                  # If k == 0, goes to k_is_zero
         #
 
 		

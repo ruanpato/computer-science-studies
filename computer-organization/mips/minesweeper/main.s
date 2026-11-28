@@ -1,12 +1,12 @@
-# Cabeçalho de registradores salvos usados:
+# Header of the saved registers in use:
 # $s0 = n
 # $s1 = n*n
-# $s2 = Quantidade de jogadas válidas
+# $s2 = Number of valid moves
 # $s3 = 
 # $s4 = 
-# $s5 = Contador de bombas
-# $s6 = matriz_sistema
-# $s7 = matriz_usuario
+# $s5 = Bomb counter
+# $s6 = system_matrix
+# $s7 = user_matrix
 .data
     # Função professor
     semente:		.asciiz		"\nEntre com a semente da funcao Rand: "
@@ -17,743 +17,745 @@
     salva_ra:		.word		0
     salva_ra1:		.word		0
     # Função professor
-    # Mensagens
-    msg_barra_5:            .asciiz "\n  |---------|"
-    msg_barra_7:            .asciiz "\n  |-------------|"
-    msg_barra_9:            .asciiz "\n  |-----------------|"
-    msg_test:               .asciiz "\n----TESTE----\n"
-    msg_test_fim_main:      .asciiz "\n----FIM_MAIN----\n"
-    msg_seleciona_opc:      .asciiz "\nDigite qual o tamanho que deseja que a matriz tenha\na) 5x5\nb) 7x7\nc) 9x9\n-> "
-    msg_jogar_novamente:    .asciiz "\nPara Jogar novamente digite 1 ou para encerrar a execução digite 0\n-> "
-    msg_selec_linha:        .asciiz "\nDigite a linha (1 a n):\n-> "
-    msg_selec_coluna:       .asciiz "\nDigite a coluna (1 a n):\n-> "
-    msg_derrota:            .asciiz "\nVocê Perdeu !\nJogadas antes da bomba: "
-    msg_opcao_nao_valida:   .asciiz "\nOpção inválida !\n"
-    msg_vitoria:            .asciiz "\nParabéns, você venceu !\n"
-    # Vetores(Matrizes)
-    qtd_jogadas:            .word       0
+    # Messages
+    msg_bar_5:              .asciiz "\n  |---------|"
+    msg_bar_7:              .asciiz "\n  |-------------|"
+    msg_bar_9:              .asciiz "\n  |-----------------|"
+    msg_test:               .asciiz "\n----TEST----\n"
+    msg_test_end_main:      .asciiz "\n----END_MAIN----\n"
+    msg_select_option:      .asciiz "\nEnter the size you want the matrix to have\na) 5x5\nb) 7x7\nc) 9x9\n-> "
+    msg_play_again:         .asciiz "\nTo play again enter 1, or to end the program enter 0\n-> "
+    msg_select_row:         .asciiz "\nEnter the row (1 to n):\n-> "
+    msg_select_column:      .asciiz "\nEnter the column (1 to n):\n-> "
+    msg_defeat:             .asciiz "\nYou lost!\nMoves before the bomb: "
+    msg_invalid_option:     .asciiz "\nInvalid option!\n"
+    msg_victory:            .asciiz "\nCongratulations, you won!\n"
+    # Arrays (matrices)
+    move_count:             .word       0
     i_pos:                  .word       0
     j_pos:                  .word       0
-    matriz_usuario:         .word '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?'              # Matriz que o usuário verá
-    matriz_sistema:         .word '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0'              # Matriz respectiva ao funcionamento do jogo
+    user_matrix:            .word '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?'              # Matrix the user sees
+    system_matrix:          .word '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0'              # Matrix that drives the game logic
 .text
 jal		main				                        # jump to main and save position to $ra
 
 main:
-        # Seleciona opção #
-        la		$a0, msg_seleciona_opc		            # Carrega o endereço do array .asciiz referente a mensagem de selecionar a opção
-        li		$v0, 4                                  # $v0 = 4 Argumento para imprimir array(string) via syscall(MARS)
-        syscall                                         # Imprime a mensagem da seleção da opção
-        # Lê opção
-        li		$v0, 12                                 # $v0 = 12 Argumento para ler um caracter
+        # Select option #
+        la		$a0, msg_select_option                  # Load the address of the .asciiz array with the option selection message
+        li		$v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
+        syscall                                         # Print the option selection message
+        # Read option
+        li		$v0, 12                                 # $v0 = 12 Argument to read a character
         syscall
-        add     $s0, $v0, $zero                         # Salva a entrada em $s0
+        add     $s0, $v0, $zero                         # Save the input in $s0
         
-        addi    $s2, $zero, 0                           # $s2 é quantidade de jogadas válidas
-        jal     opcao_para_n                            # Vai para a 'função' e linka o retorno a esta linha
+        addi    $s2, $zero, 0                           # $s2 is the number of valid moves
+        jal     option_to_n                             # Go to the 'function' and link the return to this line
 
-        la      $a0, matriz_sistema                     # $a0 = matriz_sistema
+        la      $a0, system_matrix                      # $a0 = system_matrix
         add     $a1, $s0, $zero                         # $a1 = n
-        jal     insere_bombas                           # Insere a bomba
-        jal     calcula_bombas                          # Calcula bombas
+        jal     insere_bombas                           # Insert the bombs
+        jal     calculate_bombs                         # Calculate bombs
         
-        jal     menu_jogo                               # Menu jogo
+        jal     game_menu                               # Game menu
 
-        #jal     print_matriz_usuario
-        #jal     print_matriz_sistema
+        #jal     print_user_matrix
+        #jal     print_system_matrix
         
-        #j       seleciona_jogar_novamente              # Verifica se o usuário deseja jogar novamente    
-        #la		$a0, msg_test_fim_main		            # Carrega o endereço do array .asciiz referente a mensagem de selecionar a opção
-        #li		$v0, 4                                  # $v0 = 4 Argumento para imprimir array(string) via syscall(MARS)
-        #syscall                                        # Imprime a mensagem da seleção da opção
+        #j       select_play_again                      # Check whether the user wants to play again    
+        #la		$a0, msg_test_end_main                  # Load the address of the .asciiz array with the option selection message
+        #li		$v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
+        #syscall                                        # Print the option selection message
 
 
 
-exit:   li      $v0, 10                             # $v0 = 10 Argumento para encerrar a execução via syscall(MARS)
-        syscall                                     # Encerra a execução
+exit:   li      $v0, 10                             # $v0 = 10 Argument to end execution via syscall (MARS)
+        syscall                                     # End execution
  
-opcao_para_n:                                       # Pega a opção que será um caracter e converte em um N a=5, b=7, c=9
-    # Seleciona opção #
+option_to_n:                                        # Take the option (a character) and convert it to N: a=5, b=7, c=9
+    # Select option #
     li      $t0, 'a'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_a	                        # if $s0 == $t0 then opc_a
+    beq		$s0, $t0, option_a                      # if $s0 == $t0 then option_a
     li      $t0, 'A'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_a	                        # if $s0 == $t0 then opc_a
+    beq		$s0, $t0, option_a                      # if $s0 == $t0 then option_a
     li      $t0, 'b'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_b	                        # if $s0 == $t0 then opc_b
+    beq		$s0, $t0, option_b                      # if $s0 == $t0 then option_b
     li      $t0, 'B'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_b	                        # if $s0 == $t0 then opc_b
+    beq		$s0, $t0, option_b                      # if $s0 == $t0 then option_b
     li      $t0, 'c'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_c	                        # if $s0 == $t0 then opc_c
+    beq		$s0, $t0, option_c                      # if $s0 == $t0 then option_c
     li      $t0, 'C'                                # Load in $t0 to compare
-    beq		$s0, $t0, opc_c	                        # if $s0 == $t0 then opc_c
+    beq		$s0, $t0, option_c                      # if $s0 == $t0 then option_c
 
-    opc_a:
+    option_a:
         addi    $s0, $zero, 5                       # $s0 = 5
         addi    $s1, $zero, 25                      # $s1 = n*n+1
         jr      $ra
 
-    opc_b:
+    option_b:
         addi    $s0, $zero, 7                       # $s0 = 7
         addi    $s1, $zero, 49                      # $s1 = n*n
         jr      $ra
-    opc_c:
+    option_c:
         addi    $s0, $zero, 9                       # $s0 = 9
         addi    $s1, $zero, 81                      # $s1 = n*n
-        jr      $ra                                 # Retorna para onde foi chamada
+        jr      $ra                                 # Return to where it was called
 
 
 
-seleciona_jogar_novamente:
-    la      $a0, msg_jogar_novamente                                        # carrega o endereço da mensagem em a0
-    li      $v0, 4                                                          # Syscall para imprimir string
+select_play_again:
+    la      $a0, msg_play_again                                             # load the message address into a0
+    li      $v0, 4                                                          # Syscall to print a string
     syscall
-    li      $v0, 5                                                          # Syscall para ler inteiro
+    li      $v0, 5                                                          # Syscall to read an integer
     syscall
-    beq     $v0, $zero, exit                                                # Se a opção for zero chama função que encerra a execução
-    j       main                                                            # Se não for igual vai para main
+    beq     $v0, $zero, exit                                                # If the option is zero, call the function that ends execution
+    j       main                                                            # Otherwise go to main
 
-menu_jogo:
+game_menu:
     addi        $t0, $zero, 0                                               # i = 0
     sw          $t0, i_pos                                                  # i_pos = 0
     sw          $t0, j_pos                                                  # j_pos = 0
     addi        $s3, $zero, 0                                               # $s3 = 0
     sub         $s4, $s1, $s5                                               # $s4 = n*n-$s5
     li          $t9, '9'                                                    # 
-    la          $s6, matriz_usuario                                         # 
-    la          $s7, matriz_sistema                                         # 
+    la          $s6, user_matrix                                            # 
+    la          $s7, system_matrix                                          # 
     
-    addi        $sp, $sp, 4                                                 # Incrementa o stack pointer
-    sw          $ra, 0($sp)                                                 # Salva o endereço de retorno no stack pointer
-    jal         loop_menu                                                   # Chama o loop_menu e linka a esta linha
-    lw          $ra, 0($sp)                                                 # Pega o endereço que havia sido salvo no stack pointer e coloca em $ra
-    addi        $sp, $sp, -4                                                # Decremente o stack pointer
+    addi        $sp, $sp, 4                                                 # Increment the stack pointer
+    sw          $ra, 0($sp)                                                 # Save the return address at the stack pointer
+    jal         menu_loop                                                   # Call menu_loop and link back to this line
+    lw          $ra, 0($sp)                                                 # Take the address saved at the stack pointer and put it in $ra
+    addi        $sp, $sp, -4                                                # Decrement the stack pointer
     
-    jr          $ra                                                         # volta ao $ra
+    jr          $ra                                                         # return to $ra
     
-    loop_menu:
-        lw          $s3, qtd_jogadas                                        # Carrega a quantidade de jogadas e verifica se é igual a total de posições-bombas
-        beq         $s3, $s4, fim_vitoria                                   # Se todas as jogadas válidas possíveis foram feitas
+    menu_loop:
+        lw          $s3, move_count                                         # Load the move count and check whether it equals total positions minus bombs
+        beq         $s3, $s4, victory_end                                   # If every possible valid move was made
 
-        addi        $sp, $sp, 4                                             # Incrementa o stack pointer
-        sw          $ra, 0($sp)                                             # Salva o endereço de retorno no stack pointer
-        jal         print_matriz_usuario                                    # Chama o loop_menu e linka a esta linha
-        lw          $ra, 0($sp)                                             # Pega o endereço que havia sido salvo no stack pointer e coloca em $ra
-        addi        $sp, $sp, -4                                            # Decremente o stack pointer
-        lw          $s3, qtd_jogadas                                        # Carrega novamente, pois foi usado em print
+        addi        $sp, $sp, 4                                             # Increment the stack pointer
+        sw          $ra, 0($sp)                                             # Save the return address at the stack pointer
+        jal         print_user_matrix                                       # Call menu_loop and link back to this line
+        lw          $ra, 0($sp)                                             # Take the address saved at the stack pointer and put it in $ra
+        addi        $sp, $sp, -4                                            # Decrement the stack pointer
+        lw          $s3, move_count                                         # Load again, since print used it
 
-        la      $a0, msg_selec_linha                                        # Carrega endereço de seleciona msg_selec_linha
-        li      $v0, 4                                                      # Chamada para imprimir string
+        la      $a0, msg_select_row                                         # Load the address of msg_select_row
+        li      $v0, 4                                                      # Call to print a string
         syscall
 
-        li      $v0, 5                                                      # Chamada para ler inteiro
+        li      $v0, 5                                                      # Call to read an integer
         syscall
 
-        addi    $t0, $v0, -1                                                # Carrega o valor lido em $t0
+        addi    $t0, $v0, -1                                                # Load the value read into $t0
 
-        la      $a0, msg_selec_coluna                                       # Carrega endereço de seleciona msg_selec_coluna
-        li      $v0, 4                                                      # Chamada para imprimir string
+        la      $a0, msg_select_column                                      # Load the address of msg_select_column
+        li      $v0, 4                                                      # Call to print a string
         syscall
 
-        li      $v0, 5                                                      # Chamada para ler inteiro
+        li      $v0, 5                                                      # Call to read an integer
         syscall
 
-        addi    $t1, $v0, -1                                                # Carrega o valor lido em $v1
+        addi    $t1, $v0, -1                                                # Load the value read into $v1
 
         # i == $v0, j == $v1
-        addi        $sp, $sp, 4                                             # Incrementa o stack pointer
-        sw          $ra, 0($sp)                                             # Salva o endereço de retorno no stack pointer
-        jal         verifica_jogada                                         # Chama o loop_menu e linka a esta linha
-        lw          $ra, 0($sp)                                             # Pega o endereço que havia sido salvo no stack pointer e coloca em $ra
-        addi        $sp, $sp, -4                                            # Decremente o stack pointer
+        addi        $sp, $sp, 4                                             # Increment the stack pointer
+        sw          $ra, 0($sp)                                             # Save the return address at the stack pointer
+        jal         check_move                                              # Call menu_loop and link back to this line
+        lw          $ra, 0($sp)                                             # Take the address saved at the stack pointer and put it in $ra
+        addi        $sp, $sp, -4                                            # Decrement the stack pointer
 
-        j       loop_menu                                                   # Retorna pro loop
+        j       menu_loop                                                   # Back to the loop
         
-    verifica_jogada:
-        sw      $t0, i_pos                                                  # Salva i em i_pos
-        sw      $t1, j_pos                                                  # Salva i em j_pos
+    check_move:
+        sw      $t0, i_pos                                                  # Save i in i_pos
+        sw      $t1, j_pos                                                  # Save i in j_pos
         mult    $t0, $s0                                                    # i*n
         mflo    $t0                                                         # $v0 = i*n
         add     $t0, $t0, $t1                                               # $t0 = i*n+j
         sll     $t0, $t0, 2                                                 # $t0 = (i*n+j)*4
 
-        la      $s6, matriz_sistema                                         #
-        add     $t1, $s6, $t0                                               # Endereço + deslocamento (sistema)
-        lw      $t3, 0($t1)                                                 # Load Word (sistema)
+        la      $s6, system_matrix                                          #
+        add     $t1, $s6, $t0                                               # Address + offset (system)
+        lw      $t3, 0($t1)                                                 # Load Word (system)
 
-        la      $s6, matriz_usuario                                         #
-        add     $t2, $s6, $t0                                               # Endereço + deslocamento (usuario)
-        lw      $t4, 0($t2)                                                 # Load Word (usuario)
+        la      $s6, user_matrix                                            #
+        add     $t2, $s6, $t0                                               # Address + offset (user)
+        lw      $t4, 0($t2)                                                 # Load Word (user)
 
-        beq     $t3, $t9, bomba_encerra_jogo                                # Bomba
+        beq     $t3, $t9, bomb_ends_game                                    # Bomb
 
         lw      $v0, i_pos                                                  # $v0 = i
         lw      $v1, j_pos                                                  # $v0 = j
         
-        add     $a1, $zero, 0                                               # Zero erros de posição inválida
+        add     $a1, $zero, 0                                               # Zero invalid-position errors
 
         slt     $a0, $s0, $v0                                               # if (n < i)
-        add     $a1, $a1, $a0                                               # Incrementa em um caso n < j
+        add     $a1, $a1, $a0                                               # Add one if n < j
         slt     $a0, $v0, $zero                                             # if (i < 0)
-        add     $a1, $a1, $a0                                               # Incrementa em um caso n < i
+        add     $a1, $a1, $a0                                               # Add one if n < i
 
         slt     $a0, $v1, $zero                                             # if (j < 0)
-        add     $a1, $a1, $a0                                               # Incrementa em um caso n < j
+        add     $a1, $a1, $a0                                               # Add one if n < j
         slt     $a0, $s0, $v1                                               # if (n < j)
-        add     $a1, $a1, $a0                                               # Incrementa em um caso n < i
+        add     $a1, $a1, $a0                                               # Add one if n < i
 
-        bne     $a1, $zero, opcao_nao_valida                                # Caso tente acessar uma posição inválida
+        bne     $a1, $zero, invalid_option                                  # If it tries to access an invalid position
 
-        beq     $t3, $t4, opcao_nao_valida                                  # Posição já jogada
+        beq     $t3, $t4, invalid_option                                    # Position already played
         
-        addi    $s3, $s3, 1                                                 # Incrementa jogadas válidas
-        sw      $s3, qtd_jogadas                                            # Salva o valor incrementado
+        addi    $s3, $s3, 1                                                 # Increment valid moves
+        sw      $s3, move_count                                             # Save the incremented value
 
-        sw      $t3, 0($t2)                                                 # Coloca o valor no tabuleiro (usuario)
-        beq     $s3, $s4, fim_vitoria                                       # Se todas as jogadas válidas possíveis foram feitas
-        jr      $ra                                                         # Volta pro loop
+        sw      $t3, 0($t2)                                                 # Put the value on the board (user)
+        beq     $s3, $s4, victory_end                                       # If every possible valid move was made
+        jr      $ra                                                         # Back to the loop
 
-        bomba_encerra_jogo:
-            sw      $t3, 0($t2)                                             # Coloca a bomba no tabuleiro
+        bomb_ends_game:
+            sw      $t3, 0($t2)                                             # Put the bomb on the board
 
-            addi    $s3, $zero, 0                                           # Coloca
+            addi    $s3, $zero, 0                                           # Set
             
-            addi    $sp, $sp, 4                                             # Incrementa sp
-            sw      $ra, 0($sp)                                             # Coloca o valor em sp
-            jal     print_matriz_usuario
-            lw      $ra, 0($sp)                                             # Pega o valor de sp
-            addi    $sp, $sp, -4                                            # Decrementa sp
+            addi    $sp, $sp, 4                                             # Increment sp
+            sw      $ra, 0($sp)                                             # Put the value at sp
+            jal     print_user_matrix
+            lw      $ra, 0($sp)                                             # Get the value from sp
+            addi    $sp, $sp, -4                                            # Decrement sp
 
-            addi    $sp, $sp, 4                                             # Incrementa sp
-            sw      $ra, 0($sp)                                             # Coloca o valor em sp
-            jal     print_matriz_sistema
-            lw      $ra, 0($sp)                                             # Pega o valor de sp
-            addi    $sp, $sp, -4                                            # Decrementa sp
+            addi    $sp, $sp, 4                                             # Increment sp
+            sw      $ra, 0($sp)                                             # Put the value at sp
+            jal     print_system_matrix
+            lw      $ra, 0($sp)                                             # Get the value from sp
+            addi    $sp, $sp, -4                                            # Decrement sp
             
-            la      $a0, msg_derrota                                        # Carrega msg
-            li      $v0, 4                                                  # Chamada pra imprimir string
+            la      $a0, msg_defeat                                         # Load msg
+            li      $v0, 4                                                  # Call to print a string
             syscall
             
-            lw      $a0, qtd_jogadas                                        # $a0 = qtd_jogadas
-            li      $v0, 1                                                  # Chamada para imprimir int
+            lw      $a0, move_count                                         # $a0 = move_count
+            li      $v0, 1                                                  # Call to print an int
             syscall
 
             li      $a0, '\n'                                               # 
-            li      $v0, 11                                                 # Chamada para imprimir caractere
+            li      $v0, 11                                                 # Call to print a character
             syscall
 
-            j       exit                                                    # Encerra execução
+            j       exit                                                    # End execution
 
-        opcao_nao_valida:
-            la      $a0, msg_opcao_nao_valida                               #
-            li      $v0, 4                                                  # Chamada string
+        invalid_option:
+            la      $a0, msg_invalid_option                                 #
+            li      $v0, 4                                                  # String call
             syscall
-            j       loop_menu                                               # Volta pro loop
+            j       menu_loop                                               # Back to the loop
 
-        fim_vitoria:
-            la      $a0, msg_vitoria                                        # 
-            li      $v0, 4                                                  # Chama string
+        victory_end:
+            la      $a0, msg_victory                                        # 
+            li      $v0, 4                                                  # String call
             syscall
             j       exit
 
-print_matriz_usuario:
-    # Imprime quebra de linha
-    li     $a0, '\n'                                        # Carrega o caractere quebra de linha em $a0
-    li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+print_user_matrix:
+    # Print a line break
+    li     $a0, '\n'                                        # Load the line break character into $a0
+    li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
     syscall
-    # Imprime 2 espaços para os indices:
-    li     $a0, ' '                                         # Carrega o caractere espaço em $a0
-    li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+    # Print 2 spaces for the indices:
+    li     $a0, ' '                                         # Load the space character into $a0
+    li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
     syscall
     syscall
 
-    addi    $t0, $zero, 0                                   # Variável de controle (i)
-    addi    $t1, $zero, 0                                   # Variável de controle (j)
-    la      $s7, matriz_usuario                             # Endereço da matriz
+    addi    $t0, $zero, 0                                   # Control variable (i)
+    addi    $t1, $zero, 0                                   # Control variable (j)
+    la      $s7, user_matrix                                # Matrix address
     addi    $t3, $zero, 0                                   # Shift logical left
-    addi    $t4, $zero, 0                                   # Endereço da matriz + shift left
+    addi    $t4, $zero, 0                                   # Matrix address + shift left
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_indices_coluna_matriz_usuario             # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_user_matrix_column_indices                # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_linha_separador_matriz_usuario            # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_user_matrix_separator                     # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_linhas_matriz_usuario                     # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_user_matrix_rows                          # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    jr      $ra                                             # Retorna para o endereço em $ra
+    jr      $ra                                             # Return to the address in $ra
     
-    print_linhas_matriz_usuario:
+    print_user_matrix_rows:
         addi    $t1, $zero, 0                                    # j = 0
         mult    $s0, $t0                                         # n*i
         mflo    $s3                                              # $s3 = n*i
-        beq     $t0, $s0, fim_print_linhas_matriz_usuario        #
-        # Imprime quebra de linha
-        li      $a0, '\n'                                        # Carrega o caractere quebra de linha em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        beq     $t0, $s0, end_print_user_matrix_rows             #
+        # Print a line break
+        li      $a0, '\n'                                        # Load the line break character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        # Imprime indice linha
-        addi    $a0, $t0, 1                                      # $a0 recebe o valor de linha (i)
-        li      $v0, 1                                           # $v0 = 1 Argumento para imprimir inteiro via syscall(MARS)
+        # Print row index
+        addi    $a0, $t0, 1                                      # $a0 gets the row value (i)
+        li      $v0, 1                                           # $v0 = 1 Argument to print an integer via syscall (MARS)
         syscall
-        # Imprime espaço
-        li      $a0, ' '                                         # Carrega o caractere espaço em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a space
+        li      $a0, ' '                                         # Load the space character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        # Imprime barra
-        li      $a0, '|'                                         # Carrega o caractere barra em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a bar
+        li      $a0, '|'                                         # Load the bar character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
 
-        addi    $sp, $sp, 4                                     # Incrementa pilha
-        sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-        jal     print_valores_matriz_usuario                    # Chama função
-        lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-        addi    $sp, $sp, -4                                    # Decrementa pilha
+        addi    $sp, $sp, 4                                     # Increment stack
+        sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+        jal     print_user_matrix_values                        # Call function
+        lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+        addi    $sp, $sp, -4                                    # Decrement stack
 
-        addi    $sp, $sp, 4                                     # Incrementa pilha
-        sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-        jal     print_linha_separador_matriz_usuario            # Chama função
-        lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-        addi    $sp, $sp, -4                                    # Decrementa pilha
+        addi    $sp, $sp, 4                                     # Increment stack
+        sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+        jal     print_user_matrix_separator                     # Call function
+        lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+        addi    $sp, $sp, -4                                    # Decrement stack
         
-        addi    $t0, $t0, 1                                      # Incrementa i
+        addi    $t0, $t0, 1                                      # Increment i
 
-        j       print_linhas_matriz_usuario                      # Volta pro loop
+        j       print_user_matrix_rows                           # Back to the loop
 
-    print_valores_matriz_usuario:
-        beq     $t1, $s0, fim_print_valores_matriz_usuario       # j == n
+    print_user_matrix_values:
+        beq     $t1, $s0, end_print_user_matrix_values           # j == n
 
         add     $t4, $t1, $s3                                    # $t4 = j+(i*n)
 
         sll     $t4, $t4, 2                                      # Shift logical left
-        add     $t4, $s7, $t4                                    # $t4 = endereço+deslocamento
-        addi    $t1, $t1, 1                                      # Incrementa j em 1
+        add     $t4, $s7, $t4                                    # $t4 = address+offset
+        addi    $t1, $t1, 1                                      # Increment j by 1
 
-        lw      $a0, 0($t4)                                      # Carrega o valor em $a0
-        li      $v0, 11                                          # Chamada para imprimir caractere
+        lw      $a0, 0($t4)                                      # Load the value into $a0
+        li      $v0, 11                                          # Call to print a character
         syscall
-        # Imprime barra
-        li      $a0, '|'                                         # Carrega o caractere barra em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a bar
+        li      $a0, '|'                                         # Load the bar character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        j       print_valores_matriz_usuario                     # Retorna pro loop
+        j       print_user_matrix_values                         # Back to the loop
     
-        fim_print_valores_matriz_usuario:
-            jr      $ra                                          # Retorna pro endereço de chamada em $ra
+        end_print_user_matrix_values:
+            jr      $ra                                          # Return to the calling address in $ra
 
-    fim_print_linhas_matriz_usuario:
-        jr      $ra                                              # Retorna pro endereço de chamada em $ra
+    end_print_user_matrix_rows:
+        jr      $ra                                              # Return to the calling address in $ra
 
-    print_indices_coluna_matriz_usuario:
-        li     $a0, ' '                                         # Carrega o caractere espaço em $a0
-        li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+    print_user_matrix_column_indices:
+        li     $a0, ' '                                         # Load the space character into $a0
+        li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        addi    $a0, $t0, 1                                     # Indice a ser impresso
-        li      $v0, 1                                          # Chamada para imprimir inteiro
+        addi    $a0, $t0, 1                                     # Index to print
+        li      $v0, 1                                          # Call to print an integer
         syscall
-        addi    $t0, $t0, 1                                     # Incrementa indice
-        bne     $t0, $s0, print_indices_coluna_matriz_usuario   # Retorna ao loop
-        add     $t0, $zero, $zero                               # Volta o valor de $t0 para 0
-        jr      $ra                                             # Volta para o endereço de retorno
+        addi    $t0, $t0, 1                                     # Increment index
+        bne     $t0, $s0, print_user_matrix_column_indices      # Back to the loop
+        add     $t0, $zero, $zero                               # Reset $t0 to 0
+        jr      $ra                                             # Go back to the return address
 
-    print_linha_separador_matriz_usuario:
-        li      $a0, 5                                      # Carrega 5 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_5   # Se for igual a 5 o tamanho da matriz chama função
-        li      $a0, 7                                      # Carrega 7 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_7   # Se for igual a 7 o tamanho da matriz chama função        
-        li      $a0, 9                                      # Carrega 9 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_9   # Se for igual a 9 o tamanho da matriz chama função
+    print_user_matrix_separator:
+        li      $a0, 5                                      # Load 5 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
+        li      $a0, 7                                      # Load 7 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function        
+        li      $a0, 9                                      # Load 9 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
-print_matriz_sistema:
-    # Imprime quebra de linha
-    li     $a0, '\n'                                        # Carrega o caractere quebra de linha em $a0
-    li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+print_system_matrix:
+    # Print a line break
+    li     $a0, '\n'                                        # Load the line break character into $a0
+    li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
     syscall
-    # Imprime 2 espaços para os indices:
-    li     $a0, ' '                                         # Carrega o caractere espaço em $a0
-    li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+    # Print 2 spaces for the indices:
+    li     $a0, ' '                                         # Load the space character into $a0
+    li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
     syscall
     syscall
 
-    addi    $t0, $zero, 0                                   # Variável de controle (i)
-    addi    $t1, $zero, 0                                   # Variável de controle (j)
-    la      $s7, matriz_sistema                             # Endereço da matriz
+    addi    $t0, $zero, 0                                   # Control variable (i)
+    addi    $t1, $zero, 0                                   # Control variable (j)
+    la      $s7, system_matrix                              # Matrix address
     addi    $t3, $zero, 0                                   # Shift logical left
-    addi    $t4, $zero, 0                                   # Endereço da matriz + shift left
+    addi    $t4, $zero, 0                                   # Matrix address + shift left
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_indices_coluna_matriz_sistema             # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_system_matrix_column_indices              # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_linha_separador_matriz_sistema            # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_system_matrix_separator                   # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    addi    $sp, $sp, 4                                     # Incrementa pilha
-    sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-    jal     print_linhas_matriz_sistema                     # Chama função
-    lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-    addi    $sp, $sp, -4                                    # Decrementa pilha
+    addi    $sp, $sp, 4                                     # Increment stack
+    sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+    jal     print_system_matrix_rows                        # Call function
+    lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+    addi    $sp, $sp, -4                                    # Decrement stack
 
-    jr      $ra                                             # Retorna para o endereço em $ra
+    jr      $ra                                             # Return to the address in $ra
     
-    print_linhas_matriz_sistema:
+    print_system_matrix_rows:
         addi    $t1, $zero, 0                                    # j = 0
         mult    $s0, $t0                                         # n*i
         mflo    $s3                                              # $s3 = n*i
-        beq     $t0, $s0, fim_print_linhas_matriz_sistema        #
-        # Imprime quebra de linha
-        li      $a0, '\n'                                        # Carrega o caractere quebra de linha em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        beq     $t0, $s0, end_print_system_matrix_rows           #
+        # Print a line break
+        li      $a0, '\n'                                        # Load the line break character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        # Imprime indice linha
-        addi    $a0, $t0, 1                                      # $a0 recebe o valor de linha (i)
-        li      $v0, 1                                           # $v0 = 1 Argumento para imprimir inteiro via syscall(MARS)
+        # Print row index
+        addi    $a0, $t0, 1                                      # $a0 gets the row value (i)
+        li      $v0, 1                                           # $v0 = 1 Argument to print an integer via syscall (MARS)
         syscall
-        # Imprime espaço
-        li      $a0, ' '                                         # Carrega o caractere espaço em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a space
+        li      $a0, ' '                                         # Load the space character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        # Imprime barra
-        li      $a0, '|'                                         # Carrega o caractere barra em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a bar
+        li      $a0, '|'                                         # Load the bar character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
 
-        addi    $sp, $sp, 4                                     # Incrementa pilha
-        sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-        jal     print_valores_matriz_sistema                    # Chama função
-        lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-        addi    $sp, $sp, -4                                    # Decrementa pilha
+        addi    $sp, $sp, 4                                     # Increment stack
+        sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+        jal     print_system_matrix_values                      # Call function
+        lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+        addi    $sp, $sp, -4                                    # Decrement stack
 
-        addi    $sp, $sp, 4                                     # Incrementa pilha
-        sw      $ra, 0($sp)                                     # Armazena endereço de retorno no topo da pilha
-        jal     print_linha_separador_matriz_sistema            # Chama função
-        lw      $ra, 0($sp)                                     # Carrega o endereço de retorno do topo da pilha em $ra
-        addi    $sp, $sp, -4                                    # Decrementa pilha
+        addi    $sp, $sp, 4                                     # Increment stack
+        sw      $ra, 0($sp)                                     # Store the return address on top of the stack
+        jal     print_system_matrix_separator                   # Call function
+        lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
+        addi    $sp, $sp, -4                                    # Decrement stack
         
-        addi    $t0, $t0, 1                                      # Incrementa i
+        addi    $t0, $t0, 1                                      # Increment i
 
-        j       print_linhas_matriz_sistema                      # Volta pro loop
+        j       print_system_matrix_rows                         # Back to the loop
 
-    print_valores_matriz_sistema:
-        beq     $t1, $s0, fim_print_valores_matriz_sistema       # j == n
+    print_system_matrix_values:
+        beq     $t1, $s0, end_print_system_matrix_values         # j == n
 
         add     $t4, $t1, $s3                                    # $t4 = j+(i*n)
 
         sll     $t4, $t4, 2                                      # Shift logical left
-        add     $t4, $s7, $t4                                    # $t4 = endereço+deslocamento
-        addi    $t1, $t1, 1                                      # Incrementa j em 1
+        add     $t4, $s7, $t4                                    # $t4 = address+offset
+        addi    $t1, $t1, 1                                      # Increment j by 1
 
-        lw      $a0, 0($t4)                                      # Carrega o valor em $a0
-        li      $v0, 11                                          # Chamada para imprimir caractere
+        lw      $a0, 0($t4)                                      # Load the value into $a0
+        li      $v0, 11                                          # Call to print a character
         syscall
-        # Imprime barra
-        li      $a0, '|'                                         # Carrega o caractere barra em $a0
-        li      $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+        # Print a bar
+        li      $a0, '|'                                         # Load the bar character into $a0
+        li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        j       print_valores_matriz_sistema                     # Retorna pro loop
+        j       print_system_matrix_values                       # Back to the loop
     
-        fim_print_valores_matriz_sistema:
-            jr      $ra                                          # Retorna pro endereço de chamada em $ra
+        end_print_system_matrix_values:
+            jr      $ra                                          # Return to the calling address in $ra
 
-    fim_print_linhas_matriz_sistema:
-        jr      $ra                                              # Retorna pro endereço de chamada em $ra
+    end_print_system_matrix_rows:
+        jr      $ra                                              # Return to the calling address in $ra
 
-    print_indices_coluna_matriz_sistema:
-        li     $a0, ' '                                         # Carrega o caractere espaço em $a0
-        li     $v0, 11                                          # $v0 = 11 Argumento para imprimir caractere via syscall(MARS)
+    print_system_matrix_column_indices:
+        li     $a0, ' '                                         # Load the space character into $a0
+        li     $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
-        addi    $a0, $t0, 1                                     # Indice a ser impresso
-        li      $v0, 1                                          # Chamada para imprimir inteiro
+        addi    $a0, $t0, 1                                     # Index to print
+        li      $v0, 1                                          # Call to print an integer
         syscall
-        addi    $t0, $t0, 1                                     # Incrementa indice
-        bne     $t0, $s0, print_indices_coluna_matriz_sistema   # Retorna ao loop
-        add     $t0, $zero, $zero                               # Volta o valor de $t0 para 0
-        jr      $ra                                             # Volta para o endereço de retorno
+        addi    $t0, $t0, 1                                     # Increment index
+        bne     $t0, $s0, print_system_matrix_column_indices    # Back to the loop
+        add     $t0, $zero, $zero                               # Reset $t0 to 0
+        jr      $ra                                             # Go back to the return address
 
-    print_linha_separador_matriz_sistema:
-        li      $a0, 5                                      # Carrega 5 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_5   # Se for igual a 5 o tamanho da matriz chama função
-        li      $a0, 7                                      # Carrega 7 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_7   # Se for igual a 7 o tamanho da matriz chama função        
-        li      $a0, 9                                      # Carrega 9 em $a0 para comparação
-        beq     $a0, $s0, print_linha_separador_tamanho_9   # Se for igual a 9 o tamanho da matriz chama função
+    print_system_matrix_separator:
+        li      $a0, 5                                      # Load 5 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
+        li      $a0, 7                                      # Load 7 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function        
+        li      $a0, 9                                      # Load 9 into $a0 to compare
+        beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
-print_linha_separador_tamanho_5:
-    la      $a0, msg_barra_5                                    # Carrega o endereço de msg_barra_5 em $a0
-    li      $v0, 4                                              # Chamada para imprimir string
+print_separator_size_5:
+    la      $a0, msg_bar_5                                      # Load the address of msg_bar_5 into $a0
+    li      $v0, 4                                              # Call to print a string
     syscall
-    jr      $ra                                                 # Volta para o endereço de retorno em $ra
+    jr      $ra                                                 # Go back to the return address in $ra
 
-print_linha_separador_tamanho_7:
-    la      $a0, msg_barra_7                                    # Carrega o endereço de msg_barra_7 em $a0
-    li      $v0, 4                                              # Chamada para imprimir string
+print_separator_size_7:
+    la      $a0, msg_bar_7                                      # Load the address of msg_bar_7 into $a0
+    li      $v0, 4                                              # Call to print a string
     syscall
-    jr      $ra                                                 # Volta para o endereço de retorno em $ra
+    jr      $ra                                                 # Go back to the return address in $ra
 
-print_linha_separador_tamanho_9:
-    la      $a0, msg_barra_9                                    # Carrega o endereço de msg_barra_9 em $a0
-    li      $v0, 4                                              # Chamada para imprimir string
+print_separator_size_9:
+    la      $a0, msg_bar_9                                      # Load the address of msg_bar_9 into $a0
+    li      $v0, 4                                              # Call to print a string
     syscall
-    jr      $ra                                                 # Volta para o endereço de retorno em $ra
+    jr      $ra                                                 # Go back to the return address in $ra
 
-calcula_bombas:
-    addi    $t0, $zero, 0                       # Inicia i
-    addi    $t1, $zero, 0                       # Inicia j
+calculate_bombs:
+    addi    $t0, $zero, 0                       # Start i
+    addi    $t1, $zero, 0                       # Start j
     addi    $t2, $zero, 0                       # 
     addi    $t3, $zero, 0                       # 
     addi    $t4, $zero, 4                       # $t4 == 4
-    addi    $s3, $zero, 0                       # $s3 é o endereço+deslocamento
-    addi    $s5, $zero, 0                       # Contador de bombas
-    la      $s7, matriz_sistema                 # Endereço
-    li      $t9, '9'                            # Valor a ser comparado
-    li      $s6, '0'                            # Valor a ser inserido
-    j       loop_calcula_bombas_linhas          # Pula para o loop calcula bombas linhas
+    addi    $s3, $zero, 0                       # $s3 is the address+offset
+    addi    $s5, $zero, 0                       # Bomb counter
+    la      $s7, system_matrix                  # Address
+    li      $t9, '9'                            # Value to compare
+    li      $s6, '0'                            # Value to insert
+    j       calculate_bombs_rows_loop           # Jump to the calculate-bombs rows loop
 
-    loop_calcula_bombas_linhas:
-        beq     $t0, $s0, encerra_calculo                               # if (i == n) break 
+    calculate_bombs_rows_loop:
+        beq     $t0, $s0, end_calculation                               # if (i == n) break 
         mult    $t0, $s0                                                # i*n
         mflo    $t3                                                     # $t3 = i*n
-        j		loop_calcula_bombas_colunas		                        # jump to loop_calcula_bombas_colunas
+        j		calculate_bombs_columns_loop                            # jump to calculate_bombs_columns_loop
         
-        loop_calcula_bombas_colunas:
-            beq     $t1, $s0, incrementa_loop_calcula_bombas_linhas     # if (j == n)
+        calculate_bombs_columns_loop:
+            beq     $t1, $s0, increment_calculate_bombs_rows_loop       # if (j == n)
 
             add     $t4, $t3, $t1                                       # (i*n)+j
             sll     $t4, $t4, 2                                         # ((i*n)+j)*4
-            add     $s3, $s7, $t4                                       # Endereço + Deslocamento
-            lw      $a0, 0($s3)                                         # Carrega o valor em $a0
+            add     $s3, $s7, $t4                                       # Address + Offset
+            lw      $a0, 0($s3)                                         # Load the value into $a0
 
-            beq     $t9, $a0, bomba_encontrada                          # if(valor == '9')
+            beq     $t9, $a0, bomb_found                                # if(value == '9')
             
-            #### Verificações ####
+            #### Checks ####
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_acima                                      # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_above                                         # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_abaixo                                     # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_below                                         # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_esquerda                                   # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_left                                          # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_direita                                    #
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_right                                         #
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_diagonal_inferior_esquerda                 #
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_lower_left_diagonal                           #
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_diagonal_inferior_direita                  # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_lower_right_diagonal                          # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_diagonal_superior_esquerda                 # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_upper_left_diagonal                           # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
-            addi    $sp, $sp, 4                                         # Incrementa Stack Pointer
-            sw      $ra, 0($sp)                                         # Salva $ra no topo de $sp
-            jal     verifica_diagonal_superior_direita                  # 
-            lw      $ra, 0($sp)                                         # Carrega $ra do topo em $sp
-            addi    $sp, $sp, -4                                        # Incrementa Stack Pointer
+            addi    $sp, $sp, 4                                         # Increment Stack Pointer
+            sw      $ra, 0($sp)                                         # Save $ra on top of $sp
+            jal     check_upper_right_diagonal                          # 
+            lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
+            addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
             sw      $s6, 0($s3)                                         # Store new value
             li      $s6, '0'
-            j       incrementa_loop_calcula_bombas_colunas
+            j       increment_calculate_bombs_columns_loop
 
-    bomba_encontrada:
-        addi    $s5, $s5, 1                                             # Contador de bombas incrementado
-        j   incrementa_loop_calcula_bombas_colunas                      # Incrementa
+    bomb_found:
+        addi    $s5, $s5, 1                                             # Bomb counter incremented
+        j   increment_calculate_bombs_columns_loop                      # Increment
 
     # if(i-1 >= 0)
-    verifica_acima:
+    check_above:
         addi    $t5, $t0, -1                        # i-1
         addi    $t6, $t1, 0                         # j
         slt     $t7, $t5, $zero                     # i-1 < 0 ? 1 : 0
-        beq     $t7, $zero, verifica_nove           # Se i-1 >= 0
+        beq     $t7, $zero, check_nine              # If i-1 >= 0
         jr      $ra                                 # Return;
 
     # if(i+1 < n)
-    verifica_abaixo:
+    check_below:
         addi    $t5, $t0, 1                         # i+1
         addi    $t6, $t1, 0                         # j
         slt     $t7, $t5, $s0                       # i+1 < n ? 1 : 0
-        bne     $t7, $zero, verifica_nove           # Se i+1 < n
+        bne     $t7, $zero, check_nine              # If i+1 < n
         jr      $ra                                 # Return;
 
     # if(j-1 >= 0)
-    verifica_esquerda:
+    check_left:
         addi    $t5, $t0, 0                         # i
         addi    $t6, $t1, -1                        # j-1
         slt     $t7, $t6, $zero                     # j-1 < 0 ? 1 : 0
-        beq     $t7, $zero, verifica_nove           # Se i-1 >= 0
+        beq     $t7, $zero, check_nine              # If i-1 >= 0
         #slt     $t7, $t5, $zero                     # i < 0 ? 1 : 0
-        #beq     $t7, $zero, verifica_esquerda_1     # Se i >= 0
+        #beq     $t7, $zero, check_left_1            # If i >= 0
         jr      $ra                                 # Return;
-        #verifica_esquerda_1:
+        #check_left_1:
         #    slt     $t7, $t6, $zero                 # j-1 < 0 ? 1 : 0
-        #    beq     $t7, $zero, verifica_nove       # Se i-1 >= 0
+        #    beq     $t7, $zero, check_nine          # If i-1 >= 0
         #    jr      $ra                             # Return;
 
     # if(i < n && j+1 < n)
-    verifica_direita:
+    check_right:
         addi    $t5, $t0, 0                         # i
         addi    $t6, $t1, 1                         # j+1
         slt     $t7, $t0, $s0                       # i < n ? 1 : 0
-        bne     $t7, $zero, verifica_direita_1      # Se i < n
+        bne     $t7, $zero, check_right_1           # If i < n
         jr      $ra                                 # Return;
-        verifica_direita_1:
+        check_right_1:
             slt     $t7, $t6, $s0                   # j+1 < n ? 1 : 0
-            bne     $t7, $zero, verifica_nove       # Se j+1 < n
+            bne     $t7, $zero, check_nine          # If j+1 < n
             jr      $ra                             # Return;
     
     # if(i-1 >= 0 && j-1 >= 0)
-    verifica_diagonal_superior_esquerda:
+    check_upper_left_diagonal:
         addi    $t5, $t0, -1                    # i-1
         addi    $t6, $t1, -1                    # j-1
         slt     $t7, $t5, $zero                 # i-1 < 0 ? 1 : 0
-        beq     $t7, $zero, verifica_diagonal_superior_esquerda_1   # Se i-1 >= 0
+        beq     $t7, $zero, check_upper_left_diagonal_1             # If i-1 >= 0
         jr      $ra                             # Return;
-        verifica_diagonal_superior_esquerda_1:
+        check_upper_left_diagonal_1:
             slt     $t7, $t6, $zero             # j-1 < 0 ? 1 : 0
-            beq     $t7, $zero, verifica_nove   # Se j-1 >= 0
+            beq     $t7, $zero, check_nine      # If j-1 >= 0
             jr      $ra                         # Return;
     
     # if(i+1 < n && j-1 >= 0)
-    verifica_diagonal_inferior_esquerda:
+    check_lower_left_diagonal:
         addi    $t5, $t0, 1                     # i+1
         addi    $t6, $t1, -1                    # j-1
         slt     $t7, $t5, $s0                   # i+1 < n ? 1 : 0
-        bne     $t7, $zero, verifica_diagonal_inferior_esquerda_1   # Se i+1 < n
+        bne     $t7, $zero, check_lower_left_diagonal_1             # If i+1 < n
         jr      $ra                             # Return;
-        verifica_diagonal_inferior_esquerda_1:
+        check_lower_left_diagonal_1:
             slt     $t7, $t6, $zero             # j-1 < 0 ? 1 : 0
-            beq     $t7, $zero, verifica_nove   # Se j-1 >= 0
+            beq     $t7, $zero, check_nine      # If j-1 >= 0
             jr      $ra                         # Return;
 
     # if(i-1 >= 0 && j+1 < n)
-    verifica_diagonal_superior_direita:
+    check_upper_right_diagonal:
         addi    $t5, $t0, -1                    # i-1
         addi    $t6, $t1, 1                     # j+1
         slt     $t7, $t5, $zero                 # i-1 < 0 ? 1 : 0
-        beq     $t7, $zero, verifica_diagonal_superior_direita_1   # Se i-1 >= 0
+        beq     $t7, $zero, check_upper_right_diagonal_1           # If i-1 >= 0
         jr      $ra                             # Return;
-        verifica_diagonal_superior_direita_1:
+        check_upper_right_diagonal_1:
             slt     $t7, $t6, $s0               # j+1 < n ? 1 : 0
-            bne     $t7, $zero, verifica_nove   # Se j+1 < n
+            bne     $t7, $zero, check_nine      # If j+1 < n
             jr      $ra                         # Return;
 
     # if(i+1 < n && j+1 < n)
-    verifica_diagonal_inferior_direita:
+    check_lower_right_diagonal:
         addi    $t5, $t0, 1                     # i+1
         addi    $t6, $t1, 1                     # j+1
         slt     $t7, $t5, $s0                   # i+1 < n ? 1 : 0
-        bne     $t7, $zero, verifica_diagonal_inferior_direita_1   # Se j+1 < n
+        bne     $t7, $zero, check_lower_right_diagonal_1           # If j+1 < n
         jr      $ra                             # Return;
-        verifica_diagonal_inferior_direita_1:
+        check_lower_right_diagonal_1:
             slt     $t7, $t6, $s0               # j+1 < n ? 1 : 0
-            bne     $t7, $zero, verifica_nove   # Se j+1 < n
+            bne     $t7, $zero, check_nine      # If j+1 < n
             jr      $ra                         # Return;
 
-    verifica_nove:
+    check_nine:
         mult    $t5, $s0                        # i*n
         mflo    $t7                             # t7 = i*n
         add     $t7, $t7, $t6                   # i*n+j
         sll     $t7, $t7, 2                     # (i*n+j)*4
-        add     $t7, $s7, $t7                   # Endereço+Deslocamento
-        lw      $t8, 0($t7)                     # t8 verifica se possui um 9 na posição
-        beq     $t9, $t8, verifica_insercao     # Vai para inserção
+        add     $t7, $s7, $t7                   # Address+Offset
+        lw      $t8, 0($t7)                     # t8 checks whether there is a 9 at the position
+        beq     $t9, $t8, check_insertion       # Go to insertion
         jr      $ra                             # Return;
 
-    verifica_insercao:
+    check_insertion:
         li      $a0, '0'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_1          # $s6 vira '1'
+        beq     $a0, $s6, increment_1           # $s6 becomes '1'
         li      $a0, '1'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_2          # $s6 vira '2'
+        beq     $a0, $s6, increment_2           # $s6 becomes '2'
         li      $a0, '2'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_3          # $s6 vira '3'
+        beq     $a0, $s6, increment_3           # $s6 becomes '3'
         li      $a0, '3'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_4          # $s6 vira '4'
+        beq     $a0, $s6, increment_4           # $s6 becomes '4'
         li      $a0, '4'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_5          # $s6 vira '5'
+        beq     $a0, $s6, increment_5           # $s6 becomes '5'
         li      $a0, '5'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_6          # $s6 vira '6'
+        beq     $a0, $s6, increment_6           # $s6 becomes '6'
         li      $a0, '6'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_7          # $s6 vira '7'
+        beq     $a0, $s6, increment_7           # $s6 becomes '7'
         li      $a0, '7'                        # load 0 to compare
-        beq     $a0, $s6, incrementa_8          # $s6 vira '8'
+        beq     $a0, $s6, increment_8           # $s6 becomes '8'
         jr      $ra
-        incrementa_1:
+        increment_1:
             li      $s6, '1'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_2:
+        increment_2:
             li      $s6, '2'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_3:
+        increment_3:
             li      $s6, '3'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_4:
+        increment_4:
             li      $s6, '4'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_5:
+        increment_5:
             li      $s6, '5'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_6:
+        increment_6:
             li      $s6, '6'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_7:
+        increment_7:
             li      $s6, '7'                    # $s6 == 1
             jr      $ra                         # Return;
-        incrementa_8:
+        increment_8:
             li      $s6, '8'                    # $s6 == 1
             jr      $ra                         # Return;
 
-    incrementa_loop_calcula_bombas_linhas:
+    increment_calculate_bombs_rows_loop:
         addi    $t1, $zero, 0                   # j = 0;
         addi    $t0, $t0, 1                     # i++;
-        j       loop_calcula_bombas_linhas      # Volta para o loop
+        j       calculate_bombs_rows_loop       # Back to the loop
 
-    incrementa_loop_calcula_bombas_colunas:
+    increment_calculate_bombs_columns_loop:
         addi    $t1, $t1, 1                     # j++;
-        j       loop_calcula_bombas_colunas     # Volta para o loop
+        j       calculate_bombs_columns_loop    # Back to the loop
 
-    encerra_calculo:
-        jr      $ra                             # Volta para $ra
+    end_calculation:
+        jr      $ra                             # Return to $ra
 
 
+# The routine from here to the end of the file, and the data marked "Função professor", came with the
+# assignment and stay as they were.
 #########################
 #     Insere Bomba      #
 #########################			

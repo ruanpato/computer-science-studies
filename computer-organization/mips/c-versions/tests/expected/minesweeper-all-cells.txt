@@ -10,7 +10,7 @@
   |---------|
 5 |?|?|?|?|?|
   |---------|
-Digite a linha e coluna para selecionar a posição(separados por um espaço):    1 2 3 4 5
+Type the row and the column of the position (separated by a space):    1 2 3 4 5
   |---------|
 1 |0|?|?|?|?|
   |---------|
@@ -22,7 +22,7 @@ Digite a linha e coluna para selecionar a posição(separados por um espaço):  
   |---------|
 5 |?|?|?|?|?|
   |---------|
-Digite a linha e coluna para selecionar a posição(separados por um espaço):    1 2 3 4 5
+Type the row and the column of the position (separated by a space):    1 2 3 4 5
   |---------|
 1 |0|0|?|?|?|
   |---------|
@@ -34,7 +34,7 @@ Digite a linha e coluna para selecionar a posição(separados por um espaço):  
   |---------|
 5 |?|?|?|?|?|
   |---------|
-Digite a linha e coluna para selecionar a posição(separados por um espaço):    1 2 3 4 5
+Type the row and the column of the position (separated by a space):    1 2 3 4 5
   |---------|
 1 |0|0|1|?|?|
   |---------|
@@ -46,7 +46,7 @@ Digite a linha e coluna para selecionar a posição(separados por um espaço):  
   |---------|
 5 |?|?|?|?|?|
   |---------|
-Digite a linha e coluna para selecionar a posição(separados por um espaço): Você selecionou uma bomba e perdeu!
+Type the row and the column of the position (separated by a space): You picked a bomb and lost!
    1 2 3 4 5
   |---------|
 1 |0|0|1|9|?|

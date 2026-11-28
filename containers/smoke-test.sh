@@ -125,23 +125,21 @@ expected=/work/containers/vhdl/smoke/expected
 mkdir -p /tmp/w
 cd /tmp/w
 echo "-- coursework: eight-bit adder"
-ghdl -a $src/eight-bit-adder/GAP8.vhd $src/eight-bit-adder/UCL8.vhd $src/eight-bit-adder/SUM4Bits.vhd \
-        $src/eight-bit-adder/SUM8Bits.vhd $src/eight-bit-adder/TSUM8Bits.vhd
-ghdl -e TSUM8Bits
-ghdl -r TSUM8Bits --stop-time=120ns --vcd=eight-bit-adder.vcd --wave=eight-bit-adder.ghw
+ghdl -a --std=08 $src/eight-bit-adder/generate_propagate_8.vhd $src/eight-bit-adder/lookahead_unit_8.vhd         $src/eight-bit-adder/adder_4_bits.vhd $src/eight-bit-adder/adder_8_bits.vhd $src/eight-bit-adder/adder_8_bits_tb.vhd
+ghdl -e --std=08 adder_8_bits_tb
+ghdl -r --std=08 adder_8_bits_tb --stop-time=120ns --assert-level=error --vcd=eight-bit-adder.vcd --wave=eight-bit-adder.ghw
 vcd-table eight-bit-adder.vcd | diff -u $expected/eight-bit-adder.txt -
 echo "waveform matches the expected table"
 test -s eight-bit-adder.ghw
 echo "GHW waveform written"
 echo "-- coursework: Gray code converters"
-ghdl -a $src/gray-code-converters/BinToGray.vhd $src/gray-code-converters/GrayToBin.vhd \
-        $src/gray-code-converters/TBBinToGray.vhd $src/gray-code-converters/TBGrayToBin.vhd
-ghdl -e TBBinToGray
-ghdl -r TBBinToGray --stop-time=170ns --vcd=binary-to-gray.vcd
+ghdl -a --std=08 $src/gray-code-converters/binary_to_gray.vhd $src/gray-code-converters/gray_to_binary.vhd         $src/gray-code-converters/binary_to_gray_tb.vhd $src/gray-code-converters/gray_to_binary_tb.vhd
+ghdl -e --std=08 binary_to_gray_tb
+ghdl -r --std=08 binary_to_gray_tb --stop-time=170ns --assert-level=error --vcd=binary-to-gray.vcd
 vcd-table binary-to-gray.vcd | diff -u $expected/binary-to-gray.txt -
 echo "binary to Gray matches the expected table"
-ghdl -e TBGrayToBin
-ghdl -r TBGrayToBin --stop-time=170ns --vcd=gray-to-binary.vcd
+ghdl -e --std=08 gray_to_binary_tb
+ghdl -r --std=08 gray_to_binary_tb --stop-time=170ns --assert-level=error --vcd=gray-to-binary.vcd
 vcd-table gray-to-binary.vcd | diff -u $expected/gray-to-binary.txt -
 echo "Gray to binary matches the expected table"
 '

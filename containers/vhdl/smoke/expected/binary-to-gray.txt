@@ -1,4 +1,4 @@
-time_ns bin[3:0] gray[3:0]
+time_ns binary[3:0] gray[3:0]
 0 0000 0000
 10 0001 0001
 20 0010 0011

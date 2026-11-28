@@ -1,10 +1,10 @@
-#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
 #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <pthread.h>
 #include <unistd.h>
-#include <semaphore.h>
 
 #define MAX 100
 pthread_t tid[3];
@@ -12,14 +12,14 @@ int counter = 0, previous_thread = 2;
 sem_t semaphore;
 pthread_mutex_t lock;
 
-void* take_turns(void *arg) {
-    int id=*((int *) arg);
+void *take_turns(void *arg) {
+    int id = *((int *)arg);
     bool status = true;
-    while(1) {
+    while (1) {
         status = true;
         while (status) {
             if (pthread_mutex_trylock(&lock) == 0) {
-                if ((previous_thread+1)%3 == id) {
+                if ((previous_thread + 1) % 3 == id) {
                     status = false; // its turn: keeps the lock
                 } else {
                     pthread_mutex_unlock(&lock);
@@ -28,7 +28,7 @@ void* take_turns(void *arg) {
         }
         if (counter != MAX) {
             counter++;
-            printf("Thread %d : global = %d\n", id,counter);
+            printf("Thread %d : global = %d\n", id, counter);
             previous_thread = id;
             pthread_mutex_unlock(&lock);
         } else {
@@ -42,14 +42,14 @@ void* take_turns(void *arg) {
 int main(void) {
     int i = 0;
     int err;
-    sem_init(&semaphore,0,1);
+    sem_init(&semaphore, 0, 1);
 
     if (pthread_mutex_init(&lock, NULL) != 0) {
         printf("Mutex init failed\n");
         return 1;
     }
 
-    while(i < 3) {
+    while (i < 3) {
         int *arg = malloc(sizeof(*arg));
         *arg = i;
         err = pthread_create(&(tid[i]), NULL, &take_turns, arg);

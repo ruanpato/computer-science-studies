@@ -41,6 +41,10 @@ for src in deadlock-avoidance/deadlock.c dining-philosophers/philosopher.c dinin
            iterative-averaging/iterative_averaging.c sleeping-barber/sleeping_barber.c; do
     check "build-$(basename "$src" .c)" "builds with gcc -Wall -Wextra -Wpedantic" build "$src"
 done
+check format "the C files follow the .clang-format of the repository" clang-format --dry-run --Werror \
+    deadlock-avoidance/deadlock.c dining-philosophers/philosopher.c dining-philosophers/philosopher_states.c \
+    taking-turns/increment_with_mutex_semaphore.c taking-turns/increment_with_mutex_variables.c \
+    iterative-averaging/iterative_averaging.c sleeping-barber/sleeping_barber.c
 
 check deadlock "both threads get both mutexes, one after the other, and main returns 1" sh -c '
     timeout 30 build/deadlock > build/deadlock.out; status=$?

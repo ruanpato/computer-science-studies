@@ -1,16 +1,16 @@
 #include <pthread.h>
+#include <semaphore.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
-#include <semaphore.h>
-#include <time.h>
-#include <sys/types.h>
 #include <sys/time.h>
+#include <sys/types.h>
+#include <time.h>
+#include <unistd.h>
 
-void * barber(void *idp);
-void * customer(void *idp);
+void *barber(void *idp);
+void *customer(void *idp);
 void serve_customer();
-void * init_customers(void *arg);
+void *init_customers(void *arg);
 
 /* Mutex*/
 pthread_mutex_t service_lock;
@@ -21,8 +21,8 @@ sem_t customer_ready;
 sem_t seats_lock;
 
 /* Inputs */
-int chair_count=4;
-int total_customers=12;
+int chair_count = 4;
+int total_customers = 12;
 
 int available_seats;
 int customers_who_left = 0;
@@ -36,7 +36,7 @@ void *customer(void *idp) {
     sem_wait(&seats_lock);
 
     /* If there is available seat*/
-    if(available_seats >= 1) {
+    if (available_seats >= 1) {
         /* Occupy a seat*/
         available_seats--;
 
@@ -65,8 +65,7 @@ void *customer(void *idp) {
         waiting_time_sum += 1000 * sec;
         sem_post(&seats_lock);
         printf("Customer[pid = %lu] is being served. \n", pthread_self());
-    }
-    else {
+    } else {
         customers_who_left++;
         /* Unlock semaphore "seats_lock" */
         sem_post(&seats_lock);
@@ -80,7 +79,7 @@ void *barber(void *idp) {
     (void)idp;
     int counter = 0;
 
-    while(1) {
+    while (1) {
         /* Lock semaphore "customer_ready" - try to get a customer or sleep if there is none */
         sem_wait(&customer_ready);
 
@@ -110,31 +109,31 @@ void *barber(void *idp) {
         sem_wait(&seats_lock);
         int everyone_done = counter == (total_customers - customers_who_left);
         sem_post(&seats_lock);
-        if(everyone_done)
+        if (everyone_done)
             break;
-
     }
     pthread_exit(NULL);
 }
 
 void serve_customer() {
-    int s = rand() % 401; /* Random number between 0 and 400 (miliseconds)*/ //time taken to serve a customer
+    int s = rand() % 401; /* Random number between 0 and 400 (miliseconds)*/ // time taken to serve a customer
 
     s = s * 1000; /* Convert miliseconds to microseconds*/
-    usleep(s); //wait for customer to be served
+    usleep(s);    // wait for customer to be served
 }
 
-//creates threads with the function customer_function() representing the customers (we only call it once to creates all customers)
-void * init_customers(void *arg) {
+// creates threads with the function customer_function() representing the customers (we only call it once to
+// creates all customers)
+void *init_customers(void *arg) {
     (void)arg;
     int tmp;
     int counter = 0, created = 0;
     pthread_t customer_threads[total_customers];
 
-    while(counter < total_customers) {
+    while (counter < total_customers) {
         /* Create a customer thread */
         tmp = pthread_create(&customer_threads[created], NULL, customer, NULL);
-        if(tmp)
+        if (tmp)
             printf("Failed to create thread.");
         else
             created++;
@@ -152,22 +151,22 @@ void * init_customers(void *arg) {
     return NULL;
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
     if (argc < 3) {
-        printf("Missing arguments must be: chair_count customers_amount\n" );
+        printf("Missing arguments must be: chair_count customers_amount\n");
         return 0;
     }
-    //argv[0] is the program name
-    chair_count=atoi(argv[1]);   // chair count
-    total_customers=atoi(argv[2]); // customers amount
+    // argv[0] is the program name
+    chair_count = atoi(argv[1]);     // chair count
+    total_customers = atoi(argv[2]); // customers amount
 
-    //check if number of clients is greater than number of chairs
-    if (chair_count>=total_customers) {
-        printf("Number of customers must be greater than the number of chairs\n" );
+    // check if number of clients is greater than number of chairs
+    if (chair_count >= total_customers) {
+        printf("Number of customers must be greater than the number of chairs\n");
         return 0;
     }
 
-	/* Initialization, should only be called once. */
+    /* Initialization, should only be called once. */
     srand(time(NULL));
 
     /* Barber 1 thread */
@@ -179,7 +178,9 @@ int main(int argc, char** argv) {
     int tmp;
 
     /* Initialize the mutex, should only be called once.*/
-    //used to unlock variables during service_customer variable (i.e: protects available_seats, customers_who_left, waiting_time_sum from being changed while serving a customer (Synchronization purpose))
+    // used to unlock variables during service_customer variable (i.e: protects available_seats,
+    // customers_who_left, waiting_time_sum from being changed while serving a customer (Synchronization
+    // purpose))
     pthread_mutex_init(&service_lock, NULL);
 
     /* Initialize semaphores */
@@ -191,19 +192,20 @@ int main(int argc, char** argv) {
 
     /* Create barber thread*/
     tmp = pthread_create(&barber_1, NULL, barber, NULL);
-    if(tmp)
+    if (tmp)
         printf("Failed to create thread.");
 
     /* Create customer_maker thread*/
     tmp = pthread_create(&customer_maker, NULL, init_customers, NULL);
-    if(tmp)
+    if (tmp)
         printf("Failed to create thread.");
 
-   /* Wait for threads to finish */
+    /* Wait for threads to finish */
     pthread_join(barber_1, NULL);
     pthread_join(customer_maker, NULL);
 
     printf("\n------------------------------------------------\n");
-    printf("Average customers' waiting time: %f ms.\n", (waiting_time_sum / (double) (total_customers - customers_who_left)));
+    printf("Average customers' waiting time: %f ms.\n",
+           (waiting_time_sum / (double)(total_customers - customers_who_left)));
     printf("Number of customers that were forced to leave: %d\n", customers_who_left);
 }

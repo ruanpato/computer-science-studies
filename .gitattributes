@@ -2,7 +2,4 @@
 * text=auto eol=lf
 
 # Stored with CRLF line endings; kept byte for byte until their area is standardised.
-/operating-systems/taking-turns/increment_with_mutex_semaphore.c -text
-/operating-systems/taking-turns/increment_with_mutex_variables.c -text
-/operating-systems/iterative-averaging/iterative_averaging.c -text
 /self-study/flask-restful-api/resources/extra/insert.sql -text

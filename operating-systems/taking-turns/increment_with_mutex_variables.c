@@ -1,8 +1,8 @@
-#include <stdio.h>
-#include <stdbool.h>
-#include <string.h>
 #include <pthread.h>
+#include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 #define MAX 100
@@ -12,15 +12,15 @@ int counter = 0, previous_thread = 2;
 pthread_mutex_t lock;
 pthread_cond_t cv;
 
-void* take_turns(void *arg) {
-    int id=*((int *) arg);
+void *take_turns(void *arg) {
+    int id = *((int *)arg);
     bool status = false;
-    while(1) {
-	    pthread_mutex_lock(&lock);
+    while (1) {
+        pthread_mutex_lock(&lock);
         status = false;
 
-        while((previous_thread+1)%3 != id) {
-            if(status) {
+        while ((previous_thread + 1) % 3 != id) {
+            if (status) {
                 pthread_cond_signal(&cv);
             } else {
                 pthread_cond_wait(&cv, &lock);
@@ -29,7 +29,7 @@ void* take_turns(void *arg) {
         }
         if (counter != MAX) {
             counter++;
-            printf("Thread %d : global = %d\n", id,counter);
+            printf("Thread %d : global = %d\n", id, counter);
             previous_thread = id;
             pthread_mutex_unlock(&lock);
             pthread_cond_signal(&cv);
@@ -54,7 +54,7 @@ int main(void) {
         return 1;
     }
 
-    while(i < 3) {
+    while (i < 3) {
         int *arg = malloc(sizeof(*arg));
         *arg = i;
         err = pthread_create(&(tid[i]), NULL, &take_turns, arg);

@@ -117,6 +117,8 @@ output and runs it under Valgrind; the [README of the area](../README.md#tests) 
 - `product_sorting/random-fill`: fills five random products, with the clock fixed by the tests, and sorts them
   by code with both methods.
 - `product_sorting/search-missing-code`: searches a sorted list for 15, 30 and 99.
+- `product_sorting/insertion-sort-thousands`: fills 4000 random products, sorts them by code with insertion
+  sort within the 5 seconds a case may take, and finds code 500.
 - `product_sorting/search-by-price`: sorts by price and finds the product that costs 4.
 - `product_sorting/empty-and-unimplemented`: tries the options on an empty list and the ones that are not
   implemented, then erases the list.

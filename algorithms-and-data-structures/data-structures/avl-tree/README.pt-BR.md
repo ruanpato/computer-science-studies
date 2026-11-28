@@ -108,6 +108,8 @@ gravada e o roda no Valgrind; o [README da área](../README.pt-BR.md#testes) des
 - `avl_tree/create-descending`: cria de 7 a 1, que precisa de rotações à direita, e imprime a mesma árvore.
 - `avl_tree/insert-and-delete`: insere 10, 5, 15 e 3, remove o 10, a raiz, e um 42 que não existe.
 - `avl_tree/create-replaces-tree`: cria uma árvore por cima de uma que tem dois valores.
+- `avl_tree/create-fifteen-ascending`: cria a árvore de 1 a 15, que roda de novo em nós que rotações
+  anteriores moveram, e imprime uma árvore perfeita com raiz 8.
 
 ```sh
 ./run algorithms-and-data-structures/data-structures test
@@ -115,8 +117,8 @@ gravada e o roda no Valgrind; o [README da área](../README.pt-BR.md#testes) des
 
 ## Limitações
 
-- O campo `bf` de cada nó guarda a altura da subárvore; as rotações escrevem nele um fator de balanceamento, e
-  `update_all_bf` escreve a altura de volta depois de cada operação.
+- O campo `bf` de cada nó guarda a altura da subárvore, e não o fator de balanceamento, que
+  `balance_factor()` calcula a partir das alturas dos filhos.
 - Um valor que já está na árvore não é inserido de novo.
 - Os programas leem com `scanf` e não conferem o que ele devolve, então uma entrada que não é número dá
   resultados sem sentido.

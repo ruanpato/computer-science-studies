@@ -62,7 +62,7 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 O [run-tests.sh](run-tests.sh) roda cada programa com cada entrada de `tests/<programa>/` e compara o que
 ele imprime com a saída gravada ao lado: `tests/stack/reverse_words/long-word.in` é uma entrada de
-`build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 37 casos. Uma falha mostra o
+`build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 39 casos. Uma falha mostra o
 caso, o código de saída ou as primeiras linhas da diferença.
 
 - Os programas rodam com `TERM=dumb`, em que limpar a tela não imprime nada.
@@ -87,8 +87,7 @@ sh run-tests.sh --record    # nesta pasta, depois do make: grava os .expected a 
   fica ordenada (`37 559 13 5591 2 1123 1`). A remoção dele não remove a cabeça de uma lista com mais de um
   nó.
 - `join_arrays.c` escreve o segundo vetor depois do primeiro e mantém os valores repetidos.
-- Em `avl_tree.c`, o campo `bf` guarda a altura de cada nó; as rotações escrevem nele um fator de
-  balanceamento, e a atualização das alturas depois de cada operação escreve a altura de volta. Um valor
+- Em `avl_tree.c`, o campo `bf` guarda a altura de cada nó, e não o fator de balanceamento dele. Um valor
   que já está na árvore não é inserido de novo.
 - `product_sorting.c` mostra quick sort e merge sort no menu, mas eles não estão implementados. A busca por
   preço lê um número inteiro, então só acha produtos de preço inteiro. Os nomes dos produtos que ele gera

@@ -62,7 +62,7 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 [run-tests.sh](run-tests.sh) runs each program on every input in `tests/<program>/` and compares what it
 prints with the recorded output next to it: `tests/stack/reverse_words/long-word.in` is an input of
-`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 37 cases. A failure shows
+`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 39 cases. A failure shows
 the case, the exit status or the first lines of the difference.
 
 - The programs run with `TERM=dumb`, where clearing the screen prints nothing.
@@ -86,9 +86,8 @@ sh run-tests.sh --record    # in this folder, after make: write the .expected fi
 - `circular_list.c` makes one pass of swaps after each insertion, so the list it prints is not sorted
   (`37 559 13 5591 2 1123 1`). Its removal cannot remove the head of a list with more than one node.
 - `join_arrays.c` writes the second array after the first and keeps repeated values.
-- In `avl_tree.c` the field `bf` holds the height of each node; the rotations write a balance factor in it,
-  and the update of the heights after each operation writes the height back. A value that is already in
-  the tree is not inserted again.
+- In `avl_tree.c` the field `bf` holds the height of each node, and not its balance factor. A value that is
+  already in the tree is not inserted again.
 - `product_sorting.c` lists quick sort and merge sort in its menu, but they are not implemented. The search
   by price reads a whole number, so it finds only products with a whole price. The names of the products
   it generates are in Portuguese: `Nº1 gerado "aleatoriamente".`

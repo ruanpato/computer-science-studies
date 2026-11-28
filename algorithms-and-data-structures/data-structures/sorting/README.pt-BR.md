@@ -118,6 +118,8 @@ gravada e o roda no Valgrind; o [README da área](../README.pt-BR.md#testes) des
 - `product_sorting/random-fill`: preenche cinco produtos ao acaso, com o relógio fixado pelos testes, e os
   ordena pelo código pelos dois métodos.
 - `product_sorting/search-missing-code`: busca 15, 30 e 99 numa lista ordenada.
+- `product_sorting/insertion-sort-thousands`: preenche 4000 produtos ao acaso, ordena-os pelo código por
+  inserção dentro dos 5 segundos que um caso pode levar e acha o código 500.
 - `product_sorting/search-by-price`: ordena pelo preço e acha o produto que custa 4.
 - `product_sorting/empty-and-unimplemented`: tenta as opções numa lista vazia e as que não estão
   implementadas, e depois apaga a lista.

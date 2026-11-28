@@ -107,6 +107,8 @@ output and runs it under Valgrind; the [README of the area](../README.md#tests) 
 - `avl_tree/create-descending`: creates it from 7 to 1, which needs right rotations, and prints the same tree.
 - `avl_tree/insert-and-delete`: inserts 10, 5, 15 and 3, deletes 10, the root, and a missing 42.
 - `avl_tree/create-replaces-tree`: creates a tree over one that holds two values.
+- `avl_tree/create-fifteen-ascending`: creates the tree from 1 to 15, which rotates again at nodes that
+  earlier rotations moved, and prints a perfect tree rooted at 8.
 
 ```sh
 ./run algorithms-and-data-structures/data-structures test
@@ -114,8 +116,8 @@ output and runs it under Valgrind; the [README of the area](../README.md#tests) 
 
 ## Limitations
 
-- The field `bf` of each node holds the height of its subtree; the rotations write a balance factor in it, and
-  `update_all_bf` writes the height back after each operation.
+- The field `bf` of each node holds the height of its subtree, and not its balance factor, which
+  `balance_factor()` computes from the heights of the children.
 - A value that is already in the tree is not inserted again.
 - The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
   results that make no sense.

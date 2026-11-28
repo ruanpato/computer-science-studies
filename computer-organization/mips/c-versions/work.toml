@@ -1,0 +1,4 @@
+# The C versions of the MIPS programs, built with gcc; tests/run-tests.sh compares what they print.
+toolchain = "c-cpp"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

@@ -1,0 +1,4 @@
+# The MIPS programs run in MARS without its window; tests/run-tests.sh compares what they print.
+toolchain = "mips"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

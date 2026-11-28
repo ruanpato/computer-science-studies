@@ -1,0 +1,9 @@
+
+Entre com o tamanho do vetor: 
+Entre com o elemento do indice 0: 
+Entre com o elemento do indice 1: 
+Entre com o elemento do indice 2: 
+Entre com o elemento do indice 3: 
+Entre com o elemento do indice 4: 
+Maior valor: 12
+Indice do menor valor: 1

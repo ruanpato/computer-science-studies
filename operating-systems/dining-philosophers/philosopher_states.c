@@ -1,137 +1,93 @@
+// The dining philosophers with a state per philosopher: five philosophers think, get hungry and eat, forever.
+// A hungry philosopher eats only when neither neighbour is eating; otherwise it waits on its own semaphore
+// until a neighbour that puts its forks down finds it can eat now. Each state has a colour.
 #include <pthread.h>
 #include <semaphore.h>
 #include <stdio.h>
 #include <unistd.h>
 
-#define RED     "\x1b[31m"
-#define GREEN   "\x1b[32m"
-#define YELLOW  "\x1b[33m"
-#define BLUE    "\x1b[34m"
-#define MAGENTA "\x1b[35m"
-#define CYAN    "\x1b[36m"
-#define RESET   "\x1b[0m"
+#define PHILOSOPHERS 5
 
-#define N 5
-#define THINKING 2
-#define HUNGRY 1
-#define EATING 0
-#define LEFT (phnum + 4) % N
-#define RIGHT (phnum + 1) % N
-//N is the number of philosophers
-//Thinking / Hungry / Eating are the states that a philosopher can be
-//left calculates the index of the philosofer of the left
-//right calculates the index of the philosofer on the right
+#define COLOUR_HUNGRY "\x1b[31m"
+#define COLOUR_EATING "\x1b[32m"
+#define COLOUR_THINKING "\x1b[33m"
+#define COLOUR_FORKS "\x1b[34m"
+#define COLOUR_RESET "\x1b[0m"
 
-int state[N];
-int phil[N] = { 0, 1, 2, 3, 4 };
+enum state { THINKING, HUNGRY, EATING };
 
-sem_t mutex;
-sem_t S[N];
+static enum state states[PHILOSOPHERS];
+static pthread_mutex_t table = PTHREAD_MUTEX_INITIALIZER; // guards states[] and the printing
+static sem_t may_eat[PHILOSOPHERS];                       // posted when a philosopher can start eating
 
-//tests if given philosofer is hungry and can eat (forks are awailable), if yes, he eats
-void test(int phnum) //phnm for philosopher number
-{
-    if (state[phnum] == HUNGRY
-        && state[LEFT] != EATING
-        && state[RIGHT] != EATING) {
-        // state that eating
-        state[phnum] = EATING;
+static int left_of(int seat) {
+    return (seat + PHILOSOPHERS - 1) % PHILOSOPHERS;
+}
 
-        sleep(2);
+static int right_of(int seat) {
+    return (seat + 1) % PHILOSOPHERS;
+}
 
-        printf(MAGENTA"Philosopher %d takes fork %d and %d\n"RESET,
-                      phnum + 1, LEFT + 1, phnum + 1);
-
-        printf(GREEN"Philosopher %d is Eating\n"RESET, phnum + 1);
-
-        // sem_post(&S[phnum]) has no effect
-        // during takefork
-        // used to wake up hungry philosophers
-        // during putfork
-        sem_post(&S[phnum]);
+// Called with the table locked: lets a hungry philosopher eat when both neighbours are not eating.
+static void serve_if_possible(int seat) {
+    if (states[seat] != HUNGRY || states[left_of(seat)] == EATING || states[right_of(seat)] == EATING) {
+        return;
     }
+    states[seat] = EATING;
+    printf(COLOUR_FORKS "Philosopher %d picks up forks %d and %d\n" COLOUR_RESET, seat + 1, seat + 1,
+           right_of(seat) + 1);
+    printf(COLOUR_EATING "Philosopher %d is eating\n" COLOUR_RESET, seat + 1);
+    sem_post(&may_eat[seat]);
 }
 
-// take up chopsticks
-void take_fork(int phnum)
-{
-
-    sem_wait(&mutex);
-
-    // state that hungry
-    state[phnum] = HUNGRY;
-
-    printf(RED"Philosopher %d is Hungry\n"RESET, phnum + 1);
-
-    // eat if neighbours are not eating
-    test(phnum);
-
-    sem_post(&mutex);
-
-    // if unable to eat wait to be signalled
-    sem_wait(&S[phnum]);
-
-    sleep(1);
+static void pick_up_forks(int seat) {
+    pthread_mutex_lock(&table);
+    states[seat] = HUNGRY;
+    printf(COLOUR_HUNGRY "Philosopher %d is hungry\n" COLOUR_RESET, seat + 1);
+    serve_if_possible(seat);
+    pthread_mutex_unlock(&table);
+    sem_wait(&may_eat[seat]); // returns at once if serve_if_possible already let this philosopher eat
 }
 
-// put down chopsticks
-void put_fork(int phnum)
-{
-
-    sem_wait(&mutex);
-
-    // state that thinking
-    state[phnum] = THINKING;
-
-    printf(BLUE"Philosopher %d putting fork %d and %d down\n"RESET,
-           phnum + 1, LEFT + 1, phnum + 1);
-    printf(YELLOW"Philosopher %d is Thinking\n"RESET, phnum + 1);
-
-    test(LEFT);
-    test(RIGHT);
-
-    sem_post(&mutex);
+static void put_down_forks(int seat) {
+    pthread_mutex_lock(&table);
+    states[seat] = THINKING;
+    printf(COLOUR_FORKS "Philosopher %d puts down forks %d and %d\n" COLOUR_RESET, seat + 1, seat + 1,
+           right_of(seat) + 1);
+    printf(COLOUR_THINKING "Philosopher %d is thinking\n" COLOUR_RESET, seat + 1);
+    serve_if_possible(left_of(seat));
+    serve_if_possible(right_of(seat));
+    pthread_mutex_unlock(&table);
 }
 
-void* philosopher(void* num)
-{
-    while (1) {
-
-        int* i = num;
-
-        sleep(1);
-
-        take_fork(*i);
-
-        sleep(0);
-
-        put_fork(*i);
+static void *philosopher(void *argument) {
+    int seat = *(int *)argument;
+    for (;;) {
+        sleep(1); // thinks
+        pick_up_forks(seat);
+        sleep(2); // eats
+        put_down_forks(seat);
     }
+    return NULL;
 }
 
-int main()
-{
+int main(void) {
+    pthread_t threads[PHILOSOPHERS];
+    int seats[PHILOSOPHERS];
 
-    int i;
-    pthread_t thread_id[N];
-
-    // initialize the semaphores
-    sem_init(&mutex, 0, 1);
-
-    for (i = 0; i < N; i++)
-
-        sem_init(&S[i], 0, 0);
-
-    for (i = 0; i < N; i++) {
-
-        // create philosopher processes
-        pthread_create(&thread_id[i], NULL,
-                       philosopher, &phil[i]);
-
-        printf(YELLOW"Philosopher %d is thinking\n"RESET, i + 1);
+    for (int seat = 0; seat < PHILOSOPHERS; seat++) {
+        states[seat] = THINKING;
+        sem_init(&may_eat[seat], 0, 0);
     }
-
-    for (i = 0; i < N; i++)
-
-        pthread_join(thread_id[i], NULL);
+    for (int seat = 0; seat < PHILOSOPHERS; seat++) {
+        seats[seat] = seat;
+        pthread_mutex_lock(&table);
+        printf(COLOUR_THINKING "Philosopher %d is thinking\n" COLOUR_RESET, seat + 1);
+        pthread_mutex_unlock(&table);
+        pthread_create(&threads[seat], NULL, philosopher, &seats[seat]);
+    }
+    for (int seat = 0; seat < PHILOSOPHERS; seat++) {
+        pthread_join(threads[seat], NULL);
+    }
+    return 0;
 }

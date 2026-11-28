@@ -87,10 +87,16 @@ check barber "four chairs and ten customers: each customer sits and is served, o
 check barber-same-count "as many chairs as customers" sh -c 'build/sleeping_barber 5 5; echo "exit $?"'
 check barber-one-argument "only the number of chairs" sh -c 'build/sleeping_barber 4 > /dev/null 2>&1; echo "exit $?"'
 
-# philosopher_states runs until it is stopped: it runs for sixteen seconds and passes when all five ate.
-check dining-forever "the five philosophers keep going, and each one eats in sixteen seconds" sh -c '
+# philosopher_states runs until it is stopped: it runs for sixteen seconds, and the log, printed with the
+# states locked, shows who ate and whether two neighbours ever ate at the same time.
+check dining-forever "the five philosophers keep going, each one eats, and no two neighbours eat together" sh -c '
     timeout 16 stdbuf -oL build/philosopher_states > build/philosopher_states.out 2>&1
-    echo "$(grep -o "Philosopher [0-9] is Eating" build/philosopher_states.out | sort -u | wc -l) philosophers ate"'
+    sed "s/\x1b\[[0-9;]*m//g" build/philosopher_states.out | awk "
+        / is eating\$/ { p = \$2; ate[p] = 1; eating[p] = 1
+                         if (eating[(p + 3) % 5 + 1] || eating[p % 5 + 1]) together = 1 }
+        / puts down forks / { eating[\$2] = 0 }
+        END { n = 0; for (p in ate) n++; print n \" philosophers ate\"
+              print together ? \"two neighbours ate at the same time\" : \"no two neighbours ate at the same time\" }"'
 
 [ "$record" = yes ] && exit 0
 echo

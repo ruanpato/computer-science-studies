@@ -82,8 +82,8 @@ CASES = [
     ("registration-page", "The registration page asks for the data of a new client.", [("GET", "register.php")]),
     (
         "register-new-client",
-        "A client registers with a valid CPF and a new e-mail.",
-        [("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")), ("SQL", USERS)],
+        "A client registers with a valid CPF and a new e-mail, and is logged in.",
+        [("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")), ("SQL", USERS), ("GET", "logout.php")],
     ),
     (
         "register-taken-cpf-and-email",

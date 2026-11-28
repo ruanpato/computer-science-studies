@@ -1,45 +1,10 @@
-# A client registers with a valid CPF and a new e-mail.
+# A client registers with a valid CPF and a new e-mail, and is logged in.
 == POST register.php input-name=Gertrudes Ronrom input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
-status: 200
-reference: style.css
-reference: cat_logo.png
-title: Registrar-se
-reference: index.php
-reference: cat_logo.png
-reference: login.php
-text: Entrar
-reference: register.php
-text: Registrar-se
-form: post register.php
-reference: index.php
-reference: cat_logo_100.png
-text: Registrar-se
-text: Nome Completo
-field: input input-name type=text value=Gertrudes Ronrom
-text: CPF
-field: input input-cpf type=text value=52998224725
-text: Celular
-field: input input-phone type=number value=49999990000
-text: Data de nascimento
-field: input input-birth-date type=date value=2001-02-03
-text: Email
-field: input input-email type=text value=gertrudes
-text: Senha
-field: input input-password type=password value=471c17f161a3dfb2ce09b03c336b5ae78eb6b37c71667d278ef86c40a1333b06
-text: Confirmar senha
-field: input input-password-confirmation type=password value=471c17f161a3dfb2ce09b03c336b5ae78eb6b37c71667d278ef86c40a1333b06
-field: button btn-register type=submit
-text: Confirmar cadastro
-text: Já possui uma conta ?
-reference: login.php
-text: Entrar
-loads: style.css 200
-loads: cat_logo.png 404
-loads: index.php 200
-loads: login.php 200
-loads: register.php 200
-loads: cat_logo_100.png 404
+status: 302 -> index.php
+text: Array ( [user] => 52998224725 )
 == SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone FROM user ORDER BY user_cpf
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1
 row: 123	2000-06-12	cliente	cliente0	Cliente	1
 row: 52998224725	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	49999990000
+== GET logout.php
+status: 302 -> schedule.php

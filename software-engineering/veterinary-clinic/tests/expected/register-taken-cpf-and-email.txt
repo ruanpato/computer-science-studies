@@ -1,44 +1,7 @@
 # A second registration with the CPF and the e-mail of the first is refused.
 == POST register.php input-name=Gertrudes Ronrom input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
-status: 200
-reference: style.css
-reference: cat_logo.png
-title: Registrar-se
-reference: index.php
-reference: cat_logo.png
-reference: login.php
-text: Entrar
-reference: register.php
-text: Registrar-se
-form: post register.php
-reference: index.php
-reference: cat_logo_100.png
-text: Registrar-se
-text: Nome Completo
-field: input input-name type=text value=Gertrudes Ronrom
-text: CPF
-field: input input-cpf type=text value=52998224725
-text: Celular
-field: input input-phone type=number value=49999990000
-text: Data de nascimento
-field: input input-birth-date type=date value=2001-02-03
-text: Email
-field: input input-email type=text value=gertrudes
-text: Senha
-field: input input-password type=password value=471c17f161a3dfb2ce09b03c336b5ae78eb6b37c71667d278ef86c40a1333b06
-text: Confirmar senha
-field: input input-password-confirmation type=password value=471c17f161a3dfb2ce09b03c336b5ae78eb6b37c71667d278ef86c40a1333b06
-field: button btn-register type=submit
-text: Confirmar cadastro
-text: Já possui uma conta ?
-reference: login.php
-text: Entrar
-loads: style.css 200
-loads: cat_logo.png 404
-loads: index.php 200
-loads: login.php 200
-loads: register.php 200
-loads: cat_logo_100.png 404
+status: 302 -> index.php
+text: Array ( [user] => 52998224725 )
 == POST register.php input-name=Severino Latido input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=ossinho input-password-confirmation=ossinho btn-register=
 status: 200
 reference: style.css
@@ -67,9 +30,9 @@ text: Email já cadastrado.
 text: Email
 field: input input-email type=text value=gertrudes
 text: Senha
-field: input input-password type=password value=e369f21edddf2f7efecc0c14c7a57840f835a11828e5ed981359b94ea98e8c06
+field: input input-password type=password value=ossinho
 text: Confirmar senha
-field: input input-password-confirmation type=password value=e369f21edddf2f7efecc0c14c7a57840f835a11828e5ed981359b94ea98e8c06
+field: input input-password-confirmation type=password value=ossinho
 field: button btn-register type=submit
 text: Confirmar cadastro
 text: Já possui uma conta ?

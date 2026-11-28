@@ -58,7 +58,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     }
 
     // hash password with SH    A256;
-    $password = hash('sha256', $password);
+    $password_hash = hash('sha256', $password);
 
     if(validateCpf($cpf)){ // If the CPF is valid
         // Checks whether the CPF was already registered
@@ -88,12 +88,12 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
 
     if ($count_errors == 0) { // if email is
         $stmts = $conn->prepare("INSERT INTO user(user_cpf, user_birth_date, user_email, user_name, user_password, user_type, user_phone) VALUES(?, ?, ?, ?, ?, ?, ?)");
-        $stmts->bind_param("sssssss", $cpf, $birth_date, $email, $name, $password, $user_type, $mobile);
+        $stmts->bind_param("sssssss", $cpf, $birth_date, $email, $name, $password_hash, $user_type, $mobile);
         $res = $stmts->execute();//get result
         $stmts->close();
 
-        $user_cpf = mysqli_insert_id($conn);
-        if ($user_cpf > 0) {
+        $user_cpf = $res ? $cpf : NULL; // the key of the new user is its CPF
+        if ($user_cpf !== NULL) {
             $_SESSION['user'] = $user_cpf; // set session and redirect to index page
             if (isset($_SESSION['user'])) {
                 print_r($_SESSION);

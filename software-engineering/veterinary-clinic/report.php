@@ -8,8 +8,11 @@ if (!isset($_SESSION['user'], $_SESSION['register_selected'])) { // No session, 
     exit;
 }
 
-$select_sql = "SELECT report.fk_appointment_id, report.report_description, animal.animal_name, user.user_name, animal.animal_species, animal.animal_breed, appointment.appointment_value, appointment.appointment_status FROM report INNER JOIN appointment ON report.fk_appointment_id=appointment.appointment_id  INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON animal.fk_owner_cpf=user.user_cpf WHERE report.fk_appointment_id=".$_SESSION['register_selected'];
-if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
+$select_sql = "SELECT report.fk_appointment_id, report.report_description, animal.animal_name, user.user_name, animal.animal_species, animal.animal_breed, appointment.appointment_value, appointment.appointment_status FROM report INNER JOIN appointment ON report.fk_appointment_id=appointment.appointment_id  INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON animal.fk_owner_cpf=user.user_cpf WHERE report.fk_appointment_id=?";
+$stmt = $conn->prepare($select_sql);
+$stmt->bind_param("i", $_SESSION['register_selected']);
+$stmt->execute();
+if($aux = $stmt->get_result()->fetch_array()){
     
 }
 ?>

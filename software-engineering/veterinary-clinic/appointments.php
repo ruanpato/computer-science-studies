@@ -6,13 +6,19 @@ require_once 'dbconnect.php';
 
 if (isset($_SESSION['user'])){
     // Open consultations
-    $select_sql = "SELECT COUNT(*) as open_consultations FROM appointment WHERE appointment_status=\"Em Aberto\" AND fk_employee_cpf=".$_SESSION['user'].";";
-    if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
+    $select_sql = "SELECT COUNT(*) as open_consultations FROM appointment WHERE appointment_status=\"Em Aberto\" AND fk_employee_cpf=?;";
+    $stmt = $conn->prepare($select_sql);
+    $stmt->bind_param("s", $_SESSION['user']);
+    $stmt->execute();
+    if($aux = $stmt->get_result()->fetch_array()){
         $open_consultations = $aux['open_consultations'];
     }
     // Closed consultations
-    $select_sql = "SELECT COUNT(*) as total FROM appointment WHERE appointment_status!=\"Em Aberto\"  AND fk_employee_cpf=".$_SESSION['user'].";";
-    if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
+    $select_sql = "SELECT COUNT(*) as total FROM appointment WHERE appointment_status!=\"Em Aberto\"  AND fk_employee_cpf=?;";
+    $stmt = $conn->prepare($select_sql);
+    $stmt->bind_param("s", $_SESSION['user']);
+    $stmt->execute();
+    if($aux = $stmt->get_result()->fetch_array()){
         $closed_consultations = $aux['total'];
     }
 }else{ // The session is not open
@@ -100,8 +106,11 @@ if (isset($_POST['btn-report'])) {
             <tbody>
                 <!-- print lines of appointment -->
                 <?php
-                    $select_sql = ("SELECT appointment.appointment_id, appointment.appointment_date, appointment.appointment_status, user.user_name, animal.animal_name, animal.animal_species FROM appointment INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON appointment.fk_user_cpf=user.user_cpf WHERE appointment.fk_employee_cpf=".$_SESSION['user']." ORDER BY appointment.appointment_date DESC");
-                    $rows = $conn->query($select_sql);
+                    $select_sql = ("SELECT appointment.appointment_id, appointment.appointment_date, appointment.appointment_status, user.user_name, animal.animal_name, animal.animal_species FROM appointment INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON appointment.fk_user_cpf=user.user_cpf WHERE appointment.fk_employee_cpf=? ORDER BY appointment.appointment_date DESC");
+                    $stmt = $conn->prepare($select_sql);
+                    $stmt->bind_param("s", $_SESSION['user']);
+                    $stmt->execute();
+                    $rows = $stmt->get_result();
                     
                     while( $appointment = $rows->fetch_array() ){
                         echo "<tr>";

@@ -72,6 +72,9 @@ check philosopher-asan "shuffling the names copies no string onto itself, under 
 
 check increment-semaphore "three threads take turns adding 1 up to 100, then the program exits with 1" sh -c '
     timeout 30 build/increment_with_mutex_semaphore; echo "exit $?"'
+check increment-semaphore-helgrind "the turns are read and written without a data race, under Helgrind with fair scheduling" sh -c '
+    valgrind --tool=helgrind --fair-sched=yes --log-file=build/increment.helgrind build/increment_with_mutex_semaphore > /dev/null
+    echo "$(grep -c "Possible data race" build/increment.helgrind) possible data races"'
 check increment-variables "the same turns with a condition variable" sh -c '
     timeout 30 build/increment_with_mutex_variables; echo "exit $?"'
 

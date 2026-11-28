@@ -18,8 +18,12 @@ void* take_turns(void *arg) {
     while(1) {
         status = true;
         while (status) {
-            if ((previous_thread+1)%3 == id && pthread_mutex_trylock(&lock) == 0) {
-                status = false;
+            if (pthread_mutex_trylock(&lock) == 0) {
+                if ((previous_thread+1)%3 == id) {
+                    status = false; // its turn: keeps the lock
+                } else {
+                    pthread_mutex_unlock(&lock);
+                }
             }
         }
         if (counter != MAX) {

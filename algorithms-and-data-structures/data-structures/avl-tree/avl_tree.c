@@ -233,8 +233,8 @@ node_t *rotate_right(node_t *node) {
     aux0->right = node;
     node->left = aux1;
 
-    node->bf = balance_factor(node);
-    aux0->bf = balance_factor(aux0);
+    node->bf = height(node);
+    aux0->bf = height(aux0);
 
     return aux0;
 }
@@ -245,8 +245,8 @@ node_t *rotate_left(node_t *node) {
     aux2->left = node;
     node->right = aux3;
 
-    node->bf = balance_factor(node);
-    aux2->bf = balance_factor(aux2);
+    node->bf = height(node);
+    aux2->bf = height(aux2);
 
     return aux2;
 }

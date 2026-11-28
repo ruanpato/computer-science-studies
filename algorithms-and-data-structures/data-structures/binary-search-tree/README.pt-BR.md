@@ -91,6 +91,9 @@ flowchart TB
 $n$ é o número de elementos. As funções são recursivas, então o espaço delas é a altura da árvore. O caso
 médio é o de chaves inseridas em ordem aleatória; o pior é uma árvore que é um caminho.
 
+A explicação completa está em [Árvores de busca](../../notes/search-trees.pt-BR.md), que acompanha a remoção
+do teste `remove-with-predecessor-child`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/binary-search-tree/`, compara o que ele imprime

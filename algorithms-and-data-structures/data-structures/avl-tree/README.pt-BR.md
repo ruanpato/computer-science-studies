@@ -98,6 +98,9 @@ $n$ é o número de elementos. O `main` chama `update_all_bf` depois de cada cri
 visita todos os nós, então cada operação do menu custa $\Theta(n)$, embora a operação na árvore custe
 $\Theta(\log n)$. As funções são recursivas; o espaço delas é a altura.
 
+A explicação completa está em [Árvores de busca](../../notes/search-trees.pt-BR.md), que acompanha passo a
+passo as rotações do teste `create-ascending`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/avl-tree/`, compara o que ele imprime com a saída

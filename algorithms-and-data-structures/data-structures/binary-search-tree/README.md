@@ -90,6 +90,9 @@ flowchart TB
 $n$ is the number of elements. The functions are recursive, so their space is the height of the tree. The
 average case is that of keys inserted in random order; the worst is a tree that is a path.
 
+The full explanation is in [Search trees](../../notes/search-trees.md), which follows the removal of the test
+`remove-with-predecessor-child`.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/binary-search-tree/`, compares what it prints with

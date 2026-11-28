@@ -97,6 +97,9 @@ $n$ is the number of elements. `main` calls `update_all_bf` after every creation
 it visits every node, so each operation of the menu costs $\Theta(n)$ although the tree operation itself costs
 $\Theta(\log n)$. The functions are recursive; their space is the height.
 
+The full explanation is in [Search trees](../../notes/search-trees.md), which follows the rotations of the
+test `create-ascending` step by step.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/avl-tree/`, compares what it prints with the recorded

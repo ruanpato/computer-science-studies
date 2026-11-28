@@ -35,6 +35,11 @@ cada programa rodando com uma entrada gravada e diz o que os testes dela cobrem.
 | [avl-tree](avl-tree/) | `avl_tree.c` | uma árvore AVL: insere, remove e imprime cada nó com o seu fator de balanceamento |
 | [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [uma partida de dominó contra o computador](domino-game/README.pt-BR.md), com as peças em listas duplamente encadeadas |
 
+A explicação completa está em três textos: [Estruturas lineares](../notes/linear-structures.pt-BR.md), sobre
+vetores, pilhas e listas encadeadas; [Ordenação e busca](../notes/sorting-and-searching.pt-BR.md), sobre as
+duas ordenações, a busca binária e o hashing; e [Árvores de busca](../notes/search-trees.pt-BR.md), sobre
+árvores binárias de busca e árvores AVL.
+
 ## Como rodar
 
 A pasta é um trabalho só. `make` compila todos os programas em `build/` com `-Wall -Wextra -Wpedantic` e

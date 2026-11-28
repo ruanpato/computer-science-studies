@@ -35,6 +35,10 @@ shows each program run on a recorded input and says what its tests cover.
 | [avl-tree](avl-tree/) | `avl_tree.c` | an AVL tree: insert, delete and print each node with its balance factor |
 | [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [a game of dominoes against the computer](domino-game/README.md), with the pieces in doubly linked lists |
 
+The full explanation is in three texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
+and linked lists; [Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search
+and hashing; and [Search trees](../notes/search-trees.md), on binary search trees and AVL trees.
+
 ## How to run
 
 The folder is one work. `make` builds every program into `build/` with `-Wall -Wextra -Wpedantic` and stops

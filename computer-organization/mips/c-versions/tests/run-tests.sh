@@ -26,8 +26,8 @@ check() { # name, description, command...
 }
 
 check build "both programs build with gcc -Wall -Wextra" sh -c '
-    gcc -Wall -Wextra -o build/largest-and-smallest ../assembly-exercises/maiorMenorVetor.c &&
-    gcc -Wall -Wextra -o build/minesweeper ../minesweeper/jogo.c &&
+    gcc -Wall -Wextra -o build/largest-and-smallest largest_and_smallest.c &&
+    gcc -Wall -Wextra -o build/minesweeper minesweeper.c &&
     gcc -Wall -Wextra -shared -fPIC -o build/fixed_time.so tests/fixed_time.c'
 check largest-and-smallest "the largest value and the index of the smallest of six values" \
     sh -c 'build/largest-and-smallest < tests/input/largest-and-smallest.in'

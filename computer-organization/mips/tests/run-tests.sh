@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs each MIPS program in MARS, without its window, and compares what it prints with tests/expected/:
-# for for-loop, the ten words of vector A after the loop; for midi, its output; for menu, its output with
+# for for_loop.s, the ten words of vector A after the loop; for midi, its output; for menu, its output with
 # the answer of tests/input/menu.in; and for the minesweeper, one game per file of tests/input.
 #
 #   sh tests/run-tests.sh            check
@@ -25,8 +25,8 @@ check() { # name, description, command...
     fi
 }
 
-check trab-for "vector A holds B[x] + x after the loop" \
-    mars 0x10010000-0x10010024 assembly-exercises/trabFor.asm
+check for-loop "vector A holds B[x] + x after the loop" \
+    mars 0x10010000-0x10010024 assembly-exercises/for_loop.s
 check midi "the MIDI test plays a note and prints nothing" mars assembly-exercises/midi.s
 check menu "the menu shows the field sizes and reads an option" sh -c 'mars assembly-exercises/menu.s < tests/input/menu.in'
 for input in tests/input/minesweeper-*.in; do

@@ -1,1 +1,2 @@
-exit 139
+Missing arguments must be: chair_count customers_amount
+exit 0

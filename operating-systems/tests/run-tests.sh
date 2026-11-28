@@ -104,7 +104,8 @@ check barber-helgrind "four chairs and ten customers share the counters without 
     valgrind --tool=helgrind --log-file=build/barber.helgrind build/sleeping_barber 4 10 > /dev/null
     echo "$(grep -c "Possible data race" build/barber.helgrind) possible data races"'
 check barber-same-count "as many chairs as customers" sh -c 'build/sleeping_barber 5 5; echo "exit $?"'
-check barber-one-argument "only the number of chairs" sh -c 'build/sleeping_barber 4 > /dev/null 2>&1; echo "exit $?"'
+check barber-one-argument "only the number of chairs: the program says which arguments it needs" sh -c '
+    build/sleeping_barber 4 2> /dev/null; echo "exit $?"'
 
 # philosopher_states runs until it is stopped: it runs for sixteen seconds, and the log, printed with the
 # states locked, shows who ate and whether two neighbours ever ate at the same time.

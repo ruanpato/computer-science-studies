@@ -149,7 +149,7 @@ void * init_customers() {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2) {
+    if (argc < 3) {
         printf("Missing arguments must be: chair_count customers_amount\n" );
         return 0;
     }

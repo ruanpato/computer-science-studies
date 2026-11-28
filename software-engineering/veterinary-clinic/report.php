@@ -3,7 +3,7 @@ ob_start();
 session_start();
 require_once 'dbconnect.php';
 
-$select_sql = "SELECT Relatorio.fk_id_agendamento, Relatorio.descricao_relatorio, Animal.nome_animal, Usuario.nome_usuario, Animal.especie_animal, Animal.raca_animal, Agendamento.valor_agendamento, Agendamento.status_agendamento FROM Relatorio INNER JOIN Agendamento ON Relatorio.fk_id_agendamento=Agendamento.id_agendamento  INNER JOIN Animal ON Agendamento.fk_id_animal=Animal.id_animal INNER JOIN Usuario ON Animal.fk_cpf_dono=Usuario.cpf_usuario WHERE Relatorio.fk_id_agendamento=".$_SESSION['register_selected'];
+$select_sql = "SELECT report.fk_appointment_id, report.report_description, animal.animal_name, user.user_name, animal.animal_species, animal.animal_breed, appointment.appointment_value, appointment.appointment_status FROM report INNER JOIN appointment ON report.fk_appointment_id=appointment.appointment_id  INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON animal.fk_owner_cpf=user.user_cpf WHERE report.fk_appointment_id=".$_SESSION['register_selected'];
 if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
     
 }
@@ -63,10 +63,10 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                 <!-- First field -->
                 <div class="row mt-4">
                     <div class="col-6">
-                        <?php echo "<p>Animal: ".$aux['nome_animal']."</p>"; ?>
+                        <?php echo "<p>Animal: ".$aux['animal_name']."</p>"; ?>
                     </div>
                     <div class="col-6">
-                        <?php echo "<p>Dono: ".$aux['nome_usuario']."</p>"; ?>
+                        <?php echo "<p>Dono: ".$aux['user_name']."</p>"; ?>
                     </div>
                 </div>
                 <!-- End of the first field -->
@@ -74,15 +74,15 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                 <!-- Start of the second field -->
                 <div class="row mt-4">
                     <div class="col-6">
-                        <?php echo "<p>Espécie: ".$aux['especie_animal']."</p>"; ?>
+                        <?php echo "<p>Espécie: ".$aux['animal_species']."</p>"; ?>
                     </div>
                     <div class="col-6">
-                        <?php echo "<p>Raça: ".$aux['raca_animal']."</p>"; ?>
+                        <?php echo "<p>Raça: ".$aux['animal_breed']."</p>"; ?>
                     </div>
                 </div>
 
                 <div class="row justify-content-center">
-                    <?php echo "<div class=\"col-8 border-rounded\">".$aux['descricao_relatorio']."</div>"; ?>    
+                    <?php echo "<div class=\"col-8 border-rounded\">".$aux['report_description']."</div>"; ?>    
                 </div>
 
                 <!-- Form starts here -->

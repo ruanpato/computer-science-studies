@@ -29,8 +29,8 @@ FOLDER = "software-engineering/veterinary-clinic/"
 EMPLOYEE = {"input-email": "teste", "input-password": "local-only", "btn-log-in": ""}
 CLIENT = {"input-email": "cliente", "input-password": "local-only", "btn-log-in": ""}
 USERS = (
-    "SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario"
-    " FROM Usuario ORDER BY cpf_usuario"
+    "SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone"
+    " FROM user ORDER BY user_cpf"
 )
 
 

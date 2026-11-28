@@ -6,12 +6,12 @@ require_once 'dbconnect.php';
 
 if (isset($_SESSION)){
     // Open consultations
-    $select_sql = "SELECT COUNT(*) as open_consultations FROM Agendamento WHERE status_agendamento=\"Em Aberto\" AND fk_cpf_funcionario=".$_SESSION['user'].";";
+    $select_sql = "SELECT COUNT(*) as open_consultations FROM appointment WHERE appointment_status=\"Em Aberto\" AND fk_employee_cpf=".$_SESSION['user'].";";
     if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
         $open_consultations = $aux['open_consultations'];
     }
     // Closed consultations
-    $select_sql = "SELECT COUNT(*) as total FROM Agendamento WHERE status_agendamento!=\"Em Aberto\"  AND fk_cpf_funcionario=".$_SESSION['user'].";";
+    $select_sql = "SELECT COUNT(*) as total FROM appointment WHERE appointment_status!=\"Em Aberto\"  AND fk_employee_cpf=".$_SESSION['user'].";";
     if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
         $closed_consultations = $aux['total'];
     }
@@ -100,17 +100,17 @@ if (isset($_POST['btn-report'])) {
             <tbody>
                 <!-- print lines of appointment -->
                 <?php
-                    $select_sql = ("SELECT Agendamento.id_agendamento, Agendamento.data_agendamento, Agendamento.status_agendamento, Usuario.nome_usuario, Animal.nome_animal, Animal.especie_animal FROM Agendamento INNER JOIN Animal ON Agendamento.fk_id_animal=Animal.id_animal INNER JOIN Usuario ON Agendamento.fk_cpf_usuario=Usuario.cpf_usuario WHERE Agendamento.fk_cpf_funcionario=".$_SESSION['user']." ORDER BY Agendamento.data_agendamento DESC");
+                    $select_sql = ("SELECT appointment.appointment_id, appointment.appointment_date, appointment.appointment_status, user.user_name, animal.animal_name, animal.animal_species FROM appointment INNER JOIN animal ON appointment.fk_animal_id=animal.animal_id INNER JOIN user ON appointment.fk_user_cpf=user.user_cpf WHERE appointment.fk_employee_cpf=".$_SESSION['user']." ORDER BY appointment.appointment_date DESC");
                     $rows = $conn->query($select_sql);
                     
                     while( $appointment = $rows->fetch_array() ){
                         echo "<tr>";
-                        echo "<td><button type=\"submit\" method=\"post\" style=\"vertical-align:middle\" name=\"btn-report\" class=\"btn btn-light btn-block btn-lg\"><span>".$appointment['id_agendamento']."</span></button></td>";
-                        echo "<td>".$appointment['data_agendamento']."</td>";
-                        echo "<td>".$appointment['status_agendamento']."</td>";
-                        echo "<td>".$appointment['nome_usuario']."</td>";
-                        echo "<td>".$appointment['nome_animal']."</td>";
-                        echo "<td>".$appointment['especie_animal']."</td>";
+                        echo "<td><button type=\"submit\" method=\"post\" style=\"vertical-align:middle\" name=\"btn-report\" class=\"btn btn-light btn-block btn-lg\"><span>".$appointment['appointment_id']."</span></button></td>";
+                        echo "<td>".$appointment['appointment_date']."</td>";
+                        echo "<td>".$appointment['appointment_status']."</td>";
+                        echo "<td>".$appointment['user_name']."</td>";
+                        echo "<td>".$appointment['animal_name']."</td>";
+                        echo "<td>".$appointment['animal_species']."</td>";
                         echo "</tr>";
                     }
                 ?>

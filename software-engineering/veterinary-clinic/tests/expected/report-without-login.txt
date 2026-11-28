@@ -7,7 +7,7 @@ text: /var/www/html/software-engineering/veterinary-clinic/report.php
 text: on line
 text: 6
 text: Fatal error
-text: : Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /var/www/html/software-engineering/veterinary-clinic/report.php:7 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/report.php(7): mysqli_query(Object(mysqli), 'SELECT Relatori...') #1 {main} thrown in
+text: : Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /var/www/html/software-engineering/veterinary-clinic/report.php:7 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/report.php(7): mysqli_query(Object(mysqli), 'SELECT report.f...') #1 {main} thrown in
 text: /var/www/html/software-engineering/veterinary-clinic/report.php
 text: on line
 text: 7

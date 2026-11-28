@@ -19,33 +19,33 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `engenharia`
+-- Database: `veterinary_clinic`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Agendamento`
+-- Table structure for table `appointment`
 --
 
-CREATE TABLE `Agendamento` (
-  `id_agendamento` int(11) NOT NULL,
-  `data_agendamento` datetime NOT NULL COMMENT 'Data e hora de agendamento',
-  `duracao_agendamento` int(11) NOT NULL COMMENT 'Duração em minutos do agendamento',
-  `tipo_agendamento` varchar(50) NOT NULL,
-  `status_agendamento` varchar(50) DEFAULT NULL,
-  `valor_agendamento` double DEFAULT NULL,
-  `fk_id_animal` int(11) NOT NULL,
-  `fk_cpf_usuario` varchar(11) NOT NULL,
-  `fk_cpf_funcionario` varchar(11) NOT NULL,
-  `descricao_atendimento` varchar(500) NOT NULL
+CREATE TABLE `appointment` (
+  `appointment_id` int(11) NOT NULL,
+  `appointment_date` datetime NOT NULL COMMENT 'Date and time of the appointment',
+  `appointment_duration` int(11) NOT NULL COMMENT 'Duration of the appointment in minutes',
+  `appointment_type` varchar(50) NOT NULL,
+  `appointment_status` varchar(50) DEFAULT NULL,
+  `appointment_value` double DEFAULT NULL,
+  `fk_animal_id` int(11) NOT NULL,
+  `fk_user_cpf` varchar(11) NOT NULL,
+  `fk_employee_cpf` varchar(11) NOT NULL,
+  `consultation_description` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
--- Dumping data for table `Agendamento`
+-- Dumping data for table `appointment`
 --
 
-INSERT INTO `Agendamento` (`id_agendamento`, `data_agendamento`, `duracao_agendamento`, `tipo_agendamento`, `status_agendamento`, `valor_agendamento`, `fk_id_animal`, `fk_cpf_usuario`, `fk_cpf_funcionario`, `descricao_atendimento`) VALUES
+INSERT INTO `appointment` (`appointment_id`, `appointment_date`, `appointment_duration`, `appointment_type`, `appointment_status`, `appointment_value`, `fk_animal_id`, `fk_user_cpf`, `fk_employee_cpf`, `consultation_description`) VALUES
 (4, '2019-06-27 11:00:00', 60, 'Consulta', 'Em Aberto', 0, 1, '123', '1', 'ads'),
 (5, '2019-06-26 00:00:00', 60, 'Consulta', 'Em débito', NULL, 1, '123', '1', 'teste'),
 (6, '2019-06-30 00:00:00', 60, 'Consulta', 'Em Aberto', NULL, 1, '123', '1', '');
@@ -53,99 +53,99 @@ INSERT INTO `Agendamento` (`id_agendamento`, `data_agendamento`, `duracao_agenda
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Animal`
+-- Table structure for table `animal`
 --
 
-CREATE TABLE `Animal` (
-  `id_animal` int(11) NOT NULL,
-  `nome_animal` varchar(150) NOT NULL,
-  `especie_animal` varchar(150) NOT NULL,
-  `raca_animal` varchar(150) NOT NULL,
-  `imagem_animal` varchar(200) DEFAULT NULL COMMENT 'Caminho da imagem',
-  `fk_cpf_dono` varchar(11) NOT NULL
+CREATE TABLE `animal` (
+  `animal_id` int(11) NOT NULL,
+  `animal_name` varchar(150) NOT NULL,
+  `animal_species` varchar(150) NOT NULL,
+  `animal_breed` varchar(150) NOT NULL,
+  `animal_image` varchar(200) DEFAULT NULL COMMENT 'Path of the image',
+  `fk_owner_cpf` varchar(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
--- Dumping data for table `Animal`
+-- Dumping data for table `animal`
 --
 
-INSERT INTO `Animal` (`id_animal`, `nome_animal`, `especie_animal`, `raca_animal`, `imagem_animal`, `fk_cpf_dono`) VALUES
+INSERT INTO `animal` (`animal_id`, `animal_name`, `animal_species`, `animal_breed`, `animal_image`, `fk_owner_cpf`) VALUES
 (1, 'animal0', 'especie0', 'raca0', NULL, '123');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Endereco`
+-- Table structure for table `address`
 --
 
-CREATE TABLE `Endereco` (
-  `cep_endereco` varchar(11) NOT NULL,
-  `rua_endereco` varchar(150) NOT NULL,
-  `numero_endereco` int(11) NOT NULL,
-  `complemento_endereco` varchar(45) NOT NULL,
-  `informacoes_extras_endereco` varchar(150) NOT NULL,
-  `fk_cpf_usuario` varchar(11) NOT NULL,
-  `fk_agendamento_id` int(11) NOT NULL
+CREATE TABLE `address` (
+  `address_postal_code` varchar(11) NOT NULL,
+  `address_street` varchar(150) NOT NULL,
+  `address_number` int(11) NOT NULL,
+  `address_complement` varchar(45) NOT NULL,
+  `address_extra_information` varchar(150) NOT NULL,
+  `fk_user_cpf` varchar(11) NOT NULL,
+  `fk_appointment_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Funcionario`
+-- Table structure for table `employee`
 --
 
-CREATE TABLE `Funcionario` (
-  `crmv_funcionario` varchar(50) NOT NULL COMMENT 'crmv se for veterinário',
-  `descricao_funcionario` varchar(50) NOT NULL COMMENT 'Descrição da função do funcionário',
-  `fk_cpf_funcionario` varchar(11) NOT NULL
+CREATE TABLE `employee` (
+  `employee_crmv` varchar(50) NOT NULL COMMENT 'CRMV, for a veterinarian',
+  `employee_description` varchar(50) NOT NULL COMMENT 'Description of the role of the employee',
+  `fk_employee_cpf` varchar(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
--- Dumping data for table `Funcionario`
+-- Dumping data for table `employee`
 --
 
-INSERT INTO `Funcionario` (`crmv_funcionario`, `descricao_funcionario`, `fk_cpf_funcionario`) VALUES
+INSERT INTO `employee` (`employee_crmv`, `employee_description`, `fk_employee_cpf`) VALUES
 ('99492492', 'a', '1');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Relatorio`
+-- Table structure for table `report`
 --
 
-CREATE TABLE `Relatorio` (
-  `fk_id_agendamento` int(11) NOT NULL,
-  `descricao_relatorio` varchar(800) NOT NULL
+CREATE TABLE `report` (
+  `fk_appointment_id` int(11) NOT NULL,
+  `report_description` varchar(800) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
--- Dumping data for table `Relatorio`
+-- Dumping data for table `report`
 --
 
-INSERT INTO `Relatorio` (`fk_id_agendamento`, `descricao_relatorio`) VALUES
+INSERT INTO `report` (`fk_appointment_id`, `report_description`) VALUES
 (4, 'Somente um teste de uma descricao sobre um possivel relatorio');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Usuario`
+-- Table structure for table `user`
 --
 
-CREATE TABLE `Usuario` (
-  `cpf_usuario` varchar(11) NOT NULL,
-  `data_nascimento_usuario` date NOT NULL,
-  `email_usuario` varchar(150) NOT NULL,
-  `nome_usuario` varchar(150) NOT NULL COMMENT 'Nome completo',
-  `senha_usuario` varchar(256) NOT NULL COMMENT 'sha256',
-  `tipo_usuario` varchar(45) NOT NULL,
-  `telefone_usuario` varchar(45) NOT NULL
+CREATE TABLE `user` (
+  `user_cpf` varchar(11) NOT NULL,
+  `user_birth_date` date NOT NULL,
+  `user_email` varchar(150) NOT NULL,
+  `user_name` varchar(150) NOT NULL COMMENT 'Full name',
+  `user_password` varchar(256) NOT NULL COMMENT 'sha256',
+  `user_type` varchar(45) NOT NULL,
+  `user_phone` varchar(45) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
--- Dumping data for table `Usuario`
+-- Dumping data for table `user`
 --
 
-INSERT INTO `Usuario` (`cpf_usuario`, `data_nascimento_usuario`, `email_usuario`, `nome_usuario`, `senha_usuario`, `tipo_usuario`, `telefone_usuario`) VALUES
+INSERT INTO `user` (`user_cpf`, `user_birth_date`, `user_email`, `user_name`, `user_password`, `user_type`, `user_phone`) VALUES
 ('1', '1998-03-30', 'teste', 'Veterinario', 'REDACTED_SHA256', 'Cliente;Veterinario', '1'),
 ('123', '2000-06-12', 'cliente', 'cliente0', 'REDACTED_SHA256', 'Cliente', '1');
 
@@ -154,98 +154,98 @@ INSERT INTO `Usuario` (`cpf_usuario`, `data_nascimento_usuario`, `email_usuario`
 --
 
 --
--- Indexes for table `Agendamento`
+-- Indexes for table `appointment`
 --
-ALTER TABLE `Agendamento`
-  ADD PRIMARY KEY (`id_agendamento`),
-  ADD KEY `fk_id_animal_agendamento` (`fk_id_animal`),
-  ADD KEY `fk_cpf_usuario_agendamento` (`fk_cpf_usuario`),
-  ADD KEY `fk_cpf_funcionario_agendamento` (`fk_cpf_funcionario`);
+ALTER TABLE `appointment`
+  ADD PRIMARY KEY (`appointment_id`),
+  ADD KEY `fk_animal_id_appointment` (`fk_animal_id`),
+  ADD KEY `fk_user_cpf_appointment` (`fk_user_cpf`),
+  ADD KEY `fk_employee_cpf_appointment` (`fk_employee_cpf`);
 
 --
--- Indexes for table `Animal`
+-- Indexes for table `animal`
 --
-ALTER TABLE `Animal`
-  ADD PRIMARY KEY (`id_animal`),
-  ADD KEY `fk_cpf_dono_animal` (`fk_cpf_dono`);
+ALTER TABLE `animal`
+  ADD PRIMARY KEY (`animal_id`),
+  ADD KEY `fk_owner_cpf_animal` (`fk_owner_cpf`);
 
 --
--- Indexes for table `Endereco`
+-- Indexes for table `address`
 --
-ALTER TABLE `Endereco`
-  ADD PRIMARY KEY (`fk_cpf_usuario`),
-  ADD KEY `fk_agendamento_id` (`fk_agendamento_id`);
+ALTER TABLE `address`
+  ADD PRIMARY KEY (`fk_user_cpf`),
+  ADD KEY `fk_appointment_id` (`fk_appointment_id`);
 
 --
--- Indexes for table `Funcionario`
+-- Indexes for table `employee`
 --
-ALTER TABLE `Funcionario`
-  ADD PRIMARY KEY (`fk_cpf_funcionario`);
+ALTER TABLE `employee`
+  ADD PRIMARY KEY (`fk_employee_cpf`);
 
 --
--- Indexes for table `Relatorio`
+-- Indexes for table `report`
 --
-ALTER TABLE `Relatorio`
-  ADD KEY `fk_id_agendamento_relatorio` (`fk_id_agendamento`);
+ALTER TABLE `report`
+  ADD KEY `fk_appointment_id_report` (`fk_appointment_id`);
 
 --
--- Indexes for table `Usuario`
+-- Indexes for table `user`
 --
-ALTER TABLE `Usuario`
-  ADD PRIMARY KEY (`cpf_usuario`);
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`user_cpf`);
 
 --
 -- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT for table `Agendamento`
+-- AUTO_INCREMENT for table `appointment`
 --
-ALTER TABLE `Agendamento`
-  MODIFY `id_agendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+ALTER TABLE `appointment`
+  MODIFY `appointment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `Animal`
+-- AUTO_INCREMENT for table `animal`
 --
-ALTER TABLE `Animal`
-  MODIFY `id_animal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+ALTER TABLE `animal`
+  MODIFY `animal_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
 --
 
 --
--- Constraints for table `Agendamento`
+-- Constraints for table `appointment`
 --
-ALTER TABLE `Agendamento`
-  ADD CONSTRAINT `fk_cpf_funcionario_agendamento` FOREIGN KEY (`fk_cpf_funcionario`) REFERENCES `Funcionario` (`fk_cpf_funcionario`),
-  ADD CONSTRAINT `fk_cpf_usuario_agendamento` FOREIGN KEY (`fk_cpf_usuario`) REFERENCES `Usuario` (`cpf_usuario`),
-  ADD CONSTRAINT `fk_id_animal_agendamento` FOREIGN KEY (`fk_id_animal`) REFERENCES `Animal` (`id_animal`);
+ALTER TABLE `appointment`
+  ADD CONSTRAINT `fk_employee_cpf_appointment` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `employee` (`fk_employee_cpf`),
+  ADD CONSTRAINT `fk_user_cpf_appointment` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`),
+  ADD CONSTRAINT `fk_animal_id_appointment` FOREIGN KEY (`fk_animal_id`) REFERENCES `animal` (`animal_id`);
 
 --
--- Constraints for table `Animal`
+-- Constraints for table `animal`
 --
-ALTER TABLE `Animal`
-  ADD CONSTRAINT `fk_cpf_dono_animal` FOREIGN KEY (`fk_cpf_dono`) REFERENCES `Usuario` (`cpf_usuario`);
+ALTER TABLE `animal`
+  ADD CONSTRAINT `fk_owner_cpf_animal` FOREIGN KEY (`fk_owner_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
--- Constraints for table `Endereco`
+-- Constraints for table `address`
 --
-ALTER TABLE `Endereco`
-  ADD CONSTRAINT `fk_agendamento_id` FOREIGN KEY (`fk_agendamento_id`) REFERENCES `Agendamento` (`id_agendamento`),
-  ADD CONSTRAINT `fk_cpf_usuario` FOREIGN KEY (`fk_cpf_usuario`) REFERENCES `Usuario` (`cpf_usuario`);
+ALTER TABLE `address`
+  ADD CONSTRAINT `fk_appointment_id` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`),
+  ADD CONSTRAINT `fk_user_cpf` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
--- Constraints for table `Funcionario`
+-- Constraints for table `employee`
 --
-ALTER TABLE `Funcionario`
-  ADD CONSTRAINT `fk_cpf_usuario_funcionario` FOREIGN KEY (`fk_cpf_funcionario`) REFERENCES `Usuario` (`cpf_usuario`);
+ALTER TABLE `employee`
+  ADD CONSTRAINT `fk_user_cpf_employee` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
--- Constraints for table `Relatorio`
+-- Constraints for table `report`
 --
-ALTER TABLE `Relatorio`
-  ADD CONSTRAINT `fk_id_agendamento_relatorio` FOREIGN KEY (`fk_id_agendamento`) REFERENCES `Agendamento` (`id_agendamento`);
+ALTER TABLE `report`
+  ADD CONSTRAINT `fk_appointment_id_report` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

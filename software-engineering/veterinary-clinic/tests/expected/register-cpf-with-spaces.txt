@@ -2,10 +2,10 @@
 == POST register.php input-name=Doutora Pulga input-cpf=111 444 777 35 input-phone=49999990000 input-birth-date=2001-02-03 input-email=pulga input-password=coceira input-password-confirmation=coceira btn-register=
 status: 200
 text: Fatal error
-text: : Uncaught mysqli_sql_exception: Data too long for column 'cpf_usuario' at row 1 in /var/www/html/software-engineering/veterinary-clinic/register.php:92 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/register.php(92): mysqli_stmt->execute() #1 {main} thrown in
+text: : Uncaught mysqli_sql_exception: Data too long for column 'user_cpf' at row 1 in /var/www/html/software-engineering/veterinary-clinic/register.php:92 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/register.php(92): mysqli_stmt->execute() #1 {main} thrown in
 text: /var/www/html/software-engineering/veterinary-clinic/register.php
 text: on line
 text: 92
-== SQL SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario FROM Usuario ORDER BY cpf_usuario
+== SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone FROM user ORDER BY user_cpf
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1
 row: 123	2000-06-12	cliente	cliente0	Cliente	1

@@ -12,13 +12,13 @@ if (isset($_GET['logout'])) {
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
 } else if (isset($_SESSION['user']) != "") {
-    $stmt = $conn->prepare("SELECT tipo_usuario FROM `Usuario` WHERE cpf_usuario=?");
+    $stmt = $conn->prepare("SELECT user_type FROM `user` WHERE user_cpf=?");
     $stmt->bind_param("s", $_SESSION['user']);
     $stmt->execute();
     $query = $stmt->get_result()->fetch_assoc();
     $stmt->close();
     if(isset($query)){
-        if($query['tipo_usuario']=="Cliente"){
+        if($query['user_type']=="Cliente"){
             header("Location: schedule.php");         # client page
         }else{
             header("Location: appointments.php");   # employees page

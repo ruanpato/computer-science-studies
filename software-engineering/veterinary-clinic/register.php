@@ -62,7 +62,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
 
     if(validateCpf($cpf)){ // If the CPF is valid
         // Checks whether the CPF was already registered
-        $stmt = $conn->prepare("SELECT cpf_usuario FROM Usuario WHERE cpf_usuario=?");
+        $stmt = $conn->prepare("SELECT user_cpf FROM user WHERE user_cpf=?");
         $stmt->bind_param("s", $cpf); // Parameter
         $stmt->execute();
         $result = $stmt->get_result();
@@ -76,7 +76,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
         $cpf_error = 2;
     }
     // Checks whether the e-mail was already registered
-    $stmt = $conn->prepare("SELECT email_usuario FROM Usuario WHERE email_usuario=?");
+    $stmt = $conn->prepare("SELECT user_email FROM user WHERE user_email=?");
     $stmt->bind_param("s", $email); // Parameter
     $stmt->execute();
     $result = $stmt->get_result();
@@ -87,7 +87,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     $count_errors += $result->num_rows;
 
     if ($count_errors == 0) { // if email is
-        $stmts = $conn->prepare("INSERT INTO Usuario(cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, senha_usuario, tipo_usuario, telefone_usuario) VALUES(?, ?, ?, ?, ?, ?, ?)");
+        $stmts = $conn->prepare("INSERT INTO user(user_cpf, user_birth_date, user_email, user_name, user_password, user_type, user_phone) VALUES(?, ?, ?, ?, ?, ?, ?)");
         $stmts->bind_param("sssssss", $cpf, $birth_date, $email, $name, $password, $user_type, $mobile);
         $res = $stmts->execute();//get result
         $stmts->close();

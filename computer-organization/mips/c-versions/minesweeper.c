@@ -38,21 +38,21 @@ int main(){
 void compute_bomb_counts(int *field, int num_rows){                                                                        // Computes the value of every cell that is not a bomb from the bombs next to it
     for(int i = 0; i < (num_rows*num_rows); i++){
         if(*(field+i) !=9){                                                                                             // Checks that the cell is not a bomb
-            if(i-num_rows > 0 && *(field+(i-num_rows)) == 9)                                                        // Checks for a bomb above
+            if(i-num_rows >= 0 && *(field+(i-num_rows)) == 9)                                                        // Checks for a bomb above
                 *(field+i)+=1;
             if(i+num_rows < num_rows*num_rows && *(field+(i+num_rows)) == 9)                                    // checks for a bomb below
                 *(field+i)+=1;
-            if((i+1)%num_rows!=0 && i-1 >= 0 && *(field+(i-1)) == 9)                                                  // Checks for a bomb to the left
+            if(i%num_rows!=0 && i-1 >= 0 && *(field+(i-1)) == 9)                                                  // Checks for a bomb to the left
                 *(field+i)+=1; 
-            if((i+1)%num_rows!=num_rows && i+1 < num_rows*num_rows && *(field+(i+1)) == 9)                      // Checks for a bomb to the right
+            if((i+1)%num_rows!=0 && i+1 < num_rows*num_rows && *(field+(i+1)) == 9)                      // Checks for a bomb to the right
                 *(field+i)+=1;
-            if((i+1)%num_rows!=num_rows && i-num_rows >= 0 && *(field+(i-num_rows)+1) == 9)                     // Upper right diagonal
+            if((i+1)%num_rows!=0 && i-num_rows >= 0 && *(field+(i-num_rows)+1) == 9)                     // Upper right diagonal
                 *(field+i)+=1;
-            if((i+1)%num_rows!=0 && i-num_rows >= 0 && *(field+(i-num_rows)-1) == 9)                              // Upper left diagonal
+            if(i%num_rows!=0 && i-num_rows >= 0 && *(field+(i-num_rows)-1) == 9)                              // Upper left diagonal
                 *(field+i)+=1;
-            if((i+1)%num_rows!=num_rows && i+num_rows < num_rows*num_rows && *(field+(i+num_rows)+1) == 9)  // Lower right diagonal
+            if((i+1)%num_rows!=0 && i+num_rows < num_rows*num_rows && *(field+(i+num_rows)+1) == 9)  // Lower right diagonal
                 *(field+i)+=1;
-            if((i+1)%num_rows!=0 && i+num_rows < num_rows*num_rows && *(field+(i+num_rows)-1) == 9)           // Lower left diagonal
+            if(i%num_rows!=0 && i+num_rows < num_rows*num_rows && *(field+(i+num_rows)-1) == 9)           // Lower left diagonal
                 *(field+i)+=1;
         }
     }

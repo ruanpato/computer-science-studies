@@ -61,6 +61,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     $password_hash = hash('sha256', $password);
 
     if(validateCpf($cpf)){ // If the CPF is valid
+        $cpf = preg_replace('/[^0-9]/', '', $cpf); // Keeps only the digits, as validateCpf reads them
         // Checks whether the CPF was already registered
         $stmt = $conn->prepare("SELECT user_cpf FROM user WHERE user_cpf=?");
         $stmt->bind_param("s", $cpf); // Parameter

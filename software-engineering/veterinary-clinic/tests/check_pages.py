@@ -101,7 +101,7 @@ CASES = [
     ),
     (
         "register-cpf-with-spaces",
-        "A client registers with a valid CPF written in groups, with spaces.",
+        "A client registers with a valid CPF written in groups, with spaces, which is stored as its digits.",
         [("POST", "register.php", registration("Doutora Pulga", "111 444 777 35", "pulga", "coceira", "coceira")), ("SQL", USERS)],
     ),
     ("logout-without-login", "The logout page opened without logging in.", [("GET", "logout.php")]),

@@ -1,3 +1,6 @@
+library ieee;
+use ieee.numeric_bit_unsigned.all;
+
 entity lookahead_adder_tb is
 	end entity lookahead_adder_tb;
 
@@ -56,5 +59,22 @@ begin
 		 '0' after 110 ns;
 
 	adder : lookahead_adder PORT MAP (x, y, carry_in, sum, group_generate, group_propagate);
+
+	check : process
+		variable total : natural;
+	begin
+		wait on x, y, carry_in;
+		wait for 1 ns;
+		total := to_integer(x) + to_integer(y) + bit'pos(carry_in);
+		assert to_integer(sum) = total mod 16
+			report to_string(x) & " + " & to_string(y) & " + " & to_string(carry_in) & " gave " & to_string(sum)
+			severity error;
+		assert (group_generate = '1') = (to_integer(x) + to_integer(y) >= 16)
+			report "group_generate is " & to_string(group_generate) & " for " & to_string(x) & " + " & to_string(y)
+			severity error;
+		assert (group_propagate = '1') = ((x xor y) = "1111")
+			report "group_propagate is " & to_string(group_propagate) & " for " & to_string(x) & " + " & to_string(y)
+			severity error;
+	end process;
 
 end architecture stimulus;

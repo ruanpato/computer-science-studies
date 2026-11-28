@@ -1,3 +1,6 @@
+library ieee;
+use ieee.numeric_bit_unsigned.all;
+
 entity adder_8_bits_tb is
 end entity adder_8_bits_tb;
 
@@ -41,5 +44,14 @@ begin
 		   '1' after 77 ns;
 
 	adder : adder_8_bits port map (x, y, carry_in, sum, carry_out);
+
+	check : process
+	begin
+		wait on x, y, carry_in;
+		wait for 1 ns;
+		assert to_integer(carry_out & sum) = to_integer(x) + to_integer(y) + bit'pos(carry_in)
+			report to_string(x) & " + " & to_string(y) & " + " & to_string(carry_in) & " gave "
+				& to_string(carry_out) & " " & to_string(sum) severity error;
+	end process;
 
 end architecture stimulus;

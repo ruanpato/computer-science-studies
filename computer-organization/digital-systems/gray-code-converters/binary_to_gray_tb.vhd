@@ -30,4 +30,12 @@ architecture stimulus of binary_to_gray_tb is
 		"1110" after 140 ns,
 		"1111" after 150 ns;
 	converter: binary_to_gray port map(binary, gray);
+	check : process
+	begin
+		wait on binary;
+		wait for 1 ns;
+		assert gray = (binary xor ('0' & binary(3 downto 1)))
+			report "binary " & to_string(binary) & " gave gray " & to_string(gray) severity error;
+	end process;
+
 end architecture;

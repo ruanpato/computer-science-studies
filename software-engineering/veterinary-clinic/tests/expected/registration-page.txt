@@ -1,8 +1,41 @@
 # The registration page asks for the data of a new client.
 == GET registro.php
 status: 200
-text: Parse error
-text: : syntax error, unexpected token "{" in
-text: /var/www/html/software-engineering/veterinary-clinic/registro.php
-text: on line
-text: 23
+reference: style.css
+reference: cat_logo.png
+title: Registrar-se
+reference: index.php
+reference: cat_logo.png
+reference: login.php
+text: Entrar
+reference: registro.php
+text: Registrar-se
+form: post registro.php
+reference: index.php
+reference: cat_logo_100.png
+text: Registrar-se
+text: Nome Completo
+field: input input-nome type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>182</b><br />
+text: CPF
+field: input input-cpf type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>200</b><br />
+text: Celular
+field: input input-telefone type=number value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>205</b><br />
+text: Data de nascimento
+field: input input-data type=date value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>210</b><br />
+text: Email
+field: input input-email type=text value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>228</b><br />
+text: Senha
+field: input input-senha type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>233</b><br />
+text: Confirmar senha
+field: input input-confirma_senha type=password value=<br /> <b>Deprecated</b>: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/software-engineering/veterinary-clinic/registro.php</b> on line <b>238</b><br />
+field: button btn-cadastrar type=submit
+text: Confirmar cadastro
+text: Já possui uma conta ?
+reference: login.php
+text: Entrar
+loads: style.css 200
+loads: cat_logo.png 404
+loads: index.php 200
+loads: login.php 200
+loads: registro.php 200
+loads: cat_logo_100.png 404

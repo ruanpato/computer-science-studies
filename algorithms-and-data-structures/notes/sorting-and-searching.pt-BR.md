@@ -276,3 +276,12 @@ $\Theta(1)$. `search()` usa a mesma função e percorre uma lista.
    em `algorithms-and-data-structures/data-structures`.
 4. Em que balde de `hash_table.c` fica o -8, e em qual fica o -9? Insira-os pelo menu e liste a tabela para
    conferir.
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. O insertion sort, por que ele está correto e quanto custa, e tabelas hash com encadeamento.
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Divisão e conquista, da qual a busca binária é o caso mais simples.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Ordenação, pesquisa e hashing, com código em C.
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tabelas organizadas para a pesquisa.
+
+O ISBN de cada livro está nas [referências da área](../../docs/references/algorithms-and-data-structures.md).

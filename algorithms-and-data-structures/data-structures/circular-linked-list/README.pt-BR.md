@@ -115,3 +115,8 @@ com a saída gravada e o roda no Valgrind; o [README da área](../README.pt-BR.m
 
 - Uma passada de trocas depois de cada inserção não ordena a lista: ela imprime `37 559 13 5591 2 1123 1`.
 - A remoção não remove a cabeça de uma lista com mais de um nó, e o `main` não usa a cabeça que ela devolve.
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Veja as [referências de algoritmos e estruturas de dados](../../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Veja as [referências de algoritmos e estruturas de dados](../../../docs/references/algorithms-and-data-structures.md).

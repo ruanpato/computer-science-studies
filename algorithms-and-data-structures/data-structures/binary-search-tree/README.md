@@ -120,3 +120,9 @@ the recorded output and runs it under Valgrind; the [README of the area](../READ
 ## Credits
 
 - The starter code came with the assignment.
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).

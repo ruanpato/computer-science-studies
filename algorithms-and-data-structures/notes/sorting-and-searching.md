@@ -275,3 +275,12 @@ of the chain would take $\Theta(1)$. `search()` uses the same function and walks
    in `algorithms-and-data-structures/data-structures`.
 4. Which bucket of `hash_table.c` gets -8, and which gets -9? Insert them with the menu and list the table to
    check.
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Insertion sort, why it is correct and what it costs, and hash tables with chaining.
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Divide and conquer, of which binary search is the simplest case.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Sorting, searching and hashing, with code in C.
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tables organised for searching.
+
+The ISBN of each book is in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

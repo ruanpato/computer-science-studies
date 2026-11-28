@@ -294,3 +294,10 @@ espalhados, então percorrer um vetor é mais rápido que percorrer uma lista do
 4. Troque a ordem das duas atribuições no fim de `insert()` em `sorted_integers.c`, compile com
    `make build/singly-linked-list/sorted_integers` e rode com `tests/singly-linked-list/sorted_integers/insert-and-remove.in`.
    O que acontece, e por quê?
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Vetores, pilhas e listas encadeadas, com as suas operações e custos.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Listas e pilhas, com código em C.
+
+O ISBN de cada livro está nas [referências da área](../../docs/references/algorithms-and-data-structures.md).

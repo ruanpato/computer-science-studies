@@ -299,3 +299,10 @@ elemento seja a aresta mais leve. `kruskal()` ordena a `edge_list` e a percorre 
    README dele, e compare as arestas que você mantém com as que o programa imprime.
 4. Um grafo tem 1000 vértices e 1500 arestas. Quantas células ocupa cada matriz, e quantas entradas as
    listas de adjacência guardam?
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Busca em largura e em profundidade, e árvores geradoras mínimas.
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Busca em grafos e árvores geradoras mínimas, num texto mais curto.
+
+O ISBN de cada livro está nas [referências da área](../../docs/references/algorithms-and-data-structures.md).

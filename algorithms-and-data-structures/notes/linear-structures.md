@@ -294,3 +294,10 @@ scattered nodes, so a walk over an array is faster than one over a list of the s
 4. Change the order of the two assignments at the end of `insert()` in `sorted_integers.c`, build it with
    `make build/singly-linked-list/sorted_integers` and run it on `tests/singly-linked-list/sorted_integers/insert-and-remove.in`.
    What happens, and why?
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Arrays, stacks and linked lists, with their operations and costs.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Lists and stacks, with code in C.
+
+The ISBN of each book is in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

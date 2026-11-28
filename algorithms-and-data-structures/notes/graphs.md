@@ -296,3 +296,10 @@ element is the lightest edge. `kruskal()` sorts `edge_list` and goes over all of
    README, and compare the edges you keep with the ones the program prints.
 4. A graph has 1000 vertices and 1500 edges. How many cells does each matrix take, and how many entries do
    the adjacency lists hold?
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Breadth-first and depth-first search, and minimum spanning trees.
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Graph search and minimum spanning trees, in a shorter text.
+
+The ISBN of each book is in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

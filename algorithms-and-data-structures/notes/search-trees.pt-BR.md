@@ -240,3 +240,11 @@ simples ou dupla.
 4. Qual é o menor número de nós de uma árvore AVL de altura 3, e como é uma árvore assim?
 5. Crie uma árvore de 1 a 15 com a opção 1 de `avl_tree.c`: `make build/avl-tree/avl_tree && build/avl-tree/avl_tree < tests/avl-tree/avl_tree/create-fifteen-ascending.in`,
    em `algorithms-and-data-structures/data-structures`. Que chave fica na raiz, e por quê?
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Árvores binárias de busca, rotações e árvores de busca balanceadas.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Árvores de pesquisa, com código em C.
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tabelas organizadas para a pesquisa.
+
+O ISBN de cada livro está nas [referências da área](../../docs/references/algorithms-and-data-structures.md).

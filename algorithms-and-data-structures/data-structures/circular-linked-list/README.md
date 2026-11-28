@@ -115,3 +115,8 @@ the recorded output and runs it under Valgrind; the [README of the area](../READ
 - One pass of swaps after each insertion does not sort the list: it prints `37 559 13 5591 2 1123 1`.
 - The removal cannot remove the head of a list with more than one node, and `main` does not use the head it
   returns.
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).

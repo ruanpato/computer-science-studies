@@ -110,3 +110,10 @@ sh run-tests.sh --record    # in this folder, after make: write the .expected fi
 - `avl-tree/avl_tree.c`: The starter code came with the assignment.
 - `binary-search-tree/binary_search_tree.c`: The starter code came with the assignment.
 - The domino game lists its own credits in [its README](domino-game/README.md).
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. See [algorithms and data structures references](../../docs/references/algorithms-and-data-structures.md).
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. See [algorithms and data structures references](../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. See [algorithms and data structures references](../../docs/references/algorithms-and-data-structures.md).
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. See [algorithms and data structures references](../../docs/references/algorithms-and-data-structures.md).

@@ -237,3 +237,11 @@ double rotation.
 4. What is the smallest number of nodes in an AVL tree of height 3, and how does such a tree look?
 5. Create a tree from 1 to 15 with option 1 of `avl_tree.c`: `make build/avl-tree/avl_tree && build/avl-tree/avl_tree < tests/avl-tree/avl_tree/create-fifteen-ascending.in`,
    in `algorithms-and-data-structures/data-structures`. Which key is at the root, and why?
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Binary search trees, rotations and balanced search trees.
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Search trees, with code in C.
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tables organised for searching.
+
+The ISBN of each book is in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

@@ -128,3 +128,8 @@ output and runs it under Valgrind; the [README of the area](../README.md#tests) 
 - `product_stack.c` keeps the newline that `fgets` reads at the end of each name.
 - The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
   results that make no sense.
+
+## References
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. See [algorithms and data structures references](../../../docs/references/algorithms-and-data-structures.md).

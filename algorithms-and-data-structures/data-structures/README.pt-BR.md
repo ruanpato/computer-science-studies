@@ -113,3 +113,10 @@ sh run-tests.sh --record    # nesta pasta, depois do make: grava os .expected a 
 - `avl-tree/avl_tree.c`: o código inicial veio com o trabalho.
 - `binary-search-tree/binary_search_tree.c`: o código inicial veio com o trabalho.
 - O dominó lista os créditos dele [no README dele](domino-game/README.pt-BR.md).
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Veja as [referências de algoritmos e estruturas de dados](../../docs/references/algorithms-and-data-structures.md).
+- DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Veja as [referências de algoritmos e estruturas de dados](../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Veja as [referências de algoritmos e estruturas de dados](../../docs/references/algorithms-and-data-structures.md).
+- SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Veja as [referências de algoritmos e estruturas de dados](../../docs/references/algorithms-and-data-structures.md).

@@ -121,3 +121,8 @@ com a saída gravada e o roda no Valgrind; o [README da área](../README.pt-BR.m
   códigos repetidos.
 - Os programas leem com `scanf` e não conferem o que ele devolve, então uma entrada que não é número dá
   resultados sem sentido.
+
+## Referências
+
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Veja as [referências de algoritmos e estruturas de dados](../../../docs/references/algorithms-and-data-structures.md).
+- ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Veja as [referências de algoritmos e estruturas de dados](../../../docs/references/algorithms-and-data-structures.md).

@@ -8,46 +8,43 @@ carries ahead (carry lookahead) instead of rippling them from bit to bit.
 | | |
 |---|---|
 | Area | Computer organization |
-| Language and tools | VHDL (VHDL-93, `bit` and `std_logic`), GHDL |
+| Language and tools | VHDL-2008 (`bit` and `std_logic`), GHDL |
 | Runs in | `vhdl` |
 
 ## Contents
+
+Each file holds one entity and is named after it.
 
 ### gray-code-converters
 
 | Entity | Ports | What it does |
 |---|---|---|
-| `BinToGray` | in `BIN(3:0)`; out `GRAY(3:0)` | converts a 4-bit binary number to Gray code: each Gray bit is the XOR of two neighbouring binary bits |
-| `GrayToBin` | in `GRAY(3:0)`; out `BIN(3:0)` | converts back: each binary bit is the XOR of the Gray bits from the top down to it |
-| `TBBinToGray`, `TBGrayToBin` | none | testbenches that step through the 16 inputs, one every 10 ns |
-
-`TBGrayToBim.vhd` is an empty file.
+| `binary_to_gray` | in `binary(3:0)`; out `gray(3:0)` | converts a 4-bit binary number to Gray code: each Gray bit is the XOR of two neighbouring binary bits |
+| `gray_to_binary` | in `gray(3:0)`; out `binary(3:0)` | converts back: each binary bit is the XOR of the Gray bits from the top down to it |
+| `binary_to_gray_tb`, `gray_to_binary_tb` | none | testbenches that step through the 16 inputs, one every 10 ns, and check each output |
 
 ### eight-bit-adder
 
 | Entity | Ports | What it does |
 |---|---|---|
-| `GAP8` | in `x(3:0)`, `y(3:0)`; out `T(3:0)`, `U(3:0)` | the generate (`x and y`) and propagate (`x xor y`) signals of each bit |
-| `UCL8` | in `x(3:0)`, `y(3:0)`, `Ci`; out `z(3:1)`, `Ct` | the carry lookahead unit: every carry of a 4-bit block computed directly from generate, propagate and the carry in |
-| `SUM4Bits` | in `x(3:0)`, `y(3:0)`, `Ci`; out `R(3:0)`, `Ct` | a 4-bit adder built on `UCL8` |
-| `SUM8Bits` | in `x(7:0)`, `y(7:0)`, `Ci`; out `R(7:0)`, `Ct` | an 8-bit adder: two 4-bit blocks, the carry of the first going into the second |
-| `TSUM8Bits` | none | a testbench with ten pairs of operands, one every 11 ns, and a carry in from 77 ns |
+| `generate_propagate_8` | in `x(3:0)`, `y(3:0)`; out `gen(3:0)`, `prop(3:0)` | the generate (`x and y`) and propagate (`x xor y`) signals of each bit |
+| `lookahead_unit_8` | in `x(3:0)`, `y(3:0)`, `carry_in`; out `carry(3:1)`, `carry_out` | the carry lookahead unit: every carry of a 4-bit block computed directly from generate, propagate and the carry in |
+| `adder_4_bits` | in `x(3:0)`, `y(3:0)`, `carry_in`; out `sum(3:0)`, `carry_out` | a 4-bit adder built on `lookahead_unit_8` |
+| `adder_8_bits` | in `x(7:0)`, `y(7:0)`, `carry_in`; out `sum(7:0)`, `carry_out` | an 8-bit adder: two 4-bit blocks, the carry of the first going into the second |
+| `adder_8_bits_tb` | none | a testbench with ten pairs of operands, one every 11 ns, and a carry in from 77 ns, which checks each sum |
 
 ### four-bit-adder
 
 | Entity | Ports | What it does |
 |---|---|---|
-| `Cgp` | in `X(3:0)`, `Y(3:0)`; out `M(3:0)`, `N(3:0)` | the generate (`M`) and propagate (`N`) signals of each bit |
-| `UL` | in `X(3:0)`, `Y(3:0)`, `C`; out `S(3:0)`, `Gen`, `Prop` | a 4-bit carry lookahead adder that also gives the generate and propagate of the whole block, for chaining blocks |
-| `TSoma` | none | a testbench with twelve pairs of operands |
-
-The four-bit adder does not elaborate as it was written (see Limitations).
+| `generate_propagate` | in `x(3:0)`, `y(3:0)`; out `gen(3:0)`, `prop(3:0)` | the generate and propagate signals of each bit |
+| `lookahead_adder` | in `x(3:0)`, `y(3:0)`, `carry_in`; out `sum(3:0)`, `group_generate`, `group_propagate` | a 4-bit carry lookahead adder that also gives the generate and propagate of the whole block, for chaining blocks |
+| `lookahead_adder_tb` | none | a testbench with twelve pairs of operands, which checks the sum and the two block outputs |
 
 ## How to run
 
-The folder is one work: `test.sh` analyses and elaborates each design, runs the testbenches, and compares
-each waveform with a table in `expected/`. The table lists, at each instant a signal changes, the values of
-the signals of the testbench, and was checked against the sums and the Gray code computed by hand.
+The folder is one work: `test.sh` analyses each design as VHDL-2008 with every warning as an error,
+elaborates it, runs the testbenches, and compares each waveform with a table in `expected/`.
 
 In a container, from the root of the repository:
 
@@ -59,8 +56,8 @@ The waveforms are written to `build/` as VCD and GHW files, which GTKWave opens.
 folder:
 
 ```sh
-ghdl -a eight-bit-adder/*.vhd
-ghdl --elab-run TSUM8Bits --stop-time=120ns --vcd=adder.vcd
+ghdl -a --std=08 eight-bit-adder/*.vhd
+ghdl --elab-run --std=08 adder_8_bits_tb --stop-time=120ns --assert-level=error --vcd=adder.vcd
 vcd-table adder.vcd        # in the vhdl image; or: gtkwave adder.vcd
 ```
 
@@ -74,11 +71,22 @@ Natively, with GHDL installed:
 
 The commands were checked inside the container, and not natively on any system.
 
+## Tests
+
+- **Self-checking testbenches.** Each testbench has a `check` process that waits for its inputs to change
+  and asserts the outputs 1 ns later: the Gray code of each binary input and back; `carry_out & sum` of
+  the eight-bit adder against the integer sum of `x`, `y` and `carry_in`; and the sum of
+  `lookahead_adder` modulo 16, its `group_generate` (the block makes a carry by itself) and its
+  `group_propagate` (`x xor y` is all ones). `test.sh` stops a simulation at the first failed assertion,
+  and prints its message, such as `1111 + 1111 + 0 gave 1010`.
+- **Waveform tables.** `expected/` holds, for each testbench, the values of its signals at each instant one
+  of them changes, as `vcd-table` prints them; a difference is printed as a diff.
+
 ## Limitations
 
-- `four-bit-adder` does not elaborate: `UL` declares the component `Cgp` with outputs `G` and `P`, but the
-  entity names them `M` and `N`; and the testbench `TSoma` declares `UL` with ports `Z`, `Cre` and `BT`
-  that the entity does not have. `test.sh` checks that both still fail.
-- `TBGrayToBim.vhd` is empty.
-- The testbenches drive inputs and do not check outputs; the comparison with `expected/` is done by
-  `test.sh`.
+- `generate_propagate_8` and `lookahead_unit_8` work on 4-bit blocks; the 8 in their names is the eight-bit
+  adder they belong to.
+- `lookahead_adder` has no carry out: it gives `group_generate` and `group_propagate` for a second-level
+  unit, which the folder does not have.
+- An input that does not change, such as the last pair of `adder_8_bits_tb`, which repeats the one before,
+  is not checked again.

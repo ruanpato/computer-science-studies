@@ -1,0 +1,5 @@
+customers who sat or left: 10
+every customer who sat was served
+the count of those who left matches
+Average customers' waiting time: 
+exit 0

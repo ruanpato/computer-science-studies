@@ -1,0 +1,7 @@
+Thread ID<thread> got mutex1.
+Thread ID<thread> got mutex1.
+Thread ID<thread> got mutex2.
+Thread ID<thread> got mutex2.
+Thread ID<thread> returned
+Thread ID<thread> returned
+exit 1

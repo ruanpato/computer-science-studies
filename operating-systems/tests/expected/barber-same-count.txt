@@ -1,0 +1,2 @@
+Number of customers must be greater than the number of chairs
+exit 0

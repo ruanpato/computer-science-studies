@@ -1,0 +1,13 @@
+
+Please type the amount of philosophers:
+Please type the amount of philosophers:
+Type a valid value: [2, 101].
+[EATING]   @ {0} IS EATING
+[EATING]   @ {1} IS EATING
+[FINISHED] # {0} HAS FINISHED EATING
+[FINISHED] # {1} HAS FINISHED EATING
+[INFO]     ! PHILOSOPHERS ALREADY EAT: 2
+[THINKING] - {0} IS THINKING
+[THINKING] - {1} IS THINKING
+at most 1 ate at the same time
+exit 0

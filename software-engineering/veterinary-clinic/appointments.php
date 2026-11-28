@@ -4,7 +4,7 @@ ob_start();
 session_start();
 require_once 'dbconnect.php';
 
-if (isset($_SESSION)){
+if (isset($_SESSION['user'])){
     // Open consultations
     $select_sql = "SELECT COUNT(*) as open_consultations FROM appointment WHERE appointment_status=\"Em Aberto\" AND fk_employee_cpf=".$_SESSION['user'].";";
     if($aux = mysqli_query($conn, $select_sql)->fetch_array()){

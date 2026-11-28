@@ -32,14 +32,4 @@ loads: cat_logo_100.png 404
 == GET logout.php?logout
 status: 302 -> login.php
 == GET appointments.php
-status: 200
-text: Warning
-text: : Undefined array key "user" in
-text: /var/www/html/software-engineering/veterinary-clinic/appointments.php
-text: on line
-text: 9
-text: Fatal error
-text: : Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /var/www/html/software-engineering/veterinary-clinic/appointments.php:10 Stack trace: #0 /var/www/html/software-engineering/veterinary-clinic/appointments.php(10): mysqli_query(Object(mysqli), 'SELECT COUNT(*)...') #1 {main} thrown in
-text: /var/www/html/software-engineering/veterinary-clinic/appointments.php
-text: on line
-text: 10
+status: 302 -> login.php

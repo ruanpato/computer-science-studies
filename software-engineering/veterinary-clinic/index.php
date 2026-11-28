@@ -1,7 +1,7 @@
 <?php
-    if (!isset($_SESSION)) {//Check whether the session is not open already.
-        session_unset();
-    }
+if (!isset($_SESSION)) {//Check whether the session is not open already.
+    session_unset();
+}
 ?>
 <!DOCTYPE html>
 <html lang="br">

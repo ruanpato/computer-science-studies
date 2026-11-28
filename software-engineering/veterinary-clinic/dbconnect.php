@@ -10,8 +10,6 @@ $db_pass = getenv("DB_PASSWORD") ?: "";  # db_pass = password
 $conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
 
 // Check connection
-if($conn->connect_error){
+if ($conn->connect_error) {
     die("Problema na conexão\nContate o admnistrador\n->".$conn->conn_error);
 }
-
-?>

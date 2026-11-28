@@ -12,8 +12,8 @@ $select_sql = "SELECT report.fk_appointment_id, report.report_description, anima
 $stmt = $conn->prepare($select_sql);
 $stmt->bind_param("i", $_SESSION['register_selected']);
 $stmt->execute();
-if($aux = $stmt->get_result()->fetch_array()){
-    
+if ($aux = $stmt->get_result()->fetch_array()) {
+
 }
 ?>
 <!DOCTYPE html>

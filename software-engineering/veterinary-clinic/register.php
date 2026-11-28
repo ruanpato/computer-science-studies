@@ -1,16 +1,22 @@
 <?php
 ob_start();
 session_start();
-$name="";$cpf="";$mobile="";$birth_date="";$email="";$password="";
+$name = "";
+$cpf = "";
+$mobile = "";
+$birth_date = "";
+$email = "";
+$password = "";
 
-function validateCpf($cpf) {
- 
+function validateCpf($cpf)
+{
+
     // Keeps only the digits
-    $cpf = preg_replace( '/[^0-9]/is', '', $cpf );
-     
+    $cpf = preg_replace('/[^0-9]/is', '', $cpf);
+
     // Checks that all the digits were given
     if (strlen($cpf) != 11) {
-        
+
         return false;
     }
     // Checks for a sequence of one repeated digit, e.g. 11111111111
@@ -46,13 +52,13 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     $password_confirmation = trim($_POST['input-password-confirmation']);
     #$user_type = default (client)
     $user_type = 'Cliente';
-    $cpf_error=0;
-    $email_error=0;
+    $cpf_error = 0;
+    $email_error = 0;
     // Checks that the passwords are equal
-    if($password != $password_confirmation){
+    if ($password != $password_confirmation) {
         $password_error = 1;
         $count_errors = 1;
-    }else{
+    } else {
         $password_error = 0;
         $count_errors = 0;
     }
@@ -60,7 +66,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     // hash the password with the default algorithm of password_hash
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-    if(validateCpf($cpf)){ // If the CPF is valid
+    if (validateCpf($cpf)) { // If the CPF is valid
         $cpf = preg_replace('/[^0-9]/', '', $cpf); // Keeps only the digits, as validateCpf reads them
         // Checks whether the CPF was already registered
         $stmt = $conn->prepare("SELECT user_cpf FROM user WHERE user_cpf=?");
@@ -68,11 +74,11 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
         $stmt->execute();
         $result = $stmt->get_result();
         $stmt->close();
-        if($result->num_rows){
+        if ($result->num_rows) {
             $cpf_error = 1; // CPF already registered
         }
         $count_errors += $result->num_rows;
-    }else{
+    } else {
         $count_errors += 1;
         $cpf_error = 2;
     }
@@ -82,9 +88,9 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
     $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
-    if($result->num_rows){
+    if ($result->num_rows) {
         $email_error  = 1; // e-mail already registered
-    }   
+    }
     $count_errors += $result->num_rows;
 
     if ($count_errors == 0) { // if email is
@@ -93,8 +99,8 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
         $res = $stmts->execute();//get result
         $stmts->close();
 
-        $user_cpf = $res ? $cpf : NULL; // the key of the new user is its CPF
-        if ($user_cpf !== NULL) {
+        $user_cpf = $res ? $cpf : null; // the key of the new user is its CPF
+        if ($user_cpf !== null) {
             $_SESSION['user'] = $user_cpf; // set session and redirect to index page
             if (isset($_SESSION['user'])) {
                 print_r($_SESSION);
@@ -107,26 +113,26 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
             $errMSG = "Ocorreu algum erro, tente novamente";
         }
 
-    }else{
+    } else {
         // Password errors
-        if($password_error == 1){
+        if ($password_error == 1) {
             $password_error_msg = "As senhas não são iguais.";
-        }else{
-            $password_error_msg = NULL;
+        } else {
+            $password_error_msg = null;
         }
         // CPF errors
-        if($cpf_error == 1){ // CPF already registered
+        if ($cpf_error == 1) { // CPF already registered
             $cpf_error_msg = "O CPF já foi cadastrado.";
-        }else if($cpf_error == 2){ // invalid CPF
+        } elseif ($cpf_error == 2) { // invalid CPF
             $cpf_error_msg = "CPF inválido.";
-        }else{ // No error
-            $cpf_error_msg = NULL;
+        } else { // No error
+            $cpf_error_msg = null;
         }
         // E-mail errors
-        if($email_error == 1){
+        if ($email_error == 1) {
             $email_error_msg = "Email já cadastrado.";
-        }else{
-            $email_error_msg = NULL;
+        } else {
+            $email_error_msg = null;
         }
     }
 
@@ -194,7 +200,7 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
                                 </div>
                                 <?php
                             }
-                        ?>
+?>
                         <!--CPF-->
                         <div class="form-group">
                             <label for="input-cpf">CPF</label>
@@ -212,17 +218,17 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
                         </div>
                         <!-- E-mail error -->
                         <?php
-                            if (isset($email_error_msg)) {
+    if (isset($email_error_msg)) {
 
-                                ?>
+        ?>
                                 <div class="form-group">
                                     <div class="alert alert-danger">
                                         <span class="glyphicon glyphicon-info-sign"></span> <?php echo $email_error_msg; ?>
                                     </div>
                                 </div>
                                 <?php
-                            }
-                        ?>
+    }
+?>
                         <!--Email-->
                         <div class="form-group">
                             <label for="input-email">Email</label>
@@ -230,17 +236,17 @@ if (isset($_POST['btn-register'])) {   // If the button was pressed
                         </div>
                         <!-- Password error -->
                         <?php
-                            if (isset($password_error_msg)) {
+    if (isset($password_error_msg)) {
 
-                                ?>
+        ?>
                                 <div class="form-group">
                                     <div class="alert alert-danger">
                                         <span class="glyphicon glyphicon-info-sign"></span> <?php echo $password_error_msg; ?>
                                     </div>
                                 </div>
                                 <?php
-                            }
-                        ?>
+    }
+?>
                         <!--Password-->
                         <div class="form-group">
                             <label for="input-password">Senha</label>

@@ -5,7 +5,7 @@ require_once 'dbconnect.php';
 
 // if session is set direct to login
 /*if (isset($_SESSION['user'])){
-    session_unset();    
+    session_unset();
 }*/
 
 if (isset($_POST['btn-log-in'])) {
@@ -24,15 +24,17 @@ if (isset($_POST['btn-log-in'])) {
 
     $count = $res->num_rows;
     if ($count == 1 && password_verify($upass, $row['user_password'])) {
-        if($row['user_type']!="Cliente"){
+        if ($row['user_type'] != "Cliente") {
             $_SESSION['user'] = $row['user_cpf'];
             header("Location: appointments.php");
-        }else{
+        } else {
 
         }
     } elseif ($count == 1) {
         $login_error_msg = "Senha errada";
-    } else $login_error_msg = "Email não encontrado";
+    } else {
+        $login_error_msg = "Email não encontrado";
+    }
 }
 
 ?>
@@ -93,7 +95,7 @@ if (isset($_POST['btn-log-in'])) {
                                 </div>
                                 <?php
                             }
-                        ?>
+?>
                         <!--Email-->
                         <div class="form-group">
                             <label for="input-email">Email</label>

@@ -29,16 +29,16 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `appointment` (
-  `appointment_id` int(11) NOT NULL,
-  `appointment_date` datetime NOT NULL COMMENT 'Date and time of the appointment',
-  `appointment_duration` int(11) NOT NULL COMMENT 'Duration of the appointment in minutes',
-  `appointment_type` varchar(50) NOT NULL,
-  `appointment_status` varchar(50) DEFAULT NULL,
-  `appointment_value` double DEFAULT NULL,
-  `fk_animal_id` int(11) NOT NULL,
-  `fk_user_cpf` varchar(11) NOT NULL,
-  `fk_employee_cpf` varchar(11) NOT NULL,
-  `consultation_description` varchar(500) NOT NULL
+    `appointment_id` INT(11) NOT NULL,
+    `appointment_date` DATETIME NOT NULL COMMENT 'Date and time of the appointment',
+    `appointment_duration` INT(11) NOT NULL COMMENT 'Duration of the appointment in minutes',
+    `appointment_type` VARCHAR(50) NOT NULL,
+    `appointment_status` VARCHAR(50) DEFAULT NULL,
+    `appointment_value` DOUBLE DEFAULT NULL,
+    `fk_animal_id` INT(11) NOT NULL,
+    `fk_user_cpf` VARCHAR(11) NOT NULL,
+    `fk_employee_cpf` VARCHAR(11) NOT NULL,
+    `consultation_description` VARCHAR(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -57,12 +57,12 @@ INSERT INTO `appointment` (`appointment_id`, `appointment_date`, `appointment_du
 --
 
 CREATE TABLE `animal` (
-  `animal_id` int(11) NOT NULL,
-  `animal_name` varchar(150) NOT NULL,
-  `animal_species` varchar(150) NOT NULL,
-  `animal_breed` varchar(150) NOT NULL,
-  `animal_image` varchar(200) DEFAULT NULL COMMENT 'Path of the image',
-  `fk_owner_cpf` varchar(11) NOT NULL
+    `animal_id` INT(11) NOT NULL,
+    `animal_name` VARCHAR(150) NOT NULL,
+    `animal_species` VARCHAR(150) NOT NULL,
+    `animal_breed` VARCHAR(150) NOT NULL,
+    `animal_image` VARCHAR(200) DEFAULT NULL COMMENT 'Path of the image',
+    `fk_owner_cpf` VARCHAR(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -79,13 +79,13 @@ INSERT INTO `animal` (`animal_id`, `animal_name`, `animal_species`, `animal_bree
 --
 
 CREATE TABLE `address` (
-  `address_postal_code` varchar(11) NOT NULL,
-  `address_street` varchar(150) NOT NULL,
-  `address_number` int(11) NOT NULL,
-  `address_complement` varchar(45) NOT NULL,
-  `address_extra_information` varchar(150) NOT NULL,
-  `fk_user_cpf` varchar(11) NOT NULL,
-  `fk_appointment_id` int(11) NOT NULL
+    `address_postal_code` VARCHAR(11) NOT NULL,
+    `address_street` VARCHAR(150) NOT NULL,
+    `address_number` INT(11) NOT NULL,
+    `address_complement` VARCHAR(45) NOT NULL,
+    `address_extra_information` VARCHAR(150) NOT NULL,
+    `fk_user_cpf` VARCHAR(11) NOT NULL,
+    `fk_appointment_id` INT(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -95,9 +95,9 @@ CREATE TABLE `address` (
 --
 
 CREATE TABLE `employee` (
-  `employee_crmv` varchar(50) NOT NULL COMMENT 'CRMV, for a veterinarian',
-  `employee_description` varchar(50) NOT NULL COMMENT 'Description of the role of the employee',
-  `fk_employee_cpf` varchar(11) NOT NULL
+    `employee_crmv` VARCHAR(50) NOT NULL COMMENT 'CRMV, for a veterinarian',
+    `employee_description` VARCHAR(50) NOT NULL COMMENT 'Description of the role of the employee',
+    `fk_employee_cpf` VARCHAR(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -114,8 +114,8 @@ INSERT INTO `employee` (`employee_crmv`, `employee_description`, `fk_employee_cp
 --
 
 CREATE TABLE `report` (
-  `fk_appointment_id` int(11) NOT NULL,
-  `report_description` varchar(800) NOT NULL
+    `fk_appointment_id` INT(11) NOT NULL,
+    `report_description` VARCHAR(800) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -132,13 +132,13 @@ INSERT INTO `report` (`fk_appointment_id`, `report_description`) VALUES
 --
 
 CREATE TABLE `user` (
-  `user_cpf` varchar(11) NOT NULL,
-  `user_birth_date` date NOT NULL,
-  `user_email` varchar(150) NOT NULL,
-  `user_name` varchar(150) NOT NULL COMMENT 'Full name',
-  `user_password` varchar(256) NOT NULL COMMENT 'password_hash',
-  `user_type` varchar(45) NOT NULL,
-  `user_phone` varchar(45) NOT NULL
+    `user_cpf` VARCHAR(11) NOT NULL,
+    `user_birth_date` DATE NOT NULL,
+    `user_email` VARCHAR(150) NOT NULL,
+    `user_name` VARCHAR(150) NOT NULL COMMENT 'Full name',
+    `user_password` VARCHAR(256) NOT NULL COMMENT 'password_hash',
+    `user_type` VARCHAR(45) NOT NULL,
+    `user_phone` VARCHAR(45) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -157,42 +157,42 @@ INSERT INTO `user` (`user_cpf`, `user_birth_date`, `user_email`, `user_name`, `u
 -- Indexes for table `appointment`
 --
 ALTER TABLE `appointment`
-  ADD PRIMARY KEY (`appointment_id`),
-  ADD KEY `fk_animal_id_appointment` (`fk_animal_id`),
-  ADD KEY `fk_user_cpf_appointment` (`fk_user_cpf`),
-  ADD KEY `fk_employee_cpf_appointment` (`fk_employee_cpf`);
+    ADD PRIMARY KEY (`appointment_id`),
+    ADD KEY `fk_animal_id_appointment` (`fk_animal_id`),
+    ADD KEY `fk_user_cpf_appointment` (`fk_user_cpf`),
+    ADD KEY `fk_employee_cpf_appointment` (`fk_employee_cpf`);
 
 --
 -- Indexes for table `animal`
 --
 ALTER TABLE `animal`
-  ADD PRIMARY KEY (`animal_id`),
-  ADD KEY `fk_owner_cpf_animal` (`fk_owner_cpf`);
+    ADD PRIMARY KEY (`animal_id`),
+    ADD KEY `fk_owner_cpf_animal` (`fk_owner_cpf`);
 
 --
 -- Indexes for table `address`
 --
 ALTER TABLE `address`
-  ADD PRIMARY KEY (`fk_user_cpf`),
-  ADD KEY `fk_appointment_id` (`fk_appointment_id`);
+    ADD PRIMARY KEY (`fk_user_cpf`),
+    ADD KEY `fk_appointment_id` (`fk_appointment_id`);
 
 --
 -- Indexes for table `employee`
 --
 ALTER TABLE `employee`
-  ADD PRIMARY KEY (`fk_employee_cpf`);
+    ADD PRIMARY KEY (`fk_employee_cpf`);
 
 --
 -- Indexes for table `report`
 --
 ALTER TABLE `report`
-  ADD KEY `fk_appointment_id_report` (`fk_appointment_id`);
+    ADD KEY `fk_appointment_id_report` (`fk_appointment_id`);
 
 --
 -- Indexes for table `user`
 --
 ALTER TABLE `user`
-  ADD PRIMARY KEY (`user_cpf`);
+    ADD PRIMARY KEY (`user_cpf`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -202,13 +202,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `appointment`
 --
 ALTER TABLE `appointment`
-  MODIFY `appointment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+    MODIFY `appointment_id` INT(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `animal`
 --
 ALTER TABLE `animal`
-  MODIFY `animal_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+    MODIFY `animal_id` INT(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
@@ -218,34 +218,34 @@ ALTER TABLE `animal`
 -- Constraints for table `appointment`
 --
 ALTER TABLE `appointment`
-  ADD CONSTRAINT `fk_employee_cpf_appointment` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `employee` (`fk_employee_cpf`),
-  ADD CONSTRAINT `fk_user_cpf_appointment` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`),
-  ADD CONSTRAINT `fk_animal_id_appointment` FOREIGN KEY (`fk_animal_id`) REFERENCES `animal` (`animal_id`);
+    ADD CONSTRAINT `fk_employee_cpf_appointment` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `employee` (`fk_employee_cpf`),
+    ADD CONSTRAINT `fk_user_cpf_appointment` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`),
+    ADD CONSTRAINT `fk_animal_id_appointment` FOREIGN KEY (`fk_animal_id`) REFERENCES `animal` (`animal_id`);
 
 --
 -- Constraints for table `animal`
 --
 ALTER TABLE `animal`
-  ADD CONSTRAINT `fk_owner_cpf_animal` FOREIGN KEY (`fk_owner_cpf`) REFERENCES `user` (`user_cpf`);
+    ADD CONSTRAINT `fk_owner_cpf_animal` FOREIGN KEY (`fk_owner_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
 -- Constraints for table `address`
 --
 ALTER TABLE `address`
-  ADD CONSTRAINT `fk_appointment_id` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`),
-  ADD CONSTRAINT `fk_user_cpf` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`);
+    ADD CONSTRAINT `fk_appointment_id` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`),
+    ADD CONSTRAINT `fk_user_cpf` FOREIGN KEY (`fk_user_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
 -- Constraints for table `employee`
 --
 ALTER TABLE `employee`
-  ADD CONSTRAINT `fk_user_cpf_employee` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `user` (`user_cpf`);
+    ADD CONSTRAINT `fk_user_cpf_employee` FOREIGN KEY (`fk_employee_cpf`) REFERENCES `user` (`user_cpf`);
 
 --
 -- Constraints for table `report`
 --
 ALTER TABLE `report`
-  ADD CONSTRAINT `fk_appointment_id_report` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`);
+    ADD CONSTRAINT `fk_appointment_id_report` FOREIGN KEY (`fk_appointment_id`) REFERENCES `appointment` (`appointment_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

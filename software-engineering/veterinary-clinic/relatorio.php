@@ -63,10 +63,10 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                 <!-- Primeiro capo -->
                 <div class="row mt-4">
                     <div class="col-6">
-                        <?php echo "<p>Animal: ".aux['nome_animal']."</p>"; ?>
+                        <?php echo "<p>Animal: ".$aux['nome_animal']."</p>"; ?>
                     </div>
                     <div class="col-6">
-                        <?php echo "<p>Dono: ".aux['nome_usuario']."</p>"; ?>
+                        <?php echo "<p>Dono: ".$aux['nome_usuario']."</p>"; ?>
                     </div>
                 </div>
                 <!-- Fim primeiro campo -->
@@ -74,15 +74,15 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                 <!-- Inicio segundo campo -->
                 <div class="row mt-4">
                     <div class="col-6">
-                        <?php echo "<p>Espécie: ".aux['especie_animal']."</p>"; ?>
+                        <?php echo "<p>Espécie: ".$aux['especie_animal']."</p>"; ?>
                     </div>
                     <div class="col-6">
-                        <?php echo "<p>Raça: ".aux['raca_animal']."</p>"; ?>
+                        <?php echo "<p>Raça: ".$aux['raca_animal']."</p>"; ?>
                     </div>
                 </div>
 
                 <div class="row justify-content-center">
-                    <?php echo "<div class=\"col-8 border-rounded\">".aux['descricao_relatorio']."</div>"; ?>    
+                    <?php echo "<div class=\"col-8 border-rounded\">".$aux['descricao_relatorio']."</div>"; ?>    
                 </div>
 
                 <!-- Form começa aqui -->

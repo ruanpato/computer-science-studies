@@ -90,11 +90,20 @@ reference: perfil.php
 text: Perfil
 reference: index.php
 text: Sair
-text: Fatal error
-text: : Uncaught Error: Undefined constant "aux" in /var/www/html/software-engineering/veterinary-clinic/relatorio.php:66 Stack trace: #0 {main} thrown in
-text: /var/www/html/software-engineering/veterinary-clinic/relatorio.php
-text: on line
-text: 66
+text: Animal: animal0
+text: Dono: cliente0
+text: Espécie: especie0
+text: Raça: raca0
+text: Somente um teste de uma descricao sobre um possivel relatorio
+form: post teste.php
+text: Dinheiro
+field: input dinherio type=text placeholder=R$
+text: Status
+field: select option-concluido
+text: Concluido
+text: Descrição da Eleição
+field: textarea descricao placeholder=O pato é inutil
+text: Enviar
 loads: cat_logo.png 404
 loads: agendamentos.php 200
 loads: relatorios.php 404

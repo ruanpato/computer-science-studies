@@ -25,10 +25,12 @@ check() { # name, description, command...
     fi
 }
 
-check build "both programs build with gcc -Wall -Wextra" sh -c '
-    gcc -Wall -Wextra -o build/largest-and-smallest largest_and_smallest.c &&
-    gcc -Wall -Wextra -o build/minesweeper minesweeper.c &&
-    gcc -Wall -Wextra -shared -fPIC -o build/fixed_time.so tests/fixed_time.c'
+check build "both programs build with gcc -Wall -Wextra -Wpedantic" sh -c '
+    gcc -Wall -Wextra -Wpedantic -o build/largest-and-smallest largest_and_smallest.c &&
+    gcc -Wall -Wextra -Wpedantic -o build/minesweeper minesweeper.c &&
+    gcc -Wall -Wextra -Wpedantic -shared -fPIC -o build/fixed_time.so tests/fixed_time.c'
+check format "the C files follow the .clang-format of the repository" \
+    clang-format --dry-run --Werror largest_and_smallest.c minesweeper.c tests/fixed_time.c
 check largest-and-smallest "the largest value and the index of the smallest of six values" \
     sh -c 'build/largest-and-smallest < tests/input/largest-and-smallest.in'
 check minesweeper-all-cells "a 5x5 game that opens the cells in order until a bomb" \

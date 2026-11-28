@@ -2,8 +2,8 @@
 # $s0 = n
 # $s1 = n*n
 # $s2 = Number of valid moves
-# $s3 = 
-# $s4 = 
+# $s3 =
+# $s4 =
 # $s5 = Bomb counter
 # $s6 = system_matrix
 # $s7 = user_matrix
@@ -37,7 +37,7 @@
     user_matrix:            .word '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?'              # Matrix the user sees
     system_matrix:          .word '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0'              # Matrix that drives the game logic
 .text
-jal		main				                        # jump to main and save position to $ra
+jal     main                                        # jump to main and save position to $ra
 
 # main: reads the field size, places and counts the bombs, then runs the game.
 #   in:  nothing (reads the option character from the keyboard)
@@ -46,14 +46,14 @@ jal		main				                        # jump to main and save position to $ra
 #   stack: does not save $ra; if game_menu returned it would fall through to exit (in practice the game ends in exit)
 main:
         # Select option #
-        la		$a0, msg_select_option                  # Load the address of the .asciiz array with the option selection message
-        li		$v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
+        la      $a0, msg_select_option                  # Load the address of the .asciiz array with the option selection message
+        li      $v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
         syscall                                         # Print the option selection message
         # Read option
-        li		$v0, 12                                 # $v0 = 12 Argument to read a character
+        li      $v0, 12                                 # $v0 = 12 Argument to read a character
         syscall
         add     $s0, $v0, $zero                         # Save the input in $s0
-        
+
         addi    $s2, $zero, 0                           # $s2 is the number of valid moves
         jal     option_to_n                             # Go to the 'function' and link the return to this line
 
@@ -61,22 +61,23 @@ main:
         add     $a1, $s0, $zero                         # $a1 = n
         jal     insere_bombas                           # Insert the bombs
         jal     calculate_bombs                         # Calculate bombs
-        
+
         jal     game_menu                               # Game menu
 
         #jal     print_user_matrix
         #jal     print_system_matrix
-        
-        #j       select_play_again                      # Check whether the user wants to play again    
-        #la		$a0, msg_test_end_main                  # Load the address of the .asciiz array with the option selection message
-        #li		$v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
+
+        #j       select_play_again                      # Check whether the user wants to play again
+        #la     $a0, msg_test_end_main                  # Load the address of the .asciiz array with the option selection message
+        #li     $v0, 4                                  # $v0 = 4 Argument to print an array (string) via syscall (MARS)
         #syscall                                        # Print the option selection message
 
 
 
-exit:   li      $v0, 10                             # $v0 = 10 Argument to end execution via syscall (MARS)
+exit:
+        li      $v0, 10                             # $v0 = 10 Argument to end execution via syscall (MARS)
         syscall                                     # End execution
- 
+
 # option_to_n: turns the option character into the size of the field.
 #   in:  $s0 = option character ('a', 'b' or 'c', in either case)
 #   out: $s0 = n, $s1 = n*n
@@ -85,17 +86,17 @@ exit:   li      $v0, 10                             # $v0 = 10 Argument to end e
 option_to_n:                                        # Take the option (a character) and convert it to N: a=5, b=7, c=9
     # Select option #
     li      $t0, 'a'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_a                      # if $s0 == $t0 then option_a
+    beq     $s0, $t0, option_a                      # if $s0 == $t0 then option_a
     li      $t0, 'A'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_a                      # if $s0 == $t0 then option_a
+    beq     $s0, $t0, option_a                      # if $s0 == $t0 then option_a
     li      $t0, 'b'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_b                      # if $s0 == $t0 then option_b
+    beq     $s0, $t0, option_b                      # if $s0 == $t0 then option_b
     li      $t0, 'B'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_b                      # if $s0 == $t0 then option_b
+    beq     $s0, $t0, option_b                      # if $s0 == $t0 then option_b
     li      $t0, 'c'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_c                      # if $s0 == $t0 then option_c
+    beq     $s0, $t0, option_c                      # if $s0 == $t0 then option_c
     li      $t0, 'C'                                # Load in $t0 to compare
-    beq		$s0, $t0, option_c                      # if $s0 == $t0 then option_c
+    beq     $s0, $t0, option_c                      # if $s0 == $t0 then option_c
 
     option_a:
         addi    $s0, $zero, 5                       # $s0 = 5
@@ -138,18 +139,18 @@ game_menu:
     sw          $t0, j_pos                                                  # j_pos = 0
     addi        $s3, $zero, 0                                               # $s3 = 0
     sub         $s4, $s1, $s5                                               # $s4 = n*n-$s5
-    li          $t9, '9'                                                    # 
-    la          $s6, user_matrix                                            # 
-    la          $s7, system_matrix                                          # 
-    
+    li          $t9, '9'                                                    #
+    la          $s6, user_matrix                                            #
+    la          $s7, system_matrix                                          #
+
     addi        $sp, $sp, 4                                                 # Increment the stack pointer
     sw          $ra, 0($sp)                                                 # Save the return address at the stack pointer
     jal         menu_loop                                                   # Call menu_loop and link back to this line
     lw          $ra, 0($sp)                                                 # Take the address saved at the stack pointer and put it in $ra
     addi        $sp, $sp, -4                                                # Decrement the stack pointer
-    
+
     jr          $ra                                                         # return to $ra
-    
+
     # menu_loop: one move per pass: shows the board, reads row and column, checks the move; loops with j.
     #   in:  $s0 = n, $s4 = safe cells, $t9 = '9', move_count in memory
     #   out: does not return; the game leaves through victory_end or bomb_ends_game (both jump to exit)
@@ -194,7 +195,7 @@ game_menu:
         addi        $sp, $sp, -4                                            # Decrement the stack pointer
 
         j       menu_loop                                                   # Back to the loop
-        
+
     # check_move: plays cell (i, j): a bomb ends the game, otherwise the cell is revealed and the move counted.
     #   in:  $t0 = i, $t1 = j (0-based), $s0 = n, $s3 = moves so far, $s4 = safe cells, $t9 = '9'
     #   out: i_pos = i, j_pos = j, $v0 = i, $v1 = j; on a valid move the user cell gets the system cell,
@@ -225,7 +226,7 @@ game_menu:
 
         lw      $v0, i_pos                                                  # $v0 = i
         lw      $v1, j_pos                                                  # $v0 = j
-        
+
         add     $a1, $zero, 0                                               # Zero invalid-position errors
 
         sge     $a0, $v0, $s0                                               # if (i >= n)
@@ -241,7 +242,7 @@ game_menu:
         bne     $a1, $zero, invalid_option                                  # If it tries to access an invalid position
 
         beq     $t3, $t4, invalid_option                                    # Position already played
-        
+
         addi    $s3, $s3, 1                                                 # Increment valid moves
         sw      $s3, move_count                                             # Save the incremented value
 
@@ -253,7 +254,7 @@ game_menu:
             sw      $t3, 0($t2)                                             # Put the bomb on the board
 
             addi    $s3, $zero, 0                                           # Set
-            
+
             addi    $sp, $sp, 4                                             # Increment sp
             sw      $ra, 0($sp)                                             # Put the value at sp
             jal     print_user_matrix
@@ -265,16 +266,16 @@ game_menu:
             jal     print_system_matrix
             lw      $ra, 0($sp)                                             # Get the value from sp
             addi    $sp, $sp, -4                                            # Decrement sp
-            
+
             la      $a0, msg_defeat                                         # Load msg
             li      $v0, 4                                                  # Call to print a string
             syscall
-            
+
             lw      $a0, move_count                                         # $a0 = move_count
             li      $v0, 1                                                  # Call to print an int
             syscall
 
-            li      $a0, '\n'                                               # 
+            li      $a0, '\n'                                               #
             li      $v0, 11                                                 # Call to print a character
             syscall
 
@@ -287,7 +288,7 @@ game_menu:
             j       menu_loop                                               # Back to the loop
 
         victory_end:
-            la      $a0, msg_victory                                        # 
+            la      $a0, msg_victory                                        #
             li      $v0, 4                                                  # String call
             syscall
             j       exit
@@ -333,7 +334,7 @@ print_user_matrix:
     addi    $sp, $sp, -4                                    # Decrement stack
 
     jr      $ra                                             # Return to the address in $ra
-    
+
     # print_user_matrix_rows: prints rows $t0 to n-1, each as "index |v|v|...|" plus a separator line; loops with j.
     #   in:  $t0 = first row (0 from print_user_matrix), $s0 = n, $s7 = matrix address
     #   out: $t0 = n
@@ -372,7 +373,7 @@ print_user_matrix:
         jal     print_user_matrix_separator                     # Call function
         lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
         addi    $sp, $sp, -4                                    # Decrement stack
-        
+
         addi    $t0, $t0, 1                                      # Increment i
 
         j       print_user_matrix_rows                           # Back to the loop
@@ -399,7 +400,7 @@ print_user_matrix:
         li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
         j       print_user_matrix_values                         # Back to the loop
-    
+
         end_print_user_matrix_values:
             jr      $ra                                          # Return to the calling address in $ra
 
@@ -433,7 +434,7 @@ print_user_matrix:
         li      $a0, 5                                      # Load 5 into $a0 to compare
         beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
         li      $a0, 7                                      # Load 7 into $a0 to compare
-        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function        
+        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function
         li      $a0, 9                                      # Load 9 into $a0 to compare
         beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
@@ -478,7 +479,7 @@ print_system_matrix:
     addi    $sp, $sp, -4                                    # Decrement stack
 
     jr      $ra                                             # Return to the address in $ra
-    
+
     # print_system_matrix_rows: prints rows $t0 to n-1, each as "index |v|v|...|" plus a separator line; loops with j.
     #   in:  $t0 = first row (0 from print_system_matrix), $s0 = n, $s7 = matrix address
     #   out: $t0 = n
@@ -517,7 +518,7 @@ print_system_matrix:
         jal     print_system_matrix_separator                   # Call function
         lw      $ra, 0($sp)                                     # Load the return address from the top of the stack into $ra
         addi    $sp, $sp, -4                                    # Decrement stack
-        
+
         addi    $t0, $t0, 1                                      # Increment i
 
         j       print_system_matrix_rows                         # Back to the loop
@@ -544,7 +545,7 @@ print_system_matrix:
         li      $v0, 11                                          # $v0 = 11 Argument to print a character via syscall (MARS)
         syscall
         j       print_system_matrix_values                       # Back to the loop
-    
+
         end_print_system_matrix_values:
             jr      $ra                                          # Return to the calling address in $ra
 
@@ -578,7 +579,7 @@ print_system_matrix:
         li      $a0, 5                                      # Load 5 into $a0 to compare
         beq     $a0, $s0, print_separator_size_5            # If the matrix size is 5, call the function
         li      $a0, 7                                      # Load 7 into $a0 to compare
-        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function        
+        beq     $a0, $s0, print_separator_size_7            # If the matrix size is 7, call the function
         li      $a0, 9                                      # Load 9 into $a0 to compare
         beq     $a0, $s0, print_separator_size_9            # If the matrix size is 9, call the function
 
@@ -624,8 +625,8 @@ print_separator_size_9:
 calculate_bombs:
     addi    $t0, $zero, 0                       # Start i
     addi    $t1, $zero, 0                       # Start j
-    addi    $t2, $zero, 0                       # 
-    addi    $t3, $zero, 0                       # 
+    addi    $t2, $zero, 0                       #
+    addi    $t3, $zero, 0                       #
     addi    $t4, $zero, 4                       # $t4 == 4
     addi    $s3, $zero, 0                       # $s3 is the address+offset
     addi    $s5, $zero, 0                       # Bomb counter
@@ -635,11 +636,11 @@ calculate_bombs:
     j       calculate_bombs_rows_loop           # Jump to the calculate-bombs rows loop
 
     calculate_bombs_rows_loop:
-        beq     $t0, $s0, end_calculation                               # if (i == n) break 
+        beq     $t0, $s0, end_calculation                               # if (i == n) break
         mult    $t0, $s0                                                # i*n
         mflo    $t3                                                     # $t3 = i*n
-        j		calculate_bombs_columns_loop                            # jump to calculate_bombs_columns_loop
-        
+        j       calculate_bombs_columns_loop                            # jump to calculate_bombs_columns_loop
+
         calculate_bombs_columns_loop:
             beq     $t1, $s0, increment_calculate_bombs_rows_loop       # if (j == n)
 
@@ -649,24 +650,24 @@ calculate_bombs:
             lw      $a0, 0($s3)                                         # Load the value into $a0
 
             beq     $t9, $a0, bomb_found                                # if(value == '9')
-            
+
             #### Checks ####
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_above                                         # 
+            jal     check_above                                         #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_below                                         # 
+            jal     check_below                                         #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_left                                          # 
+            jal     check_left                                          #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
@@ -684,19 +685,19 @@ calculate_bombs:
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_lower_right_diagonal                          # 
+            jal     check_lower_right_diagonal                          #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_upper_left_diagonal                           # 
+            jal     check_upper_left_diagonal                           #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
             addi    $sp, $sp, 4                                         # Increment Stack Pointer
             sw      $ra, 0($sp)                                         # Save $ra on top of $sp
-            jal     check_upper_right_diagonal                          # 
+            jal     check_upper_right_diagonal                          #
             lw      $ra, 0($sp)                                         # Load $ra from the top of $sp
             addi    $sp, $sp, -4                                        # Increment Stack Pointer
 
@@ -770,7 +771,7 @@ calculate_bombs:
             slt     $t7, $t6, $s0                   # j+1 < n ? 1 : 0
             bne     $t7, $zero, check_nine          # If j+1 < n
             jr      $ra                             # Return;
-    
+
     # check_upper_left_diagonal: checks the upper-left neighbour (i-1 >= 0, j-1 >= 0) through check_nine.
     #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
     #   out: through check_nine, $s6 goes up by one when that neighbour is '9'
@@ -787,7 +788,7 @@ calculate_bombs:
             slt     $t7, $t6, $zero             # j-1 < 0 ? 1 : 0
             beq     $t7, $zero, check_nine      # If j-1 >= 0
             jr      $ra                         # Return;
-    
+
     # check_lower_left_diagonal: checks the lower-left neighbour (i+1 < n, j-1 >= 0) through check_nine.
     #   in:  $t0 = i, $t1 = j, $s0 = n (plus what check_nine reads)
     #   out: through check_nine, $s6 goes up by one when that neighbour is '9'

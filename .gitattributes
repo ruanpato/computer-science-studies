@@ -2,7 +2,6 @@
 * text=auto eol=lf
 
 # Stored with CRLF line endings; kept byte for byte until their area is standardised.
-/computer-organization/mips/assembly-exercises/le_vetor.s -text
 /operating-systems/assignment-2/trabalho2.c -text
 /operating-systems/assignment-3/increment_with_mutex_semaphore.c -text
 /operating-systems/assignment-3/increment_with_mutex_variables.c -text

@@ -45,6 +45,9 @@ done
 check deadlock "both threads get both mutexes, one after the other, and main returns 1" sh -c '
     timeout 30 build/deadlock > build/deadlock.out; status=$?
     sed -E "s/ID[0-9]+/ID<thread>/" build/deadlock.out | sort; echo "exit $status"'
+check deadlock-helgrind "no thread unlocks a mutex it does not hold, under Helgrind with fair scheduling" sh -c '
+    valgrind --tool=helgrind --fair-sched=yes --log-file=build/deadlock.helgrind build/deadlock > /dev/null
+    echo "$(grep -c "unlocked a not-locked lock" build/deadlock.helgrind) unlocks of a mutex that was not locked"'
 
 # The names are drawn at random and the lines come in any order: keep each tag with the id, sorted.
 philosophers() { # input

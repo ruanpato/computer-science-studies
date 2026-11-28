@@ -1,0 +1,8 @@
+==35== Invalid read of size 4
+==35==    at 0x109601: compute_bomb_counts (in /work/computer-organization/mips/c-versions/build/minesweeper)
+==35==    by 0x10927A: main (in /work/computer-organization/mips/c-versions/build/minesweeper)
+==35==  Address 0x4a5a03c is 4 bytes before a block of size 328 alloc'd
+==35==    at 0x4844818: malloc (vg_replace_malloc.c:446)
+==35==    by 0x1091CA: main (in /work/computer-organization/mips/c-versions/build/minesweeper)
+==35== 
+exit 1

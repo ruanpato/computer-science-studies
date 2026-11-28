@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the C versions of the MIPS programs with gcc and compares what they print with tests/expected/:
 # the largest value and the index of the smallest of a recorded vector, and a minesweeper game with the
-# clock fixed at 0 by tests/fixed_time.c, so that the field is always the same.
+# clock fixed at 0 by tests/fixed_time.c, so that the field is always the same, also under Valgrind.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the programs print now
@@ -33,6 +33,9 @@ check largest-and-smallest "the largest value and the index of the smallest of s
     sh -c 'build/largest-and-smallest < tests/input/largest-and-smallest.in'
 check minesweeper-all-cells "a 5x5 game that opens the cells in order until a bomb" \
     sh -c 'LD_PRELOAD=build/fixed_time.so timeout 5 build/minesweeper < tests/input/minesweeper-all-cells.in; echo "exit $?"'
+check minesweeper-valgrind "the same game reads no uninitialised memory, under Valgrind" \
+    sh -c 'LD_PRELOAD=build/fixed_time.so valgrind -q --error-exitcode=1 build/minesweeper \
+        < tests/input/minesweeper-all-cells.in > /dev/null; echo "exit $?"'
 
 [ "$record" = yes ] && exit 0
 echo

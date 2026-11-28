@@ -11,7 +11,7 @@ int main(){
     int i, j, n, *field = (int*)malloc(sizeof(int)*82);
     char opt, *user_field = (char*)malloc(sizeof(char)*82);                                                                 // opt a) 5x5, b) 7x7 or c) 9x9 | user_field is what the player sees
     scanf("%c", &opt); n = (opt == 'a' ? 5 : (opt == 'b' ? 7 : 9));                                                     // Ternary to put line len
-    memset(field, 0, (n*n));                                                                                            // Sets every position of the field to 0
+    memset(field, 0, (n*n)*sizeof(int));                                                                                         // Sets every position of the field to 0
     memset(user_field, '?', (n*n));                                                                                         // Sets every position of user_field to ?
     place_bombs(field, n);                                                                                            // Places the bombs in the field
     compute_bomb_counts(field, n);                                                                                           // Computes the value of the other cells

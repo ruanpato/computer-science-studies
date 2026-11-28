@@ -82,6 +82,9 @@ check averaging-one-iteration "two cells, one thread, one iteration" build/itera
 check averaging-two-iterations "two cells, one thread, two iterations" build/iterative_averaging 2 1 2
 check averaging-ten-cells "ten cells, four threads, a thousand iterations" build/iterative_averaging 10 4 1000
 check averaging-missing-arguments "fewer than three arguments" build/iterative_averaging
+check averaging-memcheck "two cells, one thread, one iteration read no uninitialised value, under Memcheck" sh -c '
+    valgrind --log-file=build/averaging.memcheck build/iterative_averaging 2 1 1 > /dev/null
+    sed -n "s/^==[0-9]*== ERROR SUMMARY: \([0-9]*\) errors.*/\1 errors/p" build/averaging.memcheck'
 
 # Who sits and who leaves depends on the random service times: count the kinds of line instead.
 barber() { # arguments...

@@ -53,8 +53,8 @@ int main(int argc, char** argv) {
     int slice=ceil((n*1.0f)/thread_count);
     double values[n+2];
     double next_values[n+2];
-    memset( values, 0, n*sizeof(double) );
-    memset( next_values, 0, n*sizeof(double) );
+    memset( values, 0, (n+2)*sizeof(double) );
+    memset( next_values, 0, (n+2)*sizeof(double) );
     values[n+1]=1;
     next_values[n+1]=1;
 

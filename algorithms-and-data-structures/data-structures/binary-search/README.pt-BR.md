@@ -93,6 +93,9 @@ $n$ é o número de elementos. $k$ é o número de valores lidos até ali: cada 
 mesmo quando só o último valor se move. A busca é recursiva, então o espaço dela é a profundidade da recursão;
 o melhor caso acha o valor no primeiro meio.
 
+A explicação completa está em [Ordenação e busca](../../notes/sorting-and-searching.pt-BR.md), que acompanha a
+busca do 7 do teste `search-and-show`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/binary-search/`, compara o que ele imprime com a

@@ -106,6 +106,9 @@ is needed, so a sorted list also takes $\Theta(n^2)$; the textbook version stops
 larger, and takes $\Theta(n)$ on a sorted list. Removal goes on to the end of the list after the code is
 found. The binary search recurses, so its space is the depth of the recursion.
 
+The full explanation is in [Sorting and searching](../../notes/sorting-and-searching.md), which follows both
+sorts on the five codes of the test `random-fill`.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/sorting/`, compares what it prints with the recorded

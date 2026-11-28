@@ -89,6 +89,9 @@ $n$ é o número de elementos. A inserção percorre o encadeamento da posição
 para chegar ao fim dele. As médias supõem que os valores se espalham por igual nas posições. A tabela ocupa
 espaço $\Theta(n + m)$.
 
+A explicação completa está em [Ordenação e busca](../../notes/sorting-and-searching.pt-BR.md), que acompanha
+os baldes dos testes `chain-in-one-bucket` e `negative-value`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/hashing/`, compara o que ele imprime com a saída

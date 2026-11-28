@@ -88,6 +88,9 @@ $n$ is the number of elements. Insertion walks the chain of its bucket twice, to
 end. The averages assume that the values spread evenly over the buckets. The table takes $\Theta(n + m)$
 space.
 
+The full explanation is in [Sorting and searching](../../notes/sorting-and-searching.md), which follows the
+buckets of the tests `chain-in-one-bucket` and `negative-value`.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/hashing/`, compares what it prints with the recorded

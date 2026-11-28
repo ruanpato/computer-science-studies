@@ -107,6 +107,9 @@ nenhuma troca é necessária, então uma lista ordenada também leva $\Theta(n^2
 primeiro nó que não é maior, e leva $\Theta(n)$ numa lista ordenada. A remoção segue até o fim da lista depois
 de achar o código. A busca binária é recursiva, então o espaço dela é a profundidade da recursão.
 
+A explicação completa está em [Ordenação e busca](../../notes/sorting-and-searching.pt-BR.md), que acompanha
+as duas ordenações nos cinco códigos do teste `random-fill`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/sorting/`, compara o que ele imprime com a saída

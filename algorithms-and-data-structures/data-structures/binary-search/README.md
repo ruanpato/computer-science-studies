@@ -91,6 +91,9 @@ $n$ is the number of elements. $k$ is the number of values read so far: each pas
 when only the last value moves. The search is recursive, so its space is the depth of the recursion; its best
 case finds the value at the first middle.
 
+The full explanation is in [Sorting and searching](../../notes/sorting-and-searching.md), which follows the
+search for 7 of the test `search-and-show`.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/binary-search/`, compares what it prints with the

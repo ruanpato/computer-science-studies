@@ -1,23 +1,23 @@
 <?php
 ob_start();
 session_start();
-$nome=NULL;$cpf=NULL;$celular=NULL;$data_nascimento=NULL;$email=NULL;$senha=NULL;
+$name=NULL;$cpf=NULL;$mobile=NULL;$birth_date=NULL;$email=NULL;$password=NULL;
 
-function validaCPF($cpf) {
+function validateCpf($cpf) {
  
-    // Extrai somente os números
+    // Keeps only the digits
     $cpf = preg_replace( '/[^0-9]/is', '', $cpf );
      
-    // Verifica se foi informado todos os digitos corretamente
+    // Checks that all the digits were given
     if (strlen($cpf) != 11) {
         
         return false;
     }
-    // Verifica se foi informada uma sequência de digitos repetidos. Ex: 111.111.111-11
+    // Checks for a sequence of one repeated digit, e.g. 11111111111
     if (preg_match('/(\d)\1{10}/', $cpf)) {
         return false;
     }
-    // Faz o calculo para validar o CPF
+    // Computes the check digits to validate the CPF
     for ($t = 9; $t < 11; $t++) {
         for ($d = 0, $c = 0; $c < $t; $c++) {
             $d += $cpf[$c] * (($t + 1) - $c);
@@ -35,66 +35,66 @@ function validaCPF($cpf) {
 }*/
 include_once 'dbconnect.php';
 
-if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
+if (isset($_POST['btn-register'])) {   // If the button was pressed
     #$uname = trim($_POST['uname']); // get posted data and remove whitespace
-    $nome = trim($_POST['input-nome']);
+    $name = trim($_POST['input-name']);
     $cpf = trim($_POST['input-cpf']);
-    $celular = trim($_POST['input-telefone']);
-    $data_nascimento = trim($_POST['input-data']);
+    $mobile = trim($_POST['input-phone']);
+    $birth_date = trim($_POST['input-birth-date']);
     $email = trim($_POST['input-email']);
-    $senha = trim($_POST['input-senha']);
-    $confirma_senha = trim($_POST['input-confirma_senha']);
-    #$tipo = default (cliente)
-    $tipo_usuario = 'Cliente';
-    $erro_cpf=0;
-    $erro_email=0;
-    // Verifica se as senhas são iguais
-    if($senha != $confirma_senha){
-        $erro_senha = 1;
+    $password = trim($_POST['input-password']);
+    $password_confirmation = trim($_POST['input-password-confirmation']);
+    #$user_type = default (client)
+    $user_type = 'Cliente';
+    $cpf_error=0;
+    $email_error=0;
+    // Checks that the passwords are equal
+    if($password != $password_confirmation){
+        $password_error = 1;
         $count_errors = 1;
     }else{
-        $erro_senha = 0;
+        $password_error = 0;
         $count_errors = 0;
     }
 
     // hash password with SH    A256;
-    $senha = hash('sha256', $senha);
+    $password = hash('sha256', $password);
 
-    if(validaCPF($cpf)){ // Se o cpf é válido
-        // Checa se o cpf já foi cadastrado
+    if(validateCpf($cpf)){ // If the CPF is valid
+        // Checks whether the CPF was already registered
         $stmt = $conn->prepare("SELECT cpf_usuario FROM Usuario WHERE cpf_usuario=?");
-        $stmt->bind_param("s", $cpf); // Parametro
+        $stmt->bind_param("s", $cpf); // Parameter
         $stmt->execute();
         $result = $stmt->get_result();
         $stmt->close();
         if($result->num_rows){
-            $erro_cpf = 1; // CPF já foi cadastrado
+            $cpf_error = 1; // CPF already registered
         }
         $count_errors += $result->num_rows;
     }else{
         $count_errors += 1;
-        $erro_cpf = 2;
+        $cpf_error = 2;
     }
-    // Checa se o email já foi cadastrado
+    // Checks whether the e-mail was already registered
     $stmt = $conn->prepare("SELECT email_usuario FROM Usuario WHERE email_usuario=?");
-    $stmt->bind_param("s", $email); // Parametro
+    $stmt->bind_param("s", $email); // Parameter
     $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
     if($result->num_rows){
-        $erro_email  = 1; // email já foi cadastrado
+        $email_error  = 1; // e-mail already registered
     }   
     $count_errors += $result->num_rows;
 
     if ($count_errors == 0) { // if email is
         $stmts = $conn->prepare("INSERT INTO Usuario(cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, senha_usuario, tipo_usuario, telefone_usuario) VALUES(?, ?, ?, ?, ?, ?, ?)");
-        $stmts->bind_param("sssssss", $cpf, $data_nascimento, $email, $nome, $senha, $tipo_usuario, $celular);
+        $stmts->bind_param("sssssss", $cpf, $birth_date, $email, $name, $password, $user_type, $mobile);
         $res = $stmts->execute();//get result
         $stmts->close();
 
-        $cpf_usuario = mysqli_insert_id($conn);
-        if ($cpf_usuario > 0) {
-            $_SESSION['user'] = $cpf_usuario; // set session and redirect to index page
+        $user_cpf = mysqli_insert_id($conn);
+        if ($user_cpf > 0) {
+            $_SESSION['user'] = $user_cpf; // set session and redirect to index page
             if (isset($_SESSION['user'])) {
                 print_r($_SESSION);
                 header("Location: index.php");
@@ -107,25 +107,25 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
         }
 
     }else{
-        // Erros de senha
-        if($erro_senha == 1){
-            $erro_senhas_msg = "As senhas não são iguais.";
+        // Password errors
+        if($password_error == 1){
+            $password_error_msg = "As senhas não são iguais.";
         }else{
-            $erro_senhas_msg = NULL;
+            $password_error_msg = NULL;
         }
-        // Erros de CPF
-        if($erro_cpf == 1){ // CPF já cadastrado
-            $erro_cpf_msg = "O CPF já foi cadastrado.";
-        }else if($erro_cpf == 2){ // CPF inválido
-            $erro_cpf_msg = "CPF inválido.";
-        }else{ // Sem erro
-            $erro_cpf_msg = NULL;
+        // CPF errors
+        if($cpf_error == 1){ // CPF already registered
+            $cpf_error_msg = "O CPF já foi cadastrado.";
+        }else if($cpf_error == 2){ // invalid CPF
+            $cpf_error_msg = "CPF inválido.";
+        }else{ // No error
+            $cpf_error_msg = NULL;
         }
-        // Erros de email
-        if($erro_email == 1){
-            $erro_email_msg = "Email já cadastrado.";
+        // E-mail errors
+        if($email_error == 1){
+            $email_error_msg = "Email já cadastrado.";
         }else{
-            $erro_email_msg = NULL;
+            $email_error_msg = NULL;
         }
     }
 
@@ -167,28 +167,28 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
     <body>
         <div class="container">
             <div class="row">
-                <div class="col-md-4 offset-md-4 form-div registro">
+                <div class="col-md-4 offset-md-4 form-div register">
                     <form action="register.php" method="post">
                         <!-- Logo -->
                         <div class="form-group" center>
                             <a href="index.php">
-                                <img src="cat_logo_100.png" alt="Cat logo" id="cat_logo">
+                                <img src="cat_logo_100.png" alt="Cat logo" id="cat-logo">
                             </a>
                         </div>
                         <h3 class="text-center">Registrar-se</h3>
-                        <!--Nome completo-->
+                        <!--Full name-->
                         <div class="form-group">
-                            <label for="input-nome">Nome Completo</label>
-                            <input type="text" name="input-nome" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($nome); ?>">
+                            <label for="input-name">Nome Completo</label>
+                            <input type="text" name="input-name" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($name); ?>">
                         </div>
-                        <!-- Erro CPF -->
+                        <!-- CPF error -->
                         <?php
-                            if (isset($erro_cpf_msg)) {
+                            if (isset($cpf_error_msg)) {
 
                                 ?>
                                 <div class="form-group">
                                     <div class="alert alert-danger">
-                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $erro_cpf_msg; ?>
+                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $cpf_error_msg; ?>
                                     </div>
                                 </div>
                                 <?php
@@ -199,24 +199,24 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
                             <label for="input-cpf">CPF</label>
                             <input type="text" name="input-cpf" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($cpf); ?>">
                         </div>
-                        <!--Celular-->
+                        <!--Mobile phone-->
                         <div class="form-group">
-                            <label for="input-telefone">Celular</label>
-                            <input type="number" name="input-telefone" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($celular); ?>">
+                            <label for="input-phone">Celular</label>
+                            <input type="number" name="input-phone" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($mobile); ?>">
                         </div>
-                        <!--Data-->
+                        <!--Birth date-->
                         <div class="form-group">
-                            <label for="input-data">Data de nascimento</label>
-                            <input type="date" name="input-data" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($data_nascimento); ?>">
+                            <label for="input-birth-date">Data de nascimento</label>
+                            <input type="date" name="input-birth-date" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($birth_date); ?>">
                         </div>
-                        <!-- Erro Email -->
+                        <!-- E-mail error -->
                         <?php
-                            if (isset($erro_email_msg)) {
+                            if (isset($email_error_msg)) {
 
                                 ?>
                                 <div class="form-group">
                                     <div class="alert alert-danger">
-                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $erro_email_msg; ?>
+                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $email_error_msg; ?>
                                     </div>
                                 </div>
                                 <?php
@@ -227,21 +227,21 @@ if (isset($_POST['btn-cadastrar'])) {   // Se o botão foi selecionado
                             <label for="input-email">Email</label>
                             <input type="text" name="input-email" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($email); ?>">
                         </div>
-                        <!--Senha-->
+                        <!--Password-->
                         <div class="form-group">
-                            <label for="input-senha">Senha</label>
-                            <input type="password" name="input-senha" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($senha); ?>">
+                            <label for="input-password">Senha</label>
+                            <input type="password" name="input-password" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($password); ?>">
                         </div>
-                        <!--Confirmar senha-->
+                        <!--Confirm password-->
                         <div class="form-group">
-                            <label for="input-confirmar_senha">Confirmar senha</label>
-                            <input type="password" name="input-confirma_senha" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($senha); ?>">
+                            <label for="input-password-confirmation">Confirmar senha</label>
+                            <input type="password" name="input-password-confirmation" class="form-control form-control-lg" required value="<?php echo htmlspecialchars($password); ?>">
                         </div>
-                        <!--Botão confirmar cadastro-->
+                        <!--Confirm registration button-->
                         <div class="form-group">
-                            <button type="submit" name="btn-cadastrar" class="btn btn-primary btn-block btn-lg">Confirmar cadastro</button>
+                            <button type="submit" name="btn-register" class="btn btn-primary btn-block btn-lg">Confirmar cadastro</button>
                         </div>
-                        <!-- Texto você já possui conta e link -->
+                        <!-- Account question and link -->
                         <p class="text-center">Já possui uma conta ? <a href="login.php">Entrar</a></p>
                     </form>
                 </div>

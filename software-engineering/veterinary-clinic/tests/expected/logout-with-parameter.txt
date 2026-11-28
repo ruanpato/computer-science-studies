@@ -1,5 +1,5 @@
 # An employee opens logout.php?logout, and then the appointments page.
-== POST login.php input-email=teste input-senha=local-only btn-entrar=
+== POST login.php input-email=teste input-password=local-only btn-log-in=
 status: 302 -> appointments.php
 reference: style.css
 reference: cat_logo.png
@@ -17,8 +17,8 @@ text: Entrar
 text: Email
 field: input input-email type=text
 text: Senha
-field: input input-senha type=password
-field: button btn-entrar type=submit
+field: input input-password type=password
+field: button btn-log-in type=submit
 text: Entrar
 text: Não possui uma conta ?
 reference: register.php

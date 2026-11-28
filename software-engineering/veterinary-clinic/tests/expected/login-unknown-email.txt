@@ -1,5 +1,5 @@
 # An e-mail that no user has gets an error on the login page.
-== POST login.php input-email=nobody input-senha=local-only btn-entrar=
+== POST login.php input-email=nobody input-password=local-only btn-log-in=
 status: 200
 reference: style.css
 reference: cat_logo.png
@@ -18,8 +18,8 @@ text: Email não encontrado
 text: Email
 field: input input-email type=text
 text: Senha
-field: input input-senha type=password
-field: button btn-entrar type=submit
+field: input input-password type=password
+field: button btn-log-in type=submit
 text: Entrar
 text: Não possui uma conta ?
 reference: register.php

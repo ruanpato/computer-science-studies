@@ -17,8 +17,8 @@ text: Entrar
 text: Email
 field: input input-email type=text
 text: Senha
-field: input input-senha type=password
-field: button btn-entrar type=submit
+field: input input-password type=password
+field: button btn-log-in type=submit
 text: Entrar
 text: Não possui uma conta ?
 reference: register.php

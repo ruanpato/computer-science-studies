@@ -12,7 +12,7 @@ text: TEXTO 1
 text: TEXTO 2
 text: TEXTO 3
 text: Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illo dolore laboriosam necessitatibus dolorem quo ad, praesentium excepturi doloremque ab eum odio quasi laborum aliquam vitae modi veritatis? Deleniti, debitis?
-form: post teste.php
+form: post test.php
 text: Dinheiro
 field: input  type=text placeholder=
 text: Status
@@ -20,6 +20,6 @@ field: select
 text: Em andamento
 text: Concluido
 text: Descrição da Eleição
-field: textarea descricao placeholder=O pato é inutil
+field: textarea description placeholder=O pato é inutil
 text: Enviar
 loads: cat_logo_100.png 404

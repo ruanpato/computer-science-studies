@@ -1,29 +1,29 @@
 <?php
-$consultas_em_aberto=0;$consultas_concluidas=0;$agendamentos=NULL;
+$open_consultations=0;$closed_consultations=0;$appointments=NULL;
 ob_start();
 session_start();
 require_once 'dbconnect.php';
 
 if (isset($_SESSION)){
-    // Consultas Em aberto
-    $select_sql = "SELECT COUNT(*) as consultas_em_aberto FROM Agendamento WHERE status_agendamento=\"Em Aberto\" AND fk_cpf_funcionario=".$_SESSION['user'].";";
+    // Open consultations
+    $select_sql = "SELECT COUNT(*) as open_consultations FROM Agendamento WHERE status_agendamento=\"Em Aberto\" AND fk_cpf_funcionario=".$_SESSION['user'].";";
     if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
-        $consultas_em_aberto = $aux['consultas_em_aberto'];
+        $open_consultations = $aux['open_consultations'];
     }
-    // Consultas encerradas
-    $select_sql = "SELECT COUNT(*) as qtd FROM Agendamento WHERE status_agendamento!=\"Em Aberto\"  AND fk_cpf_funcionario=".$_SESSION['user'].";";
+    // Closed consultations
+    $select_sql = "SELECT COUNT(*) as total FROM Agendamento WHERE status_agendamento!=\"Em Aberto\"  AND fk_cpf_funcionario=".$_SESSION['user'].";";
     if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
-        $consultas_concluidas = $aux['qtd'];
+        $closed_consultations = $aux['total'];
     }
-}else{ // Sessão não está aberta
+}else{ // The session is not open
     header("Location: index.php");
     session_unset();
     header("Location: login.php");
     exit;
 }
 
-if (isset($_POST['btn-registro'])) {
-    $_SESSION['register_selected']=$_POST['btn-registro'];
+if (isset($_POST['btn-report'])) {
+    $_SESSION['register_selected']=$_POST['btn-report'];
     header("Location: report.php");
 }
 ?>
@@ -46,23 +46,23 @@ if (isset($_POST['btn-registro'])) {
         <a class="navbar-brand" href="appointments.php">
             <img style="width:30px;" src="cat_logo.png"></img>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Alterna navegação">
           <span class="navbar-toggler-icon"></span>
         </button>
       
-        <div class="collapse navbar-collapse" id="conteudoNavbarSuportado">
+        <div class="collapse navbar-collapse" id="navbar-content">
           <ul class="navbar-nav mr-auto">
-            <!-- Agendamentos -->
+            <!-- Appointments -->
             <li class="nav-item">
                 <a href="appointments.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
             </li>
-            <!-- Relatórios -->
+            <!-- Reports -->
             <li class="nav-item">
-                <a href="relatorios.php" class="btn btn-primary" role="button" aria-pressed="true">Relatórios</a>
+                <a href="reports.php" class="btn btn-primary" role="button" aria-pressed="true">Relatórios</a>
             </li>
-            <!-- Perfil -->
+            <!-- Profile -->
             <li class="nav-item">
-                <a href="perfil.php" class="btn btn-primary" role="button" aria-pressed="true">Perfil</a>
+                <a href="profile.php" class="btn btn-primary" role="button" aria-pressed="true">Perfil</a>
             </li>
           </ul>
 
@@ -76,11 +76,11 @@ if (isset($_POST['btn-registro'])) {
     <?php
         echo '<div class="container mt-5"><div class="row mb-5"><div class="col-lg-3 col-md-3 col-sm-3"></div><div class="col-lg-3 col-md-3 col-sm-3"><div class="card bg-success"><div class="card-body">';
         echo 'Consultas em aberto: ';
-        echo $consultas_em_aberto;
+        echo $open_consultations;
         echo '</div></div></div>';
         echo '<div class="col-lg-3 col-md-3 col-sm-3"><div class="card bg-info"><div class="card-body">';
         echo 'Consultas fechadas: ';
-        echo $consultas_concluidas;
+        echo $closed_consultations;
         echo '</div></div></div></div>';
     ?>
     
@@ -98,19 +98,19 @@ if (isset($_POST['btn-registro'])) {
                 </tr>
             </thead>
             <tbody>
-                <!-- print lines of agendamento -->
+                <!-- print lines of appointment -->
                 <?php
                     $select_sql = ("SELECT Agendamento.id_agendamento, Agendamento.data_agendamento, Agendamento.status_agendamento, Usuario.nome_usuario, Animal.nome_animal, Animal.especie_animal FROM Agendamento INNER JOIN Animal ON Agendamento.fk_id_animal=Animal.id_animal INNER JOIN Usuario ON Agendamento.fk_cpf_usuario=Usuario.cpf_usuario WHERE Agendamento.fk_cpf_funcionario=".$_SESSION['user']." ORDER BY Agendamento.data_agendamento DESC");
                     $rows = $conn->query($select_sql);
                     
-                    while( $linha = $rows->fetch_array() ){
+                    while( $appointment = $rows->fetch_array() ){
                         echo "<tr>";
-                        echo "<td><button type=\"submit\" method=\"post\" style=\"vertical-align:middle\" name=\"btn-relatorio\" class=\"btn btn-light btn-block btn-lg\"><span>".$linha['id_agendamento']."</span></button></td>";
-                        echo "<td>".$linha['data_agendamento']."</td>";
-                        echo "<td>".$linha['status_agendamento']."</td>";
-                        echo "<td>".$linha['nome_usuario']."</td>";
-                        echo "<td>".$linha['nome_animal']."</td>";
-                        echo "<td>".$linha['especie_animal']."</td>";
+                        echo "<td><button type=\"submit\" method=\"post\" style=\"vertical-align:middle\" name=\"btn-report\" class=\"btn btn-light btn-block btn-lg\"><span>".$appointment['id_agendamento']."</span></button></td>";
+                        echo "<td>".$appointment['data_agendamento']."</td>";
+                        echo "<td>".$appointment['status_agendamento']."</td>";
+                        echo "<td>".$appointment['nome_usuario']."</td>";
+                        echo "<td>".$appointment['nome_animal']."</td>";
+                        echo "<td>".$appointment['especie_animal']."</td>";
                         echo "</tr>";
                     }
                 ?>

@@ -1,5 +1,5 @@
 <?php
-    if (!isset($_SESSION)) {//Verificar se a sessão não já está aberta.
+    if (!isset($_SESSION)) {//Check whether the session is not open already.
         session_unset();
     }
 ?>

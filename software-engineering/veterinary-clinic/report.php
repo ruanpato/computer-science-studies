@@ -28,23 +28,23 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
         <a class="navbar-brand" href="#">
             <img style="width:30px;" src="cat_logo.png"></img>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Alterna navegação">
           <span class="navbar-toggler-icon"></span>
         </button>
       
-        <div class="collapse navbar-collapse" id="conteudoNavbarSuportado">
+        <div class="collapse navbar-collapse" id="navbar-content">
           <ul class="navbar-nav mr-auto">
-            <!-- Agendamentos -->
+            <!-- Appointments -->
             <li class="nav-item">
                 <a href="appointments.php" class="btn btn-primary" role="button" aria-pressed="true">Agendamentos</a>
             </li>
-            <!-- Relatórios -->
+            <!-- Reports -->
             <li class="nav-item">
-                <a href="relatorios.php" class="btn btn-primary" role="button" aria-pressed="true">Relatórios</a>
+                <a href="reports.php" class="btn btn-primary" role="button" aria-pressed="true">Relatórios</a>
             </li>
-            <!-- Perfil -->
+            <!-- Profile -->
             <li class="nav-item">
-                <a href="perfil.php" class="btn btn-primary" role="button" aria-pressed="true">Perfil</a>
+                <a href="profile.php" class="btn btn-primary" role="button" aria-pressed="true">Perfil</a>
             </li>
           </ul>
 
@@ -60,7 +60,7 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
     
         <div class="row">
             <div class="col text-center">
-                <!-- Primeiro capo -->
+                <!-- First field -->
                 <div class="row mt-4">
                     <div class="col-6">
                         <?php echo "<p>Animal: ".$aux['nome_animal']."</p>"; ?>
@@ -69,9 +69,9 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                         <?php echo "<p>Dono: ".$aux['nome_usuario']."</p>"; ?>
                     </div>
                 </div>
-                <!-- Fim primeiro campo -->
+                <!-- End of the first field -->
 
-                <!-- Inicio segundo campo -->
+                <!-- Start of the second field -->
                 <div class="row mt-4">
                     <div class="col-6">
                         <?php echo "<p>Espécie: ".$aux['especie_animal']."</p>"; ?>
@@ -85,38 +85,38 @@ if($aux = mysqli_query($conn, $select_sql)->fetch_array()){
                     <?php echo "<div class=\"col-8 border-rounded\">".$aux['descricao_relatorio']."</div>"; ?>    
                 </div>
 
-                <!-- Form começa aqui -->
-                <form action="teste.php" method="post">
+                <!-- Form starts here -->
+                <form action="test.php" method="post">
 
                 <div class="row justify-content-center mt-4">
                     <div class="col-3">
                         <div class="form-group">
                             <label for="">Dinheiro</label>
                             <input type="text"
-                                class="form-control" name="dinherio" id="" aria-describedby="helpId" placeholder="R$">
+                                class="form-control" name="amount" id="" aria-describedby="helpId" placeholder="R$">
                         </div>
                     </div>
 
                     <div class="col-3">
                         <div class="form-group">
                             <label for="">Status</label>
-                                <select class="form-control" name="option-concluido" id="">
+                                <select class="form-control" name="option-done" id="">
                                     <option>Concluido</option>
                                 </select>
                         </div>
                     </div>
                 </div>
-                <!-- Fim da row -->
+                <!-- End of the row -->
 
                 <div class="row justify-content-center mt-4 mb-4">
                     <div class="col-9">
                         
                     <label>Descrição da Eleição</label>
-                        <textarea class="form-control" cols="20" rows="5" name="descricao" class="form-control" placeholder="O pato é inutil"></textarea>
+                        <textarea class="form-control" cols="20" rows="5" name="description" class="form-control" placeholder="O pato é inutil"></textarea>
                     </div>
                 </div>
 
-                <!-- Botão -->
+                <!-- Button -->
                 <button action type="button" class="mb-4 btn btn-primary">Enviar</button>
 
                 </form>

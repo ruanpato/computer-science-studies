@@ -1,5 +1,5 @@
 # An employee who logs in goes to the appointments, which count and list theirs.
-== POST login.php input-email=teste input-senha=local-only btn-entrar=
+== POST login.php input-email=teste input-password=local-only btn-log-in=
 status: 302 -> appointments.php
 reference: style.css
 reference: cat_logo.png
@@ -17,8 +17,8 @@ text: Entrar
 text: Email
 field: input input-email type=text
 text: Senha
-field: input input-senha type=password
-field: button btn-entrar type=submit
+field: input input-password type=password
+field: button btn-log-in type=submit
 text: Entrar
 text: Não possui uma conta ?
 reference: register.php
@@ -37,9 +37,9 @@ reference: appointments.php
 reference: cat_logo.png
 reference: appointments.php
 text: Agendamentos
-reference: relatorios.php
+reference: reports.php
 text: Relatórios
-reference: perfil.php
+reference: profile.php
 text: Perfil
 reference: index.php
 text: Sair
@@ -51,21 +51,21 @@ text: Status
 text: Dono
 text: Animal
 text: Espécie
-field: button btn-relatorio type=submit
+field: button btn-report type=submit
 text: 6
 text: 2019-06-30 00:00:00
 text: Em Aberto
 text: cliente0
 text: animal0
 text: especie0
-field: button btn-relatorio type=submit
+field: button btn-report type=submit
 text: 4
 text: 2019-06-27 11:00:00
 text: Em Aberto
 text: cliente0
 text: animal0
 text: especie0
-field: button btn-relatorio type=submit
+field: button btn-report type=submit
 text: 5
 text: 2019-06-26 00:00:00
 text: Em débito
@@ -74,6 +74,6 @@ text: animal0
 text: especie0
 loads: cat_logo.png 404
 loads: appointments.php 200
-loads: relatorios.php 404
-loads: perfil.php 404
+loads: reports.php 404
+loads: profile.php 404
 loads: index.php 200

@@ -8,9 +8,9 @@ require_once 'dbconnect.php';
     session_unset();    
 }*/
 
-if (isset($_POST['btn-entrar'])) {
+if (isset($_POST['btn-log-in'])) {
     $email = $_POST['input-email'];
-    $upass = $_POST['input-senha'];
+    $upass = $_POST['input-password'];
 
     $password = hash('sha256', $upass); // password hashing using SHA256
     $stmt = $conn->prepare("SELECT email_usuario, senha_usuario, tipo_usuario, cpf_usuario FROM `Usuario` WHERE email_usuario= ?");
@@ -32,8 +32,8 @@ if (isset($_POST['btn-entrar'])) {
 
         }
     } elseif ($count == 1) {
-        $erro_email_msg = "Senha errada";
-    } else $erro_email_msg = "Email não encontrado";
+        $login_error_msg = "Senha errada";
+    } else $login_error_msg = "Email não encontrado";
 }
 
 ?>
@@ -78,18 +78,18 @@ if (isset($_POST['btn-entrar'])) {
                         <!-- Logo -->
                         <div class="form-group" center>
                             <a href="index.php">
-                                <img src="cat_logo_100.png" alt="Cat logo" id="cat_logo">
+                                <img src="cat_logo_100.png" alt="Cat logo" id="cat-logo">
                             </a>
                         </div>
                         <h3 class="text-center">Entrar</h3>
-                        <!-- Mensagem de erro -->
+                        <!-- Error message -->
                         <?php
-                            if (isset($erro_email_msg)) {
+                            if (isset($login_error_msg)) {
 
                                 ?>
                                 <div class="form-group">
                                     <div class="alert alert-danger">
-                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $erro_email_msg; ?>
+                                        <span class="glyphicon glyphicon-info-sign"></span> <?php echo $login_error_msg; ?>
                                     </div>
                                 </div>
                                 <?php
@@ -100,17 +100,17 @@ if (isset($_POST['btn-entrar'])) {
                             <label for="input-email">Email</label>
                             <input type="text" name="input-email" class="form-control form-control-lg" required>
                         </div>
-                        <!--Senha-->
+                        <!--Password-->
                         <div class="form-group">
-                            <label for="input-senha">Senha</label>
-                            <input type="password" name="input-senha" class="form-control form-control-lg" required>
+                            <label for="input-password">Senha</label>
+                            <input type="password" name="input-password" class="form-control form-control-lg" required>
                         </div>
-                        <!--Botão Entrar-->
+                        <!--Log in button-->
                         <div class="form-group">
-                            <button type="submit" name="btn-entrar" class="btn btn-primary btn-block btn-lg">Entrar</button>
+                            <button type="submit" name="btn-log-in" class="btn btn-primary btn-block btn-lg">Entrar</button>
                         </div>
 
-                        <!-- Texto você já possui conta e link -->
+                        <!-- Account question and link -->
                         <p class="text-center">Não possui uma conta ? <a href="register.php">Registre-se</a></p>
                     </form>
                 </div>

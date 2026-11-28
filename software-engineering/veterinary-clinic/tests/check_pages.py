@@ -26,8 +26,8 @@ WORK = Path(__file__).resolve().parent.parent
 EXPECTED = WORK / "tests" / "expected"
 FOLDER = "software-engineering/veterinary-clinic/"
 
-EMPLOYEE = {"input-email": "teste", "input-senha": "local-only", "btn-entrar": ""}
-CLIENT = {"input-email": "cliente", "input-senha": "local-only", "btn-entrar": ""}
+EMPLOYEE = {"input-email": "teste", "input-password": "local-only", "btn-log-in": ""}
+CLIENT = {"input-email": "cliente", "input-password": "local-only", "btn-log-in": ""}
 USERS = (
     "SELECT cpf_usuario, data_nascimento_usuario, email_usuario, nome_usuario, tipo_usuario, telefone_usuario"
     " FROM Usuario ORDER BY cpf_usuario"
@@ -36,14 +36,14 @@ USERS = (
 
 def registration(name, cpf, email, password, confirmation):
     return {
-        "input-nome": name,
+        "input-name": name,
         "input-cpf": cpf,
-        "input-telefone": "49999990000",
-        "input-data": "2001-02-03",
+        "input-phone": "49999990000",
+        "input-birth-date": "2001-02-03",
         "input-email": email,
-        "input-senha": password,
-        "input-confirma_senha": confirmation,
-        "btn-cadastrar": "",
+        "input-password": password,
+        "input-password-confirmation": confirmation,
+        "btn-register": "",
     }
 
 
@@ -54,7 +54,7 @@ CASES = [
     (
         "login-wrong-password",
         "A known e-mail with another password gets an error on the login page.",
-        [("POST", "login.php", {**EMPLOYEE, "input-senha": "not-this-one"})],
+        [("POST", "login.php", {**EMPLOYEE, "input-password": "not-this-one"})],
     ),
     (
         "login-unknown-email",
@@ -75,7 +75,7 @@ CASES = [
     (
         "report-of-appointment",
         "An employee picks appointment 4 and opens its report.",
-        [("POST", "login.php", EMPLOYEE), ("POST", "appointments.php", {"btn-registro": "4"}), ("GET", "report.php")],
+        [("POST", "login.php", EMPLOYEE), ("POST", "appointments.php", {"btn-report": "4"}), ("GET", "report.php")],
     ),
     ("report-without-login", "The report page opened without logging in.", [("GET", "report.php")]),
     ("consultation", "The consultation page, with its placeholder texts.", [("GET", "consultation.php")]),

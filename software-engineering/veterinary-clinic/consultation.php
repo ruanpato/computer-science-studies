@@ -16,11 +16,11 @@
         <a class="navbar-brand" href="#">
             <img style="width:30px;" src="cat_logo_100.png"></img>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Alterna navegação">
           <span class="navbar-toggler-icon"></span>
         </button>
       
-        <div class="collapse navbar-collapse" id="conteudoNavbarSuportado">
+        <div class="collapse navbar-collapse" id="navbar-content">
           <ul class="navbar-nav mr-auto">
             <li class="nav-item">
                 <a class="nav-link" href="#">Perfil</a>
@@ -45,7 +45,7 @@
     
         <div class="row">
             <div class="col text-center">
-                <!-- Primeiro capo -->
+                <!-- First field -->
                 <div class="row mt-4">
                     <div class="col-6">
                         <p>TEXTO 0</p>
@@ -54,9 +54,9 @@
                         <p>TEXTO 1</p>
                     </div>
                 </div>
-                <!-- Fim primeiro campo -->
+                <!-- End of the first field -->
 
-                <!-- Inicio segundo campo -->
+                <!-- Start of the second field -->
                 <div class="row mt-4">
                     <div class="col-6">
                         <p>TEXTO 2</p>
@@ -72,8 +72,8 @@
                     </div>
                 </div>
 
-                <!-- Form começa aqui -->
-                <form action="teste.php" method="post">
+                <!-- Form starts here -->
+                <form action="test.php" method="post">
 
                 <div class="row justify-content-center mt-4">
                     <div class="col-3">
@@ -95,17 +95,17 @@
                         </div>
                     </div>
                 </div>
-                <!-- Fim da row -->
+                <!-- End of the row -->
 
                 <div class="row justify-content-center mt-4 mb-4">
                     <div class="col-9">
                         
                     <label>Descrição da Eleição</label>
-                        <textarea class="form-control" cols="20" rows="5" name="descricao" class="form-control" placeholder="O pato é inutil"></textarea>
+                        <textarea class="form-control" cols="20" rows="5" name="description" class="form-control" placeholder="O pato é inutil"></textarea>
                     </div>
                 </div>
 
-                <!-- Botão -->
+                <!-- Button -->
                 <button action type="button" class="mb-4 btn btn-primary">Enviar</button>
 
                 </form>

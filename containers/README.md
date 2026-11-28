@@ -16,7 +16,7 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, with Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, with GHC and Cabal | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript and TypeScript on Node.js, with npm; the formatter and validators of HTML, CSS and PHP | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript and TypeScript on Node.js, with npm; the formatter and validators of HTML, CSS and PHP; the MariaDB client | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versions
@@ -72,6 +72,7 @@ so their versions are the ones below as long as the digest does not change.
 | `node` | Python, for the page tests | 3.13.5 (Debian 3.13.5-1) |
 | `node` | PHP command line | 8.4.28 (Debian 8.4.28-1~deb13u1) |
 | `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |
+| `node` | MariaDB client, for the schemas of the PHP works | 11.8.9 (Debian 11.8.9+ds-0+deb13u1) |
 | `r` | R | 4.6.2 |
 
 The JUnit, google-java-format, RARS and MARS jars and the php-cs-fixer phar are downloaded when the image is

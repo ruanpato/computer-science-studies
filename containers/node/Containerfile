@@ -12,9 +12,10 @@ ENV npm_config_cache=/cache/npm \
     npm_config_update_notifier=false
 
 # The tools of the HTML, CSS and PHP works: prettier, html-validate and csstree-validator, in the versions of
-# web-tools/package-lock.json; Python, for their page tests; and PHP with php-cs-fixer.
+# web-tools/package-lock.json; Python, for their page tests; PHP with php-cs-fixer; and the MariaDB client,
+# which loads the schema of the scheduling system into the database of the web service.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 php-cli \
+ && apt-get install -y --no-install-recommends python3 php-cli mariadb-client \
  && rm -rf /var/lib/apt/lists/*
 COPY web-tools/package.json web-tools/package-lock.json /opt/web-tools/
 RUN npm ci --prefix /opt/web-tools --ignore-scripts --cache /tmp/npm-cache \

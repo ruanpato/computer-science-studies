@@ -16,7 +16,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, com GHC e Cabal | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versões
@@ -72,6 +72,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `node` | Python, para os testes de páginas | 3.13.5 (Debian 3.13.5-1) |
 | `node` | PHP de linha de comando | 8.4.28 (Debian 8.4.28-1~deb13u1) |
 | `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |
+| `node` | Cliente do MariaDB, para os esquemas dos trabalhos em PHP | 11.8.9 (Debian 11.8.9+ds-0+deb13u1) |
 | `r` | R | 4.6.2 |
 
 Os jars do JUnit, do google-java-format, do RARS e do MARS e o phar do php-cs-fixer são baixados quando a

@@ -7,7 +7,7 @@ carries ahead (carry lookahead) instead of rippling them from bit to bit.
 
 | | |
 |---|---|
-| Area | Computer organization |
+| Area | [Computer organization](../README.md) |
 | Language and tools | VHDL-2008 (`bit` and `std_logic`), GHDL |
 | Runs in | `vhdl` |
 
@@ -71,6 +71,21 @@ Natively, with GHDL installed:
 
 The commands were checked inside the container, and not natively on any system.
 
+## Concepts
+
+- **Gray code.** Two consecutive numbers differ in one bit. Each Gray bit is the XOR of a binary bit and
+  the one above it, and each binary bit is the XOR of the Gray bits from the top down to it, so one
+  converter undoes the other.
+- **Generate and propagate.** Bit $i$ of $x + y$ generates a carry when $g_i = x_i y_i = 1$ and passes
+  the carry in along when $p_i = x_i \oplus y_i = 1$, so $c_{i+1} = g_i + p_i c_i$.
+- **Carry lookahead.** Expanding that equation writes every carry of a 4-bit block as a sum of products
+  of $g$, $p$ and the carry in, so all the carries are ready after the same number of gates, instead of
+  rippling from bit to bit. The eight-bit adder joins two such blocks, and the carry ripples between them;
+  `lookahead_adder` gives the group signals $G$ and $P$ that a second level of lookahead would use.
+
+The full explanation is in [combinational circuits](../notes/combinational-circuits.md) and
+[carry lookahead](../notes/carry-lookahead.md).
+
 ## Tests
 
 - **Self-checking testbenches.** Each testbench has a `check` process that waits for its inputs to change
@@ -90,3 +105,11 @@ The commands were checked inside the container, and not natively on any system.
   unit, which the folder does not have.
 - An input that does not change, such as the last pair of `adder_8_bits_tb`, which repeats the one before,
   is not checked again.
+
+## References
+
+- ASHENDEN, Peter J. The student's guide to VHDL. 2nd ed. Morgan Kaufmann, 2008.
+- D'AMORE, Roberto. VHDL: descrição e síntese de circuitos digitais. LTC, 2005.
+- PATTERSON, David A.; HENNESSY, John L. Organização e projeto de computadores. 3. ed. Campus, 2005.
+
+See the [computer organization references](../../docs/references/computer-organization.md).

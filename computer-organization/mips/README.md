@@ -8,7 +8,7 @@ and matrices, and routines called with `jal`.
 
 | | |
 |---|---|
-| Area | Computer organization |
+| Area | [Computer organization](../README.md) |
 | Language and tools | MIPS32 assembly, MARS 4.5 |
 | Runs in | `mips` |
 
@@ -28,7 +28,7 @@ and matrices, and routines called with `jal`.
 | [assembly-exercises/midi.s](assembly-exercises/midi.s) | plays one MIDI note with syscall 31 |
 | [minesweeper/main.s](minesweeper/main.s) | the minesweeper game |
 | [c-versions/](c-versions/README.md) | C versions of the vector exercise and of the game, a work of their own |
-| [tests/](tests/) | the recorded inputs, the expected outputs and the script that compares them |
+| [tests/](tests/) | the recorded inputs, the expected outputs, `encodings.s` and the script that compares them |
 
 Each routine has a header with the registers it reads, leaves and changes.
 
@@ -76,12 +76,30 @@ Enter the column (1 to n):
 Invalid option!
 ```
 
+## Concepts
+
+- **Instructions.** Every MIPS instruction is a 32-bit word in one of three formats, R, I and J;
+  `tests/encodings.s` holds one instruction of each kind these programs use, and the test checks the word
+  that MARS writes for it.
+- **Addressing a vector or a matrix.** Element $x$ of a word array is at the address of the array plus
+  $4x$; cell $(i, j)$ of an $n \times n$ matrix stored row by row is element $i \cdot n + j$.
+- **Calls.** `jal` writes the return address into $ra and `jr $ra` goes back; a routine that calls
+  another saves its $ra on the stack first. The arguments go in $a0 to $a3, the results in $v0 and $v1,
+  and $s0 to $s7 must be given back unchanged. The game departs from this in two ways: its stack grows
+  upwards, and `check_move` takes its arguments in $t0 and $t1.
+- **System calls.** `syscall` asks MARS for the service whose number is in $v0: printing and reading
+  integers, characters and strings, ending the program, or playing a MIDI note.
+
+The full explanation is in [MIPS assembly and the calling convention](../notes/mips-calling-convention.md).
+
 ## Tests
 
 `tests/run-tests.sh` runs each program in MARS, without its window, and compares what it prints with
 `tests/expected/`:
 
 - `for-loop`: the ten words of vector A after the loop, dumped by MARS;
+- `encodings`: the machine code of each instruction of `tests/encodings.s`, which MARS assembles without
+  running it;
 - `midi` and `menu`: what they print;
 - `minesweeper-*`: one recorded game per file of `tests/input/`, with the size, the seed and the moves:
   each size, an option that is not a, b or c, and a move outside the field.
@@ -102,3 +120,10 @@ Invalid option!
 ## Credits
 
 - `minesweeper/main.s`: The starter code came with the assignment.
+
+## References
+
+- PATTERSON, David A.; HENNESSY, John L. Organização e projeto de computadores. 3. ed. Campus, 2005.
+- SANDERSON, Pete; VOLLMAR, Kenneth. MARS 4.5, August 2014.
+
+See the [computer organization references](../../docs/references/computer-organization.md).

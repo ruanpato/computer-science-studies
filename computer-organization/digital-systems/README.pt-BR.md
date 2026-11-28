@@ -7,7 +7,7 @@ carries antecipadamente (carry lookahead) em vez de propagá-los de bit em bit.
 
 | | |
 |---|---|
-| Área | Organização de computadores |
+| Área | [Organização de computadores](../README.pt-BR.md) |
 | Linguagem e ferramentas | VHDL-2008 (`bit` e `std_logic`), GHDL |
 | Roda em | `vhdl` |
 
@@ -71,6 +71,21 @@ Nativo, com o GHDL instalado:
 
 Os comandos foram conferidos dentro do container, e não de forma nativa em nenhum sistema.
 
+## Conceitos
+
+- **Código Gray.** Dois números seguidos diferem em um bit. Cada bit Gray é o XOR de um bit binário com
+  o de cima, e cada bit binário é o XOR dos bits Gray do topo até ele, então um conversor desfaz o outro.
+- **Gera e propaga.** O bit $i$ de $x + y$ gera um vai-um quando $g_i = x_i y_i = 1$ e passa adiante o
+  vai-um que chega quando $p_i = x_i \oplus y_i = 1$, então $c_{i+1} = g_i + p_i c_i$.
+- **Antecipação de vai-um.** Expandindo essa equação, cada vai-um de um bloco de 4 bits vira uma soma de
+  produtos de $g$, $p$ e do vai-um de entrada, então todos ficam prontos depois do mesmo número de portas,
+  em vez de se propagarem de bit em bit. O somador de oito bits junta dois desses blocos, e entre eles o
+  vai-um se propaga; o `lookahead_adder` dá os sinais de grupo $G$ e $P$ que um segundo nível de
+  antecipação usaria.
+
+A explicação completa está em [circuitos combinacionais](../notes/combinational-circuits.pt-BR.md) e
+[antecipação de vai-um](../notes/carry-lookahead.pt-BR.md).
+
 ## Testes
 
 - **Testbenches que se conferem.** Cada testbench tem um processo `check` que espera as entradas mudarem
@@ -90,3 +105,11 @@ Os comandos foram conferidos dentro do container, e não de forma nativa em nenh
   segundo nível, que a pasta não tem.
 - Uma entrada que não muda, como o último par do `adder_8_bits_tb`, que repete o anterior, não é conferida
   de novo.
+
+## Referências
+
+- ASHENDEN, Peter J. The student's guide to VHDL. 2nd ed. Morgan Kaufmann, 2008.
+- D'AMORE, Roberto. VHDL: descrição e síntese de circuitos digitais. LTC, 2005.
+- PATTERSON, David A.; HENNESSY, John L. Organização e projeto de computadores. 3. ed. Campus, 2005.
+
+Veja as [referências de organização de computadores](../../docs/references/computer-organization.md).

@@ -7,7 +7,7 @@ maior valor e o índice do menor de um vetor, e o jogo de campo minado.
 
 | | |
 |---|---|
-| Área | Organização de computadores |
+| Área | [Organização de computadores](../../README.pt-BR.md) |
 | Linguagem e ferramentas | C, gcc, clang-format, Valgrind |
 | Roda em | `c-cpp` |
 
@@ -53,6 +53,19 @@ Enter the element of index 0:
 Largest value: 12
 Index of the smallest value: 1
 ```
+
+## Conceitos
+
+- **Uma matriz num vetor.** O campo é um vetor de $n^2$ inteiros guardado linha por linha, então a casa
+  $(i, j)$ é o elemento $i \cdot n + j$, a mesma conta de endereço da versão MIPS, sem o fator 4, que o C
+  aplica sozinho.
+- **Vizinhos nas bordas.** A casa à esquerda do elemento $k$ só existe quando $k \bmod n \neq 0$, a da
+  direita só quando $(k + 1) \bmod n \neq 0$, e a linha de cima só quando $k - n \geq 0$; sem essas
+  conferências a contagem dá a volta para o outro lado do campo ou lê antes do vetor.
+- **Testar um programa que sorteia.** O `rand` recebe a semente de `time`, então o teste carrega o
+  `fixed_time.so`, que faz o `time` devolver 0, e sai sempre o mesmo campo.
+
+O lado em assembly está explicado em [assembly MIPS e a convenção de chamada](../../notes/mips-calling-convention.pt-BR.md).
 
 ## Testes
 

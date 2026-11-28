@@ -8,7 +8,7 @@ endereçamento de vetores e matrizes na memória e rotinas chamadas com `jal`.
 
 | | |
 |---|---|
-| Área | Organização de computadores |
+| Área | [Organização de computadores](../README.pt-BR.md) |
 | Linguagem e ferramentas | assembly MIPS32, MARS 4.5 |
 | Roda em | `mips` |
 
@@ -28,7 +28,7 @@ endereçamento de vetores e matrizes na memória e rotinas chamadas com `jal`.
 | [assembly-exercises/midi.s](assembly-exercises/midi.s) | toca um som MIDI com a syscall 31 |
 | [minesweeper/main.s](minesweeper/main.s) | o jogo de campo minado |
 | [c-versions/](c-versions/README.pt-BR.md) | versões em C do exercício de vetor e do jogo, um trabalho à parte |
-| [tests/](tests/) | as entradas gravadas, as saídas esperadas e o script que as compara |
+| [tests/](tests/) | as entradas gravadas, as saídas esperadas, o `encodings.s` e o script que as compara |
 
 Cada rotina tem um cabeçalho com os registradores que lê, deixa e altera.
 
@@ -77,12 +77,31 @@ Enter the column (1 to n):
 Invalid option!
 ```
 
+## Conceitos
+
+- **Instruções.** Toda instrução MIPS é uma palavra de 32 bits num de três formatos, R, I e J; o
+  `tests/encodings.s` tem uma instrução de cada tipo que estes programas usam, e o teste confere a palavra
+  que o MARS escreve para ela.
+- **Endereçar um vetor ou uma matriz.** O elemento $x$ de um vetor de palavras fica no endereço do vetor
+  mais $4x$; a casa $(i, j)$ de uma matriz $n \times n$ guardada linha por linha é o elemento
+  $i \cdot n + j$.
+- **Chamadas.** O `jal` escreve o endereço de retorno em $ra e o `jr $ra` volta; uma rotina que chama outra
+  guarda antes o seu $ra na pilha. Os argumentos vão em $a0 a $a3, os resultados em $v0 e $v1, e $s0 a
+  $s7 têm de ser devolvidos sem mudança. O jogo foge disso de dois jeitos: a pilha dele cresce para cima,
+  e o `check_move` recebe os argumentos em $t0 e $t1.
+- **Chamadas de sistema.** O `syscall` pede ao MARS o serviço cujo número está em $v0: imprimir e ler
+  inteiros, caracteres e cadeias, terminar o programa ou tocar um som MIDI.
+
+A explicação completa está em [assembly MIPS e a convenção de chamada](../notes/mips-calling-convention.pt-BR.md).
+
 ## Testes
 
 O `tests/run-tests.sh` roda cada programa no MARS, sem a janela, e compara o que ele imprime com
 `tests/expected/`:
 
 - `for-loop`: as dez palavras do vetor A depois do laço, despejadas pelo MARS;
+- `encodings`: o código de máquina de cada instrução do `tests/encodings.s`, que o MARS monta sem
+  rodar;
 - `midi` e `menu`: o que eles imprimem;
 - `minesweeper-*`: uma partida gravada por arquivo de `tests/input/`, com o tamanho, a semente e as jogadas:
   cada tamanho, uma opção que não é a, b nem c, e uma jogada fora do campo.
@@ -103,3 +122,10 @@ O `tests/run-tests.sh` roda cada programa no MARS, sem a janela, e compara o que
 ## Créditos
 
 - `minesweeper/main.s`: The starter code came with the assignment.
+
+## Referências
+
+- PATTERSON, David A.; HENNESSY, John L. Organização e projeto de computadores. 3. ed. Campus, 2005.
+- SANDERSON, Pete; VOLLMAR, Kenneth. MARS 4.5, agosto de 2014.
+
+Veja as [referências de organização de computadores](../../docs/references/computer-organization.md).

@@ -1,8 +1,7 @@
 #!/bin/sh
 # Analyses and elaborates the three designs with GHDL, runs the testbenches that come with them and compares
 # each waveform, as a table of values (vcd-table), with the table in expected/. The waveforms are written to
-# build/ as VCD and GHW files. The four-bit adder and its testbench do not elaborate as they were written;
-# the script checks that this is still the case.
+# build/ as VCD and GHW files.
 set -u
 cd "$(dirname "$0")"
 mkdir -p build
@@ -25,7 +24,6 @@ simulate() { # testbench, stop time, name of the expected table
     ghdl --elab-run --workdir="$work" "$1" --stop-time="$2" --vcd="build/$3.vcd" --wave="build/$3.ghw" &&
         vcd-table "build/$3.vcd" | diff -u "expected/$3.txt" -
 }
-fails() { ! "$@"; }
 
 step "eight-bit adder: analyse" ghdl_a eight-bit-adder/GAP8.vhd eight-bit-adder/UCL8.vhd eight-bit-adder/SUM4Bits.vhd \
     eight-bit-adder/SUM8Bits.vhd eight-bit-adder/TSUM8Bits.vhd
@@ -43,8 +41,9 @@ step "binary to Gray: the waveform matches expected/binary-to-gray.txt" simulate
 step "Gray to binary: the waveform matches expected/gray-to-binary.txt" simulate TBGrayToBin 170ns gray-to-binary
 
 step "four-bit adder: analyse" ghdl_a four-bit-adder/Cgp.vhd four-bit-adder/ucl.vhd four-bit-adder/Somador4Bits.vhd
-step "four-bit adder: UL still does not elaborate (its instance of Cgp names ports Cgp does not have)" fails ghdl_e UL
-step "four-bit adder: TSoma still does not elaborate (its component UL has other ports than the entity)" fails ghdl_e TSoma
+step "four-bit adder: elaborate UL" ghdl_e UL
+step "four-bit adder: elaborate the testbench TSoma" ghdl_e TSoma
+step "four-bit adder: the waveform matches expected/four-bit-adder.txt" simulate TSoma 120ns four-bit-adder
 
 echo
 echo "$passed steps passed, $failed failed."

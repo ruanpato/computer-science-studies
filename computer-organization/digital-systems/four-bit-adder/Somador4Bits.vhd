@@ -6,9 +6,9 @@ architecture ATSoma of TSoma is
 
 	component UL is
 		port(X, Y : in bit_vector(3 downto 0);
-			 Z : in bit;
+			 C : in bit;
 			 S : out bit_vector(3 downto 0);
-			 Cre, BT : out bit); 
+			 Gen, Prop : out bit); 
 	end component UL;
 
 	signal X, Y, S : bit_vector(3 downto 0);

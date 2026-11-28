@@ -9,7 +9,7 @@ architecture AUL of UL is
 
 	component Cgp 
 		port(X, Y : in bit_vector(3 downto 0);
-		G, P : out bit_vector(3 downto 0));
+		M, N : out bit_vector(3 downto 0));
 	end component Cgp;
 
 	signal G, P : bit_vector(3 downto 0);

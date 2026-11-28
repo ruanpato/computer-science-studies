@@ -1,10 +1,1 @@
-sleeping-barber/sleeping_barber.c: warning: unused parameter 'idp' [-Wunused-parameter]
-sleeping-barber/sleeping_barber.c: warning: unused parameter 'idp' [-Wunused-parameter]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids conversion of function pointer to object pointer type [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids passing argument 3 of 'pthread_create' between function pointer and 'void *' [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids conversion of function pointer to object pointer type [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids passing argument 3 of 'pthread_create' between function pointer and 'void *' [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids conversion of function pointer to object pointer type [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: ISO C forbids passing argument 3 of 'pthread_create' between function pointer and 'void *' [-Wpedantic]
-sleeping-barber/sleeping_barber.c: warning: control reaches end of non-void function [-Wreturn-type]
 exit 0

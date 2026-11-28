@@ -28,6 +28,7 @@ void* average_slice(void* par) {// averages the cells first to last of the slice
         next = tmp;
         pthread_barrier_wait (&barrier);
     }
+    return NULL;
 }
 
 //Execution:

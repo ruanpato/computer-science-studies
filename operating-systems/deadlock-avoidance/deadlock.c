@@ -22,7 +22,8 @@ int main(void) {
 }
 
 void *thread1(void *data){
-    unsigned long i,j;
+    unsigned long i;
+    (void)data;
     if(pthread_mutex_lock(&mutex1) == 0) {
         printf("Thread ID%ld got mutex1.\n", pthread_self());
         for(i=0; i< 10000000; ++i); // just for wasting some time
@@ -39,10 +40,12 @@ void *thread1(void *data){
         printf("\nThread ID%ld did not get mutex1.\n", pthread_self());
         pthread_exit(NULL);
     }
+    return NULL;
 }
 
 void *thread2(void *data){
-    unsigned long i,j;
+    unsigned long i;
+    (void)data;
     if(pthread_mutex_lock(&mutex2) == 0) {
         printf("Thread ID%ld got mutex2.\n", pthread_self());
         for(i=0; i< 10000000; ++i); // just for wasting some time
@@ -59,4 +62,5 @@ void *thread2(void *data){
         printf("\nThread ID%ld did not get mutex2.\n", pthread_self());
         pthread_exit(NULL);
     }
+    return NULL;
 }

@@ -212,6 +212,7 @@ void * philosopher(void * philosopher) {
     eat(current);
 
     put_forks(current);
+    return NULL;
 }
 
 // Shuffles the list of names (Fisher-Yates), seeded with the clock, so that each run seats other philosophers.

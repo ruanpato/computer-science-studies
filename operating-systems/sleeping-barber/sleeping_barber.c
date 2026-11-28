@@ -10,7 +10,7 @@
 void * barber(void *idp);
 void * customer(void *idp);
 void serve_customer();
-void * init_customers();
+void * init_customers(void *arg);
 
 /* Mutex*/
 pthread_mutex_t service_lock;
@@ -29,6 +29,7 @@ int customers_who_left = 0;
 time_t waiting_time_sum;
 
 void *customer(void *idp) {
+    (void)idp;
     struct timeval start, stop;
 
     /* Lock semaphore "seats_lock" */
@@ -76,6 +77,7 @@ void *customer(void *idp) {
 }
 
 void *barber(void *idp) {
+    (void)idp;
     int counter = 0;
 
     while(1) {
@@ -123,14 +125,15 @@ void serve_customer() {
 }
 
 //creates threads with the function customer_function() representing the customers (we only call it once to creates all customers)
-void * init_customers() {
+void * init_customers(void *arg) {
+    (void)arg;
     int tmp;
     int counter = 0, created = 0;
     pthread_t customer_threads[total_customers];
 
     while(counter < total_customers) {
         /* Create a customer thread */
-        tmp = pthread_create(&customer_threads[created], NULL, (void *)customer, NULL);
+        tmp = pthread_create(&customer_threads[created], NULL, customer, NULL);
         if(tmp)
             printf("Failed to create thread.");
         else
@@ -146,6 +149,7 @@ void * init_customers() {
     /* Wait for every customer, so that main reads the counters after the last one */
     for (int i = 0; i < created; i++)
         pthread_join(customer_threads[i], NULL);
+    return NULL;
 }
 
 int main(int argc, char** argv) {
@@ -186,12 +190,12 @@ int main(int argc, char** argv) {
     available_seats = chair_count;
 
     /* Create barber thread*/
-    tmp = pthread_create(&barber_1, NULL, (void *)barber, NULL);
+    tmp = pthread_create(&barber_1, NULL, barber, NULL);
     if(tmp)
         printf("Failed to create thread.");
 
     /* Create customer_maker thread*/
-    tmp = pthread_create(&customer_maker, NULL, (void *)init_customers, NULL);
+    tmp = pthread_create(&customer_maker, NULL, init_customers, NULL);
     if(tmp)
         printf("Failed to create thread.");
 

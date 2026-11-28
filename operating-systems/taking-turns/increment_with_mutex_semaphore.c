@@ -12,7 +12,7 @@ int counter = 0, previous_thread = 2;
 sem_t semaphore;
 pthread_mutex_t lock;
 
-void* doSomeThing(void *arg) {
+void* take_turns(void *arg) {
     int id=*((int *) arg);
     bool status = true;
     while(1) {
@@ -48,7 +48,7 @@ int main(void) {
     while(i < 3) {
         int *arg = malloc(sizeof(*arg));
         *arg = i;
-        err = pthread_create(&(tid[i]), NULL, &doSomeThing, arg);
+        err = pthread_create(&(tid[i]), NULL, &take_turns, arg);
         if (err != 0)
             printf("\ncan't create thread :[%s]", strerror(err));
         i++;

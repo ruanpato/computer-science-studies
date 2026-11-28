@@ -13,26 +13,26 @@ void serve_customer();
 void * init_customers();
 
 /* Mutex*/
-pthread_mutex_t srvCust;
+pthread_mutex_t service_lock;
 
 /* Semaphores */
 sem_t barber_ready;
 sem_t customer_ready;
-sem_t modifySeats;
+sem_t seats_lock;
 
 /* Inputs */
-int chair_cnt=4;
-int total_custs=12;
+int chair_count=4;
+int total_customers=12;
 
 int available_seats;
-int no_served_custs = 0;
+int customers_who_left = 0;
 time_t waiting_time_sum;
 
 void *customer(void *idp) {
     struct timeval start, stop;
 
-    /* Lock semaphore "modifySeats" */
-    sem_wait(&modifySeats);
+    /* Lock semaphore "seats_lock" */
+    sem_wait(&seats_lock);
 
     /* If there is available seat*/
     if(available_seats >= 1) {
@@ -48,8 +48,8 @@ void *customer(void *idp) {
         /* Unlock semaphore "customer_ready" - set the customer ready to be served */
         sem_post(&customer_ready);
 
-        /* Unlock semaphore "modifySeats" */
-        sem_post(&modifySeats);
+        /* Unlock semaphore "seats_lock" */
+        sem_post(&seats_lock);
 
         /* Lock semaphore "barber_ready" - wait for barber to get ready */
         sem_wait(&barber_ready);
@@ -64,9 +64,9 @@ void *customer(void *idp) {
         printf("Customer[pid = %lu] is being served. \n", pthread_self());
     }
     else {
-        /* Unlock semaphore "modifySeats" */
-        sem_post(&modifySeats);
-        no_served_custs++;
+        /* Unlock semaphore "seats_lock" */
+        sem_post(&seats_lock);
+        customers_who_left++;
         printf("A Customer left.\n");
     }
 
@@ -80,30 +80,30 @@ void *barber(void *idp) {
         /* Lock semaphore "customer_ready" - try to get a customer or sleep if there is none */
         sem_wait(&customer_ready);
 
-        /* Lock semaphore "modifySeats" - try to get access to seats */
-        sem_wait(&modifySeats);
+        /* Lock semaphore "seats_lock" - try to get access to seats */
+        sem_wait(&seats_lock);
 
         /* Increment by 1 the available seats */
         available_seats++;
 
-        /* Unlock semaphore "modifySeats" */
-        sem_post(&modifySeats);
+        /* Unlock semaphore "seats_lock" */
+        sem_post(&seats_lock);
 
         /*Unlock semaphore "barber_ready" - set barber ready to serve" */
         sem_post(&barber_ready);
 
-        /* Lock mutex "srvCust - protect service from the same barber from other threads */
-        pthread_mutex_lock(&srvCust);
+        /* Lock mutex "service_lock" - protect service from the same barber from other threads */
+        pthread_mutex_lock(&service_lock);
 
         /* serve customer */
         serve_customer();
 
-        /* Unlock mutex "srvCust - finished service */
-        pthread_mutex_unlock(&srvCust);
+        /* Unlock mutex "service_lock" - finished service */
+        pthread_mutex_unlock(&service_lock);
 
         printf("Customer was served.\n");
         counter++;
-        if(counter == (total_custs - no_served_custs))
+        if(counter == (total_customers - customers_who_left))
             break;
 
     }
@@ -122,7 +122,7 @@ void * init_customers() {
     int tmp;
     int counter = 0;
 
-    while(counter < total_custs) {
+    while(counter < total_customers) {
         /* Declare and create a customer thread */
         pthread_t customer_thread;
         tmp = pthread_create(&customer_thread, NULL, (void *)customer, NULL);
@@ -143,11 +143,11 @@ int main(int argc, char** argv) {
         return 0;
     }
     //argv[0] is the program name
-    chair_cnt=atoi(argv[1]);   // chair count
-    total_custs=atoi(argv[2]); // customers amount
+    chair_count=atoi(argv[1]);   // chair count
+    total_customers=atoi(argv[2]); // customers amount
 
     //check if number of clients is greater than number of chairs
-    if (chair_cnt>=total_custs) {
+    if (chair_count>=total_customers) {
         printf("Number of customers must be greater than the number of chairs\n" );
         return 0;
     }
@@ -164,15 +164,15 @@ int main(int argc, char** argv) {
     int tmp;
 
     /* Initialize the mutex, should only be called once.*/
-    //used to unlock variables during service_customer variable (i.e: protects available_seats, no_served_custs, waiting_time_sum from being changed while serving a customer (Synchronization purpose))
-    pthread_mutex_init(&srvCust, NULL);
+    //used to unlock variables during service_customer variable (i.e: protects available_seats, customers_who_left, waiting_time_sum from being changed while serving a customer (Synchronization purpose))
+    pthread_mutex_init(&service_lock, NULL);
 
     /* Initialize semaphores */
     sem_init(&customer_ready, 0, 0);
     sem_init(&barber_ready, 0, 0);
-    sem_init(&modifySeats, 0, 1);
+    sem_init(&seats_lock, 0, 1);
 
-    available_seats = chair_cnt;
+    available_seats = chair_count;
 
     /* Create barber thread*/
     tmp = pthread_create(&barber_1, NULL, (void *)barber, NULL);
@@ -189,6 +189,6 @@ int main(int argc, char** argv) {
     pthread_join(customer_maker, NULL);
 
     printf("\n------------------------------------------------\n");
-    printf("Average customers' waiting time: %f ms.\n", (waiting_time_sum / (double) (total_custs - no_served_custs)));
-    printf("Number of customers that were forced to leave: %d\n", no_served_custs);
+    printf("Average customers' waiting time: %f ms.\n", (waiting_time_sum / (double) (total_customers - customers_who_left)));
+    printf("Number of customers that were forced to leave: %d\n", customers_who_left);
 }

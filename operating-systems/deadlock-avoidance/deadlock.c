@@ -6,16 +6,16 @@ void *thread1(void *data);
 void *thread2(void *data);
 
 pthread_mutex_t mutex1 = PTHREAD_MUTEX_INITIALIZER, mutex2 = PTHREAD_MUTEX_INITIALIZER;
-pthread_t Thread1, Thread2;
+pthread_t first_thread, second_thread;
 
 int main(void) {
-    pthread_create(&Thread1, NULL, thread1, NULL);
-    pthread_create(&Thread2, NULL, thread2, NULL);
+    pthread_create(&first_thread, NULL, thread1, NULL);
+    pthread_create(&second_thread, NULL, thread2, NULL);
     //now join them
-    pthread_join(Thread1, NULL);
-    printf("Thread ID%ld returned\n", Thread1);
-    pthread_join(Thread2, NULL);
-    printf("Thread ID%ld returned\n", Thread2);
+    pthread_join(first_thread, NULL);
+    printf("Thread ID%ld returned\n", first_thread);
+    pthread_join(second_thread, NULL);
+    printf("Thread ID%ld returned\n", second_thread);
 
 
     return 1;

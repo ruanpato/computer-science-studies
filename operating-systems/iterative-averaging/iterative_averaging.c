@@ -6,21 +6,21 @@
 
 pthread_barrier_t   barrier; // the barrier synchronization object
 
-typedef struct params {
+typedef struct averaging_slice {
     int iterations;
-    double* myNew;
-    double* myVal;
-    int m;
-    int n;
-} params;
+    double* next;
+    double* values;
+    int first;
+    int last;
+} averaging_slice;
 
-void* Avg(void* par) {//(int iterations, double* myNew, double* myVal, int m, int n)
-    params* p=par;
-    double* next = p->myNew;
-    double* curr = p->myVal;
+void* average_slice(void* par) {// averages the cells first to last of the slice, for every iteration
+    averaging_slice* p=par;
+    double* next = p->next;
+    double* curr = p->values;
 
     for (int iter = 0; iter < p->iterations; iter++) {
-        for (int j = p->m; j <= p->n; j++) {
+        for (int j = p->first; j <= p->last; j++) {
             next[j] = (curr[j - 1] + curr[j + 1]) / 2.0;
         }
         double* tmp = curr;
@@ -38,7 +38,7 @@ void* Avg(void* par) {//(int iterations, double* myNew, double* myVal, int m, in
 //i number of iterations
 int main(int argc, char** argv) {
     int iterations; //iterationss
-    int d; //number of threads
+    int thread_count; //number of threads
     int n; // array size
 
     if(argc<4) {
@@ -47,27 +47,27 @@ int main(int argc, char** argv) {
     }
     //argv[0] is the program name
     n=atoi(argv[1]);
-    d=atoi(argv[2]);
+    thread_count=atoi(argv[2]);
     iterations=atoi(argv[3]);
 
-    int slice=ceil((n*1.0f)/d);
-    double O[n+2];
-    double N[n+2];
-    memset( O, 0, n*sizeof(double) );
-    memset( N, 0, n*sizeof(double) );
-    O[n+1]=1;
-    N[n+1]=1;
+    int slice=ceil((n*1.0f)/thread_count);
+    double values[n+2];
+    double next_values[n+2];
+    memset( values, 0, n*sizeof(double) );
+    memset( next_values, 0, n*sizeof(double) );
+    values[n+1]=1;
+    next_values[n+1]=1;
 
-    params p[d];
+    averaging_slice p[thread_count];
     int count=0;
     for(int i=0;i<n;i=i+slice) {
         int s=i+1;
         int e=((i+slice)<n)?(i+slice):n;
         p[count].iterations=iterations;
-        p[count].myNew=N;
-        p[count].myVal=O;
-        p[count].m=s;
-        p[count].n=e;
+        p[count].next=next_values;
+        p[count].values=values;
+        p[count].first=s;
+        p[count].last=e;
         count++;
 
     }
@@ -77,7 +77,7 @@ int main(int argc, char** argv) {
     pthread_barrier_init (&barrier, NULL, count+1);
 
     for (int i=0;i<count;i++) {
-        pthread_create (&threads[i], NULL, Avg, &p[i]);
+        pthread_create (&threads[i], NULL, average_slice, &p[i]);
     }
 
 
@@ -86,7 +86,7 @@ int main(int argc, char** argv) {
     }
 
     for(int i=0;i<=n+1;i++) {
-        printf("%f , ",*(N+i));
+        printf("%f , ",*(next_values+i));
     }
     printf("\n");
     return 0;

@@ -12,13 +12,13 @@ typedef struct philosopher {
     int id;
     char name[MAX_NAME_LENGTH];
     pthread_t thread;
-} tp_philosopher;
+} philosopher_info;
 
-tp_philosopher philosophers[AMOUNT_OF_PHILOSOPHERS_NAMES];
+philosopher_info philosophers[AMOUNT_OF_PHILOSOPHERS_NAMES];
 sem_t desk; // Semaphore 
 sem_t forks[AMOUNT_OF_PHILOSOPHERS_NAMES]; // Forks semaphore (used instead mutexes)
 int amount_of_philosophers=0, philosophers_eating=0, 
-philosopher_already_eat=0, flag_read=0, phil_max=0;
+philosopher_already_eat=0, flag_read=0, most_eating=0;
 char philosophers_names[AMOUNT_OF_PHILOSOPHERS_NAMES][MAX_NAME_LENGTH] = {
     "A. J. Ayer",
     "Adolf Grünbaum",
@@ -159,7 +159,7 @@ int main() {
         pthread_join(philosophers[i].thread, NULL);
 
     printf("\n[INFO]     ! PHILOSOPHERS ALREADY EAT: %d\n", philosopher_already_eat);
-    printf("[INFO]     ! PHILOSOPHERS EATING AT SAME TIME: %d\n", phil_max);
+    printf("[INFO]     ! PHILOSOPHERS EATING AT SAME TIME: %d\n", most_eating);
 }
 
 void clean_screen() {
@@ -169,44 +169,44 @@ void clean_screen() {
 		system("clear");
 }
 
-void eat(tp_philosopher actual_philosopher) {
+void eat(philosopher_info current) {
     // Eating
     printf("[INFO]     ! PHILOSOPHERS EATING: %d\n", ++philosophers_eating);
-    phil_max = phil_max > philosophers_eating ? phil_max : philosophers_eating;
-	printf("[EATING]   @ {%d} %s IS EATING\n", actual_philosopher.id, actual_philosopher.name);
+    most_eating = most_eating > philosophers_eating ? most_eating : philosophers_eating;
+	printf("[EATING]   @ {%d} %s IS EATING\n", current.id, current.name);
 
 	sleep(2); // Sleep to "fill" the thread
-	printf("[FINISHED] # {%d} %s HAS FINISHED EATING\n", actual_philosopher.id, actual_philosopher.name);
+	printf("[FINISHED] # {%d} %s HAS FINISHED EATING\n", current.id, current.name);
     --philosophers_eating;
     ++philosopher_already_eat;
 }
 
-void take_forks(tp_philosopher actual_philosopher) {
-	sem_wait(&forks[actual_philosopher.id]); // Get the left fork 
-	sem_wait(&forks[(actual_philosopher.id+1)%amount_of_philosophers]); // Get the right fork
+void take_forks(philosopher_info current) {
+	sem_wait(&forks[current.id]); // Get the left fork 
+	sem_wait(&forks[(current.id+1)%amount_of_philosophers]); // Get the right fork
 }
 
-void think(tp_philosopher actual_philosopher) {
+void think(philosopher_info current) {
 	sem_wait(&desk); // Change desk semaphore ('ll "get forks")
-	printf("[THINKING] - {%d} %s IS THINKING\n", actual_philosopher.id, actual_philosopher.name);
+	printf("[THINKING] - {%d} %s IS THINKING\n", current.id, current.name);
 }
 
-void put_forks(tp_philosopher actual_philosopher) {
+void put_forks(philosopher_info current) {
 	sem_post(&desk); // Change desk semaphore ('ll "give back forks")
-	sem_post(&forks[(actual_philosopher.id+1)%amount_of_philosophers]); // Put on desk the right fork
-	sem_post(&forks[actual_philosopher.id]); // Put on desk the left fork
+	sem_post(&forks[(current.id+1)%amount_of_philosophers]); // Put on desk the right fork
+	sem_post(&forks[current.id]); // Put on desk the left fork
 }
 
 void * philosopher(void * philosopher) {
-	tp_philosopher actual_philosopher=*(tp_philosopher *)philosopher;
+	philosopher_info current=*(philosopher_info *)philosopher;
 
-    think(actual_philosopher);
+    think(current);
 
-    take_forks(actual_philosopher);
+    take_forks(current);
 
-    eat(actual_philosopher);
+    eat(current);
 
-    put_forks(actual_philosopher);
+    put_forks(current);
 }
 
 // Shuffles the list of names (Fisher-Yates), seeded with the clock, so that each run seats other philosophers.

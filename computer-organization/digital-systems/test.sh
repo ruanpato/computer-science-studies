@@ -18,7 +18,7 @@ step() { # description, command...
     fi
 }
 
-ghdl_a() { ghdl -a --std=08 --workdir="$work" "$@"; }
+ghdl_a() { ghdl -a --std=08 -Wall --warn-error --workdir="$work" "$@"; }
 ghdl_e() { ghdl -e --std=08 --workdir="$work" "$1"; }
 simulate() { # testbench, stop time, name of the expected table
     ghdl --elab-run --std=08 --workdir="$work" "$1" --stop-time="$2" --assert-level=error --vcd="build/$3.vcd" --wave="build/$3.ghw" &&

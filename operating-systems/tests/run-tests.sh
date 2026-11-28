@@ -100,6 +100,9 @@ barber() { # arguments...
     echo "exit $status"
 }
 check barber "four chairs and ten customers: each customer sits and is served, or leaves" barber 4 10
+check barber-helgrind "four chairs and ten customers share the counters without a data race, under Helgrind" sh -c '
+    valgrind --tool=helgrind --log-file=build/barber.helgrind build/sleeping_barber 4 10 > /dev/null
+    echo "$(grep -c "Possible data race" build/barber.helgrind) possible data races"'
 check barber-same-count "as many chairs as customers" sh -c 'build/sleeping_barber 5 5; echo "exit $?"'
 check barber-one-argument "only the number of chairs" sh -c 'build/sleeping_barber 4 > /dev/null 2>&1; echo "exit $?"'
 

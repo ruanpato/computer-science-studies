@@ -59,14 +59,16 @@ void *customer(void *idp) {
 
         double sec = (double)(stop.tv_usec - start.tv_usec) / 1000000 + (double)(stop.tv_sec - start.tv_sec);
 
-        /* Assigning the time spent to global variable (ms)*/
+        /* Assigning the time spent to global variable (ms), with the seats locked */
+        sem_wait(&seats_lock);
         waiting_time_sum += 1000 * sec;
+        sem_post(&seats_lock);
         printf("Customer[pid = %lu] is being served. \n", pthread_self());
     }
     else {
+        customers_who_left++;
         /* Unlock semaphore "seats_lock" */
         sem_post(&seats_lock);
-        customers_who_left++;
         printf("A Customer left.\n");
     }
 
@@ -103,7 +105,10 @@ void *barber(void *idp) {
 
         printf("Customer was served.\n");
         counter++;
-        if(counter == (total_customers - customers_who_left))
+        sem_wait(&seats_lock);
+        int everyone_done = counter == (total_customers - customers_who_left);
+        sem_post(&seats_lock);
+        if(everyone_done)
             break;
 
     }
@@ -120,14 +125,16 @@ void serve_customer() {
 //creates threads with the function customer_function() representing the customers (we only call it once to creates all customers)
 void * init_customers() {
     int tmp;
-    int counter = 0;
+    int counter = 0, created = 0;
+    pthread_t customer_threads[total_customers];
 
     while(counter < total_customers) {
-        /* Declare and create a customer thread */
-        pthread_t customer_thread;
-        tmp = pthread_create(&customer_thread, NULL, (void *)customer, NULL);
+        /* Create a customer thread */
+        tmp = pthread_create(&customer_threads[created], NULL, (void *)customer, NULL);
         if(tmp)
             printf("Failed to create thread.");
+        else
+            created++;
 
         /* Increment the counter */
         counter++;
@@ -135,6 +142,10 @@ void * init_customers() {
         /* Sleep for 100ms before creating another customer */
         usleep(100000);
     }
+
+    /* Wait for every customer, so that main reads the counters after the last one */
+    for (int i = 0; i < created; i++)
+        pthread_join(customer_threads[i], NULL);
 }
 
 int main(int argc, char** argv) {

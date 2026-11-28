@@ -96,6 +96,9 @@ $n$ is the number of elements. Insertion always walks to the last node and makes
 list with one node or none is the only case in $\Theta(1)$. Removal is fastest when the value is right after
 the head.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), which follows the list of
+this program and compares arrays and lists.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/circular-linked-list/`, compares what it prints with

@@ -60,6 +60,9 @@ de uma peça para jogá-la, `-1 -1` para comprar do monte e `-2 -2` para passar 
   que ele não vê (a sua mão e o monte), joga a primeira peça dele que encaixa na mesa nessa ordem e compra
   quando nenhuma encaixa.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), que trata das
+listas duplamente encadeadas em que ficam as peças.
+
 ## Testes
 
 Duas partidas gravadas rodam com os testes da área, com o relógio fixo para que as peças sejam

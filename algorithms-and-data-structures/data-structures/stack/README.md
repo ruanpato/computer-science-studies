@@ -103,6 +103,9 @@ flowchart TB
 $n$ is the number of elements. The stack of products takes space for its whole capacity when it starts, and
 the stack of characters has room for the 1123 characters of the sentence.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), with the word reversal as
+its worked example of a stack.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/stack/`, compares what it prints with the recorded

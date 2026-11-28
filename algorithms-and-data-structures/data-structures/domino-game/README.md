@@ -59,6 +59,9 @@ numbers of a piece to play it, `-1 -1` to draw from the pile and `-2 -2` to pass
   cannot see (your hand and the pile), plays the first of its pieces that fits the table in that order, and
   draws when none fits.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), which covers the doubly
+linked lists the pieces are kept in.
+
 ## Tests
 
 Two recorded games run with the tests of the area, with the clock fixed so that the pieces are dealt the

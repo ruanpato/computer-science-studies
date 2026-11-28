@@ -96,6 +96,9 @@ flowchart LR
 $n$ is the number of elements. The best cases are a value that goes, or is found, at the head. Each node takes
 one value and one pointer, $\Theta(n)$ for the list.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), which follows an insertion
+and a removal of `sorted_integers.c` step by step.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/singly-linked-list/`, compares what it prints with

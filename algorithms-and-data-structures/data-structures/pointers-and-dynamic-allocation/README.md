@@ -128,6 +128,9 @@ flowchart LR
 $n$ is the number of elements. The best case of a `realloc` keeps the block in place without copying; the
 worst copies every element each time.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), which follows the growth of
+the array of `growing_array.c` step by step.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/pointers-and-dynamic-allocation/`, compares what it

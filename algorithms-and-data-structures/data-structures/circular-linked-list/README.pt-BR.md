@@ -97,6 +97,9 @@ $n$ é o número de elementos. A inserção sempre anda até o último nó e faz
 uma lista com um nó ou nenhum é o único caso em $\Theta(1)$. A remoção é mais rápida quando o valor vem logo
 depois da cabeça.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), que acompanha a
+lista deste programa e compara vetores e listas.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/circular-linked-list/`, compara o que ele imprime

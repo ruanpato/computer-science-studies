@@ -95,6 +95,9 @@ flowchart LR
 $n$ é o número de elementos. Ligar o nó no fim é $\Theta(1)$; a conferência de código repetido percorre a
 lista, e só é imediata com a lista vazia. Remover confere o código e depois percorre a lista inteira.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), que acompanha os
+quatro casos de uma remoção.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/doubly-linked-list/`, compara o que ele imprime

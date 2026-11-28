@@ -103,6 +103,9 @@ flowchart TB
 $n$ é o número de elementos. A pilha de produtos ocupa o espaço da capacidade inteira desde o início, e a
 pilha de caracteres tem lugar para os 1123 caracteres da frase.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), com a inversão de
+palavras como exemplo resolvido de pilha.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/stack/`, compara o que ele imprime com a saída

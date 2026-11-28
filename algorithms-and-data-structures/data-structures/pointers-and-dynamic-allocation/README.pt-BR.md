@@ -129,6 +129,9 @@ flowchart LR
 $n$ é o número de elementos. No melhor caso o `realloc` mantém o bloco no lugar, sem copiar; no pior, copia
 todos os elementos a cada vez.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), que acompanha
+passo a passo o crescimento do vetor de `growing_array.c`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/pointers-and-dynamic-allocation/`, compara o que

@@ -95,6 +95,9 @@ $n$ is the number of elements. Linking the node at the end is $\Theta(1)$; the c
 the list, and is immediate only when the list is empty. Removing checks the code and then walks the whole
 list.
 
+The full explanation is in [Linear structures](../../notes/linear-structures.md), which follows the four cases
+of a removal.
+
 ## Tests
 
 Each case runs the program on a recorded input in `tests/doubly-linked-list/`, compares what it prints with

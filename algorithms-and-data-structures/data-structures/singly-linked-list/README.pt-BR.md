@@ -96,6 +96,9 @@ flowchart LR
 $n$ é o número de elementos. Os melhores casos são um valor que vai para a cabeça, ou é achado nela. Cada nó
 ocupa um valor e um ponteiro, $\Theta(n)$ para a lista.
 
+A explicação completa está em [Estruturas lineares](../../notes/linear-structures.pt-BR.md), que acompanha
+passo a passo uma inserção e uma remoção de `sorted_integers.c`.
+
 ## Testes
 
 Cada caso roda o programa com uma entrada gravada em `tests/singly-linked-list/`, compara o que ele imprime

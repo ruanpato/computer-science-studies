@@ -204,7 +204,7 @@ game_menu:
     #   stack: does not save $ra itself (bomb_ends_game saves it around its two print calls); returns with jr $ra
     #          only after a valid move that does not win; otherwise it jumps to bomb_ends_game or victory_end
     #          (both end in exit) or to invalid_option (back to menu_loop)
-    #   note: the cells are read before the range check, and the check (n < i, n < j) lets i == n or j == n through
+    #   note: the cells are read before the range check, which rejects i or j below 0 or from n on
     check_move:
         sw      $t0, i_pos                                                  # Save i in i_pos
         sw      $t1, j_pos                                                  # Save i in j_pos
@@ -228,15 +228,15 @@ game_menu:
         
         add     $a1, $zero, 0                                               # Zero invalid-position errors
 
-        slt     $a0, $s0, $v0                                               # if (n < i)
-        add     $a1, $a1, $a0                                               # Add one if n < j
+        sge     $a0, $v0, $s0                                               # if (i >= n)
+        add     $a1, $a1, $a0                                               # Add one if i >= n
         slt     $a0, $v0, $zero                                             # if (i < 0)
-        add     $a1, $a1, $a0                                               # Add one if n < i
+        add     $a1, $a1, $a0                                               # Add one if i < 0
 
         slt     $a0, $v1, $zero                                             # if (j < 0)
-        add     $a1, $a1, $a0                                               # Add one if n < j
-        slt     $a0, $s0, $v1                                               # if (n < j)
-        add     $a1, $a1, $a0                                               # Add one if n < i
+        add     $a1, $a1, $a0                                               # Add one if j < 0
+        sge     $a0, $v1, $s0                                               # if (j >= n)
+        add     $a1, $a1, $a0                                               # Add one if j >= n
 
         bne     $a1, $zero, invalid_option                                  # If it tries to access an invalid position
 

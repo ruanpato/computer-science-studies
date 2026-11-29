@@ -1,5 +1,1 @@
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
 exit 0

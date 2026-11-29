@@ -1,7 +1,3 @@
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
-src/services/custom_string.c: warning: non-ISO-standard escape sequence, '\e'
 src/services/socket.c: warning: unused variable 'incoming_message' [-Wunused-variable]
 src/services/socket.c: warning: unused parameter 'my_socket' [-Wunused-parameter]
 src/services/socket.c: warning: control reaches end of non-void function [-Wreturn-type]

@@ -1,0 +1,38 @@
+**English** · [Português](README.pt-BR.md)
+
+# Algorithms and data structures
+
+Programs in C and C++ from first loops and arrays to graphs: exercise lists on the basics of the language,
+stacks, linked lists, sorting, searching, hashing and trees, graph searches and minimum spanning trees, and
+judge problems on greedy algorithms, flows and number theory. Each folder below is a work of its own, with
+its README and its tests.
+
+| Work | What it shows | Runs in |
+|---|---|---|
+| [programming-fundamentals](programming-fundamentals/README.md) | first programs in C: sequential code, conditionals, loops and arrays in five exercise lists, and a list that redoes some of them with functions and formatted tables | `c-cpp` |
+| [data-structures](data-structures/README.md) | pointers and dynamic allocation, stacks, linked lists, sorting, searching, hashing and trees, most of them with a menu in the terminal | `c-cpp` |
+| [graphs/graph-search](graphs/graph-search/README.md) | depth-first and breadth-first search between two vertices of a graph read as a matrix | `c-cpp` |
+| [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
+| [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, most of them stubs, and notes of nine lessons | `c-cpp` |
+
+From the root of the repository:
+
+```sh
+./run algorithms-and-data-structures/data-structures test           # build, check and run the programs of one work
+./run algorithms-and-data-structures/graphs/graph-search run        # run a program, reading the keyboard
+./run --all test                                                    # test every work of the repository
+```
+
+On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of each work gives the native
+commands.
+
+## Concepts
+
+| Note | What it explains |
+|---|---|
+| [Linear structures](notes/linear-structures.md) | arrays, stacks and linked lists: how each one lays out its elements in memory, and which operations that makes cheap |
+| [Sorting and searching](notes/sorting-and-searching.md) | two simple sorts, binary search and a hash table with chaining, as the programs of this area do them |
+| [Search trees](notes/search-trees.md) | binary search trees and AVL trees, their height and the rotations that keep it near $\log_2 n$ |
+| [Graphs](notes/graphs.md) | depth-first and breadth-first search, and Prim's and Kruskal's minimum spanning trees |
+
+The books are in the [algorithms and data structures references](../docs/references/algorithms-and-data-structures.md).

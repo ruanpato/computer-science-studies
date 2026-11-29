@@ -1,0 +1,38 @@
+[English](README.md) · **Português**
+
+# Algoritmos e estruturas de dados
+
+Programas em C e C++ dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
+linguagem, pilhas, listas encadeadas, ordenação, busca, hashing e árvores, buscas em grafos e árvores
+geradoras mínimas, e problemas de juízes online sobre algoritmos gulosos, fluxos e teoria dos números. Cada
+pasta abaixo é um trabalho, com o seu README e os seus testes.
+
+| Trabalho | O que mostra | Roda em |
+|---|---|---|
+| [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, e uma lista que refaz alguns deles com funções e tabelas formatadas | `c-cpp` |
+| [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, listas encadeadas, ordenação, busca, hashing e árvores, a maior parte com um menu no terminal | `c-cpp` |
+| [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
+| [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
+| [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
+
+Da raiz do repositório:
+
+```sh
+./run algorithms-and-data-structures/data-structures test           # compila, confere e roda os programas de um trabalho
+./run algorithms-and-data-structures/graphs/graph-search run        # roda um programa, lendo o teclado
+./run --all test                                                    # testa todos os trabalhos do repositório
+```
+
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O README de cada trabalho dá os comandos
+nativos.
+
+## Conceitos
+
+| Texto | O que explica |
+|---|---|
+| [Estruturas lineares](notes/linear-structures.pt-BR.md) | vetores, pilhas e listas encadeadas: como cada uma guarda os seus elementos na memória, e quais operações isso deixa baratas |
+| [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | duas ordenações simples, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |
+| [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |
+| [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |
+
+Os livros estão nas [referências de algoritmos e estruturas de dados](../docs/references/algorithms-and-data-structures.md).

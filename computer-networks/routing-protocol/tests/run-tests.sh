@@ -32,12 +32,13 @@ diagnostics() { # log
     sed -n 's/^\([^:]*\):[0-9]*:[0-9]*: \(warning\|error\): /\1: \2: /p' "$1"
 }
 
-# Builds with the Makefile and prints its diagnostics and its exit status.
+# Builds with the Makefile and prints its diagnostics, the errors of make without their line numbers, and
+# its exit status.
 make_build() {
     make -s > build/make.log 2>&1
     status=$?
     diagnostics build/make.log
-    grep '\*\*\*' build/make.log
+    sed -n 's/^\([^:]*\):[0-9]*: \*\*\* /\1: *** /p' build/make.log
     echo "exit $status"
 }
 

@@ -1,2 +1,2 @@
-Makefile:27: *** missing separator.  Stop.
+Makefile: *** missing separator.  Stop.
 exit 2

@@ -7,7 +7,7 @@ void extended_gcd(int, int);
 ll fast_exp(ll, ll, ll);
 int multiplicative_inverse(int, int);
 
-int main(int argc, char **argv) {
+int main(void) {
     int n, e, c, phi;
     scanf("%d %d %d", &n, &e, &c);
     phi = calculate_phi(n);

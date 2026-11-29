@@ -1,3 +1,1 @@
-rsa.c: warning: unused parameter 'argc' [-Wunused-parameter]
-rsa.c: warning: unused parameter 'argv' [-Wunused-parameter]
 exit 0

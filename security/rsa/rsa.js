@@ -1,4 +1,8 @@
-var input = require('fs').readFileSync('/home/user/Área de Trabalho/teste/inputs/rsa_in_1', 'utf8');
+if (process.argv.length < 3) {
+  console.error('usage: node rsa.js <file>, where the first line of the file is "n e c"');
+  process.exit(2);
+}
+var input = require('fs').readFileSync(process.argv[2], 'utf8');
 var [n, e ,c] = input.split('\n')[0].split(' ');
 
 var x, y, d;

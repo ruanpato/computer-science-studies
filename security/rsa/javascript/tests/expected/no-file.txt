@@ -1,0 +1,2 @@
+usage: node rsa.js <file>, where the first line of the file is "n e c"
+exit 2

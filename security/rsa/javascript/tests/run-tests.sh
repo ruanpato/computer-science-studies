@@ -26,9 +26,9 @@ check() { # name, description, command...
 
 for input in ../tests/cases/*.in; do
     name=$(basename "$input" .in)
-    check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "
-        RSA_INPUT=$input node --require ./tests/fixed-path.cjs ../rsa.js; echo \"exit \$?\""
+    check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "node ../rsa.js $input; echo \"exit \$?\""
 done
+check no-file "without a file, the program prints how to call it and exits with 2" sh -c 'node ../rsa.js; echo "exit $?"'
 
 [ "$record" = yes ] && exit 0
 echo

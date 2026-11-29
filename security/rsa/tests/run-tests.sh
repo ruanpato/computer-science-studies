@@ -35,6 +35,8 @@ build() {
 
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
 check format "rsa.c follows the .clang-format of the repository" clang-format --dry-run --Werror rsa.c
+check memcheck "the textbook case reads and writes only memory it owns, under Memcheck" sh -c '
+    valgrind -q --error-exitcode=1 --leak-check=full build/rsa < tests/cases/textbook.in > /dev/null; echo "exit $?"'
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "build/rsa < $input; echo \"exit \$?\""

@@ -10,6 +10,7 @@ Rules:
 - "Checked" says when and where the entry was confirmed (publisher page, library catalogue, doi.org).
 - Prefer the bibliography of the course syllabus; add other sources when a work needs them.
 - An entry that could not be checked goes under "Not verified yet" and is not cited anywhere else.
+- Link the list from the README of the area, in both languages. `tools/check_references.py` checks the list.
 Delete these comments.
 -->
 

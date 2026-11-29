@@ -119,6 +119,12 @@ Two checks keep the repository publishable. Both only read, and both are tested 
 - `checks.local.toml`, at the root and ignored by Git, holds rules for one machine; `include = [...]` names
   more rules files.
 
+`tools/check_references.py` checks the reference lists of `docs/references/`: the sections of the template,
+one key per row, the check digit of each ISBN-13, the syntax of each DOI, a URL for each standard or manual,
+a date no later than today in "Checked", and a link to the list from the README of its area, in English
+and in Portuguese. It also checks the check digit of every ISBN-13 written in a Markdown file. It needs no
+network, so it does not tell whether a DOI resolves. `./run tools test` runs it with its tests.
+
 ## Commits
 
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), in English: `type(scope): subject`.

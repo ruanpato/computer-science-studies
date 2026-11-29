@@ -10,8 +10,8 @@
 // TODO use semaphore as queue elements counter
 
 void destroy_queue(tp_struct_queue* queue) {
-   tp_struct_queue_node* aux_node = (tp_struct_queue_node*) malloc(sizeof(tp_struct_queue_node));
-   tp_struct_queue_node* iterator_node = (tp_struct_queue_node*) malloc(sizeof(tp_struct_queue_node));
+   tp_struct_queue_node* aux_node = NULL;
+   tp_struct_queue_node* iterator_node = NULL;
    iterator_node = queue->most_left;
    while (iterator_node != NULL) {
       if (iterator_node->left == NULL && iterator_node->right == NULL) {

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the RSA program in JavaScript, ../rsa.js, on each public key and ciphertext of ../tests/cases/ and
+# Runs the RSA program in JavaScript, rsa.js, on each public key and ciphertext of ../tests/cases/ and
 # compares what it prints with tests/expected/. Each case is a line "n e c"; the program prints the message.
 #
 #   sh tests/run-tests.sh            check
@@ -26,9 +26,9 @@ check() { # name, description, command...
 
 for input in ../tests/cases/*.in; do
     name=$(basename "$input" .in)
-    check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "node ../rsa.js $input; echo \"exit \$?\""
+    check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "node rsa.js $input; echo \"exit \$?\""
 done
-check no-file "without a file, the program prints how to call it and exits with 2" sh -c 'node ../rsa.js; echo "exit $?"'
+check no-file "without a file, the program prints how to call it and exits with 2" sh -c 'node rsa.js; echo "exit $?"'
 
 [ "$record" = yes ] && exit 0
 echo

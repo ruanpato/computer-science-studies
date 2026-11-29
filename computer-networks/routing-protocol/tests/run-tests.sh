@@ -86,6 +86,12 @@ check main "the program starts and ends without printing anything" build_and_run
 check queue-and-messages "messages pushed to a queue and popped, printed after each step" \
     build_and_run queue_and_messages tests/queue_and_messages.c src/services/message.c \
     src/services/queue.c src/services/custom_string.c
+check queue-and-messages-asan "the same run reads and writes only memory it allocated, under AddressSanitizer" sh -c '
+    gcc '"$flags"' -g -fsanitize=address -o build/queue_and_messages_asan tests/queue_and_messages.c \
+        src/services/message.c src/services/queue.c src/services/custom_string.c 2> build/queue_and_messages_asan.log
+    ASAN_OPTIONS=detect_leaks=0 build/queue_and_messages_asan > /dev/null 2> build/queue_and_messages.asan
+    echo "$(grep -c "ERROR: AddressSanitizer" build/queue_and_messages.asan) errors"
+    grep -o "ERROR: AddressSanitizer: [a-z-]*" build/queue_and_messages.asan'
 check socket "a socket opens on the default server, and an address that is not valid ends the program" \
     build_and_run socket_addresses tests/socket_addresses.c src/services/socket.c
 

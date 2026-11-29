@@ -7,19 +7,19 @@
 tp_message new_message(char payload[], char destination_router_id[], char origin_router_id[], char type[]) {
    tp_message message;
    // payload
-   message.payload.payload_data = (char*) malloc(sizeof(&payload));
+   message.payload.payload_data = (char*) malloc(strlen(payload) + 1);
    strcpy(message.payload.payload_data, payload);
 
    // destination_router_id
-   message.header.destination_router_id = (char*) malloc(sizeof(&destination_router_id));
+   message.header.destination_router_id = (char*) malloc(strlen(destination_router_id) + 1);
    strcpy(message.header.destination_router_id, destination_router_id);
 
    // origin_router_id
-   message.header.origin_router_id = (char*) malloc(sizeof(&origin_router_id));
+   message.header.origin_router_id = (char*) malloc(strlen(origin_router_id) + 1);
    strcpy(message.header.origin_router_id, origin_router_id);
 
    // type
-   message.header.type = (char*) malloc(sizeof(&type));
+   message.header.type = (char*) malloc(strlen(type) + 1);
    strcpy(message.header.type, type);
 
    return message;

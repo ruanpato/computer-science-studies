@@ -9,7 +9,7 @@
 }
 
 Queue created: 0
-0:
+1:
 {
   "header": {
     "destination_router_id": "dest_id",
@@ -19,7 +19,7 @@ Queue created: 0
   "payload": "payload content"
 }
 
-0
+2
 most_left:
 {
   "header": {
@@ -40,7 +40,7 @@ most_right:
   "payload": "payload content"
 }
 
-0
+2
 most_left:
 {
   "header": {
@@ -61,7 +61,7 @@ most_right:
   "payload": "payload content2"
 }
 
-0
+3
 most_left:
 {
   "header": {
@@ -82,7 +82,7 @@ most_right:
   "payload": "payload content2"
 }
 
-0
+4
 most_left:
 {
   "header": {

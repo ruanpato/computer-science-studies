@@ -86,7 +86,7 @@ void push_queue(tp_struct_queue* queue, tp_message message) {
       new_node->right = NULL;
       queue->most_left = new_node;
       queue->most_right = new_node;
-      queue++;
+      queue->queue_size++;
       return;
    }
    // Add to left
@@ -94,6 +94,6 @@ void push_queue(tp_struct_queue* queue, tp_message message) {
    new_node->left = NULL;
    queue->most_left->left = new_node;
    queue->most_left = new_node;
-   queue++;
+   queue->queue_size++;
    return;
 }

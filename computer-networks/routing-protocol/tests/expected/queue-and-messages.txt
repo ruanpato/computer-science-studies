@@ -1,1 +1,106 @@
-does not build
+[47m[31m[4mtest[0m
+{
+  "header": {
+    "destination_router_id": "dest_id",
+    "origin_router_id": "orig_id",
+    "type": "control"
+  }
+  "payload": "payload content"
+}
+
+Queue created: 0
+0:
+{
+  "header": {
+    "destination_router_id": "dest_id",
+    "origin_router_id": "orig_id",
+    "type": "control"
+  }
+  "payload": "payload content"
+}
+
+0
+most_left:
+{
+  "header": {
+    "destination_router_id": "dest_id2",
+    "origin_router_id": "orig_id2",
+    "type": "control2"
+  }
+  "payload": "payload content2"
+}
+
+most_right:
+{
+  "header": {
+    "destination_router_id": "dest_id",
+    "origin_router_id": "orig_id",
+    "type": "control"
+  }
+  "payload": "payload content"
+}
+
+0
+most_left:
+{
+  "header": {
+    "destination_router_id": "dest_id2",
+    "origin_router_id": "orig_id2",
+    "type": "control2"
+  }
+  "payload": "payload content2"
+}
+
+most_right:
+{
+  "header": {
+    "destination_router_id": "dest_id2",
+    "origin_router_id": "orig_id2",
+    "type": "control2"
+  }
+  "payload": "payload content2"
+}
+
+0
+most_left:
+{
+  "header": {
+    "destination_router_id": "0001",
+    "origin_router_id": "0002",
+    "type": "message"
+  }
+  "payload": "Lorem Ipsum"
+}
+
+most_right:
+{
+  "header": {
+    "destination_router_id": "dest_id2",
+    "origin_router_id": "orig_id2",
+    "type": "control2"
+  }
+  "payload": "payload content2"
+}
+
+0
+most_left:
+{
+  "header": {
+    "destination_router_id": "0002",
+    "origin_router_id": "0001",
+    "type": "control"
+  }
+  "payload": "Ipsum Lorem"
+}
+
+most_right:
+{
+  "header": {
+    "destination_router_id": "dest_id2",
+    "origin_router_id": "orig_id2",
+    "type": "control2"
+  }
+  "payload": "payload content2"
+}
+
+exit 0

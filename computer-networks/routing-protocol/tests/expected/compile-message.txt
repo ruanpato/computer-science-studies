@@ -1,6 +1,1 @@
-src/services/../headers/message.h: warning: declaration does not declare anything
-src/services/message.c: error: 'tp_message' {aka 'struct message'} has no member named 'payload'
-src/services/message.c: error: 'tp_message' {aka 'struct message'} has no member named 'payload'
-src/services/message.c: error: 'tp_message' {aka 'struct message'} has no member named 'payload'
-src/services/message.c: error: 'tp_message' {aka 'struct message'} has no member named 'payload'
-exit 1
+exit 0

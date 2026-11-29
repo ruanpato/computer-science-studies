@@ -12,7 +12,7 @@ typedef struct message {
    union payload {
       char* payload_data;
       //tp_distance_vector* payload_routing;
-   };
+   } payload;
 } tp_message;
 
 tp_message new_message(char payload[], char destination_router_id[], char origin_router_id[], char type[]);

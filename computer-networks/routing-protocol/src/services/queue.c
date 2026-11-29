@@ -70,6 +70,7 @@ void pop_queue(tp_struct_queue* queue) {
    // List with more than one element
    queue->most_right = aux_node->left;
    queue->most_right->right = NULL;
+   queue->queue_size--;
    free(aux_node);
    return;
 }

@@ -40,7 +40,7 @@ most_right:
   "payload": "payload content"
 }
 
-2
+1
 most_left:
 {
   "header": {
@@ -61,7 +61,7 @@ most_right:
   "payload": "payload content2"
 }
 
-3
+2
 most_left:
 {
   "header": {
@@ -82,7 +82,7 @@ most_right:
   "payload": "payload content2"
 }
 
-4
+3
 most_left:
 {
   "header": {

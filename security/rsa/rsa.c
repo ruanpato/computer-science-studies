@@ -20,20 +20,19 @@ int main(int argc, char **argv) {
 int calculate_phi(int n) {
     int result = n;
     for (int i = 2; i * i <= n; i++) {
-        if(n % i == 0) {
-            while(n % i == 0)
+        if (n % i == 0) {
+            while (n % i == 0)
                 n /= i;
             result -= result / i;
         }
     }
-    if(n > 1)
+    if (n > 1)
         result -= result / n;
 
     return result;
-
 }
 
-ll fast_exp(ll p, ll q, ll m){
+ll fast_exp(ll p, ll q, ll m) {
     ll r = 1;
     for (; q; q >>= 1) {
         if (q & 1)

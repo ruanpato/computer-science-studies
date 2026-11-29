@@ -33,6 +33,7 @@ build() {
 }
 
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
+check format "rsa.c follows the .clang-format of the repository" clang-format --dry-run --Werror rsa.c
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "build/rsa < $input; echo \"exit \$?\""

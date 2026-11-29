@@ -24,6 +24,7 @@ check() { # name, description, command...
     fi
 }
 
+check format "rsa.js follows prettier, with the indentation of the .editorconfig of the repository" prettier --check --log-level warn rsa.js
 for input in ../tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the message of the ciphertext in tests/cases/$name.in" sh -c "node rsa.js $input; echo \"exit \$?\""

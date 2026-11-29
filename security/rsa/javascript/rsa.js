@@ -1,13 +1,15 @@
+import { readFileSync } from "node:fs";
+
 if (process.argv.length < 3) {
   console.error(
     'usage: node rsa.js <file>, where the first line of the file is "n e c"',
   );
   process.exit(2);
 }
-var input = require("fs").readFileSync(process.argv[2], "utf8");
-var [n, e, c] = input.split("\n")[0].split(" ");
+const input = readFileSync(process.argv[2], "utf8");
+const [nText, eText, cText] = input.split("\n")[0].split(" ");
 
-var x, y, d;
+let x, y;
 
 /**
  * calculatePhi.
@@ -70,7 +72,6 @@ const extendedGCD = (a, b) => {
   if (!b) {
     x = 1;
     y = 0;
-    d = parseInt(a, 10);
     return;
   }
   extendedGCD(b, a % b);
@@ -96,11 +97,10 @@ const multiplicativeInverse = (a, m) => {
 };
 
 (function () {
-  let phi;
-  n = parseInt(n, 10);
-  e = parseInt(e, 10);
-  c = parseInt(c, 10);
-  phi = parseInt(calculatePhi(n), 10);
-  let d = multiplicativeInverse(e, phi);
+  const n = parseInt(nText, 10);
+  const e = parseInt(eText, 10);
+  const c = parseInt(cText, 10);
+  const phi = parseInt(calculatePhi(n), 10);
+  const d = multiplicativeInverse(e, phi);
   console.log(fastExp(c, d, n));
 })();

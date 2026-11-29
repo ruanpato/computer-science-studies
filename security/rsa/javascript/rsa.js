@@ -76,7 +76,7 @@ const extendedGCD = (a, b) => {
   }
   extendedGCD(b, a % b);
   const auxX = parseInt(y, 10);
-  const auxY = parseInt(x - (a / b) * y, 10);
+  const auxY = parseInt(x - Math.trunc(a / b) * y, 10);
   x = parseInt(auxX, 10);
   y = parseInt(auxY, 10);
 };

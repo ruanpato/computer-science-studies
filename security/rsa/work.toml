@@ -1,0 +1,6 @@
+# The RSA program in C, built with gcc; tests/run-tests.sh compares what it prints with tests/expected/.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/rsa"
+clean = "make clean"

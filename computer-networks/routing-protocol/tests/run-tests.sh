@@ -35,7 +35,7 @@ diagnostics() { # log
 # Builds with the Makefile and prints its diagnostics, the errors of make without their line numbers, and
 # its exit status.
 make_build() {
-    make -s > build/make.log 2>&1
+    make -s -B > build/make.log 2>&1
     status=$?
     diagnostics build/make.log
     sed -n 's/^\([^:]*\):[0-9]*: \*\*\* /\1: *** /p' build/make.log
@@ -70,6 +70,8 @@ build_and_run() { # program, sources...
 }
 
 check make "the Makefile builds the program" make_build
+check program "the program built by the Makefile starts and ends without printing anything" sh -c '
+    ./sockets-and-routing; echo "exit $?"'
 
 for source in src/main.c src/services/*.c; do
     check "compile-$(basename "$source" .c)" "$source compiles with gcc -Wall -Wextra -Wpedantic" \

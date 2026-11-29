@@ -17,33 +17,34 @@ C_SOURCE=$(wildcard ./src/services/*.c)
 H_SOURCE=$(wildcard ./src/headers/*.h)
 
 # Object files
-OBJ=$(subst .c, .o, $(subst src,objects,$(C/SOURCE)))
+OBJ=$(subst .c,.o,$(subst src,objects,$(C_SOURCE)))
 
 # Command used at clean target
 RM=rm -rf
 
 # Compilation
 all: $(PROJ_NAME)
-@echo 'Building binary using GCC linker: $@'
-$(CC) $^ -o $@
-@echo 'Finished building binary: $@'
-@echo ' '
 
-./objects/%.o: ./src/%.c ./src/%.h
-    @ echo 'Building target using GCC compiler: $<'
-    $(CC) $< $(CC_FLAGS) -o $@
-    @ echo ' '
- 
-./objects/main.o: ./src/main.c $(H_SOURCE)
-    @ echo 'Building target using GCC compiler: $<'
-    $(CC) $< $(CC_FLAGS) -o $@
-    @ echo ' '
- 
+$(PROJ_NAME): $(OBJ) ./objects/main.o
+	@ echo 'Building binary using GCC linker: $@'
+	$(CC) $^ -o $@
+	@ echo 'Finished building binary: $@'
+	@ echo ' '
+
+./objects/%.o: ./src/%.c $(H_SOURCE) | objFolder
+	@ echo 'Building target using GCC compiler: $<'
+	$(CC) -c $< $(CC_FLAGS) -o $@
+	@ echo ' '
+
+./objects/main.o: ./src/main.c $(H_SOURCE) | objFolder
+	@ echo 'Building target using GCC compiler: $<'
+	$(CC) -c $< $(CC_FLAGS) -o $@
+	@ echo ' '
+
 objFolder:
-    @ mkdir -p objects
- 
+	@ mkdir -p objects/services
+
 clean:
-    @ $(RM) ./objects/*.o $(PROJ_NAME) *~
-    @ rmdir objects
- 
-.PHONY: all clean
+	@ $(RM) ./objects/*.o ./objects/services $(PROJ_NAME) *~
+
+.PHONY: all clean objFolder

@@ -1,4 +1,6 @@
 # The routing protocol: its Makefile, its sources and tests/run-tests.sh, which compares what they print.
 toolchain = "c-cpp"
+build = "make"
 test = "sh tests/run-tests.sh"
-clean = "rm -rf build"
+run = "./sockets-and-routing"
+clean = "make clean && rm -rf build"

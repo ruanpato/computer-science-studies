@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds the RSA program in C, gives it each public key and ciphertext of tests/cases/ and compares what it
-# prints with tests/expected/. Each case is a line "n e c"; the program prints the message.
+# prints with tests/expected/. Each case is a line "n e c"; the program prints the message. The work in
+# javascript/ checks rsa.js against the same expected files.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the program prints now

@@ -5,6 +5,6 @@
 #include <string.h>
 
 int main() {
-   // ARM - Trust zone
-   // Intel - SGX
+    // ARM - Trust zone
+    // Intel - SGX
 }

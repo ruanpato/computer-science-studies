@@ -82,6 +82,9 @@ for file in src/headers/*.h; do
     check "header-$(basename "$file" .h)" "$file compiles when it is the only include" header "$file"
 done
 
+check format "the C files follow the .clang-format of the repository" \
+    clang-format --dry-run --Werror src/main.c src/headers/*.h src/services/*.c tests/*.c
+
 check main "the program starts and ends without printing anything" build_and_run main src/main.c
 check queue-and-messages "messages pushed to a queue and popped, printed after each step" \
     build_and_run queue_and_messages tests/queue_and_messages.c src/services/message.c \

@@ -1,0 +1,3 @@
+src/headers/queue.h: error: unknown type name 'tp_message'
+src/headers/queue.h: error: unknown type name 'tp_message'
+exit 1

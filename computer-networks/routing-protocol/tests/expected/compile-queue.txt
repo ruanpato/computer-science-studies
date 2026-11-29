@@ -1,0 +1,2 @@
+src/services/../headers/message.h: warning: declaration does not declare anything
+exit 0

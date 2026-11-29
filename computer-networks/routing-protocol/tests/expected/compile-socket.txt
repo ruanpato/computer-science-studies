@@ -1,0 +1,8 @@
+src/services/../headers/socket.h: error: unknown type name 'bool'
+src/services/socket.c: error: passing argument 2 of 'inet_aton' from incompatible pointer type [-Wincompatible-pointer-types]
+src/services/socket.c: error: implicit declaration of function 'itoa' [-Wimplicit-function-declaration]
+src/services/socket.c: error: passing argument 2 of 'strcat' makes pointer from integer without a cast [-Wint-conversion]
+src/services/socket.c: warning: unused variable 'incoming_message' [-Wunused-variable]
+src/services/socket.c: warning: unused parameter 'my_socket' [-Wunused-parameter]
+src/services/socket.c: warning: control reaches end of non-void function [-Wreturn-type]
+exit 1

@@ -1,0 +1,2 @@
+src/headers/socket.h: error: unknown type name 'bool'
+exit 1

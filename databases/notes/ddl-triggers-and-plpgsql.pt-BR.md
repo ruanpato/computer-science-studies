@@ -192,7 +192,7 @@ cada reserva:
 
 ```mermaid
 flowchart TD
-    A[INSERT INTO bookings] --> B[lê a linha do voo de NEW]
+    A[INSERT INTO bookings] --> B[lê e trava a linha do voo de NEW]
     B --> C{assentos livres >= passageiros?}
     C -- sim --> D[desconta os assentos e soma 50 ao preço]
     D --> E[RETURN NEW: a reserva é gravada]
@@ -206,9 +206,9 @@ reserva de 5 no voo 2 não passa: a função devolve `NULL`, o psql informa `INS
 
 ### Duas reservas ao mesmo tempo
 
-A `transaction()` lê os assentos livres e depois os altera. Quando duas sessões reservam os três últimos
-assentos do voo 2 ao mesmo tempo, as duas podem ler 3 antes de qualquer uma descontá-los, e o voo termina
-com -3:
+A `transaction()` lê os assentos livres e depois os altera. Sem uma trava, duas sessões que reservam os
+três últimos assentos do voo 2 ao mesmo tempo podem ler 3 antes de qualquer uma descontá-los, e o voo
+termina com -3:
 
 ```mermaid
 sequenceDiagram
@@ -223,8 +223,10 @@ sequenceDiagram
     B->>DB: desconta 3 assentos: -3
 ```
 
-`SELECT * INTO r FROM available_flights WHERE num_flight = NEW.num_flight FOR UPDATE;` trava a linha ao
-lê-la, então a segunda sessão espera na sua leitura, depois vê 0 assentos e recusa a sua reserva.
+A `transaction()` lê com `SELECT * INTO r FROM available_flights WHERE num_flight = NEW.num_flight FOR
+UPDATE;`, que trava a linha ao lê-la, então a segunda sessão espera na sua leitura, depois vê 0 assentos e
+a sua reserva é recusada. O teste `flights-concurrent` reserva os três últimos assentos a partir de duas
+sessões ao mesmo tempo, e o voo 2 termina com 0 assentos e uma reserva.
 
 ## Erros comuns
 

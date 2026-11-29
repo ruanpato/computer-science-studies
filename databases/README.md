@@ -41,7 +41,7 @@ of each work calls them.
 | Script | What it does |
 |---|---|
 | [tests/cases.sh](tests/cases.sh) | lists the cases of each work: a name and the scripts to load in order, the last of which runs the queries the test compares |
-| [tests/run-tests.sh](tests/run-tests.sh) | loads each case into a new, empty database with `ON_ERROR_STOP`, compares what its queries print with `tests/<case>.expected` and drops the database; without a work it runs every case, and `--record` writes the expected files |
+| [tests/run-tests.sh](tests/run-tests.sh) | loads each case into a new, empty database with `ON_ERROR_STOP`, compares what its queries print with `tests/<case>.expected` and drops the database; with the triggers it also runs `flights-concurrent`, two sessions that book the same seats at once; without a work it runs every case, and `--record` writes the expected files |
 | [tests/load.sh](tests/load.sh) | loads the cases of one work into a database named after it, prints what their queries print and leaves the database for psql |
 
 A failure shows which script did not load, with the error of PostgreSQL, or the difference from the

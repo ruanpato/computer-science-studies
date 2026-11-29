@@ -142,14 +142,16 @@ segue essas três triggers passo a passo.
 ./run databases/triggers test
 ```
 
-Três casos, cada um num banco novo e vazio, comparados com os seus arquivos esperados em
+Quatro casos, cada um num banco novo e vazio, comparados com os seus arquivos esperados em
 [../tests](../tests/):
 
 - `audit`: insere, altera e remove um empregado e lê as três linhas que a trigger gravou;
 - `data`: roda `update_10()` e `update_n(2, 50)` em três linhas, insere uma quarta pela trigger e lê os
   salários;
 - `flights`: carrega o segundo exercício das anotações, reserva cinco assentos no voo 1, que tem dez
-  livres, e cinco no voo 2, que tem três, e lê os assentos, os preços e as reservas.
+  livres, e cinco no voo 2, que tem três, e lê os assentos, os preços e as reservas;
+- `flights-concurrent`: reserva os três últimos assentos do voo 2 a partir de duas sessões ao mesmo tempo, a
+  primeira com a sua transação aberta, e lê que o voo tem 0 assentos e uma reserva.
 
 Os [testes compartilhados](../README.pt-BR.md#testes-compartilhados) explicam os scripts.
 
@@ -161,6 +163,3 @@ Os [testes compartilhados](../README.pt-BR.md#testes-compartilhados) explicam os
   [../tests/data_table.sql](../tests/data_table.sql).
 - As anotações marcam cada exercício com uma linha `//`, que não é SQL, então elas só carregam sem essas
   linhas, e `functions/audit-trigger` guarda uma segunda cópia delas.
-- Duas reservas do mesmo voo ao mesmo tempo podem passar as duas pela conferência da `transaction()`: cada
-  uma lê os assentos livres antes de a outra descontá-los, e o voo termina com menos de zero. Ler a linha com
-  `SELECT ... FOR UPDATE` faria a segunda reserva esperar pela primeira.

@@ -189,7 +189,7 @@ deleted row has no new version.
 
 ```mermaid
 flowchart TD
-    A[INSERT INTO bookings] --> B[read the row of the flight of NEW]
+    A[INSERT INTO bookings] --> B[read and lock the row of the flight of NEW]
     B --> C{free seats >= passengers?}
     C -- yes --> D[take the seats and add 50 to the price]
     D --> E[RETURN NEW: the booking is stored]
@@ -203,8 +203,9 @@ flight nor `bookings` changes.
 
 ### Two bookings at the same time
 
-`transaction()` reads the free seats and then updates them. When two sessions book the last three seats of
-flight 2 at the same time, both can read 3 before either has taken them, and the flight ends with -3:
+`transaction()` reads the free seats and then updates them. Without a lock, two sessions that book the
+last three seats of flight 2 at the same time can both read 3 before either has taken them, and the flight
+ends with -3:
 
 ```mermaid
 sequenceDiagram
@@ -219,8 +220,10 @@ sequenceDiagram
     B->>DB: takes 3 seats: -3
 ```
 
-`SELECT * INTO r FROM available_flights WHERE num_flight = NEW.num_flight FOR UPDATE;` locks the row as it
-reads it, so the second session waits at its read, then sees 0 seats and refuses its booking.
+`transaction()` reads with `SELECT * INTO r FROM available_flights WHERE num_flight = NEW.num_flight FOR
+UPDATE;`, which locks the row as it reads it, so the second session waits at its read, then sees 0 seats
+and its booking is refused. The test `flights-concurrent` books the last three seats from two sessions at
+the same time, and flight 2 ends with 0 seats and one booking.
 
 ## Common mistakes
 

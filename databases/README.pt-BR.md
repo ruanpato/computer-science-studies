@@ -41,7 +41,7 @@ Os dois trabalhos de SQL compartilham os scripts em [tests](tests/), que recebem
 | Script | O que faz |
 |---|---|
 | [tests/cases.sh](tests/cases.sh) | lista os casos de cada trabalho: um nome e os scripts a carregar em ordem, o último dos quais roda as consultas que o teste compara |
-| [tests/run-tests.sh](tests/run-tests.sh) | carrega cada caso num banco novo e vazio com `ON_ERROR_STOP`, compara o que as suas consultas imprimem com `tests/<caso>.expected` e remove o banco; sem um trabalho, roda todos os casos, e `--record` grava os arquivos esperados |
+| [tests/run-tests.sh](tests/run-tests.sh) | carrega cada caso num banco novo e vazio com `ON_ERROR_STOP`, compara o que as suas consultas imprimem com `tests/<caso>.expected` e remove o banco; com as triggers, roda também o `flights-concurrent`, duas sessões que reservam os mesmos assentos ao mesmo tempo; sem um trabalho, roda todos os casos, e `--record` grava os arquivos esperados |
 | [tests/load.sh](tests/load.sh) | carrega os casos de um trabalho num banco com o nome dele, imprime o que as suas consultas imprimem e deixa o banco para o psql |
 
 Uma falha mostra qual script não carregou, com o erro do PostgreSQL, ou a diferença em relação à saída

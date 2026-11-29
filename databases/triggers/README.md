@@ -139,13 +139,15 @@ follows these three triggers step by step.
 ./run databases/triggers test
 ```
 
-Three cases, each in a new, empty database, compared with their expected files in [../tests](../tests/):
+Four cases, each in a new, empty database, compared with their expected files in [../tests](../tests/):
 
 - `audit`: inserts, updates and deletes one employee and reads the three rows the trigger wrote;
 - `data`: runs `update_10()` and `update_n(2, 50)` on three rows, inserts a fourth through the trigger and
   reads the salaries;
 - `flights`: loads the second exercise from the notes, books five seats on flight 1, which has ten free,
-  and five on flight 2, which has three, and reads the seats, the prices and the bookings.
+  and five on flight 2, which has three, and reads the seats, the prices and the bookings;
+- `flights-concurrent`: books the last three seats of flight 2 from two sessions at the same time, the first
+  holding its transaction open, and reads that the flight has 0 seats and one booking.
 
 The [shared tests](../README.md#shared-tests) explain the scripts.
 
@@ -157,6 +159,3 @@ The [shared tests](../README.md#shared-tests) explain the scripts.
   [../tests/data_table.sql](../tests/data_table.sql).
 - The notes mark each exercise with a `//` line, which is not SQL, so they load only without those lines,
   and `functions/audit-trigger` keeps a second copy of them.
-- Two bookings of the same flight at the same time can both pass the check of `transaction()`: each reads
-  the free seats before the other has taken them, and the flight ends with fewer than zero. Reading the
-  row with `SELECT ... FOR UPDATE` would make the second booking wait for the first.

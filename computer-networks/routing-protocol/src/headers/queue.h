@@ -1,3 +1,8 @@
+#ifndef QUEUE_H
+#define QUEUE_H
+
+#include "message.h"
+
 typedef struct struct_queue_node {
    struct struct_queue_node* left;
    struct struct_queue_node* right;
@@ -14,3 +19,5 @@ void destroy_queue(tp_struct_queue* queue);
 tp_struct_queue* new_queue();
 void pop_queue(tp_struct_queue* queue);
 void push_queue(tp_struct_queue* queue, tp_message message);
+
+#endif

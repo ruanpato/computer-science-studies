@@ -1,3 +1,6 @@
+#ifndef MESSAGE_H
+#define MESSAGE_H
+
 #define TYPE_MESSAGE_CONTROL "MESSAGE_CONTROL";
 #define TYPE_MESSAGE_DATA "MESSAGE_DATA";
 
@@ -20,3 +23,5 @@ int copy_message(tp_message * target, const tp_message * origin); // TODO Return
 char* to_string_message(tp_message message);
 char* get_message_type(tp_message message);
 void show_routing_of_control_message(tp_message message); // TODO show all routing if the message is of type = CONTROL_MESSAGE
+
+#endif

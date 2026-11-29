@@ -1,0 +1,3 @@
+socket open: yes, port 9000
+Can't start server at not an address:9000
+exit 1

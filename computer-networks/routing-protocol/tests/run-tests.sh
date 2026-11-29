@@ -84,6 +84,8 @@ check main "the program starts and ends without printing anything" build_and_run
 check queue-and-messages "messages pushed to a queue and popped, printed after each step" \
     build_and_run queue_and_messages tests/queue_and_messages.c src/services/message.c \
     src/services/queue.c src/services/custom_string.c
+check socket "a socket opens on the default server, and an address that is not valid ends the program" \
+    build_and_run socket_addresses tests/socket_addresses.c src/services/socket.c
 
 [ "$record" = yes ] && exit 0
 echo

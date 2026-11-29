@@ -15,7 +15,7 @@ tp_socket create_new_socket(char* host, int port) {
    new_socket.address.sin_family = AF_INET;
    new_socket.address.sin_port = htons(port);
    if (inet_aton(host, &new_socket.address.sin_addr) == 0) {
-      fprintf(stderr, strcat(strcat("Can't start server at", host), itoa(port)));
+      fprintf(stderr, "Can't start server at %s:%d\n", host, port);
       exit(1);
    }
 

@@ -1,5 +1,6 @@
 #include <arpa/inet.h> // sockaddr_in
 #include <sys/socket.h> // socket()
+#include <stdbool.h> // bool
 
 #define MAX_BUFFER_LEN 512
 #define DEFAULT_SERVER "127.0.0.1"

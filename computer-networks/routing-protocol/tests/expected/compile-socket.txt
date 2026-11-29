@@ -1,4 +1,3 @@
-src/services/../headers/socket.h: error: unknown type name 'bool'
 src/services/socket.c: error: passing argument 2 of 'inet_aton' from incompatible pointer type [-Wincompatible-pointer-types]
 src/services/socket.c: error: implicit declaration of function 'itoa' [-Wimplicit-function-declaration]
 src/services/socket.c: error: passing argument 2 of 'strcat' makes pointer from integer without a cast [-Wint-conversion]

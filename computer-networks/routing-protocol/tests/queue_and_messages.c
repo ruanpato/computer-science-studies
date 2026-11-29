@@ -6,8 +6,8 @@
 #include <string.h>
 
 int main() {
-   char test2[] = "teste";
-   print_teste(test2);
+   char test2[] = "test";
+   print_test(test2);
    tp_message message = new_message("payload content", "dest_id", "orig_id", "control");
    printf("%s\n", to_string_message(message));
    tp_struct_queue* queue = new_queue();

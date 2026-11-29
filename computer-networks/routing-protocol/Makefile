@@ -23,7 +23,7 @@ RM=rm -rf
 
 # Compilation
 all: $(PROJ_NAME)
-@echo 'Buiilding binary using GCC linker: $@'
+@echo 'Building binary using GCC linker: $@'
 $(CC) $^ -o $@
 @echo 'Finished building binary: $@'
 @echo ' '

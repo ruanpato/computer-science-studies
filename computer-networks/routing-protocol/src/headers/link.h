@@ -23,7 +23,7 @@ typedef struct list_of_linked_routers {
 } tp_list_of_linked_routers;
 
 // Load config of links;
-int load_link_config(char * file_path, tp_list_of_link_connection_cost * list_of_link); // TODO returns 1 if read succed, otherwise 0; Use by default the DEFAULT_LINKS_CONFIG_FILE_PATH
+int load_link_config(char * file_path, tp_list_of_link_connection_cost * list_of_link); // TODO returns 1 if read succeeds, otherwise 0; Use by default the DEFAULT_LINKS_CONFIG_FILE_PATH
 
 // Show a list of link costs
 void show_list_of_link_connection_cost(tp_list_of_link_connection_cost * list_of_link_connection_cost);
@@ -31,5 +31,5 @@ void show_list_of_link_connection_cost(tp_list_of_link_connection_cost * list_of
 // Show a list of linked routers
 void show_list_of_linked_routers(tp_list_of_link_connection_cost * list_linked_routers);
 
-// Verify if an router_id is linked to other based on list_of_linked_routers
+// Verify if a router_id is linked to other based on list_of_linked_routers
 linked_router * find_if_router_is_linked(list_of_link_connection_cost * list_linked_routers, int router_id);

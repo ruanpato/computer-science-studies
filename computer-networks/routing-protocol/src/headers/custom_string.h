@@ -6,7 +6,7 @@
 #define ANSI_FOREGROUND_BLUE    "\e[34m"
 #define ANSI_FOREGROUND_MAGENTA "\e[35m"
 #define ANSI_FOREGROUND_CYAN    "\e[36m"
-#define ANSI_FOREGROUND_WHYTE   "\e[37m"
+#define ANSI_FOREGROUND_WHITE   "\e[37m"
 
 //########    FONTS COLORS BG  ########//
 #define ANSI_BACKGROUND_BLACK   "\e[40m"
@@ -26,4 +26,4 @@
 #define ANSI_EFFECT_UNDERLINE "\e[4m"
 
 //########    PROTOTYPES      ########//
-extern void print_teste(char content[]);
+extern void print_test(char content[]);

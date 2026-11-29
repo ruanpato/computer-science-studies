@@ -32,4 +32,4 @@ void show_list_of_link_connection_cost(tp_list_of_link_connection_cost * list_of
 void show_list_of_linked_routers(tp_list_of_link_connection_cost * list_linked_routers);
 
 // Verify if a router_id is linked to other based on list_of_linked_routers
-linked_router * find_if_router_is_linked(list_of_link_connection_cost * list_linked_routers, int router_id);
+linked_router * find_if_router_is_linked(tp_list_of_link_connection_cost * list_linked_routers, int router_id);

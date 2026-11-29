@@ -35,7 +35,6 @@ uma trigger recebe, o que ela pode mudar e o que o seu valor de retorno signific
 | [functions/salary-raise/function_trigger.sql](functions/salary-raise/function_trigger.sql) | a `update_n_10()`, uma função de trigger que soma 10% ao salário da linha nova |
 | [functions/salary-raise/trigger_func.sql](functions/salary-raise/trigger_func.sql) | a trigger `salary_tax`, que roda a `update_n_10()` antes de cada inserção em `data` |
 | [trigger_exercises.txt](trigger_exercises.txt) | anotações com os dois exercícios: o primeiro como em `audit-trigger`, e o segundo, com as tabelas `available_flights` e `bookings`, a função `transaction()` e a trigger `purchase` |
-| [functions/audit-trigger/trigger_exercises.txt](functions/audit-trigger/trigger_exercises.txt) | uma cópia das anotações |
 
 ## Como rodar
 
@@ -161,5 +160,4 @@ Os [testes compartilhados](../README.pt-BR.md#testes-compartilhados) explicam os
 - As funções de salário usam uma tabela chamada `data` que não está no repositório. Os testes criam a menor
   tabela com que elas funcionam, com um `id` e um `salary`, em
   [../tests/data_table.sql](../tests/data_table.sql).
-- As anotações marcam cada exercício com uma linha `//`, que não é SQL, então elas só carregam sem essas
-  linhas, e `functions/audit-trigger` guarda uma segunda cópia delas.
+- As anotações marcam cada exercício com uma linha `//`, que não é SQL, então elas só carregam sem essas linhas.

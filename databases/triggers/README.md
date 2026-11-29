@@ -33,7 +33,6 @@ what it can change and what its return value means.
 | [functions/salary-raise/function_trigger.sql](functions/salary-raise/function_trigger.sql) | `update_n_10()`, a trigger function that adds 10% to the salary of the new row |
 | [functions/salary-raise/trigger_func.sql](functions/salary-raise/trigger_func.sql) | the trigger `salary_tax`, which runs `update_n_10()` before each insert on `data` |
 | [trigger_exercises.txt](trigger_exercises.txt) | notes with both exercises: the first as in `audit-trigger`, and the second, with the tables `available_flights` and `bookings`, the function `transaction()` and the trigger `purchase` |
-| [functions/audit-trigger/trigger_exercises.txt](functions/audit-trigger/trigger_exercises.txt) | a copy of the notes |
 
 ## How to run
 
@@ -157,5 +156,4 @@ The [shared tests](../README.md#shared-tests) explain the scripts.
 - The salary functions use a table named `data` that is not in the repository. The tests create the
   smallest one they work on, with an `id` and a `salary`, in
   [../tests/data_table.sql](../tests/data_table.sql).
-- The notes mark each exercise with a `//` line, which is not SQL, so they load only without those lines,
-  and `functions/audit-trigger` keeps a second copy of them.
+- The notes mark each exercise with a `//` line, which is not SQL, so they load only without those lines.

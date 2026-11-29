@@ -16,7 +16,7 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, with Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, with GHC and Cabal | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript and TypeScript on Node.js, with npm; the formatter and validators of HTML, CSS and PHP; the MariaDB client | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript and TypeScript on Node.js, with npm; the formatter and validators of HTML, CSS and PHP; eslint, the linter of JavaScript; the MariaDB client | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versions
@@ -68,7 +68,7 @@ so their versions are the ones below as long as the digest does not change.
 | `haskell` | GHC | 9.14.1 |
 | `haskell` | Cabal | 3.16.1.0 |
 | `node` | Node.js and npm | 26.13.1 and 11.20.0 |
-| `node` | prettier, html-validate and csstree-validator, from npm (locked in [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 11.21.1 and 4.0.1 |
+| `node` | prettier, eslint, html-validate and csstree-validator, from npm (locked in [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 10.15.0, 11.21.1 and 4.0.1 |
 | `node` | Python, for the page tests | 3.13.5 (Debian 3.13.5-1) |
 | `node` | PHP command line | 8.4.28 (Debian 8.4.28-1~deb13u1) |
 | `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |

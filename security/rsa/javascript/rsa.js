@@ -52,9 +52,9 @@ const fastExp = (p, q, m) => {
   let r = parseInt(1, 10);
   while (q) {
     if (q & 1) {
-      r = parseInt((r * p) % m, 10);
+      r = Number((BigInt(r) * BigInt(p)) % BigInt(m));
     }
-    p = parseInt((p * p) % m, 10);
+    p = Number((BigInt(p) * BigInt(p)) % BigInt(m));
     q = parseInt(q >> 1, 10);
   }
   return r;

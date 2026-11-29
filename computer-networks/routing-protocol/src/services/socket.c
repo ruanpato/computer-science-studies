@@ -28,6 +28,8 @@ void die(char *s) {
 }
 
 char* retrieve_message_socket(tp_socket* my_socket) {
-   char incoming_message[MAX_BUFFER_LEN];
+   (void) my_socket;
+   // TODO (#89): receive a message of at most MAX_BUFFER_LEN bytes on my_socket
+   return NULL;
 }
 //bool send_message_socket(tp_socket* origin_socket, tp_socket* destination_socket, char* message);*/

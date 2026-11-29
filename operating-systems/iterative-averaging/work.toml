@@ -1,0 +1,6 @@
+# One-dimensional iterative averaging with a barrier; run takes cells, threads and rounds.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/iterative_averaging"
+clean = "make clean"

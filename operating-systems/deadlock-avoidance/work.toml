@@ -1,0 +1,6 @@
+# Two threads that take two mutexes in opposite order without waiting forever.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/deadlock"
+clean = "make clean"

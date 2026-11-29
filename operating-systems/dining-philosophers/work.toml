@@ -1,0 +1,6 @@
+# The dining philosophers, for any number of them and for five forever; run reads the number.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/philosopher"
+clean = "make clean"

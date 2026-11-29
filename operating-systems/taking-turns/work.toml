@@ -1,0 +1,6 @@
+# Three threads that take turns adding to a counter, with a semaphore and with a condition variable.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/increment_with_mutex_variables"
+clean = "make clean"

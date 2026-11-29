@@ -1,3 +1,0 @@
-toolchain = "c-cpp"
-test = "sh tests/run-tests.sh"
-clean = "rm -rf build"

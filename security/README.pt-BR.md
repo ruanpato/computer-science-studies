@@ -7,11 +7,22 @@ mensagem, e um tutorial sobre assinar commits do Git com uma chave GPG.
 
 | Pasta | O que contém |
 |---|---|
-| [rsa](rsa/) | `rsa.c` e `rsa.js`, o mesmo programa em C e em JavaScript: dada uma chave pública $(n, e)$ e um texto cifrado $c$, ele fatora $n$ para achar $\varphi(n)$, calcula o expoente privado $d$ como o inverso de $e$ módulo $\varphi(n)$ com o algoritmo de Euclides estendido, e imprime a mensagem $c^d \bmod n$. Com $n = 3233$, $e = 17$ e $c = 2790$ ele imprime 65. |
+| [rsa](rsa/) | `rsa.c` e `javascript/rsa.js`, o mesmo programa em C e em JavaScript: dada uma chave pública $(n, e)$ e um texto cifrado $c$, ele fatora $n$ para achar $\varphi(n)$, calcula o expoente privado $d$ como o inverso de $e$ módulo $\varphi(n)$ com o algoritmo de Euclides estendido, e imprime a mensagem $c^d \bmod n$. Com $n = 3233$, $e = 17$ e $c = 2790$ ele imprime 65. |
 | [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | um tutorial, em inglês, sobre criar uma chave GPG Ed25519, adicionar a parte pública dela ao GitHub e assinar commits com o Git |
 
-Nenhuma das pastas é um trabalho ainda: elas não têm `work.toml` nem testes, a `rsa` não tem README, e o
-`rsa.js` lê a sua entrada de um caminho absoluto fixo.
+A `rsa` são dois trabalhos, que conferem os dois programas com os mesmos casos e arquivos esperados: `rsa`
+compila o `rsa.c` com make e gcc, e `rsa/javascript` roda o `rsa.js` com Node.js, com prettier e eslint. Da
+raiz do repositório:
+
+```sh
+./run security/rsa test                                                  # compila, confere e roda o rsa.c em cada caso
+./run security/rsa/javascript test                                       # confere o rsa.js e o roda nos mesmos casos
+./run security/rsa/javascript run ../tests/cases/textbook.in             # imprime 65
+```
+
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O `rsa.c` lê `n e c` da entrada
+padrão, e o `rsa.js`, do arquivo dado como argumento. Nem a `rsa` nem o tutorial têm um README próprio
+ainda.
 
 ## Para continuar: o handbook de cibersegurança
 

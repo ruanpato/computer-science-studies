@@ -7,11 +7,22 @@ tutorial on signing Git commits with a GPG key.
 
 | Folder | What it contains |
 |---|---|
-| [rsa](rsa/) | `rsa.c` and `rsa.js`, the same program in C and in JavaScript: given a public key $(n, e)$ and a ciphertext $c$, it factors $n$ to find $\varphi(n)$, takes the private exponent $d$ as the inverse of $e$ modulo $\varphi(n)$ with the extended Euclidean algorithm, and prints the message $c^d \bmod n$. With $n = 3233$, $e = 17$ and $c = 2790$ it prints 65. |
+| [rsa](rsa/) | `rsa.c` and `javascript/rsa.js`, the same program in C and in JavaScript: given a public key $(n, e)$ and a ciphertext $c$, it factors $n$ to find $\varphi(n)$, takes the private exponent $d$ as the inverse of $e$ modulo $\varphi(n)$ with the extended Euclidean algorithm, and prints the message $c^d \bmod n$. With $n = 3233$, $e = 17$ and $c = 2790$ it prints 65. |
 | [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | a tutorial, in English, on creating an Ed25519 GPG key, adding its public part to GitHub and signing commits with Git |
 
-Neither folder is a work yet: they have no `work.toml` and no tests, `rsa` has no README, and `rsa.js` reads
-its input from a fixed absolute path.
+`rsa` is two works, which check both programs against the same cases and expected files: `rsa` builds
+`rsa.c` with make and gcc, and `rsa/javascript` runs `rsa.js` with Node.js, with prettier and eslint. From
+the root of the repository:
+
+```sh
+./run security/rsa test                                                  # build, check and run rsa.c on every case
+./run security/rsa/javascript test                                       # check rsa.js and run it on the same cases
+./run security/rsa/javascript run ../tests/cases/textbook.in             # prints 65
+```
+
+On Windows PowerShell, use `.\run.ps1` with the same arguments. `rsa.c` reads `n e c` from its standard
+input and `rsa.js` from the file given as its argument. Neither `rsa` nor the tutorial has a README of its
+own yet.
 
 ## Further study: the cybersecurity handbook
 

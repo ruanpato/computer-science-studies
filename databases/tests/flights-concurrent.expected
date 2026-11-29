@@ -1,0 +1,10 @@
+ num_flight | number_of_free_seats 
+------------+----------------------
+          2 |                    0
+(1 row)
+
+ bookings 
+----------
+        1
+(1 row)
+

@@ -64,5 +64,34 @@ for work in $works; do
     rm -f "$out.cases"
 done
 
+# Two sessions book the last three seats of flight 2 at the same time: the first holds its transaction open
+# for two seconds after its booking, and the second books in that time. Then it prints the free seats of
+# flight 2 and how many bookings it has.
+concurrent_bookings() {
+    name=flights-concurrent db=test_flights_concurrent
+    sql -c "DROP DATABASE IF EXISTS $db" -c "CREATE DATABASE $db" || return 1
+    sql -d "$db" -f "$out.exercise_2.sql" > /dev/null || return 1
+    booking="INSERT INTO bookings VALUES (2, CURRENT_DATE, 3, 0)"
+    sql -d "$db" -c "BEGIN" -c "$booking" -c "SELECT pg_sleep(2)" -c "COMMIT" > /dev/null &
+    sleep 1
+    sql -d "$db" -c "$booking" > /dev/null
+    wait
+    sql -d "$db" -c "SELECT num_flight, number_of_free_seats FROM available_flights WHERE num_flight = 2" \
+        -c "SELECT count(*) AS bookings FROM bookings WHERE num_flight = 2" > "$out"
+    sql -c "DROP DATABASE IF EXISTS $db" > /dev/null
+    if [ "$record" = yes ]; then
+        cp "$out" "tests/$name.expected"; echo "recorded tests/$name.expected"
+    elif diff -u "tests/$name.expected" "$out" > "$out.diff"; then
+        echo "ok      $name"
+    else
+        echo "FAILED  $name: the output differs from tests/$name.expected"; sed 's/^/        | /' "$out.diff"
+        rm -f "$out.diff"; return 1
+    fi
+    rm -f "$out.diff"
+}
+case " $works " in
+*" triggers "*) concurrent_bookings < /dev/null || failed=$((failed + 1)) ;;
+esac
+
 [ "$failed" -eq 0 ] || { echo "$failed failed."; exit 1; }
 echo "every script loaded on an empty database"

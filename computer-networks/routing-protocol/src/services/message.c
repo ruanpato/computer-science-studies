@@ -35,7 +35,7 @@ char* to_string_message(tp_message message) {
    strcat(message_as_string, message.header.origin_router_id);
    strcat(message_as_string, "\",\n    \"type\": \"");
    strcat(message_as_string, message.header.type);
-   strcat(message_as_string, "\"\n  }\n  \"payload\": \"");
+   strcat(message_as_string, "\"\n  },\n  \"payload\": \"");
    strcat(message_as_string, message.payload.payload_data);
    strcat(message_as_string, "\"\n}\n");
    return message_as_string;

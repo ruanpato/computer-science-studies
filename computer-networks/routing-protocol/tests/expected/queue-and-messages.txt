@@ -4,7 +4,7 @@
     "destination_router_id": "dest_id",
     "origin_router_id": "orig_id",
     "type": "control"
-  }
+  },
   "payload": "payload content"
 }
 
@@ -15,7 +15,7 @@ Queue created: 0
     "destination_router_id": "dest_id",
     "origin_router_id": "orig_id",
     "type": "control"
-  }
+  },
   "payload": "payload content"
 }
 
@@ -26,7 +26,7 @@ most_left:
     "destination_router_id": "dest_id2",
     "origin_router_id": "orig_id2",
     "type": "control2"
-  }
+  },
   "payload": "payload content2"
 }
 
@@ -36,7 +36,7 @@ most_right:
     "destination_router_id": "dest_id",
     "origin_router_id": "orig_id",
     "type": "control"
-  }
+  },
   "payload": "payload content"
 }
 
@@ -47,7 +47,7 @@ most_left:
     "destination_router_id": "dest_id2",
     "origin_router_id": "orig_id2",
     "type": "control2"
-  }
+  },
   "payload": "payload content2"
 }
 
@@ -57,7 +57,7 @@ most_right:
     "destination_router_id": "dest_id2",
     "origin_router_id": "orig_id2",
     "type": "control2"
-  }
+  },
   "payload": "payload content2"
 }
 
@@ -68,7 +68,7 @@ most_left:
     "destination_router_id": "0001",
     "origin_router_id": "0002",
     "type": "message"
-  }
+  },
   "payload": "Lorem Ipsum"
 }
 
@@ -78,7 +78,7 @@ most_right:
     "destination_router_id": "dest_id2",
     "origin_router_id": "orig_id2",
     "type": "control2"
-  }
+  },
   "payload": "payload content2"
 }
 
@@ -89,7 +89,7 @@ most_left:
     "destination_router_id": "0002",
     "origin_router_id": "0001",
     "type": "control"
-  }
+  },
   "payload": "Ipsum Lorem"
 }
 
@@ -99,7 +99,7 @@ most_right:
     "destination_router_id": "dest_id2",
     "origin_router_id": "orig_id2",
     "type": "control2"
-  }
+  },
   "payload": "payload content2"
 }
 

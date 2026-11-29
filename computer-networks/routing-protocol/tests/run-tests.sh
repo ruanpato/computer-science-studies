@@ -86,6 +86,8 @@ check main "the program starts and ends without printing anything" build_and_run
 check queue-and-messages "messages pushed to a queue and popped, printed after each step" \
     build_and_run queue_and_messages tests/queue_and_messages.c src/services/message.c \
     src/services/queue.c src/services/custom_string.c
+check message-json "the first message that to_string_message prints is valid JSON" sh -c '
+    sed -n "2,9p" build/queue-and-messages.txt | python3 -m json.tool > /dev/null && echo "valid JSON"'
 check queue-and-messages-asan "the same run reads and writes only memory it allocated, under AddressSanitizer" sh -c '
     gcc '"$flags"' -g -fsanitize=address -o build/queue_and_messages_asan tests/queue_and_messages.c \
         src/services/message.c src/services/queue.c src/services/custom_string.c 2> build/queue_and_messages_asan.log

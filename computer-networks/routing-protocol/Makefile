@@ -4,10 +4,11 @@ PROJ_NAME=sockets-and-routing
 CC=gcc
 
 # Flags for compiler
-CC_FLAGS=-Wall        \
-			-O3          \
-         -ansi        \
-			-pedantic
+CC_FLAGS=-std=gnu11   \
+         -Wall        \
+         -Wextra      \
+         -Wpedantic   \
+         -O3
 
 # .c files
 C_SOURCE=$(wildcard ./src/services/*.c)

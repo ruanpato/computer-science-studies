@@ -1,3 +1,21 @@
 10
 Letters: { A B N }
+ABN.txt
+{ }
+{A}
+{B}
+{AB}
+{N}
+{AN}
+{BN}
+{ABN}
 exit 0
+--- wrote ABN.txt
+{ }
+{A}
+{B}
+{AB}
+{N}
+{AN}
+{BN}
+{ABN}

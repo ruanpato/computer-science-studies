@@ -1,3 +1,37 @@
 4
 Letters: { A G O T }
+AGOT.txt
+{ }
+{A}
+{G}
+{AG}
+{O}
+{AO}
+{GO}
+{AGO}
+{T}
+{AT}
+{GT}
+{AGT}
+{OT}
+{AOT}
+{GOT}
+{AGOT}
 exit 0
+--- wrote AGOT.txt
+{ }
+{A}
+{G}
+{AG}
+{O}
+{AO}
+{GO}
+{AGO}
+{T}
+{AT}
+{GT}
+{AGT}
+{OT}
+{AOT}
+{GOT}
+{AGOT}

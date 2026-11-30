@@ -1,3 +1,7 @@
 0
 Letters: { }
+.txt
+{ }
 exit 0
+--- wrote .txt
+{ }

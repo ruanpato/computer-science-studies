@@ -133,7 +133,7 @@ void permutations() {
 
 void set_letters() {
     int i;
-    char aux[2];
+    char aux[2] = {0, 0};
     strcpy(name, "");
     for (i = 0; i < 26; i++) {
         if (alphabet[i] == 1) {

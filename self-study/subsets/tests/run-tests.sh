@@ -1,11 +1,8 @@
 #!/bin/sh
 # Builds the subsets program, gives it each line of tests/cases/ and compares what it prints with
 # tests/expected/. The program prints the length of the line, the set of letters in it and every subset of
-# that set, and writes the subsets to a file named after the letters, in the folder where it runs.
-#
-# Only the first two lines are compared: the letters that set_letters copies are followed by a byte that
-# was never written, so the subsets and the name of the file change from one run to the next. The cases
-# have few letters, because each of those bytes doubles the number of subsets.
+# that set, and writes the subsets to a file named after the letters, in the folder where it runs. Each
+# expected file holds what the program prints, then the name and the content of the file it writes.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the program prints now
@@ -37,21 +34,33 @@ build() {
     echo "exit $status"
 }
 
-# Runs the program on one case in an empty folder and prints the length and the letters it found.
+# Runs the program on one case in an empty folder; prints its output, its exit status and each file it
+# wrote, with the bytes that are not printable shown by cat -v.
 run_case() { # input
     rm -rf build/run && mkdir build/run
-    (cd build/run && timeout 30 ../subsets < "../../$1" > ../output.txt)
-    status=$?
-    sed -n 1,2p build/output.txt
-    rm -rf build/run build/output.txt
-    echo "exit $status"
+    (cd build/run && timeout 30 ../subsets < "../../$1")
+    echo "exit $?"
+    for written in build/run/* build/run/.[!.]*; do
+        [ -e "$written" ] || continue
+        echo "--- wrote ${written#build/run/}"
+        cat "$written"
+    done
+    rm -rf build/run
+}
+
+# Runs a command and shows the bytes of its output that are not printable, as cat -v does.
+visible() {
+    "$@" | cat -v
 }
 
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
 check format "subsets.c follows the .clang-format of the repository" clang-format --dry-run --Werror subsets.c
+check memcheck "the subsets of Ana Banana read only memory that was written, under Memcheck" sh -c '
+    rm -rf build/run && mkdir build/run && cd build/run
+    valgrind -q --error-exitcode=1 ../subsets < ../../tests/cases/ana-banana.in > /dev/null 2>&1; echo "exit $?"'
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
-    check "$name" "the length and the letters of the line in tests/cases/$name.in" run_case "$input"
+    check "$name" "the letters and the subsets of the line in tests/cases/$name.in" visible run_case "$input"
 done
 
 [ "$record" = yes ] && exit 0

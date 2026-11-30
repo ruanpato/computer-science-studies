@@ -1,0 +1,3 @@
+# The news scraper in Python; tests/run-tests.sh runs it on pages recorded in tests/pages/, without the network.
+toolchain = "python"
+test = "sh tests/run-tests.sh"

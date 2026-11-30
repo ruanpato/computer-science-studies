@@ -1,0 +1,2 @@
+error: AttributeError: 'Api' object has no attribute 'add__resource'. Did you mean: 'add_resource'?
+exit 1

@@ -1,0 +1,20 @@
+database.sql: done
+insert.sql: ERROR:  date/time field value out of range: "25-04-1944"
+rows of Person: 1 rows
+    (0,)
+rows of Contact: 1 rows
+    (0,)
+rows of Role: 1 rows
+    (0,)
+rows of Person_Role: 1 rows
+    (0,)
+rows of Address: 1 rows
+    (0,)
+rows of City: 1 rows
+    (0,)
+rows of Country: 1 rows
+    (0,)
+select.sql, query 1: 0 rows
+select.sql, query 2: 0 rows
+select.sql, query 3: 0 rows
+exit 0

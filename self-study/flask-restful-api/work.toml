@@ -1,0 +1,4 @@
+# The REST API in Flask; tests/run-tests.sh loads its modules and its SQL into the PostgreSQL service.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+services = ["postgres"]

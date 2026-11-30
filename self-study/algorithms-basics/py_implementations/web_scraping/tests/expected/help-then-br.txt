@@ -1,0 +1,39 @@
+Choose|
+-> ______________________________________________________________________________________________________________ |
+|
+^[[32m|
+                                                     Help                                                     ^[[m|
+______________________________________________________________________________________________________________ |
+|
+Type:|
+-> 'br' to only pt-br news|
+-> 'us' to only en-us news|
+-> 'tech' to only tech news|
+-> '$' to economy news|
+-> 'clear' or 'cls' to 'clean' the screen|
+Warnings:|
+ - example: ('br-tech' to only pt-br tech news or 'us-tech' to only en-us tech news|
+______________________________________________________________________________________________________________ |
+|
+Choose|
+-> ______________________________________________________________________________________________________________ |
+|
+^[[31m|
+                                          MANCHETES: BBC PORTUGUESE                                           ^[[m|
+______________________________________________________________________________________________________________ |
+|
+-> Pato atravessa a avenida e para o trânsito por dez minutos|
+-> Padaria de Lagoa Torta lança pão de queijo do tamanho de uma melancia|
+-> |
+-> Prefeitura de Vila Sossego decreta feriado para a soneca|
+______________________________________________________________________________________________________________ |
+|
+^[[31m|
+                                             MANCHETES: G1.GLOBO                                              ^[[m|
+______________________________________________________________________________________________________________ |
+|
+-> Galinha de Pedra Mole bota ovo em formato de estrela|
+-> Campeonato de cochilo termina empatado após seis horas|
+______________________________________________________________________________________________________________ |
+|
+exit 0

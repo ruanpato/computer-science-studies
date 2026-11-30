@@ -1,0 +1,8 @@
+config: loads
+Model: loads
+app: AttributeError: 'Api' object has no attribute 'add__resource'
+resources.Hello: loads
+resources.helpers.Database: SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+resources.helpers.HelperPerson: ModuleNotFoundError: No module named 'Database'
+resources.models.Person: ModuleNotFoundError: No module named 'resources.helpers.Person'
+exit 0

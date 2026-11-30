@@ -1,0 +1,5 @@
+Choose|
+-> |
+(no newline at the end)
+error: EOFError: EOF when reading a line
+exit 1

@@ -8,7 +8,7 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 | Image | For | Containerfile |
 |---|---|---|
 | `c-cpp` | C, C++, POSIX threads, OpenMP, MPI, ncurses, Free Pascal, Fortran with fprettify, the PostgreSQL client | [c-cpp/Containerfile](c-cpp/Containerfile) |
-| `python` | Python, with `uv` for dependencies and `ruff` for format and lint; NumPy, SciPy, matplotlib, scikit-learn and NLTK, and the packages of the web scraper and of the Flask API, pinned in [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
+| `python` | Python, with `uv` for dependencies and `ruff` for format and lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK and librosa, and the packages of the web scraper and of the Flask API, pinned in [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, with JUnit and google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulated by GHDL, with waveforms as VCD or GHW files | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | RISC-V assembly, run by RARS, with memory-access traces | [riscv/Containerfile](riscv/Containerfile) |
@@ -61,6 +61,7 @@ so their versions are the ones below as long as the digest does not change.
 | `python` | requests, beautifulsoup4, Flask, Flask-RESTful, Flask-SQLAlchemy, SQLAlchemy and psycopg2-binary, from PyPI, with the packages they need (pinned in [python/packages/requirements.txt](python/packages/requirements.txt)) | 2.34.2, 4.15.0, 3.1.3, 0.3.10, 3.1.1, 2.1.9 and 2.9.13 |
 | `python` | NumPy, SciPy, matplotlib and scikit-learn, from PyPI, pinned in the same file | 2.5.5, 1.18.1, 3.11.2 and 1.9.1 |
 | `python` | NLTK, from PyPI, pinned in the same file, without any data of `nltk_data` | 3.10.4 |
+| `python` | librosa, from PyPI, pinned in the same file with numba, llvmlite, soundfile and soxr | 1.0.1 (numba 0.68.1, llvmlite 0.50.0, soundfile 0.14.0, soxr 1.1.0) |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |

@@ -1,20 +1,213 @@
 database.sql: done
-insert.sql: ERROR:  date/time field value out of range: "25-04-1944"
-rows of Person: 1 rows
-    (0,)
-rows of Contact: 1 rows
-    (0,)
-rows of Role: 1 rows
-    (0,)
-rows of Person_Role: 1 rows
-    (0,)
-rows of Address: 1 rows
-    (0,)
-rows of City: 1 rows
-    (0,)
-rows of Country: 1 rows
-    (0,)
-select.sql, query 1: 0 rows
-select.sql, query 2: 0 rows
-select.sql, query 3: 0 rows
+insert.sql: done
+rows of Person: 1 rows of count
+    86
+rows of Contact: 1 rows of count
+    86
+rows of Role: 1 rows of count
+    8
+rows of Person_Role: 1 rows of count
+    165
+rows of Address: 1 rows of count
+    0
+rows of City: 1 rows of count
+    0
+rows of Country: 1 rows of count
+    0
+select.sql, query 1: 165 rows of User ID, Full Name, Title, Birthday, Role ID, Description
+    1 | Rafael Cardoso Pinto | Dr. | 1977-03-04 | 3 | SEBOLO
+    2 | Gabrielle Azevedo Santos | Dr. | 1944-04-25 | 5 | PROSONECA
+    2 | Gabrielle Azevedo Santos | Dr. | 1944-04-25 | 6 | DSONO
+    3 | Samuel Lima Ribeiro | Sir | 1969-07-19 | 6 | DSONO
+    4 | Danilo Barros Souza | Doc. | 1958-05-12 | 5 | PROSONECA
+    4 | Danilo Barros Souza | Doc. | 1958-05-12 | 6 | DSONO
+    5 | Lara Santos Alves | Prof. | 1953-07-24 | 5 | PROSONECA
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 2 | DC-LAGO
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 3 | SEBOLO
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 4 | DPIPOCA
+    7 | Julieta Lima Pereira | Ms. | 1980-05-21 | 1 | DCAFE
+    8 | Eduardo Melo Sousa | Mr. | 1957-12-15 | 2 | DC-LAGO
+    9 | Gabrielle Lima Souza | Ms. | 1938-08-10 | 5 | PROSONECA
+    10 | Paulo Cunha Silva | Mr. | 1992-07-25 | 1 | DCAFE
+    11 | Matheus Barbosa Silva | Mr. | 1947-11-02 | 3 | SEBOLO
+    12 | Nicole Fernandes Barros | Ms. | 1992-06-17 | 4 | DPIPOCA
+    12 | Nicole Fernandes Barros | Ms. | 1992-06-17 | 5 | PROSONECA
+    13 | Eduarda Pinto Santos | Mrs. | 1961-08-16 | 4 | DPIPOCA
+    13 | Eduarda Pinto Santos | Mrs. | 1961-08-16 | 5 | PROSONECA
+    14 | Leticia Oliveira Cardoso | Ms. | 1979-03-09 | 5 | PROSONECA
+    15 | Melissa Cardoso Silva | Ms. | 1945-03-27 | 4 | DPIPOCA
+    16 | Carlos Correia Pereira | Mr. | 1959-11-04 | 1 | DCAFE
+    17 | Eduarda Castro Martins | Ms. | 1940-01-05 | 3 | SEBOLO
+    17 | Eduarda Castro Martins | Ms. | 1940-01-05 | 4 | DPIPOCA
+    17 | Eduarda Castro Martins | Ms. | 1940-01-05 | 5 | PROSONECA
+    18 | Gabrielle Fernandes Silva | Mrs. | 1949-07-01 | 6 | DSONO
+    19 | Diego Fernandes Santos | Mr. | 1992-09-28 | 3 | SEBOLO
+    20 | Victor Carvalho Goncalves | Mr. | 1998-09-29 | 3 | SEBOLO
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 2 | DC-LAGO
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 3 | SEBOLO
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 4 | DPIPOCA
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 5 | PROSONECA
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 6 | DSONO
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 7 | DGQUEIJO
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 1 | DCAFE
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 2 | DC-LAGO
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 3 | SEBOLO
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 4 | DPIPOCA
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 5 | PROSONECA
+    23 | Eduardo Pereira Martins | Mr. | 1973-01-10 | 1 | DCAFE
+    24 | Sophia Ferreira Barros | Mrs. | 1984-01-07 | 3 | SEBOLO
+    24 | Sophia Ferreira Barros | Mrs. | 1984-01-07 | 4 | DPIPOCA
+    24 | Sophia Ferreira Barros | Mrs. | 1984-01-07 | 5 | PROSONECA
+    25 | Aline Fernandes Cardoso | Mrs. | 1991-06-23 | 6 | DSONO
+    25 | Aline Fernandes Cardoso | Mrs. | 1991-06-23 | 7 | DGQUEIJO
+    26 | Aline Almeida Fernandes | Mrs. | 1990-06-16 | 4 | DPIPOCA
+    27 | Bianca Pereira Silva | Mrs. | 1969-12-06 | 1 | DCAFE
+    28 | Marina Araujo Oliveira | Mrs. | 1998-01-27 | 3 | SEBOLO
+    28 | Marina Araujo Oliveira | Mrs. | 1998-01-27 | 4 | DPIPOCA
+    28 | Marina Araujo Oliveira | Mrs. | 1998-01-27 | 5 | PROSONECA
+    28 | Marina Araujo Oliveira | Mrs. | 1998-01-27 | 6 | DSONO
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 1 | DCAFE
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 2 | DC-LAGO
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 3 | SEBOLO
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 4 | DPIPOCA
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 5 | PROSONECA
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 6 | DSONO
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 7 | DGQUEIJO
+    30 | Clara Pereira Dias | Ms. | 1993-02-06 | 3 | SEBOLO
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 2 | DC-LAGO
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 3 | SEBOLO
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 4 | DPIPOCA
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 5 | PROSONECA
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 6 | DSONO
+    32 | Beatrice Souza Ribeiro | Mrs. | 1955-04-26 | 3 | SEBOLO
+    33 | Evelyn Barbosa Alves | Ms. | 1952-02-07 | 4 | DPIPOCA
+    34 | Anna Rodrigues Souza | Mrs. | 1967-12-01 | 2 | DC-LAGO
+    35 | Gabriel Ferreira Rocha | Mr. | 1941-08-31 | 2 | DC-LAGO
+    36 | Emily Pereira Barbosa | Ms. | 1936-07-21 | 5 | PROSONECA
+    36 | Emily Pereira Barbosa | Ms. | 1936-07-21 | 6 | DSONO
+    36 | Emily Pereira Barbosa | Ms. | 1936-07-21 | 7 | DGQUEIJO
+    37 | Lucas Sousa Goncalves | Mr. | 1963-03-11 | 6 | DSONO
+    38 | Amanda Costa Barros | Ms. | 1983-05-19 | 2 | DC-LAGO
+    38 | Amanda Costa Barros | Ms. | 1983-05-19 | 3 | SEBOLO
+    38 | Amanda Costa Barros | Ms. | 1983-05-19 | 4 | DPIPOCA
+    39 | Kai Rocha Rodrigues | Mr. | 1994-01-19 | 1 | DCAFE
+    40 | Laura Santos Rodrigues | Ms. | 1980-02-13 | 2 | DC-LAGO
+    41 | Samuel Castro Fernandes | Mr. | 1971-01-23 | 6 | DSONO
+    42 | Pedro Barbosa Fernandes | Mr. | 1961-09-04 | 3 | SEBOLO
+    43 | Murilo Ferreira Melo | Mr. | 1956-02-09 | 1 | DCAFE
+    44 | Isabela Goncalves Dias | Mrs. | 1991-02-10 | 5 | PROSONECA
+    44 | Isabela Goncalves Dias | Mrs. | 1991-02-10 | 6 | DSONO
+    44 | Isabela Goncalves Dias | Mrs. | 1991-02-10 | 7 | DGQUEIJO
+    45 | Paulo Barros Castro | Mr. | 1938-02-14 | 1 | DCAFE
+    45 | Paulo Barros Castro | Mr. | 1938-02-14 | 2 | DC-LAGO
+    45 | Paulo Barros Castro | Mr. | 1938-02-14 | 3 | SEBOLO
+    45 | Paulo Barros Castro | Mr. | 1938-02-14 | 4 | DPIPOCA
+    46 | Tomas Araujo Carvalho | Mr. | 1987-04-08 | 5 | PROSONECA
+    46 | Tomas Araujo Carvalho | Mr. | 1987-04-08 | 6 | DSONO
+    46 | Tomas Araujo Carvalho | Mr. | 1987-04-08 | 7 | DGQUEIJO
+    47 | Arthur Barbosa Cardoso | Mr. | 1935-03-01 | 7 | DGQUEIJO
+    48 | Aline Barbosa Azevedo | Ms. | 1950-07-21 | 2 | DC-LAGO
+    48 | Aline Barbosa Azevedo | Ms. | 1950-07-21 | 3 | SEBOLO
+    48 | Aline Barbosa Azevedo | Ms. | 1950-07-21 | 4 | DPIPOCA
+    49 | Luiza Barbosa Costa | Mrs. | 1942-01-20 | 2 | DC-LAGO
+    50 | Luan Azevedo Araujo | Mr. | 1944-05-02 | 1 | DCAFE
+    51 | Vitoria Melo Castro | Ms. | 1971-08-30 | 1 | DCAFE
+    51 | Vitoria Melo Castro | Ms. | 1971-08-30 | 2 | DC-LAGO
+    51 | Vitoria Melo Castro | Ms. | 1971-08-30 | 3 | SEBOLO
+    51 | Vitoria Melo Castro | Ms. | 1971-08-30 | 4 | DPIPOCA
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 1 | DCAFE
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 2 | DC-LAGO
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 3 | SEBOLO
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 4 | DPIPOCA
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 5 | PROSONECA
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 6 | DSONO
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 7 | DGQUEIJO
+    53 | Carla Lima Azevedo | Ms. | 1997-08-08 | 4 | DPIPOCA
+    54 | Matilde Alves Barbosa | Ms. | 1976-11-20 | 4 | DPIPOCA
+    54 | Matilde Alves Barbosa | Ms. | 1976-11-20 | 5 | PROSONECA
+    55 | Beatriz Ferreira Carvalho | Mrs. | 1961-03-20 | 3 | SEBOLO
+    56 | Vitor Cunha Costa | Mr. | 1952-08-23 | 3 | SEBOLO
+    56 | Vitor Cunha Costa | Mr. | 1952-08-23 | 4 | DPIPOCA
+    56 | Vitor Cunha Costa | Mr. | 1952-08-23 | 5 | PROSONECA
+    57 | Eduardo Lima Carvalho | Mr. | 1979-03-08 | 7 | DGQUEIJO
+    58 | Igor Gomes Rodrigues | Mr. | 1977-12-14 | 1 | DCAFE
+    59 | Leila Pinto Souza | Mrs. | 1935-11-27 | 2 | DC-LAGO
+    59 | Leila Pinto Souza | Mrs. | 1935-11-27 | 3 | SEBOLO
+    59 | Leila Pinto Souza | Mrs. | 1935-11-27 | 4 | DPIPOCA
+    59 | Leila Pinto Souza | Mrs. | 1935-11-27 | 5 | PROSONECA
+    60 | Gabriela Oliveira Silva | Ms. | 1987-10-19 | 6 | DSONO
+    61 | Rodrigo Barbosa Souza | Mr. | 1961-05-29 | 7 | DGQUEIJO
+    62 | Luiz Melo Fernandes | Mr. | 1949-02-11 | 1 | DCAFE
+    63 | Eduarda Souza Rodrigues | Ms. | 1971-10-06 | 2 | DC-LAGO
+    64 | Erick Castro Almeida | Mr. | 1961-08-10 | 3 | SEBOLO
+    64 | Erick Castro Almeida | Mr. | 1961-08-10 | 4 | DPIPOCA
+    64 | Erick Castro Almeida | Mr. | 1961-08-10 | 5 | PROSONECA
+    65 | Larissa Ferreira Rodrigues | Ms. | 1943-06-25 | 4 | DPIPOCA
+    66 | Julieta Alves Dias | Ms. | 1977-07-16 | 1 | DCAFE
+    66 | Julieta Alves Dias | Ms. | 1977-07-16 | 2 | DC-LAGO
+    67 | Igor Lima Melo | Mr. | 1941-04-02 | 3 | SEBOLO
+    67 | Igor Lima Melo | Mr. | 1941-04-02 | 4 | DPIPOCA
+    68 | Arthur Cavalcanti Pereira | Mr. | 1949-09-22 | 4 | DPIPOCA
+    68 | Arthur Cavalcanti Pereira | Mr. | 1949-09-22 | 5 | PROSONECA
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 2 | DC-LAGO
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 3 | SEBOLO
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 4 | DPIPOCA
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 5 | PROSONECA
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 6 | DSONO
+    70 | Luiza Goncalves Rodrigues | Ms. | 1963-03-17 | 2 | DC-LAGO
+    71 | Luan Souza Rocha | Mr. | 1943-07-24 | 4 | DPIPOCA
+    72 | Leila Oliveira Barbosa | Dr. | 1934-10-08 | 2 | DC-LAGO
+    73 | Julio Fernandes Rocha | Mr. | 1955-09-30 | 1 | DCAFE
+    74 | Vitoria Goncalves Pereira | Mrs. | 1989-08-04 | 2 | DC-LAGO
+    75 | Lucas Cavalcanti Cunha | Mr. | 1940-06-23 | 2 | DC-LAGO
+    76 | Vinicius Goncalves Almeida | Mr. | 1980-10-31 | 4 | DPIPOCA
+    77 | Samuel Silva Fernandes | Mr. | 1978-09-02 | 2 | DC-LAGO
+    78 | Kauan Melo Sousa | Mr. | 1946-02-04 | 2 | DC-LAGO
+    79 | Jose Silva Sousa | Mr. | 1971-05-15 | 1 | DCAFE
+    79 | Jose Silva Sousa | Mr. | 1971-05-15 | 2 | DC-LAGO
+    79 | Jose Silva Sousa | Mr. | 1971-05-15 | 3 | SEBOLO
+    80 | Andre Cavalcanti Souza | Mr. | 1977-07-21 | 3 | SEBOLO
+    81 | Matheus Araujo Ferreira | Mr. | 1946-08-06 | 2 | DC-LAGO
+    82 | Camila Rodrigues Ribeiro | Ms. | 1945-05-14 | 2 | DC-LAGO
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 1 | DCAFE
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 2 | DC-LAGO
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 3 | SEBOLO
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 4 | DPIPOCA
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 5 | PROSONECA
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 6 | DSONO
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 7 | DGQUEIJO
+    84 | Evelyn Azevedo Cardoso | Mrs. | 1999-12-24 | 4 | DPIPOCA
+    85 | Alex Silva Pinto | Mr. | 1977-09-08 | 1 | DCAFE
+    86 | Gabrielle Souza Martins | Ms. | 1991-04-09 | 6 | DSONO
+    86 | Gabrielle Souza Martins | Ms. | 1991-04-09 | 7 | DGQUEIJO
+select.sql, query 2: 25 rows of User ID, Full Name, Title, Birthday, Role ID, Description
+    2 | Gabrielle Azevedo Santos | Dr. | 1944-04-25 | 5 | PROSONECA
+    4 | Danilo Barros Souza | Doc. | 1958-05-12 | 5 | PROSONECA
+    5 | Lara Santos Alves | Prof. | 1953-07-24 | 5 | PROSONECA
+    9 | Gabrielle Lima Souza | Ms. | 1938-08-10 | 5 | PROSONECA
+    12 | Nicole Fernandes Barros | Ms. | 1992-06-17 | 5 | PROSONECA
+    13 | Eduarda Pinto Santos | Mrs. | 1961-08-16 | 5 | PROSONECA
+    14 | Leticia Oliveira Cardoso | Ms. | 1979-03-09 | 5 | PROSONECA
+    17 | Eduarda Castro Martins | Ms. | 1940-01-05 | 5 | PROSONECA
+    21 | Maria Barros Cardoso | Ms. | 1940-06-13 | 5 | PROSONECA
+    22 | Leonor Carvalho Oliveira | Mrs. | 1962-01-31 | 5 | PROSONECA
+    24 | Sophia Ferreira Barros | Mrs. | 1984-01-07 | 5 | PROSONECA
+    28 | Marina Araujo Oliveira | Mrs. | 1998-01-27 | 5 | PROSONECA
+    29 | Eduardo Barros Souza | Mr. | 1943-04-05 | 5 | PROSONECA
+    31 | Clara Castro Fernandes | Ms. | 1993-05-14 | 5 | PROSONECA
+    36 | Emily Pereira Barbosa | Ms. | 1936-07-21 | 5 | PROSONECA
+    44 | Isabela Goncalves Dias | Mrs. | 1991-02-10 | 5 | PROSONECA
+    46 | Tomas Araujo Carvalho | Mr. | 1987-04-08 | 5 | PROSONECA
+    52 | Camila Dias Cunha | Mrs. | 1962-06-09 | 5 | PROSONECA
+    54 | Matilde Alves Barbosa | Ms. | 1976-11-20 | 5 | PROSONECA
+    56 | Vitor Cunha Costa | Mr. | 1952-08-23 | 5 | PROSONECA
+    59 | Leila Pinto Souza | Mrs. | 1935-11-27 | 5 | PROSONECA
+    64 | Erick Castro Almeida | Mr. | 1961-08-10 | 5 | PROSONECA
+    68 | Arthur Cavalcanti Pereira | Mr. | 1949-09-22 | 5 | PROSONECA
+    69 | Bianca Ferreira Goncalves | Mrs. | 1957-06-23 | 5 | PROSONECA
+    83 | Alice Silva Cardoso | Ms. | 1992-05-29 | 5 | PROSONECA
+select.sql, query 3: 3 rows of User ID, Full Name, Title, Birthday, Role ID, Description
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 2 | DC-LAGO
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 3 | SEBOLO
+    6 | Vitória Martins Costa | Ph.D. | 1934-06-10 | 4 | DPIPOCA
 exit 0

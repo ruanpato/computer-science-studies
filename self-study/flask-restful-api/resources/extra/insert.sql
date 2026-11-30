@@ -1,4 +1,6 @@
-﻿-- < Insert the people >
+﻿-- The birthdays below are written day-month-year.
+SET datestyle = 'ISO, DMY';
+-- < Insert the people >
 -- Rafael Cardoso Pinto
 INSERT INTO "Person" ("name", "title", "email", "birthday") VALUES ('Rafael Cardoso Pinto', 'Dr.', 'RafaelCardosoPinto@armyspy.com', '04-03-1977');
 INSERT INTO "Contact" ("id") VALUES (1); -- ID of Rafael Cardoso Pinto

@@ -6,7 +6,7 @@ module Main (main) where
 
 import ADT
 import Basics
-import Control.Monad (unless)
+import Control.Monad (replicateM, unless)
 import Data.IORef (IORef, modifyIORef, newIORef, readIORef)
 import ExercisesList
 import NAT
@@ -47,7 +47,7 @@ triples xs = [(x, y, z) | x <- xs, y <- xs, z <- xs]
 
 -- Every list of up to four elements taken from "abc".
 smallLists :: [String]
-smallLists = concatMap (\n -> sequence (replicate n "abc")) [0 .. 4]
+smallLists = concatMap (`replicateM` "abc") [0 .. 4]
 
 naturals :: [Integer]
 naturals = [0 .. 12]

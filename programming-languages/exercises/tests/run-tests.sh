@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the Haskell modules with ghc -Wall, checks their format with ormolu and evaluates, in GHCi, each
+# Builds the Haskell modules with ghc -Wall, checks them with ormolu and hlint and evaluates, in GHCi, each
 # line of tests/cases/<Module>.ghci with that module loaded; what GHCi prints is compared with
 # tests/expected/<Module>.txt. Each expression is printed after "> ", followed by its value or by the
 # exception it raises. Then it builds and runs tests/Properties.hs, the properties and examples of the
@@ -41,6 +41,14 @@ build() {
     echo "exit $status"
 }
 
+# The hints of hlint, without their positions.
+lint() {
+    hlint --no-summary . > build/hlint.log 2>&1
+    status=$?
+    strip_positions < build/hlint.log
+    echo "exit $status"
+}
+
 # Each line of the case file becomes a putStrLn of the line, followed by the line itself. Warnings are
 # left to the build check, and an exception is shown without its backtrace.
 evaluate() { # module
@@ -53,6 +61,7 @@ evaluate() { # module
 
 check build "every module builds with ghc -Wall" build
 check format "every module follows ormolu" sh -c 'ormolu --mode check ./*.hs tests/*.hs; echo "exit $?"'
+check lint "hlint has no hints for the modules" lint
 for input in tests/cases/*.ghci; do
     module=$(basename "$input" .ghci)
     check "$module" "the values of the expressions of tests/cases/$module.ghci" evaluate "$module"

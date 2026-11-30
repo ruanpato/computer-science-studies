@@ -25,17 +25,17 @@ natAdd firstNatural secondNatural =
     Zero -> secondNatural
 
 (+++) :: NAT -> NAT -> NAT
-firstNatural +++ secondNatural = (natAdd firstNatural secondNatural)
+firstNatural +++ secondNatural = natAdd firstNatural secondNatural
 
 -- natSub (Suc (Suc Zero)) (Suc (Suc (Suc Zero))) == Zero
 natSub :: NAT -> NAT -> NAT
 natSub firstNatural secondNatural =
   case secondNatural of
-    Suc _ -> (natSub (removeOneSuc firstNatural) (removeOneSuc secondNatural))
+    Suc _ -> natSub (removeOneSuc firstNatural) (removeOneSuc secondNatural)
     Zero -> firstNatural
 
 (-=-) :: NAT -> NAT -> NAT
-firstNatural -=- secondNatural = (natSub firstNatural secondNatural)
+firstNatural -=- secondNatural = natSub firstNatural secondNatural
 
 -- removeOneSuc (Suc Zero) == Zero
 removeOneSuc :: NAT -> NAT
@@ -50,10 +50,10 @@ natMul firstNatural secondNatural =
   case firstNatural of
     Zero -> Zero
     Suc Zero -> secondNatural
-    Suc sucFirst -> (natAdd secondNatural (natMul sucFirst secondNatural))
+    Suc sucFirst -> natAdd secondNatural (natMul sucFirst secondNatural)
 
 (***) :: NAT -> NAT -> NAT
-firstNatural *** secondNatural = (natMul firstNatural secondNatural)
+firstNatural *** secondNatural = natMul firstNatural secondNatural
 
 -- natDiv (Suc (Suc Zero)) (Suc (Suc Zero))
 -- natDiv :: NAT -> NAT -> NAT
@@ -70,28 +70,28 @@ natPow firstNatural secondNatural =
   case secondNatural of
     Zero -> Suc Zero
     Suc Zero -> firstNatural
-    Suc sucSecond -> (natMul firstNatural (natPow firstNatural sucSecond))
+    Suc sucSecond -> natMul firstNatural (natPow firstNatural sucSecond)
 
 (^^^) :: NAT -> NAT -> NAT
-firstNatural ^^^ secondNatural = (natPow firstNatural secondNatural)
+firstNatural ^^^ secondNatural = natPow firstNatural secondNatural
 
 -- natBiggerThan Zero (Suc Zero) == False
 natBiggerThan :: NAT -> NAT -> Bool
 natBiggerThan firstNatural secondNatural =
   case firstNatural of
     Zero -> False
-    Suc Zero -> (firstBiggerThanSecond firstNatural secondNatural)
-    Suc _ -> (natBiggerThan (natSub firstNatural oneInNat) (natSub secondNatural oneInNat))
+    Suc Zero -> firstBiggerThanSecond firstNatural secondNatural
+    Suc _ -> natBiggerThan (natSub firstNatural oneInNat) (natSub secondNatural oneInNat)
 
 (>>>) :: NAT -> NAT -> Bool
-firstNatural >>> secondNatural = (natBiggerThan firstNatural secondNatural)
+firstNatural >>> secondNatural = natBiggerThan firstNatural secondNatural
 
 -- natLessThan Zero (Suc Zero) == True
 natLessThan :: NAT -> NAT -> Bool
 natLessThan firstNatural secondNatural = natBiggerThan secondNatural firstNatural
 
 (<<<) :: NAT -> NAT -> Bool
-firstNatural <<< secondNatural = (natLessThan firstNatural secondNatural)
+firstNatural <<< secondNatural = natLessThan firstNatural secondNatural
 
 firstBiggerThanSecond :: NAT -> NAT -> Bool
 firstBiggerThanSecond first second = not (natIsZero first) && natIsZero second

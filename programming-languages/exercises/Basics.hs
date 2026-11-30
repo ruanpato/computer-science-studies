@@ -8,7 +8,7 @@ double x = x + x
 
 -- Receives an int and returns it quadrupled
 quadruple :: Int -> Int
-quadruple x = double (x) + double (x)
+quadruple x = double x + double x
 
 -- Calculates the area of a circle
 circleArea :: (Floating a) => a -> a
@@ -29,7 +29,7 @@ sign n
 
 -- Checks whether the list is empty, or whether its first element is an empty list
 verifyIfListOrFirstListIsEmpty :: (Foldable t) => [t a] -> Bool
-verifyIfListOrFirstListIsEmpty x = (null x) || (null (head x))
+verifyIfListOrFirstListIsEmpty x = null x || null (head x)
 
 -- Checks whether the list has exactly one element
 lengthEqualOne :: [a] -> Bool

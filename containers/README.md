@@ -7,7 +7,7 @@ engine (Docker or Podman) is needed on the host. Each `Containerfile` works with
 
 | Image | For | Containerfile |
 |---|---|---|
-| `c-cpp` | C, C++, POSIX threads, OpenMP, MPI, ncurses, Free Pascal, Fortran, the PostgreSQL client | [c-cpp/Containerfile](c-cpp/Containerfile) |
+| `c-cpp` | C, C++, POSIX threads, OpenMP, MPI, ncurses, Free Pascal, Fortran with fprettify, the PostgreSQL client | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, with `uv` for dependencies and `ruff` for format and lint; the packages of the web scraper and of the Flask API, locked in [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, with JUnit and google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulated by GHDL, with waveforms as VCD or GHW files | [vhdl/Containerfile](vhdl/Containerfile) |
@@ -51,6 +51,8 @@ so their versions are the ones below as long as the digest does not change.
 | `c-cpp` | Free Pascal | 3.2.2 |
 | `c-cpp` | ptop, the formatter of Free Pascal | 3.2.2 |
 | `c-cpp` | GNU Fortran | 14.2.0 |
+| `c-cpp` | fprettify, the formatter of Fortran | 0.3.7, SHA-256 `56f0a64c43dc47134ce32af2e5da8cd7a1584897be29d19289ec5d87510d1daf` |
+| `c-cpp` | Python, for fprettify | 3.13.5 (Debian 3.13.5-1) |
 | `c-cpp` | clang-format | 19.1.7 |
 | `c-cpp` | PostgreSQL client (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |
 | `python` | Python | 3.14.10 |
@@ -78,9 +80,9 @@ so their versions are the ones below as long as the digest does not change.
 | `node` | MariaDB client, for the schemas of the PHP works | 11.8.9 (Debian 11.8.9+ds-0+deb13u1) |
 | `r` | R | 4.6.2 |
 
-The JUnit, google-java-format, RARS and MARS jars and the php-cs-fixer phar are downloaded when the image is
-built, and the build fails if a SHA-256 differs from the one above. They come from Maven Central and from the
-GitHub releases of [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), of
+The JUnit, google-java-format, RARS and MARS jars, the php-cs-fixer phar and the fprettify wheel are
+downloaded when the image is built, and the build fails if a SHA-256 differs from the one above. They come from
+Maven Central, from [PyPI](https://pypi.org/project/fprettify/0.3.7/) and from the GitHub releases of [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), of
 [php-cs-fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/tag/v3.95.29), of
 [RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) and of
 [MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), the repository of one of its authors.

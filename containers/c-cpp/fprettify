@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs fprettify, the formatter of Fortran, from the wheel unpacked in /opt/fprettify.
+PYTHONPATH=/opt/fprettify exec python3 -c 'import sys, fprettify; sys.argv[0] = "fprettify"; fprettify.run()' "$@"

@@ -66,6 +66,9 @@ ptop hello.pas hello_formatted.pas >/dev/null
 ./hello
 gfortran -Wall -Werror hello.f90 -o hello_fortran
 ./hello_fortran
+fprettify --stdout hello.f90 > hello_formatted.f90
+gfortran -Wall -Werror hello_formatted.f90 -o hello_formatted_fortran
+./hello_formatted_fortran
 valgrind --quiet --error-exitcode=1 ./hello_c >/dev/null
 echo "valgrind: no errors"
 gdb --batch --quiet -ex run ./hello_c > gdb.out 2>&1

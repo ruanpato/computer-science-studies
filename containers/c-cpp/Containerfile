@@ -1,4 +1,5 @@
-# C and C++ toolchain, with Free Pascal and its formatter ptop, GNU Fortran and the PostgreSQL client.
+# C and C++ toolchain, with Free Pascal and its formatter ptop, GNU Fortran and its formatter fprettify, and
+# the PostgreSQL client.
 # Versions are recorded in containers/README.md.
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
@@ -13,7 +14,21 @@ RUN apt-get update \
       postgresql-client \
       openmpi-bin libopenmpi-dev \
       fp-compiler fp-utils gfortran \
+      python3 python3-configargparse \
  && rm -rf /var/lib/apt/lists/*
+
+# fprettify, the formatter of Fortran: its wheel from PyPI, checked by SHA-256 and run by the Python of Debian.
+ARG FPRETTIFY_VERSION=0.3.7
+ARG FPRETTIFY_SHA256=56f0a64c43dc47134ce32af2e5da8cd7a1584897be29d19289ec5d87510d1daf
+ADD https://files.pythonhosted.org/packages/52/13/2c32d63574e116f8c933f56315df9135bf2fae7a88e9e7c6c4d37f48f4ef/fprettify-${FPRETTIFY_VERSION}-py3-none-any.whl \
+    /tmp/fprettify.whl
+COPY fprettify /usr/local/bin/fprettify
+RUN echo "${FPRETTIFY_SHA256}  /tmp/fprettify.whl" | sha256sum -c - \
+ && python3 -m zipfile -e /tmp/fprettify.whl /opt/fprettify \
+ && rm /tmp/fprettify.whl \
+ && python3 -W ignore -m compileall -q /opt/fprettify \
+ && chmod -R a+rX /opt/fprettify \
+ && chmod 0755 /usr/local/bin/fprettify
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
 ARG USER_UID=1000

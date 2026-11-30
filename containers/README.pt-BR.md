@@ -7,7 +7,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 
 | Imagem | Para | Containerfile |
 |---|---|---|
-| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
+| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; os pacotes do raspador de páginas e da API Flask, travados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
@@ -51,6 +51,8 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `c-cpp` | Free Pascal | 3.2.2 |
 | `c-cpp` | ptop, o formatador do Free Pascal | 3.2.2 |
 | `c-cpp` | GNU Fortran | 14.2.0 |
+| `c-cpp` | fprettify, o formatador do Fortran | 0.3.7, SHA-256 `56f0a64c43dc47134ce32af2e5da8cd7a1584897be29d19289ec5d87510d1daf` |
+| `c-cpp` | Python, para o fprettify | 3.13.5 (Debian 3.13.5-1) |
 | `c-cpp` | clang-format | 19.1.7 |
 | `c-cpp` | Cliente do PostgreSQL (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |
 | `python` | Python | 3.14.10 |
@@ -78,9 +80,9 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `node` | Cliente do MariaDB, para os esquemas dos trabalhos em PHP | 11.8.9 (Debian 11.8.9+ds-0+deb13u1) |
 | `r` | R | 4.6.2 |
 
-Os jars do JUnit, do google-java-format, do RARS e do MARS e o phar do php-cs-fixer são baixados quando a
-imagem é construída, e a construção falha se um SHA-256 for diferente do de cima. Eles vêm do Maven Central e
-das versões publicadas no GitHub do
+Os jars do JUnit, do google-java-format, do RARS e do MARS, o phar do php-cs-fixer e o wheel do fprettify são
+baixados quando a imagem é construída, e a construção falha se um SHA-256 for diferente do de cima. Eles vêm
+do Maven Central, do [PyPI](https://pypi.org/project/fprettify/0.3.7/) e das versões publicadas no GitHub do
 [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), do
 [php-cs-fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/tag/v3.95.29), do
 [RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) e do

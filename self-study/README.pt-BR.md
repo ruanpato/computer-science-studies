@@ -5,9 +5,9 @@
 Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
 subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
 notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
-Beta-Binomial; processamento de sinais de fala do zero, de um arquivo WAV até os MFCC; e modelos de linguagem
-de n-gramas de texto em português. Cada pasta abaixo é um trabalho, com o seu README, o seu
-`work.toml` e os seus testes.
+Beta-Binomial; processamento de sinais de fala do zero, de um arquivo WAV até os MFCC; modelos de linguagem
+de n-gramas de texto em português; e regressão logística e Naive Bayes escritos do zero. Cada pasta abaixo é
+um trabalho, com o seu README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -20,6 +20,7 @@ de n-gramas de texto em português. Cada pasta abaixo é um trabalho, com o seu 
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.pt-BR.md) | uma priori Beta atualizada por dados binomiais, os intervalos de credibilidade dela ao lado dos intervalos de confiança de Wald, Wilson e Clopper-Pearson, a cobertura deles para amostras pequenas e a preditiva a posteriori; comparado com o SciPy | `python` |
 | [speech/signal-processing](speech/signal-processing/README.pt-BR.md) | arquivos WAV, a FFT, o espectrograma, a pré-ênfase e os filtros, o banco de filtros mel e os MFCC, com deltas e pitch, cada um escrito com NumPy e comparado com o SciPy e o librosa; sinais sintéticos e gravações de dígitos falados | `python` |
 | [nlp/ngram-models](nlp/ngram-models/README.pt-BR.md) | modelos de linguagem de n-gramas de palavras e de letras de um corpus em português, suavizados por Laplace, soma $k$ e Kneser-Ney, a perplexidade deles num texto separado, frases geradas e um prompt da próxima palavra; comparado com o NLTK | `python`, com um corpus baixado por `tools/fetch_dataset.py` |
+| [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, precisão, revocação, F1, curvas ROC e calibração; comparado com o scikit-learn | `python` |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
 regras de nomes daquela época.
@@ -33,6 +34,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # passa a atualização bayesiana, cena a cena
 ./run self-study/speech/signal-processing demo                # de sons sintéticos aos MFCC, cena a cena
 ./run self-study/nlp/ngram-models demo                       # conta, suaviza, mede e gera texto
+./run self-study/machine-learning/logistic-and-naive-bayes demo   # dois classificadores, cena a cena
 ./run --all test                                     # testa todos os trabalhos do repositório
 ```
 
@@ -49,5 +51,6 @@ páginas gravadas no seu `tests/pages/`.
 | [Atualização bayesiana de uma proporção](notes/bayesian-updating.pt-BR.md) | a regra de Bayes, a priori Beta conjugada da binomial, intervalos de credibilidade e de confiança, a cobertura deles, a preditiva a posteriori e a função beta incompleta |
 | [Processamento de sinais de fala](notes/speech-signal-processing.pt-BR.md) | arquivos WAV, a DFT e a FFT, janelas e a STFT, pré-ênfase e filtros, a escala mel, MFCC, deltas e pitch por autocorrelação |
 | [Modelos de linguagem de n-gramas](notes/ngram-language-models.pt-BR.md) | a regra da cadeia e a hipótese de Markov, marcadores de frase, contagens e máxima verossimilhança, Laplace e soma $k$, desconto absoluto e Kneser-Ney com contagens de continuação, interpolação e backoff, perplexidade e sorteio |
+| [Regressão logística e Naive Bayes](notes/logistic-regression-and-naive-bayes.pt-BR.md) | a entropia cruzada e o seu gradiente, a softmax, a descida do gradiente e a checagem do gradiente, a regra de decisão do Naive Bayes com suavização, precisão, revocação, F1, a curva ROC e a calibração |
 
 Os livros, os artigos e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).

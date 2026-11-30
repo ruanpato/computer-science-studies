@@ -48,3 +48,21 @@ The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the
 9) from each of six speakers, mono 16-bit WAV at 8 kHz, 4 to 11 KB each. The dataset is distributed under
 the Creative Commons Attribution-ShareAlike 4.0 International licence; the files are fetched into `data/`
 and are not changed.
+
+## Datasets that come with a library
+
+Some datasets are part of a library installed in the images, so nothing is downloaded and nothing is
+registered in `datasets.toml`. The work that reads one checks the SHA-256 of the file the library ships, and
+stops when it differs.
+
+| Name | File in the library | SHA-256 | Licence | Source | Used by |
+|---|---|---|---|---|---|
+| Breast Cancer Wisconsin (Diagnostic) | `sklearn/datasets/data/breast_cancer.csv` of scikit-learn 1.9.1 | `fed3eb72d0575ef6192293f5093c6e801b1476b577d0386bf4455504522172ed` | CC BY 4.0 | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic), DOI 10.24432/C5DW2B | [logistic regression and Naive Bayes](../self-study/machine-learning/logistic-and-naive-bayes/README.md) |
+| Optical Recognition of Handwritten Digits | `sklearn/datasets/data/digits.csv.gz` of scikit-learn 1.9.1; the test part of the UCI dataset, 1797 of 5620 digits | `09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22` | CC BY 4.0 | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), DOI 10.24432/C50P49 | [logistic regression and Naive Bayes](../self-study/machine-learning/logistic-and-naive-bayes/README.md) |
+
+The licences were read on the UCI pages on 2026-11-30. The citations those pages give:
+
+- Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). Breast Cancer Wisconsin (Diagnostic)
+  [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B.
+- Alpaydin, E. & Kaynak, C. (1998). Optical Recognition of Handwritten Digits [Dataset]. UCI Machine Learning
+  Repository. https://doi.org/10.24432/C50P49.

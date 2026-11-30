@@ -29,7 +29,7 @@ ajuda de IA.
 | [Probabilidade e estatística](probability-and-statistics/) | Uma calculadora de distribuição binomial: uma ferramenta de linha de comando em C, e versões em Fortran e web não terminadas. | C, Fortran, TypeScript |
 | [Linguagens de programação](programming-languages/) | Exercícios de programação funcional. | Haskell |
 | [Teoria da computação](theory-of-computation/) | Um kit de autômatos finitos: AFD, AFN e AFN-ε, a construção de subconjuntos, a minimização, operações de fechamento e a construção de Thompson a partir de expressões regulares, com uma ferramenta de linha de comando. | Go |
-| [Estudo por conta própria](self-study/) | Pequenas implementações e uma primeira API REST, escritas enquanto eu aprendia. | Python, C |
+| [Estudo por conta própria](self-study/) | Pequenas implementações, uma primeira API REST e aprendizado de máquina clássico, escritos enquanto eu aprendia. | Python, C |
 
 ## Linha do tempo
 

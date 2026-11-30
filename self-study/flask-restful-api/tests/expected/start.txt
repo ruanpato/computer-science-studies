@@ -1,2 +1,0 @@
-error: ModuleNotFoundError: No module named 'psycopg'
-exit 1

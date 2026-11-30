@@ -40,7 +40,7 @@ run_command() { # command...
 check format "the Python files follow ruff format, apart from those that ruff.toml leaves out" ruff format --check .
 check imports "each module of the API loads, or the error that stops it" run_command python tests/imports.py
 check hello "the get and post methods of the Hello resource" run_command python tests/hello.py
-check start "run.py builds the application, or the error that stops it" run_command timeout 10 python run.py
+check client "the application of run.py answers GET and POST on /api/Hello" run_command python tests/client.py
 check sql "the schema and the sample data load into PostgreSQL, and the queries of select.sql run" \
     run_command python tests/load_sql.py
 

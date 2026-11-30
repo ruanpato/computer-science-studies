@@ -2,7 +2,7 @@ config: loads
 model: loads
 app: loads
 resources.hello: loads
-resources.helpers.database: ModuleNotFoundError: No module named 'psycopg'
+resources.helpers.database: loads
 resources.helpers.person_helper: ModuleNotFoundError: No module named 'database'
 resources.models.person: ModuleNotFoundError: No module named 'resources.helpers.Person'
 exit 0

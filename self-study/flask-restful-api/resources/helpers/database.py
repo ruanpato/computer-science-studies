@@ -2,9 +2,10 @@ import sqlalchemy as db
 
 
 class Database:
-    # Replace after // first postgres is the user and the second is the password urll encoded
+    # The address names the psycopg2 driver only: the host, the user, the password and the database come
+    # from the PG variables of libpq (PGHOST, PGUSER, PGPASSWORD and PGDATABASE)
     engine = db.create_engine(
-        "postgresql://postgres:REDACTED@localhost/bnh",
+        "postgresql+psycopg2://",
         connect_args={"client_encoding": "utf8"},
     )
 

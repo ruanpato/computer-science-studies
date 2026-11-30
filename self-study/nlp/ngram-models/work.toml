@@ -1,0 +1,8 @@
+# N-gram language models in Python with NumPy: counts with sentence markers, Laplace, add-k and Kneser-Ney
+# smoothing, perplexity on held-out text and generation with a seed; tests/run-tests.sh runs ruff and the
+# tests of tests/. The corpus comes from datasets.toml (ud-portuguese-bosque); the tests do not need it.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m ngram"
+demo = "python -m ngram demo"
+clean = "rm -rf build"

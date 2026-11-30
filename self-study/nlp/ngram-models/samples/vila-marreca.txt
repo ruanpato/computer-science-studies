@@ -1,0 +1,35 @@
+# Invented sentences about Vila Marreca, a village of ducks that does not exist. Every name is made up.
+# The tests and the demo without the corpus read this text. Lines starting with # are comments.
+
+O pato Quincas nada na lagoa todas as manhãs.
+O pato Quincas come pão de milho na padaria da Dona Marreca.
+A pata Gertrudes nada mais rápido que o pato Quincas.
+A pata Gertrudes come alface e diz que é dieta.
+O gato Bigode olha a lagoa e não nada.
+O gato Bigode dorme na janela da padaria.
+A Dona Marreca vende pão de milho e bolo de fubá.
+O pão de milho da Dona Marreca acaba antes das oito.
+Quem chega tarde à padaria come bolo de fubá.
+O pato Quincas chega tarde à padaria todas as segundas.
+
+Na lagoa, o pato Quincas canta e a pata Gertrudes reclama.
+O gato Bigode reclama do barulho da lagoa.
+A pata Gertrudes organiza a corrida de natação da vila.
+Na corrida de natação, o pato Quincas chega em segundo lugar.
+O gato Bigode aposta no pato Quincas e perde a aposta.
+Quem perde a aposta paga o bolo de fubá.
+O gato Bigode paga o bolo de fubá e dorme na janela.
+A Dona Marreca guarda o último pão de milho para o gato Bigode.
+O pato Quincas diz que o pão de milho é o melhor da vila.
+A vila inteira concorda com o pato Quincas.
+
+Ninguém concorda com o gato Bigode sobre a lagoa.
+O gato Bigode diz que a lagoa é molhada demais!
+A pata Gertrudes pergunta: quem nada na lagoa às oito?
+O pato Quincas nada na lagoa às oito e come pão de milho às nove.
+A Dona Marreca abre a padaria às seis e fecha às onze.
+O sapo Doutor Coaxo canta na lagoa todas as noites.
+O sapo Doutor Coaxo e o pato Quincas cantam juntos na festa da vila.
+Na festa da vila, a Dona Marreca vende bolo de fubá e pão de milho.
+O gato Bigode come o bolo de fubá da festa e dorme.
+A pata Gertrudes ganha a corrida de natação outra vez.

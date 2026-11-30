@@ -11,5 +11,6 @@ if ! python3 -c "import sys, urllib.request; urllib.request.urlopen(sys.argv[1])
 fi
 echo "The scheduling system is served, with the sample data loaded. Open the login page in a browser:"
 echo "  http://127.0.0.1:8080/$page"
-echo "The employee logs in as teste and the client as cliente, both with the password local-only."
+echo "The employees teste and corujinha log in with the password local-only. The clients cliente,"
+echo "gumercinda, astrogildo and clotilde have the same password, and stay on the login page."
 echo "./run --stop-services stops the web service."

@@ -1,10 +1,10 @@
 """Runs each case of the scheduling system against the web service and compares it with a recorded file.
 
-A case starts from a new database (tests/load.sh) and a new session, and takes a few steps: a request to a
-page, with the form fields it posts, or a query of the database. For each request it writes the status, the
-page a redirect leads to, and what the page shows: its title, each piece of its text, the fields of its
-forms, and the local files it references, with the status each one gets. tests/expected/<case>.txt holds
-what each case wrote when it was recorded.
+A case starts from a new database (tests/load.sh), with the SQL files its LOAD steps name, and a new
+session, and takes a few steps: a request to a page, with the form fields it posts, or a query of the
+database. For each request it writes the status, the page a redirect leads to, and what the page shows: its
+title, each piece of its text, the fields of its forms, and the local files it references, with the status
+each one gets. tests/expected/<case>.txt holds what each case wrote when it was recorded.
 
     python3 tests/check_pages.py                      # every case, against http://web
     python3 tests/check_pages.py login-employee       # some cases
@@ -47,7 +47,8 @@ def registration(name, cpf, email, password, confirmation):
     }
 
 
-# Each case: (name, what it shows, steps). A step is ("GET", page), ("POST", page, fields) or ("SQL", query).
+# Each case: (name, what it shows, steps). A step is ("GET", page), ("POST", page, fields), ("SQL", query) or
+# ("LOAD", file), a SQL file of the work that tests/load.sh loads into the new database.
 CASES = [
     ("home", "The home page links to the login and registration pages.", [("GET", "index.php")]),
     ("login-page", "The login page asks for an e-mail and a password.", [("GET", "login.php")]),
@@ -115,6 +116,17 @@ CASES = [
         "An employee opens logout.php?logout, and then the appointments page.",
         [("POST", "login.php", EMPLOYEE), ("GET", "logout.php?logout"), ("GET", "appointments.php")],
     ),
+    (
+        "sample-data",
+        "With sample-data.sql, the second veterinarian lists only her appointments and opens a report.",
+        [
+            ("LOAD", "sample-data.sql"),
+            ("POST", "login.php", {**EMPLOYEE, "input-email": "corujinha"}),
+            ("GET", "appointments.php"),
+            ("POST", "appointments.php", {"btn-report": "13"}),
+            ("GET", "report.php"),
+        ],
+    ),
 ]
 
 
@@ -165,8 +177,8 @@ def is_local(value):
     return not urllib.parse.urlsplit(value).scheme and not value.startswith(("#", "//", "mailto:"))
 
 
-def load_database():
-    subprocess.run(["sh", str(WORK / "tests" / "load.sh")], check=True)
+def load_database(*files):
+    subprocess.run(["sh", str(WORK / "tests" / "load.sh"), *files], check=True)
 
 
 def query(sql):
@@ -203,11 +215,14 @@ def reference_status(base, page, reference, seen):
 
 
 def run_case(base, steps):
-    load_database()
+    load_database(*[step[1] for step in steps if step[0] == "LOAD"])
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), NoRedirect)
     seen = {}
     lines = []
     for step in steps:
+        if step[0] == "LOAD":
+            lines.append(f"== LOAD {step[1]}")
+            continue
         if step[0] == "SQL":
             lines.append(f"== SQL {step[1]}")
             lines.extend(query(step[1]))

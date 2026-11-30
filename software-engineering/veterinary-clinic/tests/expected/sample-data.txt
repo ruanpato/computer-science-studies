@@ -1,0 +1,160 @@
+# With sample-data.sql, the second veterinarian lists only her appointments and opens a report.
+== LOAD sample-data.sql
+== POST login.php input-email=corujinha input-password=local-only btn-log-in=
+status: 302 -> appointments.php
+reference: style.css
+reference: cat_logo.png
+title: Entrar
+reference: index.php
+reference: cat_logo.png
+reference: login.php
+text: Entrar
+reference: register.php
+text: Registrar-se
+form: post login.php
+reference: index.php
+reference: cat_logo_100.png
+text: Entrar
+text: Email
+field: input input-email type=text
+text: Senha
+field: input input-password type=password
+field: button btn-log-in type=submit
+text: Entrar
+text: Não possui uma conta ?
+reference: register.php
+text: Registre-se
+loads: style.css 200
+loads: cat_logo.png 404
+loads: index.php 200
+loads: login.php 200
+loads: register.php 200
+loads: cat_logo_100.png 404
+== GET appointments.php
+status: 200
+reference: cat_logo.png
+title: Agendamentos
+reference: appointments.php
+reference: cat_logo.png
+reference: appointments.php
+text: Agendamentos
+reference: reports.php
+text: Relatórios
+reference: profile.php
+text: Perfil
+reference: index.php
+text: Sair
+text: Consultas em aberto: 2
+text: Consultas fechadas: 1
+text: Id
+text: Data Horário
+text: Status
+text: Dono
+text: Animal
+text: Espécie
+field: button btn-report type=submit
+text: 14
+text: 2019-07-05 14:00:00
+text: Em Aberto
+text: Clotilde Pé-de-Moleque
+text: Lentidão
+text: jabuti
+field: button btn-report type=submit
+text: 13
+text: 2019-07-04 02:00:00
+text: Concluída
+text: Clotilde Pé-de-Moleque
+text: Pipoca
+text: hamster
+field: button btn-report type=submit
+text: 12
+text: 2019-07-03 23:30:00
+text: Em Aberto
+text: Gumercinda Novelo
+text: Sir Ronronildo III
+text: gato
+loads: cat_logo.png 404
+loads: appointments.php 200
+loads: reports.php 404
+loads: profile.php 404
+loads: index.php 200
+== POST appointments.php btn-report=13
+status: 302 -> report.php
+reference: cat_logo.png
+title: Agendamentos
+reference: appointments.php
+reference: cat_logo.png
+reference: appointments.php
+text: Agendamentos
+reference: reports.php
+text: Relatórios
+reference: profile.php
+text: Perfil
+reference: index.php
+text: Sair
+text: Consultas em aberto: 2
+text: Consultas fechadas: 1
+text: Id
+text: Data Horário
+text: Status
+text: Dono
+text: Animal
+text: Espécie
+field: button btn-report type=submit
+text: 14
+text: 2019-07-05 14:00:00
+text: Em Aberto
+text: Clotilde Pé-de-Moleque
+text: Lentidão
+text: jabuti
+field: button btn-report type=submit
+text: 13
+text: 2019-07-04 02:00:00
+text: Concluída
+text: Clotilde Pé-de-Moleque
+text: Pipoca
+text: hamster
+field: button btn-report type=submit
+text: 12
+text: 2019-07-03 23:30:00
+text: Em Aberto
+text: Gumercinda Novelo
+text: Sir Ronronildo III
+text: gato
+loads: cat_logo.png 404
+loads: appointments.php 200
+loads: reports.php 404
+loads: profile.php 404
+loads: index.php 200
+== GET report.php
+status: 200
+reference: cat_logo.png
+title: Atendimento
+reference: cat_logo.png
+reference: appointments.php
+text: Agendamentos
+reference: reports.php
+text: Relatórios
+reference: profile.php
+text: Perfil
+reference: index.php
+text: Sair
+text: Animal: Pipoca
+text: Dono: Clotilde Pé-de-Moleque
+text: Espécie: hamster
+text: Raça: sírio
+text: Hamster saudável e em ótima forma. Recomenda-se uma rodinha com GPS.
+form: post test.php
+text: Dinheiro
+field: input amount type=text placeholder=R$
+text: Status
+field: select option-done
+text: Concluido
+text: Descrição da Eleição
+field: textarea description placeholder=O pato é inutil
+text: Enviar
+loads: cat_logo.png 404
+loads: appointments.php 200
+loads: reports.php 404
+loads: profile.php 404
+loads: index.php 200

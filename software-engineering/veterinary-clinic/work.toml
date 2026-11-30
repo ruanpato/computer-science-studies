@@ -2,4 +2,4 @@
 toolchain = "node"
 services = ["web"]
 test = "sh tests/run-tests.sh"
-run = "sh tests/load.sh && sh tests/open.sh"
+run = "sh tests/load.sh sample-data.sql && sh tests/open.sh"

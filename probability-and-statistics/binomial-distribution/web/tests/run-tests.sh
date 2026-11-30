@@ -45,8 +45,18 @@ imports() {
     done
 }
 
+# What eslint finds with eslint.config.mjs, without the line and column of each finding, so that a change of
+# layout does not show.
+lint() {
+    eslint src eslint.config.mjs > build/eslint.log 2>&1
+    status=$?
+    sed -e "s#^$(pwd)/##" -e 's/^ *[0-9]*:[0-9]* *//' -e 's/  */ /g' build/eslint.log
+    echo "exit $status"
+}
+
 check format "the sources follow prettier, with the indentation of the .editorconfig of the repository" \
-    prettier --check --log-level warn package.json tsconfig.json public/index.html src
+    prettier --check --log-level warn package.json tsconfig.json eslint.config.mjs public/index.html src
+check lint "what eslint finds with the rules of eslint.config.mjs" lint
 check imports "the imports of src/ that are found without installing the dependencies" imports
 
 [ "$record" = yes ] && exit 0

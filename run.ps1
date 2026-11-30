@@ -40,6 +40,12 @@ A work is a folder with a work.toml file; docs/conventions.md describes it.
 # ---------------------------------------------------------------- output
 
 $Arguments = @($args | Where-Object { $_ -ne '--no-color' })
+
+# What was piped into this script in PowerShell; the run action gives it to the program as lines of UTF-8
+# text. The automatic variable is read by name: a script that names it directly makes powershell -File read
+# its own standard input as text in the code page of the console, where the program would otherwise read
+# that standard input itself, byte for byte.
+$PipedInput = $ExecutionContext.SessionState.PSVariable.GetValue('input')
 $UseColor = -not [Console]::IsOutputRedirected -and -not $env:NO_COLOR -and -not ($args -contains '--no-color')
 
 function Write-Message([string]$Prefix, [string]$Text, [ConsoleColor]$Color) {
@@ -256,17 +262,39 @@ function ConvertTo-ShellArguments([string[]]$Values) {
     return ($quoted -join '')
 }
 
+# The piped input, from the item that Invoke-InWork already read, as UTF-8 text with one LF after each item,
+# encoded in base64. Text that Windows PowerShell 5.1 pipes to a program ends each line with CR LF, starts
+# with a byte order mark when the console reads UTF-8, and has '?' for a character its encoding lacks.
+# Base64 is ASCII, so it arrives intact, and base64 -d -i where the command runs skips the line ends and the
+# byte order mark.
+function Get-PipedInputBase64 {
+    $text = New-Object System.Text.StringBuilder
+    [void]$text.Append([string]$PipedInput.Current).Append("`n")
+    while ($PipedInput.MoveNext()) { [void]$text.Append([string]$PipedInput.Current).Append("`n") }
+    return [Convert]::ToBase64String((New-Object System.Text.UTF8Encoding $false).GetBytes($text.ToString()))
+}
+
 # Runs a shell command in the work folder, in the image of its toolchain (or on the host for "host"), and
 # sets $script:Status. The command travels in the WORK_COMMAND variable; nothing else from the host
 # environment does. Passing it in a variable keeps Windows PowerShell from changing its quotes.
+# In the stdin mode, piped input goes to the standard input of the command, decoded from base64 where the
+# command runs; without piped input, the command reads the standard input of this script.
 function Invoke-InWork([string]$Mode, [string]$Command) {
     $env:WORK_COMMAND = $Command
     $entry = 'IFS=; set -f; eval $WORK_COMMAND'
+    $piped = ($Mode -eq 'stdin') -and ($null -ne $PipedInput) -and $PipedInput.MoveNext()
+    if ($piped) {
+        $encoded = Get-PipedInputBase64
+        $entry = 'IFS=; set -f; base64 -d -i | { eval $WORK_COMMAND; }'
+    }
     if ($script:Toolchain -eq 'host') {
         $sh = Get-Command sh -ErrorAction SilentlyContinue
         if (-not $sh) { Stop-Run "$($script:Work) runs on the host and needs a POSIX shell (sh) on the PATH, such as the one of Git for Windows." }
         Push-Location -LiteralPath (Join-Path $Root $script:Work)
-        try { & $sh.Source -c $entry; $script:Status = $LASTEXITCODE } finally { Pop-Location }
+        try {
+            if ($piped) { $encoded | & $sh.Source -c $entry } else { & $sh.Source -c $entry }
+            $script:Status = $LASTEXITCODE
+        } finally { Pop-Location }
         return
     }
     Initialize-Image $script:Toolchain
@@ -282,13 +310,13 @@ function Invoke-InWork([string]$Mode, [string]$Command) {
     if ($script:Engine -eq 'podman') { $a += '--userns=keep-id' }
     if (-not $UseColor) { $a += @('--env', 'NO_COLOR=1') }
     if ($Mode -eq 'stdin') {
-        if (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) { $a += @('-it', '--env', 'TERM') }
+        if (-not $piped -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) { $a += @('-it', '--env', 'TERM') }
         else { $a += '-i' }
     } elseif ($Mode -eq 'tty') {
         $a += @('-it', '--env', 'TERM')
     }
     $a += @("$Prefix/$($script:Toolchain)", 'sh', '-c', $entry)
-    & $script:Engine @a
+    if ($piped) { $encoded | & $script:Engine @a } else { & $script:Engine @a }
     $script:Status = $LASTEXITCODE
 }
 

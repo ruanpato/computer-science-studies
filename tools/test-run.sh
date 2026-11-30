@@ -22,7 +22,13 @@ rm -rf "$fixtures"
 mkdir -p "$fixtures/c-hello" "$fixtures/python-hello" "$fixtures/java-hello" "$fixtures/failing-test" "$fixtures/failing-build" \
          "$fixtures/go-cache"
 
-mkdir -p "$fixtures/with-mqtt" "$fixtures/unknown-service"
+mkdir -p "$fixtures/with-mqtt" "$fixtures/unknown-service" "$fixtures/lines"
+cat > "$fixtures/lines/work.toml" <<'EOF'
+# A work that shows each line of its standard input as sed's l command writes it: a carriage return shows as
+# \r, a byte order mark as \357\273\277 and a non-ASCII character as its UTF-8 bytes.
+toolchain = "c-cpp"
+run = "LC_ALL=C sed -n 's/^/line: /; l'"
+EOF
 cat > "$fixtures/with-mqtt/reach.py" <<'EOF'
 import socket
 
@@ -198,6 +204,8 @@ scenarios() { # runner name, runner command...
     check "$name: the Java work builds and passes" 0 "java-hello: test passed" "$@" "$fixtures/java-hello" test
     check "$name: demo plays without input" 0 "hello, Grace" "$@" "$fixtures/c-hello" demo
     check_with_input "$name: run reads standard input" "Linus" "hello, Linus" "$@" "$fixtures/c-hello" run
+    check_with_input "$name: a piped line reaches the program byte for byte" "$(printf 'Zo\303\253 Quill')" \
+        'line: Zo\303\253 Quill$' "$@" "$fixtures/lines" run
     check "$name: run passes arguments with spaces and quotes" 0 "hello, Ada Lovelace and it's" \
         "$@" "$fixtures/python-hello" run "Ada Lovelace" "it's"
     check "$name: a failing test fails the command" nonzero "this test fails on purpose" "$@" "$fixtures/failing-test" test
@@ -243,6 +251,11 @@ if [ -n "$ps" ]; then
     if grep -q "Rebuilding" "$out"; then
         failed=$((failed + 1)); echo "FAILED  run.ps1 rebuilt an image that ./run had built: the two hashes differ"
     fi
+    # A PowerShell pipe, in a console that reads UTF-8: Windows PowerShell 5.1 would add a byte order mark and
+    # CR LF line ends, and turn the e with diaeresis into '?', if run.ps1 passed the text on as it is.
+    check "run.ps1: a PowerShell pipe reaches the program byte for byte" 0 'line: Zo\303\253 Quill$' \
+        "$ps" -NoProfile -ExecutionPolicy Bypass -Command \
+        "[Console]::InputEncoding = New-Object System.Text.UTF8Encoding \$true; 'Zo' + [char]0xEB + ' Quill' | ./run.ps1 --no-color $fixtures/lines run; exit \$LASTEXITCODE"
 else
     echo "== run.ps1: not tested (no PowerShell on the PATH)"
 fi

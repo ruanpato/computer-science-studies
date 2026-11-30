@@ -1,0 +1,16 @@
+src/reportWebVitals.ts: web-vitals: not installed
+src/setupTests.ts: @testing-library/jest-dom: not installed
+src/App.test.tsx: react: not installed
+src/App.test.tsx: @testing-library/react: not installed
+src/App.test.tsx: ./App: found
+src/App.tsx: react: not installed
+src/App.tsx: ./logo.svg: missing
+src/App.tsx: mobx-easy-form: not installed
+src/App.tsx: mobx-react: not installed
+src/App.tsx: react: not installed
+src/App.tsx: ./App.css: found
+src/index.tsx: react: not installed
+src/index.tsx: react-dom/client: not installed
+src/index.tsx: ./index.css: found
+src/index.tsx: ./App: found
+src/index.tsx: ./reportWebVitals: found

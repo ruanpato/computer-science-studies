@@ -1,0 +1,13 @@
+[1m[32mPlease input the vars:
+[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of success desired (e.g. 5) -> [0m[1m[34m{p} Probability of getting success in one trial (e.g. 0.5) -> [0m[1m[34m{q} Probability of getting a failure in one trial-> 0.900000
+[0m
+[1m[34mChoose a condition [0 to = | 1 to <= | 2 to >= | -1 to 'all'] (e.g. 0) 
+-> [0m
+[1m[32mP(x=2.000000) = 0.072900 = 7.29%
+
+-------------------------
+- n: 5.000000
+- x: 2.000000
+- p: 0.100000
+- q: 0.900000
+[0mexit 0

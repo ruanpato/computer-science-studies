@@ -1,0 +1,2 @@
+[1m[32mPlease input the vars:
+[34m{n} Number of trials (e.g. 10) -> [0m[31mThe {n} Number of trials must be bigger or equal 1 and less or equal 20, because if you put a bigger value this will exceed long long int limit[0mexit 0

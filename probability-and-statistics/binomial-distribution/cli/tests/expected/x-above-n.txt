@@ -1,0 +1,2 @@
+[1m[32mPlease input the vars:
+[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of success desired (e.g. 5) -> [0m[31mThe {x} Number of success desired must be less or equal {n} and bigger or equal zero[0mexit 0

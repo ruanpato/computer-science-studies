@@ -1,0 +1,5 @@
+# The web version of the binomial calculator, a React form in TypeScript; tests/run-tests.sh checks it
+# without the network, so without installing its dependencies.
+toolchain = "node"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

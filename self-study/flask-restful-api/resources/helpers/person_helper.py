@@ -79,7 +79,7 @@ class HelperPerson:
                     elif (
                         type(dic[i]) == int
                         or type(dic[i]) == float
-                        or type(dic[i] != bool)
+                        or type(dic[i]) == bool
                     ):
                         allPersons[i].append(dic[i])
                     else:

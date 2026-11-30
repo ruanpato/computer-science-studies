@@ -57,6 +57,8 @@ calculate() { # input
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
 check format "binomial_distribution.c follows the .clang-format of the repository" \
     clang-format --dry-run --Werror binomial_distribution.c
+check format-fortran "binomial_distribution.f90 follows fprettify, with the indentation of the .editorconfig" \
+    fprettify --indent 4 --diff binomial_distribution.f90
 check fortran "what gfortran -Wall says of binomial_distribution.f90" fortran
 check memcheck-all "the five probabilities of x = 13 for n = 20 use only memory the program set, under Memcheck" \
     memcheck tests/cases/every-condition-13-of-20.in

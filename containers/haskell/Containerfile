@@ -11,6 +11,13 @@ LABEL org.opencontainers.image.title="computer-science-studies haskell" \
 ENV CABAL_DIR=/cache/cabal
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+ARG ORMOLU_VERSION=0.9.0.0
+ARG ORMOLU_SHA256=367eb4969986504cf171f71f91e24ea5d7d9d97c41701e8e6eef9b642fd0d201
+ARG HLINT_VERSION=3.10
+ARG HLINT_SHA256=ccabc8802a58154699a3583b8dddc5ea2e6d65753a62c45c0e80088ebb16b42b
+ADD https://github.com/tweag/ormolu/releases/download/${ORMOLU_VERSION}/ormolu-x86_64-linux.zip /tmp/ormolu.zip
+ADD https://github.com/ndmitchell/hlint/releases/download/v${HLINT_VERSION}/hlint-${HLINT_VERSION}-x86_64-linux.tar.gz /tmp/hlint.tar.gz
+RUN echo "${ORMOLU_SHA256}  /tmp/ormolu.zip" | sha256sum -c -  && echo "${HLINT_SHA256}  /tmp/hlint.tar.gz" | sha256sum -c -  && apt-get update  && apt-get install -y --no-install-recommends unzip  && rm -rf /var/lib/apt/lists/*  && unzip -q /tmp/ormolu.zip -d /usr/local/bin  && chmod 0755 /usr/local/bin/ormolu  && mkdir -p /opt/hlint  && tar -xzf /tmp/hlint.tar.gz -C /opt/hlint --strip-components=1  && ln -s /opt/hlint/hlint /usr/local/bin/hlint  && rm /tmp/ormolu.zip /tmp/hlint.tar.gz
 ARG USER_UID=1000
 ARG USER_GID=1000
 RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \

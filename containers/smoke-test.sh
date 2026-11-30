@@ -196,6 +196,9 @@ check_haskell() {
 set -e
 ghc --numeric-version
 cabal --numeric-version
+echo "$(ormolu --version | head -n 1), $(hlint --version)"
+ormolu --mode check /work/containers/haskell/smoke/Main.hs && echo "ormolu: Main.hs is formatted"
+hlint /work/containers/haskell/smoke/Main.hs
 mkdir /tmp/hs && cd /tmp/hs
 ghc -v0 -o hello /work/containers/haskell/smoke/Main.hs -outputdir .
 ./hello

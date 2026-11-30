@@ -15,7 +15,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `mips` | assembly MIPS, rodado pelo MARS | [mips/Containerfile](mips/Containerfile) |
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
-| `haskell` | Haskell, com GHC e Cabal | [haskell/Containerfile](haskell/Containerfile) |
+| `haskell` | Haskell, com GHC e Cabal; o ormolu, o formatador, e o hlint, o linter | [haskell/Containerfile](haskell/Containerfile) |
 | `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o eslint, o linter de JavaScript; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
@@ -68,6 +68,8 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `rust` | rustc e Cargo | 1.100.0 |
 | `haskell` | GHC | 9.14.1 |
 | `haskell` | Cabal | 3.16.1.0 |
+| `haskell` | ormolu, da sua [página de versões](https://github.com/tweag/ormolu/releases) | 0.9.0.0, SHA-256 `367eb4969986504cf171f71f91e24ea5d7d9d97c41701e8e6eef9b642fd0d201` |
+| `haskell` | hlint, da sua [página de versões](https://github.com/ndmitchell/hlint/releases) | 3.10, SHA-256 `ccabc8802a58154699a3583b8dddc5ea2e6d65753a62c45c0e80088ebb16b42b` |
 | `node` | Node.js e npm | 26.13.1 e 11.20.0 |
 | `node` | prettier, eslint, html-validate e csstree-validator, do npm (travados em [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 10.15.0, 11.21.1 e 4.0.1 |
 | `node` | Python, para os testes de páginas | 3.13.5 (Debian 3.13.5-1) |

@@ -1,8 +1,8 @@
 # A client registers with a valid CPF written in groups, with spaces, which is stored as its digits.
-== POST register.php input-name=Doutora Pulga input-cpf=111 444 777 35 input-phone=49999990000 input-birth-date=2001-02-03 input-email=pulga input-password=coceira input-password-confirmation=coceira btn-register=
+== POST register.php input-name=Doutora Pulga input-cpf=271 828 182 05 input-phone=12345 input-birth-date=2001-02-03 input-email=pulga input-password=coceira input-password-confirmation=coceira btn-register=
 status: 302 -> index.php
-text: Array ( [user] => 11144477735 )
+text: Array ( [user] => 27182818205 )
 == SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone, LEFT(user_password, 4) FROM user ORDER BY user_cpf
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1	$2y$
-row: 11144477735	2001-02-03	pulga	Doutora Pulga	Cliente	49999990000	$2y$
 row: 123	2000-06-12	cliente	cliente0	Cliente	1	$2y$
+row: 27182818205	2001-02-03	pulga	Doutora Pulga	Cliente	12345	$2y$

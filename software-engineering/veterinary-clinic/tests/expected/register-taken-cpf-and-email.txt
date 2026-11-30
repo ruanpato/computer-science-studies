@@ -1,8 +1,8 @@
 # A second registration with the CPF and the e-mail of the first is refused.
-== POST register.php input-name=Gertrudes Ronrom input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
+== POST register.php input-name=Gertrudes Ronrom input-cpf=31415926590 input-phone=12345 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
 status: 302 -> index.php
-text: Array ( [user] => 52998224725 )
-== POST register.php input-name=Severino Latido input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=ossinho input-password-confirmation=ossinho btn-register=
+text: Array ( [user] => 31415926590 )
+== POST register.php input-name=Severino Latido input-cpf=31415926590 input-phone=12345 input-birth-date=2001-02-03 input-email=gertrudes input-password=ossinho input-password-confirmation=ossinho btn-register=
 status: 200
 reference: style.css
 reference: cat_logo.png
@@ -21,9 +21,9 @@ text: Nome Completo
 field: input input-name type=text value=Severino Latido
 text: O CPF já foi cadastrado.
 text: CPF
-field: input input-cpf type=text value=52998224725
+field: input input-cpf type=text value=31415926590
 text: Celular
-field: input input-phone type=number value=49999990000
+field: input input-phone type=number value=12345
 text: Data de nascimento
 field: input input-birth-date type=date value=2001-02-03
 text: Email já cadastrado.
@@ -47,4 +47,4 @@ loads: cat_logo_100.png 404
 == SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone, LEFT(user_password, 4) FROM user ORDER BY user_cpf
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1	$2y$
 row: 123	2000-06-12	cliente	cliente0	Cliente	1	$2y$
-row: 52998224725	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	49999990000	$2y$
+row: 31415926590	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	12345	$2y$

@@ -1,10 +1,10 @@
 # A client registers with a valid CPF and a new e-mail, and is logged in.
-== POST register.php input-name=Gertrudes Ronrom input-cpf=52998224725 input-phone=49999990000 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
+== POST register.php input-name=Gertrudes Ronrom input-cpf=31415926590 input-phone=12345 input-birth-date=2001-02-03 input-email=gertrudes input-password=novelos input-password-confirmation=novelos btn-register=
 status: 302 -> index.php
-text: Array ( [user] => 52998224725 )
+text: Array ( [user] => 31415926590 )
 == SQL SELECT user_cpf, user_birth_date, user_email, user_name, user_type, user_phone, LEFT(user_password, 4) FROM user ORDER BY user_cpf
 row: 1	1998-03-30	teste	Veterinario	Cliente;Veterinario	1	$2y$
 row: 123	2000-06-12	cliente	cliente0	Cliente	1	$2y$
-row: 52998224725	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	49999990000	$2y$
+row: 31415926590	2001-02-03	gertrudes	Gertrudes Ronrom	Cliente	12345	$2y$
 == GET logout.php
 status: 302 -> schedule.php

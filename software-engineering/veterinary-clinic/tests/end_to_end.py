@@ -16,10 +16,10 @@ from check_pages import EMPLOYEE, FOLDER, NoRedirect, Snapshot, load_database, q
 
 SCHEDULE = (
     "INSERT INTO animal (animal_name, animal_species, animal_breed, fk_owner_cpf)"
-    " VALUES ('Novelo', 'gato', 'siamês', '52998224725');"
+    " VALUES ('Novelo', 'gato', 'siamês', '31415926590');"
     " INSERT INTO appointment (appointment_date, appointment_duration, appointment_type, appointment_status,"
     " fk_animal_id, fk_user_cpf, fk_employee_cpf, consultation_description)"
-    " VALUES ('2019-07-01 09:30:00', 30, 'Consulta', 'Em Aberto', LAST_INSERT_ID(), '52998224725', '1',"
+    " VALUES ('2019-07-01 09:30:00', 30, 'Consulta', 'Em Aberto', LAST_INSERT_ID(), '31415926590', '1',"
     " 'Tosse de bola de pelo')"
 )
 
@@ -51,9 +51,9 @@ def main(argv):
     load_database()
 
     client = Browser(base)
-    status, location, _ = client.open("register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos"))
+    status, location, _ = client.open("register.php", registration("Gertrudes Ronrom", "31415926590", "gertrudes", "novelos", "novelos"))
     check("A client who registers goes to the home page.", (status, location) == (302, "index.php"), (status, location))
-    rows = query("SELECT user_name, user_type, LEFT(user_password, 4) FROM user WHERE user_cpf = '52998224725'")
+    rows = query("SELECT user_name, user_type, LEFT(user_password, 4) FROM user WHERE user_cpf = '31415926590'")
     check("The new client is stored as Cliente, with a password_hash hash.", rows == ["row: Gertrudes Ronrom\tCliente\t$2y$"], rows)
     status, location, _ = client.open("logout.php")
     check("The session of the new client is open, and logout.php sends a client to schedule.php.", location == "schedule.php", location)

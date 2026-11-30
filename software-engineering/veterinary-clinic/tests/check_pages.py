@@ -34,11 +34,12 @@ USERS = (
 )
 
 
+# The valid CPFs of the cases are the first nine digits of pi and of e, followed by their check digits.
 def registration(name, cpf, email, password, confirmation):
     return {
         "input-name": name,
         "input-cpf": cpf,
-        "input-phone": "49999990000",
+        "input-phone": "12345",
         "input-birth-date": "2001-02-03",
         "input-email": email,
         "input-password": password,
@@ -84,14 +85,14 @@ CASES = [
     (
         "register-new-client",
         "A client registers with a valid CPF and a new e-mail, and is logged in.",
-        [("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")), ("SQL", USERS), ("GET", "logout.php")],
+        [("POST", "register.php", registration("Gertrudes Ronrom", "31415926590", "gertrudes", "novelos", "novelos")), ("SQL", USERS), ("GET", "logout.php")],
     ),
     (
         "register-taken-cpf-and-email",
         "A second registration with the CPF and the e-mail of the first is refused.",
         [
-            ("POST", "register.php", registration("Gertrudes Ronrom", "52998224725", "gertrudes", "novelos", "novelos")),
-            ("POST", "register.php", registration("Severino Latido", "52998224725", "gertrudes", "ossinho", "ossinho")),
+            ("POST", "register.php", registration("Gertrudes Ronrom", "31415926590", "gertrudes", "novelos", "novelos")),
+            ("POST", "register.php", registration("Severino Latido", "31415926590", "gertrudes", "ossinho", "ossinho")),
             ("SQL", USERS),
         ],
     ),
@@ -103,7 +104,7 @@ CASES = [
     (
         "register-cpf-with-spaces",
         "A client registers with a valid CPF written in groups, with spaces, which is stored as its digits.",
-        [("POST", "register.php", registration("Doutora Pulga", "111 444 777 35", "pulga", "coceira", "coceira")), ("SQL", USERS)],
+        [("POST", "register.php", registration("Doutora Pulga", "271 828 182 05", "pulga", "coceira", "coceira")), ("SQL", USERS)],
     ),
     ("logout-without-login", "The logout page opened without logging in.", [("GET", "logout.php")]),
     (

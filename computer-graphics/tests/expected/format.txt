@@ -1,6 +1,6 @@
 index.html: follows prettier
-study-material/learning/learning-0.html: prettier cannot parse it
-study-material/learning/learning-1.html: prettier cannot parse it
+study-material/learning/learning-0.html: does not follow prettier; prettier --write formats it
+study-material/learning/learning-1.html: does not follow prettier; prettier --write formats it
 style.css: follows prettier
 study-material/learning/style.css: follows prettier
 script.js: follows prettier

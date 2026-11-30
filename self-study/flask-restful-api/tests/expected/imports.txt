@@ -1,6 +1,6 @@
 config: loads
 model: loads
-app: AttributeError: 'Api' object has no attribute 'add__resource'
+app: loads
 resources.hello: loads
 resources.helpers.database: ModuleNotFoundError: No module named 'psycopg'
 resources.helpers.person_helper: ModuleNotFoundError: No module named 'database'

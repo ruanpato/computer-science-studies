@@ -1,2 +1,2 @@
-error: AttributeError: 'Api' object has no attribute 'add__resource'. Did you mean: 'add_resource'?
+error: ImportError: cannot import name 'db' from 'model' (/work/self-study/flask-restful-api/model.py)
 exit 1

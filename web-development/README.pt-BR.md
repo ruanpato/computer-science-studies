@@ -31,6 +31,9 @@ mesmos argumentos.
 A explicação completa está em [HTML, CSS e formulários](notes/html-css-and-forms.pt-BR.md): a estrutura de
 uma página, marcação válida, CSS e como um formulário envia os seus campos.
 
+Os livros, padrões e manuais estão nas
+[referências de desenvolvimento web](../docs/references/web-development.md).
+
 As fotos e as outras imagens que as páginas mostravam não estão no repositório. Cada página mostra o
 [placeholder.svg](placeholder.svg), um retângulo cinza, no lugar delas, e os favicons também apontam para ele.
 

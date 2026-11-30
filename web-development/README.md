@@ -30,6 +30,9 @@ arguments.
 The full explanation is in [HTML, CSS and forms](notes/html-css-and-forms.md): the structure of a page,
 valid markup, CSS and how a form posts its fields.
 
+The books, standards and manuals are in the
+[web development references](../docs/references/web-development.md).
+
 The photographs and other images the pages showed are not in the repository. Each page shows
 [placeholder.svg](placeholder.svg), a grey rectangle, in their place, and the favicons point to it too.
 

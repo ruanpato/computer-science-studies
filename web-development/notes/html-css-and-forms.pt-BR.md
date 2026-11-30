@@ -192,3 +192,19 @@ deixa o label nomeando dois controles.
 3. Escreva o `padding` de `div.box h1` da `form.css` em quatro declarações separadas.
 4. Envie o formulário de contato com um campo renomeado na página: com que nome a requisição vai? Confira no
    painel de rede de um navegador, com o serviço `web` rodando.
+
+## Referências
+
+Os ISBNs e onde cada entrada foi conferida estão nas
+[referências de desenvolvimento web](../../docs/references/web-development.md).
+
+- SILVA, M. S. Criando sites com HTML: sites de alta qualidade com HTML e CSS. 1. ed. Novatec, 2008. Para a
+  estrutura de uma página, a marcação válida e o CSS, num livro escrito em português.
+- DEITEL, H. M.; DEITEL, P. J.; NIETO, T. R. Internet & World Wide Web: como programar. 2. ed. Bookman,
+  2003. HTML, CSS, formulários e os scripts que os recebem.
+- NIEDERAUER, J. Desenvolvendo websites com PHP. 1. ed. Novatec, 2004. Para o PHP por trás de um
+  formulário.
+- WHATWG. HTML Living Standard. As seções sobre modelos de conteúdo, o elemento `label` e o envio de
+  formulários.
+- W3C. CSS Box Model Module Level 3, e CSS Values and Units Module Level 3, seção 5, sobre comprimentos.
+- THE PHP DOCUMENTATION GROUP. PHP Manual. As páginas sobre `$_POST` e sobre o servidor web embutido.

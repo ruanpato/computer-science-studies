@@ -190,3 +190,17 @@ naming two controls.
 3. Write the `padding` of `div.box h1` in `form.css` with four separate declarations.
 4. Submit the contact form with a field renamed in the page: which name does the request carry? Check it in
    the network panel of a browser, with the `web` service running.
+
+## References
+
+The ISBNs and where each entry was checked are in the
+[web development references](../../docs/references/web-development.md).
+
+- SILVA, M. S. Criando sites com HTML: sites de alta qualidade com HTML e CSS. 1. ed. Novatec, 2008. For the
+  structure of a page, valid markup and CSS, in a book written in Portuguese.
+- DEITEL, H. M.; DEITEL, P. J.; NIETO, T. R. Internet & World Wide Web: como programar. 2. ed. Bookman,
+  2003. HTML, CSS, forms and the scripts that receive them.
+- NIEDERAUER, J. Desenvolvendo websites com PHP. 1. ed. Novatec, 2004. For PHP behind a form.
+- WHATWG. HTML Living Standard. The sections on content models, the `label` element and form submission.
+- W3C. CSS Box Model Module Level 3, and CSS Values and Units Module Level 3, section 5, on lengths.
+- THE PHP DOCUMENTATION GROUP. PHP Manual. The pages on `$_POST` and on the built-in web server.

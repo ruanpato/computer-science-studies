@@ -2,5 +2,5 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
-run = "build/subconjuntos"
+run = "build/subsets"
 clean = "make clean"

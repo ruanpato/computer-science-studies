@@ -31,16 +31,16 @@ check() { # name, description, command...
 
 # The warnings of the program, without their line numbers, so that a change of layout does not show.
 build() {
-    make -s -B build/subconjuntos > /dev/null 2> build/subconjuntos.log
+    make -s -B build/subsets > /dev/null 2> build/subsets.log
     status=$?
-    sed -n 's/^\([^:]*\):[0-9]*:[0-9]*: \(warning\|error\): /\1: \2: /p' build/subconjuntos.log
+    sed -n 's/^\([^:]*\):[0-9]*:[0-9]*: \(warning\|error\): /\1: \2: /p' build/subsets.log
     echo "exit $status"
 }
 
 # Runs the program on one case in an empty folder and prints the length and the letters it found.
 run_case() { # input
     rm -rf build/run && mkdir build/run
-    (cd build/run && timeout 30 ../subconjuntos < "../../$1" > ../output.txt)
+    (cd build/run && timeout 30 ../subsets < "../../$1" > ../output.txt)
     status=$?
     sed -n 1,2p build/output.txt
     rm -rf build/run build/output.txt

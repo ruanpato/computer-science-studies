@@ -1,10 +1,9 @@
 #!/bin/sh
-# Gives the troop splitter each number of commanders of tests/cases/ and compares what it prints with
-# tests/expected/. The program reads the troops of tropas.in, in the folder where it runs, lists them, asks
-# for the number of commanders and prints the share of the first commander and of each of the others.
+# Gives the iterative Fibonacci each count of tests/cases/ and compares what it prints with tests/expected/.
+# The program reads a count n and prints the first n numbers of the sequence on one line.
 #
-# Each line of the output is shown with a | at its end, so that the spaces there can be seen. An error is
-# shown by the last line of its traceback, which does not change when the program is edited.
+# Each line of the output is shown with a | at its end, so that the spaces there can be seen, and a last
+# line says when the output does not end with a newline.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the program prints now
@@ -28,10 +27,9 @@ check() { # name, description, command...
     fi
 }
 
-# Runs the program in a folder with one input; shows the end of each line, the last line of an error and
-# the exit status.
-run_case() { # folder, input
-    (cd "$1" && python tropas.py) < "$2" > build/output.txt 2> build/error.txt
+# Runs the program on one input; shows the end of each line, the last line of an error and the exit status.
+run_case() { # input
+    python iterative_fibonacci.py < "$1" > build/output.txt 2> build/error.txt
     status=$?
     sed 's/$/|/' build/output.txt
     [ -s build/output.txt ] && [ -n "$(tail -c 1 build/output.txt)" ] && printf '
@@ -43,12 +41,8 @@ run_case() { # folder, input
 
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
-    check "$name" "the troops of tropas.in shared by the commanders in tests/cases/$name.in" run_case . "$input"
+    check "$name" "the numbers printed for the count in tests/cases/$name.in" run_case "$input"
 done
-
-# The same program in a folder whose tropas.in is empty.
-rm -rf build/empty && mkdir build/empty && cp tropas.py build/empty/ && : > build/empty/tropas.in
-check empty-file "an empty tropas.in, shared by three commanders" run_case build/empty tests/cases/commanders-3.in
 
 [ "$record" = yes ] && exit 0
 echo

@@ -1,12 +1,12 @@
 # Builds the subsets program into build/ and runs the tests.
-#   make         build build/subconjuntos
+#   make         build build/subsets
 #   make test    build, then run tests/run-tests.sh
 #   make clean   remove build/
 CFLAGS ?= -std=gnu11 -Wall -Wextra -Wpedantic
 
-all: build/subconjuntos
+all: build/subsets
 
-build/subconjuntos: subconjuntos.c
+build/subsets: subsets.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) -o $@ $<
 

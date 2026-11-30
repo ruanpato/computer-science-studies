@@ -45,6 +45,8 @@ imports() {
     done
 }
 
+check format "the sources follow prettier, with the indentation of the .editorconfig of the repository" \
+    prettier --check --log-level warn package.json tsconfig.json public/index.html src
 check imports "the imports of src/ that are found without installing the dependencies" imports
 
 [ "$record" = yes ] && exit 0

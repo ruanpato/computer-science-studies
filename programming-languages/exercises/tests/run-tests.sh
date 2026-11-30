@@ -1,8 +1,9 @@
 #!/bin/sh
-# Builds the Haskell modules with ghc -Wall and evaluates, in GHCi, each line of tests/cases/<Module>.ghci
-# with that module loaded; what GHCi prints is compared with tests/expected/<Module>.txt. Each expression
-# is printed after "> ", followed by its value or by the exception it raises. Then it builds and runs
-# tests/Properties.hs, the properties and examples of the functions.
+# Builds the Haskell modules with ghc -Wall, checks their format with ormolu and evaluates, in GHCi, each
+# line of tests/cases/<Module>.ghci with that module loaded; what GHCi prints is compared with
+# tests/expected/<Module>.txt. Each expression is printed after "> ", followed by its value or by the
+# exception it raises. Then it builds and runs tests/Properties.hs, the properties and examples of the
+# functions.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the modules print now
@@ -51,6 +52,7 @@ evaluate() { # module
 }
 
 check build "every module builds with ghc -Wall" build
+check format "every module follows ormolu" sh -c 'ormolu --mode check ./*.hs tests/*.hs; echo "exit $?"'
 for input in tests/cases/*.ghci; do
     module=$(basename "$input" .ghci)
     check "$module" "the values of the expressions of tests/cases/$module.ghci" evaluate "$module"

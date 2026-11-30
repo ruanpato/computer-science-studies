@@ -2,10 +2,10 @@
 
 This is a homework about Digital Certificates.
 
-## Sumary ##
+## Summary ##
 
 - [Tutorial](#tutorial)
-  - [Sumary](#sumary)
+  - [Summary](#summary)
   - [Quick start](#quick-start)
   - [Reference](#reference)
 

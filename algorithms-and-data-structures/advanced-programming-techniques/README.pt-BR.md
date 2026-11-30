@@ -78,9 +78,30 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 O [run-tests.sh](run-tests.sh) roda cada solução com cada entrada de `tests/<arquivo>/` e compara o que ela
 imprime com a saída gravada ao lado; uma solução em C++ roda a partir de `build/` e também no Valgrind com a
-verificação de vazamentos, e a em Python com o `python3`. São 32 casos: um ou mais para cada solução, as
+verificação de vazamentos, e a em Python com o `python3`. São 33 casos: um ou mais para cada solução, as
 entradas dos esboços da lista 1, que não imprimem nada, e as mesmas entradas para as duas versões de 1633,
-1861 e 1602. `tests/known-warnings.txt` e `tests/known-memory-errors.txt` estão vazios.
+1861 e 1602. O `case-3` do 1215 tem uma palavra de 264 letras e uma placa de 215 caracteres com hífens.
+`tests/known-warnings.txt` e `tests/known-memory-errors.txt` estão vazios.
+
+O que um caso imprime vai para uma pasta temporária criada pelo `mktemp`, e só a comparação lê esse
+arquivo. Cada caso pode rodar por `CASE_TIMEOUT` segundos, 60 por padrão, e pelo dobro disso no Valgrind. Um
+caso que passa do limite falha e roda mais uma vez, e a linha dele diz como foi a segunda execução. Com
+`CASE_TIMEOUT=1` e, no lugar do `uri_1215`, um script que dorme na primeira vez que roda, e depois um que
+sempre dorme:
+
+```text
+FAILED  list-02/uri_1215.cpp/case-1 (ran past the limit of 1 s; a second run took 0.11 s: the machine stalled; run the test again or raise CASE_TIMEOUT)
+FAILED  list-02/uri_1215.cpp/case-2 (ran past the limit of 1 s; a second run also passed it: the program does not end)
+```
+
+Um caso que leva mais de um quarto do limite mostra o tempo, e a última linha diz qual foi o caso mais lento
+a passar; no container, ele leva menos de um segundo. O `./run` não repassa o `CASE_TIMEOUT` para o
+container, então defina-o num shell da imagem:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques shell
+CASE_TIMEOUT=120 make test
+```
 
 O `uri_2018.py` passa no `ruff check` e no `ruff format --check`, que rodam na imagem `python`; o teste deste
 trabalho não os roda, porque roda na `c-cpp`.

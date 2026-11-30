@@ -8,7 +8,7 @@ o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) | Primeiro Dicionário de Andy | [`uri_1215.cpp`](uri_1215.cpp) | solução | 2 |
+| URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) | Primeiro Dicionário de Andy | [`uri_1215.cpp`](uri_1215.cpp) | solução | 3 |
 | URI | [1851](https://judge.beecrowd.com/en/problems/view/1851) | Como Treinar Seu Dragão | [`uri_1851.cpp`](uri_1851.cpp) | solução | 2 |
 | URI | [1861](https://judge.beecrowd.com/en/problems/view/1861) | O Hall dos Assassinos | [`uri_1861_one_map.cpp`](uri_1861_one_map.cpp) | solução | 1 |
 | URI | [1861](https://judge.beecrowd.com/en/problems/view/1861) | O Hall dos Assassinos | [`uri_1861_two_maps.cpp`](uri_1861_two_maps.cpp) | solução | 1 |

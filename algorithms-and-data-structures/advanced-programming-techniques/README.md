@@ -78,9 +78,29 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 [run-tests.sh](run-tests.sh) runs each solution on every input in `tests/<file>/` and compares what it prints
 with the recorded output next to it; a C++ solution runs from `build/` and also under Valgrind with the leak
-check, and the Python one with `python3`. There are 32 cases: one or more for each solution, the inputs of
+check, and the Python one with `python3`. There are 33 cases: one or more for each solution, the inputs of
 the stubs of list 1, which print nothing, and the same inputs for both versions of 1633, 1861 and 1602.
-`tests/known-warnings.txt` and `tests/known-memory-errors.txt` are empty.
+`case-3` of 1215 has a word of 264 letters and a hyphenated sign of 215 characters. `tests/known-warnings.txt`
+and `tests/known-memory-errors.txt` are empty.
+
+What a case prints goes to a temporary folder made by `mktemp`, and only the comparison reads it. Each case
+may run for `CASE_TIMEOUT` seconds, 60 by default, and for twice that under Valgrind. A case that runs past
+the limit fails and runs once more, and its line says how the second run went. With `CASE_TIMEOUT=1` and,
+in place of `uri_1215`, a script that sleeps the first time it runs, and then one that always sleeps:
+
+```text
+FAILED  list-02/uri_1215.cpp/case-1 (ran past the limit of 1 s; a second run took 0.11 s: the machine stalled; run the test again or raise CASE_TIMEOUT)
+FAILED  list-02/uri_1215.cpp/case-2 (ran past the limit of 1 s; a second run also passed it: the program does not end)
+```
+
+A case that takes more than a quarter of the limit shows its time, and the last line names the slowest case
+to pass; in the container it takes under a second. `./run` does not pass `CASE_TIMEOUT` into the container,
+so set it in a shell of the image:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques shell
+CASE_TIMEOUT=120 make test
+```
 
 `uri_2018.py` passes `ruff check` and `ruff format --check`, which run in the `python` image; the test of this
 work does not run them, since it runs in `c-cpp`.

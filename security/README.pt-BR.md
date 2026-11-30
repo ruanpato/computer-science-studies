@@ -24,6 +24,12 @@ No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O `rsa.c` l�
 padrão, e o `rsa.js`, do arquivo dado como argumento. Nem a `rsa` nem o tutorial têm um README próprio
 ainda.
 
+## Conceitos
+
+| Texto | O que explica |
+|---|---|
+| [RSA](notes/rsa.pt-BR.md) | a geração das chaves, a função totiente de Euler e o algoritmo de Euclides estendido, a cifração e a decifração por eleva-e-multiplica e por que uma desfaz a outra, e por que um módulo pequeno entrega a chave privada, com um exemplo resolvido de cada passo |
+
 Os livros e manuais estão nas [referências de segurança](../docs/references/security.md).
 
 ## Para continuar: o handbook de cibersegurança

@@ -24,6 +24,12 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. `rsa.c` reads `n
 input and `rsa.js` from the file given as its argument. Neither `rsa` nor the tutorial has a README of its
 own yet.
 
+## Concepts
+
+| Note | What it explains |
+|---|---|
+| [RSA](notes/rsa.md) | key generation, Euler's totient and the extended Euclidean algorithm, encryption and decryption by square-and-multiply and why they undo each other, and why a small modulus gives the private key away, with a worked example of each step |
+
 The books and manuals are in the [security references](../docs/references/security.md).
 
 ## Further study: the cybersecurity handbook

@@ -298,3 +298,21 @@ testes; o último está descrito nas limitações dos trabalhos que o têm.
    `known-build-failures.txt`.
 5. O zoológico guarda animais, mamíferos e peixes em três listas. Qual `printData` rodaria para cada objeto
    se todos estivessem numa só `ArrayList<Animal>`?
+
+## Referências
+
+Os ISBNs e onde cada entrada foi conferida estão nas
+[referências de programação orientada a objetos](../../docs/references/object-oriented-programming.md).
+
+- DEITEL, P. J.; DEITEL, H. M. Java: como programar. 8. ed. Pearson Prentice Hall, 2010. Para classes,
+  herança, polimorfismo e interfaces, com `Scanner`, `printf` e `ArrayList`.
+- HORSTMANN, C. S.; CORNELL, G. Core Java, volume 1: fundamentos. 8. ed. Pearson Education do Brasil, 2010.
+  Os mesmos temas, para quem já programa.
+- SANTOS, R. Introdução à programação orientada a objetos usando Java. Elsevier, 2003. Classes, objetos,
+  composição e herança, num livro escrito em português.
+- BORATTI, I. C. Programação orientada a objetos em Java. Visual Books, 2007. Os mesmos temas, também em
+  português.
+- WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009. As ideias sem uma
+  linguagem: composição contra herança, classes abstratas e interfaces.
+- ORACLE. The Java Language Specification, Java SE 25, capítulos 8 e 9, e as páginas da API do Java SE 25
+  de `Scanner`, `Formatter` e `ArrayList`.

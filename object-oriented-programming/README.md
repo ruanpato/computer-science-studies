@@ -27,6 +27,9 @@ The full explanation is in
 objects, encapsulation, composition, inheritance and overriding, polymorphism, abstract classes and
 interfaces and static members, each with an example from these works.
 
+The books and manuals are in the
+[object-oriented programming references](../docs/references/object-oriented-programming.md).
+
 ## Shared scripts
 
 The works share the scripts in this folder. Each one takes the folder of a work, such as `store-system`

@@ -27,6 +27,9 @@ A explicação completa está em
 encapsulamento, composição, herança e sobrescrita, polimorfismo, classes abstratas e interfaces e membros
 estáticos, cada um com um exemplo destes trabalhos.
 
+Os livros e manuais estão nas
+[referências de programação orientada a objetos](../docs/references/object-oriented-programming.md).
+
 ## Scripts compartilhados
 
 Os trabalhos compartilham os scripts desta pasta. Cada um recebe a pasta de um trabalho, como

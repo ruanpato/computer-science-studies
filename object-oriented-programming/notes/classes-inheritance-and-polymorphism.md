@@ -295,3 +295,21 @@ last one is described in the limitations of the works that have it.
    `known-build-failures.txt`.
 5. The zoo keeps animals, mammals and fish in three lists. Which `printData` would run for each object if
    all of them were kept in one `ArrayList<Animal>`?
+
+## References
+
+The ISBNs and where each entry was checked are in the
+[object-oriented programming references](../../docs/references/object-oriented-programming.md).
+
+- DEITEL, P. J.; DEITEL, H. M. Java: como programar. 8. ed. Pearson Prentice Hall, 2010. For classes,
+  inheritance, polymorphism and interfaces, with `Scanner`, `printf` and `ArrayList`.
+- HORSTMANN, C. S.; CORNELL, G. Core Java, volume 1: fundamentos. 8. ed. Pearson Education do Brasil, 2010.
+  The same topics, for readers who already program.
+- SANTOS, R. Introdução à programação orientada a objetos usando Java. Elsevier, 2003. Classes, objects,
+  composition and inheritance, in a book written in Portuguese.
+- BORATTI, I. C. Programação orientada a objetos em Java. Visual Books, 2007. The same topics, also written
+  in Portuguese.
+- WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009. The ideas without a
+  language: composition against inheritance, abstract classes and interfaces.
+- ORACLE. The Java Language Specification, Java SE 25, chapters 8 and 9, and the Java SE 25 API pages of
+  `Scanner`, `Formatter` and `ArrayList`.

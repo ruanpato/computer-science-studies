@@ -33,6 +33,8 @@ No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 A explicação completa está em [DDL, triggers e PL/pgSQL](notes/ddl-triggers-and-plpgsql.pt-BR.md): tabelas
 e chaves, funções, e o que uma trigger pode fazer com a linha que recebe.
 
+Os livros e manuais estão nas [referências de bancos de dados](../docs/references/databases.md).
+
 ## Testes compartilhados
 
 Os dois trabalhos de SQL compartilham os scripts em [tests](tests/), que recebem a pasta de um trabalho; o

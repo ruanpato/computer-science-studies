@@ -252,3 +252,19 @@ the same time, and flight 2 ends with 0 seats and one booking.
    and `bookings` show, and why?
 5. Recreate `salary_tax` as `AFTER INSERT`, insert a row with a salary of 1000 and read it back. Which
    salary is stored?
+
+## References
+
+The ISBNs and where each entry was checked are in the
+[databases references](../../docs/references/databases.md).
+
+- ELMASRI, R.; NAVATHE, S. B. Sistemas de banco de dados. 4. ed. Pearson Addison Wesley, 2005. For the
+  relational model, keys, SQL and triggers.
+- HEUSER, C. A. Projeto de banco de dados. 6. ed. Bookman, 2009. For designing a schema, in a book written
+  in Portuguese.
+- SILBERSCHATZ, A.; KORTH, H. F.; SUDARSHAN, S. Sistema de banco de dados. 5. ed. Elsevier, 2006. For SQL,
+  integrity constraints, triggers and concurrency control.
+- RAMAKRISHNAN, R.; GEHRKE, J. Sistemas de gerenciamento de banco de dados. 3. ed. McGraw-Hill, 2008. For
+  transactions and locks.
+- THE POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL 17 Documentation. The pages on constraints, PL/pgSQL,
+  trigger functions, `CREATE TRIGGER` and the locking clause of `SELECT`, for PostgreSQL 17.12.

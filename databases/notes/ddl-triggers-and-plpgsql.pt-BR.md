@@ -255,3 +255,19 @@ sessões ao mesmo tempo, e o voo 2 termina com 0 assentos e uma reserva.
    e `bookings` mostram, e por quê?
 5. Recrie a `salary_tax` como `AFTER INSERT`, insira uma linha com salário de 1000 e leia-a de volta. Qual
    salário fica guardado?
+
+## Referências
+
+Os ISBNs e onde cada entrada foi conferida estão nas
+[referências de bancos de dados](../../docs/references/databases.md).
+
+- ELMASRI, R.; NAVATHE, S. B. Sistemas de banco de dados. 4. ed. Pearson Addison Wesley, 2005. Para o
+  modelo relacional, as chaves, o SQL e as triggers.
+- HEUSER, C. A. Projeto de banco de dados. 6. ed. Bookman, 2009. Para o projeto de um esquema, num livro
+  escrito em português.
+- SILBERSCHATZ, A.; KORTH, H. F.; SUDARSHAN, S. Sistema de banco de dados. 5. ed. Elsevier, 2006. Para o
+  SQL, as restrições de integridade, as triggers e o controle de concorrência.
+- RAMAKRISHNAN, R.; GEHRKE, J. Sistemas de gerenciamento de banco de dados. 3. ed. McGraw-Hill, 2008. Para
+  as transações e os bloqueios.
+- THE POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL 17 Documentation. As páginas de restrições, PL/pgSQL,
+  funções de trigger, `CREATE TRIGGER` e a cláusula de bloqueio do `SELECT`, do PostgreSQL 17.12.

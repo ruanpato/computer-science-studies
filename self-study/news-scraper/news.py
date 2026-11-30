@@ -22,6 +22,7 @@ class Site:  # Class for the news sites
         self.h_class = h_class  # HTML class where the headline is
         self.h_tag = h_tag  # HTML tag where the headline is
         self.t_class = t_class  # HTML class where the text is
+        self.t_tag = t_tag  # HTML tag where the text is
         self.id = Site.id  # Gives an id to the site
         Site.id += 1  # Increments the id
 

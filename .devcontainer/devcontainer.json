@@ -1,0 +1,36 @@
+// Dev container on the engine of the host: the python image of containers/, with the Docker CLI, which
+// talks to the engine of the host through its socket, and Git. The repository is mounted at the same path
+// as on the host, the path that ./run hands to that engine. The user dev reaches the socket of the host
+// directly, through DOCKER_HOST and the group of the socket (0 on Docker Desktop), and not through the
+// socat proxy of the feature, which drops the output of docker run (devcontainers/features#483).
+// docs/running.md, section 9, describes it.
+{
+  "name": "computer-science-studies (host engine)",
+  "build": {
+    "dockerfile": "../containers/python/Containerfile",
+    "context": "../containers/python"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {
+      "version": "29.9.3",
+      "moby": false,
+      "dockerDashComposeVersion": "none"
+    },
+    "ghcr.io/devcontainers/features/git:1.3.8": {
+      "version": "os-provided"
+    }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "runArgs": ["--group-add", "0"],
+  "remoteEnv": {
+    "DOCKER_HOST": "unix:///var/run/docker-host.sock"
+  },
+  "containerUser": "root",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": ["-ms-azuretools.vscode-containers"]
+    }
+  }
+}

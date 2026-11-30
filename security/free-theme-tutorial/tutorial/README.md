@@ -52,7 +52,7 @@ Public key osajkoiasjfioaskjfoaskfoaskfoaskfoaskfoasjfioashofjsdoiu423y58923u966
 -----END PGP PUBLIC KEY BLOCK-----
 ```
 
-Copy the content and [add to github](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification/adding-a-new-gpg-key-to-your-github-account).
+Copy the content and [add to github](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
 
 After that add the GPG key on git using GPG key ID as the below example:
 
@@ -89,4 +89,4 @@ git tag -v v14.20
 
 ## Reference ##
 
-- [Github Docs](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification)
+- [Github Docs](https://docs.github.com/en/authentication/managing-commit-signature-verification)

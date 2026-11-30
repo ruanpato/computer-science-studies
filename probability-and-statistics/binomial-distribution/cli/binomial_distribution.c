@@ -75,6 +75,10 @@ int main() {
            "\n-> " ANSI_EFFECT_RESET,
            ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
     scanf("%d", &condition);
+    if (condition < -1 || condition > 2) {
+        printf(ANSI_FOREGROUND_RED "The condition must be 0, 1, 2 or -1" ANSI_EFFECT_RESET "\n");
+        exit(EXIT_FAILURE);
+    }
 
     if (condition == -1) {
         // cumulative: x or fewer successes, then x or more

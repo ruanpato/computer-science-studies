@@ -22,4 +22,5 @@ class Database:
             print("Query successfully executed.")
             return fetchQuery
         except:
+            self.connection.rollback()  # Ends the failed transaction, so that the next query can run
             print("Error in: executeQuery")

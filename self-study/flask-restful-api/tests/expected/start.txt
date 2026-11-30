@@ -1,2 +1,2 @@
-error: ImportError: cannot import name 'db' from 'model' (/work/self-study/flask-restful-api/model.py)
+error: ModuleNotFoundError: No module named 'psycopg'
 exit 1

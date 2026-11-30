@@ -56,5 +56,5 @@ void extended_gcd(int a, int b) {
 
 int multiplicative_inverse(int a, int m) {
     extended_gcd(a, m);
-    return (x % m + m) % m;
+    return ((ll)x % m + m) % m;
 }

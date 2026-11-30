@@ -8,6 +8,7 @@
 - calibration: Platt scaling and isotonic regression;
 - data: the datasets, the stratified split and the standardiser;
 - experiments: the comparison with scikit-learn and the calibration study;
+- cli, demo and plots: the terminal interface and the charts.
 
 Other works import the models from here, for example `from classifiers import LogisticRegression`.
 """

@@ -2,4 +2,6 @@
 # curves and calibration; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m classifiers"
+demo = "python -m classifiers demo"
 clean = "rm -rf build"

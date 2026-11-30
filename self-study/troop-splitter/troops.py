@@ -47,7 +47,7 @@ class Troop:
         with open("troops.in") as troop_file:
             total = 0
             lines = troop_file.readlines()  # Puts each line (\n) in a position of lines
-            if lines == "":
+            if not lines:
                 # Add the option to add or edit the number of troops
                 print("Empty file.")
                 sys.exit(0)

@@ -1,0 +1,15 @@
+The covariance of three measurements of the dragons of the Smoky Valley: wingspan (m), flame
+length (m) and gold hoarded (t). Its eigenvectors are the principal components of the measurements.
+
+A
+  4.0000 2.0000 0.6000
+  2.0000 3.0000 0.4000
+  0.6000 0.4000 0.5000
+
+The 3 eigenpairs of largest |lambda|, by deflation
+  lambda_1 = 5.661743   v_1 = (0.781748, 0.608134, 0.137996)   (19 iterations)
+  ok  against numpy.linalg.eigh: below 1e-08
+  lambda_2 = 1.441177   v_2 = (-0.607652, 0.792595, -0.050525)   (18 iterations)
+  ok  against numpy.linalg.eigh: below 1e-08
+  lambda_3 = 0.397079   v_3 = (-0.140101, -0.044356, 0.989143)   (2 iterations)
+  ok  against numpy.linalg.eigh: below 1e-08

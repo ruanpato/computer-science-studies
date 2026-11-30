@@ -1,0 +1,8 @@
+# Four cats of Mossy Hollow pass the village gossip around every day. Entry (i, j) is the share of what
+# cat j knows that ends up with cat i the next day, so each column adds up to 1. The eigenvector of the
+# eigenvalue 1 says which share of the gossip each cat holds in the long run.
+# Columns and rows: Whiskers, Mittens, Duchess, Captain Fluff.
+0.5 0.3 0.1 0.2
+0.2 0.4 0.3 0.2
+0.2 0.1 0.5 0.2
+0.1 0.2 0.1 0.4

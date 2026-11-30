@@ -1,0 +1,6 @@
+# Madame Grizelda's potion shop brewed sleeping, giggling and levitation potions this week.
+# Each row is one herb: the grams that one potion of each kind takes | the grams used in the week.
+# How many potions of each kind did she brew?
+0 1 4 | 13    # dragon pepper (the sleeping potion takes none, so the first pivot needs a row swap)
+2 1 3 | 19    # moonwort
+1 3 1 | 21    # toadstool

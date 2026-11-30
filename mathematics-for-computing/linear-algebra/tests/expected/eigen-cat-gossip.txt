@@ -1,0 +1,28 @@
+Four cats of Mossy Hollow pass the village gossip around every day. Entry (i, j) is the share of what
+cat j knows that ends up with cat i the next day, so each column adds up to 1. The eigenvector of the
+eigenvalue 1 says which share of the gossip each cat holds in the long run.
+Columns and rows: Whiskers, Mittens, Duchess, Captain Fluff.
+
+A
+  0.5000 0.3000 0.1000 0.2000
+  0.2000 0.4000 0.3000 0.2000
+  0.2000 0.1000 0.5000 0.2000
+  0.1000 0.2000 0.1000 0.4000
+
+Power method: the eigenvalue of largest absolute value
+  lambda = 1.000000
+  v      = (0.573352, 0.553581, 0.484383, 0.360816)
+  21 iterations
+
+ iteration        estimate         error
+         1     0.495009600       5.0e-01
+         2     0.851373526       1.5e-01
+         3     0.975335825       2.5e-02
+         4     0.997843287       2.2e-03
+         5     1.000212272       2.1e-04
+         6     1.000206765       2.1e-04
+       ...
+
+ok  ||A v - lambda v|| / |lambda|: below 1e-09
+ok  lambda against numpy.linalg.eigvals: below 1e-09
+|lambda_2 / lambda_1| = 0.300: the error of v shrinks by about this factor at each iteration.

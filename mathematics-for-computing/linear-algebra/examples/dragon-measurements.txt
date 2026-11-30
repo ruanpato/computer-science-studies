@@ -1,0 +1,5 @@
+# The covariance of three measurements of the dragons of the Smoky Valley: wingspan (m), flame
+# length (m) and gold hoarded (t). Its eigenvectors are the principal components of the measurements.
+4.0 2.0 0.6
+2.0 3.0 0.4
+0.6 0.4 0.5

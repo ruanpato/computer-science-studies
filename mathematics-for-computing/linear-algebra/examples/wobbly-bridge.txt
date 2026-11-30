@@ -1,0 +1,5 @@
+# Two surveyors measured the wobbly rope bridge over Gloomy Gorge, each from one end. Their two
+# equations describe almost the same line, so the system is badly conditioned: a change of 0.0001 in
+# the right side moves the solution by 1.
+1 1      | 2
+1 1.0001 | 2.0001

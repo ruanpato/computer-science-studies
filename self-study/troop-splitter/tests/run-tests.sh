@@ -1,6 +1,6 @@
 #!/bin/sh
 # Gives the troop splitter each number of commanders of tests/cases/ and compares what it prints with
-# tests/expected/. The program reads the troops of tropas.in, in the folder where it runs, lists them, asks
+# tests/expected/. The program reads the troops of troops.in, in the folder where it runs, lists them, asks
 # for the number of commanders and prints the share of the first commander and of each of the others.
 #
 # Each line of the output is shown with a | at its end, so that the spaces there can be seen. An error is
@@ -43,12 +43,12 @@ run_case() { # folder, input
 
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
-    check "$name" "the troops of tropas.in shared by the commanders in tests/cases/$name.in" run_case . "$input"
+    check "$name" "the troops of troops.in shared by the commanders in tests/cases/$name.in" run_case . "$input"
 done
 
-# The same program in a folder whose tropas.in is empty.
-rm -rf build/empty && mkdir build/empty && cp troops.py build/empty/ && : > build/empty/tropas.in
-check empty-file "an empty tropas.in, shared by three commanders" run_case build/empty tests/cases/commanders-3.in
+# The same program in a folder whose troops.in is empty.
+rm -rf build/empty && mkdir build/empty && cp troops.py build/empty/ && : > build/empty/troops.in
+check empty-file "an empty troops.in, shared by three commanders" run_case build/empty tests/cases/commanders-3.in
 
 [ "$record" = yes ] && exit 0
 echo

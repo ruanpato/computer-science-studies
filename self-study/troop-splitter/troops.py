@@ -1,111 +1,111 @@
-tropas = []
-comandantes = []
-menor_c = 0 # menor capacidade
-qtd_total = 0 # Quantidade total de tropas
-class Tropa:
-    def __init__(self, tipo, quantidade, nivel, nome):
-        self.set_tipo(tipo)
-        self.set_quantidade(quantidade)
-        self.set_nivel(nivel)
-        self.set_nome(nome)
+troops = []
+commanders = []
+smallest_c = 0 # smallest capacity
+total_count = 0 # Total number of troops
+class Troop:
+    def __init__(self, kind, quantity, level, name):
+        self.set_kind(kind)
+        self.set_quantity(quantity)
+        self.set_level(level)
+        self.set_name(name)
     # Getters
-    def get_tipo(self):
-        return self.tipo
-    def get_quantidade(self):
-        return self.quantidade
-    def get_nivel(self):
-        return self.nivel
-    def get_nome(self):
-        return self.nome
+    def get_kind(self):
+        return self.kind
+    def get_quantity(self):
+        return self.quantity
+    def get_level(self):
+        return self.level
+    def get_name(self):
+        return self.name
     # Setters
-    def set_quantidade(self, value):
-        self.quantidade = value
-    def set_tipo(self, value):
-        self.tipo = value
-    def set_nivel(self, value):
-        self.nivel = value
+    def set_quantity(self, value):
+        self.quantity = value
+    def set_kind(self, value):
+        self.kind = value
+    def set_level(self, value):
+        self.level = value
     def set_total(self, value):
         self.total = value
-    def set_nome(self, value):
-        self.nome = value
-    # Pega as tropas salvas no 
+    def set_name(self, value):
+        self.name = value
+    # Gets the troops saved in the file
     def get_from_file(self):
-        arquivo = open('tropas.in', 'r')
+        troop_file = open('troops.in', 'r')
         total = 0
-        linhas = arquivo.readlines() # Coloca cada linha (\n) em uma posição de linhas
-        if(linhas == ''):
-            print("Arquivo vazio.") # Adicionar a opção de adicionar ou editar a quantidade de tropas
+        lines = troop_file.readlines() # Puts each line (\n) in a position of lines
+        if(lines == ''):
+            print("Empty file.") # Add the option to add or edit the number of troops
             exit(0)
         else:
-            tropas.pop()
-            n = len(linhas)
-            for i in range(n): # Pega as tropas da linha e coloca na lista de objetos chamda de tropas
-                aux_t, aux_n, aux_q, aux_p = linhas[i].split('-')
-                aux_p = aux_p.replace("\n", "")
+            troops.pop()
+            n = len(lines)
+            for i in range(n): # Takes the troops of the line and puts them in the list of objects called troops
+                aux_k, aux_n, aux_q, aux_l = lines[i].split('-')
+                aux_l = aux_l.replace("\n", "")
                 total += int(aux_q)
-                tropas.append(Tropa(aux_t, int(aux_q), int(aux_p), aux_n))
-        arquivo.close()
+                troops.append(Troop(aux_k, int(aux_q), int(aux_l), aux_n))
+        troop_file.close()
         return total
-class Comandante:
-    def __init__(self, nome, capacidade, nivel): # Método construtor de comandante
-        self.nome = nome
-        self.capacidade = capacidade
-        self.nivel = nivel
-        self.tropas = []
-    # Getters(obs. python não precisa de getters)
-    def get_nome(self):
-        return self.nome
-    def get_capacidade(self):
-        return self.capacidade
-    def get_nivel(self):
-        return self.nivel
+class Commander:
+    def __init__(self, name, capacity, level): # Constructor of a commander
+        self.name = name
+        self.capacity = capacity
+        self.level = level
+        self.troops = []
+    # Getters (note: Python does not need getters)
+    def get_name(self):
+        return self.name
+    def get_capacity(self):
+        return self.capacity
+    def get_level(self):
+        return self.level
 
     # Setters
-    def set_nome(self, value):
-        self.nome = value
-    def set_capacidade(self, value):
-        self.capacidade = value
-    def set_nivel(self, value):
-        self.nivel = value
+    def set_name(self, value):
+        self.name = value
+    def set_capacity(self, value):
+        self.capacity = value
+    def set_level(self, value):
+        self.level = value
 
 ###################### MAIN ##################
-tropas.append(Tropa('',0,0, ''))
-qtd_total = tropas[0].get_from_file()
-n = len(tropas)
+troops.append(Troop('',0,0, ''))
+total_count = troops[0].get_from_file()
+n = len(troops)
 for i in range(n):
-    print(tropas[i].get_tipo(), "\n--->nivel:", tropas[i].get_nivel(), " - Quantidade:", tropas[i].get_quantidade(), sep='')
-print(qtd_total)
+    print(troops[i].get_kind(), "\n--->level:", troops[i].get_level(), " - Quantity:", troops[i].get_quantity(), sep='')
+print(total_count)
 
-qtd = int(input("Quantidade de comandantes: ")) # Recebe a quantidade de comandantes
-# Recebe os valores de comandantes:
-for i in range(qtd):
-    aux_n = i#input("Digite o nome do comandante: ")
-    aux_c = 100000#input("Digite a capacidade do comandante: ")
-    aux_p = 100000#input("Digite o nivel do comandante: ")
-    comandantes.append(Comandante(aux_n, aux_c, aux_p))
+count = int(input("Number of commanders: ")) # Reads the number of commanders
+# Reads the values of the commanders:
+for i in range(count):
+    aux_n = i#input("Type the name of the commander: ")
+    aux_c = 100000#input("Type the capacity of the commander: ")
+    aux_l = 100000#input("Type the level of the commander: ")
+    commanders.append(Commander(aux_n, aux_c, aux_l))
 
-# Dividindo
-for i in range(n):          # Quantidade de tropas
-    for j in range(qtd):    # Quantidade de comandantes
+# Splitting
+for i in range(n):          # Number of troops
+    for j in range(count):  # Number of commanders
         if(j == 0):
-            comandantes[j].tropas.append(Tropa(tropas[i].get_tipo(), (tropas[i].get_quantidade()//qtd + tropas[i].get_quantidade()%qtd ), tropas[i].get_nivel(), tropas[i].get_nome() ))
+            commanders[j].troops.append(Troop(troops[i].get_kind(), (troops[i].get_quantity()//count + troops[i].get_quantity()%count ), troops[i].get_level(), troops[i].get_name() ))
         else:
-            comandantes[j].tropas.append(Tropa(tropas[i].get_tipo(), (tropas[i].get_quantidade()//qtd), tropas[i].get_nivel(), tropas[i].get_nome() ))
+            commanders[j].troops.append(Troop(troops[i].get_kind(), (troops[i].get_quantity()//count), troops[i].get_level(), troops[i].get_name() ))
 for i in range(100):
     print('\n')
-print(" |Infantaria       |Cavalaria              |Arquearia              |Cerco           ")
+print(" |Infantry         |Cavalry                |Archers                |Siege           ")
 for i in range(2):
-    tropas_ordenadas_por_nivel = sorted(comandantes[i].tropas, key = Tropa.get_nivel) # Lista auxiliar
-    total_tropas = 0
+    troops_sorted_by_level = sorted(commanders[i].troops, key = Troop.get_level) # Auxiliary list
+    troop_total = 0
     if(i == 0):
-       print('\n|   Comandante ', comandantes[i].get_nome()+1, '                          |  ', sep='')
+       print('\n|   Commander ', commanders[i].get_name()+1, '                           |  ', sep='')
     else:
-        print('\n| Outros Comandantes                    |  ', sep='')
+        print('\n| Other Commanders                      |  ', sep='')
     for j in range(n):
         if(j%4==0):
-            print('\n', tropas_ordenadas_por_nivel[j].get_nivel(), '|', tropas_ordenadas_por_nivel[j].get_nome(), ' ', tropas_ordenadas_por_nivel[j].get_quantidade(), sep='', end='')
+            print('\n', troops_sorted_by_level[j].get_level(), '|', troops_sorted_by_level[j].get_name(), ' ', troops_sorted_by_level[j].get_quantity(), sep='', end='')
         else:
-            print(' |', tropas_ordenadas_por_nivel[j].get_nome(), ' ', tropas_ordenadas_por_nivel[j].get_quantidade(), sep='', end='')
-        total_tropas += tropas_ordenadas_por_nivel[j].get_quantidade()
-    print("\n| Total =", total_tropas)
-    tropas_ordenadas_por_nivel.clear()
+            print(' |', troops_sorted_by_level[j].get_name(), ' ', troops_sorted_by_level[j].get_quantity(), sep='', end='')
+        troop_total += troops_sorted_by_level[j].get_quantity()
+    print("\n| Total =", troop_total)
+    troops_sorted_by_level.clear()

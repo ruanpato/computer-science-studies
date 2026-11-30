@@ -3,7 +3,7 @@
 # tests/expected/. The program prints the length of the line, the set of letters in it and every subset of
 # that set, and writes the subsets to a file named after the letters, in the folder where it runs.
 #
-# Only the first two lines are compared: the letters that setLetters copies are followed by a byte that
+# Only the first two lines are compared: the letters that set_letters copies are followed by a byte that
 # was never written, so the subsets and the name of the file change from one run to the next. The cases
 # have few letters, because each of those bytes doubles the number of subsets.
 #

@@ -1,5 +1,5 @@
 0|
-Quantidade de comandantes: |
+Number of commanders: |
 |
 |
 |
@@ -199,13 +199,13 @@ Quantidade de comandantes: |
 |
 |
 |
- |Infantaria       |Cavalaria              |Arquearia              |Cerco           |
+ |Infantry         |Cavalry                |Archers                |Siege           |
 |
-|   Comandante 1                          |  |
+|   Commander 1                           |  |
 |
 | Total = 0|
 |
-| Outros Comandantes                    |  |
+| Other Commanders                      |  |
 |
 | Total = 0|
 exit 0

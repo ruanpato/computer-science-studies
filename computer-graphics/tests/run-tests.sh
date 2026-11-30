@@ -43,11 +43,12 @@ validate() {
     done
 }
 
-# Each file a page loads, and each module script.js imports outside comments: a local file is present or
-# missing.
+# The title of each page, each file it loads, and each module script.js imports outside comments: a local
+# file is present or missing.
 references() {
     for file in $pages script.js; do
         echo "$file"
+        sed -n 's#.*<title>\(.*\)</title>.*#    title: \1#p' "$file"
         grep -v '^ *//' "$file" | grep -o -e '\(src\|href\)=["'"'"'][^"'"'"']*' -e 'from "[^"]*' |
             sed 's/^[a-z]*=["'"'"']//; s/^from "//' |
             while read -r ref; do
@@ -60,7 +61,7 @@ references() {
 }
 
 check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
-check references "the files the pages load and the modules the scene imports" references
+check references "the title of each page, the files it loads and the modules the scene imports" references
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
     sh -c 'node tests/trace.mjs scene script.js; echo "exit $?"'
 check learning-0 "the first study page: a spinning cube, then the part on groups" \

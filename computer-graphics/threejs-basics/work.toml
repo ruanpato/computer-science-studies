@@ -1,0 +1,7 @@
+# Two study pages of three.js: a spinning cube and a group of meshes; the tests validate and trace them,
+# and load them from the web service.
+toolchain = "node"
+services = ["web"]
+test = "cd .. && sh tests/run-tests.sh threejs-basics"
+run = "cd .. && sh tests/open.sh threejs-basics"
+clean = "rm -rf build"

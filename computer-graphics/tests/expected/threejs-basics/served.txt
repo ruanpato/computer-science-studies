@@ -1,0 +1,11 @@
+learning-0.html: 200
+  http://threejs.org/build/three.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/tween.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/stats.min.js: on another site, not requested
+  ./learning-0.js: 200
+learning-1.html: 200
+  http://threejs.org/build/three.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/tween.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/stats.min.js: on another site, not requested
+  ./learning-1.js: 200
+exit 0

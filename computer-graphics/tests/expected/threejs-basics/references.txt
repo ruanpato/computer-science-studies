@@ -1,0 +1,12 @@
+threejs-basics/learning-0.html
+    title: Basic Three.js using cdn
+    http://threejs.org/build/three.min.js: on the web
+    http://threejs.org/examples/js/libs/tween.min.js: on the web
+    http://threejs.org/examples/js/libs/stats.min.js: on the web
+    ./learning-0.js: present
+threejs-basics/learning-1.html
+    title: Basic object usage Three.js using cdn
+    http://threejs.org/build/three.min.js: on the web
+    http://threejs.org/examples/js/libs/tween.min.js: on the web
+    http://threejs.org/examples/js/libs/stats.min.js: on the web
+    ./learning-1.js: present

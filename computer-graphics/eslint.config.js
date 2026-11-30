@@ -1,6 +1,6 @@
 // The rules of eslint for the scripts of the area: names that are not declared, not used or declared twice,
 // var, and loose comparisons. script.js is an ES module that runs in a browser, the study scripts are
-// classic scripts that find THREE as a global, and tests/trace.mjs runs with Node.js. script.js keeps the
+// classic scripts that find THREE as a global, and the scripts of tests/ run with Node.js. script.js keeps the
 // Stats import, the raycaster and the rotation object that nothing reads, so it is not checked for names
 // that are not used.
 const browser = {
@@ -49,7 +49,9 @@ export default [
       ecmaVersion: 2024,
       sourceType: "module",
       globals: {
+        URL: "readonly",
         console: "readonly",
+        fetch: "readonly",
         globalThis: "readonly",
         process: "readonly",
       },

@@ -1,0 +1,7 @@
+# The three.js scene with Mew, Pickle Rick and their friends; the tests validate and trace it, and load it
+# from the web service.
+toolchain = "node"
+services = ["web"]
+test = "cd .. && sh tests/run-tests.sh threejs-scene"
+run = "cd .. && sh tests/open.sh threejs-scene"
+clean = "rm -rf build"

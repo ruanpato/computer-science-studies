@@ -1,0 +1,19 @@
+index.html: 200
+  ./style.css: 200
+  http://threejs.org/build/three.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/tween.min.js: on another site, not requested
+  http://threejs.org/examples/js/libs/stats.min.js: on another site, not requested
+  https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js: on another site, not requested
+  ./script.js: 200
+    https://threejsfundamentals.org/threejs/resources/threejs/r110/build/three.module.js: on another site, not requested
+    https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/libs/stats.module.js: on another site, not requested
+    https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/libs/dat.gui.module.js: on another site, not requested
+    https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/loaders/GLTFLoader.js: on another site, not requested
+    https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/controls/OrbitControls.js: on another site, not requested
+    textures/grasslight-big.jpg: 404
+    models/bikini/scene.gltf: 404
+    models/spongeBob/scene.gltf: 404
+    models/pickle_rick/scene.glb: 404
+    models/fatPsyduck/scene.glb: 404
+    models/mew/scene.glb: 404
+exit 0

@@ -1,5 +1,0 @@
-# The three.js scene and the study pages of the area; tests/run-tests.sh validates the pages and traces
-# what their scripts ask of three.js.
-toolchain = "node"
-test = "sh tests/run-tests.sh"
-clean = "rm -rf build"

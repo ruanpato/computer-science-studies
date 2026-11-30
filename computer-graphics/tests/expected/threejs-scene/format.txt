@@ -1,0 +1,7 @@
+threejs-scene/index.html: follows prettier
+threejs-scene/style.css: follows prettier
+threejs-scene/script.js: follows prettier
+tests/trace.mjs: follows prettier
+tests/served.mjs: follows prettier
+eslint.config.js: follows prettier
+package.json: follows prettier

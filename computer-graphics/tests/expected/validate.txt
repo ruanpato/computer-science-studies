@@ -1,0 +1,9 @@
+index.html: exit 0
+study-material/learning/learning_0.html: exit 1
+study-material/learning/learning_0.html: error [element-required-attributes] <html> is missing required "lang" attribute
+study-material/learning/learning_0.html: error [close-order] Stray end tag '</script>'
+study-material/learning/learning_1.html: exit 1
+study-material/learning/learning_1.html: error [element-required-attributes] <html> is missing required "lang" attribute
+study-material/learning/learning_1.html: error [close-order] Stray end tag '</script>'
+style.css: exit 0
+study-material/learning/style.css: exit 0

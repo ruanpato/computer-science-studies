@@ -1,0 +1,74 @@
+#!/bin/sh
+# Checks the pages of the area and the scripts they run, and compares what each check prints with
+# tests/expected/. The pages are validated and their references listed; each script runs under Node.js
+# with three.js replaced by recorders (tests/trace.mjs), and its trace is compared. No browser and no
+# network are needed, so what a page draws is not checked.
+#
+#   sh tests/run-tests.sh            check
+#   sh tests/run-tests.sh --record   write the expected files from what the checks print now
+set -u
+cd "$(dirname "$0")/.."
+record=no
+[ "${1:-}" = --record ] && record=yes
+mkdir -p build
+passed=0 failed=0
+
+check() { # name, description, command...
+    name=$1 desc=$2; shift 2
+    "$@" > "build/$name.txt" 2>&1
+    if [ "$record" = yes ]; then
+        cp "build/$name.txt" "tests/expected/$name.txt"
+        echo "recorded $name"
+    elif diff -u "tests/expected/$name.txt" "build/$name.txt" > build/diff.txt; then
+        passed=$((passed + 1)); echo "ok      $name: $desc"
+    else
+        failed=$((failed + 1)); echo "FAILED  $name: $desc"; sed 's/^/        | /' build/diff.txt
+    fi
+}
+
+pages="index.html study-material/learning/learning_0.html study-material/learning/learning_1.html"
+stylesheets="style.css study-material/learning/style.css"
+
+# What html-validate and csstree-validator say of each file, without line numbers.
+validate() {
+    for file in $pages; do
+        html-validate --formatter text "$file" > build/validate.log 2>&1
+        echo "$file: exit $?"
+        sed -e "s#^$(pwd)/##" -e 's/^\([^:]*\):[0-9]*:[0-9]*: /\1: /' build/validate.log
+    done
+    for file in $stylesheets; do
+        csstree-validator "$file" > build/validate.log 2>&1
+        echo "$file: exit $?"
+        sed 's/ at [0-9]*:[0-9]*//' build/validate.log
+    done
+}
+
+# Each file a page loads, and each module script.js imports outside comments: a local file is present or
+# missing.
+references() {
+    for file in $pages script.js; do
+        echo "$file"
+        grep -v '^ *//' "$file" | grep -o -e '\(src\|href\)=["'"'"'][^"'"'"']*' -e 'from "[^"]*' |
+            sed 's/^[a-z]*=["'"'"']//; s/^from "//' |
+            while read -r ref; do
+                case "$ref" in
+                    http:* | https:*) echo "    $ref: on the web" ;;
+                    *) if [ -e "$(dirname "$file")/$ref" ]; then echo "    $ref: present"; else echo "    $ref: missing"; fi ;;
+                esac
+            done
+    done
+}
+
+check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
+check references "the files the pages load and the modules the scene imports" references
+check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
+    sh -c 'node tests/trace.mjs scene script.js; echo "exit $?"'
+check learning-0 "the first study page: a spinning cube, then the part on groups" \
+    sh -c 'node tests/trace.mjs script study-material/learning/learning_0.js; echo "exit $?"'
+check learning-1 "the second study page: the part on groups" \
+    sh -c 'node tests/trace.mjs script study-material/learning/learning_1.js; echo "exit $?"'
+
+[ "$record" = yes ] && exit 0
+echo
+echo "$passed checks passed, $failed failed."
+[ "$failed" -eq 0 ]

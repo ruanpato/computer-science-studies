@@ -1,0 +1,32 @@
+
+# study-material/learning/learning_0.js runs as a classic script, with THREE as a global
+Scene#1 = new THREE.Scene()
+PerspectiveCamera#1 = new THREE.PerspectiveCamera(75, 1.7777777777777777, 0.1, 1000)
+WebGLRenderer#1 = new THREE.WebGLRenderer()
+WebGLRenderer#1.setSize(1280, 720)
+document.body.appendChild(WebGLRenderer#1.domElement)
+BoxGeometry#1 = new THREE.BoxGeometry(1, 1, 1)
+MeshNormalMaterial#1 = new THREE.MeshNormalMaterial()
+Mesh#1 = new THREE.Mesh(BoxGeometry#1, MeshNormalMaterial#1)
+Scene#1.add(Mesh#1)
+PerspectiveCamera#1.position.z = 5
+requestAnimationFrame(<function render>)
+Mesh#1.rotation.x = 0.1
+Mesh#1.rotation.y = 0.1
+WebGLRenderer#1.render(Scene#1, PerspectiveCamera#1)
+Group#1 = new THREE.Group()
+Scene#1.add(Group#1)
+uncaught ReferenceError: mesh1 is not defined
+
+# Frame 1
+requestAnimationFrame(<function render>)
+Mesh#1.rotation.x = 0.2
+Mesh#1.rotation.y = 0.2
+WebGLRenderer#1.render(Scene#1, PerspectiveCamera#1)
+
+# Frame 2
+requestAnimationFrame(<function render>)
+Mesh#1.rotation.x = 0.30000000000000004
+Mesh#1.rotation.y = 0.30000000000000004
+WebGLRenderer#1.render(Scene#1, PerspectiveCamera#1)
+exit 0

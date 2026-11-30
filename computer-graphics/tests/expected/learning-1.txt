@@ -1,0 +1,11 @@
+
+# study-material/learning/learning_1.js runs as a classic script, with THREE as a global
+Group#1 = new THREE.Group()
+uncaught ReferenceError: scene is not defined
+
+# Frame 1
+(no frame was requested)
+
+# Frame 2
+(no frame was requested)
+exit 0

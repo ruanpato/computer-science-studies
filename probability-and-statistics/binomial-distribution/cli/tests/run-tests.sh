@@ -78,6 +78,7 @@ p-above-one a p above 1 is rejected
 unknown-condition a condition that is not 0, 1, 2 or -1
 n-not-a-number an n that is not a number
 x-not-a-number an x that is not a number
+p-not-a-number a p of "nan", which scanf reads as a number that is not one
 n-not-whole an n that is not a whole number
 x-not-whole an x that is not a whole number
 EOF

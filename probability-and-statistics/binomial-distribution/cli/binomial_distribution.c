@@ -45,16 +45,14 @@ int main() {
     int condition;
     printf("%s%sPlease enter the values:\n%s{n} Number of trials (e.g. 10) -> " ANSI_EFFECT_RESET,
            ANSI_EFFECT_BOLD, ANSI_FOREGROUND_GREEN, ANSI_FOREGROUND_BLUE);
-    scanf("%Lf", &n);
-    if (n > 20 || n < 1) {
+    if (scanf("%Lf", &n) != 1 || isnan(n) || n > 20 || n < 1) {
         printf(ANSI_FOREGROUND_RED "The {n} Number of trials must be at least 1 and at most 20, because a "
                                    "larger value exceeds the limit of long long int" ANSI_EFFECT_RESET "\n");
         exit(EXIT_FAILURE);
     }
     printf("%s%s{x} Number of successes desired (e.g. 5) -> " ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD,
            ANSI_FOREGROUND_BLUE);
-    scanf("%Lf", &x);
-    if (x > n || x < 0) {
+    if (scanf("%Lf", &x) != 1 || isnan(x) || x > n || x < 0) {
         printf(ANSI_FOREGROUND_RED
                "The {x} Number of successes desired must be at least zero and at most {n}" ANSI_EFFECT_RESET
                "\n");
@@ -62,8 +60,7 @@ int main() {
     }
     printf("%s%s{p} Probability of getting success in one trial (e.g. 0.5) -> " ANSI_EFFECT_RESET,
            ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
-    scanf("%Lf", &p);
-    if (p < 0.0 || p > 1.0) {
+    if (scanf("%Lf", &p) != 1 || isnan(p) || p < 0.0 || p > 1.0) {
         printf(ANSI_FOREGROUND_RED "The {p} Probability of getting success in one trial must be in the "
                                    "interval [0,1]" ANSI_EFFECT_RESET "\n");
         exit(EXIT_FAILURE);
@@ -74,8 +71,7 @@ int main() {
     printf("\n%s%sChoose a condition [0 for = | 1 for <= | 2 for >= | -1 for \'all\'] (e.g. 0) "
            "\n-> " ANSI_EFFECT_RESET,
            ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
-    scanf("%d", &condition);
-    if (condition < -1 || condition > 2) {
+    if (scanf("%d", &condition) != 1 || condition < -1 || condition > 2) {
         printf(ANSI_FOREGROUND_RED "The condition must be 0, 1, 2 or -1" ANSI_EFFECT_RESET "\n");
         exit(EXIT_FAILURE);
     }

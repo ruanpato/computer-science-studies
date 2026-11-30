@@ -6,7 +6,7 @@ NumPy holds the arrays and does the vector arithmetic (slices, `@`, `outer`); ev
 Other works import it with this folder on the path, for example
 `PYTHONPATH=<repository>/mathematics-for-computing/linear-algebra`:
 
-    from linear_algebra import lstsq_qr, solve
+    from linear_algebra import lstsq_qr, solve, symmetric_eigenpairs
 """
 
 from linear_algebra.cholesky import cholesky, cholesky_solve
@@ -16,6 +16,12 @@ from linear_algebra.conditioning import (
     lauchli,
     norm_1,
     norm_inf,
+)
+from linear_algebra.eigen import (
+    EigenPair,
+    inverse_iteration,
+    power_method,
+    symmetric_eigenpairs,
 )
 from linear_algebra.elimination import (
     back_substitution,
@@ -43,6 +49,7 @@ from linear_algebra.qr import QR, qr_decompose
 __all__ = [
     "LU",
     "QR",
+    "EigenPair",
     "LinearAlgebraError",
     "NotConvergedError",
     "NotPositiveDefiniteError",
@@ -60,13 +67,16 @@ __all__ = [
     "gaussian_elimination",
     "hilbert",
     "inverse",
+    "inverse_iteration",
     "lauchli",
     "lstsq_normal",
     "lstsq_qr",
     "lu_decompose",
     "norm_1",
     "norm_inf",
+    "power_method",
     "qr_decompose",
     "solve",
+    "symmetric_eigenpairs",
     "vandermonde",
 ]

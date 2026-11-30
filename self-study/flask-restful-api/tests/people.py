@@ -2,10 +2,13 @@
 
 It lists the people, adds two made-up people, one of them with an apostrophe in the name, and lists them
 again. Each list shows its keys, its number of people and the fields of the first and the last one, apart
-from the e-mail addresses.
+from the e-mail addresses. At the end, another connection counts the people that the helper left in the
+database.
 """
 
 import sys
+
+import psycopg2
 
 sys.path.insert(0, ".")
 
@@ -45,3 +48,8 @@ show("getAllPersons", helper.getAllPersons())
 for person in NEW_PEOPLE:
     print(f"createPerson({person['name']}): {helper.createPerson(dict(person))}")
 show("getAllPersons", helper.getAllPersons())
+
+# What the helper left in the database, seen from a connection of its own.
+with psycopg2.connect("") as other, other.cursor() as cursor:
+    cursor.execute('SELECT count(*) FROM "Person"')
+    print(f"people seen from another connection: {cursor.fetchone()[0]}")

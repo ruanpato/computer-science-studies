@@ -19,6 +19,7 @@ class Database:
     def executeQuery(self, query):
         try:
             fetchQuery = self.connection.execute(db.text(query))
+            self.connection.commit()  # Keeps what the query wrote
             print("Query successfully executed.")
             return fetchQuery
         except:

@@ -11,4 +11,5 @@ Error in: executeQuery
 createPerson(Joana D'Arc Pinguim): 0
 Query successfully executed.
 getAllPersons: 0
+people seen from another connection: 87
 exit 0

@@ -1,0 +1,35 @@
+# Theory of computation: references
+
+The books come from the bibliography of the course on formal languages and automata. Each ISBN-13 was
+found in the records named under "Checked", for the edition given, and its check digit was computed again.
+Where a record differs from the bibliography, the table says so. Each DOI was resolved at doi.org and its
+metadata read from Crossref.
+
+## Books
+
+| Key | Reference | ISBN-13 | Checked | Used for |
+|---|---|---|---|---|
+| `menezes2008` | MENEZES, P. B. Linguagens formais e autômatos. 5. ed. Bookman, 2008. (Série livros didáticos, v. 3). | 978-85-7780-266-1 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9788577802661) (Paulo Blauth Menezes, edição 5, reimpressão, Bookman, 2008, volume 3 de Série livros didáticos, this ISBN); the record gives no city, and the bibliography gives Porto Alegre | finite automata and regular expressions: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `davis1994` | DAVIS, M. D.; SIGAL, R.; WEYUKER, E. J. Computability, Complexity, and Languages: Fundamentals of Theoretical Computer Science. 2. ed. Boston: Academic Press, 1994. | 978-0-12-206382-4 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9780122063824) (Martin Davis, Ron Sigal, Elaine J. Weyuker, Academic Press, 1994, this ISBN) and [Open Library](https://openlibrary.org/isbn/9780122063824) (2nd ed., Boston, Academic Press, 1994, this ISBN). The bibliography names Davis and Weyuker only and gives Morgan Kaufmann; the records give three authors and Academic Press | regular languages and finite automata: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+
+## Papers
+
+| Key | Reference | DOI | Checked | Used for |
+|---|---|---|---|---|
+| `thompson1968` | THOMPSON, K. Programming Techniques: Regular expression search algorithm. Communications of the ACM, 11(6), 419–422, 1968. | 10.1145/363347.363387 | 2026-11-30, doi.org and Crossref | Thompson's construction, from a regular expression to an ε-NFA: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `hopcroft1971` | HOPCROFT, J. E. An n log n algorithm for minimizing states in a finite automaton. In: Theory of Machines and Computations, 189–196. Academic Press, 1971. | 10.1016/B978-0-12-417750-5.50022-1 | 2026-11-30, Crossref (chapter of the book with ISBN 978-0-12-417750-5) | the minimisation in $O(n \log n)$ that the toolkit names as a limitation: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+
+## Standards, manuals and documentation
+
+None yet.
+
+## Datasets
+
+Datasets are listed in [`docs/datasets.md`](../datasets.md), with licence and checksum.
+
+## Not verified yet
+
+- HOPCROFT, J. E.; MOTWANI, R.; ULLMAN, J. D. Introdução à Teoria dos Autômatos, Linguagens e Computação.
+  1. ed. Rio de Janeiro: Campus, 2002. [Google Books](https://books.google.com.br/books?vid=ISBN9788535210729)
+  shows ISBN 978-85-352-1072-9 for "Introdução à Teoria de Autômatos, Linguagens e Computação", Elsevier,
+  2002, but no edition and no city.

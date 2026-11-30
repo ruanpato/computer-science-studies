@@ -23,9 +23,14 @@ Da raiz do repositório:
 ./run security/rsa/javascript run ../tests/cases/textbook.in     # o rsa.js lê o arquivo que recebe: imprime 65
 ```
 
-No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos; um pipe para o `.\run.ps1` não chega
-ao `rsa.c`, então dê a entrada pelo Git Bash, ou use o `rsa.js`. O README de cada trabalho dá os comandos
-nativos.
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O PowerShell não tem `<`, então mande a
+entrada do `rsa.c` pelo pipe:
+
+```powershell
+Get-Content security\rsa\tests\cases\textbook.in | .\run.ps1 security/rsa run    # imprime 65
+```
+
+O README de cada trabalho dá os comandos nativos.
 
 ## Conceitos
 

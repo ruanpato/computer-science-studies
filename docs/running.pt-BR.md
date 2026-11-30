@@ -123,13 +123,32 @@ muda uma configuração do seu usuário, então a escolha é sua.
 | Comando | O que faz |
 |---|---|
 | `./run <pasta> test` | constrói o trabalho e roda os testes |
-| `./run <pasta> run [args...]` | roda o programa, com o teclado ligado e os argumentos repassados |
+| `./run <pasta> run [args...]` | roda o programa, com o teclado ou a entrada do pipe ligados e os argumentos repassados |
 | `./run <pasta> demo` | reproduz uma sessão roteirizada do trabalho, sem entrada |
 | `./run <pasta> shell` | abre um shell na imagem do trabalho, na pasta dele |
 | `./run <pasta> build` / `clean` | constrói o trabalho, ou apaga o que a construção gravou no `build/` dele |
 | `./run --all test` | testa todos os trabalhos e imprime um resumo |
 | `./run --stop-services` | para os serviços, mantendo os dados |
 | `./run --help` | todos os comandos e opções |
+
+O `run` dá ao programa a entrada que chega por pipe. No Linux, no macOS e no Git Bash:
+
+```sh
+echo "3233 17 2790" | ./run security/rsa run                     # imprime 65
+./run security/rsa run < security/rsa/tests/cases/textbook.in    # a mesma entrada, de um arquivo: imprime 65
+```
+
+No PowerShell do Windows, que não tem `<`, o `Get-Content` manda um arquivo pelo pipe:
+
+```powershell
+"3233 17 2790" | .\run.ps1 security/rsa run                                    # imprime 65
+Get-Content security\rsa\tests\cases\textbook.in | .\run.ps1 security/rsa run    # imprime 65
+```
+
+Sem pipe, o programa lê o teclado. O `run.ps1` dá ao programa cada objeto do pipe como uma linha de texto
+UTF-8 terminada em LF, os mesmos bytes que o `./run` dá no Linux e no macOS, qualquer que seja a
+codificação do console. Ele começa o programa depois que o PowerShell leu toda a entrada do pipe, então um
+programa que responde linha a linha, ou uma entrada que não é texto, precisa do `./run`.
 
 O `--no-color` (ou `NO_COLOR=1`) dá uma saída sem cores. Com os dois motores instalados,
 `CONTAINER_ENGINE=podman` ou `CONTAINER_ENGINE=docker` escolhe um. Os containers não têm rede, a não ser que

@@ -119,13 +119,32 @@ setting of your user, so it is your call.
 | Command | What it does |
 |---|---|
 | `./run <folder> test` | builds the work and runs its tests |
-| `./run <folder> run [args...]` | runs the program, with the keyboard attached and the arguments passed on |
+| `./run <folder> run [args...]` | runs the program, with the keyboard or the piped input attached and the arguments passed on |
 | `./run <folder> demo` | plays a scripted session of the work, without input |
 | `./run <folder> shell` | opens a shell in the image of the work, in its folder |
 | `./run <folder> build` / `clean` | builds the work, or removes what the build wrote in its `build/` |
 | `./run --all test` | tests every work and prints a summary |
 | `./run --stop-services` | stops the services, keeping their data |
 | `./run --help` | every command and option |
+
+`run` gives the program the input piped into it. On Linux, macOS and Git Bash:
+
+```sh
+echo "3233 17 2790" | ./run security/rsa run                     # prints 65
+./run security/rsa run < security/rsa/tests/cases/textbook.in    # the same input, from a file: prints 65
+```
+
+On Windows PowerShell, which has no `<`, `Get-Content` pipes a file in:
+
+```powershell
+"3233 17 2790" | .\run.ps1 security/rsa run                                    # prints 65
+Get-Content security\rsa\tests\cases\textbook.in | .\run.ps1 security/rsa run    # prints 65
+```
+
+Without a pipe, the program reads the keyboard. `run.ps1` gives the program each piped object as a line of
+UTF-8 text ending in LF, the bytes `./run` gives on Linux and macOS, whatever the encoding of the console. It
+starts the program once PowerShell has read all the piped input, so a program that answers line by line, or
+input that is not text, needs `./run`.
 
 `--no-color` (or `NO_COLOR=1`) gives plain output. With both engines installed, `CONTAINER_ENGINE=podman`
 or `CONTAINER_ENGINE=docker` chooses one. The containers have no network unless the `work.toml` of the work

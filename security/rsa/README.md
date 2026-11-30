@@ -40,10 +40,12 @@ echo "143 7 81" | ./run security/rsa run                         # n = 143, e = 
 ./run security/rsa shell                                         # open a shell in the c-cpp image
 ```
 
-On Windows PowerShell, use `.\run.ps1` with the same arguments for `test` and `shell`. A pipe into
-`.\run.ps1` does not reach the program, which then reads nothing and stops with "Floating point exception";
-use `./run` from Git Bash to give it input, or the [JavaScript version](javascript/README.md), which reads
-a file.
+On Windows PowerShell, use `.\run.ps1` with the same arguments. PowerShell has no `<`, so pipe the input in:
+
+```powershell
+Get-Content security\rsa\tests\cases\textbook.in | .\run.ps1 security/rsa run    # prints 65
+"143 7 81" | .\run.ps1 security/rsa run                                          # prints 42
+```
 
 ### Natively
 

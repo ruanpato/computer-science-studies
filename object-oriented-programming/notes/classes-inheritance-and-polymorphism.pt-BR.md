@@ -248,6 +248,115 @@ class Square implements AreaCalculable {
 }
 ```
 
+### Exemplo resolvido: a loja
+
+O [sistema de loja](../store-system/README.pt-BR.md) usa as duas. `Product` é abstrata: guarda o nome, o
+preço unitário e o estoque que todo produto tem, vende e repõe, e deixa `kind` e `details` sem corpo.
+`Priced` é uma interface cujo `priceFor` tem um *método default*, um corpo escrito na interface (Java 8 em
+diante):
+
+```java
+interface Priced {
+    double unitPrice();
+
+    default double priceFor(int quantity) {
+        return unitPrice() * quantity;
+    }
+    ...
+}
+
+abstract class Product implements Priced, Printable {
+    ...
+    public double sell(int amount) {
+        stock -= amount;
+        return priceFor(amount); // which priceFor? the one of the object's class
+    }
+}
+```
+
+`Drink` fica com o default, `ReturnableDrink` soma um depósito a cada garrafa e chama por `super` o corpo
+que sobrescreve, e `Snack` dá de graça um salgado a cada três:
+
+```java
+class ReturnableDrink extends Drink {
+    @Override
+    public double priceFor(int quantity) {
+        return super.priceFor(quantity) + deposit * quantity;
+    }
+}
+
+class Snack extends Product {
+    @Override
+    public double priceFor(int quantity) {
+        return unitPrice() * (quantity - quantity / 3);
+    }
+}
+```
+
+Quando o menu de produtos vende três unidades, ele chama `sell` numa variável do tipo `Product`. `sell` é
+escrito uma vez, em `Product`, mas a sua chamada a `priceFor` é resolvida em tempo de execução pela classe
+do objeto, um mecanismo chamado *despacho dinâmico*:
+
+```mermaid
+sequenceDiagram
+    participant M as ProductsMenu
+    participant P as Product (um Snack)
+    M->>P: sell(3)
+    Note over P: stock -= 3
+    P->>P: priceFor(3), procurado a partir de Snack para cima
+    Note over P: Snack.priceFor: 2 × (3 − 3 / 3) = 4
+    P-->>M: 4
+```
+
+Para três unidades, com um preço unitário $p$ e um depósito $d$:
+
+| Classe do objeto | Corpo que roda | Produto | `priceFor(3)` |
+|---|---|---|---|
+| `Drink` | o default de `Priced`: $p \cdot q$ | Corote, $p = 1.5$ | 4.5 |
+| `ReturnableDrink` | o seu: $(p + d) \cdot q$ | Litrão Estupidamente Gelado, $p = 8.9$, $d = 1.5$ | 31.2 |
+| `Snack` | o seu: $p \cdot (q - \lfloor q / 3 \rfloor)$ | Pastel de Vento, $p = 2$ | 4 |
+
+`Printable` funciona do mesmo jeito entre classes que não têm pai em comum: `Product`, `Customer`,
+`Employee` e `Company` implementam `kind`, `name` e `summary`, então uma `List<Printable>` guarda as quatro,
+e `Printable.table` imprime uma linha para cada uma sem saber de que classe ela é.
+
+### Chamadas polimórficas no lugar de testes de tipo
+
+Sem os métodos sobrescritos, o cálculo do preço teria de perguntar a cada objeto o que ele é (este código
+não está no repositório):
+
+```java
+double total;
+if (product instanceof ReturnableDrink) {
+    ReturnableDrink returnable = (ReturnableDrink) product;
+    total = (returnable.unitPrice() + returnable.deposit()) * quantity;
+} else if (product instanceof Snack) {
+    total = product.unitPrice() * (quantity - quantity / 3);
+} else {
+    total = product.unitPrice() * quantity;
+}
+```
+
+A ordem dos testes importa (`ReturnableDrink` também é um `Drink`), a cadeia se repete onde quer que um
+preço seja preciso, e um tipo novo de produto obriga a achar todas as cadeias. Com
+`product.priceFor(quantity)`, a regra mora na classe do produto, e um tipo novo é uma classe nova. O único
+lugar em que a loja ainda escolhe pelo tipo é o menu de cadastro, onde o tipo digitado escolhe o
+construtor: um objeto precisa existir antes de responder a uma chamada.
+
+### Interfaces ou uma classe abstrata
+
+| | Classe abstrata (`Product`) | Interface (`Priced`, `Printable`) |
+|---|---|---|
+| Estado | tem atributos: `name`, `price`, `stock` | nenhum atributo de instância, só constantes |
+| Construtor | sim; `Drink` chama `super(name, price, stock)` | nenhum |
+| Corpos | métodos concretos e abstratos | métodos abstratos; métodos default e estáticos desde o Java 8 |
+| Quantas por classe | uma: `ReturnableDrink` estende só `Drink` | várias: `Product` implementa `Priced` e `Printable` |
+| Quem pode usar | subclasses, que passam a ser um tipo dela | qualquer classe, estenda o que estender: `Customer` e `Company` implementam `Printable` |
+
+Uma regra prática tirada da loja: o que os produtos *são* e *têm* foi para a classe abstrata, e o que
+várias classes sem relação *sabem fazer* foi para interfaces. Um cliente não é um produto, mas pode ser
+impresso na mesma tabela.
+
 ## Membros estáticos
 
 Um atributo declarado `static` pertence à classe, e não a cada objeto: há uma cópia só, compartilhada por
@@ -298,6 +407,11 @@ testes; o último está descrito nas limitações dos trabalhos que o têm.
    `known-build-failures.txt`.
 5. O zoológico guarda animais, mamíferos e peixes em três listas. Qual `printData` rodaria para cada objeto
    se todos estivessem numa só `ArrayList<Animal>`?
+6. Quanto custa uma `ReturnableDrink` com preço unitário 3.25 e depósito 0.5 por quatro garrafas, e quais
+   corpos de `priceFor` rodam para calcular isso? Confira cadastrando uma no menu de produtos da loja e
+   dando o preço de quatro de cada produto com a opção 6.
+7. Acrescente de cabeça à loja um tipo de produto vendido por peso. Que classe você escreve, que métodos
+   ela precisa ter, e que linha de `ProductsMenu` muda?
 
 ## Referências
 

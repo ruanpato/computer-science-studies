@@ -246,6 +246,115 @@ class Square implements AreaCalculable {
 }
 ```
 
+### Worked example: the store
+
+The [store system](../store-system/README.md) uses both. `Product` is abstract: it holds the name, the
+unit price and the stock that every product has, sells and restocks, and leaves `kind` and `details`
+without a body. `Priced` is an interface whose `priceFor` has a *default method*, a body written in the
+interface (Java 8 and later):
+
+```java
+interface Priced {
+    double unitPrice();
+
+    default double priceFor(int quantity) {
+        return unitPrice() * quantity;
+    }
+    ...
+}
+
+abstract class Product implements Priced, Printable {
+    ...
+    public double sell(int amount) {
+        stock -= amount;
+        return priceFor(amount); // which priceFor? the one of the object's class
+    }
+}
+```
+
+`Drink` keeps the default, `ReturnableDrink` adds a deposit to each bottle and calls the body it
+overrides through `super`, and `Snack` gives every third snack away:
+
+```java
+class ReturnableDrink extends Drink {
+    @Override
+    public double priceFor(int quantity) {
+        return super.priceFor(quantity) + deposit * quantity;
+    }
+}
+
+class Snack extends Product {
+    @Override
+    public double priceFor(int quantity) {
+        return unitPrice() * (quantity - quantity / 3);
+    }
+}
+```
+
+When the products menu sells three units, it calls `sell` on a variable of type `Product`. `sell` is
+written once, in `Product`, but its call to `priceFor` is resolved at run time by the class of the object,
+a mechanism called *dynamic dispatch*:
+
+```mermaid
+sequenceDiagram
+    participant M as ProductsMenu
+    participant P as Product (a Snack)
+    M->>P: sell(3)
+    Note over P: stock -= 3
+    P->>P: priceFor(3), looked up from Snack upwards
+    Note over P: Snack.priceFor: 2 × (3 − 3 / 3) = 4
+    P-->>M: 4
+```
+
+For three units, with a unit price $p$ and a deposit $d$:
+
+| Class of the object | Body that runs | Product | `priceFor(3)` |
+|---|---|---|---|
+| `Drink` | the default of `Priced`: $p \cdot q$ | Corote, $p = 1.5$ | 4.5 |
+| `ReturnableDrink` | its own: $(p + d) \cdot q$ | Litrão Estupidamente Gelado, $p = 8.9$, $d = 1.5$ | 31.2 |
+| `Snack` | its own: $p \cdot (q - \lfloor q / 3 \rfloor)$ | Pastel de Vento, $p = 2$ | 4 |
+
+`Printable` works the same way across classes that share no parent: `Product`, `Customer`, `Employee` and
+`Company` all implement `kind`, `name` and `summary`, so one `List<Printable>` holds all four, and
+`Printable.table` prints a row for each without knowing which class it is.
+
+### Polymorphic calls instead of type checks
+
+Without the overriding methods, pricing would have to ask each object what it is (this code is not in the
+repository):
+
+```java
+double total;
+if (product instanceof ReturnableDrink) {
+    ReturnableDrink returnable = (ReturnableDrink) product;
+    total = (returnable.unitPrice() + returnable.deposit()) * quantity;
+} else if (product instanceof Snack) {
+    total = product.unitPrice() * (quantity - quantity / 3);
+} else {
+    total = product.unitPrice() * quantity;
+}
+```
+
+The order of the tests matters (`ReturnableDrink` is also a `Drink`), the chain is repeated wherever a
+price is needed, and a new kind of product means finding every chain. With `product.priceFor(quantity)`,
+the rule lives in the class of the product, and a new kind is a new class. The only place the store still
+chooses by kind is the registration menu, where the kind typed picks the constructor: an object has to
+exist before it can answer a call.
+
+### Interfaces or an abstract class
+
+| | Abstract class (`Product`) | Interface (`Priced`, `Printable`) |
+|---|---|---|
+| State | has fields: `name`, `price`, `stock` | no instance fields, only constants |
+| Constructor | yes; `Drink` calls `super(name, price, stock)` | none |
+| Bodies | concrete and abstract methods | abstract methods; default and static methods since Java 8 |
+| How many per class | one: `ReturnableDrink` extends only `Drink` | many: `Product` implements `Priced` and `Printable` |
+| Who can use it | subclasses, which become a kind of it | any class, whatever it extends: `Customer` and `Company` implement `Printable` |
+
+A rule of thumb from the store: what the products *are* and *have* went into the abstract class, and what
+several unrelated classes *can do* went into interfaces. A customer is not a product, but it can be
+printed in the same table.
+
 ## Static members
 
 A field declared `static` belongs to the class, not to each object: there is one copy, shared by all
@@ -295,6 +404,11 @@ last one is described in the limitations of the works that have it.
    `known-build-failures.txt`.
 5. The zoo keeps animals, mammals and fish in three lists. Which `printData` would run for each object if
    all of them were kept in one `ArrayList<Animal>`?
+6. What does a `ReturnableDrink` with a unit price of 3.25 and a deposit of 0.5 cost for four bottles, and
+   which bodies of `priceFor` run to compute it? Check it by registering one in the products menu of the
+   store and pricing four of each product with option 6.
+7. Add a kind of product sold by weight to the store in your head. Which class do you write, which methods
+   must it have, and which line of `ProductsMenu` changes?
 
 ## References
 

@@ -10,7 +10,7 @@ is a work of its own, with its README, its tests and its commands.
 |---|---|---|---|
 | [exercises](exercises/README.md) | console input, a bank account, arrays, students and courses, getters and setters | several, one per exercise | `java` |
 | [classes-and-objects](classes-and-objects/README.md) | composition: a medicine with a laboratory and an expiry date; does not build | none | `java` |
-| [store-system](store-system/README.md) | a store of drinks, customers and employees in lists, with a menu for each | `Program` | `java` |
+| [store-system](store-system/README.md) | a store of drinks, snacks, customers and employees, with a menu for each: an abstract product, the interfaces `Priced` and `Printable` and a price that each kind of product computes its own way | `Program`, `Product` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.md) | `Mammal` and `Fish` extend `Animal`, managed through menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.md) | a weekly publication overrides how the annual fee is computed | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.md) | a user that is a person, a polymorphic payroll, an interface for shapes, two animal hierarchies | several | `java` |

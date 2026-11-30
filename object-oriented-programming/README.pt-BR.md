@@ -10,7 +10,7 @@ Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e os
 |---|---|---|---|
 | [exercises](exercises/README.pt-BR.md) | entrada pelo console, uma conta bancária, vetores, alunos e disciplinas, getters e setters | várias, uma por exercício | `java` |
 | [classes-and-objects](classes-and-objects/README.pt-BR.md) | composição: um medicamento com um laboratório e uma data de validade; não compila | nenhuma | `java` |
-| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, clientes e funcionários em listas, com um menu para cada | `Program` | `java` |
+| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, salgados, clientes e funcionários, com um menu para cada: um produto abstrato, as interfaces `Priced` e `Printable` e um preço que cada tipo de produto calcula do seu jeito | `Program`, `Product` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.pt-BR.md) | `Mammal` e `Fish` estendem `Animal`, gerenciados por menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.pt-BR.md) | uma publicação semanal sobrescreve o cálculo da anuidade | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.pt-BR.md) | um usuário que é uma pessoa, uma folha de pagamento polimórfica, uma interface para figuras, duas hierarquias de animais | várias | `java` |

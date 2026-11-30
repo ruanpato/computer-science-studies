@@ -7,7 +7,7 @@
 #define GE ">=\n"
 #define LT "<\n"
 #define LE "<=\n"
-//########    FONTS COLORS FG  ########//
+//########    FONT COLOURS, FOREGROUND    ########//
 #define ANSI_FOREGROUND_BLACK   "\e[30m"
 #define ANSI_FOREGROUND_RED     "\e[31m"
 #define ANSI_FOREGROUND_GREEN   "\e[32m"
@@ -15,9 +15,9 @@
 #define ANSI_FOREGROUND_BLUE    "\e[34m"
 #define ANSI_FOREGROUND_MAGENTA "\e[35m"
 #define ANSI_FOREGROUND_CYAN    "\e[36m"
-#define ANSI_FOREGROUND_WHYTE   "\e[37m"
+#define ANSI_FOREGROUND_WHITE   "\e[37m"
 
-//########    FONTS COLORS BG  ########//
+//########    FONT COLOURS, BACKGROUND    ########//
 #define ANSI_BACKGROUND_BLACK   "\e[40m"
 #define ANSI_BACKGROUND_RED     "\e[41m"
 #define ANSI_BACKGROUND_GREEN   "\e[42m"
@@ -27,7 +27,7 @@
 #define ANSI_BACKGROUND_CYAN    "\e[46m"
 #define ANSI_BACKGROUND_WHITE   "\e[47m"
 
-//########    FONTS EFFECTS    ########//
+//########    FONT EFFECTS    ########//
 #define ANSI_EFFECT_RESET     "\e[0m"
 #define ANSI_EFFECT_BOLD      "\e[1m"
 #define ANSI_EFFECT_DIM       "\e[2m"
@@ -43,31 +43,31 @@ int main() {
    long double bin_dis_cumulative_le = 0, bin_dis_cumulative_lt = 0;
    long double bin_dis_cumulative_ge = 0, bin_dis_cumulative_gt = 0;
    int condition;
-   printf("%s%sPlease input the vars:\n%s{n} Number of trials (e.g. 10) -> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_GREEN, ANSI_FOREGROUND_BLUE);
+   printf("%s%sPlease enter the values:\n%s{n} Number of trials (e.g. 10) -> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_GREEN, ANSI_FOREGROUND_BLUE);
    scanf("%Lf", &n);
    if (n > 20 || n < 1) {
-      printf(ANSI_FOREGROUND_RED"The {n} Number of trials must be bigger or equal 1 and less or equal 20, because if you put a bigger value this will exceed long long int limit"ANSI_EFFECT_RESET);
+      printf(ANSI_FOREGROUND_RED"The {n} Number of trials must be at least 1 and at most 20, because a larger value exceeds the limit of long long int"ANSI_EFFECT_RESET);
       exit(0);
    }
-   printf("%s%s{x} Number of success desired (e.g. 5) -> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
+   printf("%s%s{x} Number of successes desired (e.g. 5) -> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
    scanf("%Lf", &x);
    if (x > n || x < 0) {
-      printf(ANSI_FOREGROUND_RED"The {x} Number of success desired must be less or equal {n} and bigger or equal zero"ANSI_EFFECT_RESET);
+      printf(ANSI_FOREGROUND_RED"The {x} Number of successes desired must be at least zero and at most {n}"ANSI_EFFECT_RESET);
       exit(0);
    }
    printf("%s%s{p} Probability of getting success in one trial (e.g. 0.5) -> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
    scanf("%Lf", &p);
    if (p < 0.0 || p > 1.0) {
-      printf(ANSI_FOREGROUND_RED"The {p} Probability of getting success in one trial must be in interval [0,1]"ANSI_EFFECT_RESET);
+      printf(ANSI_FOREGROUND_RED"The {p} Probability of getting success in one trial must be in the interval [0,1]"ANSI_EFFECT_RESET);
       exit(0);
    }
    q = 1-p;
-   printf("%s%s{q} Probability of getting a failure in one trial-> %Lf\n"ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE, q);
-   printf("\n%s%sChoose a condition [0 to = | 1 to <= | 2 to >= | -1 to \'all\'] (e.g. 0) \n-> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
+   printf("%s%s{q} Probability of getting a failure in one trial -> %Lf\n"ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE, q);
+   printf("\n%s%sChoose a condition [0 for = | 1 for <= | 2 for >= | -1 for \'all\'] (e.g. 0) \n-> "ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD, ANSI_FOREGROUND_BLUE);
    scanf("%d", &condition);
 
    if (condition == -1) {
-      // cummulative less
+      // cumulative: x or fewer successes, then x or more
       for (long long int i = 0; i <= (long long int)x; i++) {
          bin_dis = binomial_distribution(n, (long double)i, p, q);
          bin_dis_cumulative_le += bin_dis;

@@ -9,7 +9,7 @@ program binomial_distribution
    print *, "Please input p: ";
    read *, p;
    q = 1 - p;
-   print *, "Please input condition (e.g. '=', '>=', '>, '<=', '<'): ";
+   print *, "Please input condition (e.g. '=', '>=', '>', '<=', '<'): ";
    read *, condition;
 
 

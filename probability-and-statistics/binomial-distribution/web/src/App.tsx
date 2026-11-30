@@ -9,7 +9,7 @@ function App() {
   const {
     form,
     numberOfTrials,
-    minimunNumbersOfSuccessDesired,
+    minimumNumberOfSuccessesDesired,
   } = useMemo(() => {
     const form = createForm({
       onSubmit({ values }) {
@@ -30,39 +30,39 @@ function App() {
       },
     });
 
-    const minimunNumbersOfSuccessDesired: Field<string, number | undefined> = createField({
-      id: "minimunNumbersOfSuccessDesired",
+    const minimumNumberOfSuccessesDesired: Field<string, number | undefined> = createField({
+      id: "minimumNumberOfSuccessesDesired",
       form,
       initialValue: "10",
-      validate(minimunNumbersOfSuccessDesired) {
-        if (minimunNumbersOfSuccessDesired.length > 0) {
-          return { error: undefined, parsed: Number(minimunNumbersOfSuccessDesired) };
+      validate(minimumNumberOfSuccessesDesired) {
+        if (minimumNumberOfSuccessesDesired.length > 0) {
+          return { error: undefined, parsed: Number(minimumNumberOfSuccessesDesired) };
         }
 
-        return { error: "Minimun numbers of success desired (x1) is required", parsed: undefined };
+        return { error: "Minimum number of successes desired (x1) is required", parsed: undefined };
       },
     });
 
-    const maximunNumbersOfSuccessDesired: Field<string, number | undefined> = createField({
-      id: "maximunNumbersOfSuccessDesired",
+    const maximumNumberOfSuccessesDesired: Field<string, number | undefined> = createField({
+      id: "maximumNumberOfSuccessesDesired",
       form,
       initialValue: "10",
-      validate(maximunNumbersOfSuccessDesired, minimunNumbersOfSuccessDesired) {
-        if (maximunNumbersOfSuccessDesired.length > 0 || minimunNumbersOfSuccessDesired.length > 0) {
-          return { error: undefined, parsed: Number(maximunNumbersOfSuccessDesired) };
+      validate(maximumNumberOfSuccessesDesired, minimumNumberOfSuccessesDesired) {
+        if (maximumNumberOfSuccessesDesired.length > 0 || minimumNumberOfSuccessesDesired.length > 0) {
+          return { error: undefined, parsed: Number(maximumNumberOfSuccessesDesired) };
         }
 
-        return { error: "Maximun numbers of success desired (x1) is required", parsed: undefined };
+        return { error: "Maximum number of successes desired (x2) is required", parsed: undefined };
       },
     });
 
     return {
       form,
       numberOfTrials, /* n */
-      minimunNumbersOfSuccessDesired, /* x1 */
-      maximunNumbersOfSuccessDesired, /* x2 */
+      minimumNumberOfSuccessesDesired, /* x1 */
+      maximumNumberOfSuccessesDesired, /* x2 */
       probabilityOfGettingSuccessInOneTrial, /* p */
-      //probabilityOfGettingAFailureInOneTrial, /* q = p - 1 */
+      //probabilityOfGettingAFailureInOneTrial, /* q = 1 - p */
     };
   }, []);
 

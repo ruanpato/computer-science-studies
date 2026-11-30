@@ -52,7 +52,7 @@ Os trabalhos usam os scripts de [tests](tests/); o `work.toml` de cada trabalho 
 navegador desenha, e os seus substitutos respondem a qualquer pergunta, então um trace não diz nada sobre a
 versão do three.js.
 
-### Nativamente
+### Nativo
 
 A cena é um módulo ES, que os navegadores não carregam de um arquivo: sirva o repositório por HTTP. Da
 raiz dele:

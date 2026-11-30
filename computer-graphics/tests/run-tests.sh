@@ -60,6 +60,19 @@ references() {
     done
 }
 
+# Whether each file follows prettier, with the indentation of the .editorconfig of the repository.
+format() {
+    for file in $pages $stylesheets script.js study-material/learning/*.js tests/trace.mjs; do
+        prettier --check "$file" > /dev/null 2>&1
+        case $? in
+            0) echo "$file: follows prettier" ;;
+            1) echo "$file: does not follow prettier; prettier --write formats it" ;;
+            *) echo "$file: prettier cannot parse it" ;;
+        esac
+    done
+}
+
+check format "the pages, stylesheets and scripts follow prettier" format
 check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
 check references "the title of each page, the files it loads and the modules the scene imports" references
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \

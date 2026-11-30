@@ -11,7 +11,7 @@ void set_letters();
 void permutations();
 
 int main() {
-    scanf("%[^\n]", name);
+    scanf("%11233[^\n]", name);
     letters_used();
     set_letters();
     permutations();

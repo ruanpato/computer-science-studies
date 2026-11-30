@@ -53,11 +53,23 @@ visible() {
     "$@" | cat -v
 }
 
+# Runs the AddressSanitizer build, in an empty folder, on the input that a command prints; shows the first
+# lines of its output and the kind of error that AddressSanitizer reports, if any.
+asan_case() { # lines, command that prints the input
+    rm -rf build/run && mkdir build/run
+    sh -c "$2" > build/asan.in
+    (cd build/run && ASAN_OPTIONS=detect_leaks=0 timeout 30 ../subsets-asan < ../asan.in 2> ../asan.log | head -n "$1")
+    sed -n 's/^.*ERROR: AddressSanitizer: \([a-z-]*\).*/AddressSanitizer: \1/p' build/asan.log
+    rm -rf build/run build/asan.in
+}
+
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
 check format "subsets.c follows the .clang-format of the repository" clang-format --dry-run --Werror subsets.c
 check memcheck "the subsets of Ana Banana read only memory that was written, under Memcheck" sh -c '
     rm -rf build/run && mkdir build/run && cd build/run
     valgrind -q --error-exitcode=1 ../subsets < ../../tests/cases/ana-banana.in > /dev/null 2>&1; echo "exit $?"'
+check long-line "a line of 12000 letters stays inside the buffer of the name, under AddressSanitizer" \
+    asan_case 3 "head -c 12000 /dev/zero | tr '\\000' a; echo"
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the letters and the subsets of the line in tests/cases/$name.in" visible run_case "$input"

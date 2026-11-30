@@ -1,5 +1,5 @@
 
-# study-material/learning/learning_1.js runs as a classic script, with THREE as a global
+# study-material/learning/learning-1.js runs as a classic script, with THREE as a global
 Group#1 = new THREE.Group()
 uncaught ReferenceError: scene is not defined
 

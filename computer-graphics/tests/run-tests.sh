@@ -26,7 +26,7 @@ check() { # name, description, command...
     fi
 }
 
-pages="index.html study-material/learning/learning_0.html study-material/learning/learning_1.html"
+pages="index.html study-material/learning/learning-0.html study-material/learning/learning-1.html"
 stylesheets="style.css study-material/learning/style.css"
 
 # What html-validate and csstree-validator say of each file, without line numbers.
@@ -64,9 +64,9 @@ check references "the files the pages load and the modules the scene imports" re
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
     sh -c 'node tests/trace.mjs scene script.js; echo "exit $?"'
 check learning-0 "the first study page: a spinning cube, then the part on groups" \
-    sh -c 'node tests/trace.mjs script study-material/learning/learning_0.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs script study-material/learning/learning-0.js; echo "exit $?"'
 check learning-1 "the second study page: the part on groups" \
-    sh -c 'node tests/trace.mjs script study-material/learning/learning_1.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs script study-material/learning/learning-1.js; echo "exit $?"'
 
 [ "$record" = yes ] && exit 0
 echo

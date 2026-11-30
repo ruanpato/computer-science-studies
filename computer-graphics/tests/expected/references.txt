@@ -5,16 +5,16 @@ index.html
     http://threejs.org/examples/js/libs/stats.min.js: on the web
     https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js: on the web
     ./script.js: present
-study-material/learning/learning_0.html
+study-material/learning/learning-0.html
     http://threejs.org/build/three.min.js: on the web
     http://threejs.org/examples/js/libs/tween.min.js: on the web
     http://threejs.org/examples/js/libs/stats.min.js: on the web
-    ./learning_0.js: present
-study-material/learning/learning_1.html
+    ./learning-0.js: present
+study-material/learning/learning-1.html
     http://threejs.org/build/three.min.js: on the web
     http://threejs.org/examples/js/libs/tween.min.js: on the web
     http://threejs.org/examples/js/libs/stats.min.js: on the web
-    ./learning_1.js: present
+    ./learning-1.js: present
 script.js
     https://threejsfundamentals.org/threejs/resources/threejs/r110/build/three.module.js: on the web
     https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/libs/stats.module.js: on the web

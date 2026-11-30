@@ -1,5 +1,5 @@
 
-# study-material/learning/learning_0.js runs as a classic script, with THREE as a global
+# study-material/learning/learning-0.js runs as a classic script, with THREE as a global
 Scene#1 = new THREE.Scene()
 PerspectiveCamera#1 = new THREE.PerspectiveCamera(75, 1.7777777777777777, 0.1, 1000)
 WebGLRenderer#1 = new THREE.WebGLRenderer()

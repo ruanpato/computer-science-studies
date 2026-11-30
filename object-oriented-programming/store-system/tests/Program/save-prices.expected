@@ -1,0 +1,129 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+|   Enter the name of the file: |
+
+|   Price table saved in build/store-system-prices.txt.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+|   Enter the name of the file: |
+
+|   Could not write no-such-folder/prices.txt (NoSuchFileException). Check that its folder exists and can be written to.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+|   Enter the name of the file: |
+
+|   The quantity must be 0 or more, not -1.|
+|   Nothing was saved.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+|   Enter the name of the file: |
+
+|   The name of the file cannot be blank.|
+|   Nothing was saved.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

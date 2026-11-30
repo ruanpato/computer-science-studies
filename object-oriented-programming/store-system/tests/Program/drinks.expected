@@ -17,6 +17,7 @@
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -91,6 +92,7 @@
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -116,6 +118,7 @@
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -133,6 +136,7 @@
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -158,6 +162,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -185,6 +190,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -209,6 +215,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -230,6 +237,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -255,6 +263,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -338,6 +347,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -356,6 +366,7 @@ What quantity is requested:
 |   4) See the data of every registered product.|
 |   5) See the data of one product.|
 |   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 

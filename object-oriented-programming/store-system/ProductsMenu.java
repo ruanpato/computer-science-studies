@@ -1,3 +1,6 @@
+import java.io.IOException;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Paths;
 import java.util.*;
 
 /**
@@ -20,7 +23,7 @@ class ProductsMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Products menu|\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n|   Products menu|\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -40,6 +43,9 @@ class ProductsMenu {
                     break;
                 case 6:
                     priceProducts();
+                    break;
+                case 7:
+                    savePriceTable();
                     break;
                 case 0:
                     break;
@@ -186,6 +192,40 @@ class ProductsMenu {
             System.out.println("\n|   Data of product " + "|" + catalog.find(name));
         } catch (UnknownProductException e) {
             System.out.println("|   " + e.getMessage() + "|");
+        }
+    }
+
+    /**
+     * Saves the price table for the quantity typed in the file named, relative to the folder the
+     * program runs in. A file that cannot be written is reported, and the menu goes on.
+     */
+    public void savePriceTable() {
+        System.out.print("\n\n|   Enter the quantity: ");
+        int quantity = Input.nextInt(in);
+        System.out.print("|\n|   Enter the name of the file: ");
+        String name = in.nextLine();
+        name = in.nextLine();
+        System.out.print("|\n\n");
+        try {
+            PriceList.save(
+                    Paths.get(Require.name("name of the file", name)),
+                    catalog.products(),
+                    quantity);
+            System.out.print("|   Price table saved in " + name + ".|\n\n\n");
+        } catch (InvalidValueException e) {
+            System.out.print("|   " + e.getMessage() + "|\n|   Nothing was saved.|\n\n\n");
+        } catch (InvalidPathException e) {
+            System.out.print(
+                    "|   "
+                            + name
+                            + " is not a file name this system accepts.|\n|   Nothing was saved.|\n\n\n");
+        } catch (IOException e) {
+            System.out.print(
+                    "|   Could not write "
+                            + name
+                            + " ("
+                            + e.getClass().getSimpleName()
+                            + "). Check that its folder exists and can be written to.|\n\n\n");
         }
     }
 

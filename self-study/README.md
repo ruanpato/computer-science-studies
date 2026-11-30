@@ -16,7 +16,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [voice commands](algorithms-basics/py_implementations/voice_recognition/README.md) | the plan of a voice interface for the troop splitter; it has no code | nothing to run |
 
 [algorithms-basics](algorithms-basics/README.md) is the folder where these programs started: it keeps the
-naming rules of that time and a zsh configuration.
+naming rules of that time.
 
 From the root of the repository:
 

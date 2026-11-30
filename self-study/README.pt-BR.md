@@ -17,7 +17,7 @@ notícias e uma API em Flask sobre o PostgreSQL. Cada pasta abaixo é um trabalh
 | [comandos de voz](algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md) | o plano de uma interface de voz para o divisor de tropas; não tem código | nada a rodar |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
-regras de nomes daquela época e uma configuração do zsh.
+regras de nomes daquela época.
 
 Da raiz do repositório:
 

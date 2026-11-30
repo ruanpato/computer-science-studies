@@ -1,0 +1,21 @@
+2:1    INT      "int"
+2:5    IDENT    "pre"
+2:9    IDENT    "o"
+2:11   ASSIGN   "="
+2:13   NUMBER   "3"
+2:14   SEMI     ";"
+3:1    INT      "int"
+3:5    IDENT    "mask"
+3:10   ASSIGN   "="
+3:12   NUMBER   "12"
+3:17   NUMBER   "10"
+3:19   SEMI     ";"
+4:1    BOOL     "bool"
+4:6    IDENT    "hungry"
+4:13   ASSIGN   "="
+4:16   TRUE     "true"
+4:20   SEMI     ";"
+5:1    EOF      ""
+error  line 2, column 8: unexpected 'ç'
+error  line 3, column 15: unexpected '&'
+error  line 4, column 15: unexpected '$'

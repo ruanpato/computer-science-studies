@@ -1,0 +1,29 @@
+// The armadillo counts its burrows: Fibonacci, the slow way and the fast way.
+int fib(int n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+/* The fast way keeps the last two numbers
+   and walks forward, one burrow at a time. */
+int fib_fast(int n) {
+    int a = 0;
+    int b = 1;
+    while (n > 0) {
+        int t = a + b;
+        a = b;
+        b = t;
+        n = n - 1;
+    }
+    return a;
+}
+
+void main() {
+    bool tired = false;
+    int burrows = fib_fast(10);
+    if (burrows >= 55 && !tired) {
+        print(burrows % 7);
+    } else {
+        print(-1);
+    }
+}

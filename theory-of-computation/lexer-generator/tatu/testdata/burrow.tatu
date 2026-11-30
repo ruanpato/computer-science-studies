@@ -1,0 +1,9 @@
+/* The armadillo digs a burrow of a given depth and counts the rooms. */
+int rooms(int depth, bool cozy) {
+	int count = 0;
+	while (depth > 0) {
+		if (cozy || depth % 2 == 0) { count = count + 1; }
+		depth = depth - 1;
+	}
+	return count;
+}

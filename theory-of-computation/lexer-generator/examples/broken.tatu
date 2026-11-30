@@ -1,0 +1,4 @@
+// Three mistakes the armadillo made while digging.
+int preço = 3;
+int mask = 12 & 10;
+bool hungry = $true;

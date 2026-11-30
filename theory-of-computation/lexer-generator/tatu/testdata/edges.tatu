@@ -1,0 +1,8 @@
+// Where one token ends and the next begins.
+iffy if ifx elsewhere else while1 _while returning
+x<=y x< =y x<y x==y x=!y x!=y a&&b a||b
+12abc 0x1F 007
+/* a comment with * and ** and / inside **/ after
+/***/ ok
+a/b a//b
+a/*b

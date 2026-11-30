@@ -77,6 +77,12 @@ git commit -S -m "commit signed"
 To sign a tag use -s flag:
 
 ```bash
+git tag -s v14.20
+```
+
+To verify the signature of a tag use -v flag:
+
+```bash
 git tag -v v14.20
 ```
 

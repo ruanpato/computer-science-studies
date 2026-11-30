@@ -1,8 +1,5 @@
 # ruff settings of this work.
 # - EXE002: a Windows drive mounted into a container shows every file as executable, so the rule would fire
 #   on files that Git keeps with mode 644.
-# - resources/helpers/database.py has print statements of Python 2, which ruff cannot read.
-extend-exclude = ["resources/helpers/database.py"]
-
 [lint]
 ignore = ["EXE002"]

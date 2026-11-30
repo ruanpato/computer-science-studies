@@ -10,7 +10,7 @@ is a work of its own, with its README, its tests and its commands.
 |---|---|---|---|
 | [exercises](exercises/README.md) | console input, a bank account, arrays, students and courses, getters and setters | several, one per exercise | `java` |
 | [classes-and-objects](classes-and-objects/README.md) | composition: a medicine with a laboratory and an expiry date; does not build | none | `java` |
-| [store-system](store-system/README.md) | a store of drinks, snacks, customers and employees, with a menu for each: an abstract product, the interfaces `Priced` and `Printable` and a price that each kind of product computes its own way | `Program`, `Product` | `java` |
+| [store-system](store-system/README.md) | a store of drinks, snacks, customers and employees, with a menu for each: an abstract product, the interfaces `Priced` and `Printable`, a price that each kind of product computes its own way, and exceptions of its own for invalid values and failed operations | `Program`, `Product` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.md) | `Mammal` and `Fish` extend `Animal`, managed through menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.md) | a weekly publication overrides how the annual fee is computed | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.md) | a user that is a person, a polymorphic payroll, an interface for shapes, two animal hierarchies | several | `java` |
@@ -26,6 +26,9 @@ The full explanation is in
 [Classes, inheritance and polymorphism](notes/classes-inheritance-and-polymorphism.md): classes and
 objects, encapsulation, composition, inheritance and overriding, polymorphism, abstract classes and
 interfaces and static members, each with an example from these works.
+[Exceptions and input validation](notes/exceptions-and-input-validation.md) follows the exceptions of the
+store: throwing and catching, checked and unchecked exceptions, validating before changing, input that is
+not a number and try-with-resources.
 
 The books and manuals are in the
 [object-oriented programming references](../docs/references/object-oriented-programming.md).

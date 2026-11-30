@@ -6,7 +6,9 @@ A small store in Java that sells drinks, returnable drinks and snacks and keeps 
 employees, with a menu for each. Every product extends the abstract class `Product` and implements the
 interfaces `Priced` and `Printable`, so the menus handle all of them through the same calls, and each
 class answers those calls in its own way: one call prices three units of every product, another lists
-everything the store holds.
+everything the store holds. Each class checks the values it is given and throws an exception of the store
+when one breaks a rule or an operation cannot be done; the menus turn each exception into a message and
+go on.
 
 | | |
 |---|---|
@@ -38,6 +40,17 @@ Its type hierarchy:
   concrete class.
 - A class diagram of the hierarchy, in Mermaid.
 
+Its errors:
+
+- Exception classes of its own for the failures of the store, among them a product that does not exist,
+  a stock too small for a sale, and a price or a quantity that is not valid.
+- Constructors and methods that check their arguments and throw the matching exception.
+- Menus that catch the exceptions, print a message that says what happened, and keep the program running.
+- Try-with-resources or `finally` around every resource that is opened.
+- JUnit tests that expect each exception and check that the state did not change after the failed
+  operation.
+- A description of the exception hierarchy and of when each exception is thrown.
+
 ## Contents
 
 | File | What it holds |
@@ -49,12 +62,18 @@ Its type hierarchy:
 | [Drink.java](Drink.java) | a drink: alcohol content and volume, at the unit price |
 | [ReturnableDrink.java](ReturnableDrink.java) | a drink in a returnable bottle, with a deposit on each bottle |
 | [Snack.java](Snack.java) | a snack with a filling, three for the price of two |
-| [ProductsMenu.java](ProductsMenu.java) | the products menu: register a product of any kind, sell, restock, list, show one and price them all |
+| [Catalog.java](Catalog.java) | the products of the store, each under a name of its own: add, find and list |
+| [ProductsMenu.java](ProductsMenu.java) | the products menu: register a product of any kind, sell, restock, list, show one, price them all and save the prices to a file |
+| [PriceList.java](PriceList.java) | writes the price table to a text file, in a try-with-resources block |
 | [Table.java](Table.java) | rows laid out in columns as wide as their widest cell, inside the frame of the menus |
+| [Input.java](Input.java) | reads numbers from the console and asks again when a line is not one |
+| [Require.java](Require.java) | the rules of the values: a name not blank, an amount of money of 0 or more, a quantity of at least a minimum, a measure above 0 |
+| [StoreException.java](StoreException.java) and its three subclasses | checked exceptions: [UnknownProductException](UnknownProductException.java), [DuplicateProductException](DuplicateProductException.java) and [InsufficientStockException](InsufficientStockException.java) |
+| [InvalidValueException.java](InvalidValueException.java) and its three subclasses | unchecked exceptions: [InvalidPriceException](InvalidPriceException.java), [InvalidQuantityException](InvalidQuantityException.java) and [InvalidNameException](InvalidNameException.java) |
 | [Customer.java](Customer.java) | a customer and the customers menu: register, list and change the credit |
 | [Employee.java](Employee.java) | an employee, with an id from a static counter, and the employees menu |
 | [Company.java](Company.java) | the company of the store and methods to show companies |
-| [demo.sh](demo.sh) | a scripted session in five steps |
+| [demo.sh](demo.sh) | a scripted session in seven steps |
 
 The main menu leads to the products, customers and employees menus, and its option 4 lists everything in
 the store. Each menu has an option `1938` that closes the program at once.
@@ -195,9 +214,44 @@ classDiagram
   in one `List<Printable>` and prints it. The menus tell the kinds apart in one place only: when a product
   is registered, the kind typed picks the constructor.
 - **Static members.** `Employee` numbers its objects with a static counter, read through the class name.
+- **Exceptions of the store.** A value that breaks a rule of a class throws an unchecked exception, a
+  subclass of `InvalidValueException`, which extends `IllegalArgumentException`. An operation that cannot
+  be done with valid values throws a checked one, a subclass of `StoreException`, which each caller has to
+  catch or declare. Every check comes before any change, so a failed operation leaves the objects as they
+  were.
+
+  ```mermaid
+  classDiagram
+      Exception <|-- RuntimeException
+      RuntimeException <|-- IllegalArgumentException
+      IllegalArgumentException <|-- InvalidValueException
+      InvalidValueException <|-- InvalidPriceException
+      InvalidValueException <|-- InvalidQuantityException
+      InvalidValueException <|-- InvalidNameException
+      Exception <|-- StoreException
+      StoreException <|-- UnknownProductException
+      StoreException <|-- DuplicateProductException
+      StoreException <|-- InsufficientStockException
+      class StoreException {
+          <<abstract>>
+      }
+  ```
+
+  | Exception | Kind | Thrown by | When |
+  |---|---|---|---|
+  | `InvalidPriceException` | unchecked | the constructors of the products and of `Employee` | a price, a deposit or a salary is negative or not a number |
+  | `InvalidQuantityException` | unchecked | the constructors of the products, `sell`, `restock`, `priceFor` | a negative stock, a volume not above 0, a sale or restock of less than one unit, a price for a negative quantity |
+  | `InvalidNameException` | unchecked | the constructors of every class, the products menu | a blank name, trade name, filling or file name |
+  | `UnknownProductException` | checked | `Catalog.find` | no product has the name typed |
+  | `DuplicateProductException` | checked | `Catalog.add` | another product already has the name |
+  | `InsufficientStockException` | checked | `Product.sell` | the stock holds fewer units than the sale asks for |
+
+  `IOException` from writing the price table and `InputMismatchException` from a word where a number goes
+  come from the Java library; the products menu and `Input` catch them.
 
 The full explanation, with a comparison of interfaces and abstract classes in this store, is in
-[Classes, inheritance and polymorphism](../notes/classes-inheritance-and-polymorphism.md#abstract-classes-and-interfaces).
+[Classes, inheritance and polymorphism](../notes/classes-inheritance-and-polymorphism.md#abstract-classes-and-interfaces);
+the exceptions are in [Exceptions and input validation](../notes/exceptions-and-input-validation.md).
 
 ## Tests
 
@@ -205,13 +259,20 @@ The full explanation, with a comparison of interfaces and abstract classes in th
 ./run object-oriented-programming/store-system test
 ```
 
-- Seven recorded cases, in [tests/Program](tests/Program/), each a session typed into the menus; the
+- Ten recorded cases, in [tests/Program](tests/Program/), each a session typed into the menus; the
   [shared scripts](../README.md#shared-scripts) explain how they run.
   - `drinks`: listing, showing, selling, restocking and registering drinks works for drinks that exist and
     says when one does not.
   - `kinds`: the same quantity costs what the rule of each kind says, and a snack and a returnable drink
     registered through the menu get the data card of their kind.
   - `everything`: one table lists the products, the customers, the employees and the company.
+  - `product-errors`: an unknown name, a sale of 0 and one larger than the stock, a negative restock, a
+    name already taken and six values that break a rule each get a message, and the products stay as
+    they were.
+  - `bad-input`: words typed where the menus ask for numbers are refused one by one, and a blank customer
+    name and a negative salary are not registered.
+  - `save-prices`: the price table is saved to a file, and a missing folder, a negative quantity and a
+    blank file name are reported.
   - `customers`: registering a customer, listing them and changing the credit of one.
   - `employees`: hiring an employee and listing them.
   - `invalid-option`: an option that does not exist shows the menu again.
@@ -227,14 +288,25 @@ The full explanation, with a comparison of interfaces and abstract classes in th
     checks the table of everything.
   - [StoreTest.java](tests/StoreTest.java): the stock check of a drink, consecutive employee ids, the
     credit shown for a customer and a new customer that leaves the others as they were.
+  - [ProductErrorsTest.java](tests/ProductErrorsTest.java) breaks each rule of the products and of the
+    catalog once, expects the exception of that rule and its message, and checks that the stock and the
+    catalog did not change; it also checks which exceptions are checked and which are not.
+  - [InputAndPeopleTest.java](tests/InputAndPeopleTest.java) types words where `Input` reads numbers, and
+    breaks the rules of customers, employees and the company; a refused employee takes no id.
+  - [PriceListTest.java](tests/PriceListTest.java) saves the price table to a temporary folder and reads
+    it back, and checks that a missing folder and a negative quantity create no file.
 - The demo, which stops at the first step whose output is missing the line it is about.
 - A build of the sources with `javac --release 8`, and the format check of the sources.
 
 ## Limitations
 
-- The menus read numbers with `nextInt` and `nextDouble`; an answer that is not a number stops the program
-  with an `InputMismatchException`. Nothing checks for a negative price, stock or quantity.
-- Two products can have the same name; the menus find the first one.
+- The alcohol content is kept as the text typed, as in the sample `11,5`, and is not checked; nor are the
+  CPF, the phone numbers and the hiring date.
+- A number too large for an `int` gets the message for a word that is not a whole number.
+- The end of the input, such as Ctrl-D at a terminal, still stops the program with a
+  `NoSuchElementException`.
+- A file name without a folder is saved in the folder the program runs in, which for `./run` is
+  `object-oriented-programming`; the recorded case and the demo write in `build`, which Git ignores.
 - A sale charges the deposit of a returnable drink, but the store takes no bottle back.
 - Prices are `double` values, so totals carry the rounding of binary fractions; the menus print at most
   two decimals.
@@ -252,7 +324,12 @@ The full explanation, with a comparison of interfaces and abstract classes in th
 - The list of everything in the store, through one call on `Printable`: option 4 of the main menu.
 - A price table of every product for a quantity: option 6 of the products menu, as in the example above.
 - The rule of each kind next to the total of a sale, for example `Total: 4 (3 for the price of 2)`.
-- A scripted demo in five steps: `./run object-oriented-programming/store-system demo`.
+- A scripted demo in seven steps, two of them on errors and on the saved file:
+  `./run object-oriented-programming/store-system demo`.
+- The price table saved to a file: option 7 of the products menu.
+- A note on checked and unchecked exceptions, with the choice made for each exception of the store, in
+  [Exceptions and input validation](../notes/exceptions-and-input-validation.md#checked-and-unchecked-exceptions).
+- Messages that say what to do next, such as `No product is named Corrote. Option 4 lists the products.`
 - A check that the sources build for Java 8, in the test command.
 - A comparison of interfaces and abstract classes with code from the store, in the
   [concept note](../notes/classes-inheritance-and-polymorphism.md#interfaces-or-an-abstract-class).
@@ -265,4 +342,5 @@ The ISBNs and where each entry was checked are in the
 - DEITEL, P. J.; DEITEL, H. M. Java: como programar. 8. ed. Pearson Prentice Hall, 2010.
 - HORSTMANN, C. S.; CORNELL, G. Core Java, volume 1: fundamentos. 8. ed. Pearson Education do Brasil, 2010.
 - WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009.
-- ORACLE. The Java Language Specification, Java SE 25, chapters 8 and 9.
+- ORACLE. The Java Language Specification, Java SE 25, chapters 8, 9 and 11, and section 14.20.
+- ORACLE. Java SE 25 & JDK 25 API Specification: `InputMismatchException` and `Files`.

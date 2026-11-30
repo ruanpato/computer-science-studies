@@ -10,7 +10,7 @@ Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e os
 |---|---|---|---|
 | [exercises](exercises/README.pt-BR.md) | entrada pelo console, uma conta bancária, vetores, alunos e disciplinas, getters e setters | várias, uma por exercício | `java` |
 | [classes-and-objects](classes-and-objects/README.pt-BR.md) | composição: um medicamento com um laboratório e uma data de validade; não compila | nenhuma | `java` |
-| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, salgados, clientes e funcionários, com um menu para cada: um produto abstrato, as interfaces `Priced` e `Printable` e um preço que cada tipo de produto calcula do seu jeito | `Program`, `Product` | `java` |
+| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, salgados, clientes e funcionários, com um menu para cada: um produto abstrato, as interfaces `Priced` e `Printable`, um preço que cada tipo de produto calcula do seu jeito, e exceções próprias para valores inválidos e operações que falham | `Program`, `Product` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.pt-BR.md) | `Mammal` e `Fish` estendem `Animal`, gerenciados por menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.pt-BR.md) | uma publicação semanal sobrescreve o cálculo da anuidade | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.pt-BR.md) | um usuário que é uma pessoa, uma folha de pagamento polimórfica, uma interface para figuras, duas hierarquias de animais | várias | `java` |
@@ -26,6 +26,9 @@ A explicação completa está em
 [Classes, herança e polimorfismo](notes/classes-inheritance-and-polymorphism.pt-BR.md): classes e objetos,
 encapsulamento, composição, herança e sobrescrita, polimorfismo, classes abstratas e interfaces e membros
 estáticos, cada um com um exemplo destes trabalhos.
+[Exceções e validação de entrada](notes/exceptions-and-input-validation.pt-BR.md) acompanha as exceções da
+loja: lançar e capturar, exceções verificadas e não verificadas, validar antes de mudar, entrada que não é
+número e try-with-resources.
 
 Os livros e manuais estão nas
 [referências de programação orientada a objetos](../docs/references/object-oriented-programming.md).

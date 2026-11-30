@@ -48,6 +48,7 @@ run_case() { # input
 }
 
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
+check format "subsets.c follows the .clang-format of the repository" clang-format --dry-run --Werror subsets.c
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the length and the letters of the line in tests/cases/$name.in" run_case "$input"

@@ -39,6 +39,7 @@ run_case() { # input
     echo "exit $status"
 }
 
+check format "iterative_fibonacci.py follows ruff format" ruff format --check iterative_fibonacci.py
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the numbers printed for the count in tests/cases/$name.in" run_case "$input"

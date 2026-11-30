@@ -41,6 +41,7 @@ run_case() { # folder, input
     echo "exit $status"
 }
 
+check format "troops.py follows ruff format" ruff format --check troops.py
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the troops of troops.in shared by the commanders in tests/cases/$name.in" run_case . "$input"

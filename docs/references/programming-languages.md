@@ -30,5 +30,9 @@ Datasets are listed in [`docs/datasets.md`](../datasets.md), with licence and ch
 ## Not verified yet
 
 - WATT, D. A. Conceitos de linguagens de programação. 5. ed. Porto Alegre: Bookman, 2003. No record of a
-  book by D. A. Watt with this title was found. Google Books has a book with this title, publisher and
-  year by R. W. Sebesta, ISBN 978-85-363-0171-6, with no edition given.
+  book by D. A. Watt with this title was found. The book by R. W. Sebesta below has the same title,
+  publisher and year.
+- SEBESTA, R. W. Conceitos de linguagens de programação. Bookman, 2003. ISBN 978-85-363-0171-6. Found on
+  2026-11-30 in [Google Books](https://books.google.com.br/books?vid=ISBN9788536301716) (Bookman, 2003,
+  this ISBN) and [ISBNsearch](https://isbnsearch.org/isbn/9788536301716) (Artmed, 2003, this ISBN); neither
+  record gives the edition.

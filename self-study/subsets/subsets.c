@@ -87,7 +87,7 @@ void letters_used() {
 
 void permutations() {
     FILE *file;
-    char subset[26], filename[30];
+    char subset[27], filename[31];
     strcpy(filename, name);
     strcat(filename, ".txt");
     printf("%s\n", filename);

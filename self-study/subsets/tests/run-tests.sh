@@ -70,6 +70,8 @@ check memcheck "the subsets of Ana Banana read only memory that was written, und
     valgrind -q --error-exitcode=1 ../subsets < ../../tests/cases/ana-banana.in > /dev/null 2>&1; echo "exit $?"'
 check long-line "a line of 12000 letters stays inside the buffer of the name, under AddressSanitizer" \
     asan_case 3 "head -c 12000 /dev/zero | tr '\\000' a; echo"
+check all-letters "the 26 letters and the name of their file fit in their buffers, under AddressSanitizer" \
+    asan_case 4 "echo 'The quick brown fox jumps over the lazy dog'"
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the letters and the subsets of the line in tests/cases/$name.in" visible run_case "$input"

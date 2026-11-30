@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, ".")
 
-from resources.Hello import Hello  # noqa: E402 - the folder of the API is put on the path first
+from resources.hello import Hello  # noqa: E402 - the folder of the API is put on the path first
 
 for method in ("get", "post"):
     try:

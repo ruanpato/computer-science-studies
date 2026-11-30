@@ -1,8 +1,8 @@
-"""Builds the news sites and two news items of noticias/noticias.py and prints their fields."""
+"""Builds the news sites and two news items of news.py and prints their fields."""
 
 import runpy
 
-module = runpy.run_path("noticias/noticias.py")
+module = runpy.run_path("news.py")
 module["provisorio"]()
 for site in module["sites"]:
     print(vars(site))

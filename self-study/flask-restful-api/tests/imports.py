@@ -7,12 +7,12 @@ sys.path.insert(0, ".")
 
 MODULES = [
     "config",
-    "Model",
+    "model",
     "app",
-    "resources.Hello",
-    "resources.helpers.Database",
-    "resources.helpers.HelperPerson",
-    "resources.models.Person",
+    "resources.hello",
+    "resources.helpers.database",
+    "resources.helpers.person_helper",
+    "resources.models.person",
 ]
 
 for name in MODULES:

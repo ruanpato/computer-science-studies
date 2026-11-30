@@ -1,4 +1,4 @@
-from Database import Database # Import database connection
+from database import Database # Import database connection
 from datetime import datetime # Import datetime lib to convert
 db = Database()
 

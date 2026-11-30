@@ -1,0 +1,9 @@
+# The packages of the Python works that cannot download at run time, installed in the python image.
+# Locked in requirements.txt by: uv pip compile --no-header --python-version 3.14 --exclude-newer 2026-11-16 requirements.in -o requirements.txt
+beautifulsoup4
+flask
+flask-restful
+flask-sqlalchemy
+psycopg2-binary
+requests
+sqlalchemy

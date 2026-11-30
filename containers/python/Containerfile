@@ -16,6 +16,8 @@ ENV UV_PYTHON_DOWNLOADS=never \
     PYTHONDONTWRITEBYTECODE=1
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
+COPY packages/requirements.txt /opt/python-packages/requirements.txt
+RUN uv pip install --system --no-cache -r /opt/python-packages/requirements.txt
 ARG USER_UID=1000
 ARG USER_GID=1000
 RUN existing="$(getent passwd "${USER_UID}" | cut -d: -f1)"; \

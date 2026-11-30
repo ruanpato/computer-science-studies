@@ -1,0 +1,38 @@
+Step 2: gradient descent for one neuron
+  L = 1/(2n) sum (a - y)^2                            (squared error)
+  dL/dz = (a - y) a (1 - a) / n,  dL/dw = X^T dL/dz,  dL/db = sum of dL/dz
+  w <- w - eta dL/dw,  b <- b - eta dL/db,  with eta = 0.5
+  Data: 'treats', 60 samples; Whiskers: purrs with treats, hisses at the vacuum cleaner.
+
+Loss per epoch
+  epoch    loss  w_treats  w_vacuum       b  accuracy
+      0  0.1784    0.0236    0.9009  0.0000     35.0%
+      6  0.1448    0.2433    0.6852  0.0759     38.3%
+     12  0.1144    0.4445    0.4691  0.1462     58.3%
+     18  0.0922    0.6117    0.2793  0.2055     76.7%
+     24  0.0776    0.7450    0.1240  0.2549     85.0%
+     30  0.0680    0.8524   -0.0017  0.2975     88.3%
+     36  0.0614    0.9415   -0.1048  0.3358     88.3%
+     42  0.0566    1.0176   -0.1911  0.3711     88.3%
+     48  0.0530    1.0842   -0.2646  0.4040     90.0%
+     54  0.0502    1.1438   -0.3282  0.4349     90.0%
+     60  0.0479    1.1979   -0.3839  0.4642     93.3%
+
+  0.1784 |**
+         |  **
+         |    **
+         |      **
+         |        **
+  0.1131 |          ***
+         |             ***
+         |                ***
+         |                   ******
+         |                         ******
+         |                               ***************
+  0.0479 |                                              **************
+         +------------------------------------------------------------
+          0                                                         60  epoch
+
+  The loss fell from 0.1784 to 0.0479 in 60 epochs.
+  The weight of treats is positive and the weight of the vacuum negative: more treats, more purring.
+exit 0

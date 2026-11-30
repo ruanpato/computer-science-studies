@@ -1,0 +1,3 @@
+stderr: error: give two weights, one for treats and one for vacuum: --weights 2.5,-1.25
+stderr: Try: python -m neuralnet neuron --help
+exit 2

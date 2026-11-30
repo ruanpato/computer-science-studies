@@ -1,0 +1,45 @@
+Step 6: training the 4-3-2 network
+  Data: 'mood', 200 samples; Whiskers: rested and in a quiet house, or tired but well fed, then purrs.
+  Network(4-3-2, hidden=sigmoid, output=sigmoid, loss=bce), eta = 0.5, momentum = 0, batches of 20.
+
+Loss over the whole set, and accuracy
+  epoch    loss  accuracy
+      0  1.4500     48.0%
+     40  0.7560     81.0%
+     80  0.3318     96.5%
+    120  0.2253     97.0%
+    160  0.1894     97.5%
+    200  0.1716     97.5%
+    240  0.1609     97.0%
+    280  0.1539     97.0%
+    320  0.1489     97.0%
+    360  0.1453     97.5%
+    400  0.1425     98.0%
+
+  1.4500 |*
+         |
+         |
+         |
+         | *
+  0.7962 |  ****
+         |      *
+         |       **
+         |         *
+         |          ***
+         |             *********
+  0.1425 |                      **************************************
+         +------------------------------------------------------------
+          0                                                        400  epoch
+
+What the trained network says
+  truth \ guess  hisses  purrs
+  hisses            100      3
+  purrs               1     96
+
+  nap 1.5 h, treats 5, brushed 68 min ago, vacuum 65 dB -> purrs: P(purrs) = 0.9702
+  nap 6 h, treats 2, brushed 5 min ago, vacuum 71 dB -> hisses: P(purrs) = 0.0699
+  nap 7.2 h, treats 5, brushed 7 min ago, vacuum 53 dB -> purrs: P(purrs) = 0.9524
+  nap 0.3 h, treats 0, brushed 96 min ago, vacuum 51 dB -> hisses: P(purrs) = 0.0044
+
+  The loss fell from 1.4500 to 0.1425.
+exit 0

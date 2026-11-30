@@ -1,0 +1,36 @@
+Learning rate and momentum
+  The 4-3-2 network on 'mood', full batch, from the same initial weights each time.
+  v <- mu v - eta g,  theta <- theta + v;  mu = 0 is plain gradient descent.
+
+300 epochs
+  eta   mu  loss at 50  final loss  first epoch < 0.5  accuracy
+  0.5    0      1.0226      0.8202                  -     79.0%
+  0.5  0.5      0.8850      0.4721                278     90.0%
+  0.5  0.9      0.7358      0.2655                 72     96.0%
+    2    0      0.8626      0.3219                138     94.5%
+    2  0.5      0.7466      0.3671                 75     93.0%
+    2  0.9      0.2830      0.2398                 28     96.5%
+   30    0      2.7178      1.6325                  -     81.5%
+   30  0.5      1.0680      3.3279                  -     51.5%
+   30  0.9      4.1729      6.9417                  -     79.5%
+
+The loss with eta = 2 and each momentum
+  1.4500 |+
+         | *
+         | o
+         | +*
+         |  +*
+  0.8449 |  o+oooo*****
+         |        oo   ******
+         |    +     oo       ***
+         |     +      ooo       *****
+         |      +        ooooooooo   *********
+         |       ++               oooooooooooooooooooooooooooooooooooo
+  0.2398 |         +++++++++++++++++++++++++++++++++++++++++++++++++++
+         +------------------------------------------------------------
+          0                                                        300  epoch
+          * eta 2, mu 0   o eta 2, mu 0.5   + eta 2, mu 0.9
+
+  A larger step or more momentum reaches the target in fewer epochs, up to a point: steps
+  that are too large overshoot the valleys of the loss, which then stays high or rises.
+exit 0

@@ -1,5 +1,7 @@
-# Neural networks from scratch in Python and NumPy; the test command checks the format and the lint
-# and runs the unit tests, the gradient checks and the comparison with scikit-learn.
+# Neural networks from scratch in Python and NumPy; tests/run-tests.sh runs the unit tests, the
+# gradient checks, the comparison with scikit-learn and the end-to-end runs of the command line.
 toolchain = "python"
-test = "ruff format --check . && ruff check . && python -m unittest discover -s tests"
+test = "sh tests/run-tests.sh"
+run = "python -m neuralnet"
+demo = "sh demo.sh"
 clean = "rm -rf build"

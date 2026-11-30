@@ -1,0 +1,48 @@
+Step 4: backpropagation
+  With a sigmoid output and the binary cross-entropy, dL/dz of the output is a - y. Going back:
+  delta[l] = (delta[l+1] W[l+1]^T) * f'(z[l])      dL/dW[l] = a[l-1]^T delta[l]
+  dL/db[l] = delta[l]                              f'(z) = sigmoid(z) (1 - sigmoid(z))
+
+One sample: sample 0, nap 1.5 h, treats 5, brushed 68 min ago, vacuum 65 dB -> purrs
+  loss = 1.3061
+  y (1x2)
+    [ 0.0000  1.0000 ]
+  a[2] (1x2)
+    [ 0.3725  0.4317 ]
+  delta[2] = a[2] - y (1x2)
+    [  0.3725  -0.5683 ]
+  dL/dW[2] = a[1]^T delta[2] (3x2)
+    [  0.2315  -0.3533 ]
+    [  0.1381  -0.2107 ]
+    [  0.2005  -0.3059 ]
+  dL/db[2] = delta[2] (1x2)
+    [  0.3725  -0.5683 ]
+  f'(z[1]) (1x3)
+    [ 0.2352  0.2333  0.2485 ]
+  delta[1] = (delta[2] W[2]^T) * f'(z[1]) (1x3)
+    [  0.0567   0.0391  -0.0726 ]
+  dL/dW[1] = a[0]^T delta[1] (4x3)
+    [ -0.0677  -0.0466   0.0866 ]
+    [  0.0801   0.0552  -0.1024 ]
+    [  0.0186   0.0128  -0.0238 ]
+    [  0.0111   0.0076  -0.0142 ]
+
+A batch: the first 8 samples, as the rows of X
+  Delta[2] = (A[2] - Y) / n, and the same formulas with matrices; dL/db sums the rows.
+  loss = 1.4753 (the mean over the batch)
+  dL/dW[2] (3x2)
+    [  0.0257  -0.1064 ]
+    [ -0.0764  -0.0245 ]
+    [ -0.0920   0.0004 ]
+  dL/db[2] (1x2)
+    [ -0.1262  -0.0627 ]
+  dL/dW[1] (4x3)
+    [  0.0150   0.0095  -0.0356 ]
+    [  0.0427   0.0298  -0.0687 ]
+    [  0.0035   0.0069  -0.0313 ]
+    [ -0.0074  -0.0071   0.0225 ]
+  dL/db[1] (1x3)
+    [ 0.0143  0.0083  0.0056 ]
+
+  Is the batch gradient the mean of the 8 one-sample gradients, within 1e-12? yes
+exit 0

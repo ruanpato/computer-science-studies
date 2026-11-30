@@ -1,0 +1,8 @@
+stderr: usage: python -m neuralnet train [-h] [--no-color] [--seed SEED] [--plot FILE]
+stderr:                                  [--epochs EPOCHS]
+stderr:                                  [--learning-rate LEARNING_RATE]
+stderr:                                  [--momentum MOMENTUM]
+stderr:                                  [--batch-size BATCH_SIZE] [--shuffle]
+stderr:                                  [--save FILE]
+stderr: python -m neuralnet train: error: argument --epochs: 'lots' is not a number
+exit 2

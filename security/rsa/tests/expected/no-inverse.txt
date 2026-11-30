@@ -1,0 +1,2 @@
+error: e = 2 has no inverse modulo phi(n) = 3120, so there is no private key
+exit 1

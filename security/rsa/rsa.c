@@ -15,6 +15,11 @@ int main(void) {
     }
     phi = calculate_phi(n);
     int inverted_mod = multiplicative_inverse(e, phi);
+    if (d != 1) {
+        fprintf(stderr, "error: e = %d has no inverse modulo phi(n) = %d, so there is no private key\n", e,
+                phi);
+        return 1;
+    }
     printf("%lld\n", fast_exp(c, inverted_mod, n));
 
     return 0;

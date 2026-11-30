@@ -15,7 +15,7 @@ try {
 }
 const [nText, eText, cText] = input.split("\n")[0].trim().split(/\s+/);
 
-let x, y;
+let x, y, gcd;
 
 /**
  * calculatePhi.
@@ -78,6 +78,7 @@ const extendedGCD = (a, b) => {
   if (!b) {
     x = 1;
     y = 0;
+    gcd = a;
     return;
   }
   extendedGCD(b, a % b);
@@ -119,5 +120,11 @@ const multiplicativeInverse = (a, m) => {
   }
   const phi = parseInt(calculatePhi(n), 10);
   const d = multiplicativeInverse(e, phi);
+  if (gcd !== 1) {
+    console.error(
+      `error: e = ${e} has no inverse modulo phi(n) = ${phi}, so there is no private key`,
+    );
+    process.exit(1);
+  }
   console.log(fastExp(c, d, n));
 })();

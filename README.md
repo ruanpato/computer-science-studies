@@ -26,6 +26,7 @@ the help of AI.
 | [Computer graphics](computer-graphics/) | A three.js scene and study files. The scene needs 3D models that are not included, so it does not run as is. | JavaScript |
 | [Probability and statistics](probability-and-statistics/) | A binomial distribution calculator: a command-line tool in C, and unfinished Fortran and web versions. | C, Fortran, TypeScript |
 | [Programming languages](programming-languages/) | Functional programming exercises. | Haskell |
+| [Theory of computation](theory-of-computation/) | A finite automata toolkit: DFAs, NFAs and ε-NFAs, the subset construction, minimisation, closure operations and Thompson's construction from regular expressions, with a command-line tool. | Go |
 | [Self-study](self-study/) | Small implementations and a first REST API, written while learning. | Python, C |
 
 ## Timeline

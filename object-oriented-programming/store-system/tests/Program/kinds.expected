@@ -1,0 +1,301 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+
+|   Price of 3 of each product|
+|   Kind              Name                                         Rule                       Total|
+|   Drink             Whisky                                       unit price                 901.5|
+|   Drink             Mixtus Artis Cabernet Sauvignon Merlot 2017  unit price                 65.97|
+|   Drink             Corote                                       unit price                   4.5|
+|   Returnable drink  Litrão Estupidamente Gelado                  plus 1.5 deposit a bottle   31.2|
+|   Snack             Pastel de Vento                              3 for the price of 2           4|
+|   Snack             Coxinha de Ontem                             3 for the price of 2           7|
+|   Snack             Ovo Colorido                                 3 for the price of 2         2.5|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 30|
+What quantity is requested: 
+
+|   Total: 4 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 48|
+What quantity is requested: 
+
+|   Total: 20.8 (plus 1.5 deposit a bottle)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Filling: |
+|   Quantity in stock: |
+|   Price: $|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Quantity in stock: |
+|   Price: $|
+|   Bottle deposit: $|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   There is no kind 7.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the product whose data you want to see: |
+
+|   Data of product |
+|   Kind: Returnable drink|
+|   Name: Tubaína da Vovó|
+|   Alcohol content: 0%|
+|   Quantity: 600.0ml|
+|   Bottle deposit: 0.5|
+|   Price: 3.25|
+|   Quantity in stock: 20|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Data of product 1|
+|   Kind: Drink|
+|   Name: Whisky|
+|   Alcohol content: 48.8%|
+|   Quantity: 900.0ml|
+|   Price: 300.5|
+|   Quantity in stock: 15|
+
+
+|   Data of product 2|
+|   Kind: Drink|
+|   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Alcohol content: 11,5%|
+|   Quantity: 750.0ml|
+|   Price: 21.99|
+|   Quantity in stock: 41|
+
+
+|   Data of product 3|
+|   Kind: Drink|
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 150|
+
+
+|   Data of product 4|
+|   Kind: Returnable drink|
+|   Name: Litrão Estupidamente Gelado|
+|   Alcohol content: 4.7%|
+|   Quantity: 1000.0ml|
+|   Bottle deposit: 1.5|
+|   Price: 8.9|
+|   Quantity in stock: 46|
+
+
+|   Data of product 5|
+|   Kind: Snack|
+|   Name: Pastel de Vento|
+|   Filling: air|
+|   Price: 2.0|
+|   Quantity in stock: 27|
+
+
+|   Data of product 6|
+|   Kind: Snack|
+|   Name: Coxinha de Ontem|
+|   Filling: yesterday's chicken|
+|   Price: 3.5|
+|   Quantity in stock: 12|
+
+
+|   Data of product 7|
+|   Kind: Snack|
+|   Name: Ovo Colorido|
+|   Filling: a mystery|
+|   Price: 1.25|
+|   Quantity in stock: 24|
+
+
+|   Data of product 8|
+|   Kind: Snack|
+|   Name: Empada de Nada|
+|   Filling: nothing at all|
+|   Price: 4.5|
+|   Quantity in stock: 10|
+
+
+|   Data of product 9|
+|   Kind: Returnable drink|
+|   Name: Tubaína da Vovó|
+|   Alcohol content: 0%|
+|   Quantity: 600.0ml|
+|   Bottle deposit: 0.5|
+|   Price: 3.25|
+|   Quantity in stock: 20|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

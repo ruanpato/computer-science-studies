@@ -10,6 +10,11 @@ class Drink extends Product {
     }
 
     @Override
+    public String kind() {
+        return "Drink";
+    }
+
+    @Override
     protected String details() {
         return "|   Alcohol content: " + alcoholContent + "%|\n|   Quantity: " + volume + "ml|\n";
     }

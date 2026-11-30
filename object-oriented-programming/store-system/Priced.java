@@ -1,3 +1,5 @@
+import java.text.DecimalFormat;
+
 /**
  * Something with a price: what one unit costs, and what a number of units cost together.
  *
@@ -17,5 +19,10 @@ interface Priced {
     /** The rule {@link #priceFor} follows, in a few words. */
     default String pricingRule() {
         return "unit price";
+    }
+
+    /** An amount as the store prints it: up to two decimals, without trailing zeros. */
+    static String money(double amount) {
+        return new DecimalFormat("0.##").format(amount);
     }
 }

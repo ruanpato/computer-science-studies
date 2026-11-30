@@ -1,7 +1,7 @@
 
 
 |   Main menu|
-|   1) Drinks menu.|
+|   1) Products menu.|
 |   2) Customers menu.|
 |   3) Employees menu.|
 |   0) Exit|
@@ -9,12 +9,13 @@
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 

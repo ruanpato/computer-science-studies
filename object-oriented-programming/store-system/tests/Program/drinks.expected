@@ -1,7 +1,7 @@
 
 
 |   Main menu|
-|   1) Drinks menu.|
+|   1) Products menu.|
 |   2) Customers menu.|
 |   3) Employees menu.|
 |   0) Exit|
@@ -9,18 +9,20 @@
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-|   Data of drink 1|
+|   Data of product 1|
+|   Kind: Drink|
 |   Name: Whisky|
 |   Alcohol content: 48.8%|
 |   Quantity: 900.0ml|
@@ -28,7 +30,8 @@
 |   Quantity in stock: 15|
 
 
-|   Data of drink 2|
+|   Data of product 2|
+|   Kind: Drink|
 |   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
 |   Alcohol content: 11,5%|
 |   Quantity: 750.0ml|
@@ -36,7 +39,67 @@
 |   Quantity in stock: 41|
 
 
-|   Data of drink 3|
+|   Data of product 3|
+|   Kind: Drink|
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 150|
+
+
+|   Data of product 4|
+|   Kind: Returnable drink|
+|   Name: Litrão Estupidamente Gelado|
+|   Alcohol content: 4.7%|
+|   Quantity: 1000.0ml|
+|   Bottle deposit: 1.5|
+|   Price: 8.9|
+|   Quantity in stock: 48|
+
+
+|   Data of product 5|
+|   Kind: Snack|
+|   Name: Pastel de Vento|
+|   Filling: air|
+|   Price: 2.0|
+|   Quantity in stock: 30|
+
+
+|   Data of product 6|
+|   Kind: Snack|
+|   Name: Coxinha de Ontem|
+|   Filling: yesterday's chicken|
+|   Price: 3.5|
+|   Quantity in stock: 12|
+
+
+|   Data of product 7|
+|   Kind: Snack|
+|   Name: Ovo Colorido|
+|   Filling: a mystery|
+|   Price: 1.25|
+|   Quantity in stock: 24|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the product whose data you want to see: |
+
+|   Data of product |
+|   Kind: Drink|
 |   Name: Corote|
 |   Alcohol content: 100%|
 |   Quantity: 500.0ml|
@@ -45,85 +108,65 @@
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
 
-|   Enter the name of the drink whose data you want to see: |
-
-|   Data of drink |
-|   Name: Corote|
-|   Alcohol content: 100%|
-|   Quantity: 500.0ml|
-|   Price: 1.5|
-|   Quantity in stock: 150|
+|   Enter the name of the product whose data you want to see: |
+|   Product not found.|
 
 
-
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-
-|   Enter the name of the drink whose data you want to see: |
-|   Drink not found.|
-
-
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
-|   0) Back to the main menu.|
-|   1938) Close Program|
+|   Enter the name of the product: |
 
 
 
-|   Enter the name of the drink: |
-
-
-
-|   Drink found, quantity in stock: 150|
+|   Product found, quantity in stock: 150|
 What quantity is requested: 
 
-|   Total: 15|
+|   Total: 15 (unit price)|
 |   Sale made.|
 
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-|   Enter the name of the drink: |
+|   Enter the name of the product: |
 
 
 
-|   Drink found, quantity in stock: 15|
+|   Product found, quantity in stock: 15|
 What quantity is requested: 
 
 |   Less in stock than requested.|
@@ -134,22 +177,23 @@ What quantity is requested:
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-|   Enter the name of the drink: |
+|   Enter the name of the product: |
 
 
 
-|   Drink found, quantity in stock: 140|
+|   Product found, quantity in stock: 140|
 What quantity is requested: 
 
 |   Stock updated|
@@ -157,39 +201,43 @@ What quantity is requested:
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-|   Enter the name of the drink: |
+|   Enter the name of the product: |
 
 
 
-|   Drink not found.|
+|   Product not found.|
 
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
 
-|   Enter the data of the drink:|
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
 |   Name: |
 |   Alcohol content: |
 |   Quantity (In ml): |
@@ -199,18 +247,20 @@ What quantity is requested:
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
 
 
-|   Data of drink 1|
+|   Data of product 1|
+|   Kind: Drink|
 |   Name: Whisky|
 |   Alcohol content: 48.8%|
 |   Quantity: 900.0ml|
@@ -218,7 +268,8 @@ What quantity is requested:
 |   Quantity in stock: 15|
 
 
-|   Data of drink 2|
+|   Data of product 2|
+|   Kind: Drink|
 |   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
 |   Alcohol content: 11,5%|
 |   Quantity: 750.0ml|
@@ -226,7 +277,8 @@ What quantity is requested:
 |   Quantity in stock: 41|
 
 
-|   Data of drink 3|
+|   Data of product 3|
+|   Kind: Drink|
 |   Name: Corote|
 |   Alcohol content: 100%|
 |   Quantity: 500.0ml|
@@ -234,7 +286,42 @@ What quantity is requested:
 |   Quantity in stock: 145|
 
 
-|   Data of drink 4|
+|   Data of product 4|
+|   Kind: Returnable drink|
+|   Name: Litrão Estupidamente Gelado|
+|   Alcohol content: 4.7%|
+|   Quantity: 1000.0ml|
+|   Bottle deposit: 1.5|
+|   Price: 8.9|
+|   Quantity in stock: 48|
+
+
+|   Data of product 5|
+|   Kind: Snack|
+|   Name: Pastel de Vento|
+|   Filling: air|
+|   Price: 2.0|
+|   Quantity in stock: 30|
+
+
+|   Data of product 6|
+|   Kind: Snack|
+|   Name: Coxinha de Ontem|
+|   Filling: yesterday's chicken|
+|   Price: 3.5|
+|   Quantity in stock: 12|
+
+
+|   Data of product 7|
+|   Kind: Snack|
+|   Name: Ovo Colorido|
+|   Filling: a mystery|
+|   Price: 1.25|
+|   Quantity in stock: 24|
+
+
+|   Data of product 8|
+|   Kind: Drink|
 |   Name: Cachaça|
 |   Alcohol content: 40%|
 |   Quantity: 1000.0ml|
@@ -243,12 +330,13 @@ What quantity is requested:
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -260,12 +348,13 @@ What quantity is requested:
 
 
 
-|   Drinks menu|
-|   1) Register a new drink.|
-|   2) Sell a drink.|
-|   3) Restock a drink.|
-|   4) See the data of every registered drink.|
-|   5) See the data of one drink.|
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -273,7 +362,7 @@ What quantity is requested:
 
 
 |   Main menu|
-|   1) Drinks menu.|
+|   1) Products menu.|
 |   2) Customers menu.|
 |   3) Employees menu.|
 |   0) Exit|

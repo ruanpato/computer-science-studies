@@ -12,6 +12,10 @@ class Program {
         products.add(
                 new Drink("Mixtus Artis Cabernet Sauvignon Merlot 2017", "11,5", 750, 41, 21.99));
         products.add(new Drink("Corote", "100", 500, 150, 1.5));
+        products.add(new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5));
+        products.add(new Snack("Pastel de Vento", "air", 30, 2.0));
+        products.add(new Snack("Coxinha de Ontem", "yesterday's chicken", 12, 3.5));
+        products.add(new Snack("Ovo Colorido", "a mystery", 24, 1.25));
         Customer auxCust = new Customer("Coltrane", "000.000.000-00", true, "+1-001-709-1967");
         customers.add(auxCust);
         customers.add(new Customer("Charlie Sheen", "123-456-789-10", false, "+1-911-910-9798"));
@@ -48,7 +52,7 @@ class Program {
 
         do {
             System.out.print(
-                    "\n\n|   Main menu|\n|   1) Drinks menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   0) Exit|\n\n\n");
+                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   0) Exit|\n\n\n");
             choice = in.nextInt();
             switch (choice) {
                 case 1:

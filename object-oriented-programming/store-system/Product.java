@@ -44,12 +44,17 @@ abstract class Product implements Priced {
         stock += amount;
     }
 
+    /** The kind of product, as the menus name it. */
+    public abstract String kind();
+
     /** The lines of the data card that belong to this kind of product, each ending in a newline. */
     protected abstract String details();
 
     @Override
     public final String toString() {
-        return "\n|   Name: "
+        return "\n|   Kind: "
+                + kind()
+                + "|\n|   Name: "
                 + name
                 + "|\n"
                 + details()

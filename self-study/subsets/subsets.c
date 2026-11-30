@@ -21,8 +21,8 @@ int main() {
 
 void letters_used() {
     int i;
-    printf("%d\n", strlen(name));
-    for (i = 0; i < strlen(name); i++) {
+    printf("%zu\n", strlen(name));
+    for (i = 0; (size_t)i < strlen(name); i++) {
         // letters with accents are not counted
         if (name[i] == 'A' || name[i] == 'a') {
             alphabet[0] = 1;

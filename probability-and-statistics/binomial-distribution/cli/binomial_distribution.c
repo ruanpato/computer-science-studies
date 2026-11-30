@@ -45,16 +45,16 @@ int main() {
     int condition;
     printf("%s%sPlease enter the values:\n%s{n} Number of trials (e.g. 10) -> " ANSI_EFFECT_RESET,
            ANSI_EFFECT_BOLD, ANSI_FOREGROUND_GREEN, ANSI_FOREGROUND_BLUE);
-    if (scanf("%Lf", &n) != 1 || isnan(n) || n > 20 || n < 1) {
-        printf(ANSI_FOREGROUND_RED "The {n} Number of trials must be at least 1 and at most 20, because a "
+    if (scanf("%Lf", &n) != 1 || isnan(n) || n > 20 || n < 1 || n != floorl(n)) {
+        printf(ANSI_FOREGROUND_RED "The {n} Number of trials must be a whole number from 1 to 20, because a "
                                    "larger value exceeds the limit of long long int" ANSI_EFFECT_RESET "\n");
         exit(EXIT_FAILURE);
     }
     printf("%s%s{x} Number of successes desired (e.g. 5) -> " ANSI_EFFECT_RESET, ANSI_EFFECT_BOLD,
            ANSI_FOREGROUND_BLUE);
-    if (scanf("%Lf", &x) != 1 || isnan(x) || x > n || x < 0) {
+    if (scanf("%Lf", &x) != 1 || isnan(x) || x > n || x < 0 || x != floorl(x)) {
         printf(ANSI_FOREGROUND_RED
-               "The {x} Number of successes desired must be at least zero and at most {n}" ANSI_EFFECT_RESET
+               "The {x} Number of successes desired must be a whole number from zero to {n}" ANSI_EFFECT_RESET
                "\n");
         exit(EXIT_FAILURE);
     }

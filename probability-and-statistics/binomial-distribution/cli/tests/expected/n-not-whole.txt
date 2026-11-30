@@ -1,13 +1,3 @@
 [1m[32mPlease enter the values:
-[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of successes desired (e.g. 5) -> [0m[1m[34m{p} Probability of getting success in one trial (e.g. 0.5) -> [0m[1m[34m{q} Probability of getting a failure in one trial -> 0.500000
-[0m
-[1m[34mChoose a condition [0 for = | 1 for <= | 2 for >= | -1 for 'all'] (e.g. 0) 
--> [0m
-[1m[32mP(x=2.000000) = 0.220971 = 22.10%
-
--------------------------
-- n: 5.500000
-- x: 2.000000
-- p: 0.500000
-- q: 0.500000
-[0mexit 0
+[34m{n} Number of trials (e.g. 10) -> [0m[31mThe {n} Number of trials must be a whole number from 1 to 20, because a larger value exceeds the limit of long long int[0m
+exit 1

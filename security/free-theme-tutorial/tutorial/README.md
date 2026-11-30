@@ -30,9 +30,9 @@ gpg --list-secret-keys --keyid-format LONG
 Ex:
 
 ```bash
-sec   ed25519/0123456789ABCDEF 2021-05-22 [expires: 2021-08-10]
-uid                          Hubot
-ssb   4096R/FEDCBA9876543210 2021-05-22
+sec   ed25519/0123456789ABCDEF 2021-05-22 [SC] [expires: 2021-08-10]
+      FEDCBA9876543210FEDCBA980123456789ABCDEF
+uid                 [ultimate] Hubot
 ```
 
 - GPG key ID: "0123456789ABCDEF".

@@ -28,6 +28,7 @@ cat > "$fixtures/lines/work.toml" <<'EOF'
 # \r, a byte order mark as \357\273\277 and a non-ASCII character as its UTF-8 bytes.
 toolchain = "c-cpp"
 run = "LC_ALL=C sed -n 's/^/line: /; l'"
+test = "echo ok | LC_ALL=C sed -n 's/^/line: /; l'"
 EOF
 cat > "$fixtures/with-mqtt/reach.py" <<'EOF'
 import socket
@@ -232,7 +233,7 @@ scenarios() { # runner name, runner command...
         "$@" "$fixtures/unknown-service" test
     check "$name: --stop-services stops them" 0 "" "$@" --stop-services
     if [ "$quick" = no ]; then
-        check "$name: --all test runs every work, reports the failures and exits with an error" nonzero "works, 2 failed." \
+        check "$name: --all test runs every work, reports the failures and exits with an error" nonzero "works, 3 failed." \
             "$@" --all test
         grep -E "^($fixtures|containers)" "$out" | sed 's/^/        | /'
     fi

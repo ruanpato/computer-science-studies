@@ -1,0 +1,19 @@
+# Ada Ledger and Bo Abacus compare their account books line by line.
+# Ada's book starts at 0x2000 and Bo's at 0x2040: exactly 64 bytes apart, so in a 64-byte
+# direct-mapped cache every line of one book lands on the line of the other.
+R 0x2000   # Ada, line 1
+R 0x2040   # Bo, line 1
+R 0x2004   # Ada, line 2
+R 0x2044   # Bo, line 2
+R 0x2008   # Ada, line 3
+R 0x2048   # Bo, line 3
+R 0x200c   # Ada, line 4
+R 0x204c   # Bo, line 4
+R 0x2010   # Ada, line 5
+R 0x2050   # Bo, line 5
+R 0x2014   # Ada, line 6
+R 0x2054   # Bo, line 6
+R 0x2018   # Ada, line 7
+R 0x2058   # Bo, line 7
+R 0x201c   # Ada, line 8: the totals agree
+R 0x205c   # Bo, line 8: they shake hands

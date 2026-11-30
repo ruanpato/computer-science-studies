@@ -1,0 +1,4 @@
+# The RISC-V programs whose memory accesses the cache simulator replays; record.sh runs them in RARS.
+toolchain = "riscv"
+test = "sh record.sh --check"
+clean = "rm -rf build"

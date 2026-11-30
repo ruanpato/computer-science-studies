@@ -1,0 +1,19 @@
+# The night shift of the Sleepy Walrus diner raids the snack drawer.
+# Each shelf of the drawer is one 16-byte block. The same shelves come back again and
+# again (temporal locality), and the snacks of a shelf sit side by side (spatial locality).
+R 0x1000 4   # the cookie jar
+R 0x1004 4   # the cookie behind it
+R 0x1010 4   # the crackers
+W 0x1000 4   # one cookie goes back, slightly bitten
+R 0x1020 4   # the emergency chocolate
+R 0x1008 4   # the cookie jar again
+R 0x1014 4   # more crackers
+R 0x1100 4   # the pickled-onion crisps nobody admits to buying
+R 0x1000 4   # the cookie jar, of course
+W 0x1024 4   # a note on the chocolate: "counted, Gus"
+R 0x1200 4   # the wasabi peas at the very back
+R 0x1010 4   # back to the crackers
+R 0x1300 4   # the mystery tin
+R 0x1004 4   # the cookie jar, one last time
+R 0x1104 4   # the crisps, after all
+R 0x1020 4   # the chocolate, which was not counted right

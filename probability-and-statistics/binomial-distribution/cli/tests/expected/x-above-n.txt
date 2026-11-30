@@ -1,2 +1,2 @@
 [1m[32mPlease enter the values:
-[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of successes desired (e.g. 5) -> [0m[31mThe {x} Number of successes desired must be at least zero and at most {n}[0mexit 0
+[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of successes desired (e.g. 5) -> [0m[31mThe {x} Number of successes desired must be at least zero and at most {n}[0mexit 1

@@ -13,6 +13,6 @@ class Person:
     #            }
     # @Returns: 1 if successfully insert, if data is invalid 0
     # @Description: This function verify if data is valid, and if's try insert in database
-    def createPerson(person):
+    def createPerson(self, person):
         pass
         # Code to validate fields.

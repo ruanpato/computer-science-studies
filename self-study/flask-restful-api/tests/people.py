@@ -3,7 +3,7 @@
 It lists the people, adds two made-up people, one of them with an apostrophe in the name, and lists them
 again. Each list shows its keys, its number of people and the fields of the first and the last one, apart
 from the e-mail addresses. At the end, another connection counts the people that the helper left in the
-database.
+database, and the model of a person is given one of them.
 """
 
 import sys
@@ -13,6 +13,7 @@ import psycopg2
 sys.path.insert(0, ".")
 
 from resources.helpers.person_helper import HelperPerson  # noqa: E402 - the folder of the API is put on the path first
+from resources.models.person import Person  # noqa: E402
 
 NEW_PEOPLE = [
     {
@@ -53,3 +54,9 @@ show("getAllPersons", helper.getAllPersons())
 with psycopg2.connect("") as other, other.cursor() as cursor:
     cursor.execute('SELECT count(*) FROM "Person"')
     print(f"people seen from another connection: {cursor.fetchone()[0]}")
+
+# The model of a person, whose createPerson does not validate nor insert anything yet.
+try:
+    print(f"Person().createPerson: {Person().createPerson(dict(NEW_PEOPLE[0]))}")
+except TypeError as error:
+    print(f"Person().createPerson: TypeError: {error}")

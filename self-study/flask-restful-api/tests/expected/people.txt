@@ -18,4 +18,5 @@ getAllPersons: 88 people, keys ['id', 'name', 'title', 'birthday', 'id_Contact']
      {'id': 1, 'name': 'Rafael Cardoso Pinto', 'title': 'Dr.', 'birthday': '04/03/1977', 'id_Contact': 1}
      {'id': 88, 'name': "Joana D'Arc Pinguim", 'title': 'Ms.', 'birthday': '31/01/1990', 'id_Contact': 88}
 people seen from another connection: 88
+Person().createPerson: None
 exit 0

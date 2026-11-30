@@ -41,6 +41,7 @@ run_case() { # input, command...
 }
 
 check format "the Python files follow ruff format" ruff format --check .
+check lint "the Python files pass ruff check with the settings of ruff.toml" ruff check --quiet .
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the headlines of the recorded pages for the choices in tests/cases/$name.in" \

@@ -2,7 +2,7 @@
 sites = []
 
 
-class News(object):
+class News:
     id = 0  # Starts the id of the class News, for the choice of the user
 
     def __init__(self, headline, text, article_address):  # Constructor
@@ -13,7 +13,7 @@ class News(object):
         News.id += 1  # Increments the id
 
 
-class Site(object):  # Class for the news sites
+class Site:  # Class for the news sites
     id = 0  # Starts the id of the class Site.
 
     def __init__(self, name, address, h_class, h_tag, t_class, t_tag):

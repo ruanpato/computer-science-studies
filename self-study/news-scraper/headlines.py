@@ -29,7 +29,7 @@ while True:  # Emulate Do while
         break
 
 print(f"{'_' * 110} \n")
-for i in range(0, n + 1):
+for i in range(n + 1):
     request = requests.get(sites[i])
     soup = BeautifulSoup(request.text, "html.parser")
     info = soup.find_all(p_type[i], class_=p_class[i])

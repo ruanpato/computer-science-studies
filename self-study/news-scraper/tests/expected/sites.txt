@@ -1,5 +1,5 @@
-{'nome': 'BBC Português', 'endereco': 'https://www.bbc.com/portuguese', 'mclasse': 'title-link__title-text', 'mtag': 'span', 'tclasse': ' ', 'id': 0}|
-{'nome': 'G1 Noticias', 'endereco': 'https://www.bbc.com/portuguese', 'mclasse': 'title-link__title-text', 'mtag': 'span', 'tclasse': ' ', 'id': 0}|
-{'manchete': 'm1', 'texto': 't1', 'mendereco': 'e1', 'id': 0}|
-{'manchete': 'm2', 'texto': 't2', 'mendereco': 'e2', 'id': 1}|
+{'name': 'BBC Português', 'address': 'https://www.bbc.com/portuguese', 'h_class': 'title-link__title-text', 'h_tag': 'span', 't_class': ' ', 'id': 0}|
+{'name': 'G1 Noticias', 'address': 'https://www.bbc.com/portuguese', 'h_class': 'title-link__title-text', 'h_tag': 'span', 't_class': ' ', 'id': 0}|
+{'headline': 'm1', 'text': 't1', 'article_address': 'e1', 'id': 0}|
+{'headline': 'm2', 'text': 't2', 'article_address': 'e2', 'id': 1}|
 exit 0

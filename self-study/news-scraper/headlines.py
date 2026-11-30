@@ -1,17 +1,17 @@
-# Manchetes BBC
+# BBC headlines
 import requests
 from bs4 import BeautifulSoup
 
-manchetes = []
+headlines = []
 n = 0
 sites = []
-pType = [] # To parser/scrap the page
-pClass = [] # To parser/scrap the page
+p_type = [] # To parser/scrap the page
+p_class = [] # To parser/scrap the page
 
 while True: # Emulate Do while
   print("Choose\n-> ", end='')
   opt = input()
-  if(opt.lower()=="help"): # Compara com os caracteres em casa baixa
+  if(opt.lower()=="help"): # Compares with the characters in lower case
     print(f'{"_" * 110} \n')
     print(f'\033[32m\n{" Help ":^110}\033[m')
     print(f'{"_" * 110} \n')
@@ -22,31 +22,31 @@ while True: # Emulate Do while
   if(opt.lower()=='br'):
     n = n+1
     sites = ['https://www.bbc.com/portuguese', 'https://g1.globo.com/']
-    pType = ['span', 'a']
-    pClass = ['title-link__title-text', 'feed-post-link']
+    p_type = ['span', 'a']
+    p_class = ['title-link__title-text', 'feed-post-link']
     break;
 
 print(f'{"_" * 110} \n')
 for i in range(0, n+1):
   request = requests.get(sites[i])
   soup = BeautifulSoup(request.text, 'html.parser')
-  info = soup.find_all(pType[i], class_=pClass[i])
+  info = soup.find_all(p_type[i], class_=p_class[i])
 
-  for texto in info:
-    manchetes.append(texto.get_text().split('\n'))
-  nome = sites[i]
-  nome = nome.replace('.com', ' ')
-  nome = nome.replace('https://', '')
-  nome = nome.replace('http://.', '')
-  nome = nome.replace('www.', '')
-  nome = nome.replace('/', '')
-  nome = ("Manchetes: "+nome)
-  print(f'\033[31m\n{nome.upper():^110}\033[m')
+  for text in info:
+    headlines.append(text.get_text().split('\n'))
+  name = sites[i]
+  name = name.replace('.com', ' ')
+  name = name.replace('https://', '')
+  name = name.replace('http://.', '')
+  name = name.replace('www.', '')
+  name = name.replace('/', '')
+  name = ("Headlines: "+name)
+  print(f'\033[31m\n{name.upper():^110}\033[m')
   print(f'{"_" * 110} \n')
 
-  for manchete in manchetes:
-    aux = manchete
+  for headline in headlines:
+    aux = headline
     print("->",aux[0])
 
-  manchetes.clear()
+  headlines.clear()
   print(f'{"_" * 110} \n')

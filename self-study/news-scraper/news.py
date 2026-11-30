@@ -1,29 +1,29 @@
-# Projeto notícias vai utilizar o código manchetes como esboço para permitir ver notícias via terminal
+# The news project will use the headlines code as a sketch to let the news be read in the terminal
 sites=[]
 
-class Noticia(object):
-    id = 0 # Inicia o id da classe Noticia, para a escolha do usuário
-    def __init__(self, manchete, texto, mendereco): # Método construtor
-        self.manchete = manchete
-        self.texto = texto
-        self.mendereco = mendereco # Endereço da matéria
-        self.id = Noticia.id # Atribui o id para o objeto criado
-        Noticia.id += 1 # Incrementa o id
+class News(object):
+    id = 0 # Starts the id of the class News, for the choice of the user
+    def __init__(self, headline, text, article_address): # Constructor
+        self.headline = headline
+        self.text = text
+        self.article_address = article_address # Address of the article
+        self.id = News.id # Gives the id to the object created
+        News.id += 1 # Increments the id
 
-class Site(object): # Classe para os sites de notícia
-    id = 0 # Inicia o id da classe Site.
-    def __init__(self, nome, endereco, mclasse, mtag, tclasse, ttag):
-        self.nome = nome
-        self.endereco = endereco # Endereco do site
-        self.mclasse = mclasse # Classe HTML onde a manchete se encontra
-        self.mtag = mtag # Tag HTML onde se encontra a manchete
-        self.tclasse = tclasse # Classe HTML onde o texto se encontra
-        self.id = Site.id # Atribui um id para o site
+class Site(object): # Class for the news sites
+    id = 0 # Starts the id of the class Site.
+    def __init__(self, name, address, h_class, h_tag, t_class, t_tag):
+        self.name = name
+        self.address = address # Address of the site
+        self.h_class = h_class # HTML class where the headline is
+        self.h_tag = h_tag # HTML tag where the headline is
+        self.t_class = t_class # HTML class where the text is
+        self.id = Site.id # Gives an id to the site
     
 
 ''' 
-Função provisória para criar os objetos dos sites de notícias, pois os sites se distinguem (HTML).
+Provisional function to create the objects of the news sites, because the sites differ (HTML).
 '''
-def provisorio():
+def provisional():
     sites.append(Site('BBC Português', 'https://www.bbc.com/portuguese', 'title-link__title-text', 'span', ' ', ' '))
     sites.append(Site('G1 Noticias', 'https://www.bbc.com/portuguese', 'title-link__title-text', 'span', ' ', ' '))

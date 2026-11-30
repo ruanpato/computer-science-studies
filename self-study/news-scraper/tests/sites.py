@@ -3,8 +3,8 @@
 import runpy
 
 module = runpy.run_path("news.py")
-module["provisorio"]()
+module["provisional"]()
 for site in module["sites"]:
     print(vars(site))
-for item in (module["Noticia"]("m1", "t1", "e1"), module["Noticia"]("m2", "t2", "e2")):
+for item in (module["News"]("m1", "t1", "e1"), module["News"]("m2", "t2", "e2")):
     print(vars(item))

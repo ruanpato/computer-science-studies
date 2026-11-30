@@ -10,7 +10,7 @@ class Person():
     #               email: (string),
     #               date: (string),
     #            }
-    # @Returns: 1 if successfully insert, if data is inválid 0
+    # @Returns: 1 if successfully insert, if data is invalid 0
     # @Description: This function verify if data is valid, and if's try insert in database
     def createPerson(person):
         pass

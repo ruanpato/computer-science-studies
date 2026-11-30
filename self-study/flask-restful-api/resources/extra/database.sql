@@ -150,7 +150,7 @@ REFERENCES "Country" (id) MATCH FULL
 ON DELETE SET NULL ON UPDATE CASCADE;
 -- ddl-end --
 
--- Deleta todas tabelas
+-- Drops every table
 /*
 DROP TABLE "Person_Role";
 DROP TABLE "Role";

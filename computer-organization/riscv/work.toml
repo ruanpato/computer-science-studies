@@ -1,5 +1,7 @@
-# The RISC-V programs run in RARS without its window; tests/run-tests.sh compares what they print.
+# The RISC-V programs run in RARS without its window. build records the memory trace of each example in
+# build/traces/; tests/run-tests.sh compares what the programs print.
 toolchain = "riscv"
+build = "sh traces.sh"
 test = "sh tests/run-tests.sh"
 run = "sh run-program.sh"
 clean = "rm -rf build"

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Runs the RISC-V programs in RARS, without its window, and compares what they print with tests/expected/:
 # that no file uses an instruction outside RV32I; the unit tests of lib/, which also check the calling
-# convention; and each case of tests/cases.txt.
+# convention; each case of tests/cases.txt; and the table of build/counts.txt, which traces.sh takes from
+# the memory traces of the examples. ./run builds the traces before the tests.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the programs print now
@@ -49,6 +50,8 @@ grep -v -e '^#' -e '^$' tests/cases.txt >build/cases.txt
 while read -r case desc; do
     check "$case" "$desc" run_case "$case" </dev/null
 done <build/cases.txt
+
+check counts "instructions, data reads and writes and stack of each example, from its trace" cat build/counts.txt
 
 [ "$record" = yes ] && exit 0
 echo

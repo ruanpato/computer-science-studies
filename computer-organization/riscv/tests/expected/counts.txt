@@ -1,0 +1,9 @@
+program       instructions  data reads  data writes  stack bytes
+factorial              182          55           10           80
+fibonacci             2782         515          441          144
+minimum                191         141            6            0
+multiply               179         210            0            0
+sort                  1078         219           32           16
+swap                   206         122            7            0
+times_table           1221         215           60           16
+triangle               762         122           45           16

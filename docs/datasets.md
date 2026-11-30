@@ -41,6 +41,7 @@ work with `network = true` in its `work.toml`.
 | `fsdd-digit-5` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `fsdd-digit-7` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `fsdd-digit-9` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and

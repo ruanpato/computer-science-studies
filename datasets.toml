@@ -45,3 +45,9 @@ url = "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1
 sha256 = "35ca3cb0f9528ce9b2af566b97dfdc344428005038571ff0dec505726e9dccec"
 licence = "CC BY-SA 4.0"
 source = "https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license"
+
+[datasets.ud-portuguese-bosque]
+url = "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.19/pt_bosque-ud-train.conllu"
+sha256 = "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
+licence = "CC BY-SA 4.0"
+source = "https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt"

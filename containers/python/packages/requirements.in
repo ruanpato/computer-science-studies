@@ -5,6 +5,7 @@ flask
 flask-restful
 flask-sqlalchemy
 matplotlib
+nltk
 numpy
 psycopg2-binary
 requests

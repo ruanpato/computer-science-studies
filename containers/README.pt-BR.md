@@ -8,7 +8,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | Imagem | Para | Containerfile |
 |---|---|---|
 | `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
-| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib e scikit-learn, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
+| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn e NLTK, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória | [riscv/Containerfile](riscv/Containerfile) |
@@ -60,6 +60,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `python` | ruff | 0.17.6 |
 | `python` | requests, beautifulsoup4, Flask, Flask-RESTful, Flask-SQLAlchemy, SQLAlchemy e psycopg2-binary, do PyPI, com os pacotes de que dependem (fixados em [python/packages/requirements.txt](python/packages/requirements.txt)) | 2.34.2, 4.15.0, 3.1.3, 0.3.10, 3.1.1, 2.1.9 e 2.9.13 |
 | `python` | NumPy, SciPy, matplotlib e scikit-learn, do PyPI, fixados no mesmo arquivo | 2.5.5, 1.18.1, 3.11.2 e 1.9.1 |
+| `python` | NLTK, do PyPI, fixado no mesmo arquivo, sem nenhum dado do `nltk_data` | 3.10.4 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |

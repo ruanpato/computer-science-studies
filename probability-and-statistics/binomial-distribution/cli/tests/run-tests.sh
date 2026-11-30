@@ -2,7 +2,7 @@
 # Builds the binomial calculator in C and in Fortran, gives both programs each input of the cases below and
 # compares what they print with tests/expected/: the two versions print the same lines, byte for byte, so
 # one expected file serves both. An input holds n, x, p and the condition, one per line, as the programs ask
-# for them.
+# for them. Then ../tests/compare.py checks both against the shared cases of the three versions.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the C program prints now
@@ -101,6 +101,9 @@ p-not-a-number a p of "nan", which is read as a number that is not one
 n-not-whole an n that is not a whole number
 x-not-whole an x that is not a whole number
 CASES
+
+succeeds shared-cases "the C and Fortran versions give the exact values of ../tests/cases.tsv and of a sweep" \
+    python3 ../tests/compare.py --versions c,fortran
 
 [ "$record" = yes ] && exit 0
 echo

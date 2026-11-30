@@ -16,9 +16,10 @@ class Database:
         except:
             print("Error on try create Database Instance")
 
-    def executeQuery(self, query):
+    def executeQuery(self, query, parameters=None):
         try:
-            fetchQuery = self.connection.execute(db.text(query))
+            # The values of parameters fill the :name placeholders of the query
+            fetchQuery = self.connection.execute(db.text(query), parameters or {})
             self.connection.commit()  # Keeps what the query wrote
             print("Query successfully executed.")
             return fetchQuery

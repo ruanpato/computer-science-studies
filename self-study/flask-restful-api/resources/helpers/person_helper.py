@@ -19,21 +19,22 @@ class HelperPerson:
         endQuery = "VALUES ("
         try:
             # This for mount the INSERT query correcly either if don't had title
+            # Each value goes as a parameter of the query, named after its column
             for _ in person:
                 beginQuery += '"' + str(_) + '", '
-                if type(person[_]) == str:
-                    endQuery += "'" + str(person[_]) + "', "
-                else:
-                    endQuery += str(person[_]) + ", "
+                endQuery += ":" + str(_) + ", "
             beginQuery = (
                 beginQuery[:-2] + ") "
             )  # Remove ", " at the last element and add ") "
             endQuery = (
                 endQuery[:-2] + ");"
             )  # Remove ", " at the last element and add ") "
-            db.executeQuery(beginQuery + endQuery)  # Insert the person in database
+            db.executeQuery(
+                beginQuery + endQuery, person
+            )  # Insert the person in database
             id = db.executeQuery(
-                'SELECT "id" FROM "Person" WHERE "name" = \'' + person["name"] + "';"
+                'SELECT "id" FROM "Person" WHERE "name" = :name;',
+                {"name": person["name"]},
             )  # Get id of person inserted
             auxId = []
             for _ in id:

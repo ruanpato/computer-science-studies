@@ -8,12 +8,14 @@ Query successfully executed.
 Query successfully executed.
 Query successfully executed.
 createPerson(Zeca Marreco): 1
-Error in: executeQuery
-Error in: executeQuery
-createPerson(Joana D'Arc Pinguim): 0
 Query successfully executed.
-getAllPersons: 87 people, keys ['id', 'name', 'title', 'birthday', 'id_Contact']
+Query successfully executed.
+Query successfully executed.
+Query successfully executed.
+createPerson(Joana D'Arc Pinguim): 1
+Query successfully executed.
+getAllPersons: 88 people, keys ['id', 'name', 'title', 'birthday', 'id_Contact']
      {'id': 1, 'name': 'Rafael Cardoso Pinto', 'title': 'Dr.', 'birthday': '04/03/1977', 'id_Contact': 1}
-     {'id': 87, 'name': 'Zeca Marreco', 'title': 'Mr.', 'birthday': '24/12/1985', 'id_Contact': 87}
-people seen from another connection: 87
+     {'id': 88, 'name': "Joana D'Arc Pinguim", 'title': 'Ms.', 'birthday': '31/01/1990', 'id_Contact': 88}
+people seen from another connection: 88
 exit 0

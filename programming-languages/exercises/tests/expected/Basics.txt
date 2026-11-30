@@ -14,11 +14,11 @@
 7
 > vAbs 0
 *** Exception: Basics.hs: Non-exhaustive patterns in function vAbs
-> signal (-3)
+> sign (-3)
 -1
-> signal 0
+> sign 0
 0
-> signal 9
+> sign 9
 1
 > verifyIfListOrFirstListIsEmpty ([] :: [[Int]])
 True
@@ -44,9 +44,9 @@ False
 8.0
 > averageGrades 5.5 6 10
 7.166666666666667
-> calculateKillowatts 1500 200
+> calculateKilowatts 1500 200
 51000.0
-> calculateKillowatts 1212 0
+> calculateKilowatts 1212 0
 0.0
 > triangleAreaIn 3 4 5
 6.0

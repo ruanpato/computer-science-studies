@@ -1,18 +1,18 @@
--- Recursion algorithms samples
+-- Examples of recursive functions
 module Recursion where
 
--- Return the factorial of n - with Pattern Matching
+-- Returns the factorial of n, with pattern matching
 factorial :: Integer -> Integer
 factorial 0 = 1
 factorial n = n * factorial (n - 1)
 
--- Recursion to multiply an value
+-- Multiplication as repeated addition
 mul :: Int -> Int -> Int
 mul firstValue secondValue
     | secondValue == 0  = 0
     | secondValue > 0   = firstValue + mul firstValue (secondValue - 1)
 
--- Get list legth recursively
+-- Gets the length of a list recursively
 lengthList :: Num p => [a] -> p
 lengthList list = if null list
     then 0
@@ -25,12 +25,12 @@ lengthList list = if null list
 -- lengthList 1 + 0
 
 
--- Get list length recursively with pattern matching
+-- Gets the length of a list recursively, with pattern matching
 lengthList' :: Num p => [a] -> p
 lengthList' [] = 0
 lengthList' (x:xs) = 1 + lengthList' xs
 
---- Pattern Matching concat list
+-- Concatenates two lists, with pattern matching
 (++++) :: [a] -> [a] -> [a]
 [] ++++ secondList = secondList
 (head:tail) ++++ secondList = head : (tail ++++ secondList)

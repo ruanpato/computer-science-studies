@@ -26,9 +26,9 @@ Suc (Suc (Suc (Suc Zero)))
 42
 > natMul Zero (integerToNat 3)
 Zero
-> natToInteger (natPot (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
+> natToInteger (natPow (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
 16
-> natPot (integerToNat 5) Zero
+> natPow (integerToNat 5) Zero
 Suc Zero
 > natToInteger (integerToNat 3 ^^^ integerToNat 3)
 27

@@ -1,4 +1,4 @@
--- Pattern Match to convert nat2integer
+-- Natural numbers as an algebraic data type, with pattern matching
 module NAT where
 
 -- data NAT = Zero | Suc Zero | Suc Suc
@@ -61,15 +61,15 @@ firstNatural *** secondNatural = (natMul firstNatural secondNatural)
 --         Zero -> Zero
 --         Suc sucFirst -> (natDiv (natSub firstNatural secondNatural) secondNatural)
 
--- natToInteger (natPot (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero))))) == Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc Zero)))))))))))))))
-natPot :: NAT -> NAT -> NAT
-natPot firstNatural secondNatural =
+-- natToInteger (natPow (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero))))) == 16
+natPow :: NAT -> NAT -> NAT
+natPow firstNatural secondNatural =
     case secondNatural of
         Zero -> Suc Zero
         Suc Zero -> firstNatural
-        Suc sucSecond -> (natMul firstNatural (natPot firstNatural sucSecond))
+        Suc sucSecond -> (natMul firstNatural (natPow firstNatural sucSecond))
 (^^^) :: NAT -> NAT -> NAT
-firstNatural ^^^ secondNatural = (natPot firstNatural secondNatural)
+firstNatural ^^^ secondNatural = (natPow firstNatural secondNatural)
 
 -- natBiggerThan Zero (Suc Zero) == False
 natBiggerThan :: NAT -> NAT -> Bool
@@ -81,7 +81,7 @@ natBiggerThan firstNatural secondNatural =
 (>>>) :: NAT -> NAT -> Bool
 firstNatural >>> secondNatural = (natBiggerThan firstNatural secondNatural)
 
--- natLessThan Zero (Suc Zero == True
+-- natLessThan Zero (Suc Zero) == True
 natLessThan :: NAT -> NAT -> Bool
 natLessThan firstNatural secondNatural = natBiggerThan secondNatural firstNatural
 (<<<) :: NAT -> NAT -> Bool

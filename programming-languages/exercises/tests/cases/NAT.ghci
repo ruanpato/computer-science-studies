@@ -12,8 +12,8 @@ removeOneSuc Zero
 natMul (Suc (Suc Zero)) (Suc (Suc Zero))
 natToInteger (integerToNat 6 *** integerToNat 7)
 natMul Zero (integerToNat 3)
-natToInteger (natPot (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
-natPot (integerToNat 5) Zero
+natToInteger (natPow (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
+natPow (integerToNat 5) Zero
 natToInteger (integerToNat 3 ^^^ integerToNat 3)
 natBiggerThan Zero (Suc Zero)
 natBiggerThan (Suc Zero) Zero

@@ -1,8 +1,9 @@
 from ..helpers.Person import HelperPerson
 
-import re # regex
+import re  # regex
 
-class Person():
+
+class Person:
     # @Function: createPerson
     # @Argumens: dict{
     #               name: (string),

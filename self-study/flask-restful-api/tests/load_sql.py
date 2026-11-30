@@ -16,7 +16,9 @@ TABLES = ["Person", "Contact", "Role", "Person_Role", "Address", "City", "Countr
 connection = psycopg2.connect("")
 connection.autocommit = True
 cursor = connection.cursor()
-cursor.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE; CREATE SCHEMA {SCHEMA}; SET search_path TO {SCHEMA}")
+cursor.execute(
+    f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE; CREATE SCHEMA {SCHEMA}; SET search_path TO {SCHEMA}"
+)
 
 
 def run(label: str, sql: str) -> None:
@@ -39,7 +41,11 @@ for name in ("database.sql", "insert.sql"):
     run(name, (EXTRA / name).read_text(encoding="utf-8-sig"))
 for table in TABLES:
     run(f"rows of {table}", f'SELECT count(*) FROM "{table}"')
-queries = [part for part in (EXTRA / "select.sql").read_text(encoding="utf-8-sig").split(";") if part.strip()]
+queries = [
+    part
+    for part in (EXTRA / "select.sql").read_text(encoding="utf-8-sig").split(";")
+    if part.strip()
+]
 for number, query in enumerate(queries, start=1):
     run(f"select.sql, query {number}", query)
 connection.close()

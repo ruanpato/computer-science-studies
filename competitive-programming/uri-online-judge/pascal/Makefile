@@ -1,6 +1,6 @@
 # Builds every Pascal solution of this folder into build/ with Free Pascal and checks the recorded outputs.
 #   make          build all
-#   make test     build all, then run every solution that has a recorded output (check-outputs.sh)
+#   make test     build each solution and run it on its inputs (../check-solutions.sh)
 #   make clean    remove build/
 FPCFLAGS ?= -l- -v0we -Sew
 
@@ -13,8 +13,8 @@ build/%: %.pas
 	@mkdir -p build/units
 	fpc $(FPCFLAGS) -FUbuild/units -o$@ $<
 
-test: all
-	sh check-outputs.sh
+test:
+	sh ../check-solutions.sh .
 
 clean:
 	rm -rf build

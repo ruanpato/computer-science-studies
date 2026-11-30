@@ -1,7 +1,7 @@
 # Builds every C++ solution of this folder into build/ and checks the recorded outputs. A warning stops the
 # build, except for the files listed in known-warnings.txt.
 #   make          build all
-#   make test     build all, then run every solution that has a recorded output (check-outputs.sh)
+#   make test     build each solution and run it on its inputs (../check-solutions.sh)
 #   make clean    remove build/
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
 KNOWN_WARNINGS := $(shell cat known-warnings.txt 2>/dev/null)
@@ -16,8 +16,8 @@ build/%: %.cpp
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) $(call werror,$<) -o $@ $<
 
-test: all
-	sh check-outputs.sh
+test:
+	sh ../check-solutions.sh .
 
 clean:
 	rm -rf build

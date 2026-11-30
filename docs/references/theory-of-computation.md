@@ -1,23 +1,25 @@
 # Theory of computation: references
 
-The books come from the bibliography of the course on formal languages and automata. Each ISBN-13 was
-found in the records named under "Checked", for the edition given, and its check digit was computed again.
-Where a record differs from the bibliography, the table says so. Each DOI was resolved at doi.org and its
-metadata read from Crossref.
+The books come from the bibliography of the courses on formal languages and automata and on compiler
+construction. Each ISBN-13 was found in the records named under "Checked", for the edition given,
+and its check digit was computed again. Where a record differs from the bibliography, the table says so.
+Each DOI was resolved at doi.org and its metadata read from Crossref.
 
 ## Books
 
 | Key | Reference | ISBN-13 | Checked | Used for |
 |---|---|---|---|---|
-| `menezes2008` | MENEZES, P. B. Linguagens formais e autômatos. 5. ed. Bookman, 2008. (Série livros didáticos, v. 3). | 978-85-7780-266-1 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9788577802661) (Paulo Blauth Menezes, edição 5, reimpressão, Bookman, 2008, volume 3 de Série livros didáticos, this ISBN); the record gives no city, and the bibliography gives Porto Alegre | finite automata and regular expressions: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `menezes2008` | MENEZES, P. B. Linguagens formais e autômatos. 5. ed. Bookman, 2008. (Série livros didáticos, v. 3). | 978-85-7780-266-1 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9788577802661) (Paulo Blauth Menezes, edição 5, reimpressão, Bookman, 2008, volume 3 de Série livros didáticos, this ISBN); the record gives no city, and the bibliography gives Porto Alegre | finite automata and regular expressions: [Finite automata](../../theory-of-computation/notes/finite-automata.md), [Lexical analysis with finite automata](../../theory-of-computation/notes/lexical-analysis.md), the [finite automata toolkit](../../theory-of-computation/automata/README.md) and the [lexical analyser generator](../../theory-of-computation/lexer-generator/README.md) |
 | `davis1994` | DAVIS, M. D.; SIGAL, R.; WEYUKER, E. J. Computability, Complexity, and Languages: Fundamentals of Theoretical Computer Science. 2. ed. Boston: Academic Press, 1994. | 978-0-12-206382-4 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9780122063824) (Martin Davis, Ron Sigal, Elaine J. Weyuker, Academic Press, 1994, this ISBN) and [Open Library](https://openlibrary.org/isbn/9780122063824) (2nd ed., Boston, Academic Press, 1994, this ISBN). The bibliography names Davis and Weyuker only and gives Morgan Kaufmann; the records give three authors and Academic Press | regular languages and finite automata: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `aho2008` | AHO, A. V.; LAM, M. S.; SETHI, R.; ULLMAN, J. D. Compiladores: princípios, técnicas e ferramentas. 2. ed. Pearson Addison Wesley, 2008. | 978-85-88639-24-9 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9788588639249) (Compiladores: princípios, técnicas e ferramentas, edição 2, Pearson Addison Wesley, 2008, 634 páginas, ISBN 8588639246 and this ISBN); the record shows no authors, which come from the bibliography of the course on compiler construction, and the bibliography gives 1. ed., São Paulo, Pearson/Prentice Hall, 2007 | lexical analysis, tokens and the longest match: [Lexical analysis with finite automata](../../theory-of-computation/notes/lexical-analysis.md) and the [lexical analyser generator](../../theory-of-computation/lexer-generator/README.md) |
 
 ## Papers
 
 | Key | Reference | DOI | Checked | Used for |
 |---|---|---|---|---|
-| `thompson1968` | THOMPSON, K. Programming Techniques: Regular expression search algorithm. Communications of the ACM, 11(6), 419–422, 1968. | 10.1145/363347.363387 | 2026-11-30, doi.org and Crossref | Thompson's construction, from a regular expression to an ε-NFA: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `thompson1968` | THOMPSON, K. Programming Techniques: Regular expression search algorithm. Communications of the ACM, 11(6), 419–422, 1968. | 10.1145/363347.363387 | 2026-11-30, doi.org and Crossref | Thompson's construction, from a regular expression to an ε-NFA: [Finite automata](../../theory-of-computation/notes/finite-automata.md), [Lexical analysis with finite automata](../../theory-of-computation/notes/lexical-analysis.md), the [finite automata toolkit](../../theory-of-computation/automata/README.md) and the [lexical analyser generator](../../theory-of-computation/lexer-generator/README.md) |
 | `hopcroft1971` | HOPCROFT, J. E. An n log n algorithm for minimizing states in a finite automaton. In: Theory of Machines and Computations, 189–196. Academic Press, 1971. | 10.1016/B978-0-12-417750-5.50022-1 | 2026-11-30, Crossref (chapter of the book with ISBN 978-0-12-417750-5) | the minimisation in $O(n \log n)$ that the toolkit names as a limitation: [Finite automata](../../theory-of-computation/notes/finite-automata.md) and the [finite automata toolkit](../../theory-of-computation/automata/README.md) |
+| `reps1998` | REPS, T. "Maximal-munch" tokenization in linear time. ACM Transactions on Programming Languages and Systems, 20(2), 259–273, 1998. | 10.1145/276393.276394 | 2026-11-30, doi.org and Crossref | the longest match in linear time, which the generator names as a limitation: [Lexical analysis with finite automata](../../theory-of-computation/notes/lexical-analysis.md) and the [lexical analyser generator](../../theory-of-computation/lexer-generator/README.md) |
 
 ## Standards, manuals and documentation
 

@@ -185,8 +185,8 @@ run as tests.
 
 An accepting state may carry a tag, a number from 0 up. `Union` keeps the tags of its operands,
 `Determinize` gives a DFA state the smallest tag among its NFA states, and `Minimize` never merges two
-states with different tags. This is what a lexical analyser generator needs: tag each token rule with its
-priority, unite the rules, determinise and minimise, and the state a word ends in names the rule that
+states with different tags. This is what the [lexical analyser generator](../lexer-generator/README.md) does: it tags each token rule with its
+priority, unites the rules, determinises and minimises, and the state a word ends in names the rule that
 matched it.
 
 ```go

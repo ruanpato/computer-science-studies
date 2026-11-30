@@ -187,8 +187,8 @@ como testes.
 
 Um estado de aceitação pode levar uma tag, um número de 0 em diante. `Union` mantém as tags dos
 operandos, `Determinize` dá a um estado do AFD a menor tag entre os seus estados do AFN, e `Minimize`
-nunca junta dois estados com tags diferentes. É o que um gerador de analisadores léxicos precisa: marque
-cada regra de token com a sua prioridade, una as regras, determinize e minimize, e o estado em que uma
+nunca junta dois estados com tags diferentes. É o que o [gerador de analisadores léxicos](../lexer-generator/README.pt-BR.md) faz: marca
+cada regra de token com a sua prioridade, une as regras, determiniza e minimiza, e o estado em que uma
 palavra termina diz qual regra a reconheceu.
 
 ```go

@@ -1,0 +1,17 @@
+factorial 0
+factorial 5
+factorial 25
+mul 6 7
+mul 6 0
+mul 0 5
+mul (-4) 3
+mul 3 (-1)
+lengthList [1, 2, 3, 4]
+lengthList ""
+lengthList' "haskell"
+lengthList' []
+[1, 2, 3] ++++ [4, 5]
+"" ++++ "abc"
+reverse'' [1, 2, 3, 4]
+reverse'' "potato"
+reverse'' ""

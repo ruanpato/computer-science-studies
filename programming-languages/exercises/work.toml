@@ -1,0 +1,5 @@
+# The Haskell exercises, loaded in GHCi; tests/run-tests.sh compares what they print with tests/expected/.
+toolchain = "haskell"
+build = "ghc -fno-code -Wall -outputdir build/ghc ADT.hs Basics.hs ExercisesList.hs NAT.hs PatternMatching.hs Recursion.hs"
+test = "sh tests/run-tests.sh"
+run = "ghci -ignore-dot-ghci -outputdir build/ghci ADT.hs Basics.hs ExercisesList.hs NAT.hs PatternMatching.hs Recursion.hs"

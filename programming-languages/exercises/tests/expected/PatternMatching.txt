@@ -1,0 +1,6 @@
+> clientName' (OrgGov "Test Potato")
+"Test Potato"
+> clientName' (Company "Test Potato" 10 "Manchester" "Trial")
+"Test Potato"
+> clientName' (Individual (Person "Test" "Potato" Male) True)
+"Test Potato"

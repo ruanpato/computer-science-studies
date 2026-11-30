@@ -1,0 +1,7 @@
+OrgGov "Test Potato"
+Company "Test Potato" 10 "Manchester" "Trial"
+Individual (Person "Test" "Potato" Male) True
+Person "Test" "Potato" Other == Person "Test" "Potato" Other
+OrgGov "Test Potato" == Company "Test Potato" 10 "Manchester" "Trial"
+[Male, Female, Other]
+Female == Male

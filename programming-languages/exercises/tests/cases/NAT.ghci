@@ -1,0 +1,32 @@
+natToInteger (Suc (Suc (Suc Zero)))
+natToInteger Zero
+integerToNat 0
+integerToNat 3
+natToInteger (integerToNat 20)
+natAdd (Suc (Suc Zero)) (Suc Zero)
+natToInteger (integerToNat 2 +++ integerToNat 5)
+natSub (Suc (Suc Zero)) (Suc (Suc (Suc Zero)))
+natToInteger (integerToNat 7 -=- integerToNat 3)
+removeOneSuc (Suc Zero)
+removeOneSuc Zero
+natMul (Suc (Suc Zero)) (Suc (Suc Zero))
+natToInteger (integerToNat 6 *** integerToNat 7)
+natMul Zero (integerToNat 3)
+natToInteger (natPot (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
+natPot (integerToNat 5) Zero
+natToInteger (integerToNat 3 ^^^ integerToNat 3)
+natBiggerThan Zero (Suc Zero)
+natBiggerThan (Suc Zero) Zero
+natBiggerThan (integerToNat 5) (integerToNat 3)
+natBiggerThan (integerToNat 3) (integerToNat 5)
+natBiggerThan (integerToNat 4) (integerToNat 4)
+integerToNat 4 >>> integerToNat 1
+natLessThan Zero (Suc Zero)
+natLessThan (integerToNat 3) (integerToNat 2)
+integerToNat 2 <<< integerToNat 2
+firstBiggerThanSecond (Suc Zero) Zero
+firstBiggerThanSecond Zero Zero
+oneInNat
+natIsZero Zero
+natIsZero oneInNat
+integerToNat 3 == Suc (Suc (Suc Zero))

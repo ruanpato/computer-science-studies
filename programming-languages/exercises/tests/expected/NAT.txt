@@ -1,0 +1,64 @@
+> natToInteger (Suc (Suc (Suc Zero)))
+3
+> natToInteger Zero
+0
+> integerToNat 0
+Zero
+> integerToNat 3
+Suc (Suc (Suc Zero))
+> natToInteger (integerToNat 20)
+20
+> natAdd (Suc (Suc Zero)) (Suc Zero)
+Suc (Suc (Suc Zero))
+> natToInteger (integerToNat 2 +++ integerToNat 5)
+7
+> natSub (Suc (Suc Zero)) (Suc (Suc (Suc Zero)))
+Zero
+> natToInteger (integerToNat 7 -=- integerToNat 3)
+4
+> removeOneSuc (Suc Zero)
+Zero
+> removeOneSuc Zero
+Zero
+> natMul (Suc (Suc Zero)) (Suc (Suc Zero))
+Suc (Suc (Suc (Suc Zero)))
+> natToInteger (integerToNat 6 *** integerToNat 7)
+42
+> natMul Zero (integerToNat 3)
+Zero
+> natToInteger (natPot (Suc (Suc Zero)) (Suc (Suc (Suc (Suc Zero)))))
+16
+> natPot (integerToNat 5) Zero
+Suc Zero
+> natToInteger (integerToNat 3 ^^^ integerToNat 3)
+27
+> natBiggerThan Zero (Suc Zero)
+False
+> natBiggerThan (Suc Zero) Zero
+True
+> natBiggerThan (integerToNat 5) (integerToNat 3)
+True
+> natBiggerThan (integerToNat 3) (integerToNat 5)
+False
+> natBiggerThan (integerToNat 4) (integerToNat 4)
+False
+> integerToNat 4 >>> integerToNat 1
+True
+> natLessThan Zero (Suc Zero)
+True
+> natLessThan (integerToNat 3) (integerToNat 2)
+False
+> integerToNat 2 <<< integerToNat 2
+False
+> firstBiggerThanSecond (Suc Zero) Zero
+True
+> firstBiggerThanSecond Zero Zero
+False
+> oneInNat
+Suc Zero
+> natIsZero Zero
+True
+> natIsZero oneInNat
+False
+> integerToNat 3 == Suc (Suc (Suc Zero))
+True

@@ -1,0 +1,36 @@
+> salaryCalculate 1000
+1030.0
+> salaryCalculate 2500.5
+2575.5150000000003
+> triangle 3 4 5
+True
+> triangle 1 1 10
+True
+> triangle 0 0 0
+False
+> averageGrades 10 5 8
+7.5
+> averageGrades 0 0 0
+0.0
+> studentGradeAsConcept 10 10 10
+'A'
+> studentGradeAsConcept 8 8 8
+'A'
+> studentGradeAsConcept 7 7 7
+'B'
+> studentGradeAsConcept 6 6 6
+'C'
+> studentGradeAsConcept 5 5 5
+'D'
+> studentGradeAsConcept 4.9 4.9 4.9
+'E'
+> studentGradeAsConcept 12 12 12
+'B'
+> contacts
+[("Samuel","1111"),("Maria","2222"),("Sandra","3333")]
+> filterContactsNames contacts "Maria"
+[("Maria","2222")]
+> filterContactsNames contacts "Nobody"
+[]
+> filterContactsNames [] "Samuel"
+[]

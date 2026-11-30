@@ -1,0 +1,53 @@
+-- Basics
+ok      double x is 2 * x
+ok      quadruple x is 4 * x
+ok      circleArea r is pi * r * r
+ok      vAbs n is abs n for n /= 0
+ok      sign n is signum n
+ok      verifyIfListOrFirstListIsEmpty [] is True
+ok      verifyIfListOrFirstListIsEmpty (x : xs) is null x
+ok      lengthEqualOne xs is length xs == 1
+ok      quadrupledSquare x is (2 * x) ^ 2
+ok      squareQuadrupled x is 2 * x ^ 2
+ok      averageGrades of Basics is the mean of the three
+ok      calculateKilowatts 1500 200 is 200 kW at 300 each, less 15%
+ok      triangleAreaIn and triangleAreaWhere agree
+ok      the triangle of sides 3, 4 and 5 has area 6
+ok      whereUsage x is 5 + 621 * x
+-- ExercisesList
+ok      salaryCalculate s is s plus 10% less 7%
+ok      sides 3, 4 and 5 make a triangle
+ok      sides 0, 0 and 0 do not make a triangle
+ok      averageGrades of ExercisesList of three equal values is that value
+ok      averageGrades weighs 20%, 30% and 50%
+ok      studentGradeAsConcept at the lower bound of each concept
+ok      filterContactsNames keeps the contacts with that name, in order
+-- NAT
+ok      natToInteger undoes integerToNat
+ok      integerToNat 3 is Suc (Suc (Suc Zero))
+ok      natAdd is +
+ok      natSub is - with zero as its least value
+ok      removeOneSuc n is n - 1 with zero as its least value
+ok      natMul is *
+ok      natPow is ^
+ok      natBiggerThan is >
+ok      natLessThan is <
+ok      firstBiggerThanSecond is first > 0 and second == 0
+ok      natIsZero is == 0
+ok      oneInNat is Suc Zero
+ok      +++, -=-, *** and ^^^ are natAdd, natSub, natMul and natPow
+ok      >>> and <<< are natBiggerThan and natLessThan
+-- ADT and PatternMatching
+ok      a person is shown as written
+ok      two clients of different kinds are not equal
+ok      clientName' of a government body is its name
+ok      clientName' of a company is its name
+ok      clientName' of an individual is the name and the surname
+-- Recursion
+ok      factorial n is product [1 .. n]
+ok      mul a b is a * b for b >= 0
+ok      lengthList is length
+ok      lengthList' is length
+ok      ++++ is ++
+ok      reverse'' is reverse
+exit 0

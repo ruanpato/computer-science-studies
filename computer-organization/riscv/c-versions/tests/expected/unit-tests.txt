@@ -1,0 +1,9 @@
+ok      multiply agrees with the C product modulo 2^32 on 100 edge pairs and 100000 random ones
+ok      digit_count agrees with the length snprintf writes, sign included
+ok      factorial agrees with a loop for n from 0 to 12
+ok      fibonacci agrees with a loop, in 2 fib(n + 1) - 1 calls, for n from 0 to 24
+ok      min_index finds the first smallest value of 2000 random arrays
+ok      swap exchanges two positions of 2000 random arrays and leaves the rest
+ok      selection_sort agrees with qsort on 2000 random arrays of 0 to 32 values
+
+7 groups passed, 0 failed.

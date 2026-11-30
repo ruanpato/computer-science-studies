@@ -40,6 +40,7 @@ run_case() { # input
 }
 
 check format "iterative_fibonacci.py follows ruff format" ruff format --check iterative_fibonacci.py
+check lint "iterative_fibonacci.py passes ruff check with the settings of ruff.toml" ruff check --quiet iterative_fibonacci.py
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the numbers printed for the count in tests/cases/$name.in" run_case "$input"

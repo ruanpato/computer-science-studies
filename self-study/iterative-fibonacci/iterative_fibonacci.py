@@ -7,5 +7,5 @@ count = int(input())
 while len(sequence) < count:
     sequence.append(sequence[len(sequence) - 1] + sequence[len(sequence) - 2])
 
-for i in range(0, count):
+for i in range(count):
     print(sequence[i], end=" ")

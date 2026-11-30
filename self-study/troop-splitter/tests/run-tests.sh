@@ -42,6 +42,7 @@ run_case() { # folder, input
 }
 
 check format "troops.py follows ruff format" ruff format --check troops.py
+check lint "troops.py passes ruff check with the settings of ruff.toml" ruff check --quiet troops.py
 for input in tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the troops of troops.in shared by the commanders in tests/cases/$name.in" run_case . "$input"

@@ -1,3 +1,5 @@
+import sys
+
 troops = []
 commanders = []
 smallest_c = 0  # smallest capacity
@@ -42,23 +44,22 @@ class Troop:
 
     # Gets the troops saved in the file
     def get_from_file(self):
-        troop_file = open("troops.in", "r")
-        total = 0
-        lines = troop_file.readlines()  # Puts each line (\n) in a position of lines
-        if lines == "":
-            print("Empty file.")  # Add the option to add or edit the number of troops
-            exit(0)
-        else:
-            troops.pop()
-            n = len(lines)
-            for i in range(
-                n
-            ):  # Takes the troops of the line and puts them in the list of objects called troops
-                aux_k, aux_n, aux_q, aux_l = lines[i].split("-")
-                aux_l = aux_l.replace("\n", "")
-                total += int(aux_q)
-                troops.append(Troop(aux_k, int(aux_q), int(aux_l), aux_n))
-        troop_file.close()
+        with open("troops.in") as troop_file:
+            total = 0
+            lines = troop_file.readlines()  # Puts each line (\n) in a position of lines
+            if lines == "":
+                # Add the option to add or edit the number of troops
+                print("Empty file.")
+                sys.exit(0)
+            else:
+                troops.pop()
+                n = len(lines)
+                # Takes the troops of the line and puts them in the list of objects called troops
+                for i in range(n):
+                    aux_k, aux_n, aux_q, aux_l = lines[i].split("-")
+                    aux_l = aux_l.replace("\n", "")
+                    total += int(aux_q)
+                    troops.append(Troop(aux_k, int(aux_q), int(aux_l), aux_n))
         return total
 
 
@@ -155,7 +156,7 @@ for i in range(2):
             sep="",
         )
     else:
-        print("\n| Other Commanders                      |  ", sep="")
+        print("\n| Other Commanders                      |  ")
     for j in range(n):
         if j % 4 == 0:
             print(

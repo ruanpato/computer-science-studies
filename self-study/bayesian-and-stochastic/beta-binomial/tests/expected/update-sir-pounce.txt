@@ -1,0 +1,19 @@
+Prior      Beta(4, 6)          mean 0.400000
+Data       13 successes in 20 trials
+Posterior  Beta(17, 13)        mean 0.566667  mode 0.571429  sd 0.089001
+
+Interval (95%)                  lower      upper      width
+equal-tailed credible        0.389363   0.735545   0.346182
+highest-density credible     0.392475   0.738453   0.345978
+Wald confidence              0.440963   0.859037   0.418075
+Wilson confidence            0.432854   0.818808   0.385954
+Clopper-Pearson confidence   0.407811   0.846091   0.438279
+
+Successes in the next 5 trials (posterior predictive, Beta-Binomial)
+mean 2.8333, variance 1.3862
+0  0.022239 ##
+1  0.111193 ###########
+2  0.250183 ########################
+3  0.316899 ##############################
+4  0.226356 #####################
+5  0.073130 #######

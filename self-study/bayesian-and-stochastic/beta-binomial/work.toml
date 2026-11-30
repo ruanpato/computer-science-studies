@@ -1,0 +1,7 @@
+# The Beta-Binomial model in Python: a Beta prior updated by binomial data, credible and confidence intervals,
+# their coverage and the posterior predictive; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m beta_binomial"
+demo = "python -m beta_binomial demo"
+clean = "rm -rf build"

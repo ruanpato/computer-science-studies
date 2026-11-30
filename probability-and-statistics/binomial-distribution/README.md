@@ -1,37 +1,30 @@
-# 📊 Binomial Distribution #
+**English** · [Português](README.pt-BR.md)
 
+# Binomial distribution
 
-## 📑 Summary ##
+A calculator of the binomial distribution in three versions. Given the number of trials $n$, the number of
+successes $x$ and the probability of success $p$, it gives
 
-- [📊 Binomial Distribution](#-binomial-distribution)
-  - [📑 Summary](#-summary)
-  - [🧮 Formula](#-formula)
-  - [🛠️ Tools used](#️-tools-used)
-    - [🖥️ CLI Binomial distribution](#️-cli-binomial-distribution)
-    - [🌐 Web](#-web)
+$$
+P(X = x) = \binom{n}{x}\, p^x\, (1 - p)^{n - x} = \frac{n!}{x!\,(n - x)!}\, p^x\, q^{n - x}, \qquad q = 1 - p,
+$$
 
-## 🧮 Formula ##
+and the sums of it for at most and at least $x$ successes.
 
-$$P(x) = _nC_xp²q^{x-n}$$
+| Version | Folder | Status |
+|---|---|---|
+| C, in the terminal | [cli](cli/README.md) | works, with 22 checks |
+| Fortran, in the terminal | [cli](cli/README.md), `binomial_distribution.f90` | does not compile yet |
+| React, in the browser | [web](web/README.md) | shows only its title |
 
-$$P(x) = \frac{n!}{(n-x)!x!}*p^xq^{n-x}$$
+The Fortran and web versions are finished in
+[#68](https://github.com/ruanpato/computer-science-studies/issues/68).
 
-$$n = \mbox{Number of trials}$$
+```sh
+./run probability-and-statistics/binomial-distribution/cli test    # build the C version and run its checks
+./run probability-and-statistics/binomial-distribution/cli run     # run the calculator in C
+./run probability-and-statistics/binomial-distribution/web test    # check the sources of the web version
+```
 
-$$x = \mbox{Number of success desired}$$
-
-$$p = \mbox{Probability of getting sucess in one trial}$$
-
-$$q = 1-p = \mbox{Probability of getting a failure in on trial}$$
-
-## 🛠️ Tools used ##
-
-### 🖥️ CLI Binomial distribution ###
-
-- [GNU Fortran](https://gcc.gnu.org/wiki/GFortran#download)] gcc-fortran 12.1.0
-
-Was used Fortran ISO/IEC 1539:2018
-
-- [Code](./cli/)
-
-### 🌐 Web ###
+The formula, the cumulative probabilities, the mean and the variance are explained, with examples worked
+from the test cases, in [binomial distribution](../notes/binomial-distribution.md).

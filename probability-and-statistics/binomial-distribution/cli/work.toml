@@ -1,7 +1,8 @@
-# The binomial calculator in C, built with make and gcc; tests/run-tests.sh compares what it prints with
-# tests/expected/ and records what gfortran says of the Fortran version.
+# The binomial calculator in C and in Fortran, built with make, gcc and gfortran; tests/run-tests.sh gives
+# both the same inputs and compares what they print with tests/expected/.
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
-run = "build/binomial-distribution"
+run = "sh run.sh"
+demo = "sh demo.sh"
 clean = "make clean"

@@ -1,5 +1,0 @@
-Error: Function 'calculate' at (1) has no IMPLICIT type
-Error: Symbol 'res' at (1) has no IMPLICIT type
-Error: Return type mismatch of function 'factorial' at (1) (REAL(4)/INTEGER(16))
-Error: Return type mismatch of function 'factorial' at (1) (REAL(4)/INTEGER(16))
-exit 1

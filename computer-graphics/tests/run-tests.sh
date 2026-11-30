@@ -26,8 +26,8 @@ check() { # name, description, command...
     fi
 }
 
-pages="index.html study-material/learning/learning-0.html study-material/learning/learning-1.html"
-stylesheets="style.css study-material/learning/style.css"
+pages="threejs-scene/index.html threejs-basics/learning-0.html threejs-basics/learning-1.html"
+stylesheets="threejs-scene/style.css threejs-basics/style.css"
 
 # What html-validate and csstree-validator say of each file, without line numbers.
 validate() {
@@ -46,7 +46,7 @@ validate() {
 # The title of each page, each file it loads, and each module script.js imports outside comments: a local
 # file is present or missing.
 references() {
-    for file in $pages script.js; do
+    for file in $pages threejs-scene/script.js; do
         echo "$file"
         sed -n 's#.*<title>\(.*\)</title>.*#    title: \1#p' "$file"
         grep -v '^ *//' "$file" | grep -o -e '\(src\|href\)=["'"'"'][^"'"'"']*' -e 'from "[^"]*' |
@@ -62,7 +62,7 @@ references() {
 
 # Whether each file follows prettier, with the indentation of the .editorconfig of the repository.
 format() {
-    for file in $pages $stylesheets script.js study-material/learning/*.js tests/trace.mjs eslint.config.js package.json; do
+    for file in $pages $stylesheets threejs-scene/script.js threejs-basics/*.js tests/trace.mjs eslint.config.js package.json; do
         prettier --check "$file" > /dev/null 2>&1
         case $? in
             0) echo "$file: follows prettier" ;;
@@ -74,7 +74,7 @@ format() {
 
 # What eslint says of each script, in the rules of eslint.config.js, without line numbers.
 lint() {
-    eslint script.js study-material/learning/*.js tests/trace.mjs eslint.config.js > build/lint.log 2>&1
+    eslint threejs-scene/script.js threejs-basics/*.js tests/trace.mjs eslint.config.js > build/lint.log 2>&1
     echo "exit $?"
     sed -e "s#^$(pwd)/##" -e 's/^ *[0-9]*:[0-9]* *//' build/lint.log
 }
@@ -84,13 +84,13 @@ check lint "the scripts pass the rules of eslint.config.js" lint
 check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
 check references "the title of each page, the files it loads and the modules the scene imports" references
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
-    sh -c 'node tests/trace.mjs scene script.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs scene threejs-scene/script.js; echo "exit $?"'
 check scene-early-roll "ticking RollX before Pickle Rick loads keeps the frames coming" \
-    sh -c 'node tests/trace.mjs scene-early-roll script.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs scene-early-roll threejs-scene/script.js; echo "exit $?"'
 check learning-0 "the first study page: a spinning cube, then the part on groups" \
-    sh -c 'node tests/trace.mjs script study-material/learning/learning-0.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs script threejs-basics/learning-0.js; echo "exit $?"'
 check learning-1 "the second study page: the part on groups" \
-    sh -c 'node tests/trace.mjs script study-material/learning/learning-1.js; echo "exit $?"'
+    sh -c 'node tests/trace.mjs script threejs-basics/learning-1.js; echo "exit $?"'
 
 [ "$record" = yes ] && exit 0
 echo

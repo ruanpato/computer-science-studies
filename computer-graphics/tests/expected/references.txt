@@ -1,4 +1,4 @@
-index.html
+threejs-scene/index.html
     title: Three.js scene
     ./style.css: present
     http://threejs.org/build/three.min.js: on the web
@@ -6,19 +6,19 @@ index.html
     http://threejs.org/examples/js/libs/stats.min.js: on the web
     https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js: on the web
     ./script.js: present
-study-material/learning/learning-0.html
+threejs-basics/learning-0.html
     title: Basic Three.js using cdn
     http://threejs.org/build/three.min.js: on the web
     http://threejs.org/examples/js/libs/tween.min.js: on the web
     http://threejs.org/examples/js/libs/stats.min.js: on the web
     ./learning-0.js: present
-study-material/learning/learning-1.html
+threejs-basics/learning-1.html
     title: Basic object usage Three.js using cdn
     http://threejs.org/build/three.min.js: on the web
     http://threejs.org/examples/js/libs/tween.min.js: on the web
     http://threejs.org/examples/js/libs/stats.min.js: on the web
     ./learning-1.js: present
-script.js
+threejs-scene/script.js
     https://threejsfundamentals.org/threejs/resources/threejs/r110/build/three.module.js: on the web
     https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/libs/stats.module.js: on the web
     https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/libs/dat.gui.module.js: on the web

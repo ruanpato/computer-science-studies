@@ -21,7 +21,7 @@ const rules = {
 
 export default [
   {
-    files: ["script.js"],
+    files: ["threejs-scene/script.js"],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "module",
@@ -35,7 +35,7 @@ export default [
     rules,
   },
   {
-    files: ["study-material/**/*.js"],
+    files: ["threejs-basics/*.js"],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "script",

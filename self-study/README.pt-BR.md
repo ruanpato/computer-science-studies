@@ -4,8 +4,8 @@
 
 Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
 subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
-notícias e uma API em Flask sobre o PostgreSQL; e um estudo de atualização bayesiana, da binomial ao modelo
-Beta-Binomial. Cada pasta abaixo é um trabalho, com o seu README, o seu
+notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
+Beta-Binomial; e processamento de sinais de fala do zero, de um arquivo WAV até os MFCC. Cada pasta abaixo é um trabalho, com o seu README, o seu
 `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
@@ -17,6 +17,7 @@ Beta-Binomial. Cada pasta abaixo é um trabalho, com o seu README, o seu
 | [flask-restful-api](flask-restful-api/README.pt-BR.md) | uma API REST em Flask com um recurso, e um ajudante que lista e acrescenta pessoas no PostgreSQL com parâmetros | `python`, com o serviço `postgres` |
 | [comandos de voz](algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md) | o plano de uma interface de voz para o divisor de tropas; não tem código | nada a rodar |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.pt-BR.md) | uma priori Beta atualizada por dados binomiais, os intervalos de credibilidade dela ao lado dos intervalos de confiança de Wald, Wilson e Clopper-Pearson, a cobertura deles para amostras pequenas e a preditiva a posteriori; comparado com o SciPy | `python` |
+| [speech/signal-processing](speech/signal-processing/README.pt-BR.md) | arquivos WAV, a FFT, o espectrograma, a pré-ênfase e os filtros, o banco de filtros mel e os MFCC, com deltas e pitch, cada um escrito com NumPy e comparado com o SciPy e o librosa; sinais sintéticos e gravações de dígitos falados | `python` |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
 regras de nomes daquela época.
@@ -28,6 +29,7 @@ Da raiz do repositório:
 echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma linha de entrada
 ./run self-study/flask-restful-api test              # sobe o serviço PostgreSQL e confere a API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # passa a atualização bayesiana, cena a cena
+./run self-study/speech/signal-processing demo                # de sons sintéticos aos MFCC, cena a cena
 ./run --all test                                     # testa todos os trabalhos do repositório
 ```
 
@@ -42,5 +44,6 @@ páginas gravadas no seu `tests/pages/`.
 | [Subconjuntos, sequências e partilhas](notes/subsets-sequences-and-shares.pt-BR.md) | o conjunto das partes contado em binário, a recorrência de Fibonacci por iteração, e a partilha por quociente e resto |
 | [HTTP, raspagem e uma API REST](notes/http-scraping-and-rest.pt-BR.md) | requisições, métodos e códigos de estado, achar elementos no HTML, recursos e REST no Flask, e parâmetros em SQL |
 | [Atualização bayesiana de uma proporção](notes/bayesian-updating.pt-BR.md) | a regra de Bayes, a priori Beta conjugada da binomial, intervalos de credibilidade e de confiança, a cobertura deles, a preditiva a posteriori e a função beta incompleta |
+| [Processamento de sinais de fala](notes/speech-signal-processing.pt-BR.md) | arquivos WAV, a DFT e a FFT, janelas e a STFT, pré-ênfase e filtros, a escala mel, MFCC, deltas e pitch por autocorrelação |
 
-Os livros, o artigo e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).
+Os livros, os artigos e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).

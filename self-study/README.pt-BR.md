@@ -1,0 +1,42 @@
+[English](README.md) · **Português**
+
+# Estudo por conta própria
+
+Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
+subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
+notícias e uma API em Flask sobre o PostgreSQL. Cada pasta abaixo é um trabalho, com o seu README, o seu
+`work.toml` e os seus testes.
+
+| Trabalho | O que mostra | Roda em |
+|---|---|---|
+| [subsets](subsets/README.pt-BR.md) | o conjunto das letras de uma linha e todos os seus subconjuntos, contados em binário, impressos e gravados num arquivo | `c-cpp` |
+| [iterative-fibonacci](iterative-fibonacci/README.pt-BR.md) | os $n$ primeiros números de Fibonacci, cada um a soma dos dois anteriores, guardados numa lista | `python` |
+| [troop-splitter](troop-splitter/README.pt-BR.md) | as tropas de um jogo de estratégia divididas entre comandantes pela divisão inteira, com o resto indo para o primeiro | `python` |
+| [news-scraper](news-scraper/README.pt-BR.md) | as manchetes de dois sites de notícias, tiradas do HTML pela tag e pela classe com o Beautiful Soup; testado em páginas gravadas | `python` |
+| [flask-restful-api](flask-restful-api/README.pt-BR.md) | uma API REST em Flask com um recurso, e um ajudante que lista e acrescenta pessoas no PostgreSQL com parâmetros | `python`, com o serviço `postgres` |
+| [comandos de voz](algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md) | o plano de uma interface de voz para o divisor de tropas; não tem código | nada a rodar |
+
+A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
+regras de nomes daquela época e uma configuração do zsh.
+
+Da raiz do repositório:
+
+```sh
+./run self-study/subsets test                        # compila e confere um trabalho
+echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma linha de entrada
+./run self-study/flask-restful-api test              # sobe o serviço PostgreSQL e confere a API
+./run --all test                                     # testa todos os trabalhos do repositório
+```
+
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O README de cada trabalho dá os comandos
+nativos. O raspador precisa da rede, que os contêineres do `./run` não têm, então os testes dele leem
+páginas gravadas no seu `tests/pages/`.
+
+## Conceitos
+
+| Texto | O que explica |
+|---|---|
+| [Subconjuntos, sequências e partilhas](notes/subsets-sequences-and-shares.pt-BR.md) | o conjunto das partes contado em binário, a recorrência de Fibonacci por iteração, e a partilha por quociente e resto |
+| [HTTP, raspagem e uma API REST](notes/http-scraping-and-rest.pt-BR.md) | requisições, métodos e códigos de estado, achar elementos no HTML, recursos e REST no Flask, e parâmetros em SQL |
+
+Os livros, o artigo e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).

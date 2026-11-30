@@ -231,5 +231,4 @@ Number of commanders: |
 2|Espadachim 33837 |Cavalaria Ligeira 38134 |Arqueiro 35691 |Arcubalista 44464|
 3|Lanceiro 32376 |Cavalaria Pesada 28651 |Arqueiro Composto 28357 |Mangonel 23062|
 | Total = 334243|
-error: IndexError: list index out of range
-exit 1
+exit 0

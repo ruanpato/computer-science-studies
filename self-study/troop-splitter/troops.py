@@ -143,7 +143,7 @@ for i in range(100):
 print(
     " |Infantry         |Cavalry                |Archers                |Siege           "
 )
-for i in range(2):
+for i in range(min(2, count)):
     troops_sorted_by_level = sorted(
         commanders[i].troops, key=Troop.get_level
     )  # Auxiliary list

@@ -224,5 +224,4 @@ Number of commanders: |
 |
 |
  |Infantry         |Cavalry                |Archers                |Siege           |
-error: IndexError: list index out of range
-exit 1
+exit 0

@@ -1,0 +1,29 @@
+Cache: 256 B, 16-byte blocks, direct-mapped: 16 lines
+Policies: LRU replacement, write-back with write-allocate
+Address: 32 bits = tag 24 | index 4 | offset 4, in a main memory of 4 GiB
+Trace: traces/matrix-columns.trace, 524 accesses (instruction fetches skipped)
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)      0     0       0         -          -
+  reads (R)      268    11     257    4.10 %    95.90 %
+  writes (W)     256     0     256    0.00 %   100.00 %
+  total          524    11     513    2.10 %    97.90 %
+
+Misses by cause
+  cause       misses    share
+  compulsory      65  12.67 %
+  capacity        64  12.48 %
+  conflict       384  74.85 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read            513   8208
+  blocks written back    256   4096
+  words written            0      0
+  lines evicted          497      -
+  dirty lines left         0      -
+  0 dirty lines written back by --flush
+
+Average access time: 1 + 97.90 % x 50 = 49.95 cycles
+exit 0

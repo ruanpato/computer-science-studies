@@ -1,0 +1,36 @@
+Cache: 64 B, 16-byte blocks, 2-way set-associative: 2 sets of 2 lines
+Policies: LRU replacement, write-back with write-allocate
+Address: 32 bits = tag 27 | index 1 | offset 4, in a main memory of 4 GiB
+
+#1    R 0x00002000 (4 B)  tag 0x0000100  set 0  offset 0  miss (compulsory): block loaded into way 0
+      way  V  D  tag        age
+        0  1  0  0x0000100    0
+        1  0  0  -            -
+
+#2    R 0x00002040 (4 B)  tag 0x0000102  set 0  offset 0  miss (compulsory): block loaded into way 1
+      way  V  D  tag        age
+        0  1  0  0x0000100    1
+        1  1  0  0x0000102    0
+
+#3    R 0x00002004 (4 B)  tag 0x0000100  set 0  offset 4  hit in way 0
+      way  V  D  tag        age
+        0  1  0  0x0000100    0
+        1  1  0  0x0000102    1
+
+#4    R 0x00002044 (4 B)  tag 0x0000102  set 0  offset 4  hit in way 1
+      way  V  D  tag        age
+        0  1  0  0x0000100    1
+        1  1  0  0x0000102    0
+
+#5    R 0x00002008 (4 B)  tag 0x0000100  set 0  offset 8  hit in way 0
+      way  V  D  tag        age
+        0  1  0  0x0000100    0
+        1  1  0  0x0000102    1
+
+#6    R 0x00002048 (4 B)  tag 0x0000102  set 0  offset 8  hit in way 1
+      way  V  D  tag        age
+        0  1  0  0x0000100    1
+        1  1  0  0x0000102    0
+
+Accesses: 6, hits: 4, misses: 2, hit rate: 66.67 %
+exit 0

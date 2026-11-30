@@ -1,0 +1,26 @@
+Cache: 512 B, 32-byte blocks, 2-way set-associative: 8 sets of 2 lines
+Policies: LRU replacement, write-back with write-allocate
+Address: 32 bits = tag 24 | index 3 | offset 5, in a main memory of 4 GiB
+Trace: traces/matrix-rows.trace, 3200 accesses
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)   2676  2671       5   99.81 %     0.19 %
+  reads (R)      268   235      33   87.69 %    12.31 %
+  writes (W)     256   224      32   87.50 %    12.50 %
+  total         3200  3130      70   97.81 %     2.19 %
+
+Misses by cause
+  cause       misses    share
+  compulsory      38  54.29 %
+  capacity        32  45.71 %
+  conflict         0   0.00 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read             70   2240
+  blocks written back     32   1024
+  words written            0      0
+  lines evicted           54      -
+  dirty lines left         0      -
+exit 0

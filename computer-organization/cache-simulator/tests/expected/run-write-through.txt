@@ -1,0 +1,33 @@
+Cache: 64 B, 16-byte blocks, 2-way set-associative: 2 sets of 2 lines
+Policies: LRU replacement, write-through with no-write-allocate
+Address: 32 bits = tag 27 | index 1 | offset 4, in a main memory of 4 GiB
+Trace: traces/snack-drawer.trace, 16 accesses
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)      0     0       0         -          -
+  reads (R)       14     5       9   35.71 %    64.29 %
+  writes (W)       2     1       1   50.00 %    50.00 %
+  total           16     6      10   37.50 %    62.50 %
+
+Misses by cause
+  cause       misses    share
+  compulsory       6  60.00 %
+  capacity         3  30.00 %
+  conflict         1  10.00 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read              9    144
+  blocks written back      0      0
+  words written            2      8
+  lines evicted            6      -
+  dirty lines left         0      -
+
+Cache contents (LRU: age 0 is the line used last; the oldest leaves first)
+  set  way  V  D  tag        block       age
+    0    0  1  0  0x0000088  0x00001100    1
+         1  1  0  0x0000081  0x00001020    0
+    1    0  1  0  0x0000080  0x00001010    0
+         1  0  0  -          -             -
+exit 0

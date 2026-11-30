@@ -1,0 +1,26 @@
+Cache: 64 B, 16-byte blocks, fully associative: one set of 4 lines
+Policies: LRU replacement, write-back with write-allocate
+Address: 32 bits = tag 28 | index 0 | offset 4, in a main memory of 4 GiB
+Trace: -, 3 accesses
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)      0     0       0         -          -
+  reads (R)        2     0       2    0.00 %   100.00 %
+  writes (W)       1     1       0  100.00 %     0.00 %
+  total            3     1       2   33.33 %    66.67 %
+
+Misses by cause
+  cause       misses     share
+  compulsory       2  100.00 %
+  capacity         0    0.00 %
+  conflict         0    0.00 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read              2     32
+  blocks written back      0      0
+  words written            0      0
+  lines evicted            0      -
+  dirty lines left         1      -
+exit 0

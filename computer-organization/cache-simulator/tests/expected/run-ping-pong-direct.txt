@@ -1,0 +1,33 @@
+Cache: 64 B, 16-byte blocks, direct-mapped: 4 lines
+Policies: LRU replacement, write-back with write-allocate
+Address: 32 bits = tag 26 | index 2 | offset 4, in a main memory of 4 GiB
+Trace: traces/ping-pong.trace, 16 accesses
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)      0     0       0         -          -
+  reads (R)       16     0      16    0.00 %   100.00 %
+  writes (W)       0     0       0         -          -
+  total           16     0      16    0.00 %   100.00 %
+
+Misses by cause
+  cause       misses    share
+  compulsory       4  25.00 %
+  capacity         0   0.00 %
+  conflict        12  75.00 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read             16    256
+  blocks written back      0      0
+  words written            0      0
+  lines evicted           14      -
+  dirty lines left         0      -
+
+Cache contents (LRU: age 0 is the line used last; the oldest leaves first)
+  set  way  V  D  tag        block       age
+    0    0  1  0  0x0000081  0x00002040    0
+    1    0  1  0  0x0000081  0x00002050    0
+    2    0  0  0  -          -             -
+    3    0  0  0  -          -             -
+exit 0

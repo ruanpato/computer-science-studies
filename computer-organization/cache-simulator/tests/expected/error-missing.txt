@@ -1,0 +1,2 @@
+stderr: error: cannot read traces/no-such-file.trace: No such file or directory
+exit 2

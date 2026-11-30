@@ -1,0 +1,33 @@
+Cache: 64 B, 16-byte blocks, fully associative: one set of 4 lines
+Policies: FIFO replacement, write-back with write-allocate
+Address: 32 bits = tag 28 | index 0 | offset 4, in a main memory of 4 GiB
+Trace: traces/snack-drawer.trace, 16 accesses
+
+Accesses
+  access       count  hits  misses  hit rate  miss rate
+  fetches (I)      0     0       0         -          -
+  reads (R)       14     6       8   42.86 %    57.14 %
+  writes (W)       2     2       0  100.00 %     0.00 %
+  total           16     8       8   50.00 %    50.00 %
+
+Misses by cause
+  cause       misses    share
+  compulsory       6  75.00 %
+  capacity         2  25.00 %
+  conflict         0   0.00 %
+
+Main memory traffic
+  what                 count  bytes
+  blocks read              8    128
+  blocks written back      2     32
+  words written            0      0
+  lines evicted            4      -
+  dirty lines left         0      -
+
+Cache contents (FIFO: arrival 0 is the block that came in last; the earliest leaves first)
+  set  way  V  D  tag        block       arrival
+    0    0  1  0  0x0000120  0x00001200        3
+         1  1  0  0x0000130  0x00001300        2
+         2  1  0  0x0000100  0x00001000        1
+         3  1  0  0x0000102  0x00001020        0
+exit 0

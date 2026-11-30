@@ -1,0 +1,11 @@
+Cache: 256 B in 16 lines of 16 bytes, write-back with write-allocate
+Trace: traces/matrix-rows.trace, 524 accesses (instruction fetches skipped)
+Hit rate of each replacement policy for each number of ways:
+  policy   direct    2-way    4-way    8-way    fully
+  lru     75.38 %  75.38 %  75.38 %  75.38 %  75.38 %
+  fifo    75.38 %  75.38 %  75.38 %  75.38 %  75.38 %
+  mru     75.38 %  78.44 %  78.44 %  78.44 %  78.44 %
+  lfu     75.38 %  75.38 %  75.38 %  75.38 %  75.38 %
+  random  75.38 %  75.38 %  75.38 %  75.76 %  75.95 %
+Best: 2-way: mru; 4-way: mru; 8-way: mru; fully: mru. In the other columns every policy ties.
+exit 0

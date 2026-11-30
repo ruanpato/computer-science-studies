@@ -1,5 +1,7 @@
 # The cache simulator in Python, with the standard library only; tests/run-tests.sh runs the unit
-# tests and the comparison with the list-based model of tests/reference.py.
+# tests, the comparison with the list-based model and the end-to-end runs of the command line.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m cachesim"
+demo = "sh demo.sh"
 clean = "rm -rf build"

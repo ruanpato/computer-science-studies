@@ -1,0 +1,2 @@
+stderr: error: the access of 4 bytes at 0x1000 falls outside the main memory of 4 KiB; use --memory-size to make it larger
+exit 2

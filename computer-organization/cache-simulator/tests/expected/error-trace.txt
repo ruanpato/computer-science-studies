@@ -1,0 +1,2 @@
+stderr: error: build/bad.trace, line 2: unknown access kind 'Q'; use I, R or W
+exit 2

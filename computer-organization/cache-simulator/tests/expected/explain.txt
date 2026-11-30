@@ -1,0 +1,8 @@
+Address 0x10010044 in a 32-bit address space
+  field   bits  binary                      value
+  tag       23  00010000000000010000000  0x080080
+  index      4  0010                            2
+  offset     5  00100                           4
+It lies in the block of bytes 0x10010040 to 0x1001005f,
+which can only go to set 2, in any of its 2 ways.
+exit 0

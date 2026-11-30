@@ -1,0 +1,12 @@
+stderr: usage: python -m cachesim run [-h] [--skip-fetches] [--cache-size SIZE]
+stderr:                               [--block-size SIZE]
+stderr:                               [--mapping {direct,set-associative,fully-associative}]
+stderr:                               [--ways N] [--policy {lru,fifo,mru,lfu,random}]
+stderr:                               [--write {write-back,write-through}]
+stderr:                               [--write-allocate | --no-write-allocate]
+stderr:                               [--memory-size SIZE] [--seed SEED] [--no-color]
+stderr:                               [--sets {used,all,none}] [--flush]
+stderr:                               [--hit-time CYCLES] [--miss-penalty CYCLES]
+stderr:                               trace
+stderr: python -m cachesim run: error: argument --cache-size: cannot read the size 'lots'; write it in bytes, such as 64, 4KiB or 1MiB
+exit 2

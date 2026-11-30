@@ -1,0 +1,11 @@
+Cache: 64 B in 4 lines of 16 bytes, write-back with write-allocate
+Trace: traces/snack-drawer.trace, 16 accesses
+Hit rate of each replacement policy for each number of ways:
+  policy   direct    2-way    fully
+  lru     43.75 %  37.50 %  37.50 %
+  fifo    43.75 %  31.25 %  50.00 %
+  mru     43.75 %  43.75 %  56.25 %
+  lfu     43.75 %  43.75 %  56.25 %
+  random  43.75 %  37.50 %  43.75 %
+Best: 2-way: mru, lfu; fully: mru, lfu. In the other columns every policy ties.
+exit 0

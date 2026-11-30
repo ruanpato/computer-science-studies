@@ -1,0 +1,2 @@
+stderr: error: the cache size (100 B) must be a positive multiple of the block size (16 B)
+exit 2

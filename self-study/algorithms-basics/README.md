@@ -1,60 +1,25 @@
-# Basic #
+**English** · [Português](README.pt-BR.md)
 
-Repositório criado para armazenar implementações básicas de algoritmos e alguns pequenos projetos.
+# Algorithms basics
 
-## Pequenos projetos ##
+The folder where the small programs of this area started. Each program now has a folder of its own:
+[subsets](../subsets/README.md), [iterative-fibonacci](../iterative-fibonacci/README.md),
+[troop-splitter](../troop-splitter/README.md) and [news-scraper](../news-scraper/README.md). What stays
+here:
 
-Como dito este repositório foi criado com o intuito de armanenar algumas implementações básicas e alguns pequenos projetos. 
+| Folder | What it holds |
+|---|---|
+| [py_implementations](py_implementations/README.md) | the [voice commands](py_implementations/voice_recognition/README.md) for the troop splitter, as a plan without code |
 
-1. Projeto 0
-2. Projeto 1
+## The rules of the folder
 
-### Padrões ###
+The folder had rules of its own for names, layout and code:
 
-**Diretórios:**
+- folders and files in lower case, with `_` in place of spaces, and only the letters `a` to `z`, the digits
+  and `_`;
+- every file with an extension, so that the compiled programs, which have none, stay out of Git, and test
+  inputs with `.in`;
+- in every folder, a README with a title, the purpose, the tools, how to use it and the author;
+- code indented with four spaces, with names that say what they hold, and comments.
 
-* **Todo diretório deve ser nomeado seguindo o padrão:**
-  * Letras minusculas (é mais prático de acessar no terminal)
-  * Caso o nome tenha mais de uma palavara deve se usar underline **\_** como se fosse o espaço, exemplo:
-    * diretorio_com_mais_de_uma_palavra_0/
-  * Deve ter o nome composto apenas por:
-    * Letras do alfabeto latino básico (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
-    * Algarismos arábicos (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
-    * Caractere underline(no lugar de espaço) ( \_ )
-
-* **Todos diretório deve ter um README.md com esses tópicos:**  
-  * Título com uma breve descrição do projeto
-  * Para que serve, objetivo
-  * Quais ferramentas utilizadas
-  * Como usar (Quando finalizado)
-  * Autor(es)  (exemplo no final deste arquivo)
-  
-Obs. Padrões de Diretórios também são válidos para quaisquer sub-diretórios.
-  
-**Arquivos:**
-
-* **Todos os arquivos devem ser nomeados seguindo o padrão:**
-  * Letras minusculas (é mais prático de acessar no terminal)
-  * Caso o nome tenha mais de uma palavara deve se usar underline **\_** como se fosse o espaço, exemplo:
-    * arquivo_com_mais_de_uma_palavra_0.extensao
-  * Deve ter o nome composto apenas por:
-    * Letras do alfabeto latino básico (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
-    * Algarismos arábicos (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
-    * Caractere underline(no lugar de espaço) ( \_ )
-    * Deve possuir uma extensão, pois o .gitignore irá ignora-lo, caso não tenha visando evitar o upload de por exemplo arquivos gerados através da compilação usando o GNU-GCC, caso por exemplo seja um arquivo de entrada para teste deve ter a extensão ".in".
-
-**Códigos:**
-
-* **Visando as boas práticas de programação os códigos devem no mínimo:**
-  1. Ser identados (utilizando identação de quatro espaços).
-  2. Ter Variáveis, constantes e funções nomeadas maneira intuitiva.
-  3. Ser comentados.
-
-#### Ferramentas utilizadas ####
-
-* [gcc](https://gcc.gnu.org/) - GNU-GCC coleção de compiladores
-* [Python](https://www.python.org/) - Python interpretador
-
-#### Autor ####
-
-* **Ruan Pato** - *Códigos implementados* - [Ruan Pato](https://github.com/ruanpato)
+The conventions of the repository today are in [docs/conventions.md](../../docs/conventions.md).

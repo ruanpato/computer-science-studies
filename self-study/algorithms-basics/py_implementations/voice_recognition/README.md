@@ -1,26 +1,38 @@
-# Reconhecimento de fala/voz #
+**English** · [Português](README.pt-BR.md)
 
-Diretório criado para armazenar simples implementações de códigos para reconhecimento de fala/voz.
+# Voice commands for the troop splitter
 
-## Objetivo ##
+The plan of a voice interface for the [troop splitter](../../../troop-splitter/README.md): the user asks
+aloud how many troops a commander has, and the program answers aloud. This folder holds only the plan; no
+code of it was written.
 
-Dividir uma quantidade *n* tipo de tropas de *m* níveis diferentes para uma quantidade *o* de comandantes para o jogo Rise of Kingdoms e permitir que o usuário escute quando solicitado a quantidade de tropas(total ou específica) por comandante, que será dividida segundo determinadas funções (o usuário também poderá solicitar que qual tipo de divisão quer)
+| | |
+|---|---|
+| Area | [Self-study](../../../README.md) |
+| Language and tools | Python; the plan names the libraries below |
+| Runs in | nothing to run |
 
-### Padrões ###
+## What it asks
 
-Este projeto segue os padrões encontrados [Neste Link](https://github.com/ruanpato/basics#padr%C3%B5es).
+Share $n$ kinds of troops, each at $m$ levels, among $o$ commanders of the game Rise of Kingdoms, and let
+the user hear the result.
 
-### Ferramentas utilizadas ###
+- split the troops by one of several rules, chosen by the user;
+- listen to a question such as "how many level 1 archers does the first commander have" and recognise it;
+- answer it aloud with the number, for one kind of troop or for the total of a commander.
 
-[Python](https://www.python.org/) - Interpretador Python versão 3.7.3.  
-**Bibliotecas Python:**
+The plan names SpeechRecognition and PyAudio to listen, and gTTS, pyttsx3 and playsound to speak.
 
-* [gTTS](https://pypi.org/project/gTTS/) - (Google Text-To-Speech) biblioteca para conversão de texto para voz.
-* [playsound](https://pypi.org/project/playsound/) - Biblioteca para tocar sons (multiplataforma).
-* [PyAudio](https://pypi.org/project/PyAudio/) - Biblioteca para saída/entrada de aúdio multiplataforma.
-* [pyttsx](https://pypi.org/project/pyttsx3/) - Biblioteca para conversão de texto em voz que funciona offline.
-* [SpeechRecognition](https://pypi.org/project/SpeechRecognition/) - Biblioteca para reconhecimento de voz(online e offline).
+## How to run
 
-#### Autor ####
+There is nothing to run: the folder has no code and no `work.toml`. The splitting itself is in the
+[troop splitter](../../../troop-splitter/README.md), which reads the number of commanders from the keyboard.
 
-**Ruan Pato** - Códigos implementados - [Ruan Pato](https://github.com/ruanpato)
+## Concepts
+
+The splitting rule that exists, quotient and remainder, is explained in
+[subsets, sequences and fair shares](../../../notes/subsets-sequences-and-shares.md#sharing-by-integer-division).
+
+## Limitations
+
+- No code of the voice interface was written: no recognition, no speech and no choice of splitting rule.

@@ -6,7 +6,13 @@ if (process.argv.length < 3) {
   );
   process.exit(2);
 }
-const input = readFileSync(process.argv[2], "utf8");
+let input;
+try {
+  input = readFileSync(process.argv[2], "utf8");
+} catch (error) {
+  console.error(`error: cannot read ${process.argv[2]}: ${error.message}`);
+  process.exit(1);
+}
 const [nText, eText, cText] = input.split("\n")[0].trim().split(/\s+/);
 
 let x, y;

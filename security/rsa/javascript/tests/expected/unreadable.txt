@@ -1,0 +1,2 @@
+error: cannot read missing.in: ENOENT: no such file or directory, open 'missing.in'
+exit 1

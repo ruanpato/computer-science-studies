@@ -33,6 +33,7 @@ check format "the JavaScript files follow prettier, with the indentation of the 
     prettier --check --log-level warn rsa.js eslint.config.js package.json
 check lint "rsa.js passes the rules of eslint.config.js" eslint rsa.js eslint.config.js
 check no-file "without a file, the program prints how to call it and exits with 2" sh -c 'node rsa.js; echo "exit $?"'
+check unreadable "a file that cannot be read stops the program with a message and exit status 1"     sh -c 'node rsa.js missing.in; echo "exit $?"'
 
 expected=../tests/expected
 for input in ../tests/cases/*.in; do

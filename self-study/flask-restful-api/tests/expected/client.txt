@@ -1,3 +1,4 @@
-GET /api/Hello: 404 None
-POST /api/Hello: 404 None
+GET /api/Hello: 500 {'message': 'Internal Server Error'}
+POST /api/Hello: 500 {'message': 'Internal Server Error'}
+error: TypeError: Hello.post() takes 0 positional arguments but 1 was given
 exit 0

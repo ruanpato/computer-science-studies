@@ -17,8 +17,8 @@ circleArea r = pi * r ^ (2 :: Int)
 -- Returns the absolute value of an integer
 vAbs :: Integer -> Integer
 vAbs n
-  | n > 0 = n
-  | n < 0 = -n
+  | n >= 0 = n
+  | otherwise = -n
 
 -- Return -1 if n is negative, 0 if n is zero, otherwise returns 1
 sign :: Int -> Int

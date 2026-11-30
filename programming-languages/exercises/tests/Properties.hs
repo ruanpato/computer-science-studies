@@ -64,7 +64,7 @@ main = do
   check "double x is 2 * x" ints (\x -> double x == 2 * x)
   check "quadruple x is 4 * x" ints (\x -> quadruple x == 4 * x)
   check "circleArea r is pi * r * r" doubles (\r -> circleArea r `closeTo` (pi * r * r))
-  check "vAbs n is abs n for n /= 0" (filter (/= 0) (map toInteger ints)) (\n -> vAbs n == abs n)
+  check "vAbs n is abs n, also for zero" (map toInteger ints) (\n -> vAbs n == abs n)
   check "sign n is signum n" ints (\n -> sign n == signum n)
   same "verifyIfListOrFirstListIsEmpty [] is True" (verifyIfListOrFirstListIsEmpty ([] :: [[Int]])) True
   check

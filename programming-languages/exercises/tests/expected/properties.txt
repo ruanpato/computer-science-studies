@@ -2,7 +2,7 @@
 ok      double x is 2 * x
 ok      quadruple x is 4 * x
 ok      circleArea r is pi * r * r
-ok      vAbs n is abs n for n /= 0
+ok      vAbs n is abs n, also for zero
 ok      sign n is signum n
 ok      verifyIfListOrFirstListIsEmpty [] is True
 ok      verifyIfListOrFirstListIsEmpty (x : xs) is null x

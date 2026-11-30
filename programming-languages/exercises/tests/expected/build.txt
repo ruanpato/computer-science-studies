@@ -1,3 +1,2 @@
-Basics.hs: warning: [GHC-62161] [-Wincomplete-patterns]
 Recursion.hs: warning: [GHC-62161] [-Wincomplete-patterns]
 exit 0

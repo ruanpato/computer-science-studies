@@ -1,3 +1,5 @@
+{-# OPTIONS_GHC -Wno-x-partial #-}
+
 -- Examples of recursive functions
 module Recursion where
 
@@ -28,13 +30,13 @@ lengthList list = if null list
 -- Gets the length of a list recursively, with pattern matching
 lengthList' :: Num p => [a] -> p
 lengthList' [] = 0
-lengthList' (x:xs) = 1 + lengthList' xs
+lengthList' (_:xs) = 1 + lengthList' xs
 
 -- Concatenates two lists, with pattern matching
 (++++) :: [a] -> [a] -> [a]
 [] ++++ secondList = secondList
-(head:tail) ++++ secondList = head : (tail ++++ secondList)
+(first:rest) ++++ secondList = first : (rest ++++ secondList)
 
 reverse'' :: [a] -> [a]
 reverse'' [] = []
-reverse'' (head:tail) = reverse'' tail ++++ [head]
+reverse'' (first:rest) = reverse'' rest ++++ [first]

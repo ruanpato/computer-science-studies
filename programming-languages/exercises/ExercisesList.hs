@@ -1,7 +1,5 @@
 module ExercisesList where
 
-import Data.Bool
-
 -- Ex 1
 salaryCalculate :: Fractional a => a -> a
 salaryCalculate salary = salary*1.1 - salary*0.07
@@ -31,4 +29,4 @@ type Contact = (String, String)
 contacts :: [Contact]
 contacts = [("Samuel", "1111"), ("Maria", "2222"), ("Sandra", "3333")]
 filterContactsNames :: [Contact] -> String -> [Contact]
-filterContactsNames list specificName = filter (\(contactName, contactId) -> contactName == specificName) list
+filterContactsNames list specificName = filter (\(contactName, _) -> contactName == specificName) list

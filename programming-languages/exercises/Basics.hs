@@ -1,7 +1,6 @@
-module Basics where
+{-# OPTIONS_GHC -Wno-x-partial #-}
 
-import Data.Bool
-import Data.Foldable
+module Basics where
 
 -- Receives an int and returns it added to itself
 double :: Int -> Int
@@ -13,7 +12,7 @@ quadruple x = double(x) + double(x)
 
 -- Calculates the area of a circle
 circleArea :: Floating a => a -> a
-circleArea r = pi * r^2
+circleArea r = pi * r ^ (2 :: Int)
 
 -- Returns the absolute value of an integer
 vAbs :: Integer -> Integer
@@ -36,11 +35,11 @@ lengthEqualOne x = not (null x) && null (tail x)
 
 -- Practice exercise 1: a function that calculates the square of twice its argument
 quadrupledSquare :: Int -> Int
-quadrupledSquare x = (x * 2) ^ 2
+quadrupledSquare x = (x * 2) ^ (2 :: Int)
 
 -- Practice exercise 2: a function that calculates twice the square of its argument
 squareQuadrupled :: Int -> Int
-squareQuadrupled x = (x ^ 2) * 2
+squareQuadrupled x = (x ^ (2 :: Int)) * 2
 
 -- Practice exercise 3: a function that receives three grades of a student and returns their average
 averageGrades :: Fractional a => a -> a -> a -> a
@@ -68,7 +67,7 @@ triangleAreaWhere a b c = sqrt (s * (s - a) * (s - b) * (s - c))
 -- where with more than one clause
 whereUsage :: Num genericNum => genericNum -> genericNum
 whereUsage x = 3 + sumWithCMultipliedBySeven x + sumWithCMultipliedBySeven a + sumWithCMultipliedBySeven b
-  where sumWithCMultipliedBySeven x = x + 7 * c
+  where sumWithCMultipliedBySeven y = y + 7 * c
         a = 3 * c
         b = sumWithCMultipliedBySeven 2
         c = x * 20

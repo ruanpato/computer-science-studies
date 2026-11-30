@@ -30,7 +30,7 @@ firstNatural +++ secondNatural = (natAdd firstNatural secondNatural)
 natSub :: NAT -> NAT -> NAT
 natSub firstNatural secondNatural =
     case secondNatural of
-        Suc sucSecond -> (natSub (removeOneSuc firstNatural) (removeOneSuc secondNatural))
+        Suc _ -> (natSub (removeOneSuc firstNatural) (removeOneSuc secondNatural))
         Zero -> firstNatural
 (-=-) :: NAT -> NAT -> NAT
 firstNatural -=- secondNatural = (natSub firstNatural secondNatural)
@@ -77,7 +77,7 @@ natBiggerThan firstNatural secondNatural =
     case firstNatural of
         Zero -> False
         Suc Zero -> (firstBiggerThanSecond firstNatural secondNatural)
-        Suc sucFirst -> (natBiggerThan (natSub firstNatural oneInNat) (natSub secondNatural oneInNat))
+        Suc _ -> (natBiggerThan (natSub firstNatural oneInNat) (natSub secondNatural oneInNat))
 (>>>) :: NAT -> NAT -> Bool
 firstNatural >>> secondNatural = (natBiggerThan firstNatural secondNatural)
 
@@ -95,4 +95,4 @@ oneInNat = Suc Zero
 
 natIsZero :: NAT -> Bool
 natIsZero Zero = True
-natIsZero natural = False
+natIsZero _ = False

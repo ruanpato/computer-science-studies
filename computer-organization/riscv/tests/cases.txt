@@ -1,0 +1,37 @@
+# The recorded runs of the programs. Each line names a case, whose input is tests/input/<case>.in and
+# whose expected output is tests/expected/<case>.txt, and says what it demonstrates. The part of the name
+# before the first dot is the program. The tests of this folder run the RISC-V programs on these cases,
+# and the tests of c-versions/ run the C programs on the same ones.
+minimum.example             the smallest of six values, which appears twice: the first index wins
+minimum.negatives           the smallest of values that include negative numbers
+minimum.single              an array of one value is its own minimum, at index 0
+minimum.too-many            more values than the array holds are refused with exit status 1
+swap.example                swapping the first and the last of five values
+swap.same-position          swapping a position with itself leaves the array as it was
+swap.position-outside       a position past the end is refused with exit status 1
+sort.example                twelve values with repeats come out in ascending order
+sort.empty                  an empty array prints as (empty) and stays empty
+sort.reversed               eight values in descending order, where each swap puts two values in place
+sort.signs                  large values of both signs, each twice, are compared as signed numbers
+sort.full                   the 32 values the array holds, scattered between -50 and 50
+factorial.example           5! = 120, through five nested calls
+factorial.zero              0! = 1, the base case alone
+factorial.largest           12!, the largest factorial that fits in 32 bits
+factorial.too-large         13! does not fit in 32 bits, so 13 is refused with exit status 1
+fibonacci.example           fib(10) = 55 takes 177 calls
+fibonacci.zero              fib(0) = 0 in one call, the first base case
+fibonacci.one               fib(1) = 1 in one call, the second base case
+fibonacci.largest           fib(24) = 46368 takes 150049 calls
+fibonacci.negative          a negative n is refused with exit status 1
+multiply.example            13 x 11 adds 13 shifted by the bits 0, 1 and 3 of 11
+multiply.zero               a zero b needs no addition
+multiply.negative-a         a negative a works unchanged, since two's complement adds like unsigned
+multiply.wraps              65536 x 65536 = 2^32, which wraps to 0 in 32 bits
+times_table.example         the times table of 7, with the column of products aligned
+times_table.negative        the times table of -12, where the minus sign widens the column
+times_table.zero            the times table of 0, one character wide
+times_table.largest         the times table of 999, up to 9990
+triangle.example            five rows of Floyd's triangle, padded to two characters
+triangle.one                one row holds only the 1
+triangle.largest            twenty rows, up to 210, padded to three characters
+triangle.zero               zero rows are refused with exit status 1

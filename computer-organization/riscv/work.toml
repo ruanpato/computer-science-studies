@@ -1,0 +1,5 @@
+# The RISC-V programs run in RARS without its window; tests/run-tests.sh compares what they print.
+toolchain = "riscv"
+test = "sh tests/run-tests.sh"
+run = "sh run-program.sh"
+clean = "rm -rf build"

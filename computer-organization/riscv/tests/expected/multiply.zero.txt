@@ -1,0 +1,8 @@
+Multiplication by shifts and adds. Type two integers, one per line.
+0 x 1234:
+  bit 1 of b is 1: add a << 1 = 0, total 0
+  bit 4 of b is 1: add a << 4 = 0, total 0
+  bit 6 of b is 1: add a << 6 = 0, total 0
+  bit 7 of b is 1: add a << 7 = 0, total 0
+  bit 10 of b is 1: add a << 10 = 0, total 0
+0 x 1234 = 0

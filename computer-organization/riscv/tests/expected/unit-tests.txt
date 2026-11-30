@@ -1,0 +1,10 @@
+ok      multiply: products modulo 2^32, with negative factors
+ok      digit_count: characters of an integer, with the minus sign
+ok      factorial: n! for n from 0 to 12
+ok      fibonacci: fib(n) for n from 0 to 24
+ok      fibonacci: fib(n) takes 2 fib(n + 1) - 1 calls
+ok      min_index: index and value of the first smallest element
+ok      swap: exchanges two positions, or none when they are the same
+ok      selection_sort: 0, 1, 5 and 16 elements, with repeated and extreme values
+
+8 groups passed, 0 failed.

@@ -1,0 +1,6 @@
+Multiplication by shifts and adds. Type two integers, one per line.
+13 x 11:
+  bit 0 of b is 1: add a << 0 = 13, total 13
+  bit 1 of b is 1: add a << 1 = 26, total 39
+  bit 3 of b is 1: add a << 3 = 104, total 143
+13 x 11 = 143

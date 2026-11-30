@@ -1,0 +1,5 @@
+Multiplication by shifts and adds. Type two integers, one per line.
+-7 x 6:
+  bit 1 of b is 1: add a << 1 = -14, total -14
+  bit 2 of b is 1: add a << 2 = -28, total -42
+-7 x 6 = -42

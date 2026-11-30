@@ -1,0 +1,2 @@
+Recursive Fibonacci. Type n (0 to 24).
+fib(24) = 46368, computed in 150049 calls

@@ -1,0 +1,4 @@
+Multiplication by shifts and adds. Type two integers, one per line.
+65536 x 65536:
+  bit 16 of b is 1: add a << 16 = 0, total 0
+65536 x 65536 = 0

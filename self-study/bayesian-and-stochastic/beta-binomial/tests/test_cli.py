@@ -77,6 +77,16 @@ class Terminal(unittest.TestCase):
         self.assertEqual(text.count("checked:"), 5)
         self.assertTrue(text.rstrip().endswith("All 5 scenes passed."))
 
+    def test_everything_the_program_prints_is_ascii(self) -> None:
+        """The reports and the demo print only ASCII, which a Windows console in cp1252 can show."""
+        for argv in (
+            ["demo"],
+            ["update", "-x", "0", "-n", "5", "--future", "3"],
+            ["coverage"],
+        ):
+            _, text = run(*argv)
+            self.assertTrue(text.isascii(), argv)
+
     def test_plot_writes_three_svg_charts(self) -> None:
         """plot writes the three charts as SVG files that parse as XML."""
         with tempfile.TemporaryDirectory() as folder:

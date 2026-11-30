@@ -60,10 +60,10 @@ def play(out: TextIO, style) -> int:
 
     title("The Sleepy Sloths' goalkeeper stops none of five penalties")
     say(
-        "With 0 successes in 5 trials, p̂ = 0 and the Wald interval has width 0, as if p = 0 were certain."
+        "With 0 successes in 5 trials, x / n = 0 and the Wald interval has width 0, as if p = 0 were certain."
     )
     say(
-        "The other intervals have closed forms here: a Beta(1, b) has P(θ <= x) = 1 - (1 - x)^b."
+        "The other intervals have closed forms here: a Beta(1, b) has P(p <= t) = 1 - (1 - t)^b."
     )
     print(file=out)
     show(report(Beta(1, 1), 0, 5, 0.95, 0, style))
@@ -104,7 +104,7 @@ def play(out: TextIO, style) -> int:
     mean = sum(k * value for k, value in enumerate(pmf))
     if not check(
         close(sum(pmf), 1.0) and close(mean, 10 * 17 / 30),
-        "the predictive adds up to 1 and its mean is 10 × 17/30 = 5.666667",
+        "the predictive adds up to 1 and its mean is 10 * 17/30 = 5.666667",
     ):
         return 1
 

@@ -9,7 +9,10 @@ int multiplicative_inverse(int, int);
 
 int main(void) {
     int n, e, c, phi;
-    scanf("%d %d %d", &n, &e, &c);
+    if (scanf("%d %d %d", &n, &e, &c) != 3 || n < 2 || e < 1 || c < 0) {
+        fprintf(stderr, "error: the input must be three integers \"n e c\" with n > 1, e > 0 and c >= 0\n");
+        return 1;
+    }
     phi = calculate_phi(n);
     int inverted_mod = multiplicative_inverse(e, phi);
     printf("%lld\n", fast_exp(c, inverted_mod, n));

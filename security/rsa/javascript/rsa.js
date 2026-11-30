@@ -100,6 +100,17 @@ const multiplicativeInverse = (a, m) => {
   const n = parseInt(nText, 10);
   const e = parseInt(eText, 10);
   const c = parseInt(cText, 10);
+  const integer = /^\d+$/;
+  if (
+    ![nText, eText, cText].every((text) => integer.test(text)) ||
+    n < 2 ||
+    e < 1
+  ) {
+    console.error(
+      'error: the input must be three integers "n e c" with n > 1, e > 0 and c >= 0',
+    );
+    process.exit(1);
+  }
   const phi = parseInt(calculatePhi(n), 10);
   const d = multiplicativeInverse(e, phi);
   console.log(fastExp(c, d, n));

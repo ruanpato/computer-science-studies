@@ -211,13 +211,15 @@ computer, which is what post-quantum cryptography prepares for.
 
 ## Common mistakes
 
-- **An $e$ with no inverse.** If $\gcd(e, \varphi(n)) \ne 1$ there is no $d$. The programs do not check:
-  with $n = 3233$, $e = 2$ and $c = 2790$ they print 2790.
+- **An $e$ with no inverse.** If $\gcd(e, \varphi(n)) \ne 1$ there is no $d$, and the extended Euclidean
+  algorithm still gives an $x$. The programs check the gcd: with $n = 3233$, $e = 2$ and $c = 2790$ they
+  stop with an error instead of printing a number.
 - **A negative remainder.** In C and JavaScript the extended Euclidean algorithm can give a negative $x$,
   and `%` keeps the sign; add the modulus before the last `%`.
 - **Overflow.** $m^e$ must be reduced after every product, and the product of two numbers below $n$ needs
-  twice the bits of $n$. Even a sum overflows: `rsa.c` computes `x % m + m` as `int`, which overflows when
-  $\varphi(n)$ is above about $2^{30}$ (see the [limitations](../rsa/README.md#limitations)).
+  twice the bits of $n$. Even a sum or a test can overflow: `x % m + m` can pass $2^{31}$ when $\varphi(n)$ is
+  above $2^{30}$, and `i * i <= n` passes it when $n$ is near $2^{31}$, so `rsa.c` adds as `long long` and
+  tests `i <= n / i` (see the [tests](../rsa/README.md#tests)).
 - **A message as large as $n$.** Decryption gives $m \bmod n$, so a message $m \ge n$ comes back as
   another number.
 - **RSA without padding.** Textbook RSA is deterministic, so the same message always gives the same

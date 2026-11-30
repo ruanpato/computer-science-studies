@@ -58,9 +58,17 @@ $ node rsa.js ../tests/cases/textbook.in
 65
 $ node rsa.js ../tests/cases/five-digit-primes.in
 123456
+$ node rsa.js tests/cases/large-exponent.in
+3206150494
+$ node rsa.js ../tests/cases/no-inverse.in
+error: e = 2 has no inverse modulo phi(n) = 3120, so there is no private key
 $ node rsa.js
 usage: node rsa.js <file>, where the first line of the file is "n e c"
 ```
+
+The numbers of the first line may be separated by any run of spaces and tabs. A file that cannot be read,
+a line that is not three integers with $n > 1$, $e > 0$ and $c \ge 0$, and an $e$ with no inverse modulo
+$\varphi(n)$ each stop the program with an error and exit status 1, with the same messages as `rsa.c`.
 
 ## Concepts
 
@@ -70,8 +78,9 @@ the extended Euclidean algorithm in `extendedGCD` and `multiplicativeInverse`, a
 
 - **Numbers.** A JavaScript number is a 64-bit float, exact for integers up to $2^{53}$. The products of
   `fastExp` reach $n^2$, so it multiplies as `BigInt` and turns the remainder back into a number.
-- **Bitwise operators.** `q & 1` and `q >> 1` turn their operand into a 32-bit signed integer, so the
-  exponent `fastExp` reads bit by bit has to be below $2^{31}$.
+- **Bits without bitwise operators.** `&` and `>>` turn their operands into 32-bit signed integers, and
+  $d$ can pass $2^{31}$, so `fastExp` reads the lowest bit of the exponent with `q % 2` and drops it with
+  `Math.trunc(q / 2)`.
 
 ```mermaid
 flowchart LR
@@ -92,9 +101,14 @@ The full explanation, with a worked example of each step, is in [RSA](../../note
 - `lint`: `rsa.js` and `eslint.config.js` pass the rules of `eslint.config.js`: `no-undef`,
   `no-unused-vars`, `no-redeclare`, `no-shadow`, `no-var`, `prefer-const` and `eqeqeq`;
 - `no-file`: without an argument, the program prints how to call it and exits with 2;
+- `unreadable`: with a file that does not exist, the program prints `error: cannot read`, the file and the
+  reason, and exits with 1;
 - one check per file of `../tests/cases/`, compared with `../tests/expected/`, the files that `rsa.c` is
-  checked against: both programs give the same message for the same case. The five cases are listed in
-  [rsa](../README.md#tests).
+  checked against: both programs give the same message, or the same error, for the same case. The cases
+  are listed in [rsa](../README.md#tests);
+- one check per file of `tests/cases/`, the cases of this work alone, compared with `tests/expected/`.
+  `large-exponent` is $n = 9\,999\,999\,967$, a prime, $e = 65537$ and $c = 12345$: $n$ does not fit in the
+  `int` of `rsa.c`, and $d = 5\,251\,079\,525$ is above $2^{31}$. The message is $3\,206\,150\,494$.
 
 ```sh
 ./run security/rsa/javascript test
@@ -106,14 +120,10 @@ work and are not written.
 
 ## Limitations
 
-- The exponent `fastExp` gets, $d$, must be below $2^{31}$, because of `q & 1` and `q >> 1`. With
-  $n = 9\,999\,999\,967$, $e = 65537$ and $c = 12345$, $d = 5\,251\,079\,525$, and the program prints $4\,969\,342\,194$
-  instead of $3\,206\,150\,494$.
-- `calculatePhi` and `extendedGCD` work on numbers, which are exact only up to $2^{53}$.
-- The numbers must be separated by exactly one space: with two spaces between them the program prints 1.
-- A file that cannot be read stops the program with the stack trace of Node.js; an empty file prints 1.
-- Nothing checks that $e$ has an inverse modulo $\varphi(n)$: with $n = 3233$, $e = 2$ and $c = 2790$ it
-  prints 2790, which is not a message.
+- `calculatePhi` and `extendedGCD` work on numbers, which are exact only up to $2^{53}$, and nothing checks
+  that $n$, $e$ and $c$ are below it.
+- Only the first line of the file is read; `rsa.c` reads the three numbers wherever they are in its input.
+- The error for the input does not say which of the three numbers is wrong.
 - It is textbook RSA, with no padding, and it decrypts only, like the C version.
 
 ## References

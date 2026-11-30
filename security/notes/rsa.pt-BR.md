@@ -213,14 +213,16 @@ computador quântico grande, e é para isso que a criptografia pós-quântica se
 
 ## Erros comuns
 
-- **Um $e$ sem inverso.** Se $\gcd(e, \varphi(n)) \ne 1$, não existe $d$. Os programas não conferem: com
-  $n = 3233$, $e = 2$ e $c = 2790$ eles imprimem 2790.
+- **Um $e$ sem inverso.** Se $\gcd(e, \varphi(n)) \ne 1$, não existe $d$, e o algoritmo de Euclides
+  estendido ainda dá um $x$. Os programas conferem o mdc: com $n = 3233$, $e = 2$ e $c = 2790$ eles param
+  com um erro em vez de imprimir um número.
 - **Um resto negativo.** Em C e em JavaScript, o algoritmo de Euclides estendido pode dar um $x$ negativo,
   e o `%` mantém o sinal; some o módulo antes do último `%`.
 - **Estouro.** $m^e$ tem de ser reduzido depois de cada produto, e o produto de dois números abaixo de $n$
-  precisa do dobro dos bits de $n$. Até uma soma estoura: o `rsa.c` calcula `x % m + m` como `int`, o que
-  estoura quando $\varphi(n)$ passa de mais ou menos $2^{30}$ (veja as
-  [limitações](../rsa/README.pt-BR.md#limitações)).
+  precisa do dobro dos bits de $n$. Até uma soma ou um teste pode estourar: `x % m + m` pode passar de
+  $2^{31}$ quando $\varphi(n)$ passa de $2^{30}$, e `i * i <= n` passa quando $n$ chega perto de $2^{31}$,
+  então o `rsa.c` soma como `long long` e testa `i <= n / i` (veja os
+  [testes](../rsa/README.pt-BR.md#testes)).
 - **Uma mensagem do tamanho de $n$.** A decifração dá $m \bmod n$, então uma mensagem $m \ge n$ volta como
   outro número.
 - **RSA sem preenchimento.** O RSA de livro é determinístico, então a mesma mensagem sempre dá o mesmo

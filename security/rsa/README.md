@@ -66,10 +66,14 @@ $ build/rsa < tests/cases/five-digit-primes.in
 123456
 $ echo "3233 2753 65" | build/rsa
 2790
+$ echo "3233 2 2790" | build/rsa
+error: e = 2 has no inverse modulo phi(n) = 3120, so there is no private key
 ```
 
-The last line gives the private exponent $d = 2753$ in place of $e$: the program then takes $17$ as the
-inverse and encrypts 65, the message of the first line, back into 2790.
+The third command gives the private exponent $d = 2753$ in place of $e$: the program then takes $17$ as the
+inverse and encrypts 65, the message of the first line, back into 2790. In the last one, $e = 2$ and
+$\varphi(3233) = 3120$ are both even, so there is no $d$; the program says so and exits with 1, as it does
+when the input is not three integers with $n > 1$, $e > 0$ and $c \ge 0$.
 
 ## Concepts
 
@@ -82,7 +86,8 @@ inverse and encrypts 65, the message of the first line, back into 2790.
   $O(\sqrt{n})$ divisions: about 10,000 for the largest case here, and far more than can ever be done for
   the 2048-bit moduli in use today.
 - **Extended Euclidean algorithm.** `extended_gcd` finds $x$ and $y$ with $ex + \varphi(n) y = 1$, so
-  $x \bmod \varphi(n)$ is $d$. It takes $O(\log \varphi(n))$ steps.
+  $x \bmod \varphi(n)$ is $d$. It takes $O(\log \varphi(n))$ steps. It also leaves $\gcd(e, \varphi(n))$ in
+  `d`; when that is not 1, $e$ has no inverse and the program stops with an error.
 - **Square-and-multiply.** `fast_exp` reads the bits of the exponent from the lowest, squares the base at
   each bit and multiplies it into the result when the bit is 1: $O(\log d)$ multiplications instead of $d$.
 
@@ -104,7 +109,10 @@ The full explanation, with a worked example of each step, is in [RSA](../notes/r
 - `format`: `rsa.c` follows the `.clang-format` of the repository;
 - `memcheck`: on the textbook case, Memcheck, the memory error detector of Valgrind, finds no invalid read
   or write and no leak;
-- one check per file of `tests/cases/`: the message the program prints, and its exit status.
+- `undefined`: every case runs with a build under UndefinedBehaviorSanitizer (`make build/rsa-ubsan`), and
+  none overflows an `int` or divides by zero;
+- one check per file of `tests/cases/`: the message the program prints, or its error, and its exit status.
+  Each case runs under `timeout 60`, so a case that does not end fails with exit status 124.
 
 | Case | $n = p \cdot q$ | $e$ | $c$ | $d$ | Message |
 |---|---|---|---|---|---|
@@ -113,6 +121,19 @@ The full explanation, with a worked example of each step, is in [RSA](../notes/r
 | `three-digit-primes` | $11413 = 101 \cdot 113$ | 3533 | 5761 | 6597 | 9726 |
 | `four-digit-primes` | $1022117 = 1009 \cdot 1013$ | 65537 | 517537 | 832193 | 2023 |
 | `five-digit-primes` | $100160063 = 10007 \cdot 10009$ | 65537 | 57043641 | 35910881 | 123456 |
+| `large-totient` | $1\,433\,895\,289 = 37747 \cdot 37987$ | 65537 | $1\,067\,818\,341$ | $714\,229\,721$ | 271828 |
+| `largest-int-prime` | $2^{31} - 1 = 2\,147\,483\,647$, a prime | 65537 | $240\,663\,796$ | $1\,431\,677\,609$ | 31415926 |
+
+In `large-totient`, $\varphi(n)$ is above $2^{30}$, so $x + \varphi(n)$ no longer fits in an `int`; in
+`largest-int-prime`, the trial division goes up to 46340, the largest $i$ with $i^2$ below $2^{31}$. The
+other cases check the input:
+
+| Case | Input | What the program prints |
+|---|---|---|
+| `extra-spaces` | the textbook case, with two spaces and two tabs between the numbers | 65 |
+| `empty` | nothing | `error: the input must be three integers "n e c" with n > 1, e > 0 and c >= 0`, exit status 1 |
+| `zero-modulus` | `0 17 2790` | the same error |
+| `no-inverse` | `3233 2 2790` | `error: e = 2 has no inverse modulo phi(n) = 3120, so there is no private key`, exit status 1 |
 
 The work [rsa/javascript](javascript/README.md) runs `rsa.js` on the same cases and compares with the same
 expected files, so both programs decrypt every case to the same message.
@@ -126,17 +147,9 @@ A failed check prints the difference between the expected file and what the prog
 
 ## Limitations
 
-- $n$, $e$ and $c$ are read as `int`, so they must be below $2^{31}$; a larger value overflows without a
-  message.
-- `multiplicative_inverse` computes `x % m + m` as `int`, which overflows when $\varphi(n)$ is above about
-  $2^{30}$. With $n = 2\,147\,395\,591 = 11^2 \cdot 383 \cdot 46337$, $e = 65537$ and $c = 12345$ the program
-  did not end within 5 seconds, and UndefinedBehaviorSanitizer reports the overflow at that line.
-- For $n$ of at least $46340^2 = 2\,147\,395\,600$ with no factor below 46340, such as the prime $2^{31} - 1$,
-  `i * i` in `calculate_phi` also overflows `int`, as UndefinedBehaviorSanitizer reports.
-- Nothing checks that $e$ has an inverse modulo $\varphi(n)$: with $n = 3233$, $e = 2$ and $c = 2790$ the
-  program prints 2790, which is not a message.
-- Nothing checks that the input was read: with empty input the program stops with "Floating point
-  exception" and exit status 136.
+- $n$, $e$ and $c$ are read as `int` with `scanf`, so they must be below $2^{31}$; a larger value overflows
+  without a message, and the program works on another number.
+- The error for the input does not say which of the three numbers is wrong.
 - It is textbook RSA, with no padding, so the same message always gives the same ciphertext; RSA in use
   pads the message first (OAEP for encryption).
 - It decrypts only; it does not generate keys.

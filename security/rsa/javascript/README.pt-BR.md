@@ -58,9 +58,18 @@ $ node rsa.js ../tests/cases/textbook.in
 65
 $ node rsa.js ../tests/cases/five-digit-primes.in
 123456
+$ node rsa.js tests/cases/large-exponent.in
+3206150494
+$ node rsa.js ../tests/cases/no-inverse.in
+error: e = 2 has no inverse modulo phi(n) = 3120, so there is no private key
 $ node rsa.js
 usage: node rsa.js <file>, where the first line of the file is "n e c"
 ```
+
+Os números da primeira linha podem estar separados por qualquer sequência de espaços e tabulações. Um
+arquivo que não pode ser lido, uma linha que não é de três inteiros com $n > 1$, $e > 0$ e $c \ge 0$, e um
+$e$ sem inverso módulo $\varphi(n)$ param o programa com um erro e código de saída 1, com as mesmas
+mensagens do `rsa.c`.
 
 ## Conceitos
 
@@ -71,8 +80,9 @@ eleva-e-multiplica na `fastExp`. O que é próprio do JavaScript:
 - **Números.** Um número do JavaScript é um ponto flutuante de 64 bits, exato para inteiros até $2^{53}$.
   Os produtos da `fastExp` chegam a $n^2$, então ela multiplica como `BigInt` e converte o resto de volta
   em número.
-- **Operadores de bits.** `q & 1` e `q >> 1` convertem o operando num inteiro de 32 bits com sinal, então o
-  expoente que a `fastExp` lê bit a bit tem de ficar abaixo de $2^{31}$.
+- **Bits sem operadores de bits.** `&` e `>>` convertem os operandos em inteiros de 32 bits com sinal, e
+  $d$ pode passar de $2^{31}$, então a `fastExp` lê o bit mais baixo do expoente com `q % 2` e o descarta
+  com `Math.trunc(q / 2)`.
 
 ```mermaid
 flowchart LR
@@ -93,9 +103,14 @@ O `tests/run-tests.sh` roda estas conferências:
 - `lint`: `rsa.js` e `eslint.config.js` passam nas regras do `eslint.config.js`: `no-undef`,
   `no-unused-vars`, `no-redeclare`, `no-shadow`, `no-var`, `prefer-const` e `eqeqeq`;
 - `no-file`: sem argumento, o programa imprime como chamá-lo e sai com 2;
+- `unreadable`: com um arquivo que não existe, o programa imprime `error: cannot read`, o arquivo e o
+  motivo, e sai com 1;
 - uma conferência por arquivo de `../tests/cases/`, comparada com `../tests/expected/`, os arquivos com
-  que o `rsa.c` é conferido: os dois programas dão a mesma mensagem para o mesmo caso. Os cinco casos estão
-  listados em [rsa](../README.pt-BR.md#testes).
+  que o `rsa.c` é conferido: os dois programas dão a mesma mensagem, ou o mesmo erro, para o mesmo caso. Os
+  casos estão listados em [rsa](../README.pt-BR.md#testes);
+- uma conferência por arquivo de `tests/cases/`, os casos só deste trabalho, comparada com
+  `tests/expected/`. O `large-exponent` é $n = 9\,999\,999\,967$, um primo, $e = 65537$ e $c = 12345$: $n$ não
+  cabe no `int` do `rsa.c`, e $d = 5\,251\,079\,525$ passa de $2^{31}$. A mensagem é $3\,206\,150\,494$.
 
 ```sh
 ./run security/rsa/javascript test
@@ -107,15 +122,10 @@ trabalho em C e não são escritos.
 
 ## Limitações
 
-- O expoente que a `fastExp` recebe, $d$, tem de ficar abaixo de $2^{31}$, por causa de `q & 1` e
-  `q >> 1`. Com $n = 9\,999\,999\,967$, $e = 65537$ e $c = 12345$, $d = 5\,251\,079\,525$, e o programa imprime
-  $4\,969\,342\,194$ em vez de $3\,206\,150\,494$.
-- A `calculatePhi` e a `extendedGCD` trabalham com números, que só são exatos até $2^{53}$.
-- Os números têm de estar separados por exatamente um espaço: com dois espaços entre eles o programa
-  imprime 1.
-- Um arquivo que não pode ser lido para o programa com o stack trace do Node.js; um arquivo vazio imprime 1.
-- Nada confere se $e$ tem inverso módulo $\varphi(n)$: com $n = 3233$, $e = 2$ e $c = 2790$ ele imprime
-  2790, que não é mensagem nenhuma.
+- A `calculatePhi` e a `extendedGCD` trabalham com números, que só são exatos até $2^{53}$, e nada confere
+  se $n$, $e$ e $c$ ficam abaixo disso.
+- Só a primeira linha do arquivo é lida; o `rsa.c` lê os três números onde quer que estejam na entrada.
+- O erro da entrada não diz qual dos três números está errado.
 - É o RSA de livro, sem preenchimento, e só decifra, como a versão em C.
 
 ## Referências

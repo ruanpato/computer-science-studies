@@ -3,6 +3,7 @@ model: loads
 app: loads
 resources.hello: loads
 resources.helpers.database: loads
-resources.helpers.person_helper: ModuleNotFoundError: No module named 'database'
+Database Instance Created
+resources.helpers.person_helper: loads
 resources.models.person: ModuleNotFoundError: No module named 'resources.helpers.Person'
 exit 0

@@ -22,8 +22,21 @@ Na raiz do repositório:
 ./run competitive-programming/uri-online-judge/python test
 ```
 
-Cada arquivo tem no nome o número do seu problema, então o mesmo problema em duas linguagens tem o mesmo
-número: de 1001 a 1021 estão resolvidos em C++, em Python e, a maior parte, em Pascal.
+Cada arquivo tem no nome o número do seu problema no juiz, então o mesmo problema em duas linguagens tem o
+mesmo número: de 1001 a 1021 estão resolvidos em C++, em Python e, a maior parte, em Pascal. A tabela de cada
+trabalho liga o número à página do problema, e as entradas e saídas do problema `<p>` são `in/<p>in<n>` e
+`out/<p>out<n>`.
+
+O [`check-solutions.sh`](check-solutions.sh) compila cada solução e a roda nas entradas do seu problema; cada
+trabalho o roda na própria pasta no seu teste. Sem argumentos, ele confere as quatro pastas, o que pede GCC,
+Free Pascal, Make e Python 3, todos na imagem `c-cpp`:
+
+```sh
+./run competitive-programming/uri-online-judge/c shell    # depois, no shell:
+sh ../check-solutions.sh                                  # as quatro pastas, uma linha por solução
+```
+
+Nativamente, com essas ferramentas instaladas, rode `sh check-solutions.sh` nesta pasta.
 
 O [índice de técnicas](../techniques/README.pt-BR.md) lista estas soluções, e as de técnicas avançadas de
 programação, pela técnica que cada uma usa.

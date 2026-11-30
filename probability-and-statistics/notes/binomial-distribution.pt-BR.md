@@ -5,13 +5,13 @@
 Conte os sucessos num número fixo de tentativas independentes, cada uma com a mesma probabilidade de dar
 certo: caras em dez lançamentos de uma moeda, peças com defeito num lote de vinte, o número 6 em trinta
 lançamentos de um dado. Essa contagem segue a distribuição binomial. Este texto monta a fórmula dela a partir
-de uma árvore de tentativas, mostra como somá-la para "no máximo" e "no mínimo" e deduz a média e a
-variância.
+de uma árvore de tentativas, mostra como somá-la para "no máximo" e "no mínimo", deduz a média e a
+variância, e a calcula com logaritmos quando os fatoriais crescem demais para um computador.
 
 **Antes de ler:** o que é uma probabilidade, que as probabilidades de eventos disjuntos se somam e que a
 probabilidade de eventos independentes acontecerem juntos é o produto das probabilidades deles.
-**Neste repositório:** a [calculadora binomial em C](../binomial-distribution/cli/README.pt-BR.md) e a
-[versão web](../binomial-distribution/web/README.pt-BR.md), inacabada.
+**Neste repositório:** a [calculadora binomial em C e em Fortran](../binomial-distribution/cli/README.pt-BR.md)
+e a [versão web](../binomial-distribution/web/README.pt-BR.md), que calcula com logaritmos.
 
 ## Tentativas de Bernoulli
 
@@ -110,7 +110,16 @@ return (factorial((long long int)n) / (factorial((long long int)(n - x)) * facto
 ```
 
 A divisão dos fatoriais é uma divisão de inteiros, que aqui é exata, porque um coeficiente binomial é sempre
-um número inteiro.
+um número inteiro. O `binomial_distribution.f90` calcula o mesmo em Fortran, com os fatoriais em inteiros de
+64 bits e o resto em `real(16)`:
+
+```fortran
+binomial = real(factorial(whole_n)/(factorial(whole_n - whole_x)*factorial(whole_x)), qp)* &
+           p**whole_x*q**(whole_n - whole_x)
+```
+
+A versão web calcula os mesmos termos a partir dos logaritmos deles, como explica a seção
+[n grande: logaritmos](#n-grande-logaritmos).
 
 ## Probabilidades acumuladas
 
@@ -185,7 +194,85 @@ desvios-padrão acima da média, e é por isso que $P(X \ge 13)$ é só uns 3%.
 
 ### No código
 
-A calculadora não imprime a média nem a variância; as fórmulas acima dão as duas a partir de $n$ e $p$.
+Os programas em C e Fortran não imprimem a média nem a variância; as fórmulas acima dão as duas a partir de
+$n$ e $p$. A versão web mostra as duas, com $\sigma$, embaixo da tabela de probabilidades, e os testes dela
+conferem que $\sum k\,P(X = k)$ e $\sum k^2 P(X = k) - (np)^2$ dão $np$ e $np(1-p)$ para $n$ até 1000.
+
+## n grande: logaritmos
+
+Os fatoriais crescem mais depressa do que qualquer tipo de número: $20!$ é o último que cabe num inteiro de
+64 bits, e $171! \approx 1.24 \times 10^{309}$ já passa do maior double, cerca de $1.8 \times 10^{308}$. Uma
+probabilidade nunca é tão grande, já que é no máximo 1; o problema está só nos valores do caminho, $n!$
+grande demais e $p^x$ pequeno demais. Os logaritmos deles são números moderados, e transformam os produtos
+em somas:
+
+$$
+\ln P(X = k) = \ln n! - \ln k! - \ln (n - k)! + k \ln p + (n - k) \ln (1 - p),
+\qquad \ln m! = \sum_{i=1}^{m} \ln i.
+$$
+
+### Como funciona
+
+```mermaid
+flowchart LR
+    T["tabela de ln m!<br/>para m = 0..n:<br/>n somas"] --> L["ln P(X = k)<br/>para cada k:<br/>cinco termos"]
+    P["ln p e ln(1 - p)"] --> L
+    L --> E["P(X = k) = exp(ln P(X = k))"]
+    E --> S["as cinco probabilidades:<br/>somas dos termos<br/>que cada uma conta"]
+```
+
+A tabela de $\ln m!$ é montada uma vez, então a distribuição inteira custa $O(n)$, contra o $O(n^2)$ de
+calcular os fatoriais de novo para cada termo. $p = 0$ e $p = 1$ são tratados à parte, porque
+$\ln 0 = -\infty$: a probabilidade toda fica em $k = 0$ ou em $k = n$. Um termo cujo logaritmo fica abaixo de
+cerca de $-745$ sai da exponencial como 0, porque o valor dele fica abaixo do menor double.
+
+### Exemplo resolvido
+
+Uma moeda honesta lançada $n = 1000$ vezes, e $P(X = 500)$. $1000! \approx 4.02 \times 10^{2567}$ não cabe em
+nenhum tipo de número, mas o logaritmo dele cabe:
+
+$$
+\begin{aligned}
+\ln 1000! &\approx 5912.128178 \\
+\ln 500! &\approx 2611.330458 \\
+\ln \tbinom{1000}{500} &\approx 5912.128178 - 2 \cdot 2611.330458 = 689.467262 \\
+1000 \ln 0.5 &\approx -693.147181 \\
+\ln P(X = 500) &\approx 689.467262 - 693.147181 = -3.679919 \\
+P(X = 500) &\approx e^{-3.679919} \approx 0.025225
+\end{aligned}
+$$
+
+A aritmética exata dá $0.0252250181783608\ldots$, e a versão web dá $0.025225018178380\ldots$: as duas diferem
+no décimo terceiro algarismo significativo. Esse é o preço dos logaritmos. $\ln 1000!$ é cerca de 5912, e um
+double guarda cerca de 16 algarismos significativos, então a soma carrega um erro absoluto de cerca de
+$10^{-12}$, que a exponencial transforma num erro relativo do mesmo tamanho. Para $n \le 20$ cada termo da
+versão web fica dentro de $10^{-12}$ relativo do seu valor exato, e para $n = 1000$ dentro de $10^{-10}$.
+
+### Conferindo com aritmética exata
+
+Com $p$ escrito como decimal, como $0.42 = 42/100$, cada termo é uma fração de números inteiros,
+$\binom{n}{k} \cdot 42^k \cdot 58^{n-k} / 100^n$, que inteiros de qualquer tamanho calculam sem nenhum
+arredondamento. O Python os tem em `math.comb` e `Fraction`, e o JavaScript em `BigInt`. Os casos comuns da
+calculadora, `binomial-distribution/tests/cases.tsv`, guardam o double mais próximo de cada valor exato, e o
+`tests/compare.py` cobra cada versão por ele: dentro de metade da sexta casa decimal, $5 \times 10^{-7}$, para
+os programas em C e Fortran, que imprimem seis casas, e dentro de $10^{-12}$ relativo para a versão web.
+
+### No código
+
+O `web/src/binomial.ts` monta a tabela e tira a exponencial de cada soma; o `Math.log1p(-p)` calcula
+$\ln(1 - p)$ sem perder os dígitos de um $p$ pequeno:
+
+```ts
+const logFactorial = logFactorials(n);
+const logSuccess = Math.log(p);
+const logFailure = Math.log1p(-p);
+return Array.from({ length: n + 1 }, (_, k) =>
+  Math.exp(
+    logFactorial[n] - logFactorial[k] - logFactorial[n - k] +
+      k * logSuccess + (n - k) * logFailure,
+  ),
+);
+```
 
 ## Erros comuns
 
@@ -196,11 +283,16 @@ A calculadora não imprime a média nem a variância; as fórmulas acima dão as
 - **Trocar os expoentes.** O expoente de $p$ é o número de sucessos $x$, e o expoente de $q$ é o número de
   fracassos $n - x$; para $x > n$ a fórmula não faz sentido, e a calculadora recusa.
 - **Estourar os fatoriais.** $20! \approx 2.43 \times 10^{18}$ cabe num `long long` de 64 bits, cujo maior
-  valor é cerca de $9.22 \times 10^{18}$, mas $21! \approx 5.11 \times 10^{19}$ não cabe. Por isso a calculadora
-  para em $n = 20$. Calcular $\binom{n}{x}$ como um produto de $x$ frações, ou somar logaritmos, vai muito
-  mais longe.
-- **Ler um 0 arredondado como impossível.** A calculadora imprime seis casas decimais, então uma
-  probabilidade abaixo de $5 \times 10^{-7}$ aparece como `0.000000` mesmo sem ser zero.
+  valor é cerca de $9.22 \times 10^{18}$, mas $21! \approx 5.11 \times 10^{19}$ não cabe. Por isso os programas
+  em C e Fortran param em $n = 20$. Calcular $\binom{n}{x}$ como um produto de $x$ frações, ou somar
+  logaritmos, como a versão web faz, vai muito mais longe.
+- **Subtrair de 1 para uma cauda pequena.** Para $n = 1000$ e $p = 0.5$, $P(X \ge 600) \approx 1.364232 \times
+  10^{-10}$. Calculada como $1 - P(X < 600)$, com $P(X < 600) \approx 0.99999999986$, a subtração guarda só os
+  últimos dígitos de um double e dá $1.3611 \times 10^{-10}$, 0,2% fora. Somar os termos de 600 a 1000, como a
+  calculadora faz, dá $1.364232078037 \times 10^{-10}$, dentro de $3 \times 10^{-12}$ relativo do valor exato.
+- **Ler um 0 arredondado como impossível.** Os programas em C e Fortran imprimem seis casas decimais, então
+  uma probabilidade abaixo de $5 \times 10^{-7}$ aparece como `0.000000` mesmo sem ser zero. A versão web
+  escreve esses valores com expoente, como em `9.537e-27`.
 
 ## Teste-se
 
@@ -211,6 +303,8 @@ A calculadora não imprime a média nem a variância; as fórmulas acima dão as
    $P(X = 5)$? Compare a sua resposta com a calculadora.
 4. Com $p = 1$, toda tentativa dá certo. O que a fórmula dá para $x = n$ e para $x < n$, e o que o caso de
    teste `all-successes` imprime?
+5. Por que o programa em C não consegue calcular $P(X = 500)$ para $n = 1000$, se a resposta, cerca de 0,025,
+   é um número comum? Confira a resposta na página web com o exemplo "Uncle Pimpão's lucky coin" e $x = 500$.
 
 ## Referências
 

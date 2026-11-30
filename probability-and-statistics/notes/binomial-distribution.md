@@ -5,12 +5,13 @@
 Count the successes in a fixed number of independent trials that each succeed with the same probability:
 heads in ten tosses of a coin, faulty parts in a batch of twenty, sixes in thirty rolls of a die.
 That count follows the binomial distribution. This note builds its formula from a tree of trials, shows how
-to add it up for "at most" and "at least", and derives its mean and variance.
+to add it up for "at most" and "at least", derives its mean and variance, and computes it with logarithms
+when the factorials grow too large for a computer.
 
 **Before reading:** what a probability is, that the probabilities of disjoint events add up, and that the
 probability of independent events happening together is the product of their probabilities.
-**In this repository:** the [binomial calculator in C](../binomial-distribution/cli/README.md), and the
-unfinished [web version](../binomial-distribution/web/README.md).
+**In this repository:** the [binomial calculator in C and in Fortran](../binomial-distribution/cli/README.md),
+and the [web version](../binomial-distribution/web/README.md), which computes with logarithms.
 
 ## Bernoulli trials
 
@@ -109,7 +110,16 @@ return (factorial((long long int)n) / (factorial((long long int)(n - x)) * facto
 ```
 
 The division of the factorials is a division of integers, which is exact here, because a binomial coefficient
-is always a whole number.
+is always a whole number. `binomial_distribution.f90` computes the same in Fortran, with the factorials in
+64-bit integers and the rest in `real(16)`:
+
+```fortran
+binomial = real(factorial(whole_n)/(factorial(whole_n - whole_x)*factorial(whole_x)), qp)* &
+           p**whole_x*q**(whole_n - whole_x)
+```
+
+The web version computes the same terms from their logarithms, as the section
+[Large n: logarithms](#large-n-logarithms) explains.
 
 ## Cumulative probabilities
 
@@ -184,7 +194,85 @@ standard deviations above the mean, which is why $P(X \ge 13)$ is only about 3%.
 
 ### In the code
 
-The calculator does not print the mean or the variance; the formulas above give them from $n$ and $p$.
+The programs in C and Fortran do not print the mean or the variance; the formulas above give them from $n$
+and $p$. The web version shows both, with $\sigma$, under the table of probabilities, and its tests check
+that $\sum k\,P(X = k)$ and $\sum k^2 P(X = k) - (np)^2$ give $np$ and $np(1-p)$ for $n$ up to 1000.
+
+## Large n: logarithms
+
+The factorials grow faster than any type of number: $20!$ is the last that fits in a 64-bit integer, and
+$171! \approx 1.24 \times 10^{309}$ is already above the largest double, about $1.8 \times 10^{308}$. A
+probability is never that large, since it is at most 1; the trouble is only in the values along the way,
+$n!$ far too large and $p^x$ far too small. Their logarithms are moderate numbers, and turn the products
+into sums:
+
+$$
+\ln P(X = k) = \ln n! - \ln k! - \ln (n - k)! + k \ln p + (n - k) \ln (1 - p),
+\qquad \ln m! = \sum_{i=1}^{m} \ln i.
+$$
+
+### How it works
+
+```mermaid
+flowchart LR
+    T["table of ln m!<br/>for m = 0..n:<br/>n additions"] --> L["ln P(X = k)<br/>for each k:<br/>five terms"]
+    P["ln p and ln(1 - p)"] --> L
+    L --> E["P(X = k) = exp(ln P(X = k))"]
+    E --> S["the five probabilities:<br/>sums of the terms<br/>each one counts"]
+```
+
+The table of $\ln m!$ is built once, so the whole distribution costs $O(n)$, against the $O(n^2)$ of
+computing the factorials again for each term. $p = 0$ and $p = 1$ are taken apart, because $\ln 0 = -\infty$:
+the whole probability is then on $k = 0$ or on $k = n$. A term whose logarithm is below about $-745$ comes
+out of the exponential as 0, because its value is below the smallest double.
+
+### Worked example
+
+A fair coin tossed $n = 1000$ times, and $P(X = 500)$. $1000! \approx 4.02 \times 10^{2567}$ fits in no type
+of number, but its logarithm does:
+
+$$
+\begin{aligned}
+\ln 1000! &\approx 5912.128178 \\
+\ln 500! &\approx 2611.330458 \\
+\ln \tbinom{1000}{500} &\approx 5912.128178 - 2 \cdot 2611.330458 = 689.467262 \\
+1000 \ln 0.5 &\approx -693.147181 \\
+\ln P(X = 500) &\approx 689.467262 - 693.147181 = -3.679919 \\
+P(X = 500) &\approx e^{-3.679919} \approx 0.025225
+\end{aligned}
+$$
+
+Exact arithmetic gives $0.0252250181783608\ldots$, and the web version gives $0.025225018178380\ldots$: the
+two differ in the thirteenth significant digit. That is the price of the logarithms. $\ln 1000!$ is about
+5912, and a double keeps about 16 significant digits, so the sum carries an absolute error of about
+$10^{-12}$, which the exponential turns into a relative error of the same size. For $n \le 20$ every term
+of the web version is within a relative $10^{-12}$ of its exact value, and for $n = 1000$ within $10^{-10}$.
+
+### Checking against exact arithmetic
+
+With $p$ written as a decimal, such as $0.42 = 42/100$, each term is a fraction of whole numbers,
+$\binom{n}{k} \cdot 42^k \cdot 58^{n-k} / 100^n$, which integers of any size compute with no rounding at
+all. Python has them in `math.comb` and `Fraction`, and JavaScript in `BigInt`. The calculator's shared
+cases, `binomial-distribution/tests/cases.tsv`, hold the double nearest to each exact value, and
+`tests/compare.py` holds each version to it: within half of the sixth decimal, $5 \times 10^{-7}$, for the
+programs in C and Fortran, which print six decimals, and within a relative $10^{-12}$ for the web version.
+
+### In the code
+
+`web/src/binomial.ts` builds the table and takes the exponential of each sum; `Math.log1p(-p)` computes
+$\ln(1 - p)$ without losing the digits of a small $p$:
+
+```ts
+const logFactorial = logFactorials(n);
+const logSuccess = Math.log(p);
+const logFailure = Math.log1p(-p);
+return Array.from({ length: n + 1 }, (_, k) =>
+  Math.exp(
+    logFactorial[n] - logFactorial[k] - logFactorial[n - k] +
+      k * logSuccess + (n - k) * logFailure,
+  ),
+);
+```
 
 ## Common mistakes
 
@@ -196,10 +284,16 @@ The calculator does not print the mean or the variance; the formulas above give 
   the number of failures $n - x$; for $x > n$ the formula makes no sense, and the calculator rejects it.
 - **Overflowing the factorials.** $20! \approx 2.43 \times 10^{18}$ fits in a 64-bit `long long`, whose
   largest value is about $9.22 \times 10^{18}$, but $21! \approx 5.11 \times 10^{19}$ does not. That is why the
-  calculator stops at $n = 20$. Computing $\binom{n}{x}$ as a product of $x$ fractions, or adding logarithms,
-  goes much further.
-- **Reading a rounded 0 as impossible.** The calculator prints six decimals, so a probability below
-  $5 \times 10^{-7}$ shows as `0.000000` even when it is not zero.
+  programs in C and Fortran stop at $n = 20$. Computing $\binom{n}{x}$ as a product of $x$ fractions, or
+  adding logarithms, as the web version does, goes much further.
+- **Subtracting from 1 for a small tail.** For $n = 1000$ and $p = 0.5$, $P(X \ge 600) \approx 1.364232 \times
+  10^{-10}$. Computed as $1 - P(X < 600)$, with $P(X < 600) \approx 0.99999999986$, the subtraction keeps
+  only the last few digits of a double and gives $1.3611 \times 10^{-10}$, 0.2% off. Adding the terms from
+  600 to 1000, as the calculator does, gives $1.364232078037 \times 10^{-10}$, within a relative
+  $3 \times 10^{-12}$ of the exact value.
+- **Reading a rounded 0 as impossible.** The programs in C and Fortran print six decimals, so a probability
+  below $5 \times 10^{-7}$ shows as `0.000000` even when it is not zero. The web version writes such values in
+  scientific notation, as in `9.537e-27`.
 
 ## Check yourself
 
@@ -210,6 +304,8 @@ The calculator does not print the mean or the variance; the formulas above give 
    what is $P(X = 5)$? Compare your answer with the calculator.
 4. For $p = 1$, every trial succeeds. What does the formula give for $x = n$ and for $x < n$, and what does
    the test case `all-successes` print?
+5. Why can the program in C not compute $P(X = 500)$ for $n = 1000$, when the answer, about 0.025, is an
+   ordinary number? Check the answer on the web page with the example "Uncle Pimpão's lucky coin" and $x = 500$.
 
 ## References
 

@@ -346,14 +346,14 @@ UPDATE "Person" SET "id_Contact" = 86 WHERE "Person"."id" = 86; -- Refresh Perso
 -- </ Inserir Pessoas no Banco >
 
 -- < Inserir Setores no Banco >
-INSERT INTO "Role" ("description") VALUES ('DGDOC'); -- id == 1
-INSERT INTO "Role" ("description") VALUES ('DC-ER'); -- id == 2
-INSERT INTO "Role" ("description") VALUES ('SETI'); -- id == 3
-INSERT INTO "Role" ("description") VALUES ('DPAM'); -- id == 4
-INSERT INTO "Role" ("description") VALUES ('PROGESP'); -- id == 5
-INSERT INTO "Role" ("description") VALUES ('DAS'); -- id == 6
-INSERT INTO "Role" ("description") VALUES ('DGDSS'); -- id == 7
-INSERT INTO "Role" ("description") VALUES ('DDS'); -- id == 8
+INSERT INTO "Role" ("description") VALUES ('DCAFE'); -- id == 1
+INSERT INTO "Role" ("description") VALUES ('DC-LAGO'); -- id == 2
+INSERT INTO "Role" ("description") VALUES ('SEBOLO'); -- id == 3
+INSERT INTO "Role" ("description") VALUES ('DPIPOCA'); -- id == 4
+INSERT INTO "Role" ("description") VALUES ('PROSONECA'); -- id == 5
+INSERT INTO "Role" ("description") VALUES ('DSONO'); -- id == 6
+INSERT INTO "Role" ("description") VALUES ('DGQUEIJO'); -- id == 7
+INSERT INTO "Role" ("description") VALUES ('DPAMONHA'); -- id == 8
 -- </ Inserir Setores no Banco >
 
 -- < Inserir Pessoas em Setores no Banco >

@@ -1,4 +1,3 @@
-GET /api/Hello: 500 {'message': 'Internal Server Error'}
-POST /api/Hello: 500 {'message': 'Internal Server Error'}
-error: TypeError: Hello.post() takes 0 positional arguments but 1 was given
+GET /api/Hello: 200 {'message': 'Hello, World!'}
+POST /api/Hello: 200 {'message': 'Hello, World!'}
 exit 0

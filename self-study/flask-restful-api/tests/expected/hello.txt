@@ -1,3 +1,3 @@
-get: TypeError: Hello.get() takes 0 positional arguments but 1 was given
-post: TypeError: Hello.post() takes 0 positional arguments but 1 was given
+get: {'message': 'Hello, World!'}
+post: {'message': 'Hello, World!'}
 exit 0

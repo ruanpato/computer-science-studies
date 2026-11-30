@@ -2,8 +2,8 @@ from flask_restful import Resource
 
 
 class Hello(Resource):
-    def get():
+    def get(self):
         return {"message": "Hello, World!"}
 
-    def post():
+    def post(self):
         return {"message": "Hello, World!"}

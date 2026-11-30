@@ -49,7 +49,6 @@ def smoothed_models(counts: NgramCounts) -> list[LanguageModel]:
         KneserNey(counts, 0.75),
         KneserNey(counts, 1.0),
         KneserNey(counts, 0.6, backoff=True),
-        KneserNey(counts, 0.75, lowest="uniform"),
     ]
     return models
 
@@ -97,6 +96,18 @@ class Distributions(unittest.TestCase):
         for seed in range(25):
             with self.subTest(seed=seed):
                 self.check(random_corpus(seed), seed)
+
+    def test_plain_kneser_ney_sums_to_one_on_random_corpora(self) -> None:
+        """NLTK's form, without the uniform distribution at the bottom, still sums to one."""
+        for seed in range(10):
+            sentences = random_corpus(seed)
+            vocab = Vocabulary.from_sentences(sentences)
+            for order in (2, 3):
+                model = KneserNey(NgramCounts(sentences, order, vocab), lowest="plain")
+                for history in histories(sentences, random.Random(seed), vocab):
+                    p = model.distribution(history)
+                    self.assertAlmostEqual(p.sum(), 1.0, places=12)
+                    self.assertGreaterEqual(p.min(), 0.0)
 
     def test_maximum_likelihood_sums_to_one_on_every_seen_context(self) -> None:
         sentences = read_sentences(SAMPLE)

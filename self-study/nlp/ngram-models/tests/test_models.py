@@ -80,10 +80,20 @@ class ByHand(unittest.TestCase):
         # alpha = (1/2) / (1 - P1(come)) = (1/2) / (3/4) = 2/3, and P1(dorme) = 1/8.
         self.assertFraction(model.prob("dorme", ["pato"]), F(2, 3) * F(1, 8))
 
-    def test_nltk_style_kneser_ney_skips_the_unigram_level(self) -> None:
-        model = KneserNey(counts(2), 0.5, lowest="uniform")
-        # (1 - 1/2) / 3 + (1/2)(2/3)(1/6)
-        self.assertFraction(model.prob("pato", ["o"]), F(1, 6) + F(1, 18))
+    def test_plain_unigram_level_is_not_discounted(self) -> None:
+        # With an open vocabulary <unk> is a 7th target, never seen: |V| = 7, and still 8 continuations.
+        vocab = Vocabulary.from_sentences(TOY)
+        both = NgramCounts(TOY, 2, vocab)
+        default = KneserNey(both, 0.5)._level_prob
+        plain = KneserNey(both, 0.5, lowest="plain")._level_prob
+        # default: (2 - 1/2) / 8 + (1/2)(6/8)(1/7); plain: 2/8.
+        self.assertFraction(default("come", (), 1), F(3, 16) + F(3, 56))
+        self.assertFraction(plain("come", (), 1), F(1, 4))
+        self.assertFraction(default("<unk>", (), 1), F(3, 56))
+        self.assertEqual(plain("<unk>", (), 1), 0.0)
+        # after o: (1 - 1/2) / 3 + (1/2)(2/3)(1/8)
+        model = KneserNey(both, 0.5, lowest="plain")
+        self.assertFraction(model.prob("pato", ["o"]), F(5, 24))
 
 
 class PerplexityByHand(unittest.TestCase):

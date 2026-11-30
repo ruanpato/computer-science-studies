@@ -121,9 +121,10 @@ class Laplace(AddK):
 class KneserNey(LanguageModel):
     """Kneser-Ney smoothing with one absolute discount d, interpolated or as a backoff.
 
-    lowest = "continuation" keeps the unigram level of continuation counts, N1+(. w) / N1+(. .), between
-    the bigrams and the uniform distribution. lowest = "uniform" goes from the bigrams straight to 1 / |V|,
-    as NLTK's KneserNeyInterpolated does.
+    lowest = "continuation" discounts the unigram level of continuation counts, N1+(. w) / N1+(. .), like
+    the others, and interpolates it with the uniform distribution 1 / |V|. lowest = "plain" ends the
+    recursion in N1+(. w) / N1+(. .) itself, without discount and without the uniform distribution, as
+    NLTK's KneserNeyInterpolated does: a word never seen after another word then gets probability 0.
     """
 
     def __init__(
@@ -140,8 +141,8 @@ class KneserNey(LanguageModel):
             raise ValueError(
                 "a backoff model needs d < 1, or the words seen once get nothing"
             )
-        if lowest not in ("continuation", "uniform"):
-            raise ValueError("lowest is 'continuation' or 'uniform'")
+        if lowest not in ("continuation", "plain"):
+            raise ValueError("lowest is 'continuation' or 'plain'")
         super().__init__(counts, vocab_size)
         self.discount = discount
         self.backoff = backoff
@@ -154,10 +155,8 @@ class KneserNey(LanguageModel):
             return self.counts.raw(level)
         return self.counts.continuation(level)
 
-    def _uniform_below(self, level: int) -> bool:
-        return level == 0 or (
-            level == 1 and self.lowest == "uniform" and self.order > 1
-        )
+    def _plain_unigrams(self, level: int) -> bool:
+        return level == 1 and self.lowest == "plain" and self.order > 1
 
     def _row(
         self, level: int, context: tuple[str, ...]
@@ -172,9 +171,11 @@ class KneserNey(LanguageModel):
         return self.backoff and level > 1
 
     def _level_prob(self, word: str, context: tuple[str, ...], level: int) -> float:
-        if self._uniform_below(level):
+        if level == 0:
             return 1.0 / self.size
         table, h, total = self._row(level, context)
+        if self._plain_unigrams(level):
+            return table.count(h, word) / total
         if not total:
             return self._level_prob(word, context, level - 1)
         d = self.discount
@@ -207,9 +208,11 @@ class KneserNey(LanguageModel):
         return self._alpha[key]
 
     def _level_distribution(self, context: tuple[str, ...], level: int) -> np.ndarray:
-        if self._uniform_below(level):
+        if level == 0:
             return np.full(len(self.vocab), 1.0 / self.size)
         table, h, total = self._row(level, context)
+        if self._plain_unigrams(level):
+            return self._scatter(table.followers[h], 1.0 / total)
         lower = self._level_distribution(context, level - 1)
         if not total:
             return lower

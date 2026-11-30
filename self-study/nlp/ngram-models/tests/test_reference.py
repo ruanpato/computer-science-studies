@@ -3,9 +3,10 @@
 Both sides read the same n-grams: the windows of each sentence padded with n - 1 <s> and one </s> that end
 in a target. Two definitions differ, and the comparison sets them to NLTK's:
 
-- NLTK counts <s> and its <UNK> in |V|, so the models of this work receive NLTK's size as vocab_size;
-- NLTK's KneserNeyInterpolated goes from the bigrams straight to the uniform distribution, without the
-  unigram level of continuation counts, so the Kneser-Ney model of this work runs with lowest="uniform".
+- NLTK counts <s> and its <UNK> in |V|, so Laplace receives NLTK's size as vocab_size;
+- NLTK's KneserNeyInterpolated ends in the unigram continuation distribution N1+(. w) / N1+(. .) itself,
+  not discounted and not interpolated with the uniform distribution, so the Kneser-Ney model of this work
+  runs with lowest="plain".
 
 With these two settings every probability must agree to 12 decimal places, for every context seen in
 training, for contexts never seen, and for the perplexity of held-out sentences.
@@ -15,18 +16,14 @@ import random
 import unittest
 from pathlib import Path
 
+from nltk.lm import MLE as NltkMLE
+from nltk.lm import KneserNeyInterpolated
+from nltk.lm import Laplace as NltkLaplace
+
 from ngram.counts import NgramCounts, Vocabulary, pad, windows
 from ngram.evaluate import perplexity, split
 from ngram.models import MLE, KneserNey, LanguageModel, Laplace
 from ngram.text import read_sentences
-
-try:
-    import nltk
-    from nltk.lm import MLE as NltkMLE
-    from nltk.lm import KneserNeyInterpolated
-    from nltk.lm import Laplace as NltkLaplace
-except ImportError:  # pragma: no cover - the python image installs NLTK
-    nltk = None
 
 SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "vila-marreca.txt"
 
@@ -55,7 +52,6 @@ def contexts(counts: NgramCounts, rng: random.Random) -> list[tuple[str, ...]]:
     return seen + drawn
 
 
-@unittest.skipIf(nltk is None, "NLTK is not installed")
 class AgainstNltk(unittest.TestCase):
     def setUp(self) -> None:
         data = split(read_sentences(SAMPLE), 73)
@@ -118,9 +114,7 @@ class AgainstNltk(unittest.TestCase):
                     KneserNeyInterpolated(order, discount=d), self.train, order
                 )
                 counts = NgramCounts(self.train, order, self.vocab)
-                mine = KneserNey(
-                    counts, d, lowest="uniform", vocab_size=len(theirs.vocab)
-                )
+                mine = KneserNey(counts, d, lowest="plain")
                 self.compare(mine, theirs)
 
     def test_the_vocabulary_sizes_differ_by_the_start_marker_and_unk(self) -> None:

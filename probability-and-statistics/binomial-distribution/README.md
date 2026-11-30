@@ -70,3 +70,7 @@ commands.
 
 The formula, the cumulative probabilities, the mean, the variance and the computation with logarithms are
 explained, with examples worked from the test cases, in [binomial distribution](../notes/binomial-distribution.md).
+
+With $p$ unknown, the same likelihood updates a Beta prior into a Beta posterior in the
+[Beta-Binomial model](../../self-study/bayesian-and-stochastic/beta-binomial/README.md), which checks its
+likelihood against the shared cases above.

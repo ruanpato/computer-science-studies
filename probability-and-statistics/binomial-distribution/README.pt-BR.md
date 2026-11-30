@@ -69,3 +69,7 @@ nativos.
 
 A fórmula, as probabilidades acumuladas, a média, a variância e o cálculo com logaritmos estão explicados, com
 exemplos resolvidos a partir dos casos de teste, em [distribuição binomial](../notes/binomial-distribution.pt-BR.md).
+
+Com $p$ desconhecido, a mesma verossimilhança atualiza uma priori Beta numa posteriori Beta no
+[modelo Beta-Binomial](../../self-study/bayesian-and-stochastic/beta-binomial/README.pt-BR.md), que confere
+a verossimilhança dele com os casos comuns acima.

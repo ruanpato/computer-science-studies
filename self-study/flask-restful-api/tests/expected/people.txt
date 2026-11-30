@@ -1,0 +1,12 @@
+Database Instance Created
+Error in: executeQuery
+getAllPersons: 0
+Error in: executeQuery
+Error in: executeQuery
+createPerson(Zeca Marreco): 0
+Error in: executeQuery
+Error in: executeQuery
+createPerson(Joana D'Arc Pinguim): 0
+Error in: executeQuery
+getAllPersons: 0
+exit 0

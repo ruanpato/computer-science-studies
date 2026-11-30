@@ -9,7 +9,9 @@ cd "$(dirname "$0")/.."
 
 # The local, throwaway credentials of compose.yaml.
 export PGHOST="${PGHOST:-postgres}" PGUSER="${PGUSER:-study}" PGPASSWORD="${PGPASSWORD:-study-local-only}"
-export PGDATABASE="${PGDATABASE:-study}" PGOPTIONS="-c client_min_messages=warning"
+export PGDATABASE="${PGDATABASE:-study}"
+# The tables of the API live in a schema of their own, which tests/load_sql.py makes.
+export PGOPTIONS="-c client_min_messages=warning -c search_path=flask_restful_api"
 record=no
 [ "${1:-}" = --record ] && record=yes
 mkdir -p build
@@ -43,6 +45,8 @@ check hello "the get and post methods of the Hello resource" run_command python 
 check client "the application of run.py answers GET and POST on /api/Hello" run_command python tests/client.py
 check sql "the schema and the sample data load into PostgreSQL, and the queries of select.sql run" \
     run_command python tests/load_sql.py
+check people "the person helper lists the sample people and adds two, against PostgreSQL" \
+    run_command python tests/people.py
 
 [ "$record" = yes ] && exit 0
 echo

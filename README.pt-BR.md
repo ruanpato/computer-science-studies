@@ -29,6 +29,7 @@ ajuda de IA.
 | [Probabilidade e estatística](probability-and-statistics/) | Uma calculadora de distribuição binomial: uma ferramenta de linha de comando em C, e versões em Fortran e web não terminadas. | C, Fortran, TypeScript |
 | [Linguagens de programação](programming-languages/) | Exercícios de programação funcional. | Haskell |
 | [Teoria da computação](theory-of-computation/) | Um kit de autômatos finitos: AFD, AFN e AFN-ε, a construção de subconjuntos, a minimização, operações de fechamento e a construção de Thompson a partir de expressões regulares, com uma ferramenta de linha de comando. | Go |
+| [Inteligência artificial](artificial-intelligence/) | Redes neurais do zero em NumPy: um neurônio sigmoide, a descida do gradiente, um perceptron multicamadas com retropropagação, a conferência do gradiente e uma comparação peso por peso com o scikit-learn. | Python |
 | [Estudo por conta própria](self-study/) | Pequenas implementações, uma primeira API REST e aprendizado de máquina clássico, escritos enquanto eu aprendia. | Python, C |
 
 ## Linha do tempo

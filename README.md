@@ -28,6 +28,7 @@ the help of AI.
 | [Probability and statistics](probability-and-statistics/) | A binomial distribution calculator: a command-line tool in C, and unfinished Fortran and web versions. | C, Fortran, TypeScript |
 | [Programming languages](programming-languages/) | Functional programming exercises. | Haskell |
 | [Theory of computation](theory-of-computation/) | A finite automata toolkit: DFAs, NFAs and ε-NFAs, the subset construction, minimisation, closure operations and Thompson's construction from regular expressions, with a command-line tool. | Go |
+| [Artificial intelligence](artificial-intelligence/) | Neural networks from scratch in NumPy: a sigmoid neuron, gradient descent, a multilayer perceptron with backpropagation, gradient checking and a weight-for-weight comparison with scikit-learn. | Python |
 | [Self-study](self-study/) | Small implementations, a first REST API and classical machine learning, written while learning. | Python, C |
 
 ## Timeline

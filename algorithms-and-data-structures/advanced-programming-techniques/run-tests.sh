@@ -83,8 +83,14 @@ for input in $(find tests -name '*.in' | LC_ALL=C sort); do
         continue
     fi
     if [ "$memcheck" = yes ] && [ "$1" != python3 ] && ! grep -qx "$source" tests/known-memory-errors.txt; then
-        if ! timeout $((limit * 2)) valgrind --quiet --leak-check=full --error-exitcode=99 "$@" < "$input" \
-                > /dev/null 2> "$scratch/valgrind.log"; then
+        status=0
+        timeout $((limit * 2)) valgrind --quiet --leak-check=full --error-exitcode=99 "$@" < "$input" \
+            > /dev/null 2> "$scratch/valgrind.log" || status=$?
+        if [ "$status" -eq 124 ]; then
+            failed=$((failed + 1))
+            echo "FAILED  ${case_path%.in} (ran past the limit of $((limit * 2)) s under Valgrind; raise CASE_TIMEOUT)"
+            continue
+        elif [ "$status" -ne 0 ]; then
             failed=$((failed + 1)); echo "FAILED  ${case_path%.in} (memory errors under Valgrind)"
             head -20 "$scratch/valgrind.log" | sed 's/^/        | /'
             continue

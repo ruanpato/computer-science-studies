@@ -1,9 +1,11 @@
 Database Instance Created
-Error in: executeQuery
+Query successfully executed.
 getAllPersons: 0
-Error in: executeQuery
-Error in: executeQuery
-createPerson(Zeca Marreco): 0
+Query successfully executed.
+Query successfully executed.
+Query successfully executed.
+Query successfully executed.
+createPerson(Zeca Marreco): 1
 Error in: executeQuery
 Error in: executeQuery
 createPerson(Joana D'Arc Pinguim): 0

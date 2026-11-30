@@ -18,7 +18,7 @@ class Database:
 
     def executeQuery(self, query):
         try:
-            fetchQuery = self.connection.execute(query)
+            fetchQuery = self.connection.execute(db.text(query))
             print("Query successfully executed.")
             return fetchQuery
         except:

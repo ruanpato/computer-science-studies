@@ -7,10 +7,10 @@ salaryCalculate salary = salary * 1.1 - salary * 0.07
 -- Ex 2
 triangle :: Double -> Double -> Double -> Bool
 triangle x y z
-  | x + y > z = True
-  | x + z > y = True
-  | y + z > x = True
-  | otherwise = False
+  | x + y <= z = False
+  | x + z <= y = False
+  | y + z <= x = False
+  | otherwise = True
 
 -- Ex 3
 averageGrades :: Double -> Double -> Double -> Double

@@ -5,7 +5,7 @@
 > triangle 3 4 5
 True
 > triangle 1 1 10
-True
+False
 > triangle 0 0 0
 False
 > averageGrades 10 5 8

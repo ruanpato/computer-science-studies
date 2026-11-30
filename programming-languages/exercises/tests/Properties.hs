@@ -90,6 +90,11 @@ main = do
   check "salaryCalculate s is s plus 10% less 7%" doubles (\s -> salaryCalculate s `closeTo` (1.03 * s))
   same "sides 3, 4 and 5 make a triangle" (triangle 3 4 5) True
   same "sides 0, 0 and 0 do not make a triangle" (triangle 0 0 0) False
+  same "sides 1, 1 and 10 do not make a triangle" (triangle 1 1 10) False
+  check
+    "three sides make a triangle when each is shorter than the sum of the other two"
+    (triples [0 .. 6])
+    (\(x, y, z) -> triangle x y z == (x + y > z && x + z > y && y + z > x))
   check
     "averageGrades of ExercisesList of three equal values is that value"
     [0, 0.5 .. 10]

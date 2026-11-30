@@ -18,6 +18,8 @@ ok      whereUsage x is 5 + 621 * x
 ok      salaryCalculate s is s plus 10% less 7%
 ok      sides 3, 4 and 5 make a triangle
 ok      sides 0, 0 and 0 do not make a triangle
+ok      sides 1, 1 and 10 do not make a triangle
+ok      three sides make a triangle when each is shorter than the sum of the other two
 ok      averageGrades of ExercisesList of three equal values is that value
 ok      averageGrades weighs 20%, 30% and 50%
 ok      studentGradeAsConcept at the lower bound of each concept

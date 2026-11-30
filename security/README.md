@@ -5,24 +5,26 @@
 Public-key cryptography in practice: a program that breaks a small RSA key to read a message, and a
 tutorial on signing Git commits with a GPG key.
 
-| Folder | What it contains |
-|---|---|
-| [rsa](rsa/) | `rsa.c` and `javascript/rsa.js`, the same program in C and in JavaScript: given a public key $(n, e)$ and a ciphertext $c$, it factors $n$ to find $\varphi(n)$, takes the private exponent $d$ as the inverse of $e$ modulo $\varphi(n)$ with the extended Euclidean algorithm, and prints the message $c^d \bmod n$. With $n = 3233$, $e = 17$ and $c = 2790$ it prints 65. |
-| [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | a tutorial, in English, on creating an Ed25519 GPG key, adding its public part to GitHub and signing commits with Git |
+Each folder below is a work of its own, with its README and its tests, except the tutorial, which is a
+text to follow.
 
-`rsa` is two works, which check both programs against the same cases and expected files: `rsa` builds
-`rsa.c` with make and gcc, and `rsa/javascript` runs `rsa.js` with Node.js, with prettier and eslint. From
-the root of the repository:
+| Work | What it shows | Runs in |
+|---|---|---|
+| [rsa](rsa/README.md) | `rsa.c`: given a public key $(n, e)$ and a ciphertext $c$, it factors $n$ to find $\varphi(n)$, takes the private exponent $d$ as the inverse of $e$ modulo $\varphi(n)$ with the extended Euclidean algorithm, and prints the message $c^d \bmod n$. With $n = 3233$, $e = 17$ and $c = 2790$ it prints 65 | `c-cpp` |
+| [rsa/javascript](rsa/javascript/README.md) | `rsa.js`, the same program in JavaScript, checked against the same cases and expected files as `rsa.c` | `node` |
+| [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | a tutorial, in English and in Portuguese, on creating an Ed25519 GPG key, adding its public part to GitHub and signing commits and tags with Git | your own machine, with `gpg` and `git` |
+
+From the root of the repository:
 
 ```sh
-./run security/rsa test                                                  # build, check and run rsa.c on every case
-./run security/rsa/javascript test                                       # check rsa.js and run it on the same cases
-./run security/rsa/javascript run ../tests/cases/textbook.in             # prints 65
+./run security/rsa test                                          # build, check and run rsa.c on every case
+./run security/rsa/javascript test                               # check rsa.js and run it on the same cases
+./run security/rsa run < security/rsa/tests/cases/textbook.in    # rsa.c reads "n e c" from its input: prints 65
+./run security/rsa/javascript run ../tests/cases/textbook.in     # rsa.js reads the file it is given: prints 65
 ```
 
-On Windows PowerShell, use `.\run.ps1` with the same arguments. `rsa.c` reads `n e c` from its standard
-input and `rsa.js` from the file given as its argument. Neither `rsa` nor the tutorial has a README of its
-own yet.
+On Windows PowerShell, use `.\run.ps1` with the same arguments; a pipe into `.\run.ps1` does not reach
+`rsa.c`, so give it input from Git Bash, or use `rsa.js`. The README of each work gives the native commands.
 
 ## Concepts
 

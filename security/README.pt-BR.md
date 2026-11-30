@@ -5,24 +5,27 @@
 Criptografia de chave pública na prática: um programa que quebra uma chave RSA pequena para ler uma
 mensagem, e um tutorial sobre assinar commits do Git com uma chave GPG.
 
-| Pasta | O que contém |
-|---|---|
-| [rsa](rsa/) | `rsa.c` e `javascript/rsa.js`, o mesmo programa em C e em JavaScript: dada uma chave pública $(n, e)$ e um texto cifrado $c$, ele fatora $n$ para achar $\varphi(n)$, calcula o expoente privado $d$ como o inverso de $e$ módulo $\varphi(n)$ com o algoritmo de Euclides estendido, e imprime a mensagem $c^d \bmod n$. Com $n = 3233$, $e = 17$ e $c = 2790$ ele imprime 65. |
-| [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | um tutorial, em inglês, sobre criar uma chave GPG Ed25519, adicionar a parte pública dela ao GitHub e assinar commits com o Git |
+Cada pasta abaixo é um trabalho, com o seu README e os seus testes, menos o tutorial, que é um texto para
+seguir.
 
-A `rsa` são dois trabalhos, que conferem os dois programas com os mesmos casos e arquivos esperados: `rsa`
-compila o `rsa.c` com make e gcc, e `rsa/javascript` roda o `rsa.js` com Node.js, com prettier e eslint. Da
-raiz do repositório:
+| Trabalho | O que mostra | Roda em |
+|---|---|---|
+| [rsa](rsa/README.pt-BR.md) | `rsa.c`: dada uma chave pública $(n, e)$ e um texto cifrado $c$, ele fatora $n$ para achar $\varphi(n)$, calcula o expoente privado $d$ como o inverso de $e$ módulo $\varphi(n)$ com o algoritmo de Euclides estendido, e imprime a mensagem $c^d \bmod n$. Com $n = 3233$, $e = 17$ e $c = 2790$ ele imprime 65 | `c-cpp` |
+| [rsa/javascript](rsa/javascript/README.pt-BR.md) | `rsa.js`, o mesmo programa em JavaScript, conferido com os mesmos casos e arquivos esperados do `rsa.c` | `node` |
+| [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.pt-BR.md) | um tutorial, em inglês e em português, sobre criar uma chave GPG Ed25519, adicionar a parte pública dela ao GitHub e assinar commits e tags com o Git | a sua máquina, com `gpg` e `git` |
+
+Da raiz do repositório:
 
 ```sh
-./run security/rsa test                                                  # compila, confere e roda o rsa.c em cada caso
-./run security/rsa/javascript test                                       # confere o rsa.js e o roda nos mesmos casos
-./run security/rsa/javascript run ../tests/cases/textbook.in             # imprime 65
+./run security/rsa test                                          # compila, confere e roda o rsa.c em cada caso
+./run security/rsa/javascript test                               # confere o rsa.js e o roda nos mesmos casos
+./run security/rsa run < security/rsa/tests/cases/textbook.in    # o rsa.c lê "n e c" da entrada: imprime 65
+./run security/rsa/javascript run ../tests/cases/textbook.in     # o rsa.js lê o arquivo que recebe: imprime 65
 ```
 
-No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O `rsa.c` lê `n e c` da entrada
-padrão, e o `rsa.js`, do arquivo dado como argumento. Nem a `rsa` nem o tutorial têm um README próprio
-ainda.
+No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos; um pipe para o `.\run.ps1` não chega
+ao `rsa.c`, então dê a entrada pelo Git Bash, ou use o `rsa.js`. O README de cada trabalho dá os comandos
+nativos.
 
 ## Conceitos
 

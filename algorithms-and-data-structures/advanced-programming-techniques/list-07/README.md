@@ -1,18 +1,28 @@
-# Lista 07
+**English** · [Português](README.pt-BR.md)
 
-**Grafos**
-* [UVA Online Judge](https://uva.onlinejudge.org/)
-  * **Problemas:**
-    * [1174](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3615) - IP-TV
-    * [10147](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1088) - Highways
-    * [10369](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1310) - Artic Network
-    * [10600](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1541) - ACM Contest and Blackout
-    
-## Ferramentas utilizadas
+# List 7: graphs
 
-* [gcc](https://gcc.gnu.org/) - Compiladores GNU gcc e g++ 
-* [Python](https://www.python.org/) - Interpretador Python
+The seventh problem list of [advanced programming techniques](../README.md), on graphs. Each number links to
+the page of the problem on its judge, where its text is; a file is named after its judge and the number of its
+problem.
 
-## Autor
+| Judge | Problem | Title on the list | File | State | Test cases |
+|---|---|---|---|---|---|
+| UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | does not compile | 0 |
+| UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | does not compile | 0 |
+| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | does not compile | 0 |
+| UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | does not compile | 0 |
 
-* **Ruan Pato** - *Resolução dos problemas* - [Ruan Pato](https://github.com/ruanpato)
+- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
+  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
+  folder has no file for it.
+- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
+  of beecrowd were not opened one by one.
+
+The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
+index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of
+the repository, the tests of the work run with:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

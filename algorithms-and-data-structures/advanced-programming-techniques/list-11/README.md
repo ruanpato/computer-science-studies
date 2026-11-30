@@ -1,17 +1,29 @@
-# Lista 11
+**English** · [Português](README.pt-BR.md)
 
-* [URI Online Judge](https://www.urionlinejudge.com.br)
-  * **Problemas:**
-    * [1356](https://www.urionlinejudge.com.br/judge/pt/problems/view/1356) - Júpiter Ataca!
-    * [1602](https://www.urionlinejudge.com.br/judge/pt/problems/view/1602) - Hiperprimos
-    * [1634](https://www.urionlinejudge.com.br/judge/pt/problems/view/1634) - Outra Loteria
-    * [1904](https://www.urionlinejudge.com.br/judge/pt/problems/view/1904) - Par ou Ímpar 2.0
+# List 11
 
-## Ferramentas utilizadas
+The eleventh problem list of [advanced programming techniques](../README.md), which names no topic. Each
+number links to the page of the problem on its judge, where its text is; a file is named after its judge and
+the number of its problem.
 
-* [gcc](https://gcc.gnu.org/) - Compiladores GNU gcc e g++ 
-* [Python](https://www.python.org/) - Interpretador Python
+| Judge | Problem | Title on the list | File | State | Test cases |
+|---|---|---|---|---|---|
+| URI | [1356](https://judge.beecrowd.com/en/problems/view/1356) | Júpiter Ataca! | [`uri_1356.cpp`](uri_1356.cpp) | stub | 0 |
+| URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bitset.cpp`](uri_1602_bitset.cpp) | solution | 4 |
+| URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bool_array.cpp`](uri_1602_bool_array.cpp) | solution | 4 |
+| URI | [1634](https://judge.beecrowd.com/en/problems/view/1634) | Outra Loteria | [`uri_1634.cpp`](uri_1634.cpp) | solution | 1 |
+| URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) | Par ou Ímpar 2.0 | [`uri_1904.cpp`](uri_1904.cpp) | stub | 0 |
 
-## Autor
+- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
+  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
+  folder has no file for it.
+- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
+  of beecrowd were not opened one by one.
 
-* **Ruan Pato** - *Resolução dos problemas* - [Ruan Pato](https://github.com/ruanpato)
+The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
+index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of
+the repository, the tests of the work run with:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

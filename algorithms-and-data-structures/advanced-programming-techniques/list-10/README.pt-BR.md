@@ -1,0 +1,31 @@
+[English](README.md) · **Português**
+
+# Lista 10
+
+A 10ª lista de problemas de [técnicas avançadas de programação](../README.pt-BR.md), que não dá assunto. Cada
+número leva à página do problema no seu juiz, onde está o texto dele; um arquivo tem no nome o seu juiz e o
+número do seu problema.
+
+| Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
+|---|---|---|---|---|---|
+| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | esboço | 0 |
+| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | sem arquivo |  |
+| URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | esboço | 0 |
+| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | esboço | 0 |
+| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | esboço | 0 |
+| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | esboço | 0 |
+
+- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
+  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
+  pasta não tem arquivo para ele.
+- Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
+- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
+  beecrowd não foram abertos um a um.
+
+O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
+técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na
+raiz do repositório, os testes do trabalho rodam com:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

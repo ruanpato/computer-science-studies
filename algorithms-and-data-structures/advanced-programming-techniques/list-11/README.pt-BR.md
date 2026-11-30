@@ -1,0 +1,29 @@
+[English](README.md) · **Português**
+
+# Lista 11
+
+A 11ª lista de problemas de [técnicas avançadas de programação](../README.pt-BR.md), que não dá assunto. Cada
+número leva à página do problema no seu juiz, onde está o texto dele; um arquivo tem no nome o seu juiz e o
+número do seu problema.
+
+| Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
+|---|---|---|---|---|---|
+| URI | [1356](https://judge.beecrowd.com/en/problems/view/1356) | Júpiter Ataca! | [`uri_1356.cpp`](uri_1356.cpp) | esboço | 0 |
+| URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bitset.cpp`](uri_1602_bitset.cpp) | solução | 4 |
+| URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bool_array.cpp`](uri_1602_bool_array.cpp) | solução | 4 |
+| URI | [1634](https://judge.beecrowd.com/en/problems/view/1634) | Outra Loteria | [`uri_1634.cpp`](uri_1634.cpp) | solução | 1 |
+| URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) | Par ou Ímpar 2.0 | [`uri_1904.cpp`](uri_1904.cpp) | esboço | 0 |
+
+- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
+  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
+  pasta não tem arquivo para ele.
+- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
+  beecrowd não foram abertos um a um.
+
+O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
+técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na
+raiz do repositório, os testes do trabalho rodam com:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

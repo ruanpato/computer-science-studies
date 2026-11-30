@@ -1,20 +1,27 @@
-# Lista 04
+**English** · [Português](README.pt-BR.md)
 
-**Backtracking, Greedy(Guloso), Divisão e conquista**
-* [URI Online Judge](https://www.urionlinejudge.com.br)
-  * **Problemas:**
-    * [1843](https://www.urionlinejudge.com.br/judge/pt/problems/view/1843) - O Enigma do Príncipe
+# List 4: backtracking, greedy algorithms and divide and conquer
 
-* [UVA Online Judge](https://uva.onlinejudge.org/)
-  * **Problemas:**
-    * [183](https://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=119) - Bit maps
-    * [10026](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=967) - Shoemaker's Problem
+The fourth problem list of [advanced programming techniques](../README.md), on backtracking, greedy algorithms
+and divide and conquer. Each number links to the page of the problem on its judge, where its text is; a file
+is named after its judge and the number of its problem.
 
-## Ferramentas utilizadas
+| Judge | Problem | Title on the list | File | State | Test cases |
+|---|---|---|---|---|---|
+| URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | stub | 0 |
+| UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | stub | 0 |
+| UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | stub | 0 |
 
-* [gcc](https://gcc.gnu.org/) - Compiladores GNU gcc e g++ 
-* [Python](https://www.python.org/) - Interpretador Python
+- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
+  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
+  folder has no file for it.
+- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
+  of beecrowd were not opened one by one.
 
-## Autor
+The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
+index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of
+the repository, the tests of the work run with:
 
-* **Ruan Pato** - *Resolução dos problemas* - [Ruan Pato](https://github.com/ruanpato)
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

@@ -1,19 +1,29 @@
-# Lista 08
+**English** · [Português](README.pt-BR.md)
 
-**Dijkstra, Bellman-Ford, Floyd-Warshall**
-* [URI Online Judge](https://www.urionlinejudge.com.br)
-  * **Problemas:**
-    * [1148](https://www.urionlinejudge.com.br/judge/pt/problems/view/1148) - Países em Guerra
-    * [1391](https://www.urionlinejudge.com.br/judge/pt/problems/view/1391) - Quase Menor Caminho
-    * [1423](https://www.urionlinejudge.com.br/judge/pt/problems/view/1423) - A aventura de Super Mário
-    * [1655](https://www.urionlinejudge.com.br/judge/pt/problems/view/1655) - 106 Milhas Para Chicago
-    * [1972](https://www.urionlinejudge.com.br/judge/pt/problems/view/1972) - Nêmesis
-    
-## Ferramentas utilizadas
+# List 8: Dijkstra, Bellman-Ford and Floyd-Warshall
 
-* [gcc](https://gcc.gnu.org/) - Compiladores GNU gcc e g++ 
-* [Python](https://www.python.org/) - Interpretador Python
+The eighth problem list of [advanced programming techniques](../README.md), on Dijkstra, Bellman-Ford and
+Floyd-Warshall. Each number links to the page of the problem on its judge, where its text is; a file is named
+after its judge and the number of its problem.
 
-## Autor
+| Judge | Problem | Title on the list | File | State | Test cases |
+|---|---|---|---|---|---|
+| URI | [1148](https://judge.beecrowd.com/en/problems/view/1148) | Países em Guerra | [`uri_1148.cpp`](uri_1148.cpp) | does not compile | 0 |
+| URI | [1391](https://judge.beecrowd.com/en/problems/view/1391) | Quase Menor Caminho | [`uri_1391.cpp`](uri_1391.cpp) | solution | 2 |
+| URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | does not compile | 0 |
+| URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | does not compile | 0 |
+| URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | does not compile | 0 |
 
-* **Ruan Pato** - *Resolução dos problemas* - [Ruan Pato](https://github.com/ruanpato)
+- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
+  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
+  folder has no file for it.
+- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
+  of beecrowd were not opened one by one.
+
+The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
+index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of
+the repository, the tests of the work run with:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

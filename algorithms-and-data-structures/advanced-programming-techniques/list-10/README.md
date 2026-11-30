@@ -1,18 +1,31 @@
-# Lista 10
+**English** · [Português](README.pt-BR.md)
 
-* [URI Online Judge](https://www.urionlinejudge.com.br)
-  * **Problemas:**
-    * [1323](https://www.urionlinejudge.com.br/judge/pt/problems/view/1323) - Feynman
-    * [1474](https://www.urionlinejudge.com.br/judge/pt/problems/view/1474) - Ônibus
-    * [1580](https://www.urionlinejudge.com.br/judge/pt/problems/view/1580) - Quid Est Veritas? Est Vir Qui Adest!
-    * [1687](https://www.urionlinejudge.com.br/judge/pt/problems/view/1687) - Destrave o celular
-    * [1839](https://www.urionlinejudge.com.br/judge/pt/problems/view/1839) - A Câmara Secreta
+# List 10
 
-## Ferramentas utilizadas
+The tenth problem list of [advanced programming techniques](../README.md), which names no topic. Each number
+links to the page of the problem on its judge, where its text is; a file is named after its judge and the
+number of its problem.
 
-* [gcc](https://gcc.gnu.org/) - Compiladores GNU gcc e g++ 
-* [Python](https://www.python.org/) - Interpretador Python
+| Judge | Problem | Title on the list | File | State | Test cases |
+|---|---|---|---|---|---|
+| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | stub | 0 |
+| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | no file |  |
+| URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | stub | 0 |
+| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | stub | 0 |
+| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | stub | 0 |
+| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | stub | 0 |
 
-## Autor
+- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
+  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
+  folder has no file for it.
+- A row with no title is a file of this folder whose problem the list does not name.
+- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
+  of beecrowd were not opened one by one.
 
-* **Ruan Pato** - *Resolução dos problemas* - [Ruan Pato](https://github.com/ruanpato)
+The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
+index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of
+the repository, the tests of the work run with:
+
+```sh
+./run algorithms-and-data-structures/advanced-programming-techniques test
+```

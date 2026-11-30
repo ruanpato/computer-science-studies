@@ -45,7 +45,7 @@ class Program {
         do {
             System.out.print(
                     "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   0) Exit|\n\n\n");
-            choice = in.nextInt();
+            choice = Input.nextInt(in);
             switch (choice) {
                 case 1:
                     productsMenu.show();

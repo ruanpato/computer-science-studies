@@ -21,7 +21,7 @@ class ProductsMenu {
         do {
             System.out.print(
                     "\n\n|   Products menu|\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
-            option = in.nextInt();
+            option = Input.nextInt(in);
             switch (option) {
                 case 1:
                     registerProduct();
@@ -60,7 +60,7 @@ class ProductsMenu {
     public void registerProduct() {
         System.out.print(
                 "\n\n|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|\n|   Kind: ");
-        int kind = in.nextInt();
+        int kind = Input.nextInt(in);
         if (kind < 1 || kind > 3) {
             System.out.print("|\n|   There is no kind " + kind + ".|\n\n\n");
             return;
@@ -91,25 +91,25 @@ class ProductsMenu {
         System.out.print("|\n|   Alcohol content: ");
         String content = in.nextLine();
         System.out.print("|\n|   Quantity (In ml): ");
-        double volume = in.nextDouble();
+        double volume = Input.nextDouble(in);
         int stock = readStock();
         double price = readPrice();
         if (kind == 1) {
             return new Drink(name, content, volume, stock, price);
         }
         System.out.print("|\n|   Bottle deposit: $");
-        double deposit = in.nextDouble();
+        double deposit = Input.nextDouble(in);
         return new ReturnableDrink(name, content, volume, stock, price, deposit);
     }
 
     private int readStock() {
         System.out.print("|\n|   Quantity in stock: ");
-        return in.nextInt();
+        return Input.nextInt(in);
     }
 
     private double readPrice() {
         System.out.print("|\n|   Price: $");
-        return in.nextDouble();
+        return Input.nextDouble(in);
     }
 
     public void restockProduct() {
@@ -121,7 +121,7 @@ class ProductsMenu {
                 "\n\n|   Product found, quantity in stock: "
                         + product.stock()
                         + "|\nWhat quantity is requested: ");
-        int quantity = in.nextInt();
+        int quantity = Input.nextInt(in);
         try {
             product.restock(quantity);
             System.out.println("\n\n|   Stock updated|\n\n");
@@ -139,7 +139,7 @@ class ProductsMenu {
                 "\n\n|   Product found, quantity in stock: "
                         + product.stock()
                         + "|\nWhat quantity is requested: ");
-        int quantity = in.nextInt();
+        int quantity = Input.nextInt(in);
         try {
             String rule = product.pricingRule();
             String value = Priced.money(product.sell(quantity));
@@ -192,7 +192,7 @@ class ProductsMenu {
     /** Prints what each product would cost for the quantity typed, by the rule of its kind. */
     public void priceProducts() {
         System.out.print("\n\n|   Enter the quantity: ");
-        int quantity = in.nextInt();
+        int quantity = Input.nextInt(in);
         System.out.println("|\n");
         try {
             Table table = priceTable(catalog.products(), quantity);

@@ -19,13 +19,13 @@ class Employee implements Printable {
             String employeeCpf,
             double employeeSalary,
             String hiringDate) {
-        this.employeeId = Employee.employeeIdSequence++;
-        this.employeeName = employeeName;
+        this.employeeName = Require.name("name of an employee", employeeName);
         this.employeeRole = employeeRole;
         this.employeePhone = employeePhone;
         this.employeeCpf = employeeCpf;
-        this.employeeSalary = employeeSalary;
+        this.employeeSalary = Require.price("salary", employeeSalary);
         this.hiringDate = hiringDate;
+        this.employeeId = Employee.employeeIdSequence++;
     }
 
     @Override
@@ -75,10 +75,14 @@ class Employee implements Printable {
         do {
             System.out.print(
                     "\n\n|   Employees menu|\n|   1) Register an employee.|\n|   2) See every employee.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
-            option = in.nextInt();
+            option = Input.nextInt(in);
             switch (option) {
                 case 1:
-                    employees.add(hireEmployee(employees));
+                    try {
+                        employees.add(hireEmployee(employees));
+                    } catch (InvalidValueException e) {
+                        System.out.print("|\n|   Employee not hired. " + e.getMessage() + "|\n\n");
+                    }
                     break;
                 case 2:
                     showEmployees(employees);
@@ -108,7 +112,7 @@ class Employee implements Printable {
         System.out.print("|\n|   CPF: ");
         employeeCpf = in.nextLine();
         System.out.print("|\n|   Salary: ");
-        employeeSalary = in.nextDouble();
+        employeeSalary = Input.nextDouble(in);
         System.out.println("|\n|   Hiring date: ");
         hiringDate = in.nextLine();
         hiringDate = in.nextLine();

@@ -1,0 +1,207 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+|
+|   Type a whole number, not "abc": 
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+|
+|   Type a whole number, not "seis": 
+
+|   Enter the quantity: |
+|   Type a whole number, not "três": |
+
+|   Price of 3 of each product|
+|   Kind              Name                                         Rule                       Total|
+|   Drink             Whisky                                       unit price                 901.5|
+|   Drink             Mixtus Artis Cabernet Sauvignon Merlot 2017  unit price                 65.97|
+|   Drink             Corote                                       unit price                   4.5|
+|   Returnable drink  Litrão Estupidamente Gelado                  plus 1.5 deposit a bottle   31.2|
+|   Snack             Pastel de Vento                              3 for the price of 2           4|
+|   Snack             Coxinha de Ontem                             3 for the price of 2           7|
+|   Snack             Ovo Colorido                                 3 for the price of 2         2.5|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Type a whole number, not "um": |
+|   Enter the data of the product:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Type a number, not "muito": |
+|   Quantity in stock: |
+|   Type a whole number, not "dez": |
+|   Price: $|
+|   Type a number, not "barato": |
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the data of the new customer:|
+|   Name: |
+|   CPF: |
+|   Phone: |
+|   Can the customer buy on credit(1 for yes or any other number for no):|
+|   Customer not registered. The name of a customer cannot be blank.|
+
+
+
+|   Customers menu|
+|   1) Register a customer.|
+|   2) See every customer.|
+|   3) Change how reliable a customer is
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Employees menu|
+|   1) Register an employee.|
+|   2) See every employee.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the data of the new employee:|
+|   Name: |
+|   Role: |
+|   Phone: |
+|   CPF: |
+|   Salary: |
+|   Type a number, not "muito": |
+|   Hiring date: 
+|
+|
+|   Employee not hired. The salary must be a number of 0 or more, not -100.0.|
+
+
+
+|   Employees menu|
+|   1) Register an employee.|
+|   2) See every employee.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Everything in the store|
+|   Kind              Name                                         Summary                                          |
+|   Drink             Whisky                                       48.8% alcohol, 900.0 ml, 15 in stock             |
+|   Drink             Mixtus Artis Cabernet Sauvignon Merlot 2017  11,5% alcohol, 750.0 ml, 41 in stock             |
+|   Drink             Corote                                       100% alcohol, 500.0 ml, 150 in stock             |
+|   Returnable drink  Litrão Estupidamente Gelado                  4.7% alcohol, 1000.0 ml, 48 in stock, deposit 1.5|
+|   Snack             Pastel de Vento                              filled with air, 30 in stock                     |
+|   Snack             Coxinha de Ontem                             filled with yesterday's chicken, 12 in stock     |
+|   Snack             Ovo Colorido                                 filled with a mystery, 24 in stock               |
+|   Drink             Pinga Fictícia                               40% alcohol, 500.0 ml, 10 in stock               |
+|   Customer          Coltrane                                     buys on credit                                   |
+|   Customer          Charlie Sheen                                pays up front                                    |
+|   Customer          Palindrumus sumurdnilaP                      buys on credit                                   |
+|   Employee          Ada Crosby                                   Bodegueiro, id 0                                 |
+|   Employee          Albert Armstrong                             Bodegueiro, id 1                                 |
+|   Employee          Alan Martin                                  Bodegueiro, id 2                                 |
+|   Company           Bodega do Joãozin                            runs the store                                   |
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

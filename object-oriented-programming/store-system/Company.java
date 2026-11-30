@@ -8,7 +8,7 @@ class Company implements Printable {
     Scanner in = new Scanner(System.in);
 
     public Company(String companyTradeName, String companyCnpj, String companyPhone) {
-        this.companyTradeName = companyTradeName;
+        this.companyTradeName = Require.name("trade name of a company", companyTradeName);
         this.companyCnpj = companyCnpj;
         this.companyPhone = companyPhone;
     }

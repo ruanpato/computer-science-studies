@@ -13,7 +13,7 @@ class Customer implements Printable {
             String customerCpf,
             boolean customerReliability,
             String customerPhone) {
-        this.customerName = customerName;
+        this.customerName = Require.name("name of a customer", customerName);
         this.customerCpf = customerCpf;
         this.customerReliability = customerReliability;
         this.customerPhone = customerPhone;
@@ -76,10 +76,15 @@ class Customer implements Printable {
         do {
             System.out.print(
                     "\n\n|   Customers menu|\n|   1) Register a customer.|\n|   2) See every customer.|\n|   3) Change how reliable a customer is\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
-            option = in.nextInt();
+            option = Input.nextInt(in);
             switch (option) {
                 case 1:
-                    customers.add(addCustomer(customers));
+                    try {
+                        customers.add(addCustomer(customers));
+                    } catch (InvalidValueException e) {
+                        System.out.print(
+                                "|\n|   Customer not registered. " + e.getMessage() + "|\n\n");
+                    }
                     break;
                 case 2:
                     showCustomers(customers);
@@ -112,7 +117,7 @@ class Customer implements Printable {
         customerPhone = in.nextLine();
         System.out.print(
                 "|\n|   Can the customer buy on credit(1 for yes or any other number for no):");
-        customerBoolean = in.nextInt();
+        customerBoolean = Input.nextInt(in);
         customerReliability = (customerBoolean == 1) ? true : false;
         return (new Customer(customerName, customerCpf, customerReliability, customerPhone));
     }

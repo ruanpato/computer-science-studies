@@ -1,0 +1,84 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+
+/** Lines that are not numbers, and the rules of customers, employees and the company. */
+class InputAndPeopleTest {
+    private final PrintStream standardOutput = System.out;
+    private final ByteArrayOutputStream printed = new ByteArrayOutputStream();
+
+    @BeforeEach
+    void capturePrintedText() throws Exception {
+        System.setOut(new PrintStream(printed, true, StandardCharsets.UTF_8.name()));
+    }
+
+    @AfterEach
+    void restoreStandardOutput() {
+        System.setOut(standardOutput);
+    }
+
+    private String printedText() throws Exception {
+        return printed.toString(StandardCharsets.UTF_8.name());
+    }
+
+    @Test
+    void aLineThatIsNotAWholeNumberIsDroppedAndTheNextOneIsRead() throws Exception {
+        Scanner in = new Scanner("seis\n2.5\n6\n");
+
+        assertEquals(6, Input.nextInt(in));
+        assertEquals(
+                "|\n|   Type a whole number, not \"seis\": |\n|   Type a whole number, not \"2.5\": ",
+                printedText());
+    }
+
+    @Test
+    void aLineThatIsNotANumberIsDroppedAndTheNextOneIsRead() throws Exception {
+        Scanner in = new Scanner("barato demais\n2.5\n");
+
+        assertEquals(2.5, Input.nextDouble(in), 1e-9);
+        assertEquals("|\n|   Type a number, not \"barato demais\": ", printedText());
+    }
+
+    @Test
+    void aNumberIsReadWithoutAMessage() throws Exception {
+        assertEquals(1938, Input.nextInt(new Scanner("1938\n")));
+        assertEquals("", printedText());
+    }
+
+    @Test
+    void aCustomerNeedsAName() {
+        InvalidNameException e =
+                assertThrows(
+                        InvalidNameException.class, () -> new Customer("", "none", true, "none"));
+        assertEquals("The name of a customer cannot be blank.", e.getMessage());
+    }
+
+    @Test
+    void aRefusedEmployeeTakesNoId() {
+        int next = Employee.employeeIdSequence;
+
+        InvalidPriceException e =
+                assertThrows(
+                        InvalidPriceException.class,
+                        () -> new Employee("Bia", "Caixa", "none", "none", -100, "01/02/2003"));
+        assertThrows(
+                InvalidNameException.class,
+                () -> new Employee(" ", "Caixa", "none", "none", 2500, "01/02/2003"));
+
+        assertEquals("The salary must be a number of 0 or more, not -100.0.", e.getMessage());
+        assertEquals(next, Employee.employeeIdSequence);
+    }
+
+    @Test
+    void aCompanyNeedsATradeName() {
+        assertThrows(InvalidNameException.class, () -> new Company("  ", "none", "none"));
+    }
+}

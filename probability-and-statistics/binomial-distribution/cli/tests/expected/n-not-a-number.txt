@@ -1,2 +1,3 @@
 [1m[32mPlease enter the values:
-[34m{n} Number of trials (e.g. 10) -> [0m[31mThe {n} Number of trials must be at least 1 and at most 20, because a larger value exceeds the limit of long long int[0mexit 1
+[34m{n} Number of trials (e.g. 10) -> [0m[31mThe {n} Number of trials must be at least 1 and at most 20, because a larger value exceeds the limit of long long int[0m
+exit 1

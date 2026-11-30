@@ -1,2 +1,3 @@
 [1m[32mPlease enter the values:
-[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of successes desired (e.g. 5) -> [0m[1m[34m{p} Probability of getting success in one trial (e.g. 0.5) -> [0m[31mThe {p} Probability of getting success in one trial must be in the interval [0,1][0mexit 1
+[34m{n} Number of trials (e.g. 10) -> [0m[1m[34m{x} Number of successes desired (e.g. 5) -> [0m[1m[34m{p} Probability of getting success in one trial (e.g. 0.5) -> [0m[31mThe {p} Probability of getting success in one trial must be in the interval [0,1][0m
+exit 1

@@ -33,6 +33,11 @@ class ReturnableDrink extends Drink {
     }
 
     @Override
+    public String summary() {
+        return super.summary() + ", deposit " + Priced.money(deposit);
+    }
+
+    @Override
     protected String details() {
         return super.details() + "|   Bottle deposit: " + deposit + "|\n";
     }

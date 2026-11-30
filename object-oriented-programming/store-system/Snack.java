@@ -24,6 +24,11 @@ class Snack extends Product {
     }
 
     @Override
+    public String summary() {
+        return "filled with " + filling + ", " + stock() + " in stock";
+    }
+
+    @Override
     protected String details() {
         return "|   Filling: " + filling + "|\n";
     }

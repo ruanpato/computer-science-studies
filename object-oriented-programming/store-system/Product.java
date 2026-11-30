@@ -4,7 +4,7 @@
  * <p>Each kind of product extends this class, says what its data card shows between the name and
  * the price, and may change how a quantity is priced.
  */
-abstract class Product implements Priced {
+abstract class Product implements Priced, Printable {
     private final String name;
     private final double price;
     private int stock;
@@ -15,6 +15,7 @@ abstract class Product implements Priced {
         this.stock = stock;
     }
 
+    @Override
     public String name() {
         return name;
     }

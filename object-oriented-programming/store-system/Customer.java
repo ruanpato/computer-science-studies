@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Customer {
+class Customer implements Printable {
     public String customerName;
     public String customerCpf;
     public boolean customerReliability;
@@ -17,6 +17,21 @@ class Customer {
         this.customerCpf = customerCpf;
         this.customerReliability = customerReliability;
         this.customerPhone = customerPhone;
+    }
+
+    @Override
+    public String kind() {
+        return "Customer";
+    }
+
+    @Override
+    public String name() {
+        return customerName;
+    }
+
+    @Override
+    public String summary() {
+        return customerReliability ? "buys on credit" : "pays up front";
     }
 
     public String toString() {

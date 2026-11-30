@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Company {
+class Company implements Printable {
     public String companyTradeName;
     public String companyCnpj;
     public String companyPhone;
@@ -11,6 +11,21 @@ class Company {
         this.companyTradeName = companyTradeName;
         this.companyCnpj = companyCnpj;
         this.companyPhone = companyPhone;
+    }
+
+    @Override
+    public String kind() {
+        return "Company";
+    }
+
+    @Override
+    public String name() {
+        return companyTradeName;
+    }
+
+    @Override
+    public String summary() {
+        return "runs the store";
     }
 
     public String toString() {

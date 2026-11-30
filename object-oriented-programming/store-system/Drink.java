@@ -15,6 +15,11 @@ class Drink extends Product {
     }
 
     @Override
+    public String summary() {
+        return alcoholContent + "% alcohol, " + volume + " ml, " + stock() + " in stock";
+    }
+
+    @Override
     protected String details() {
         return "|   Alcohol content: " + alcoholContent + "%|\n|   Quantity: " + volume + "ml|\n";
     }

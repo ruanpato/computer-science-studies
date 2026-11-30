@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Employee {
+class Employee implements Printable {
     public static int employeeIdSequence = 0;
     public int employeeId;
     public String employeeName;
@@ -26,6 +26,21 @@ class Employee {
         this.employeeCpf = employeeCpf;
         this.employeeSalary = employeeSalary;
         this.hiringDate = hiringDate;
+    }
+
+    @Override
+    public String kind() {
+        return "Employee";
+    }
+
+    @Override
+    public String name() {
+        return employeeName;
+    }
+
+    @Override
+    public String summary() {
+        return employeeRole + ", id " + employeeId;
     }
 
     public String toString() {

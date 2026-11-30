@@ -52,7 +52,7 @@ class Program {
 
         do {
             System.out.print(
-                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   0) Exit|\n\n\n");
+                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   0) Exit|\n\n\n");
             choice = in.nextInt();
             switch (choice) {
                 case 1:
@@ -63,6 +63,17 @@ class Program {
                     break;
                 case 3:
                     auxEmp.employeesMenu(bodegaKeepers);
+                    break;
+                case 4:
+                    List<Printable> everything = new ArrayList<>();
+                    everything.addAll(products);
+                    everything.addAll(customers);
+                    everything.addAll(bodegaKeepers);
+                    everything.add(bodega);
+                    System.out.print(
+                            "\n\n|   Everything in the store|\n"
+                                    + Printable.table(everything)
+                                    + "\n\n");
                     break;
                 case 0:
                     System.out.println("\n\n|   Exiting...|\n\n");

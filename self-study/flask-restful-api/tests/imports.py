@@ -21,5 +21,5 @@ for name in MODULES:
         print(f"{name}: loads")
     except SyntaxError as error:
         print(f"{name}: SyntaxError: {error.msg}")
-    except Exception as error:  # noqa: BLE001 - the test reports whatever stops the import
+    except Exception as error:
         print(f"{name}: {type(error).__name__}: {error}")

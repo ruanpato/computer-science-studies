@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, ".")
 
-from run import create_app  # noqa: E402 - the folder of the API is put on the path first
+from run import create_app
 
 client = create_app("config").test_client()
 for method in ("get", "post"):

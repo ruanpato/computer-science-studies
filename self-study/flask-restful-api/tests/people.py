@@ -12,8 +12,8 @@ import psycopg2
 
 sys.path.insert(0, ".")
 
-from resources.helpers.person_helper import HelperPerson  # noqa: E402 - the folder of the API is put on the path first
-from resources.models.person import Person  # noqa: E402
+from resources.helpers.person_helper import HelperPerson
+from resources.models.person import Person
 
 NEW_PEOPLE = [
     {

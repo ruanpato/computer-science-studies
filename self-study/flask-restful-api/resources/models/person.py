@@ -1,6 +1,6 @@
-from ..helpers.person_helper import HelperPerson
+import re  # noqa: F401 - regex, for the validation still to be written
 
-import re  # regex
+from ..helpers.person_helper import HelperPerson  # noqa: F401 - for the validation still to be written
 
 
 class Person:

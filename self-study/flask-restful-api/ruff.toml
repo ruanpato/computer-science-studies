@@ -1,5 +1,6 @@
 # ruff settings of this work.
 # - EXE002: a Windows drive mounted into a container shows every file as executable, so the rule would fire
 #   on files that Git keeps with mode 644.
+# - BLE001: the helpers of the API return 0, or print a message, on any error, and catch Exception for that.
 [lint]
-ignore = ["EXE002"]
+ignore = ["EXE002", "BLE001"]

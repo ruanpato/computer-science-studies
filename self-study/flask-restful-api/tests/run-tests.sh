@@ -39,7 +39,8 @@ run_command() { # command...
     echo "exit $status"
 }
 
-check format "the Python files follow ruff format, apart from those that ruff.toml leaves out" ruff format --check .
+check format "the Python files follow ruff format" ruff format --check .
+check lint "the Python files pass ruff check with the settings of ruff.toml" ruff check --quiet .
 check imports "each module of the API loads, or the error that stops it" run_command python tests/imports.py
 check hello "the get and post methods of the Hello resource" run_command python tests/hello.py
 check client "the application of run.py answers GET and POST on /api/Hello" run_command python tests/client.py

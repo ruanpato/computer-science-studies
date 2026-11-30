@@ -1,5 +1,4 @@
 from .database import Database  # Import database connection
-from datetime import datetime  # Import datetime lib to convert
 
 db = Database()
 
@@ -36,9 +35,7 @@ class HelperPerson:
                 'SELECT "id" FROM "Person" WHERE "name" = :name;',
                 {"name": person["name"]},
             )  # Get id of person inserted
-            auxId = []
-            for _ in id:
-                auxId.append(_)  # Get the info of the object
+            auxId = list(id)  # Get the info of the object
             db.executeQuery(
                 'INSERT INTO "Contact" ("id") VALUES (' + str(auxId[0][0]) + ");"
             )  # Insert person id on contact
@@ -50,7 +47,7 @@ class HelperPerson:
                 + ";"
             )  # Update the id_Person on Person
             return 1  # Query Successfully executed
-        except:
+        except Exception:
             return 0  # Can't insert the row in database
 
     # @Function: getAllPersons
@@ -71,21 +68,19 @@ class HelperPerson:
             result = db.executeQuery('SELECT * FROM "Person"')  ## Returns a Tuple
             for _ in result:
                 dic = dict(_._mapping)  # Convert a tuple line in a dict
-                for i in dic:  # Iterate in keys above this dictionary
-                    if i not in allPersons.keys():
+                for i, value in dic.items():  # Iterate in keys above this dictionary
+                    if i not in allPersons:
                         allPersons[i] = []
 
-                    if type(dic[i]) == str:  # Strings are kept as they are
-                        allPersons[i].append(dic[i])
-                    elif (
-                        type(dic[i]) == int
-                        or type(dic[i]) == float
-                        or type(dic[i]) == bool
-                    ):
-                        allPersons[i].append(dic[i])
+                    if type(value) == str or (
+                        type(value) == int
+                        or type(value) == float
+                        or type(value) == bool
+                    ):  # Strings, numbers and booleans are kept as they are
+                        allPersons[i].append(value)
                     else:
-                        allPersons[i].append(dic[i].strftime("%d/%m/%Y"))
+                        allPersons[i].append(value.strftime("%d/%m/%Y"))
 
             return allPersons
-        except:
+        except Exception:
             return 0  # Can't get All Persons

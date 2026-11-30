@@ -13,7 +13,7 @@ class Database:
         try:
             self.connection = self.engine.connect()
             print("Database Instance Created")
-        except:
+        except Exception:
             print("Error on try create Database Instance")
 
     def executeQuery(self, query, parameters=None):
@@ -23,6 +23,6 @@ class Database:
             self.connection.commit()  # Keeps what the query wrote
             print("Query successfully executed.")
             return fetchQuery
-        except:
+        except Exception:
             self.connection.rollback()  # Ends the failed transaction, so that the next query can run
             print("Error in: executeQuery")

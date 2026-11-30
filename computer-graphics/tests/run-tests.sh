@@ -85,6 +85,8 @@ check validate "the pages follow html-validate:standard and the stylesheets are 
 check references "the title of each page, the files it loads and the modules the scene imports" references
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
     sh -c 'node tests/trace.mjs scene script.js; echo "exit $?"'
+check scene-early-roll "ticking RollX before Pickle Rick loads keeps the frames coming" \
+    sh -c 'node tests/trace.mjs scene-early-roll script.js; echo "exit $?"'
 check learning-0 "the first study page: a spinning cube, then the part on groups" \
     sh -c 'node tests/trace.mjs script study-material/learning/learning-0.js; echo "exit $?"'
 check learning-1 "the second study page: the part on groups" \

@@ -6,6 +6,9 @@
 //
 //   node tests/trace.mjs scene <module>   the scene: imports <module>, loads each model it asks for with a
 //                                         stand-in, then presses keys, picks GUI options and runs frames
+//   node tests/trace.mjs scene-early-roll <module>
+//                                         the scene with only Mew loaded: the GUI ticks RollX and frames
+//                                         run before Pickle Rick loads
 //   node tests/trace.mjs script <file>    a classic script that finds THREE as a global, then two frames
 import { existsSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -115,7 +118,7 @@ function dispatch(type, event) {
     for (const call of listeners) uncaught(() => call.args[1](event));
 }
 
-async function scene(file) {
+async function scene(file, early) {
     // The modules the scene imports from the web, each a set of recorders.
     const source = readFileSync(file, "utf8");
     const threeNames = [
@@ -155,23 +158,43 @@ async function scene(file) {
     );
     await import(pathToFileURL(path.resolve(file)).href);
 
-    step(
-        "Each model loads, in the order the scene asks for them; Mew has three animations",
-    );
     const clips = [
         { name: "Float" },
         { name: "metarig|SunAction" },
         { name: "Spin" },
     ];
-    for (const call of loads()) {
+    const models = loads().filter((call) => typeof call.args[1] === "function");
+    const loadModel = (call) => {
         const [url, onLoad] = call.args;
-        if (typeof onLoad !== "function") continue;
         out(`(loaded ${url})`);
         const animations = url.includes("mew") ? clips : [];
         uncaught(() =>
             onLoad({ scene: recorder(`gltf(${show(url)}).scene`), animations }),
         );
+    };
+    const rollField = () =>
+        find((call) => call.args[1] === "RollX")[0]?.args[0];
+
+    if (early) {
+        step("Only Mew loads, so the GUI is there and Pickle Rick is not yet");
+        const mew = models.filter((call) => call.args[0].includes("mew"));
+        mew.forEach(loadModel);
+        step(
+            "The GUI ticks RollX before Pickle Rick loads, and two frames run",
+        );
+        rollField().RollX = true;
+        uncaught(frame);
+        uncaught(frame);
+        step("The other models load, and a frame turns Pickle Rick about x");
+        models.filter((call) => !mew.includes(call)).forEach(loadModel);
+        uncaught(frame);
+        return;
     }
+
+    step(
+        "Each model loads, in the order the scene asks for them; Mew has three animations",
+    );
+    models.forEach(loadModel);
 
     step("A frame with every model in place");
     uncaught(frame);
@@ -205,12 +228,12 @@ async function scene(file) {
         }
     }
 
-    const rollField = find((call) => call.args[1] === "RollX")[0]?.args[0];
-    if (rollField) {
+    const roll = rollField();
+    if (roll) {
         step(
             "The GUI ticks RollX, RollY and RollZ, and a frame turns Pickle Rick about each axis",
         );
-        for (const axis of ["RollX", "RollY", "RollZ"]) rollField[axis] = true;
+        for (const axis of ["RollX", "RollY", "RollZ"]) roll[axis] = true;
         uncaught(frame);
     }
 
@@ -241,11 +264,12 @@ function script(file) {
 }
 
 const [mode, file] = process.argv.slice(2);
-if (mode === "scene" && file) await scene(file);
+if (mode === "scene" && file) await scene(file, false);
+else if (mode === "scene-early-roll" && file) await scene(file, true);
 else if (mode === "script" && file) script(file);
 else {
     process.stderr.write(
-        "usage: node tests/trace.mjs scene <module> | script <file>\n",
+        "usage: node tests/trace.mjs scene | scene-early-roll <module> | script <file>\n",
     );
     process.exit(2);
 }

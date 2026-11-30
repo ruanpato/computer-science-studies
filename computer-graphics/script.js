@@ -285,10 +285,12 @@ function onWindowResize() {
 
 //
 function animate() {
-  // Pickle rotation
-  if (pickleRoll["RollX"] === true) pickle.scene.rotateX(0.1);
-  if (pickleRoll["RollY"] === true) pickle.scene.rotateY(0.1);
-  if (pickleRoll["RollZ"] === true) pickle.scene.rotateZ(0.1);
+  // Pickle rotation, once the model is loaded
+  if (pickle) {
+    if (pickleRoll["RollX"] === true) pickle.scene.rotateX(0.1);
+    if (pickleRoll["RollY"] === true) pickle.scene.rotateY(0.1);
+    if (pickleRoll["RollZ"] === true) pickle.scene.rotateZ(0.1);
+  }
 
   const deltaSeconds = clock.getDelta();
   if (mixer) mixer.update(deltaSeconds);

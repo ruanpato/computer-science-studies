@@ -1,5 +1,6 @@
 """The terminal interface from end to end: each test says in its docstring what it demonstrates."""
 
+import importlib.util
 import io
 import tempfile
 import unittest
@@ -103,6 +104,9 @@ class Files(unittest.TestCase):
             self.assertEqual(lines[0], ",".join(f"c{k}" for k in range(13)))
             self.assertEqual(len(lines), 1 + 126)
 
+    @unittest.skipUnless(
+        importlib.util.find_spec("matplotlib"), "matplotlib is not installed"
+    )
     def test_plot_writes_six_svg_charts_and_the_page_of_formulas(self) -> None:
         """Each stage gets an SVG chart, and index.md shows each beside its formula in LaTeX."""
         with tempfile.TemporaryDirectory() as folder:

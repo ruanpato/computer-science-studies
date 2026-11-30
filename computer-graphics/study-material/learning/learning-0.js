@@ -20,6 +20,8 @@ const render = function () {
 
 render();
 
+const mesh1 = new THREE.Mesh(geometry, material);
+const mesh2 = new THREE.Mesh(geometry, material);
 const group = new THREE.Group();
 scene.add(group);
 

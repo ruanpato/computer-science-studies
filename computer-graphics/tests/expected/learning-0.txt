@@ -14,9 +14,14 @@ requestAnimationFrame(<function render>)
 Mesh#1.rotation.x = 0.1
 Mesh#1.rotation.y = 0.1
 WebGLRenderer#1.render(Scene#1, PerspectiveCamera#1)
+Mesh#2 = new THREE.Mesh(BoxGeometry#1, MeshNormalMaterial#1)
+Mesh#3 = new THREE.Mesh(BoxGeometry#1, MeshNormalMaterial#1)
 Group#1 = new THREE.Group()
 Scene#1.add(Group#1)
-uncaught ReferenceError: mesh1 is not defined
+Group#1.add(Mesh#2)
+Group#1.add(Mesh#3)
+Mesh#3.visible = false
+Group#1.remove(Mesh#3)
 
 # Frame 1
 requestAnimationFrame(<function render>)

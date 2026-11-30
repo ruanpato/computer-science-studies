@@ -1,6 +1,8 @@
 Database Instance Created
 Query successfully executed.
-getAllPersons: 0
+getAllPersons: 86 people, keys ['id', 'name', 'title', 'birthday', 'id_Contact']
+     {'id': 1, 'name': 'Rafael Cardoso Pinto', 'title': 'Dr.', 'birthday': datetime.date(1977, 3, 4), 'id_Contact': 1}
+     {'id': 86, 'name': 'Gabrielle Souza Martins', 'title': 'Ms.', 'birthday': datetime.date(1991, 4, 9), 'id_Contact': 86}
 Query successfully executed.
 Query successfully executed.
 Query successfully executed.
@@ -10,6 +12,8 @@ Error in: executeQuery
 Error in: executeQuery
 createPerson(Joana D'Arc Pinguim): 0
 Query successfully executed.
-getAllPersons: 0
+getAllPersons: 87 people, keys ['id', 'name', 'title', 'birthday', 'id_Contact']
+     {'id': 1, 'name': 'Rafael Cardoso Pinto', 'title': 'Dr.', 'birthday': datetime.date(1977, 3, 4), 'id_Contact': 1}
+     {'id': 87, 'name': 'Zeca Marreco', 'title': 'Mr.', 'birthday': datetime.date(1985, 12, 24), 'id_Contact': 87}
 people seen from another connection: 87
 exit 0

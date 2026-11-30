@@ -69,23 +69,21 @@ class HelperPerson:
             allPersons = {}
             result = db.executeQuery('SELECT * FROM "Person"')  ## Returns a Tuple
             for _ in result:
-                dic = dict(_)  # Convert a tuple line in a dict
+                dic = dict(_._mapping)  # Convert a tuple line in a dict
                 for i in dic:  # Iterate in keys above this dictionary
-                    if i.encode("utf-8") not in allPersons.keys():
-                        allPersons[i.encode("utf-8")] = []
+                    if i not in allPersons.keys():
+                        allPersons[i] = []
 
-                    if type(dic[i]) == unicode:  # To convert of unicode to string
-                        allPersons[i.encode("utf-8")].append(dic[i].encode("utf-8"))
+                    if type(dic[i]) == str:  # Strings are kept as they are
+                        allPersons[i].append(dic[i])
                     elif (
                         type(dic[i]) == int
                         or type(dic[i]) == float
                         or type(dic[i] != bool)
                     ):
-                        allPersons[i.encode("utf-8")].append(dic[i])
+                        allPersons[i].append(dic[i])
                     else:
-                        allPersons[i.encode("utf-8")].append(
-                            dic[i].strftime("%d/%m/%Y")
-                        )
+                        allPersons[i].append(dic[i].strftime("%d/%m/%Y"))
 
             return allPersons
         except:

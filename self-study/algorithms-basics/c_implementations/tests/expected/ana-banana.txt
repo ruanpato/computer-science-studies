@@ -1,0 +1,3 @@
+10
+Letras: { A B N }
+exit 0

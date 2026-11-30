@@ -1,0 +1,4 @@
+# The iterative Fibonacci in Python; tests/run-tests.sh compares what it prints with tests/expected/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python fibonacci_iterativo.py"

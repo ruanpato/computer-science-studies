@@ -1,0 +1,3 @@
+4
+Letras: { A G O T }
+exit 0

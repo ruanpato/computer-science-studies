@@ -12,11 +12,11 @@
 > MAX N == 20;
 
 ```bash
-gfortran binomial-distribution.f90 -Wall -O3 -o binomial-distribution && ./binomial-distribution-fortran
+gfortran binomial_distribution.f90 -Wall -O3 -o binomial-distribution && ./binomial-distribution-fortran
 ```
 
 ```bash
-gcc binomial-distribution.c -Wall -O3 -lm -o binomial-distribution-c && ./binomial-distribution-c
+gcc binomial_distribution.c -Wall -O3 -lm -o binomial-distribution-c && ./binomial-distribution-c
 ```
 
 ## References ##

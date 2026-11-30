@@ -35,7 +35,7 @@ build() {
 
 # The warnings and errors of gfortran; it writes the position on a line of its own, which is left out.
 fortran() {
-    gfortran -Wall -o build/binomial-distribution-fortran binomial-distribution.f90 > build/gfortran.log 2>&1
+    gfortran -Wall -o build/binomial-distribution-fortran binomial_distribution.f90 > build/gfortran.log 2>&1
     status=$?
     sed -n 's/^\(Warning\|Error\): /&/p' build/gfortran.log
     echo "exit $status"
@@ -55,29 +55,29 @@ calculate() { # input
 }
 
 check build "builds with gcc -Wall -Wextra -Wpedantic" build
-check fortran "what gfortran -Wall says of binomial-distribution.f90" fortran
-check memcheck-all "the five probabilities of tests/test5.txt use only memory the program set, under Memcheck" \
-    memcheck tests/test5.txt
+check fortran "what gfortran -Wall says of binomial_distribution.f90" fortran
+check memcheck-all "the five probabilities of x = 13 for n = 20 use only memory the program set, under Memcheck" \
+    memcheck tests/cases/every-condition-13-of-20.in
 check memcheck-n-not-a-number "an n that is not a number, under Memcheck" memcheck tests/cases/n-not-a-number.in
 
-while read -r name input desc; do
-    check "$name" "$desc" calculate "$input"
+while read -r name desc; do
+    check "$name" "$desc" calculate "tests/cases/$name.in"
 done << 'EOF'
-test1 tests/test1.txt P(x >= 3) for n = 5 and p = 0.55
-test2 tests/test2.txt P(x = 2) for n = 5 and p = 0.1
-test3 tests/test3.txt P(x <= 2) for n = 5 and p = 0.1, from a file without a final newline
-test4 tests/test4.txt P(x >= 2) for n = 5 and p = 0.1
-test5 tests/test5.txt the five probabilities of x = 13 for n = 20 and p = 0.42
-all-successes tests/cases/all-successes.in the five probabilities of x = 20 for n = 20, the largest n, and p = 1
-n-above-20 tests/cases/n-above-20.in an n above 20 is rejected
-x-above-n tests/cases/x-above-n.in an x above n is rejected
-x-below-zero tests/cases/x-below-zero.in an x below zero is rejected
-p-above-one tests/cases/p-above-one.in a p above 1 is rejected
-unknown-condition tests/cases/unknown-condition.in a condition that is not 0, 1, 2 or -1
-n-not-a-number tests/cases/n-not-a-number.in an n that is not a number
-x-not-a-number tests/cases/x-not-a-number.in an x that is not a number
-n-not-whole tests/cases/n-not-whole.in an n that is not a whole number
-x-not-whole tests/cases/x-not-whole.in an x that is not a whole number
+at-least-3-of-5 P(x >= 3) for n = 5 and p = 0.55
+exactly-2-of-5 P(x = 2) for n = 5 and p = 0.1
+at-most-2-of-5-without-final-newline P(x <= 2) for n = 5 and p = 0.1, from a file without a final newline
+at-least-2-of-5 P(x >= 2) for n = 5 and p = 0.1
+every-condition-13-of-20 the five probabilities of x = 13 for n = 20 and p = 0.42
+all-successes the five probabilities of x = 20 for n = 20, the largest n, and p = 1
+n-above-20 an n above 20 is rejected
+x-above-n an x above n is rejected
+x-below-zero an x below zero is rejected
+p-above-one a p above 1 is rejected
+unknown-condition a condition that is not 0, 1, 2 or -1
+n-not-a-number an n that is not a number
+x-not-a-number an x that is not a number
+n-not-whole an n that is not a whole number
+x-not-whole an x that is not a whole number
 EOF
 
 [ "$record" = yes ] && exit 0

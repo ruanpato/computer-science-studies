@@ -7,7 +7,7 @@ LDLIBS = -lm
 
 all: build/binomial-distribution
 
-build/binomial-distribution: binomial-distribution.c
+build/binomial-distribution: binomial_distribution.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 

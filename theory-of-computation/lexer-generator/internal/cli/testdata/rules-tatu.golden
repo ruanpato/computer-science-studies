@@ -1,0 +1,42 @@
+  #   rule           kind   line  expression
+  ───────────────────────────────────────────────────────────
+  0   SPACE          skip   8     [\ \t\r\n]+
+  1   LINE_COMMENT   skip   9     //[^\n]*
+  2   BLOCK_COMMENT  skip   10    /\*([^*]|\*+[^*/])*\*+/
+  3   INT            token  13    int
+  4   BOOL           token  14    bool
+  5   VOID           token  15    void
+  6   IF             token  16    if
+  7   ELSE           token  17    else
+  8   WHILE          token  18    while
+  9   RETURN         token  19    return
+  10  TRUE           token  20    true
+  11  FALSE          token  21    false
+  12  IDENT          token  23    {letter}({letter}|{digit})*
+  13  NUMBER         token  24    {digit}+
+  14  EQ             token  27    ==
+  15  NE             token  28    !=
+  16  LE             token  29    <=
+  17  GE             token  30    >=
+  18  AND            token  31    &&
+  19  OR             token  32    \|\|
+  20  ASSIGN         token  33    =
+  21  LT             token  34    <
+  22  GT             token  35    >
+  23  NOT            token  36    !
+  24  PLUS           token  37    \+
+  25  MINUS          token  38    -
+  26  STAR           token  39    \*
+  27  SLASH          token  40    /
+  28  PERCENT        token  41    %
+  29  LPAREN         token  43    \(
+  30  RPAREN         token  44    \)
+  31  LBRACE         token  45    \{
+  32  RBRACE         token  46    }
+  33  COMMA          token  47    ,
+  34  SEMI           token  48    ;
+
+  definition  line  expression
+  ────────────────────────────
+  {digit}     4     [0-9]
+  {letter}    5     [A-Za-z_]

@@ -1,0 +1,16 @@
+internal/cli/testdata/broken.lex:3:7: error: "number" is not a valid token name: start with a capital letter, then letters, digits and _
+    3 │ token number {digit}+
+      │       ^
+internal/cli/testdata/broken.lex:4:20: error: a space in an expression is written \  (backslash, space) or inside a class, as in [ \t]
+    4 │ token WORD   [a-z]+ [A-Z]+
+      │                    ^
+internal/cli/testdata/broken.lex:5:14: error: this [ is never closed
+    5 │ token SIGN   [+-
+      │              ^
+internal/cli/testdata/broken.lex:6:14: error: {digits} is not defined: add let digits = ... before this line
+    6 │ token NUM    {digits}+
+      │              ^
+internal/cli/testdata/broken.lex:7:1: error: unknown keyword "tokn": a line is a definition (let), a rule (token or skip) or a comment (#)
+    7 │ tokn  DOT    \.
+      │ ^
+✘ internal/cli/testdata/broken.lex has 5 errors; fix them and run the command again

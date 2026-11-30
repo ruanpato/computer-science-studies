@@ -1,0 +1,27 @@
+── examples/sum.zorg
+  at    token  text
+  ──────────────────
+  1:1   NAME   zib
+  1:5   PLUS   +
+  1:7   BITS   101
+  1:11  POW    **
+  1:14  BITS   10
+  1:17  ZORP   zorp
+  1:22  NAME   zorpy
+  2:1   EOF
+
+7 tokens, no errors
+
+── examples/sum.zorg
+  at    token  text
+  ──────────────────
+  1:1   NAME   zib
+  1:5   PLUS   +
+  1:7   BITS   101
+  1:11  POW    **
+  1:14  BITS   10
+  1:17  ZORP   zorp
+  1:22  NAME   zorpy
+  2:1   EOF
+
+7 tokens, no errors

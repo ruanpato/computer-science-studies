@@ -1,0 +1,25 @@
+  at   token   text
+  ───────────────────────────
+  1:1  IDENT   x
+      q0 ─x→ q17 IDENT ─<→ ✘
+  1:2  LE      <=
+      q0 ─<→ q14 LT ─=→ q33 LE ─1→ ✘
+  1:4  NUMBER  1
+      q0 ─1→ q12 NUMBER ─\s→ ✘
+  1:5  SPACE   " "
+      q0 ─\s→ q1 SPACE ─/→ ✘
+  1:6  SLASH   /
+      q0 ─/→ q11 SLASH ─*→ q31 ─?→ q31 end of input
+      went 2 characters past the last accepting state, and back to /
+  1:7  STAR    *
+      q0 ─*→ q7 STAR ─?→ ✘
+  1:8  error   unexpected '?'
+      q0 ─?→ ✘
+      no accepting state on the way: an error, and one character is skipped
+  1:9  EOF
+
+6 tokens, 1 lexical error
+--text:1:8: error: unexpected '?'
+    1 │ x<=1 /*?
+      │        ^
+Each error skips one character, and the scanner goes on after it.

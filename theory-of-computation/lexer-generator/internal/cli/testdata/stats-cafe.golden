@@ -1,0 +1,10 @@
+10 rules, 99 symbols (printable ASCII, tab, newline, carriage return, the symbols of the rules and other), 27 character classes
+
+  automaton                                states  table cells
+  ───────────────────────────────────────────────────────────────
+  ε-NFA: the union of Thompson's automata  141     ·
+  DFA: subset construction                 61      61 × 99 = 6039
+  minimal DFA                              54      54 × 99 = 5346
+  minimal DFA over character classes       54      54 × 27 = 1458
+
+The table the scanner runs on has 24.1% of the cells of the DFA of the subset construction.

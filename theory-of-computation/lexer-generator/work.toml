@@ -1,0 +1,7 @@
+# The lexical analyser generator: the lexgen package and the lexgen command, built on the automata toolkit.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/lexgen ./cmd/lexgen"
+test = "sh test.sh"
+run = "build/lexgen"
+demo = "build/lexgen demo"
+clean = "rm -rf build"

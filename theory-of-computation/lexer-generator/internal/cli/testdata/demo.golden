@@ -1,0 +1,387 @@
+━━ 1/14 The token specification of Tatu
+   Tatu is the small language of the compiler track. Each rule names a token and gives a regular
+   expression; skip rules drop what they match. The order is the priority: the keywords come before
+   IDENT.
+$ lexgen rules examples/tatu.lex
+  #   rule           kind   line  expression
+  ───────────────────────────────────────────────────────────
+  0   SPACE          skip   8     [\ \t\r\n]+
+  1   LINE_COMMENT   skip   9     //[^\n]*
+  2   BLOCK_COMMENT  skip   10    /\*([^*]|\*+[^*/])*\*+/
+  3   INT            token  13    int
+  4   BOOL           token  14    bool
+  5   VOID           token  15    void
+  6   IF             token  16    if
+  7   ELSE           token  17    else
+  8   WHILE          token  18    while
+  9   RETURN         token  19    return
+  10  TRUE           token  20    true
+  11  FALSE          token  21    false
+  12  IDENT          token  23    {letter}({letter}|{digit})*
+  13  NUMBER         token  24    {digit}+
+  14  EQ             token  27    ==
+  15  NE             token  28    !=
+  16  LE             token  29    <=
+  17  GE             token  30    >=
+  18  AND            token  31    &&
+  19  OR             token  32    \|\|
+  20  ASSIGN         token  33    =
+  21  LT             token  34    <
+  22  GT             token  35    >
+  23  NOT            token  36    !
+  24  PLUS           token  37    \+
+  25  MINUS          token  38    -
+  26  STAR           token  39    \*
+  27  SLASH          token  40    /
+  28  PERCENT        token  41    %
+  29  LPAREN         token  43    \(
+  30  RPAREN         token  44    \)
+  31  LBRACE         token  45    \{
+  32  RBRACE         token  46    }
+  33  COMMA          token  47    ,
+  34  SEMI           token  48    ;
+
+  definition  line  expression
+  ────────────────────────────
+  {digit}     4     [0-9]
+  {letter}    5     [A-Za-z_]
+
+━━ 2/14 From the expressions to one minimal DFA
+   Thompson's construction gives an ε-NFA per rule; their union, the subset construction and
+   minimisation give one DFA whose accepting states remember their rule. Grouping the characters
+   that every state treats alike shrinks the table again.
+$ lexgen stats examples/tatu.lex
+35 rules, 99 symbols (printable ASCII, tab, newline, carriage return, the symbols of the rules and other), 38 character classes
+
+  automaton                                states  table cells
+  ───────────────────────────────────────────────────────────────
+  ε-NFA: the union of Thompson's automata  177     ·
+  DFA: subset construction                 72      72 × 99 = 7128
+  minimal DFA                              67      67 × 99 = 6633
+  minimal DFA over character classes       67      67 × 38 = 2546
+
+The table the scanner runs on has 35.7% of the cells of the DFA of the subset construction.
+
+━━ 3/14 The tokens of a program
+   The armadillo's Fibonacci, scanned: each token with its line and column. White space and
+   comments are gone.
+$ lexgen tokens examples/tatu.lex examples/fibonacci.tatu
+  at     token    text
+  ────────────────────────
+  2:1    INT      int
+  2:5    IDENT    fib
+  2:8    LPAREN   (
+  2:9    INT      int
+  2:13   IDENT    n
+  2:14   RPAREN   )
+  2:16   LBRACE   {
+  3:5    IF       if
+  3:8    LPAREN   (
+  3:9    IDENT    n
+  3:11   LT       <
+  3:13   NUMBER   2
+  3:14   RPAREN   )
+  3:16   LBRACE   {
+  3:18   RETURN   return
+  3:25   IDENT    n
+  3:26   SEMI     ;
+  3:28   RBRACE   }
+   … 113 more lines
+
+130 tokens, no errors
+
+━━ 4/14 Longest match, then the rule written first
+   iffy is one IDENT, not IF followed by fy, because the scanner takes the longest prefix. if alone
+   matches both IF and IDENT, and IF wins because it comes first. <= is one token; < = is two.
+$ lexgen tokens examples/tatu.lex --text 'iffy if x<=y x< =y'
+  at    token   text
+  ──────────────────
+  1:1   IDENT   iffy
+  1:6   IF      if
+  1:9   IDENT   x
+  1:10  LE      <=
+  1:12  IDENT   y
+  1:14  IDENT   x
+  1:15  LT      <
+  1:17  ASSIGN  =
+  1:18  IDENT   y
+  1:19  EOF
+
+9 tokens, no errors
+
+━━ 5/14 Going back to the last accepting state
+   /* opens a comment that never closes. The scanner reads on, hoping for */, until the input ends;
+   then it goes back to the last accepting state it passed, after the /, and the rest is scanned
+   again.
+$ lexgen tokens --trace examples/tatu.lex --text '/*x'
+  at   token  text
+  ────────────────
+  1:1  SLASH  /
+      q0 ─/→ q11 SLASH ─*→ q31 ─x→ q31 end of input
+      went 2 characters past the last accepting state, and back to /
+  1:2  STAR   *
+      q0 ─*→ q7 STAR ─x→ ✘
+  1:3  IDENT  x
+      q0 ─x→ q17 IDENT end of input
+  1:4  EOF
+
+3 tokens, no errors
+
+━━ 6/14 Lexical errors, with line and column
+   ç is no letter of Tatu, a single & is no operator, and $ starts nothing. Each error skips one
+   character, so the scanner reports all three and the exit status is 1.
+$ lexgen tokens examples/tatu.lex examples/broken.tatu
+  at    token   text
+  ────────────────────────────
+  2:1   INT     int
+  2:5   IDENT   pre
+  2:8   error   unexpected 'ç'
+  2:9   IDENT   o
+  2:11  ASSIGN  =
+  2:13  NUMBER  3
+  2:14  SEMI    ;
+  3:1   INT     int
+  3:5   IDENT   mask
+  3:10  ASSIGN  =
+  3:12  NUMBER  12
+  3:15  error   unexpected '&'
+  3:17  NUMBER  10
+  3:19  SEMI    ;
+  4:1   BOOL    bool
+  4:6   IDENT   hungry
+  4:13  ASSIGN  =
+  4:15  error   unexpected '$'
+  4:16  TRUE    true
+  4:20  SEMI    ;
+  5:1   EOF
+
+17 tokens, 3 lexical errors
+examples/broken.tatu:2:8: error: unexpected 'ç'
+    2 │ int preço = 3;
+      │        ^
+examples/broken.tatu:3:15: error: unexpected '&'
+    3 │ int mask = 12 & 10;
+      │               ^
+examples/broken.tatu:4:15: error: unexpected '$'
+    4 │ bool hungry = $true;
+      │               ^
+Each error skips one character, and the scanner goes on after it.
+
+━━ 7/14 A smaller lexer: orders at Café Quântico
+   The same generator on another specification. espresso is a DRINK, but espressos is a WORD: the
+   longer match wins. Notes for the barista, in parentheses, are skipped.
+$ lexgen tokens examples/cafe.lex examples/order.txt
+  at    token  text
+  ───────────────────────
+  1:1   COUNT  2
+  1:2   TIMES  x
+  1:4   DRINK  espresso
+  1:13  SIZE   small
+  1:18  COMMA  ,
+  1:20  COUNT  1
+  1:21  TIMES  x
+  1:23  SIZE   superposed
+  1:34  DRINK  latte
+  1:73  END    .
+  2:1   WORD   espressos
+  2:11  WORD   for
+  2:15  WORD   the
+  2:19  WORD   table
+  2:24  COMMA  ,
+  2:26  WORD   tip
+  2:30  PRICE  R$1,50
+  2:36  END    .
+  3:1   EOF
+
+18 tokens, no errors
+
+━━ 8/14 An error that reads more than one character
+   A price needs two digits after the comma. R$4,5 starts like a price and stops short, and R alone
+   is no token either, so the error shows everything the scanner read.
+$ lexgen tokens examples/cafe.lex --text 'tip R$4,5.'
+  at    token  text
+  ──────────────────────────────────────────────────────────────────────
+  1:1   WORD   tip
+  1:5   error  unexpected 'R': no rule matches "R$4,5" or a prefix of it
+  1:6   error  unexpected '$'
+  1:7   COUNT  4
+  1:8   COMMA  ,
+  1:9   COUNT  5
+  1:10  END    .
+  1:11  EOF
+
+5 tokens, 2 lexical errors
+--text:1:5: error: unexpected 'R': no rule matches "R$4,5" or a prefix of it
+    1 │ tip R$4,5.
+      │     ^
+--text:1:6: error: unexpected '$'
+    1 │ tip R$4,5.
+      │      ^
+Each error skips one character, and the scanner goes on after it.
+
+━━ 9/14 Character classes and the transition table
+   On planet Zorg numbers are bits and zorp means equals. The characters that every state treats
+   alike form a class, and the table has one column per class: here 0 and 1 go together, and so do
+   most letters.
+$ lexgen table examples/zorg.lex
+  class  characters
+  ────────────────────────────
+  c0     \t \n \r \s
+  c1     !-) ,-/ 2-` {-~ other
+  c2     *
+  c3     +
+  c4     0 1
+  c5     a-n q s-y
+  c6     o
+  c7     p
+  c8     r
+  c9     z
+
+  state  accepts  c0  c1  c2  c3  c4  c5  c6  c7   c8  c9
+  ───────────────────────────────────────────────────────
+  → q0   ·        q1  ·   q2  q3  q4  ·   ·   ·    ·   q5
+  q1     SPACE    q1  ·   ·   ·   ·   ·   ·   ·    ·   ·
+  q2     TIMES    ·   ·   q6  ·   ·   ·   ·   ·    ·   ·
+  q3     PLUS     ·   ·   ·   ·   ·   ·   ·   ·    ·   ·
+  q4     BITS     ·   ·   ·   ·   q4  ·   ·   ·    ·   ·
+  q5     ·        ·   ·   ·   ·   ·   q7  q8  q7   q7  q7
+  q6     POW      ·   ·   ·   ·   ·   ·   ·   ·    ·   ·
+  q7     NAME     ·   ·   ·   ·   ·   q7  q7  q7   q7  q7
+  q8     NAME     ·   ·   ·   ·   ·   q7  q7  q7   q9  q7
+  q9     NAME     ·   ·   ·   ·   ·   q7  q7  q10  q7  q7
+  q10    ZORP     ·   ·   ·   ·   ·   q7  q7  q7   q7  q7
+
+→ marks the start state and · a missing move: there the scanner stops and goes back to the last
+accepting state it passed.
+
+━━ 10/14 Tokens on Zorg
+   zorp is the keyword, zorpy a longer NAME, ** one POW rather than two TIMES. A lone z starts a
+   NAME that never gets its second letter.
+$ lexgen tokens examples/zorg.lex --text 'zib + 101 ** 10 zorp zorpy z'
+  at    token  text
+  ───────────────────────────
+  1:1   NAME   zib
+  1:5   PLUS   +
+  1:7   BITS   101
+  1:11  POW    **
+  1:14  BITS   10
+  1:17  ZORP   zorp
+  1:22  NAME   zorpy
+  1:28  error  unexpected 'z'
+  1:29  EOF
+
+7 tokens, 1 lexical error
+--text:1:28: error: unexpected 'z'
+    1 │ zib + 101 ** 10 zorp zorpy z
+      │                            ^
+Each error skips one character, and the scanner goes on after it.
+
+━━ 11/14 Rules in the wrong order
+   In this draft IDENT comes before the keywords, so if and while are always identifiers. The
+   generator finds the rules no word reaches, and the definition nobody uses.
+$ lexgen check examples/shadowed.lex
+examples/shadowed.lex:4: warning: the definition digit is never used
+    4 │ let digit  = [0-9]
+examples/shadowed.lex:8: warning: the rule IF never wins: IDENT, on line 7, matches every word it matches; put IF first
+    8 │ token IF      if
+examples/shadowed.lex:9: warning: the rule WHILE never wins: IDENT, on line 7, matches every word it matches; put WHILE first
+    9 │ token WHILE   while
+! examples/shadowed.lex: 5 rules (1 skipped), 2 definitions; minimal DFA of 4 states over 4 character classes, 3 warnings
+
+━━ 12/14 The lexer as Go code
+   lexgen go writes the table and the scanning loop as one Go file with no dependencies; the
+   compiler takes such a file for Tatu. Only the first lines are shown here.
+$ lexgen go examples/zorg.lex
+// Code generated by lexgen from zorg.lex; DO NOT EDIT.
+
+// Package zorg is a lexical analyser generated by lexgen from zorg.lex. NewScanner reads the
+// tokens of an input one at a time; Tokenize reads them all.
+package zorg
+
+import (
+	"fmt"
+	"strconv"
+	"unicode/utf8"
+)
+
+// Kind is the kind of a token: one constant per rule of the specification, in its order, and EOF.
+type Kind int
+
+// The kinds of token.
+const (
+	EOF   Kind = -1 // the end of the input
+	SPACE Kind = 0  // skip [\ \t\r\n]+
+	ZORP  Kind = 1  // token zorp
+	NAME  Kind = 2  // token z[a-z]+
+	BITS  Kind = 3  // token [01]+
+	POW   Kind = 4  // token \*\*
+	TIMES Kind = 5  // token \*
+	PLUS  Kind = 6  // token \+
+)
+
+var kindNames = [...]string{"SPACE", "ZORP", "NAME", "BITS", "POW", "TIMES", "PLUS"}
+
+var kindSkipped = [...]bool{true, false, false, false, false, false, false}
+   … 196 more lines
+
+━━ 13/14 The table as JSON, for a scanner in another language
+   The same table, with the rules, the class of each ASCII character and the ranges above it.
+$ lexgen json examples/zorg.lex
+{
+  "rules": [
+    {
+      "name": "SPACE",
+      "skip": true,
+      "pattern": "[\\ \\t\\r\\n]+"
+    },
+    {
+      "name": "ZORP",
+      "skip": false,
+      "pattern": "zorp"
+    },
+    {
+      "name": "NAME",
+      "skip": false,
+      "pattern": "z[a-z]+"
+   … 41 more lines
+
+━━ 14/14 A drawing for Graphviz
+   Pipe this into dot -Tsvg to draw the minimal DFA: each accepting state names its token, and each
+   edge lists its characters.
+$ lexgen dot examples/zorg.lex
+digraph "zorg" {
+  rankdir=LR;
+  node [shape=circle, fontname="Helvetica"];
+  edge [fontname="Helvetica"];
+  __start [shape=point, label=""];
+  q0 [label="q0", shape=circle];
+  q1 [label="q1\nSPACE", shape=doublecircle];
+  q2 [label="q2\nTIMES", shape=doublecircle];
+  q3 [label="q3\nPLUS", shape=doublecircle];
+  q4 [label="q4\nBITS", shape=doublecircle];
+  q5 [label="q5", shape=circle];
+  q6 [label="q6\nPOW", shape=doublecircle];
+  q7 [label="q7\nNAME", shape=doublecircle];
+  q8 [label="q8\nNAME", shape=doublecircle];
+  q9 [label="q9\nNAME", shape=doublecircle];
+  q10 [label="q10\nZORP", shape=doublecircle];
+  __start -> q0;
+  q0 -> q1 [label="\\t \\n \\r \\s"];
+  q0 -> q2 [label="*"];
+  q0 -> q3 [label="+"];
+  q0 -> q4 [label="0 1"];
+  q0 -> q5 [label="z"];
+  q1 -> q1 [label="\\t \\n \\r \\s"];
+  q2 -> q6 [label="*"];
+  q4 -> q4 [label="0 1"];
+  q5 -> q7 [label="a-n p-z"];
+  q5 -> q8 [label="o"];
+  q7 -> q7 [label="a-z"];
+  q8 -> q7 [label="a-q s-z"];
+  q8 -> q9 [label="r"];
+  q9 -> q7 [label="a-o q-z"];
+  q9 -> q10 [label="p"];
+  q10 -> q7 [label="a-z"];
+}
+
+✔ all 14 steps showed what they describe.

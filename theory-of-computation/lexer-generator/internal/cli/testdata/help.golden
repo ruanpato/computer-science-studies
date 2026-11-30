@@ -1,0 +1,31 @@
+lexgen, a lexical analyser generator
+
+Usage: lexgen <command> [options] SPEC [INPUT...]
+
+SPEC is a token specification (see examples/tatu.lex): definitions written let name = expression,
+then rules written token NAME expression or skip NAME expression, in priority order.
+
+Look at a specification
+  check SPEC               build the lexer and report errors and warnings
+  rules SPEC               the rules, in priority order, with their expressions
+  stats SPEC               states and table cells before and after minimisation
+  table SPEC               the character classes and the transition table of the minimal DFA
+  dot SPEC                 the minimal DFA for Graphviz; render with: dot -Tsvg
+
+Scan an input
+  tokens SPEC FILE...      the tokens of each file, with line and column (exit status 1 on errors)
+  tokens SPEC --text TEXT  the tokens of TEXT
+    --all                  show the tokens of skip rules too
+    --trace                show the moves of the DFA for each token, and where it went back to
+
+Generate
+  go SPEC                  a Go file with the lexer, needing only the standard library
+    --package NAME         its package name (default: the name of SPEC)
+  json SPEC                the rules and the table as JSON, for a scanner in another language
+    -o FILE                write to FILE instead of the standard output
+
+  demo                     a scripted tour of every command, without input
+  help                     this text
+
+Options
+  --no-color               no colours (the NO_COLOR variable does the same)

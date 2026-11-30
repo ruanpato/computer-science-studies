@@ -2,17 +2,20 @@
 
 # Computer organization
 
-Combinational circuits in VHDL, programs in MIPS assembly and a cache simulator: code converters between
-binary and Gray code and adders that compute their carries ahead, simulated with GHDL; a loop over two
-vectors, a menu, a MIDI note and a minesweeper game, run in the MARS simulator, with C versions of two of
-them; and a cache whose mapping and policies are parameters, which replays the memory accesses of RISC-V
-programs recorded in RARS. Each folder below is a work of its own, with its README and its tests.
+Combinational circuits in VHDL, programs in MIPS and RISC-V assembly, and a cache simulator: code
+converters between binary and Gray code and adders that compute their carries ahead, simulated with GHDL; a
+loop over two vectors, a menu, a MIDI note and a minesweeper game, run in the MARS simulator, with C versions
+of two of them; exercises on arrays, recursion and loops in RV32I, run in RARS with their memory traces, each
+with a C version; and a cache whose mapping and policies are parameters, which replays the memory accesses
+of RISC-V programs recorded in RARS. Each folder below is a work of its own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
 | [digital-systems](digital-systems/README.md) | Gray code converters, a four-bit carry lookahead adder and an eight-bit adder made of two lookahead blocks, with self-checking testbenches | `vhdl` |
 | [mips](mips/README.md) | MIPS programs run in MARS without its window: the exercises and the minesweeper game, with recorded games and the machine code of each kind of instruction | `mips` |
 | [mips/c-versions](mips/c-versions/README.md) | the vector exercise and the minesweeper game in C, built with warnings as checks and run under Valgrind | `c-cpp` |
+| [riscv](riscv/README.md) | RV32I programs run in RARS: the minimum, a swap and a selection sort of an array, recursive factorial and Fibonacci, multiplication by shifts and adds, a times table and Floyd's triangle, with unit tests that check the calling convention and the memory trace of each run | `riscv` |
+| [riscv/c-versions](riscv/c-versions/README.md) | the same eight programs in C, which print the same bytes as the RISC-V ones for every recorded case, with unit tests against references | `c-cpp` |
 | [cache-simulator](cache-simulator/README.md) | a cache with direct, set-associative and fully associative mapping, five replacement policies and two write policies, which replays memory traces and shows hits, misses, their causes and the lines of each set | `python` |
 | [cache-simulator/traces](cache-simulator/traces/README.md) | the trace format, and two RISC-V programs that walk a matrix by rows and by columns, recorded by RARS as traces | `riscv` |
 
@@ -22,6 +25,8 @@ From the root of the repository:
 ./run computer-organization/digital-systems test    # simulate every testbench and compare the waveforms
 ./run computer-organization/mips test               # run every program in MARS and compare its output
 ./run computer-organization/mips shell              # open a shell where mars minesweeper/main.s plays the game
+./run computer-organization/riscv test              # run every RISC-V program in RARS and compare its output
+./run computer-organization/riscv demo              # play the scripted session of the RISC-V programs
 ./run computer-organization/cache-simulator test    # unit, comparison and end-to-end tests of the simulator
 ./run computer-organization/cache-simulator demo    # a scripted session of the simulator
 ```
@@ -37,5 +42,6 @@ commands.
 | [Carry lookahead](notes/carry-lookahead.md) | the generate and propagate signals, the carry equations of a 4-bit block, the group signals, and the two ways of joining blocks |
 | [Cache memory](notes/cache-memory.md) | locality, the split of an address into tag, index and offset, the three mappings, the replacement and write policies, the three kinds of misses and the average access time, with traces worked out by hand |
 | [MIPS assembly and the calling convention](notes/mips-calling-convention.md) | the instruction formats and their machine code, the registers, `jal` and `jr`, the stack frame and the system calls of MARS, with the departures of the game from the convention |
+| [RISC-V: memory access, recursion and the stack](notes/riscv-memory-and-recursion.md) | the registers and formats of RV32I, the address of an array element, selection sort, the calling convention, the frames of a recursion, the calls of Fibonacci, multiplication by shifts and adds, and how to read a memory trace |
 
 The books and manuals are in the [computer organization references](../docs/references/computer-organization.md).

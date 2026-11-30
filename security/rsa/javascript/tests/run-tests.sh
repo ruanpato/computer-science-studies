@@ -2,7 +2,7 @@
 # Runs the RSA program in JavaScript, rsa.js, on each public key and ciphertext of ../tests/cases/ and
 # compares what it prints with ../tests/expected/, the files that rsa.c is checked against, so that both
 # programs give the same message for the same input. Each case is a line "n e c"; the program prints the
-# message. The checks of this work alone compare with tests/expected/.
+# message. The checks and the cases of this work alone, in tests/cases/, compare with tests/expected/.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write tests/expected/ from what the program prints now; the files of
@@ -39,6 +39,13 @@ expected=../tests/expected
 for input in ../tests/cases/*.in; do
     name=$(basename "$input" .in)
     check "$name" "the message of tests/cases/$name.in, the same as rsa.c gives" sh -c "node rsa.js $input; echo \"exit \$?\""
+done
+
+# Cases of this work alone, with numbers that rsa.c does not read as int.
+expected=tests/expected
+for input in tests/cases/*.in; do
+    name=$(basename "$input" .in)
+    check "$name" "the message of javascript/tests/cases/$name.in" sh -c "node rsa.js $input; echo \"exit \$?\""
 done
 
 [ "$record" = yes ] && exit 0

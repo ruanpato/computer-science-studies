@@ -7,7 +7,7 @@ if (process.argv.length < 3) {
   process.exit(2);
 }
 const input = readFileSync(process.argv[2], "utf8");
-const [nText, eText, cText] = input.split("\n")[0].split(" ");
+const [nText, eText, cText] = input.split("\n")[0].trim().split(/\s+/);
 
 let x, y;
 

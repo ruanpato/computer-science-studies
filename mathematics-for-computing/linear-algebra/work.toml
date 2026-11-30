@@ -1,0 +1,5 @@
+# Computational linear algebra from scratch in Python on NumPy arrays: Gaussian elimination, LU, QR,
+# Cholesky and least squares; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

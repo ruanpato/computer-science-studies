@@ -54,4 +54,21 @@ play "A sale larger than the stock is refused, and the stock stays as it was." \
     "Quantity in stock: 15|" \
     1 2 Whisky 100 5 Whisky 0 0
 
+play "Mistakes become messages, and the store goes on: a misspelt name, a word where a number \
+goes, a sale of zero units and a snack with a negative price." \
+    "Product not registered. The price must be a number of 0 or more, not -2.0." \
+    1 2 Corrote 2 Corote dez 0 1 3 Bolinho cod 5 -2 0 0
+
+saved=build/store-system-demo-prices.txt
+rm -f "$saved"
+play "The price table saved to a file, which a try-with-resources block closes." \
+    "Price table saved in $saved." \
+    1 7 3 "$saved" 0 0
+printf '=== The file %s holds:\n' "$saved"
+cat "$saved"
+if ! grep -q 'Pastel de Vento  *3 for the price of 2  *4|' "$saved"; then
+    printf '=== FAILED: %s should have the row of the Pastel de Vento\n' "$saved" >&2
+    exit 1
+fi
+
 printf '\n=== The %d steps passed.\n' "$step"

@@ -35,5 +35,15 @@ work with `network = true` in its `work.toml`.
 
 | Name | Licence | Terms | Used by |
 |---|---|---|---|
+| `fsdd-digit-0` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `fsdd-digit-2` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `fsdd-digit-3` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `fsdd-digit-5` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `fsdd-digit-7` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
+| `fsdd-digit-9` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 
-None yet.
+The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
+(FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
+9) from each of six speakers, mono 16-bit WAV at 8 kHz, 4 to 11 KB each. The dataset is distributed under
+the Creative Commons Attribution-ShareAlike 4.0 International licence; the files are fetched into `data/`
+and are not changed.

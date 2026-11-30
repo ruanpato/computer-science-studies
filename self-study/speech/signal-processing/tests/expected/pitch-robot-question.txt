@@ -1,0 +1,12 @@
+synth:robot-question: pitch by autocorrelation, 80 to 200 Hz
+  117 of 117 frames voiced; median 145.1 Hz, from 111.0 to 178.4 Hz
+
+   200 |                                                                
+       |                                                        ********
+       |                                         ***************        
+       |                            *************                       
+       |             ***************                                    
+       |*************                                                   
+       |                                                                
+    80 |                                                                
+        '.' marks unvoiced frames

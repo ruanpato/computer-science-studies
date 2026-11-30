@@ -1,0 +1,22 @@
+synth:slide-whistle: spectrogram, n_fft 512, hop 128, hann window
+  188 frames of 512 samples (32 ms), 257 bins of 31.25 Hz
+  strongest peaks over the whole signal: k = 11 (343.75 Hz), k = 94 (2937.5 Hz), k = 92 (2875 Hz)
+
+  8000 |:                                                              .
+       |:                                                              .
+       |:                                                              .
+       |:                                                              :
+       |:                                                              :
+       |:                                                              :
+       |:                                                              :
+  4000 |:                                                              -
+       |:                                                              =
+       |:                                                           :=#@
+       |-                                               :-#@@@@@@@@@@@@@
+       |-                                   :-*@@@@@@@@@@@@@%+:.       =
+       |-                       .:+%@@@@@@@@@@@@@*-.                   -
+       |=           .:+%@@@@@@@@@@@@@#-:                               :
+       |*:=%@@@@@@@@@@@@@#=:                                           :
+     0 |@@@@@#=:                                                       .
+    Hz  0 s                                                     1.50 s
+        shades from ' ' (60 dB below the loudest) to '@' (the loudest)

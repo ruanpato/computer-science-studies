@@ -1,5 +1,7 @@
 # Speech signal processing in Python with NumPy: WAV files, the FFT, the STFT, filters, the mel filter bank,
-# MFCCs and pitch; tests/run-tests.sh runs ruff and the tests of tests/.
+# MFCCs and pitch, compared with SciPy and librosa; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m speech_signal"
+demo = "python -m speech_signal demo"
 clean = "rm -rf build"

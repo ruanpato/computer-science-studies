@@ -1,4 +1,4 @@
-var group = new THREE.Group();
+const group = new THREE.Group();
 scene.add(group);
 
 group.add(mesh1);

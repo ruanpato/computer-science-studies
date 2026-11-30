@@ -62,7 +62,7 @@ references() {
 
 # Whether each file follows prettier, with the indentation of the .editorconfig of the repository.
 format() {
-    for file in $pages $stylesheets script.js study-material/learning/*.js tests/trace.mjs; do
+    for file in $pages $stylesheets script.js study-material/learning/*.js tests/trace.mjs eslint.config.js package.json; do
         prettier --check "$file" > /dev/null 2>&1
         case $? in
             0) echo "$file: follows prettier" ;;
@@ -72,7 +72,15 @@ format() {
     done
 }
 
+# What eslint says of each script, in the rules of eslint.config.js, without line numbers.
+lint() {
+    eslint script.js study-material/learning/*.js tests/trace.mjs eslint.config.js > build/lint.log 2>&1
+    echo "exit $?"
+    sed -e "s#^$(pwd)/##" -e 's/^ *[0-9]*:[0-9]* *//' build/lint.log
+}
+
 check format "the pages, stylesheets and scripts follow prettier" format
+check lint "the scripts pass the rules of eslint.config.js" lint
 check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
 check references "the title of each page, the files it loads and the modules the scene imports" references
 check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \

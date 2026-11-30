@@ -7,13 +7,13 @@ import { GLTFLoader } from "https://threejsfundamentals.org/threejs/resources/th
 //import { SkeletonUtils } from "https://threejsfundamentals.org/threejs/resources/threejs/r110/examples//jsm/utils/SkeletonUtils.js";
 import { OrbitControls } from "https://threejsfundamentals.org/threejs/resources/threejs/r110/examples/jsm/controls/OrbitControls.js";
 
-var pickle, mew, fatPsyduck, bikini, spongeBob;
-var container, clock, gui, mixer, actions, activeAction, controls, rayCaster;
-var camera, scene, renderer, mew, light;
+let pickle, mew, fatPsyduck, bikini, spongeBob;
+let container, clock, gui, mixer, actions, activeAction, controls, rayCaster;
+let camera, scene, renderer, light;
 
-var controlPos = { x: 440, y: 197, z: 10 }; //, cameraPos = {x: 70, y: 40, z: 70};
-var api = { Action: "Static Pose" };
-var pickleRoll = { RollX: false, RollY: false, RollZ: false },
+const controlPos = { x: 440, y: 197, z: 10 }; //, cameraPos = {x: 70, y: 40, z: 70};
+const api = { Action: "Static Pose" };
+const pickleRoll = { RollX: false, RollY: false, RollZ: false },
   rotation = { RollX: 0.0, RollY: 0.0, RollZ: 0.0 };
 
 const KEY = {
@@ -29,8 +29,8 @@ init();
 animate();
 
 function onDocumentKeyDown(event) {
-  var keyCode = event.keyCode;
-  var lookAtVector = new THREE.Vector3(0, 0, -1);
+  const keyCode = event.keyCode;
+  const lookAtVector = new THREE.Vector3(0, 0, -1);
   lookAtVector.applyQuaternion(camera.quaternion);
   switch (keyCode) {
     case KEY.CTRL:
@@ -112,15 +112,15 @@ function init() {
   light = new THREE.DirectionalLight(0xffffff);
   light.position.set(0, 20, 10);
   scene.add(light);
-  var loader = new THREE.TextureLoader();
+  let loader = new THREE.TextureLoader();
   // ground define
-  var groundTexture = loader.load("textures/grasslight-big.jpg");
+  const groundTexture = loader.load("textures/grasslight-big.jpg");
   groundTexture.wrapS = groundTexture.wrapT = THREE.RepeatWrapping;
   groundTexture.repeat.set(25, 25);
   groundTexture.anisotropy = 16;
   groundTexture.encoding = THREE.sRGBEncoding;
-  var groundMaterial = new THREE.MeshLambertMaterial({ map: groundTexture });
-  var mesh = new THREE.Mesh(
+  const groundMaterial = new THREE.MeshLambertMaterial({ map: groundTexture });
+  const mesh = new THREE.Mesh(
     new THREE.PlaneBufferGeometry(20000, 20000),
     groundMaterial,
   );
@@ -242,12 +242,13 @@ function createGUI(model, animations) {
   gui = new GUI();
   mixer = new THREE.AnimationMixer(model);
   actions = {};
-  var actionsNames = ["Static Pose"];
-  for (var i = 0; i < animations.length; i++) {
-    var clip = animations[i];
-    var action = mixer.clipAction(clip);
+  const actionsNames = ["Static Pose"];
+  let action;
+  for (let i = 0; i < animations.length; i++) {
+    const clip = animations[i];
+    action = mixer.clipAction(clip);
 
-    if (clip.name != "metarig|SunAction") {
+    if (clip.name !== "metarig|SunAction") {
       actionsNames[i + 1] = clip.name;
       actions[clip.name] = action;
     }
@@ -255,11 +256,11 @@ function createGUI(model, animations) {
   action.clampWhenFinished = true;
   action.loop = THREE.LoopOnce;
 
-  var actionsGUI = gui.addFolder("mew Actions");
-  var actionSelect = actionsGUI.add(api, "Action").options(actionsNames);
+  let actionsGUI = gui.addFolder("mew Actions");
+  const actionSelect = actionsGUI.add(api, "Action").options(actionsNames);
   actionSelect.onChange(function () {
-    if (api["Action"] == "Static Pose") {
-      for (var key in actions) {
+    if (api["Action"] === "Static Pose") {
+      for (const key in actions) {
         activeAction = actions[key];
         activeAction.stop();
       }
@@ -285,11 +286,11 @@ function onWindowResize() {
 //
 function animate() {
   // Pickle rotation
-  if (pickleRoll["RollX"] == true) pickle.scene.rotateX(0.1);
-  if (pickleRoll["RollY"] == true) pickle.scene.rotateY(0.1);
-  if (pickleRoll["RollZ"] == true) pickle.scene.rotateZ(0.1);
+  if (pickleRoll["RollX"] === true) pickle.scene.rotateX(0.1);
+  if (pickleRoll["RollY"] === true) pickle.scene.rotateY(0.1);
+  if (pickleRoll["RollZ"] === true) pickle.scene.rotateZ(0.1);
 
-  var deltaSeconds = clock.getDelta();
+  const deltaSeconds = clock.getDelta();
   if (mixer) mixer.update(deltaSeconds);
   controls.update(deltaSeconds);
   requestAnimationFrame(animate);

@@ -7,3 +7,5 @@ script.js: follows prettier
 study-material/learning/learning-0.js: follows prettier
 study-material/learning/learning-1.js: follows prettier
 tests/trace.mjs: follows prettier
+eslint.config.js: follows prettier
+package.json: follows prettier

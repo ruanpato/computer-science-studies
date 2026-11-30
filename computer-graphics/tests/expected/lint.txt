@@ -1,0 +1,17 @@
+exit 1
+
+study-material/learning/learning-0.js
+error  'mesh1' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+
+study-material/learning/learning-1.js
+error  'scene' is not defined  no-undef
+error  'mesh1' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+error  'mesh2' is not defined  no-undef
+
+✖ 9 problems (9 errors, 0 warnings)
+

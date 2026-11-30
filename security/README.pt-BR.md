@@ -24,6 +24,8 @@ No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O `rsa.c` l�
 padrão, e o `rsa.js`, do arquivo dado como argumento. Nem a `rsa` nem o tutorial têm um README próprio
 ainda.
 
+Os livros e manuais estão nas [referências de segurança](../docs/references/security.md).
+
 ## Para continuar: o handbook de cibersegurança
 
 O [Cybersecurity Handbook & Study Roadmap](https://github.com/ruanpato/cybersecurity-study-handbook) é um

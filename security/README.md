@@ -24,6 +24,8 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. `rsa.c` reads `n
 input and `rsa.js` from the file given as its argument. Neither `rsa` nor the tutorial has a README of its
 own yet.
 
+The books and manuals are in the [security references](../docs/references/security.md).
+
 ## Further study: the cybersecurity handbook
 
 The [Cybersecurity Handbook & Study Roadmap](https://github.com/ruanpato/cybersecurity-study-handbook) is

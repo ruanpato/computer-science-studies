@@ -24,6 +24,7 @@ the help of AI.
 | [Computer networks](computer-networks/) | The first stages of a distance-vector routing protocol, which is incomplete. | C |
 | [Security](security/) | An RSA problem and a tutorial on signing Git commits with GPG keys. | C, JavaScript |
 | [Computer graphics](computer-graphics/) | A three.js scene and study files. The scene needs 3D models that are not included, so it does not run as is. | JavaScript |
+| [Mathematics for computing](mathematics-for-computing/) | Computational linear algebra from scratch: Gaussian elimination, LU, QR, least squares and the power method, each compared with NumPy, with a command-line tool. | Python |
 | [Probability and statistics](probability-and-statistics/) | A binomial distribution calculator: a command-line tool in C, and unfinished Fortran and web versions. | C, Fortran, TypeScript |
 | [Programming languages](programming-languages/) | Functional programming exercises. | Haskell |
 | [Theory of computation](theory-of-computation/) | A finite automata toolkit: DFAs, NFAs and ε-NFAs, the subset construction, minimisation, closure operations and Thompson's construction from regular expressions, with a command-line tool. | Go |

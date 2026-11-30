@@ -25,6 +25,7 @@ ajuda de IA.
 | [Redes de computadores](computer-networks/) | As primeiras etapas de um protocolo de roteamento por vetor de distâncias, que está incompleto. | C |
 | [Segurança](security/) | Um problema de RSA e um tutorial sobre assinar commits do Git com chaves GPG. | C, JavaScript |
 | [Computação gráfica](computer-graphics/) | Uma cena em three.js e arquivos de estudo. A cena precisa de modelos 3D que não estão incluídos, então não roda como está. | JavaScript |
+| [Matemática para computação](mathematics-for-computing/) | Álgebra linear computacional do zero: eliminação de Gauss, LU, QR, mínimos quadrados e o método da potência, cada um comparado com o NumPy, com uma ferramenta de linha de comando. | Python |
 | [Probabilidade e estatística](probability-and-statistics/) | Uma calculadora de distribuição binomial: uma ferramenta de linha de comando em C, e versões em Fortran e web não terminadas. | C, Fortran, TypeScript |
 | [Linguagens de programação](programming-languages/) | Exercícios de programação funcional. | Haskell |
 | [Teoria da computação](theory-of-computation/) | Um kit de autômatos finitos: AFD, AFN e AFN-ε, a construção de subconjuntos, a minimização, operações de fechamento e a construção de Thompson a partir de expressões regulares, com uma ferramenta de linha de comando. | Go |

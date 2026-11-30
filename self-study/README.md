@@ -4,8 +4,8 @@
 
 Small programs and a first REST API, written while learning: the subsets of a word,
 the Fibonacci numbers, troops shared among commanders, a news scraper and an API in Flask on PostgreSQL;
-a study of Bayesian updating, from the binomial to the Beta-Binomial model; and speech signal processing
-from scratch, from a WAV file to MFCCs.
+a study of Bayesian updating, from the binomial to the Beta-Binomial model; speech signal processing from
+scratch, from a WAV file to MFCCs; and n-gram language models of Portuguese text.
 Each folder below is a work of its own, with its README, its `work.toml` and its tests.
 
 | Work | What it shows | Runs in |
@@ -18,6 +18,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [voice commands](algorithms-basics/py_implementations/voice_recognition/README.md) | the plan of a voice interface for the troop splitter; it has no code | nothing to run |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.md) | a Beta prior updated by binomial data, its credible intervals beside the Wald, Wilson and Clopper-Pearson confidence intervals, their coverage for small samples and the posterior predictive; compared with SciPy | `python` |
 | [speech/signal-processing](speech/signal-processing/README.md) | WAV files, the FFT, the spectrogram, pre-emphasis and filters, the mel filter bank and MFCCs, with deltas and pitch, each written with NumPy and compared with SciPy and librosa; synthetic signals and recordings of spoken digits | `python` |
+| [nlp/ngram-models](nlp/ngram-models/README.md) | n-gram language models of words and letters of a Portuguese corpus, smoothed by Laplace, add-$k$ and Kneser-Ney, their perplexity on held-out text, generated sentences and a next-word prompt; compared with NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 
 [algorithms-basics](algorithms-basics/README.md) is the folder where these programs started: it keeps the
 naming rules of that time.
@@ -30,6 +31,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/flask-restful-api test              # start the PostgreSQL service and check the API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # play the Bayesian update, scene by scene
 ./run self-study/speech/signal-processing demo                # from synthetic sounds to MFCCs, scene by scene
+./run self-study/nlp/ngram-models demo                       # count, smooth, measure and generate text
 ./run --all test                                     # test every work of the repository
 ```
 
@@ -45,5 +47,6 @@ pages recorded in its `tests/pages/`.
 | [HTTP, scraping and a REST API](notes/http-scraping-and-rest.md) | requests, methods and status codes, finding elements in HTML, resources and REST in Flask, and bound parameters in SQL |
 | [Bayesian updating of a proportion](notes/bayesian-updating.md) | Bayes' rule, the conjugate Beta prior of the binomial, credible and confidence intervals, their coverage, the posterior predictive and the incomplete beta function |
 | [Speech signal processing](notes/speech-signal-processing.md) | WAV files, the DFT and the FFT, windows and the STFT, pre-emphasis and filters, the mel scale, MFCCs, deltas and pitch by autocorrelation |
+| [N-gram language models](notes/ngram-language-models.md) | the chain rule and the Markov assumption, sentence markers, counts and maximum likelihood, Laplace and add-$k$, absolute discounting and Kneser-Ney with continuation counts, interpolation and backoff, perplexity and sampling |
 
 The books, the papers and the manuals are in the [self-study references](../docs/references/self-study.md).

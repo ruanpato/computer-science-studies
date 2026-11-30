@@ -16,7 +16,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, com GHC e Cabal; o ormolu, o formatador, e o hlint, o linter | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o eslint, o linter de JavaScript; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o eslint com o typescript-eslint, o linter de JavaScript e TypeScript, e o typescript; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versões
@@ -73,7 +73,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `haskell` | ormolu, da sua [página de versões](https://github.com/tweag/ormolu/releases) | 0.9.0.0, SHA-256 `367eb4969986504cf171f71f91e24ea5d7d9d97c41701e8e6eef9b642fd0d201` |
 | `haskell` | hlint, da sua [página de versões](https://github.com/ndmitchell/hlint/releases) | 3.10, SHA-256 `ccabc8802a58154699a3583b8dddc5ea2e6d65753a62c45c0e80088ebb16b42b` |
 | `node` | Node.js e npm | 26.13.1 e 11.20.0 |
-| `node` | prettier, eslint, html-validate e csstree-validator, do npm (travados em [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 10.15.0, 11.21.1 e 4.0.1 |
+| `node` | prettier, eslint, typescript-eslint, typescript, html-validate e csstree-validator, do npm (travados em [node/web-tools/package-lock.json](node/web-tools/package-lock.json)) | 3.10.1, 10.15.0, 8.74.0, 6.0.3, 11.21.1 e 4.0.1 |
 | `node` | Python, para os testes de páginas | 3.13.5 (Debian 3.13.5-1) |
 | `node` | PHP de linha de comando | 8.4.28 (Debian 8.4.28-1~deb13u1) |
 | `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |
@@ -87,6 +87,9 @@ do Maven Central, do [PyPI](https://pypi.org/project/fprettify/0.3.7/) e das ver
 [php-cs-fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/tag/v3.95.29), do
 [RARS](https://github.com/TheThirdOne/rars/releases/tag/v1.6) e do
 [MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), o repositório de um dos seus autores.
+
+Na imagem `node`, `/node_modules` aponta para os pacotes de `web-tools`, para que o `eslint.config.js` de um
+trabalho em `/work` possa importar o `typescript-eslint`.
 
 | Simulador | Licença |
 |---|---|

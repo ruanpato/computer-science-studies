@@ -1,11 +1,13 @@
 {
   "name": "computer-science-studies-web-tools",
   "private": true,
-  "description": "The formatter, the linter and the validators of the HTML, CSS and JavaScript works, installed in the node image.",
+  "description": "The formatter, the linter and the validators of the HTML, CSS, JavaScript and TypeScript works, installed in the node image.",
   "dependencies": {
     "csstree-validator": "4.0.1",
     "eslint": "10.15.0",
     "html-validate": "11.21.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
   }
 }

@@ -17,9 +17,12 @@ ENV npm_config_cache=/cache/npm \
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 php-cli mariadb-client \
  && rm -rf /var/lib/apt/lists/*
+# eslint with typescript-eslint and typescript lints the JavaScript and TypeScript works. /node_modules points
+# to the packages of web-tools, so that an eslint.config.js anywhere under /work can import typescript-eslint.
 COPY web-tools/package.json web-tools/package-lock.json /opt/web-tools/
 RUN npm ci --prefix /opt/web-tools --ignore-scripts --cache /tmp/npm-cache \
- && rm -rf /tmp/npm-cache
+ && rm -rf /tmp/npm-cache \
+ && ln -s /opt/web-tools/node_modules /node_modules
 ARG PHP_CS_FIXER_VERSION=3.95.29
 ARG PHP_CS_FIXER_SHA256=5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c
 ADD https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v${PHP_CS_FIXER_VERSION}/php-cs-fixer.phar \

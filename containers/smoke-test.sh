@@ -224,6 +224,9 @@ echo "prettier $(prettier --version), html-validate $(html-validate --version), 
 prettier --check hello.html hello.css
 eslint --version
 eslint --no-config-lookup --rule "no-unused-vars: error" hello.mjs && echo "eslint: hello.mjs passes"
+echo "typescript $(tsc --version)"
+tsc --noEmit --strict hello.ts && echo "tsc: hello.ts typechecks"
+eslint --config eslint.config.mjs hello.ts && echo "eslint: hello.ts passes the rules of typescript-eslint"
 html-validate hello.html && echo "html-validate: hello.html is valid"
 csstree-validator hello.css && echo "csstree-validator: hello.css is valid"
 php hello.php

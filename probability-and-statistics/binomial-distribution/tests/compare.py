@@ -110,7 +110,7 @@ def run_program(program: Path, n: int, x: int, p: str) -> dict[str, float]:
 
 def run_web(inputs: list[tuple[int, int, str]]) -> list[dict[str, float]]:
     """The five probabilities that the module of the web version returns, for every input at once."""
-    script = ROOT / "web" / "scripts" / "probabilities.mjs"
+    script = ROOT / "web" / "scripts" / "probabilities.js"
     text = "".join(f"{n} {x} {p}\n" for n, x, p in inputs)
     result = subprocess.run(
         ["node", str(script)], input=text, capture_output=True, text=True, check=False

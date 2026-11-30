@@ -1,4 +1,2 @@
-# What installing the dependencies, building and testing write in the web version.
-/node_modules
-/build
-/coverage
+node_modules/
+build/

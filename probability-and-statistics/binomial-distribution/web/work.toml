@@ -1,5 +1,8 @@
-# The web version of the binomial calculator, a React form in TypeScript; tests/run-tests.sh checks it
-# without the network, so without installing its dependencies.
+# The web version of the binomial calculator, in TypeScript without a framework: tsc compiles src/ into
+# build/js, scripts/bundle.js joins it into build/page/binomial.js next to public/, and tests/run-tests.sh
+# checks the sources and runs the tests and the shared cases, all without the network.
 toolchain = "node"
+build = "tsc -p tsconfig.json && node scripts/bundle.js"
 test = "sh tests/run-tests.sh"
+demo = "node scripts/demo.js"
 clean = "rm -rf build"

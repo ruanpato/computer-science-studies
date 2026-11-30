@@ -5,5 +5,5 @@ resources.hello: loads
 resources.helpers.database: loads
 Database Instance Created
 resources.helpers.person_helper: loads
-resources.models.person: ModuleNotFoundError: No module named 'resources.helpers.Person'
+resources.models.person: loads
 exit 0

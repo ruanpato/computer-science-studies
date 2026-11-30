@@ -1,4 +1,4 @@
-from ..helpers.Person import HelperPerson
+from ..helpers.person_helper import HelperPerson
 
 import re  # regex
 

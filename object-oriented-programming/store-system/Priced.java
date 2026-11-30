@@ -11,9 +11,13 @@ interface Priced {
     /** What one unit costs. */
     double unitPrice();
 
-    /** What {@code quantity} units cost together. */
+    /**
+     * What {@code quantity} units cost together.
+     *
+     * @throws InvalidQuantityException if the quantity is negative
+     */
     default double priceFor(int quantity) {
-        return unitPrice() * quantity;
+        return unitPrice() * Require.atLeast("quantity", 0, quantity);
     }
 
     /** The rule {@link #priceFor} follows, in a few words. */

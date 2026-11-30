@@ -10,7 +10,7 @@ class ReturnableDrink extends Drink {
             double price,
             double deposit) {
         super(name, alcoholContent, volume, stock, price);
-        this.deposit = deposit;
+        this.deposit = Require.price("deposit", deposit);
     }
 
     public double deposit() {

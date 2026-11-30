@@ -5,17 +5,9 @@ class Program {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         int choice;
-        ArrayList<Product> products = new ArrayList<>();
+        Catalog catalog = sampleCatalog();
         ArrayList<Customer> customers = new ArrayList<>();
         ArrayList<Employee> bodegaKeepers = new ArrayList<>();
-        products.add(new Drink("Whisky", "48.8", 900, 15, 300.5));
-        products.add(
-                new Drink("Mixtus Artis Cabernet Sauvignon Merlot 2017", "11,5", 750, 41, 21.99));
-        products.add(new Drink("Corote", "100", 500, 150, 1.5));
-        products.add(new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5));
-        products.add(new Snack("Pastel de Vento", "air", 30, 2.0));
-        products.add(new Snack("Coxinha de Ontem", "yesterday's chicken", 12, 3.5));
-        products.add(new Snack("Ovo Colorido", "a mystery", 24, 1.25));
         Customer auxCust = new Customer("Coltrane", "000.000.000-00", true, "+1-001-709-1967");
         customers.add(auxCust);
         customers.add(new Customer("Charlie Sheen", "123-456-789-10", false, "+1-911-910-9798"));
@@ -48,7 +40,7 @@ class Program {
                         230619.12,
                         "25/12/1995"));
         Company bodega = new Company("Bodega do Joãozin", "00.000.000/0001-00", "+55-00 0000-0000");
-        ProductsMenu productsMenu = new ProductsMenu(products);
+        ProductsMenu productsMenu = new ProductsMenu(catalog);
 
         do {
             System.out.print(
@@ -66,7 +58,7 @@ class Program {
                     break;
                 case 4:
                     List<Printable> everything = new ArrayList<>();
-                    everything.addAll(products);
+                    everything.addAll(catalog.products());
                     everything.addAll(customers);
                     everything.addAll(bodegaKeepers);
                     everything.add(bodega);
@@ -83,5 +75,25 @@ class Program {
                     System.out.println("\n\n|   Invalid option|\n\n");
             }
         } while (choice != 0);
+    }
+
+    /** The products the store starts with. */
+    static Catalog sampleCatalog() {
+        Catalog catalog = new Catalog();
+        try {
+            catalog.add(new Drink("Whisky", "48.8", 900, 15, 300.5));
+            catalog.add(
+                    new Drink(
+                            "Mixtus Artis Cabernet Sauvignon Merlot 2017", "11,5", 750, 41, 21.99));
+            catalog.add(new Drink("Corote", "100", 500, 150, 1.5));
+            catalog.add(
+                    new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5));
+            catalog.add(new Snack("Pastel de Vento", "air", 30, 2.0));
+            catalog.add(new Snack("Coxinha de Ontem", "yesterday's chicken", 12, 3.5));
+            catalog.add(new Snack("Ovo Colorido", "a mystery", 24, 1.25));
+        } catch (DuplicateProductException e) {
+            throw new IllegalStateException("two sample products have the same name", e);
+        }
+        return catalog;
     }
 }

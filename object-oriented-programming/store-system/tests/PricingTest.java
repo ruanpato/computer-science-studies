@@ -75,7 +75,7 @@ class PricingTest {
     }
 
     @Test
-    void aSaleTakesTheStockAndChargesByTheRuleOfTheKind() {
+    void aSaleTakesTheStockAndChargesByTheRuleOfTheKind() throws InsufficientStockException {
         Product pastel = new Snack("Pastel de Vento", "air", 30, 2.0);
 
         double total = pastel.sell(3);

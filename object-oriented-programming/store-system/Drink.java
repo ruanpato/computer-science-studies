@@ -6,7 +6,7 @@ class Drink extends Product {
     public Drink(String name, String alcoholContent, double volume, int stock, double price) {
         super(name, price, stock);
         this.alcoholContent = alcoholContent;
-        this.volume = volume;
+        this.volume = Require.positive("volume", volume);
     }
 
     @Override

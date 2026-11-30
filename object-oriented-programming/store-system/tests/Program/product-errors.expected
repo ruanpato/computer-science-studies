@@ -1,0 +1,425 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   No product is named Água. Option 4 lists the products.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 150|
+What quantity is requested: 
+
+|   The quantity to sell must be 1 or more, not 0.|
+|   Sale not made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 150|
+What quantity is requested: 
+
+|   Less in stock than requested.|
+|   Quantity in stock: 150|
+|   Quantity requested: 151|
+|   Sale not made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 150|
+What quantity is requested: 
+
+|   The quantity to restock must be 1 or more, not -5.|
+|   Stock not changed.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Filling: |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. A product named Pastel de Vento is already registered. Choose another name.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. The name of a product cannot be blank.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Quantity in stock: |
+|   Price: $|
+|   Bottle deposit: $|
+|   Product not registered. The deposit must be a number of 0 or more, not -1.0.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Alcohol content: |
+|   Quantity (In ml): |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. The volume must be a number greater than 0, not 0.0.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Filling: |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. The stock must be 0 or more, not -1.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Filling: |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. The price must be a number of 0 or more, not -2.0.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|
+|   Kind: |
+|   Enter the data of the product:|
+|   Name: |
+|   Filling: |
+|   Quantity in stock: |
+|   Price: $|
+|   Product not registered. The filling cannot be blank.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the quantity: |
+
+|   The quantity must be 0 or more, not -1.|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the product whose data you want to see: |
+|   No product is named Água. Option 4 lists the products.|
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Data of product 1|
+|   Kind: Drink|
+|   Name: Whisky|
+|   Alcohol content: 48.8%|
+|   Quantity: 900.0ml|
+|   Price: 300.5|
+|   Quantity in stock: 15|
+
+
+|   Data of product 2|
+|   Kind: Drink|
+|   Name: Mixtus Artis Cabernet Sauvignon Merlot 2017|
+|   Alcohol content: 11,5%|
+|   Quantity: 750.0ml|
+|   Price: 21.99|
+|   Quantity in stock: 41|
+
+
+|   Data of product 3|
+|   Kind: Drink|
+|   Name: Corote|
+|   Alcohol content: 100%|
+|   Quantity: 500.0ml|
+|   Price: 1.5|
+|   Quantity in stock: 150|
+
+
+|   Data of product 4|
+|   Kind: Returnable drink|
+|   Name: Litrão Estupidamente Gelado|
+|   Alcohol content: 4.7%|
+|   Quantity: 1000.0ml|
+|   Bottle deposit: 1.5|
+|   Price: 8.9|
+|   Quantity in stock: 48|
+
+
+|   Data of product 5|
+|   Kind: Snack|
+|   Name: Pastel de Vento|
+|   Filling: air|
+|   Price: 2.0|
+|   Quantity in stock: 30|
+
+
+|   Data of product 6|
+|   Kind: Snack|
+|   Name: Coxinha de Ontem|
+|   Filling: yesterday's chicken|
+|   Price: 3.5|
+|   Quantity in stock: 12|
+
+
+|   Data of product 7|
+|   Kind: Snack|
+|   Name: Ovo Colorido|
+|   Filling: a mystery|
+|   Price: 1.25|
+|   Quantity in stock: 24|
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

@@ -3,14 +3,17 @@ import java.util.*;
 /**
  * The menu of the products: register, sell, restock, list, show one and price them all. It knows
  * every product only as a {@link Product}; what differs between kinds is decided by the product.
+ *
+ * <p>This is where the exceptions of the store end: each one becomes a message that says what was
+ * not done and why, and the menu goes on.
  */
 class ProductsMenu {
-    private final List<Product> products;
+    private final Catalog catalog;
 
     Scanner in = new Scanner(System.in);
 
-    public ProductsMenu(List<Product> products) {
-        this.products = products;
+    public ProductsMenu(Catalog catalog) {
+        this.catalog = catalog;
     }
 
     public void show() {
@@ -21,10 +24,7 @@ class ProductsMenu {
             option = in.nextInt();
             switch (option) {
                 case 1:
-                    Product product = registerProduct();
-                    if (product != null) {
-                        products.add(product);
-                    }
+                    registerProduct();
                     break;
                 case 2:
                     sellProduct();
@@ -53,37 +53,39 @@ class ProductsMenu {
         } while (option != 0);
     }
 
-    /** The first product with the name given, or null if there is none. */
-    public Product find(String name) {
-        for (Product product : products) {
-            if (product.name().equals(name)) {
-                return product;
-            }
-        }
-        return null;
-    }
-
     /**
-     * Reads a new product: its kind, then its data. The kind typed is the only place where the menu
-     * tells the kinds apart. Returns null for a kind that does not exist.
+     * Reads a new product, its kind and then its data, and adds it to the catalog. A kind that does
+     * not exist, a value the product refuses or a name already taken leave the catalog as it was.
      */
-    public Product registerProduct() {
+    public void registerProduct() {
         System.out.print(
                 "\n\n|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|\n|   Kind: ");
         int kind = in.nextInt();
         if (kind < 1 || kind > 3) {
             System.out.print("|\n|   There is no kind " + kind + ".|\n\n\n");
-            return null;
+            return;
         }
         System.out.print("|\n|   Enter the data of the product:|\n|   Name: ");
         String name = in.nextLine();
         name = in.nextLine();
+        try {
+            catalog.add(readProduct(kind, name));
+            System.out.print("|\n\n\n");
+        } catch (InvalidValueException | DuplicateProductException e) {
+            System.out.print("|\n|   Product not registered. " + e.getMessage() + "|\n\n\n");
+        }
+    }
+
+    /**
+     * Reads the rest of the data of a product of the kind given and builds it. The kind typed is
+     * the only place where the menu tells the kinds apart.
+     */
+    private Product readProduct(int kind, String name) {
         if (kind == 3) {
             System.out.print("|\n|   Filling: ");
             String filling = in.nextLine();
             int stock = readStock();
             double price = readPrice();
-            System.out.print("|\n\n\n");
             return new Snack(name, filling, stock, price);
         }
         System.out.print("|\n|   Alcohol content: ");
@@ -93,12 +95,10 @@ class ProductsMenu {
         int stock = readStock();
         double price = readPrice();
         if (kind == 1) {
-            System.out.print("|\n\n\n");
             return new Drink(name, content, volume, stock, price);
         }
         System.out.print("|\n|   Bottle deposit: $");
         double deposit = in.nextDouble();
-        System.out.print("|\n\n\n");
         return new ReturnableDrink(name, content, volume, stock, price, deposit);
     }
 
@@ -121,8 +121,13 @@ class ProductsMenu {
                 "\n\n|   Product found, quantity in stock: "
                         + product.stock()
                         + "|\nWhat quantity is requested: ");
-        product.restock(in.nextInt());
-        System.out.println("\n\n|   Stock updated|\n\n");
+        int quantity = in.nextInt();
+        try {
+            product.restock(quantity);
+            System.out.println("\n\n|   Stock updated|\n\n");
+        } catch (InvalidQuantityException e) {
+            System.out.print("\n\n|   " + e.getMessage() + "|\n|   Stock not changed.|\n\n\n");
+        }
     }
 
     public void sellProduct() {
@@ -135,17 +140,19 @@ class ProductsMenu {
                         + product.stock()
                         + "|\nWhat quantity is requested: ");
         int quantity = in.nextInt();
-        if (product.checkStock(quantity)) {
+        try {
             String rule = product.pricingRule();
             String value = Priced.money(product.sell(quantity));
             System.out.print("\n\n|   Total: " + value + " (" + rule + ")|\n|   Sale made.|\n\n\n");
-        } else {
+        } catch (InsufficientStockException e) {
             System.out.print(
                     "\n\n|   Less in stock than requested.|\n|   Quantity in stock: "
-                            + product.stock()
+                            + e.available()
                             + "|\n|   Quantity requested: "
-                            + quantity
+                            + e.requested()
                             + "|\n|   Sale not made.|\n\n\n");
+        } catch (InvalidQuantityException e) {
+            System.out.print("\n\n|   " + e.getMessage() + "|\n|   Sale not made.|\n\n\n");
         }
     }
 
@@ -155,14 +162,16 @@ class ProductsMenu {
         String name = in.nextLine();
         name = in.nextLine();
         System.out.println("|\n");
-        Product product = find(name);
-        if (product == null) {
-            System.out.print("\n\n|   Product not found.|\n\n\n");
+        try {
+            return catalog.find(name);
+        } catch (UnknownProductException e) {
+            System.out.print("\n\n|   " + e.getMessage() + "|\n\n\n");
+            return null;
         }
-        return product;
     }
 
     public void showProducts() {
+        List<Product> products = catalog.products();
         for (int i = 0; i < products.size(); i++) {
             System.out.println("\n|   Data of product " + (i + 1) + "|" + products.get(i));
         }
@@ -173,11 +182,10 @@ class ProductsMenu {
         String name = in.nextLine();
         name = in.nextLine();
         System.out.println("|");
-        Product product = find(name);
-        if (product == null) {
-            System.out.println("|   Product not found.|");
-        } else {
-            System.out.println("\n|   Data of product " + "|" + product);
+        try {
+            System.out.println("\n|   Data of product " + "|" + catalog.find(name));
+        } catch (UnknownProductException e) {
+            System.out.println("|   " + e.getMessage() + "|");
         }
     }
 
@@ -186,12 +194,21 @@ class ProductsMenu {
         System.out.print("\n\n|   Enter the quantity: ");
         int quantity = in.nextInt();
         System.out.println("|\n");
-        System.out.println("|   Price of " + quantity + " of each product|");
-        System.out.print(priceTable(products, quantity));
+        try {
+            Table table = priceTable(catalog.products(), quantity);
+            System.out.println("|   Price of " + quantity + " of each product|");
+            System.out.print(table);
+        } catch (InvalidQuantityException e) {
+            System.out.println("|   " + e.getMessage() + "|");
+        }
         System.out.println();
     }
 
-    /** The table of what {@code quantity} units of each item cost, by the rule of its kind. */
+    /**
+     * The table of what {@code quantity} units of each item cost, by the rule of its kind.
+     *
+     * @throws InvalidQuantityException if the quantity is negative
+     */
     public static Table priceTable(List<? extends Product> items, int quantity) {
         Table table = new Table(true, "Kind", "Name", "Rule", "Total");
         for (Product item : items) {

@@ -4,12 +4,13 @@ class Snack extends Product {
 
     public Snack(String name, String filling, int stock, double price) {
         super(name, price, stock);
-        this.filling = filling;
+        this.filling = Require.name("filling", filling);
     }
 
     /** Every third snack is free: the customer pays for the others. */
     @Override
     public double priceFor(int quantity) {
+        Require.atLeast("quantity", 0, quantity);
         return unitPrice() * (quantity - quantity / 3);
     }
 

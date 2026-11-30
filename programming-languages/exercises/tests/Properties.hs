@@ -153,7 +153,7 @@ main = do
 
   putStrLn "-- Recursion"
   check "factorial n is product [1 .. n]" [0 .. 25] (\n -> factorial n == product [1 .. n])
-  check "mul a b is a * b for b >= 0" [(a, b) | a <- ints, b <- [0 .. 30]] (\(a, b) -> mul a b == a * b)
+  check "mul a b is a * b, also for b < 0" (pairs ints) (\(a, b) -> mul a b == a * b)
   check "lengthList is length" smallLists (\xs -> lengthList xs == toInteger (length xs))
   check "lengthList' is length" smallLists (\xs -> lengthList' xs == toInteger (length xs))
   check "++++ is ++" (pairs smallLists) (\(xs, ys) -> xs ++++ ys == xs ++ ys)

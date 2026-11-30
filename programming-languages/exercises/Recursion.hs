@@ -13,6 +13,7 @@ mul :: Int -> Int -> Int
 mul firstValue secondValue
   | secondValue == 0 = 0
   | secondValue > 0 = firstValue + mul firstValue (secondValue - 1)
+  | otherwise = negate (mul firstValue (negate secondValue))
 
 -- Gets the length of a list recursively
 lengthList :: (Num p) => [a] -> p

@@ -13,7 +13,7 @@
 > mul (-4) 3
 -12
 > mul 3 (-1)
-*** Exception: Recursion.hs: Non-exhaustive patterns in function mul
+-3
 > lengthList [1, 2, 3, 4]
 4
 > lengthList ""

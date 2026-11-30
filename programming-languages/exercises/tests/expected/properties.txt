@@ -47,7 +47,7 @@ ok      clientName' of a company is its name
 ok      clientName' of an individual is the name and the surname
 -- Recursion
 ok      factorial n is product [1 .. n]
-ok      mul a b is a * b for b >= 0
+ok      mul a b is a * b, also for b < 0
 ok      lengthList is length
 ok      lengthList' is length
 ok      ++++ is ++

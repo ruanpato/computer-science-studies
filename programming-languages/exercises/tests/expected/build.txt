@@ -1,2 +1,1 @@
-Recursion.hs: warning: [GHC-62161] [-Wincomplete-patterns]
 exit 0

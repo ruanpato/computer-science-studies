@@ -1,0 +1,18 @@
+digraph "zorg-numbers" {
+  rankdir=LR;
+  node [shape=circle, fontname="Helvetica"];
+  edge [fontname="Helvetica"];
+  __start [shape=point, label=""];
+  s0 [label="begin", shape=circle];
+  s1 [label="sign", shape=circle];
+  s2 [label="int", shape=doublecircle];
+  s3 [label="point", shape=circle];
+  s4 [label="frac", shape=doublecircle];
+  __start -> s0;
+  s0 -> s1 [label="ε,+,-"];
+  s1 -> s2 [label="0,1"];
+  s2 -> s3 [label="."];
+  s2 -> s2 [label="0,1"];
+  s3 -> s4 [label="0,1"];
+  s4 -> s4 [label="0,1"];
+}

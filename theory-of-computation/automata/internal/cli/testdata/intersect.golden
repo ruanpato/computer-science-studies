@@ -1,0 +1,11 @@
+dfa · 7 states, 1 accepting · alphabet {h, q}
+
+  state │ h    q
+  ──────┼────────
+  →  q0 │ q1   q2
+     q1 │ q3   q4
+     q2 │ q4   q1
+   * q3 │ q5   q6
+     q4 │ q6   q3
+     q5 │ q5   q6
+     q6 │ q6   q5

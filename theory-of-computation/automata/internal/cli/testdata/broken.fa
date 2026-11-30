@@ -1,0 +1,4 @@
+# A move uses a symbol the alphabet does not list.
+alphabet a b
+start s
+s z -> s

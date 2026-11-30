@@ -1,0 +1,12 @@
+round 0: {locked,relocked} {open,tipped}
+no block splits any further: each block is one state of the minimal DFA
+
+kind     dfa
+alphabet c p
+states   {locked,relocked} {open,tipped}
+start    {locked,relocked}
+accept   {open,tipped}
+{locked,relocked} c -> {open,tipped}
+{locked,relocked} p -> {locked,relocked}
+{open,tipped}     c -> {open,tipped}
+{open,tipped}     p -> {locked,relocked}

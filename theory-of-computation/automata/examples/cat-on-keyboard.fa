@@ -1,0 +1,18 @@
+# Mingau the cat walks on a keyboard that only has the keys m, e, o and w.
+# This NFA accepts every walk that types "meow" somewhere: in state idle it
+# guesses, on each m, whether the meow starts there.
+kind     nfa
+alphabet m e o w
+start    idle
+accept   meow
+idle     m -> idle m
+idle     e -> idle
+idle     o -> idle
+idle     w -> idle
+m        e -> me
+me       o -> meo
+meo      w -> meow
+meow     m -> meow
+meow     e -> meow
+meow     o -> meow
+meow     w -> meow

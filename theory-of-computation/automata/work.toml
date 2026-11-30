@@ -1,0 +1,7 @@
+# The finite automata toolkit in Go: the automata package and the fa command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/fa ./cmd/fa"
+test = "sh test.sh"
+run = "build/fa"
+demo = "build/fa demo"
+clean = "rm -rf build"

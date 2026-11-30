@@ -1,0 +1,11 @@
+enfa · 7 states, 2 accepting · alphabet {a, b, c}
+
+  state    │ ε             a        b        c
+  ─────────┼───────────────────────────────────────
+  →  start │ {A.q0,B.q0}   ·        ·        ·
+     A.q0  │ ·             {A.q1}   ·        ·
+     A.q1  │ {A.q2}        ·        ·        ·
+     A.q2  │ ·             ·        {A.q3}   ·
+   * A.q3  │ ·             ·        ·        ·
+     B.q0  │ ·             ·        ·        {B.q1}
+   * B.q1  │ ·             ·        ·        ·

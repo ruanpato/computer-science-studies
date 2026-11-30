@@ -1,0 +1,7 @@
+dfa · 3 states, 1 accepting · alphabet {a, b}
+
+  state         │ a            b
+  ──────────────┼──────────────────
+  →  {q0,q1,q3} │ {q1,q2,q3}   dead
+     {q1,q2,q3} │ {q1,q2,q3}   dead
+   * dead       │ dead         dead

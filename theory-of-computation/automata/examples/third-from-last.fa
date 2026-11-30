@@ -1,0 +1,14 @@
+# Robô Zé reads a bit string and lights a lamp when the third bit from the
+# end is a 1. The NFA guesses where that 1 is and checks that exactly two
+# bits follow. Four states here; its smallest DFA needs eight, because it has
+# to remember the last three bits.
+kind     nfa
+alphabet 0 1
+start    wait
+accept   two
+wait     0 -> wait
+wait     1 -> wait got1
+got1     0 -> one
+got1     1 -> one
+one      0 -> two
+one      1 -> two

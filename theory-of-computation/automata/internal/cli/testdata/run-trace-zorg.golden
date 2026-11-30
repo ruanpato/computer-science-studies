@@ -1,0 +1,11 @@
+  -10.1  ✔ accepted
+      start    {begin,sign}
+      read -   {sign}
+      read 1   {int}
+      read 0   {int}
+      read .   {point}
+      read 1   {frac}
+  1.     ✘ rejected
+      start    {begin,sign}
+      read 1   {int}
+      read .   {point}

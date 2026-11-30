@@ -1,0 +1,16 @@
+# The turnstile of the Parque das Capivaras: c is a coin, p a push. It is open
+# after a coin and locks again after a push; a second coin is kept as a tip.
+# Whoever drew it used two states for "locked" and two for "open", so it
+# minimises to two states.
+kind     dfa
+alphabet c p
+start    locked
+accept   open tipped
+locked   c -> open
+locked   p -> locked
+open     c -> tipped
+open     p -> relocked
+tipped   c -> open
+tipped   p -> locked
+relocked c -> tipped
+relocked p -> relocked

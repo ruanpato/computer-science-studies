@@ -1,0 +1,38 @@
+fa, a toolkit for finite automata
+
+Usage: fa <command> [options] <automaton>...
+
+An <automaton> is a file in the text format (see examples/) or re:EXPR, the ε-NFA that Thompson's
+construction builds from the regular expression EXPR.
+
+Run words
+  run FILE WORD...         accept or reject each word ("" is the empty word); --trace shows each step
+  info FILE                kind, size and transition table
+
+Convert
+  determinize FILE         subset construction, from an NFA or ε-NFA to a DFA; --trace lists each step
+  minimize FILE            minimal DFA by partition refinement; --trace lists the rounds,
+                           --complete keeps the dead state
+  regex EXPR               Thompson's ε-NFA for EXPR; --to dfa or --to min goes further
+  toregex FILE             a regular expression for the language, by state elimination
+
+Combine
+  union A B...             ε-NFA for the words of any of them
+  concat A B               ε-NFA for a word of A followed by a word of B
+  star A                   ε-NFA for zero or more words of A
+  complement A             DFA for the words over the alphabet that A rejects
+  intersect A B            DFA for the words both accept (product construction)
+  difference A B           DFA for the words A accepts and B rejects
+  equiv A B                same language? if not, a shortest word that tells them apart (exit status 1)
+
+Show
+  dot FILE                 Graphviz drawing; render with: dot -Tsvg
+  demo                     a scripted tour of every command, without input
+  help                     this text
+
+Options
+  --table                  print an automaton as a transition table instead of the text format
+  --dot                    print an automaton in the DOT language of Graphviz
+  --rename                 name the states q0, q1, ... in order
+  --alphabet SYMBOLS       alphabet for re:, regex and complement, written as one string, e.g. abc
+  --no-color               no colours (the NO_COLOR variable does the same)

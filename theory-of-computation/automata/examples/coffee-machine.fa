@@ -1,0 +1,14 @@
+# The espresso machine of Café Quântico takes quarters (q) and half coins (h)
+# and pours one espresso for exactly one real. It gives no change, so a coin
+# that would go past one real has nowhere to go and the word is rejected.
+kind     dfa
+alphabet q h
+start    broke
+accept   espresso
+broke    q -> c25
+broke    h -> c50
+c25      q -> c50
+c25      h -> c75
+c50      q -> c75
+c50      h -> espresso
+c75      q -> espresso

@@ -1,0 +1,73 @@
+start: ε-closure({idle}) = {idle}
+  DFA state       │ symbol   move              ε-closure
+  ────────────────┼─────────────────────────────────────────────────
+  {idle}          │ e        {idle}            {idle}
+  {idle}          │ m        {idle,m}          {idle,m}          new
+  {idle}          │ o        {idle}            {idle}
+  {idle}          │ w        {idle}            {idle}
+  {idle,m}        │ e        {idle,me}         {idle,me}         new
+  {idle,m}        │ m        {idle,m}          {idle,m}
+  {idle,m}        │ o        {idle}            {idle}
+  {idle,m}        │ w        {idle}            {idle}
+  {idle,me}       │ e        {idle}            {idle}
+  {idle,me}       │ m        {idle,m}          {idle,m}
+  {idle,me}       │ o        {idle,meo}        {idle,meo}        new
+  {idle,me}       │ w        {idle}            {idle}
+  {idle,meo}      │ e        {idle}            {idle}
+  {idle,meo}      │ m        {idle,m}          {idle,m}
+  {idle,meo}      │ o        {idle}            {idle}
+  {idle,meo}      │ w        {idle,meow}       {idle,meow}       new
+  {idle,meow}     │ e        {idle,meow}       {idle,meow}
+  {idle,meow}     │ m        {idle,meow,m}     {idle,meow,m}     new
+  {idle,meow}     │ o        {idle,meow}       {idle,meow}
+  {idle,meow}     │ w        {idle,meow}       {idle,meow}
+  {idle,meow,m}   │ e        {idle,meow,me}    {idle,meow,me}    new
+  {idle,meow,m}   │ m        {idle,meow,m}     {idle,meow,m}
+  {idle,meow,m}   │ o        {idle,meow}       {idle,meow}
+  {idle,meow,m}   │ w        {idle,meow}       {idle,meow}
+  {idle,meow,me}  │ e        {idle,meow}       {idle,meow}
+  {idle,meow,me}  │ m        {idle,meow,m}     {idle,meow,m}
+  {idle,meow,me}  │ o        {idle,meow,meo}   {idle,meow,meo}   new
+  {idle,meow,me}  │ w        {idle,meow}       {idle,meow}
+  {idle,meow,meo} │ e        {idle,meow}       {idle,meow}
+  {idle,meow,meo} │ m        {idle,meow,m}     {idle,meow,m}
+  {idle,meow,meo} │ o        {idle,meow}       {idle,meow}
+  {idle,meow,meo} │ w        {idle,meow}       {idle,meow}
+
+kind     dfa
+alphabet e m o w
+states   {idle} {idle,m} {idle,me} {idle,meo} {idle,meow} {idle,meow,m} {idle,meow,me} {idle,meow,meo}
+start    {idle}
+accept   {idle,meow} {idle,meow,m} {idle,meow,me} {idle,meow,meo}
+{idle}          e -> {idle}
+{idle}          m -> {idle,m}
+{idle}          o -> {idle}
+{idle}          w -> {idle}
+{idle,m}        e -> {idle,me}
+{idle,m}        m -> {idle,m}
+{idle,m}        o -> {idle}
+{idle,m}        w -> {idle}
+{idle,me}       e -> {idle}
+{idle,me}       m -> {idle,m}
+{idle,me}       o -> {idle,meo}
+{idle,me}       w -> {idle}
+{idle,meo}      e -> {idle}
+{idle,meo}      m -> {idle,m}
+{idle,meo}      o -> {idle}
+{idle,meo}      w -> {idle,meow}
+{idle,meow}     e -> {idle,meow}
+{idle,meow}     m -> {idle,meow,m}
+{idle,meow}     o -> {idle,meow}
+{idle,meow}     w -> {idle,meow}
+{idle,meow,m}   e -> {idle,meow,me}
+{idle,meow,m}   m -> {idle,meow,m}
+{idle,meow,m}   o -> {idle,meow}
+{idle,meow,m}   w -> {idle,meow}
+{idle,meow,me}  e -> {idle,meow}
+{idle,meow,me}  m -> {idle,meow,m}
+{idle,meow,me}  o -> {idle,meow,meo}
+{idle,meow,me}  w -> {idle,meow}
+{idle,meow,meo} e -> {idle,meow}
+{idle,meow,meo} m -> {idle,meow,m}
+{idle,meow,meo} o -> {idle,meow}
+{idle,meow,meo} w -> {idle,meow}

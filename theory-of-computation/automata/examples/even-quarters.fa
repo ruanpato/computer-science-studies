@@ -1,0 +1,10 @@
+# The cashier of Café Quântico counts quarters (q) in pairs and ignores half
+# coins (h): this DFA accepts the words with an even number of q.
+kind     dfa
+alphabet q h
+start    even
+accept   even
+even     q -> odd
+even     h -> even
+odd      q -> even
+odd      h -> odd

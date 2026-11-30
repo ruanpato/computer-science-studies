@@ -1,0 +1,18 @@
+kind     dfa
+alphabet + - . 0 1
+states   {begin,sign} {sign} {int} {point} {frac}
+start    {begin,sign}
+accept   {int} {frac}
+{begin,sign} + -> {sign}
+{begin,sign} - -> {sign}
+{begin,sign} 0 -> {int}
+{begin,sign} 1 -> {int}
+{sign}       0 -> {int}
+{sign}       1 -> {int}
+{int}        . -> {point}
+{int}        0 -> {int}
+{int}        1 -> {int}
+{point}      0 -> {frac}
+{point}      1 -> {frac}
+{frac}       0 -> {frac}
+{frac}       1 -> {frac}

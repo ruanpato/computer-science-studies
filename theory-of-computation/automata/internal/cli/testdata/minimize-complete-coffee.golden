@@ -1,0 +1,10 @@
+dfa · 6 states, 1 accepting · alphabet {h, q}
+
+  state       │ h          q
+  ────────────┼────────────────────
+  →  broke    │ c50        c25
+     c50      │ espresso   c75
+     c25      │ c75        c50
+   * espresso │ dead       dead
+     c75      │ dead       espresso
+     dead     │ dead       dead

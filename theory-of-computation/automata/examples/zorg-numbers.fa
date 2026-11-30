@@ -1,0 +1,20 @@
+# Numbers on planet Zorg are written in binary: an optional sign, one or more
+# bits, and an optional fraction made of a point and one or more bits, as in
+# -101.01 or 11. The ε-move skips the sign.
+kind     enfa
+alphabet + - 0 1 .
+states   begin sign int point frac
+start    begin
+accept   int frac
+begin    ε -> sign
+begin    + -> sign
+begin    - -> sign
+sign     0 -> int
+sign     1 -> int
+int      0 -> int
+int      1 -> int
+int      . -> point
+point    0 -> frac
+point    1 -> frac
+frac     0 -> frac
+frac     1 -> frac

@@ -36,7 +36,7 @@ var demoSteps = []demoStep{
 		title:    "The canonical collection of LR(0) items",
 		explain:  "Each state is a set of items, a production with a dot where the parser is. Closure adds the productions of the non-terminal after a dot; goto moves the dot over a symbol. Twelve states, numbered as in the books.",
 		args:     []string{"items", "examples/expr.grammar"},
-		expect:   []string{`goto: E → I1, T → I2, F → I3, "(" → I4, id → I5`, `F → "(" E ")" ·`, "12 states, 34 items"},
+		expect:   []string{`goto: E → I1, T → I2, F → I3, "(" → I4, id → I5`, `F → "(" E ")" ·`, "12 states, 34 items, 16 of them in kernels"},
 		maxLines: 22,
 		tail:     4,
 	},

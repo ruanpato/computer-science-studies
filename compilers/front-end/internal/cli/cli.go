@@ -431,8 +431,16 @@ func (r *runner) items(g *grammar.Grammar) {
 		}
 		r.out("\n")
 	}
-	r.out("%s, %s; dimmed items come from closure, green ones are complete\n",
-		plural(len(a.States), "state", "states"), plural(countItems(a), "item", "items"))
+	kernels := 0
+	for _, st := range a.States {
+		kernels += st.Kernel
+	}
+	hint := ""
+	if r.p {
+		hint = "; dimmed items come from closure, green ones are complete"
+	}
+	r.out("%s, %s, %d of them in kernels%s\n",
+		plural(len(a.States), "state", "states"), plural(countItems(a), "item", "items"), kernels, hint)
 }
 
 func countItems(a *lr.Automaton) int {

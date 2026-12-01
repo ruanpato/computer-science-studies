@@ -17,7 +17,7 @@ from newsprep.output import (
     read_manifest,
     read_vocabulary,
 )
-from newsprep.paths import COLLECTION, WORDNET, available, checked
+from newsprep.paths import COLLECTION, WORDNET, WORK, available, checked
 from newsprep.pipeline import STEPS, Pipeline
 
 FETCHED = available(COLLECTION) and available(WORDNET)
@@ -87,6 +87,19 @@ class CBC(unittest.TestCase):
         rows = read_vocabulary(self.out)
         self.assertEqual(len(rows), lemmas["types"])
         self.assertEqual(sum(count for _, _, count in rows), lemmas["tokens"])
+
+    def test_the_table_of_the_concept_note(self) -> None:
+        note = (WORK.parent / "notes" / "text-preprocessing.md").read_text(
+            encoding="utf-8"
+        )
+        rows = re.findall(
+            r"^\| ([a-z ]+) \| ([\d,]+) \| ([\d,]+) \|", note, re.MULTILINE
+        )
+        table = [
+            (step, int(n.replace(",", "")), int(v.replace(",", "")))
+            for step, n, v in rows
+        ]
+        self.assertEqual(table, self.report.vocabulary.rows())
 
     def test_each_step_shrinks_the_vocabulary(self) -> None:
         types = [types for _, _, types in self.report.vocabulary.rows()]

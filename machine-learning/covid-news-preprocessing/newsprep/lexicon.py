@@ -9,8 +9,9 @@ finds the lemmas of a word for one part of speech:
    suffix and what replaces it ("-ies" -> "-y", "-ing" -> "-e");
 2. the lemmas are the candidates that the index lists for that part of speech, in order, without repeats.
 
-The rules applied once, the exception lists and the filter are those of WordNet's morphy; NLTK 3.10 does the
-same in WordNetCorpusReader._morphy, and the tests compare the two on every word they can find.
+This is the part of WordNet's morphy for single words, with the rules applied once, as NLTK 3.10 implements
+it in WordNetCorpusReader._morphy; the tests compare the two on more than 300,000 pairs of a word and a part
+of speech.
 
 The lemmatiser has no part-of-speech tagger, so it looks at the four parts of speech and picks the lemma
 whose sense in WordNet was tagged most often in the SemCor corpus (the tagsense_cnt field of the index); a

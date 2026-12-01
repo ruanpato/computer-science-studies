@@ -1,0 +1,7 @@
+# The semantic analysis of the compiler: the translation scheme of Tatu, its symbol table, type checking and the annotated syntax tree, in Go.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/sema ./cmd/sema"
+test = "sh test.sh"
+run = "build/sema"
+demo = "build/sema demo"
+clean = "rm -rf build"

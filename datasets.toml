@@ -70,3 +70,24 @@ sha256 = "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343"
 licence = "CC BY 4.0"
 source = "https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences"
 file = "sentiment-labelled-sentences.zip"
+
+# COVID-19 news of CBC News: 6,788 articles crawled from cbc.ca, with authors, title, publication date,
+# description, text and address, in one CSV file. This is the copy on Zenodo (DOI 10.5281/zenodo.4722470) of
+# a Kaggle dataset that is no longer online. The texts belong to CBC. Zenodo labels the copy CC BY 4.0; the
+# Kaggle original was CC BY-NC-SA 4.0, the licence recorded here. Used by
+# machine-learning/covid-news-preprocessing.
+[datasets.cbc-covid-news]
+url = "https://zenodo.org/records/4722470/files/cbc_news.csv?download=1"
+sha256 = "aa35306cb07a19aa813dc9ebba7e714e407f5056376fdc84239d591720e4bf3f"
+licence = "CC BY-NC-SA 4.0"
+source = "http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26"
+file = "cbc_news.csv"
+
+# WordNet 3.0 of Princeton University, the whole release: the lexical database in dict/ (index, data and
+# exception files of nouns, verbs, adjectives and adverbs) and its LICENSE. Read without unpacking by
+# machine-learning/covid-news-preprocessing.
+[datasets.wordnet]
+url = "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+sha256 = "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52"
+licence = "WordNet 3.0 licence"
+source = "https://wordnet.princeton.edu/license-and-commercial-use"

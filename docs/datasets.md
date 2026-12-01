@@ -57,6 +57,8 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes |
 | `airfoil-self-noise` | CC BY 4.0 | [UCI Machine Learning Repository, Airfoil Self-Noise](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise) | [linear regression three ways](../self-study/machine-learning/linear-regression/README.md): the zip of the UCI page, 60,126 bytes, holding `airfoil_self_noise.dat`, 1503 rows of five features and the target |
 | `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
+| `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes |
+| `wordnet` | WordNet 3.0 licence | [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): the release WordNet 3.0 of Princeton University, a tar.gz archive of 11,537,239 bytes, read for its index and exception files |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -81,6 +83,21 @@ for positive, 0 for negative) on each line, and a readme that asks to cite the p
 Freitas and Smyth (KDD 2015, DOI 10.1145/2783258.2783380). The licence was read on the UCI page on
 2026-11-30. The DataCite record of the dataset reads: Kotzias, Dimitrios. Sentiment Labelled Sentences. UCI
 Machine Learning Repository, 2015. https://doi.org/10.24432/C57604.
+
+`cbc-covid-news` is the copy on Zenodo of "COVID-19 Real News Data of CBC News" (version 1.0, DOI
+10.5281/zenodo.4722470, file `cbc_news.csv`, MD5 `15b14ae6eb6fd96196f95fb052b01d65`). It reproduces
+"COVID-19 News Articles Open Research Dataset", version 3, published on Kaggle by Ryan Han, which is no longer
+online. The texts are news articles of CBC collected by a crawler, and they belong to CBC. Zenodo labels the
+copy CC BY 4.0, but the Kaggle original was published under CC BY-NC-SA 4.0, as its page in the Internet
+Archive shows; the more restrictive licence is the one recorded here. The file is fetched and not changed,
+and nothing derived from it is committed. The DataCite record reads: Rahman, Shagoto; Raihan, M.; Akter,
+Laboni; Raihan, Md. Mohsin Sarker. COVID-19 Real News Data of CBC News. Zenodo, 2021.
+https://doi.org/10.5281/zenodo.4722470.
+
+`wordnet` is the release WordNet 3.0 of Princeton University. Its licence allows the software and the
+database to be used, copied, modified and distributed for any purpose, with the copyright notice kept on every
+copy; the archive holds the licence as `WordNet-3.0/LICENSE`. The licence was read on 2026-12-01, in the copy
+of its page in the Internet Archive of 2025-01-07. The work reads the archive without unpacking it.
 
 ## Datasets that come with a library
 

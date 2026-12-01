@@ -61,3 +61,12 @@ sha256 = "5c7767ba53ad827d3f48ba1eb9434117f4892df8f10bc4c99e118a9e8a7ae07c"
 licence = "CC BY 4.0"
 source = "https://archive.ics.uci.edu/dataset/291/airfoil+self+noise"
 file = "airfoil-self-noise.zip"
+
+# Sentiment Labelled Sentences of the UCI Machine Learning Repository: 3,000 sentences of reviews from three
+# sites, labelled positive or negative, in one zip archive. Used by self-study/nlp/text-classification.
+[datasets.uci-sentiment-labelled-sentences]
+url = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip"
+sha256 = "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343"
+licence = "CC BY 4.0"
+source = "https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences"
+file = "sentiment-labelled-sentences.zip"

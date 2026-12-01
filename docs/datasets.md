@@ -56,6 +56,7 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `fsdd-digit-9` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes |
 | `airfoil-self-noise` | CC BY 4.0 | [UCI Machine Learning Repository, Airfoil Self-Noise](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise) | [linear regression three ways](../self-study/machine-learning/linear-regression/README.md): the zip of the UCI page, 60,126 bytes, holding `airfoil_self_noise.dat`, 1503 rows of five features and the target |
+| `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -73,6 +74,13 @@ not changed. The work also checks the SHA-256 of `airfoil_self_noise.dat` inside
 
 - Brooks, T., Pope, D., & Marcolini, M. (1989). Airfoil Self-Noise [Dataset]. UCI Machine Learning
   Repository. https://doi.org/10.24432/C5VW2C.
+
+The entry `uci-sentiment-labelled-sentences` is the archive the UCI page links to, saved as
+`sentiment-labelled-sentences.zip`. It holds one text file per site, with a sentence, a tab and its label (1
+for positive, 0 for negative) on each line, and a readme that asks to cite the paper of Kotzias, Denil, de
+Freitas and Smyth (KDD 2015, DOI 10.1145/2783258.2783380). The licence was read on the UCI page on
+2026-11-30. The DataCite record of the dataset reads: Kotzias, Dimitrios. Sentiment Labelled Sentences. UCI
+Machine Learning Repository, 2015. https://doi.org/10.24432/C57604.
 
 ## Datasets that come with a library
 

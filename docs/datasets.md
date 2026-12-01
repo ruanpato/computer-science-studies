@@ -13,7 +13,14 @@ sha256 = "..."               # the SHA-256 of that file, 64 hexadecimal characte
 licence = "..."              # the licence, as its publisher names it
 source = "https://..."       # the page that states the terms of use
 file = "..."                 # optional: the name to save it under; the last part of the URL by default
+kaggle = "..."               # optional: the Kaggle competition whose data this is; the file is fetched by hand
 ```
+
+The data of a Kaggle competition can be downloaded only with a Kaggle account that accepted the rules of
+the competition. Its entry has `kaggle`, with the name of the competition, and its `url` is the data page.
+The script downloads nothing for such an entry. It checks the file if the file is already in
+`data/<name>/`. If not, it says how to get the file, from the page or with the Kaggle command-line client,
+and goes on without failing.
 
 Before registering a dataset, read its terms. If they do not allow the file to be downloaded by a script
 or used in a public repository of study projects, do not register it, and ask.

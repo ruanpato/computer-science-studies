@@ -53,6 +53,19 @@ source = "https://example.org/legs"
 """, encoding="utf-8")
         return path
 
+    def kaggle_registry(self) -> Path:
+        """A Kaggle entry whose url would serve the right file, to show that nothing is downloaded."""
+        path = self.root / "datasets-kaggle.toml"
+        path.write_text(f"""[datasets.legs]
+url = "{self.url}"
+sha256 = "{hashlib.sha256(CONTENT).hexdigest()}"
+licence = "Competition rules"
+source = "https://example.org/legs/rules"
+file = "legs.csv"
+kaggle = "leg-count"
+""", encoding="utf-8")
+        return path
+
     def run_fetch(self, registry: Path, dest: Path, *extra: str) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, str(SCRIPT), "--registry", str(registry), "--dest", str(dest), *extra],
                               capture_output=True, text=True)
@@ -82,6 +95,31 @@ source = "https://example.org/legs"
         forced = self.run_fetch(registry, dest, "legs", "--force")
         self.assertEqual(forced.returncode, 0, forced.stderr)
         self.assertEqual((dest / "legs" / "legs.csv").read_bytes(), CONTENT)
+
+    def test_a_missing_kaggle_file_is_not_downloaded_and_says_how_to_get_it(self):
+        dest = self.root / "kaggle-missing"
+        result = self.run_fetch(self.kaggle_registry(), dest, "legs")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("kaggle competitions download -c leg-count", result.stdout)
+        self.assertIn("https://example.org/legs/rules", result.stdout)
+        self.assertFalse((dest / "legs" / "legs.csv").exists())
+
+    def test_a_kaggle_file_fetched_by_hand_is_checked(self):
+        dest = self.root / "kaggle-good"
+        (dest / "legs").mkdir(parents=True)
+        (dest / "legs" / "legs.csv").write_bytes(CONTENT)
+        result = self.run_fetch(self.kaggle_registry(), dest, "legs")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("checksum ok", result.stdout)
+
+    def test_a_changed_kaggle_file_fails_and_is_kept_even_with_force(self):
+        dest = self.root / "kaggle-changed"
+        (dest / "legs").mkdir(parents=True)
+        (dest / "legs" / "legs.csv").write_bytes(b"counted by a centipede\n")
+        result = self.run_fetch(self.kaggle_registry(), dest, "legs", "--force")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("download it again", result.stderr)
+        self.assertEqual((dest / "legs" / "legs.csv").read_bytes(), b"counted by a centipede\n")
 
     def test_an_unknown_name_is_refused(self):
         result = self.run_fetch(self.registry(hashlib.sha256(CONTENT).hexdigest()), self.root / "unknown", "cats")

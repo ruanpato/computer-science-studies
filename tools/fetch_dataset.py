@@ -15,6 +15,17 @@ its SHA-256 must be, under which licence it is published and where its terms are
     source = "https://example.org/iris"     # the page with the terms
     file = "iris.csv"                       # optional; the last part of the URL by default
 
+The data of a Kaggle competition is downloaded only with a Kaggle account that accepted the rules of the
+competition, so such an entry names the competition and its url is the data page:
+
+    [datasets.titanic]
+    url = "https://www.kaggle.com/competitions/titanic/data"
+    ...
+    kaggle = "titanic"                      # the competition; the file is fetched by hand
+
+For such an entry nothing is downloaded: a file already in data/<name>/ is checked, and a missing file is
+reported with the ways to get it, without failing.
+
 Usage:
     tools/fetch_dataset.py --list               # every dataset, with its licence
     tools/fetch_dataset.py iris                 # download into data/iris/iris.csv and check it
@@ -70,15 +81,39 @@ def file_name(entry: dict) -> str:
     return entry.get("file") or Path(urllib.parse.urlparse(entry["url"]).path).name or "data"
 
 
+def shown(path: Path) -> Path:
+    return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+
+
+def by_hand(entry: dict, target: Path) -> int:
+    """A Kaggle entry: checks the file if it is there, and otherwise says how to get it."""
+    competition = entry["kaggle"]
+    if not target.exists():
+        print(f"  not here: {shown(target)} is the data of the Kaggle competition '{competition}', which needs a"
+              f" Kaggle account that accepted its rules ({entry['source']})")
+        print(f"  download {target.name} from {entry['url']} into {shown(target.parent)}, or run"
+              f" `kaggle competitions download -c {competition} -p {shown(target.parent)}`, and run this again"
+              " to check it")
+        return 0
+    have = sha256_of(target)
+    if have == entry["sha256"].lower():
+        print(f"  already in {shown(target)}, checksum ok")
+        return 0
+    print(f"  error: {target} has another checksum ({have}); download it again from {entry['url']}", file=sys.stderr)
+    return 1
+
+
 def fetch(name: str, entry: dict, dest_root: Path, force: bool) -> int:
     target = dest_root / name / file_name(entry)
     want = entry["sha256"].lower()
     print(f"{name}: {entry['url']}")
     print(f"  licence: {entry['licence']} (terms: {entry['source']})")
+    if entry.get("kaggle"):
+        return by_hand(entry, target)
     if target.exists():
         have = sha256_of(target)
         if have == want:
-            print(f"  already in {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}, checksum ok")
+            print(f"  already in {shown(target)}, checksum ok")
             return 0
         if not force:
             print(f"  error: {target} exists with another checksum ({have}); use --force to replace it", file=sys.stderr)
@@ -102,7 +137,7 @@ def fetch(name: str, entry: dict, dest_root: Path, force: bool) -> int:
                   file=sys.stderr)
             return 1
         os.replace(tmp, target)
-        print(f"  saved {size} bytes to {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}, checksum ok")
+        print(f"  saved {size} bytes to {shown(target)}, checksum ok")
         return 0
     except OSError as error:
         print(f"  error: the download failed: {error}", file=sys.stderr)

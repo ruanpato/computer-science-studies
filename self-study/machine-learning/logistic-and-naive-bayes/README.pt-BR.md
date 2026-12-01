@@ -220,6 +220,10 @@ model.most_informative_features(vocabulary, top=10)
 `fit`, `predict`, `predict_proba` e `decision_function` seguem os nomes do scikit-learn, então os dois podem
 ser trocados numa comparação.
 
+O trabalho de [classificação de texto](../../nlp/text-classification/README.pt-BR.md) importa os dois modelos
+assim e os treina em features de saco de palavras e TF-IDF de frases, ao lado do scikit-learn nas mesmas
+matrizes esparsas.
+
 ## Referências
 
 - BISHOP, C. M. Pattern Recognition and Machine Learning. Springer, 2006.

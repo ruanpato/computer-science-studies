@@ -6,9 +6,9 @@ Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
 subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
 notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
 Beta-Binomial; processamento de sinais de fala do zero, de um arquivo WAV até os MFCC; modelos de linguagem
-de n-gramas de texto em português; e regressão linear de três maneiras, regressão logística e Naive Bayes
-escritos do zero. Cada pasta abaixo é
-um trabalho, com o seu README, o seu `work.toml` e os seus testes.
+de n-gramas de texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes
+escritos do zero; e classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho, com o seu
+README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -22,6 +22,7 @@ um trabalho, com o seu README, o seu `work.toml` e os seus testes.
 | [speech/signal-processing](speech/signal-processing/README.pt-BR.md) | arquivos WAV, a FFT, o espectrograma, a pré-ênfase e os filtros, o banco de filtros mel e os MFCC, com deltas e pitch, cada um escrito com NumPy e comparado com o SciPy e o librosa; sinais sintéticos e gravações de dígitos falados | `python` |
 | [nlp/ngram-models](nlp/ngram-models/README.pt-BR.md) | modelos de linguagem de n-gramas de palavras e de letras de um corpus em português, suavizados por Laplace, soma $k$ e Kneser-Ney, a perplexidade deles num texto separado, frases geradas e um prompt da próxima palavra; comparado com o NLTK | `python`, com um corpus baixado por `tools/fetch_dataset.py` |
 | [machine-learning/linear-regression](machine-learning/linear-regression/README.pt-BR.md) | mínimos quadrados pela equação normal, descida do gradiente em lote, em mini-lotes e estocástica, Ridge e Lasso pela descida por coordenadas, caminhos de regularização e escala das variáveis; comparado com o scikit-learn | `python`, com um conjunto de dados baixado por `tools/fetch_dataset.py` |
+| [nlp/text-classification](nlp/text-classification/README.pt-BR.md) | classificadores de sentimento em features de saco de palavras e TF-IDF de unigramas e bigramas, com o Naive Bayes e a regressão logística do trabalho abaixo; resultados numa parte separada e em validação cruzada contra a linha de base majoritária, os termos que mais pesam, uma análise de erros e um prompt que explica cada decisão; comparado com o scikit-learn | `python`, com um dataset baixado por `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, precisão, revocação, F1, curvas ROC e calibração; comparado com o scikit-learn | `python` |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
@@ -37,6 +38,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/speech/signal-processing demo                # de sons sintéticos aos MFCC, cena a cena
 ./run self-study/nlp/ngram-models demo                       # conta, suaviza, mede e gera texto
 ./run self-study/machine-learning/linear-regression demo          # três caminhos para a mesma reta, cena a cena
+./run self-study/nlp/text-classification demo                # features, dois classificadores e os seus erros
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # dois classificadores, cena a cena
 ./run --all test                                     # testa todos os trabalhos do repositório
 ```
@@ -56,5 +58,6 @@ páginas gravadas no seu `tests/pages/`.
 | [Modelos de linguagem de n-gramas](notes/ngram-language-models.pt-BR.md) | a regra da cadeia e a hipótese de Markov, marcadores de frase, contagens e máxima verossimilhança, Laplace e soma $k$, desconto absoluto e Kneser-Ney com contagens de continuação, interpolação e backoff, perplexidade e sorteio |
 | [Regressão linear de três maneiras](notes/linear-regression.pt-BR.md) | os mínimos quadrados e as equações normais por Cholesky e QR, o Ridge e o encolhimento, a descida do gradiente com o passo 1/L e o número de condição, a escala das variáveis, mini-lotes, cronogramas da taxa de aprendizado e a média, o Lasso pela descida por coordenadas com o gap de dualidade, e os caminhos de regularização |
 | [Regressão logística e Naive Bayes](notes/logistic-regression-and-naive-bayes.pt-BR.md) | a entropia cruzada e o seu gradiente, a softmax, a descida do gradiente e a checagem do gradiente, a regra de decisão do Naive Bayes com suavização, precisão, revocação, F1, a curva ROC e a calibração |
+| [Classificação de texto](notes/text-classification.pt-BR.md) | tokens e n-gramas, o saco de palavras e o TF-IDF, Naive Bayes e regressão logística em palavras como um peso por termo, marcação de negação, a linha de base majoritária, F1 macro e validação cruzada sem vazamentos |
 
 Os livros, os artigos e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).

@@ -1,0 +1,8 @@
+# Linear regression by the normal equation, gradient descent (batch, mini-batch and stochastic) and
+# coordinate descent, with Ridge and Lasso, compared with scikit-learn; the systems are solved with
+# mathematics-for-computing/linear-algebra, put on the path here. tests/run-tests.sh runs ruff and the tests.
+toolchain = "python"
+test = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra sh tests/run-tests.sh"
+run = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra python -m regression"
+demo = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra python -m regression demo"
+clean = "rm -rf build"

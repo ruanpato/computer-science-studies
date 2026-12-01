@@ -1,0 +1,39 @@
+# Compilers: references
+
+The books come from the bibliography of the course on compiler construction. Each ISBN-13 was found in the
+records named under "Checked", for the edition given, and its check digit was computed again. Where a
+record differs from the bibliography, the table says so. Each DOI was resolved at doi.org and its metadata
+read from Crossref.
+
+## Books
+
+| Key | Reference | ISBN-13 | Checked | Used for |
+|---|---|---|---|---|
+| `aho2008` | AHO, A. V.; LAM, M. S.; SETHI, R.; ULLMAN, J. D. Compiladores: princípios, técnicas e ferramentas. 2. ed. Pearson Addison Wesley, 2008. | 978-85-88639-24-9 | 2026-11-30, [Google Books](https://books.google.com.br/books?vid=ISBN9788588639249) (Compiladores: princípios, técnicas e ferramentas, edição 2, Pearson Addison Wesley, 2008, 634 páginas, ISBN 8588639246 and this ISBN); the record shows no authors, which come from the bibliography of the course, and the bibliography gives 1. ed., São Paulo, Pearson/Prentice Hall, 2007 | grammars, FIRST and FOLLOW, LR(0) items, SLR, LALR and canonical LR tables, conflicts and the dangling else: [Bottom-up parsing](../../compilers/notes/bottom-up-parsing.md) and the [compiler front end](../../compilers/front-end/README.md) |
+
+## Papers
+
+| Key | Reference | DOI | Checked | Used for |
+|---|---|---|---|---|
+| `knuth1965` | KNUTH, D. E. On the translation of languages from left to right. Information and Control, 8(6), 607–639, 1965. | 10.1016/S0019-9958(65)90426-2 | 2026-11-30, doi.org and Crossref | LR(k) parsing and the canonical LR(1) collection: [Bottom-up parsing](../../compilers/notes/bottom-up-parsing.md) and the [compiler front end](../../compilers/front-end/README.md) |
+| `deremer1971` | DEREMER, F. L. Simple LR(k) grammars. Communications of the ACM, 14(7), 453–460, 1971. | 10.1145/362619.362625 | 2026-11-30, doi.org and Crossref | SLR tables, the LR(0) automaton with FOLLOW as lookahead: [Bottom-up parsing](../../compilers/notes/bottom-up-parsing.md) and the [compiler front end](../../compilers/front-end/README.md) |
+| `deremer1982` | DEREMER, F.; PENNELLO, T. Efficient Computation of LALR(1) Look-Ahead Sets. ACM Transactions on Programming Languages and Systems, 4(4), 615–649, 1982. | 10.1145/69622.357187 | 2026-11-30, doi.org and Crossref | the faster way to LALR(1) lookaheads that the front end names as a limitation: [Bottom-up parsing](../../compilers/notes/bottom-up-parsing.md) and the [compiler front end](../../compilers/front-end/README.md) |
+
+## Standards, manuals and documentation
+
+None yet.
+
+## Datasets
+
+Datasets are listed in [`docs/datasets.md`](../datasets.md), with licence and checksum.
+
+## Not verified yet
+
+- HOPCROFT, J. E.; MOTWANI, R.; ULLMAN, J. D. Introdução à Teoria dos Autômatos, Linguagens e Computação.
+  1. ed. Campus, 2002. [Google Books](https://books.google.com.br/books?vid=ISBN9788535210729) shows
+  ISBN 978-85-352-1072-9 for "Introdução à Teoria De Autômatos, Linguagens E Com", by John E Hopcroft,
+  Jeffrey D. Ullman and Rajeev Motwani, Elsevier Editora, 2002, 584 páginas, but no edition.
+- LOUDEN, K. C. Compiladores: Princípios e Práticas. 1. ed. Thomson Pioneira, 2004.
+  [Google Books](https://books.google.com.br/books?vid=ISBN9788522104222) shows ISBN 978-85-221-0422-2 for
+  "Compiladores - Princípios e Práticas", by Kenneth C. Louden, Pioneira Thomson Learning, 2004,
+  569 páginas, but no edition.

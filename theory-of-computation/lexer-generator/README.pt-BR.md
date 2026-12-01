@@ -6,7 +6,7 @@ Um gerador de analisadores léxicos em Go, `lexgen`, construído sobre o
 [kit de autômatos finitos](../automata/README.pt-BR.md). Ele lê uma especificação de tokens, em que cada
 regra dá nome a um token e uma expressão regular para ele, constrói um só AFD mínimo para todas as regras e
 o transforma num analisador léxico: uma tabela que o pacote roda, um arquivo Go sem dependências, ou JSON
-para um analisador em outra linguagem. É o analisador léxico de Tatu, a pequena linguagem que o compilador
+para um analisador em outra linguagem. É o analisador léxico de Tatu, a pequena linguagem que o [compilador](../../compilers/front-end/README.pt-BR.md)
 deste repositório leva até RISC-V.
 
 | | |
@@ -213,7 +213,7 @@ go run ./cmd/lexgen go --package tatu -o tatu/lexer.go examples/tatu.lex   # ou:
 | `Tokenize(src string) ([]Token, []*Error)` | todos os tokens, o último `EOF`, e todos os erros |
 
 O pacote [tatu](tatu/) é este arquivo para Tatu. Outro módulo Go do repositório o importa por uma diretiva
-`replace` com o caminho relativo até esta pasta; de `compilers/front-end`, por exemplo:
+`replace` com o caminho relativo até esta pasta; do [front end do compilador](../../compilers/front-end/README.pt-BR.md), por exemplo:
 
 ```text
 require github.com/ruanpato/computer-science-studies/theory-of-computation/lexer-generator v0.0.0

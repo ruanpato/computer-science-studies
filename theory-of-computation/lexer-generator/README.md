@@ -6,7 +6,7 @@ A lexer generator in Go, `lexgen`, built on the [finite automata toolkit](../aut
 a token specification, in which each rule names a token and gives a regular expression for it, builds one
 minimal DFA for all the rules, and turns it into a lexical analyser: a table that the package runs, a Go
 file with no dependencies, or JSON for a scanner in another language. It is the lexer of Tatu, the small
-language that the compiler of this repository takes down to RISC-V.
+language that the [compiler](../../compilers/front-end/README.md) of this repository takes down to RISC-V.
 
 | | |
 |---|---|
@@ -211,7 +211,7 @@ go run ./cmd/lexgen go --package tatu -o tatu/lexer.go examples/tatu.lex   # or:
 | `Tokenize(src string) ([]Token, []*Error)` | every token, the last one `EOF`, and every error |
 
 The package [tatu](tatu/) is this file for Tatu. Another Go module of the repository imports it through a
-`replace` directive with the relative path to this folder; from `compilers/front-end`, for example:
+`replace` directive with the relative path to this folder; from the [compiler front end](../../compilers/front-end/README.md), for example:
 
 ```text
 require github.com/ruanpato/computer-science-studies/theory-of-computation/lexer-generator v0.0.0

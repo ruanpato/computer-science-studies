@@ -15,3 +15,7 @@ the classifiers, the Sentiment Labelled Sentences of the UCI repository, are fet
 [datasets](../../docs/datasets.md). The ideas are explained in
 [N-gram language models](../notes/ngram-language-models.md) and [Text classification](../notes/text-classification.md),
 and the references are in the [self-study references](../../docs/references/self-study.md).
+
+The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),
+in the [machine learning](../../machine-learning/README.md) area, adds stopwords and lemmatisation with
+WordNet to the tokens of these works.

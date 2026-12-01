@@ -13,3 +13,6 @@ scikit-learn. Each folder below is a work of its own, with its README, its `work
 The ideas are explained in [Linear regression three ways](../notes/linear-regression.md) and
 [Logistic regression and Naive Bayes](../notes/logistic-regression-and-naive-bayes.md),
 and the references are in the [self-study references](../../docs/references/self-study.md).
+
+The [machine learning](../../machine-learning/README.md) area at the root works on real collections of text,
+starting with the [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md).

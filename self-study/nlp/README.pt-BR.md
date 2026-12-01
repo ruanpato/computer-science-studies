@@ -16,3 +16,7 @@ classificadores, o Sentiment Labelled Sentences do repositório UCI, são baixad
 [modelos de linguagem de n-gramas](../notes/ngram-language-models.pt-BR.md) e em
 [classificação de texto](../notes/text-classification.pt-BR.md), e as referências estão nas
 [referências de estudo por conta própria](../../docs/references/self-study.md).
+
+O [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),
+na área de [aprendizado de máquina](../../machine-learning/README.pt-BR.md), acrescenta stopwords e
+lematização com o WordNet aos tokens destes trabalhos.

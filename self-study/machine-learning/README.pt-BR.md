@@ -13,3 +13,6 @@ scikit-learn. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.to
 As ideias estão explicadas em [regressão linear de três maneiras](../notes/linear-regression.pt-BR.md) e
 [regressão logística e Naive Bayes](../notes/logistic-regression-and-naive-bayes.pt-BR.md),
 e as referências estão nas [referências de estudo por conta própria](../../docs/references/self-study.md).
+
+A área de [aprendizado de máquina](../../machine-learning/README.pt-BR.md) na raiz trabalha com coleções
+reais de texto, a começar pelo [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md).

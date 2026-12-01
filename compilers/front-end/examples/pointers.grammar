@@ -1,0 +1,8 @@
+# Assignments through pointers, as in *p = q. The grammar is not ambiguous, but SLR(1) reduces L to R
+# whenever "=" can follow R anywhere, and that is a shift/reduce conflict; LALR(1) knows that "=" cannot
+# follow R in that state, and has none.
+S -> L "=" R
+   | R
+L -> "*" R
+   | id
+R -> L

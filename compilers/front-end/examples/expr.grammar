@@ -1,0 +1,9 @@
+# The arithmetic of the armadillo: sums and products of ids, with parentheses. This is the grammar that
+# every book on bottom-up parsing works through; its LR(0) automaton has 12 states and its SLR(1) table
+# has no conflicts.
+E -> E "+" T    @Add
+   | T
+T -> T "*" F    @Mul
+   | F
+F -> "(" E ")"
+   | id

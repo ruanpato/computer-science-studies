@@ -1,0 +1,5 @@
+// The armadillo's first burrow: two rooms, and three more on each of four levels.
+int main() {
+    int rooms = 2 + 3 * 4;
+    return rooms;
+}

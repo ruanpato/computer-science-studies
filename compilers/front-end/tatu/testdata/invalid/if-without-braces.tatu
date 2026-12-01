@@ -1,0 +1,5 @@
+// The body of an if is always a block.
+int nap(int hours) {
+    if (hours > 8) return 8;
+    return hours;
+}

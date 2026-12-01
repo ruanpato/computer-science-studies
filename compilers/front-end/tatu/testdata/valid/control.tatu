@@ -1,0 +1,19 @@
+// Every statement of Tatu, in a function that sorts the armadillo's snacks by crunchiness.
+void sort_snacks(int ants, int beetles) {
+    int swaps;
+    swaps = 0;
+    while (ants > beetles) {
+        int spare = ants;
+        ants = beetles;
+        beetles = spare;
+        swaps = swaps + 1;
+    }
+    if (swaps == 0) {
+        print(ants);
+    } else if (swaps == 1) {
+        print(beetles);
+    } else {
+        { print(ants, beetles); }
+    }
+    return;
+}

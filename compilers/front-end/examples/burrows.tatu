@@ -1,0 +1,39 @@
+// The armadillo plans the winter: how many burrows to dig, how deep, and whether it is too cold.
+int depth_limit = 12;
+bool winter = true;
+
+int max(int a, int b) {
+    if (a > b) { return a; }
+    return b;
+}
+
+bool too_cold(int degrees) {
+    return winter && degrees < 5 || degrees < -10;
+}
+
+int dig(int burrows, int depth) {
+    int dug = 0;
+    while (burrows > 0 && !too_cold(depth * 2)) {
+        dug = dug + max(depth, depth_limit / 3) % 7;
+        burrows = burrows - 1;
+    }
+    return dug;
+}
+
+void report(int dug) {
+    if (dug == 0) {
+        print(0);
+    } else if (dug >= 20) {
+        print(dug * 100);
+    } else {
+        print(-dug);
+    }
+    return;
+}
+
+void main() {
+    int nap;
+    nap = 3;
+    report(dig(5, depth_limit - nap));
+    { int crumbs = (1 + 2) * 3; print(crumbs); }
+}

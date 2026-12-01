@@ -1,0 +1,15 @@
+Program  @2:1
+└── Function  @2:5
+    ├── INT int  @2:1
+    ├── IDENT main  @2:5
+    └── Block  @2:12
+        ├── Local  @3:9
+        │   ├── INT int  @3:5
+        │   ├── IDENT rooms  @3:9
+        │   └── Add  @3:19
+        │       ├── NUMBER 2  @3:17
+        │       └── Mul  @3:23
+        │           ├── NUMBER 3  @3:21
+        │           └── NUMBER 4  @3:25
+        └── Return  @4:5
+            └── IDENT rooms  @4:12

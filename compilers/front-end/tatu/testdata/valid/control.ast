@@ -1,0 +1,60 @@
+Program  @2:1
+└── Function  @2:6
+    ├── VOID void  @2:1
+    ├── IDENT sort_snacks  @2:6
+    ├── Param  @2:22
+    │   ├── INT int  @2:18
+    │   └── IDENT ants  @2:22
+    ├── Param  @2:32
+    │   ├── INT int  @2:28
+    │   └── IDENT beetles  @2:32
+    └── Block  @2:41
+        ├── Local  @3:9
+        │   ├── INT int  @3:5
+        │   └── IDENT swaps  @3:9
+        ├── Assign  @4:5
+        │   ├── IDENT swaps  @4:5
+        │   └── NUMBER 0  @4:13
+        ├── While  @5:5
+        │   ├── Gt  @5:17
+        │   │   ├── IDENT ants  @5:12
+        │   │   └── IDENT beetles  @5:19
+        │   └── Block  @5:28
+        │       ├── Local  @6:13
+        │       │   ├── INT int  @6:9
+        │       │   ├── IDENT spare  @6:13
+        │       │   └── IDENT ants  @6:21
+        │       ├── Assign  @7:9
+        │       │   ├── IDENT ants  @7:9
+        │       │   └── IDENT beetles  @7:16
+        │       ├── Assign  @8:9
+        │       │   ├── IDENT beetles  @8:9
+        │       │   └── IDENT spare  @8:19
+        │       └── Assign  @9:9
+        │           ├── IDENT swaps  @9:9
+        │           └── Add  @9:23
+        │               ├── IDENT swaps  @9:17
+        │               └── NUMBER 1  @9:25
+        ├── If  @11:5
+        │   ├── Eq  @11:15
+        │   │   ├── IDENT swaps  @11:9
+        │   │   └── NUMBER 0  @11:18
+        │   ├── Block  @11:21
+        │   │   └── Call  @12:9
+        │   │       ├── IDENT print  @12:9
+        │   │       └── IDENT ants  @12:15
+        │   └── If  @13:12
+        │       ├── Eq  @13:22
+        │       │   ├── IDENT swaps  @13:16
+        │       │   └── NUMBER 1  @13:25
+        │       ├── Block  @13:28
+        │       │   └── Call  @14:9
+        │       │       ├── IDENT print  @14:9
+        │       │       └── IDENT beetles  @14:15
+        │       └── Block  @15:12
+        │           └── Block  @16:9
+        │               └── Call  @16:11
+        │                   ├── IDENT print  @16:11
+        │                   ├── IDENT ants  @16:17
+        │                   └── IDENT beetles  @16:23
+        └── Return  @18:5

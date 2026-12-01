@@ -1,0 +1,2 @@
+// A global variable needs its initial value.
+int burrows;

@@ -1,0 +1,2 @@
+// Precedence and grouping: * before +, + before <, < before ==, == before &&, && before ||.
+bool sorted = 1 + 2 * 3 - 4 / 2 % 3 < 10 == !false && -7 <= 2 || (1 + 2) * 3 >= 9 != true;

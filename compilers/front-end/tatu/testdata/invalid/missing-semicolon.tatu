@@ -1,0 +1,3 @@
+// The armadillo forgot a semicolon after the first global.
+int burrows = 3
+int depth = 4;

@@ -1,0 +1,9 @@
+# The armadillo digs when it rains, unless it naps. With bodies that need no braces, an else after two
+# ifs could belong to either: the grammar is ambiguous, and the SLR(1) table has a shift/reduce conflict
+# on "else". Shifting gives the else to the nearest if, as C and Java do.
+stmt -> "if" cond "then" stmt
+      | "if" cond "then" stmt "else" stmt
+      | "dig"
+      | "nap"
+cond -> "rain"
+      | "sun"

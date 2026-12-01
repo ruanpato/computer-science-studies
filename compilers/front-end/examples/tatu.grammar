@@ -1,0 +1,83 @@
+# Tatu: the grammar of the small language that the compiler of this repository digs down to RISC-V.
+# Its tokens come from the lexer that lexgen generated from tatu.lex
+# (theory-of-computation/lexer-generator): a quoted terminal is written as it appears in a program,
+# and a terminal written by name, such as IDENT, is a token kind of that lexer.
+#
+# In the abstract syntax tree, quoted terminals leave no node, @Name names the node of a production,
+# and the lists below are spliced into the node above them.
+
+%lexer tatu
+%start program
+%list decls params stmts args
+
+program  -> decls                                   @Program
+
+decls    -> decls decl
+          | decl
+
+# A function, or a global variable with its initial value.
+decl     -> type IDENT "(" params ")" block         @Function
+          | type IDENT "(" ")" block                @Function
+          | type IDENT "=" expr ";"                 @Global
+
+type     -> INT | BOOL | VOID
+
+params   -> params "," param
+          | param
+param    -> type IDENT                              @Param
+
+# The bodies of if, else and while are always blocks, so the else belongs to one if only.
+block    -> "{" stmts "}"                           @Block
+
+stmts    -> stmts stmt
+          | ε
+
+stmt     -> type IDENT "=" expr ";"                 @Local
+          | type IDENT ";"                          @Local
+          | IDENT "=" expr ";"                      @Assign
+          | call ";"
+          | if
+          | "while" "(" expr ")" block              @While
+          | "return" expr ";"                       @Return
+          | "return" ";"                            @Return
+          | block
+
+if       -> "if" "(" expr ")" block                 @If
+          | "if" "(" expr ")" block "else" block    @If
+          | "if" "(" expr ")" block "else" if       @If
+
+# Expressions, from the loosest operator to the tightest. The comparisons do not chain: a < b < c is an
+# error, while a + b + c groups to the left.
+expr     -> expr "||" and                           @Or
+          | and
+and      -> and "&&" equality                       @And
+          | equality
+equality -> equality "==" relation                  @Eq
+          | equality "!=" relation                  @Ne
+          | relation
+relation -> sum "<" sum                             @Lt
+          | sum "<=" sum                            @Le
+          | sum ">" sum                             @Gt
+          | sum ">=" sum                            @Ge
+          | sum
+sum      -> sum "+" product                         @Add
+          | sum "-" product                         @Sub
+          | product
+product  -> product "*" unary                       @Mul
+          | product "/" unary                       @Div
+          | product "%" unary                       @Mod
+          | unary
+unary    -> "!" unary                               @Not
+          | "-" unary                               @Neg
+          | primary
+primary  -> NUMBER
+          | TRUE
+          | FALSE
+          | IDENT
+          | call
+          | "(" expr ")"
+
+call     -> IDENT "(" args ")"                      @Call
+          | IDENT "(" ")"                           @Call
+args     -> args "," expr
+          | expr

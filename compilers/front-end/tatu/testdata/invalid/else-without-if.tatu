@@ -1,0 +1,4 @@
+// An else follows the block of an if, never a while.
+void main() {
+    while (true) { print(1); } else { print(2); }
+}

@@ -1,0 +1,4 @@
+// Calls with no arguments, one, and many, nested.
+int nap() { return 8; }
+int snore(int hours, int volume, bool loud) { return hours * volume; }
+void main() { print(snore(nap(), 3, !false), snore(1, -nap(), true)); }

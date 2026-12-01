@@ -1,0 +1,10 @@
+# The same expressions without left recursion, as a top-down parser wants them. The primed symbols
+# derive ε, which makes FIRST and FOLLOW worth computing.
+E  -> T E'
+E' -> "+" T E'
+    | ε
+T  -> F T'
+T' -> "*" F T'
+    | ε
+F  -> "(" E ")"
+    | id

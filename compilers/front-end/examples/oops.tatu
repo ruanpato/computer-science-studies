@@ -1,0 +1,5 @@
+// The armadillo wrote this one in a hurry.
+int forage(int ants) {
+    ants + 1;
+    return ants;
+}

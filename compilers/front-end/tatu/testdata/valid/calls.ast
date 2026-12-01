@@ -1,0 +1,44 @@
+Program  @2:1
+├── Function  @2:5
+│   ├── INT int  @2:1
+│   ├── IDENT nap  @2:5
+│   └── Block  @2:11
+│       └── Return  @2:13
+│           └── NUMBER 8  @2:20
+├── Function  @3:5
+│   ├── INT int  @3:1
+│   ├── IDENT snore  @3:5
+│   ├── Param  @3:15
+│   │   ├── INT int  @3:11
+│   │   └── IDENT hours  @3:15
+│   ├── Param  @3:26
+│   │   ├── INT int  @3:22
+│   │   └── IDENT volume  @3:26
+│   ├── Param  @3:39
+│   │   ├── BOOL bool  @3:34
+│   │   └── IDENT loud  @3:39
+│   └── Block  @3:45
+│       └── Return  @3:47
+│           └── Mul  @3:60
+│               ├── IDENT hours  @3:54
+│               └── IDENT volume  @3:62
+└── Function  @4:6
+    ├── VOID void  @4:1
+    ├── IDENT main  @4:6
+    └── Block  @4:13
+        └── Call  @4:15
+            ├── IDENT print  @4:15
+            ├── Call  @4:21
+            │   ├── IDENT snore  @4:21
+            │   ├── Call  @4:27
+            │   │   └── IDENT nap  @4:27
+            │   ├── NUMBER 3  @4:34
+            │   └── Not  @4:37
+            │       └── FALSE false  @4:38
+            └── Call  @4:46
+                ├── IDENT snore  @4:46
+                ├── NUMBER 1  @4:52
+                ├── Neg  @4:55
+                │   └── Call  @4:56
+                │       └── IDENT nap  @4:56
+                └── TRUE true  @4:63

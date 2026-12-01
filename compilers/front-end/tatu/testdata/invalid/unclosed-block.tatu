@@ -1,0 +1,3 @@
+// The last brace went missing in the burrow.
+void main() {
+    print(1);

@@ -1,0 +1,152 @@
+Program  @2:1
+├── Global  @2:5
+│   ├── INT int  @2:1
+│   ├── IDENT depth_limit  @2:5
+│   └── NUMBER 12  @2:19
+├── Global  @3:6
+│   ├── BOOL bool  @3:1
+│   ├── IDENT winter  @3:6
+│   └── TRUE true  @3:15
+├── Function  @5:5
+│   ├── INT int  @5:1
+│   ├── IDENT max  @5:5
+│   ├── Param  @5:13
+│   │   ├── INT int  @5:9
+│   │   └── IDENT a  @5:13
+│   ├── Param  @5:20
+│   │   ├── INT int  @5:16
+│   │   └── IDENT b  @5:20
+│   └── Block  @5:23
+│       ├── If  @6:5
+│       │   ├── Gt  @6:11
+│       │   │   ├── IDENT a  @6:9
+│       │   │   └── IDENT b  @6:13
+│       │   └── Block  @6:16
+│       │       └── Return  @6:18
+│       │           └── IDENT a  @6:25
+│       └── Return  @7:5
+│           └── IDENT b  @7:12
+├── Function  @10:6
+│   ├── BOOL bool  @10:1
+│   ├── IDENT too_cold  @10:6
+│   ├── Param  @10:19
+│   │   ├── INT int  @10:15
+│   │   └── IDENT degrees  @10:19
+│   └── Block  @10:28
+│       └── Return  @11:5
+│           └── Or  @11:34
+│               ├── And  @11:19
+│               │   ├── IDENT winter  @11:12
+│               │   └── Lt  @11:30
+│               │       ├── IDENT degrees  @11:22
+│               │       └── NUMBER 5  @11:32
+│               └── Lt  @11:45
+│                   ├── IDENT degrees  @11:37
+│                   └── Neg  @11:47
+│                       └── NUMBER 10  @11:48
+├── Function  @14:5
+│   ├── INT int  @14:1
+│   ├── IDENT dig  @14:5
+│   ├── Param  @14:13
+│   │   ├── INT int  @14:9
+│   │   └── IDENT burrows  @14:13
+│   ├── Param  @14:26
+│   │   ├── INT int  @14:22
+│   │   └── IDENT depth  @14:26
+│   └── Block  @14:33
+│       ├── Local  @15:9
+│       │   ├── INT int  @15:5
+│       │   ├── IDENT dug  @15:9
+│       │   └── NUMBER 0  @15:15
+│       ├── While  @16:5
+│       │   ├── And  @16:24
+│       │   │   ├── Gt  @16:20
+│       │   │   │   ├── IDENT burrows  @16:12
+│       │   │   │   └── NUMBER 0  @16:22
+│       │   │   └── Not  @16:27
+│       │   │       └── Call  @16:28
+│       │   │           ├── IDENT too_cold  @16:28
+│       │   │           └── Mul  @16:43
+│       │   │               ├── IDENT depth  @16:37
+│       │   │               └── NUMBER 2  @16:45
+│       │   └── Block  @16:49
+│       │       ├── Assign  @17:9
+│       │       │   ├── IDENT dug  @17:9
+│       │       │   └── Add  @17:19
+│       │       │       ├── IDENT dug  @17:15
+│       │       │       └── Mod  @17:49
+│       │       │           ├── Call  @17:21
+│       │       │           │   ├── IDENT max  @17:21
+│       │       │           │   ├── IDENT depth  @17:25
+│       │       │           │   └── Div  @17:44
+│       │       │           │       ├── IDENT depth_limit  @17:32
+│       │       │           │       └── NUMBER 3  @17:46
+│       │       │           └── NUMBER 7  @17:51
+│       │       └── Assign  @18:9
+│       │           ├── IDENT burrows  @18:9
+│       │           └── Sub  @18:27
+│       │               ├── IDENT burrows  @18:19
+│       │               └── NUMBER 1  @18:29
+│       └── Return  @20:5
+│           └── IDENT dug  @20:12
+├── Function  @23:6
+│   ├── VOID void  @23:1
+│   ├── IDENT report  @23:6
+│   ├── Param  @23:17
+│   │   ├── INT int  @23:13
+│   │   └── IDENT dug  @23:17
+│   └── Block  @23:22
+│       ├── If  @24:5
+│       │   ├── Eq  @24:13
+│       │   │   ├── IDENT dug  @24:9
+│       │   │   └── NUMBER 0  @24:16
+│       │   ├── Block  @24:19
+│       │   │   └── Call  @25:9
+│       │   │       ├── IDENT print  @25:9
+│       │   │       └── NUMBER 0  @25:15
+│       │   └── If  @26:12
+│       │       ├── Ge  @26:20
+│       │       │   ├── IDENT dug  @26:16
+│       │       │   └── NUMBER 20  @26:23
+│       │       ├── Block  @26:27
+│       │       │   └── Call  @27:9
+│       │       │       ├── IDENT print  @27:9
+│       │       │       └── Mul  @27:19
+│       │       │           ├── IDENT dug  @27:15
+│       │       │           └── NUMBER 100  @27:21
+│       │       └── Block  @28:12
+│       │           └── Call  @29:9
+│       │               ├── IDENT print  @29:9
+│       │               └── Neg  @29:15
+│       │                   └── IDENT dug  @29:16
+│       └── Return  @31:5
+└── Function  @34:6
+    ├── VOID void  @34:1
+    ├── IDENT main  @34:6
+    └── Block  @34:13
+        ├── Local  @35:9
+        │   ├── INT int  @35:5
+        │   └── IDENT nap  @35:9
+        ├── Assign  @36:5
+        │   ├── IDENT nap  @36:5
+        │   └── NUMBER 3  @36:11
+        ├── Call  @37:5
+        │   ├── IDENT report  @37:5
+        │   └── Call  @37:12
+        │       ├── IDENT dig  @37:12
+        │       ├── NUMBER 5  @37:16
+        │       └── Sub  @37:31
+        │           ├── IDENT depth_limit  @37:19
+        │           └── IDENT nap  @37:33
+        └── Block  @38:5
+            ├── Local  @38:11
+            │   ├── INT int  @38:7
+            │   ├── IDENT crumbs  @38:11
+            │   └── Mul  @38:28
+            │       ├── Add  @38:23
+            │       │   ├── NUMBER 1  @38:21
+            │       │   └── NUMBER 2  @38:25
+            │       └── NUMBER 3  @38:30
+            └── Call  @38:33
+                ├── IDENT print  @38:33
+                └── IDENT crumbs  @38:39

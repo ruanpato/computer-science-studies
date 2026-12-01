@@ -1,0 +1,4 @@
+// A sum is not a statement: only calls and assignments are.
+void main() {
+    burrows + 1;
+}

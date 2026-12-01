@@ -1,0 +1,4 @@
+// Three mistakes the lexer finds before the parser runs.
+int preço = 3;
+int mask = 12 & 10;
+bool hungry = $true;

@@ -1,0 +1,8 @@
+# On planet Zorg, zib is both a drink and a snack. After zib, a polite order can be read either way:
+# both reductions want "please", a reduce/reduce conflict that no lookahead can settle.
+order -> drink "please"
+       | snack "please"
+drink -> "zib"
+       | "glorp"
+snack -> "zib"
+       | "crunk"

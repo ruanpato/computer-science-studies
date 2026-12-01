@@ -1,0 +1,2 @@
+// A parameter needs a name after its type.
+int dig(int) { return 0; }

@@ -1,5 +1,6 @@
 # RISC-V toolchain: the RARS simulator, run from the command line, and rars-trace, which records the data
-# memory accesses of a run. Versions are recorded in containers/README.md.
+# memory accesses of a run; Go, for the compiler that writes the assembly, and Python 3, for the cache
+# simulator that replays the traces. Versions are recorded in containers/README.md.
 FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
 
 ARG RARS_SHA256=780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24
@@ -13,6 +14,14 @@ FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b12
 LABEL org.opencontainers.image.title="computer-science-studies riscv"       org.opencontainers.image.source="https://github.com/ruanpato/computer-science-studies"       io.github.ruanpato.computer-science-studies.toolchain="riscv"
 
 COPY --from=build /opt/rars /opt/rars
+COPY --from=docker.io/library/golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee /usr/local/go /usr/local/go
+ENV PATH=/usr/local/go/bin:$PATH \
+    GOTOOLCHAIN=local \
+    CGO_ENABLED=0 \
+    GOFLAGS=-buildvcs=false
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
 RUN chmod -R a+rX /opt/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar /opt/rars/rars.jar nc "$@"\n' > /usr/local/bin/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -cp /opt/rars/rars.jar:/opt/rars/trace RarsTrace "$@"\n' > /usr/local/bin/rars-trace  && chmod 0755 /usr/local/bin/rars /usr/local/bin/rars-trace
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.

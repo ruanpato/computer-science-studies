@@ -158,6 +158,9 @@ echo "rars: output matches"
 rars-trace /tmp/sum.trace $smoke/sum.s >/dev/null
 diff -u $smoke/expected/sum.trace /tmp/sum.trace
 echo "rars-trace: $(wc -l < /tmp/sum.trace) accesses, as expected"
+go version
+cp -r /work/containers/go/smoke /tmp/go && cd /tmp/go && go run .
+python3 --version
 '
 }
 

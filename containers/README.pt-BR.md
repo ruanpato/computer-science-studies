@@ -11,7 +11,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK e librosa, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
-| `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória | [riscv/Containerfile](riscv/Containerfile) |
+| `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória; Go e Python 3, para o compilador que escreve o assembly e o simulador de cache que reproduz os traces | [riscv/Containerfile](riscv/Containerfile) |
 | `mips` | assembly MIPS, rodado pelo MARS | [mips/Containerfile](mips/Containerfile) |
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
@@ -34,7 +34,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `vhdl` | `debian:trixie-slim` (Debian 13.8) | `8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
 | `riscv`, `mips` | `eclipse-temurin:25.0.5.1_2-jre` (Ubuntu 26.04.1 LTS) | `4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa` |
 | `riscv` (etapa de construção) | `eclipse-temurin:25.0.5.1_2-jdk` | `ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3` |
-| `go` | `golang:1.27.4-trixie` (Debian 13) | `430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee` |
+| `go`, `riscv` | `golang:1.27.4-trixie` (Debian 13); a `riscv` copia só `/usr/local/go` | `430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee` |
 | `rust` | `rust:1.100.0-slim-trixie` (Debian 13) | `3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2` |
 | `haskell` | `haskell:9.14.1-slim-bookworm` (Debian 12) | `c81e5b148480cd1b72da75b948d49e513787b6f5f768de981a9ef81f82f55e17` |
 | `node` | `node:26.13.1-trixie-slim` (Debian 13) | `abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5` |
@@ -68,8 +68,9 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `vhdl` | GHDL, back end mcode | 5.0.1 (Debian 5.0.1+dfsg-1+b1) |
 | `riscv` | RARS | 1.6, SHA-256 `780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24` |
 | `riscv`, `mips` | OpenJDK runtime (Temurin) | 25.0.5.1+2 LTS |
+| `riscv` | Python, para o simulador de cache | 3.14.4 (Ubuntu 3.14.4-1ubuntu0.2) |
 | `mips` | MARS | 4.5 (versão v.4.5.1), SHA-256 `ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096` |
-| `go` | Go | 1.27.4 |
+| `go`, `riscv` | Go | 1.27.4 |
 | `rust` | rustc e Cargo | 1.100.0 |
 | `haskell` | GHC | 9.14.1 |
 | `haskell` | Cabal | 3.16.1.0 |

@@ -131,6 +131,22 @@ muda uma configuração do seu usuário, então a escolha é sua.
 | `./run --stop-services` | para os serviços, mantendo os dados |
 | `./run --help` | todos os comandos e opções |
 
+Alguns trabalhos leem um conjunto de dados público que não está no repositório: o `tools/fetch_dataset.py`
+baixa o arquivo para `data/`, que o Git ignora (veja a [lista de conjuntos de dados](datasets.md)). Sem o
+arquivo, o trabalho diz como baixá-lo, e os testes deixam de fora o que precisa dele, então o
+`./run --all test` passa, mas confere menos. Para testar com todos os conjuntos, baixe todos uma vez, antes do
+`./run --all test`. No Linux, no macOS e no Git Bash:
+
+```sh
+uv run tools/fetch_dataset.py $(uv run tools/fetch_dataset.py --list | cut -d' ' -f1)
+```
+
+No Windows PowerShell:
+
+```powershell
+uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-Object { ($_ -split ' ')[0] })
+```
+
 O `run` dá ao programa a entrada que chega por pipe. No Linux, no macOS e no Git Bash:
 
 ```sh

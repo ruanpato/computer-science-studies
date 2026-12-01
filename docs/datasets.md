@@ -31,6 +31,19 @@ before downloading, keeps the file only when its checksum matches, and never rep
 already there with different content unless `--force` is given. Inside a container, the download needs a
 work with `network = true` in its `work.toml`.
 
+A work whose dataset has not been fetched says how to fetch it, and its tests leave out what needs the file.
+Before `./run --all test`, fetch every dataset once to test everything; the names come from `--list`:
+
+```sh
+uv run tools/fetch_dataset.py $(uv run tools/fetch_dataset.py --list | cut -d' ' -f1)
+```
+
+On Windows PowerShell:
+
+```powershell
+uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-Object { ($_ -split ' ')[0] })
+```
+
 ## Registered datasets
 
 | Name | Licence | Terms | Used by |
@@ -42,12 +55,24 @@ work with `network = true` in its `work.toml`.
 | `fsdd-digit-7` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `fsdd-digit-9` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes |
+| `airfoil-self-noise` | CC BY 4.0 | [UCI Machine Learning Repository, Airfoil Self-Noise](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise) | [linear regression three ways](../self-study/machine-learning/linear-regression/README.md): the zip of the UCI page, 60,126 bytes, holding `airfoil_self_noise.dat`, 1503 rows of five features and the target |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
 9) from each of six speakers, mono 16-bit WAV at 8 kHz, 4 to 11 KB each. The dataset is distributed under
 the Creative Commons Attribution-ShareAlike 4.0 International licence; the files are fetched into `data/`
 and are not changed.
+
+`airfoil-self-noise` is the Airfoil Self-Noise dataset of the UCI Machine Learning Repository: NASA
+measurements of NACA 0012 airfoil blade sections in an anechoic wind tunnel, with the frequency, the angle of
+attack, the chord length, the free-stream velocity and the suction-side displacement thickness, and the
+scaled sound pressure level in decibels as the target. The UCI page states the Creative Commons Attribution
+4.0 International licence; it was read on 2026-11-30, and the zip is fetched from the link of that page and
+not changed. The work also checks the SHA-256 of `airfoil_self_noise.dat` inside it,
+`74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3`. The citation the page gives:
+
+- Brooks, T., Pope, D., & Marcolini, M. (1989). Airfoil Self-Noise [Dataset]. UCI Machine Learning
+  Repository. https://doi.org/10.24432/C5VW2C.
 
 ## Datasets that come with a library
 

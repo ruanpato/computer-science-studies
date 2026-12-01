@@ -113,6 +113,11 @@ Cada rotina trabalha sobre uma cópia float64 da entrada e levanta um `LinearAlg
 que diz o que estava errado: `SingularMatrixError`, `NotPositiveDefiniteError`, `RankDeficientError`,
 `NotConvergedError` (que leva a última estimativa) ou `ShapeError`.
 
+A [regressão linear de três maneiras](../../self-study/machine-learning/linear-regression/README.pt-BR.md)
+importa o pacote assim: `lstsq_normal` e `lstsq_qr` para a equação normal, `cholesky` e `cholesky_solve`
+para o Ridge, `power_method` para o passo da descida do gradiente e `inverse_iteration` para o número de
+condição.
+
 ### Exemplo
 
 ```text

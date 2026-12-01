@@ -21,7 +21,7 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of th
 commands.
 
 The works of this area are written in Python with NumPy, the language of the machine-learning works that
-build on them: the package `linear_algebra` is made to be imported by the linear regression and the
+build on them: the package `linear_algebra` is made to be imported by the [linear regression](../self-study/machine-learning/linear-regression/README.md) and the
 principal component analysis of the machine-learning self-study.
 
 ## Concepts

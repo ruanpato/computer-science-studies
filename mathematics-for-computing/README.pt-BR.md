@@ -22,7 +22,7 @@ No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O README do 
 nativos.
 
 Os trabalhos desta área são escritos em Python com NumPy, a linguagem dos trabalhos de aprendizado de máquina
-que se apoiam neles: o pacote `linear_algebra` é feito para ser importado pela regressão linear e pela análise
+que se apoiam neles: o pacote `linear_algebra` é feito para ser importado pela [regressão linear](../self-study/machine-learning/linear-regression/README.pt-BR.md) e pela análise
 de componentes principais dos estudos de aprendizado de máquina.
 
 ## Conceitos

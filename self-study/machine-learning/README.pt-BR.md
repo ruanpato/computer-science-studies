@@ -7,7 +7,9 @@ scikit-learn. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.to
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
+| [linear-regression](linear-regression/README.pt-BR.md) | mínimos quadrados pela equação normal (Cholesky e QR da álgebra linear deste repositório), descida do gradiente em lote, em mini-lotes e estocástica com cronogramas da taxa de aprendizado, Ridge em forma fechada e por descida, Lasso pela descida por coordenadas, caminhos de regularização e escala das variáveis; comparado com o scikit-learn em dados inventados e no Airfoil Self-Noise | `python`, com um conjunto de dados baixado por `tools/fetch_dataset.py` |
 | [logistic-and-naive-bayes](logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, a matriz de confusão, precisão, revocação, F1, curvas ROC, diagramas de confiabilidade com escalonamento de Platt e regressão isotônica; comparado com o scikit-learn | `python` |
 
-As ideias estão explicadas em [regressão logística e Naive Bayes](../notes/logistic-regression-and-naive-bayes.pt-BR.md),
+As ideias estão explicadas em [regressão linear de três maneiras](../notes/linear-regression.pt-BR.md) e
+[regressão logística e Naive Bayes](../notes/logistic-regression-and-naive-bayes.pt-BR.md),
 e as referências estão nas [referências de estudo por conta própria](../../docs/references/self-study.md).

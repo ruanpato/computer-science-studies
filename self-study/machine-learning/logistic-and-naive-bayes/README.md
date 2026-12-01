@@ -15,7 +15,8 @@ datasets and three invented ones.
 | Runs in | `python` |
 
 Python with NumPy keeps each formula one line of array code, and scikit-learn, which minimises the same
-objectives, is the reference the tests compare with.
+objectives, is the reference the tests compare with. The work before this one in the machine learning track,
+[linear regression three ways](../linear-regression/README.md), runs the same gradient descent on least squares.
 
 ## What it asks
 

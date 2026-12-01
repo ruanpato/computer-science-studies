@@ -127,6 +127,21 @@ setting of your user, so it is your call.
 | `./run --stop-services` | stops the services, keeping their data |
 | `./run --help` | every command and option |
 
+Some works read a public dataset that is not in the repository: `tools/fetch_dataset.py` downloads it into
+`data/`, which Git ignores (see the [list of datasets](datasets.md)). Without the file, the work says how to
+fetch it, and its tests leave out what needs the file, so `./run --all test` passes but checks less. To test
+with every dataset, fetch them all once, before `./run --all test`. On Linux, macOS and Git Bash:
+
+```sh
+uv run tools/fetch_dataset.py $(uv run tools/fetch_dataset.py --list | cut -d' ' -f1)
+```
+
+On Windows PowerShell:
+
+```powershell
+uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-Object { ($_ -split ' ')[0] })
+```
+
 `run` gives the program the input piped into it. On Linux, macOS and Git Bash:
 
 ```sh

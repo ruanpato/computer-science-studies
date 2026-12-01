@@ -113,6 +113,10 @@ Every routine works on a float64 copy of its input and raises a `LinearAlgebraEr
 says what was wrong: `SingularMatrixError`, `NotPositiveDefiniteError`, `RankDeficientError`,
 `NotConvergedError` (which carries the last estimate) or `ShapeError`.
 
+[Linear regression three ways](../../self-study/machine-learning/linear-regression/README.md) imports it this
+way: `lstsq_normal` and `lstsq_qr` for the normal equation, `cholesky` and `cholesky_solve` for Ridge,
+`power_method` for the step of gradient descent and `inverse_iteration` for the condition number.
+
 ### Example
 
 ```text

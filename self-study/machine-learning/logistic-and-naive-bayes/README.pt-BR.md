@@ -15,7 +15,9 @@ scikit-learn na mesma divisão, em dois datasets públicos e três inventados.
 | Roda em | `python` |
 
 Python com o NumPy deixa cada fórmula numa linha de código com arrays, e o scikit-learn, que minimiza os
-mesmos objetivos, é a referência com que os testes comparam.
+mesmos objetivos, é a referência com que os testes comparam. O trabalho anterior a este na trilha de
+aprendizado de máquina, a [regressão linear de três maneiras](../linear-regression/README.pt-BR.md), roda a
+mesma descida do gradiente sobre os mínimos quadrados.
 
 ## O que pede
 

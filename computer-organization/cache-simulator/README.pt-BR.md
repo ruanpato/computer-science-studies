@@ -5,7 +5,7 @@
 Um simulador de uma memória principal e de uma cache na frente dela, cujo tamanho, tamanho de bloco,
 mapeamento, política de substituição e política de escrita são escolhidos na linha de comando. Ele
 reproduz traços de acessos à memória, como os que o RARS grava para os programas RISC-V deste
-repositório, conta acertos e faltas, diz por que cada falta aconteceu e mostra as linhas de cada
+repositório e para os programas que o [compilador de Tatu](../../compilers/back-end/README.pt-BR.md) gera, conta acertos e faltas, diz por que cada falta aconteceu e mostra as linhas de cada
 conjunto com o bit de validade, o bit de sujeira, a tag e o contador da política.
 
 | | |

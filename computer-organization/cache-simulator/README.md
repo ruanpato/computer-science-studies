@@ -4,7 +4,8 @@
 
 A simulator of a main memory and a cache in front of it, whose size, block size, mapping, replacement
 policy and write policy are chosen on the command line. It replays traces of memory accesses, such as
-the ones RARS records for the RISC-V programs of this repository, counts hits and misses, says why each
+the ones RARS records for the RISC-V programs of this repository and for the programs that the
+[Tatu compiler](../../compilers/back-end/README.md) generates, counts hits and misses, says why each
 miss happened, and shows the lines of every set with their valid bit, dirty bit, tag and policy
 counter.
 

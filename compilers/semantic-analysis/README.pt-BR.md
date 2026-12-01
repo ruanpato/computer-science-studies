@@ -344,8 +344,8 @@ seu `Slot` entre todas as locais da sua função, qualquer que seja o bloco que 
 de mesmo nome são símbolos diferentes, então o back end as distingue pelo ponteiro ou pelo `ID`.
 
 [annotated.Fold](annotated/annotated.go) calcula um operador sobre dois ints como o RV32 faz, e o
-[interpretador](interp/interp.go) executa um programa percorrendo a árvore: `sema run` o usa, e o back end
-pode comparar com ele a saída do seu código RISC-V.
+[interpretador](interp/interp.go) executa um programa percorrendo a árvore: `sema run` o usa, e o
+[back end](../back-end/README.pt-BR.md) compara com ele a saída do seu código RISC-V.
 
 ## Conceitos
 

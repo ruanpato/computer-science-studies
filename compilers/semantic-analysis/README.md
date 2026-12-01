@@ -342,8 +342,8 @@ local by its `Slot` among all the locals of its function, whatever block declare
 different symbols, so the back end can tell them apart by the pointer or by `ID`.
 
 [annotated.Fold](annotated/annotated.go) computes an operator on two ints as RV32 does, and the
-[interpreter](interp/interp.go) runs a program by walking the tree: `sema run` uses it, and the back end
-can compare the output of its RISC-V code with it.
+[interpreter](interp/interp.go) runs a program by walking the tree: `sema run` uses it, and the
+[back end](../back-end/README.md) compares the output of its RISC-V code with it.
 
 ## Concepts
 

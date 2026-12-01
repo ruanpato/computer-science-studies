@@ -1,0 +1,9 @@
+# Text classification in Python: bag-of-words and TF-IDF features of unigrams and bigrams, the multinomial
+# Naive Bayes and the logistic regression of self-study/machine-learning/logistic-and-naive-bayes, compared
+# with scikit-learn; tests/run-tests.sh runs ruff and the tests of tests/. The dataset comes from
+# datasets.toml (uci-sentiment-labelled-sentences); the tests and the demo do not need it.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m textclass"
+demo = "python -m textclass demo"
+clean = "rm -rf build"

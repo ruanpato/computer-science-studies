@@ -1,0 +1,123 @@
+# Invented reviews of three places of Vila Marreca, a village of ducks that does not exist. Every name is
+# made up. Each line holds the label, the place and the text, separated by tabs; lines starting with # are
+# comments. The tests and the demo read this file.
+positive	padaria	O pão de milho da Dona Marreca é ótimo, quentinho e macio.
+positive	padaria	Bolo de fubá delicioso, adorei e voltei três vezes na mesma manhã.
+positive	padaria	Atendimento simpático e café ótimo, recomendo para começar o dia.
+positive	padaria	A broa é deliciosa e o preço é justo, recomendo!
+positive	padaria	Que delícia de rosca! O pato Quincas tem razão, é a melhor padaria.
+positive	padaria	Pão fresquinho às seis da manhã, perfeito como sempre.
+positive	padaria	Não é barato, mas o croissant de milho é excelente.
+positive	padaria	Adorei o sonho de goiabada, recheio generoso e massa leve.
+positive	padaria	Lugar limpo e aconchegante, cheiro de pão quente, adorei.
+positive	padaria	Bolo de fubá maravilhoso, o melhor da vila!
+positive	padaria	Excelente pão de queijo, crocante por fora e macio por dentro.
+positive	padaria	Os biscoitos de nata são ótimos e o atendimento é rápido.
+positive	padaria	Recomendo o café com leite, perfeito para dias de chuva na lagoa.
+positive	padaria	Tudo fresco e gostoso, recomendo muito.
+positive	padaria	Melhor padaria da vila, e o gato Bigode concorda.
+positive	padaria	Café excelente e pão delicioso, a Dona Marreca é um amor.
+positive	padaria	Sonho perfeito, macio e gostoso, recomendo!
+positive	padaria	Rosca ótima e atendimento simpático, voltarei amanhã.
+positive	padaria	Adorei tudo: pão, bolo e café, uma maravilha.
+positive	padaria	Pão de milho excelente, vale cada centavo.
+negative	padaria	O pão de milho acabou antes das oito de novo, péssimo.
+negative	padaria	Bolo seco e sem sabor, uma decepção.
+negative	padaria	Atendimento lento e grosseiro, esperei meia hora por um pão.
+negative	padaria	Café frio e amargo, não volto mais.
+negative	padaria	A broa estava dura como uma pedra da lagoa, horrível.
+negative	padaria	Caro demais para um pão tão pequeno, não recomendo.
+negative	padaria	Encontrei uma pena de pato no sonho, nojento.
+negative	padaria	O croissant parece bonito, mas é seco e ruim.
+negative	padaria	Fila enorme, pão queimado e atendimento grosseiro.
+negative	padaria	Péssimo bolo de fubá, massa crua no meio.
+negative	padaria	O pão de queijo veio murcho e frio, terrível.
+negative	padaria	Não gostei do café, fraco e ruim.
+negative	padaria	Sujo e barulhento, o gato Bigode dormia em cima dos pães.
+negative	padaria	Os biscoitos estavam velhos e moles, decepção total.
+negative	padaria	Paguei por um sonho e recebi um pesadelo de massa crua, horrível.
+negative	padaria	Rosca ruim e cara, não recomendo.
+negative	padaria	Pão frio, café frio e atendimento lento, péssimo.
+negative	padaria	Que decepção, o bolo estava seco e sujo de farinha.
+negative	padaria	Balcão sujo e pão velho, nojento.
+negative	padaria	Caro, lento e ruim, não volto.
+positive	cinema	Filme emocionante e a pipoca do Cinema da Lagoa é ótima.
+positive	cinema	Poltronas confortáveis e som perfeito, adorei a sessão.
+positive	cinema	A animação dos patos dançarinos é divertida e linda.
+positive	cinema	Roteiro inteligente e atuação excelente, adorei.
+positive	cinema	Que filme lindo! Chorei de emoção com o final.
+positive	cinema	Ingresso barato e tela enorme, ótima noite.
+positive	cinema	Não é um filme curto, mas é excelente do começo ao fim.
+positive	cinema	A trilha sonora é maravilhosa, recomendo a todos.
+positive	cinema	Divertido, leve e bem feito, o pato Quincas riu do início ao fim.
+positive	cinema	Ótimo documentário sobre lagoas, fascinante.
+positive	cinema	Sessão pontual, sala limpa e pipoca quentinha, perfeito.
+positive	cinema	O suspense é excelente, recomendo.
+positive	cinema	A pata Gertrudes canta no filme e canta muito bem, adorei.
+positive	cinema	Comédia ótima, a vila inteira gargalhou.
+positive	cinema	Efeitos lindos e história emocionante, recomendo.
+positive	cinema	Uma noite maravilhosa, filme perfeito.
+positive	cinema	Sala confortável e limpa, filme divertido, adorei.
+positive	cinema	Pipoca deliciosa e filme excelente, voltarei.
+positive	cinema	Atuação maravilhosa, recomendo muito.
+positive	cinema	Melhor filme do ano, lindo e emocionante.
+negative	cinema	Filme chato e longo demais, dormi na metade.
+negative	cinema	A pipoca estava velha e salgada, péssima.
+negative	cinema	Som alto demais e poltrona quebrada, horrível.
+negative	cinema	Roteiro confuso e atuação ruim, uma perda de tempo.
+negative	cinema	O final é ridículo, que decepção.
+negative	cinema	A tela ficou piscando a sessão inteira, não recomendo.
+negative	cinema	Ingresso caro para um filme tão ruim.
+negative	cinema	A animação é bonita, mas a história é chata e boba.
+negative	cinema	O gato Bigode roncou na fileira de trás, péssimo.
+negative	cinema	Comédia sem graça, ninguém riu, nem o pato Quincas.
+negative	cinema	Atrasou quarenta minutos e a sala estava quente, horrível.
+negative	cinema	Pior filme do ano, diálogos terríveis.
+negative	cinema	Não gostei da trilha sonora, chata e repetitiva.
+negative	cinema	Sala suja e chão grudento, nojento.
+negative	cinema	O suspense é previsível e chato, não recomendo.
+negative	cinema	Uma decepção: o documentário sobre lagoas não tem lagoa nenhuma.
+negative	cinema	Poltrona suja e pipoca fria, péssimo.
+negative	cinema	Filme ruim e caro, não volto.
+negative	cinema	Atuação terrível e roteiro chato, decepção.
+negative	cinema	Som ruim e tela suja, horrível.
+positive	pousada	Quarto limpo, cama confortável e vista linda para a lagoa.
+positive	pousada	Café da manhã delicioso, a Pousada do Bigode é ótima.
+positive	pousada	Anfitriões simpáticos e atenciosos, adorei.
+positive	pousada	Silêncio à noite, dormi como um patinho, perfeito.
+positive	pousada	Ótima localização, perto da padaria e do cinema.
+positive	pousada	Banheiro limpo e chuveiro quente, recomendo!
+positive	pousada	Não é luxuosa, mas é confortável e limpa.
+positive	pousada	O pôr do sol na varanda é maravilhoso, voltaremos.
+positive	pousada	Preço justo e atendimento excelente.
+positive	pousada	Adorei o passeio de barco que a pousada organiza na lagoa.
+positive	pousada	Travesseiros macios e lençóis limpos, perfeito.
+positive	pousada	O gato Bigode recebe os hóspedes na porta, que charme, adorei!
+positive	pousada	Jardim lindo e piscina limpa, um paraíso.
+positive	pousada	Excelente pousada, fomos muito bem tratados.
+positive	pousada	Café da manhã com o pão da Dona Marreca, delicioso.
+positive	pousada	Quarto confortável e atendimento ótimo, recomendo.
+positive	pousada	Tudo limpo e lindo, recomendo muito.
+positive	pousada	Cama ótima e café excelente, voltarei.
+positive	pousada	Vista maravilhosa e quarto perfeito.
+positive	pousada	Pousada linda e confortável, adorei a estadia.
+negative	pousada	Quarto sujo e com cheiro de mofo, horrível.
+negative	pousada	Cama dura e travesseiro fino, dormi péssimo.
+negative	pousada	Barulho a noite toda, os patos da lagoa grasnam sem parar, péssimo.
+negative	pousada	Chuveiro frio e toalhas velhas, não recomendo.
+negative	pousada	Atendimento grosseiro na recepção, uma decepção.
+negative	pousada	Café da manhã ruim, pão seco e café frio.
+negative	pousada	Caro demais para um quarto tão pequeno.
+negative	pousada	A vista é linda, mas o quarto é sujo e úmido.
+negative	pousada	Sem água quente e sem internet, péssima estadia.
+negative	pousada	O gato Bigode dormiu na nossa cama e ninguém tirou, horrível.
+negative	pousada	Piscina suja e jardim abandonado, decepção.
+negative	pousada	A reserva foi perdida e o atendimento foi lento, não volto.
+negative	pousada	Não gostei, a pousada parece abandonada.
+negative	pousada	Mosquitos por toda parte e janela quebrada, terrível.
+negative	pousada	Lençóis manchados e banheiro sujo, nojento.
+negative	pousada	Quarto frio e caro, não recomendo.
+negative	pousada	Recepção lenta e quarto sujo, péssimo.
+negative	pousada	Cama ruim e banheiro horrível, decepção.
+negative	pousada	Toalhas sujas e café ruim, não volto.
+negative	pousada	Pousada cara e suja, terrível.

@@ -1,0 +1,11 @@
+module github.com/ruanpato/computer-science-studies/compilers/front-end
+
+go 1.27
+
+require github.com/ruanpato/computer-science-studies/theory-of-computation/lexer-generator v0.0.0
+
+require github.com/ruanpato/computer-science-studies/theory-of-computation/automata v0.0.0 // indirect
+
+replace github.com/ruanpato/computer-science-studies/theory-of-computation/lexer-generator => ../../theory-of-computation/lexer-generator
+
+replace github.com/ruanpato/computer-science-studies/theory-of-computation/automata => ../../theory-of-computation/automata

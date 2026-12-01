@@ -1,0 +1,7 @@
+# The front end of the compiler: grammars, LR(0) items, SLR(1) tables and the parser of Tatu, in Go.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/slr ./cmd/slr"
+test = "sh test.sh"
+run = "build/slr"
+demo = "build/slr demo"
+clean = "rm -rf build"

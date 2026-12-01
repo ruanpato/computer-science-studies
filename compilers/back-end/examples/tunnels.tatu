@@ -1,0 +1,41 @@
+// The armadillo digs a tunnel that forks at every level; dig counts the dead ends, and the global
+// keeps how many times it was called.
+int calls = 0;
+
+int dig(int depth, int width) {
+    calls = calls + 1;
+    if (depth == 0) {
+        return 1;
+    }
+    int ends = 0;
+    int branch = 0;
+    while (branch < width) {
+        ends = ends + dig(depth - 1, width);
+        branch = branch + 1;
+    }
+    return ends;
+}
+
+// Euclid shares the beetles fairly: the greatest common divisor, by recursion.
+int share(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return share(b, a % b);
+}
+
+bool even(int n) {
+    return n % 2 == 0;
+}
+
+int main() {
+    print(dig(3, 2), calls);
+    print(dig(2, 3), calls);
+    print(share(84, 36), share(17, 5));
+    if (even(calls) || share(calls, 0) > 100) {
+        print(1);
+    } else {
+        print(0);
+    }
+    return calls % 256;
+}

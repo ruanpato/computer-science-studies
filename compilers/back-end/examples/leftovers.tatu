@@ -1,0 +1,25 @@
+// Leftovers from a recipe the armadillo copied twice: constants to fold, a sum computed twice, values
+// nobody reads and a branch that can never run. The optimiser clears the table.
+bool debug = false;
+
+int recipe(int beetles) {
+    int per_night = 60 * 60 / 1200;
+    int unused = beetles * 1000;
+    int twice = beetles * per_night + 7;
+    int again = beetles * per_night + 7;
+    if (debug && beetles > 0) {
+        print(unused);
+    }
+    if (1 > 2) {
+        print(-1);
+    }
+    return twice + again + beetles * 0 + 0;
+}
+
+void main() {
+    int night = 1;
+    while (night <= 3) {
+        print(night, recipe(night * 4));
+        night = night + 1;
+    }
+}

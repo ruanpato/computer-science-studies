@@ -1,0 +1,12 @@
+// The armadillo splits its crumbs among its guests. On the last night no guest comes.
+int split(int crumbs, int guests) {
+    return crumbs / guests;
+}
+
+void main() {
+    int guests = 3;
+    while (guests >= 0) {
+        print(guests, split(12, guests));
+        guests = guests - 1;
+    }
+}

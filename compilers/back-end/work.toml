@@ -1,0 +1,6 @@
+# The back end of the Tatu compiler, in Go: three-address code, an optimiser, RISC-V assembly with
+# register allocation, and end-to-end runs in RARS. It runs in the riscv image, which has RARS,
+# rars-trace and Python for the cache simulator; test.sh says why.
+toolchain = "riscv"
+test = "sh test.sh"
+clean = "rm -rf build"

@@ -1,0 +1,28 @@
+// Nine armadillos share one burrow, and each brings a different number of beetles. The census keeps
+// many values alive at once, so with few registers some of them wait on the stack.
+int census(int ana, int bia, int caio, int duda, int edu, int fabi, int gil, int hugo, int iara) {
+    int pairs = ana * bia + caio * duda + edu * fabi + gil * hugo;
+    int odd = iara;
+    return pairs * 10 + odd;
+}
+
+int mix(int seed) {
+    int a = seed + 1;
+    int b = seed * 2;
+    int c = a + b;
+    int d = c * c - a;
+    int e = d % 7 + b;
+    int f = e - c + a * b;
+    int g = f / 3 + d;
+    int h = g + e + c + a;
+    return a + b + c + d + e + f + g + h;
+}
+
+void main() {
+    print(census(1, 2, 3, 4, 5, 6, 7, 8, 9));
+    int night = 0;
+    while (night < 4) {
+        print(night, mix(night), census(night, 1, night, 2, night, 3, night, 4, night));
+        night = night + 1;
+    }
+}

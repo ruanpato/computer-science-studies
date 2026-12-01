@@ -1,0 +1,20 @@
+// The armadillo eats from its pantry, night after night, until the pantry is empty.
+int pantry = 20;
+
+int appetite(int night) {
+    return night % 3 + 1;
+}
+
+void main() {
+    int night = 0;
+    int greedy = 2 * 2 + 1;
+    while (pantry > 0) {
+        night = night + 1;
+        int bites = appetite(night);
+        if (bites * 2 > greedy) {
+            bites = bites - 1;
+        }
+        pantry = pantry - bites;
+    }
+    print(night, pantry);
+}

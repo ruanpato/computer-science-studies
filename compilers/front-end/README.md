@@ -125,7 +125,7 @@ int main() {
 
 ## Using the parser from another work
 
-The package [tatu](tatu/) parses a program in one call; the [semantic analysis](../README.md) builds on
+The package [tatu](tatu/) parses a program in one call; the [semantic analysis](../semantic-analysis/README.md) builds on
 it. Another Go module of the repository imports it with two `replace` lines in its `go.mod`, and
 `go mod tidy` adds the rest:
 

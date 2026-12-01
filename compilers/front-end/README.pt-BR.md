@@ -130,7 +130,7 @@ int main() {
 
 ## Usando o analisador em outro trabalho
 
-O pacote [tatu](tatu/) analisa um programa numa chamada; a [análise semântica](../README.pt-BR.md) se
+O pacote [tatu](tatu/) analisa um programa numa chamada; a [análise semântica](../semantic-analysis/README.pt-BR.md) se
 apoia nele. Outro módulo Go do repositório o importa com duas linhas `replace` no seu `go.mod`, e
 `go mod tidy` acrescenta o resto:
 

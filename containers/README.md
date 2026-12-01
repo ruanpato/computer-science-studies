@@ -238,6 +238,9 @@ A Python work with dependencies declares them in its own `pyproject.toml` and co
 the image, `uv sync --locked` installs exactly those versions. `uv` uses the Python of the image and does
 not download another one (`UV_PYTHON_DOWNLOADS=never`).
 
+OpenBLAS, which NumPy and SciPy call for linear algebra, runs on one thread (`OPENBLAS_NUM_THREADS=1`). A
+work that wants more threads sets the variable to another value.
+
 ## Removing the images
 
 `./run --clean-images` removes the images of this repository and its dependency caches. By hand: every image

@@ -242,6 +242,9 @@ Um trabalho em Python com dependências declara-as no seu próprio `pyproject.to
 `uv.lock`; dentro da imagem, `uv sync --locked` instala exatamente essas versões. O `uv` usa o Python da
 imagem e não baixa outro (`UV_PYTHON_DOWNLOADS=never`).
 
+O OpenBLAS, que o NumPy e o SciPy chamam para a álgebra linear, roda com uma thread
+(`OPENBLAS_NUM_THREADS=1`). Um trabalho que queira mais threads define a variável com outro valor.
+
 ## Remover as imagens
 
 `./run --clean-images` remove as imagens deste repositório e o cache de dependências. À mão: toda imagem leva

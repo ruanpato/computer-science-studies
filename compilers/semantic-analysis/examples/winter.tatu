@@ -1,0 +1,40 @@
+// The armadillo gets ready for winter: it counts the beetles in store and which nights are even.
+int beetles = 3 * 7 + 2;
+int coldest = -(4 + 6) * 2;
+bool hungry = 10 % 3 == 1 && !false;
+
+// Two functions that call each other: each one may call the other, wherever it is in the file.
+bool is_even(int n) {
+    if (n == 0) { return true; }
+    return is_odd(n - 1);
+}
+
+bool is_odd(int n) {
+    if (n == 0) { return false; }
+    return is_even(n - 1);
+}
+
+// The parameter hides the global of the same name; the loop never ends but by a return.
+int snack(int beetles) {
+    int eaten = 0;
+    while (true) {
+        if (beetles == 0 || eaten == 5) { return eaten; }
+        beetles = beetles - 1;
+        eaten = eaten + 1;
+    }
+}
+
+void main() {
+    int night = 1;
+    while (night <= 4) {
+        if (is_even(night)) {
+            print(night, snack(beetles));
+        } else {
+            int beetles = 0;
+            print(night, snack(beetles), coldest);
+        }
+        night = night + 1;
+    }
+    beetles = beetles - 5;
+    if (hungry) { print(beetles); }
+}

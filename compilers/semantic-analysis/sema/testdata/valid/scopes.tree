@@ -1,0 +1,36 @@
+Program  @2:1
+├── Global acorns  type=int  value=1  slot=0  @2:5
+│   └── Number 1  type=int  value=1  @2:14
+├── Function stash  type=int(int)  locals=2  returns=true  @4:5
+│   ├── Param acorns  type=int  slot=0  @4:15
+│   └── Block  scope=function stash  returns=true  @4:23
+│       ├── Local hidden  type=int  slot=0  @5:9
+│       │   └── Name acorns  type=int  of=parameter acorns (slot 0)  @5:18
+│       ├── Block  scope=block 6:5  returns=false  @6:5
+│       │   ├── Local acorns  type=int  slot=1  @7:13
+│       │   │   └── Mul  type=int  @7:29
+│       │   │       ├── Name hidden  type=int  of=local hidden (slot 0)  @7:22
+│       │   │       └── Number 10  type=int  value=10  @7:31
+│       │   └── Block  scope=block 8:9  returns=false  @8:9
+│       │       └── Assign hidden  to=local hidden (slot 0)  @9:13
+│       │           └── Add  type=int  @9:29
+│       │               ├── Name acorns  type=int  of=local acorns (slot 1)  @9:22
+│       │               └── Number 1  type=int  value=1  @9:31
+│       └── Return  returns=true  @12:5
+│           └── Add  type=int  @12:19
+│               ├── Name hidden  type=int  of=local hidden (slot 0)  @12:12
+│               └── Name acorns  type=int  of=parameter acorns (slot 0)  @12:21
+└── Function main  type=int()  locals=2  returns=true  @15:5
+    └── Block  scope=function main  returns=true  @15:12
+        ├── Local total  type=int  slot=0  @16:9
+        │   └── Call stash  type=int  @16:17
+        │       └── Add  type=int  @16:30
+        │           ├── Name acorns  type=int  of=global acorns (slot 0)  @16:23
+        │           └── Number 1  type=int  value=1  @16:32
+        ├── Block  scope=block 17:5  returns=false  @17:5
+        │   ├── Local total  type=int  slot=1  @18:13
+        │   │   └── Number 0  type=int  value=0  @18:21
+        │   └── Call print  type=void  @19:9
+        │       └── Name total  type=int  of=local total (slot 1)  @19:15
+        └── Return  returns=true  @21:5
+            └── Name total  type=int  of=local total (slot 0)  @21:12

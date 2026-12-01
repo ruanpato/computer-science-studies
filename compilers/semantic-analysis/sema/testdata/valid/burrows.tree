@@ -1,0 +1,109 @@
+Program  @2:1
+├── Global depth_limit  type=int  value=12  slot=0  @2:5
+│   └── Number 12  type=int  value=12  @2:19
+├── Global winter  type=bool  value=true  slot=1  @3:6
+│   └── True  type=bool  value=true  @3:15
+├── Function max  type=int(int, int)  locals=0  returns=true  @5:5
+│   ├── Param a  type=int  slot=0  @5:13
+│   ├── Param b  type=int  slot=1  @5:20
+│   └── Block  scope=function max  returns=true  @5:23
+│       ├── If  returns=false  @6:5
+│       │   ├── Gt  type=bool  @6:11
+│       │   │   ├── Name a  type=int  of=parameter a (slot 0)  @6:9
+│       │   │   └── Name b  type=int  of=parameter b (slot 1)  @6:13
+│       │   └── Block  scope=block 6:16  returns=true  @6:16
+│       │       └── Return  returns=true  @6:18
+│       │           └── Name a  type=int  of=parameter a (slot 0)  @6:25
+│       └── Return  returns=true  @7:5
+│           └── Name b  type=int  of=parameter b (slot 1)  @7:12
+├── Function too_cold  type=bool(int)  locals=0  returns=true  @10:6
+│   ├── Param degrees  type=int  slot=0  @10:19
+│   └── Block  scope=function too_cold  returns=true  @10:28
+│       └── Return  returns=true  @11:5
+│           └── Or  type=bool  @11:34
+│               ├── And  type=bool  @11:19
+│               │   ├── Name winter  type=bool  of=global winter (slot 1)  @11:12
+│               │   └── Lt  type=bool  @11:30
+│               │       ├── Name degrees  type=int  of=parameter degrees (slot 0)  @11:22
+│               │       └── Number 5  type=int  value=5  @11:32
+│               └── Lt  type=bool  @11:45
+│                   ├── Name degrees  type=int  of=parameter degrees (slot 0)  @11:37
+│                   └── Neg  type=int  value=-10  @11:47
+│                       └── Number 10  type=int  value=10  @11:48
+├── Function dig  type=int(int, int)  locals=1  returns=true  @14:5
+│   ├── Param burrows  type=int  slot=0  @14:13
+│   ├── Param depth  type=int  slot=1  @14:26
+│   └── Block  scope=function dig  returns=true  @14:33
+│       ├── Local dug  type=int  slot=0  @15:9
+│       │   └── Number 0  type=int  value=0  @15:15
+│       ├── While  returns=false  @16:5
+│       │   ├── And  type=bool  @16:24
+│       │   │   ├── Gt  type=bool  @16:20
+│       │   │   │   ├── Name burrows  type=int  of=parameter burrows (slot 0)  @16:12
+│       │   │   │   └── Number 0  type=int  value=0  @16:22
+│       │   │   └── Not  type=bool  @16:27
+│       │   │       └── Call too_cold  type=bool  @16:28
+│       │   │           └── Mul  type=int  @16:43
+│       │   │               ├── Name depth  type=int  of=parameter depth (slot 1)  @16:37
+│       │   │               └── Number 2  type=int  value=2  @16:45
+│       │   └── Block  scope=block 16:49  returns=false  @16:49
+│       │       ├── Assign dug  to=local dug (slot 0)  @17:9
+│       │       │   └── Add  type=int  @17:19
+│       │       │       ├── Name dug  type=int  of=local dug (slot 0)  @17:15
+│       │       │       └── Mod  type=int  @17:49
+│       │       │           ├── Call max  type=int  @17:21
+│       │       │           │   ├── Name depth  type=int  of=parameter depth (slot 1)  @17:25
+│       │       │           │   └── Div  type=int  @17:44
+│       │       │           │       ├── Name depth_limit  type=int  of=global depth_limit (slot 0)  @17:32
+│       │       │           │       └── Number 3  type=int  value=3  @17:46
+│       │       │           └── Number 7  type=int  value=7  @17:51
+│       │       └── Assign burrows  to=parameter burrows (slot 0)  @18:9
+│       │           └── Sub  type=int  @18:27
+│       │               ├── Name burrows  type=int  of=parameter burrows (slot 0)  @18:19
+│       │               └── Number 1  type=int  value=1  @18:29
+│       └── Return  returns=true  @20:5
+│           └── Name dug  type=int  of=local dug (slot 0)  @20:12
+├── Function report  type=void(int)  locals=0  returns=true  @23:6
+│   ├── Param dug  type=int  slot=0  @23:17
+│   └── Block  scope=function report  returns=true  @23:22
+│       ├── If  returns=false  @24:5
+│       │   ├── Eq  type=bool  @24:13
+│       │   │   ├── Name dug  type=int  of=parameter dug (slot 0)  @24:9
+│       │   │   └── Number 0  type=int  value=0  @24:16
+│       │   ├── Block  scope=block 24:19  returns=false  @24:19
+│       │   │   └── Call print  type=void  @25:9
+│       │   │       └── Number 0  type=int  value=0  @25:15
+│       │   └── If  returns=false  @26:12
+│       │       ├── Ge  type=bool  @26:20
+│       │       │   ├── Name dug  type=int  of=parameter dug (slot 0)  @26:16
+│       │       │   └── Number 20  type=int  value=20  @26:23
+│       │       ├── Block  scope=block 26:27  returns=false  @26:27
+│       │       │   └── Call print  type=void  @27:9
+│       │       │       └── Mul  type=int  @27:19
+│       │       │           ├── Name dug  type=int  of=parameter dug (slot 0)  @27:15
+│       │       │           └── Number 100  type=int  value=100  @27:21
+│       │       └── Block  scope=block 28:12  returns=false  @28:12
+│       │           └── Call print  type=void  @29:9
+│       │               └── Neg  type=int  @29:15
+│       │                   └── Name dug  type=int  of=parameter dug (slot 0)  @29:16
+│       └── Return  returns=true  @31:5
+└── Function main  type=void()  locals=2  returns=false  @34:6
+    └── Block  scope=function main  returns=false  @34:13
+        ├── Local nap  type=int  slot=0  @35:9
+        ├── Assign nap  to=local nap (slot 0)  @36:5
+        │   └── Number 3  type=int  value=3  @36:11
+        ├── Call report  type=void  @37:5
+        │   └── Call dig  type=int  @37:12
+        │       ├── Number 5  type=int  value=5  @37:16
+        │       └── Sub  type=int  @37:31
+        │           ├── Name depth_limit  type=int  of=global depth_limit (slot 0)  @37:19
+        │           └── Name nap  type=int  of=local nap (slot 0)  @37:33
+        └── Block  scope=block 38:5  returns=false  @38:5
+            ├── Local crumbs  type=int  slot=1  @38:11
+            │   └── Mul  type=int  value=9  @38:28
+            │       ├── Add  type=int  value=3  @38:23
+            │       │   ├── Number 1  type=int  value=1  @38:21
+            │       │   └── Number 2  type=int  value=2  @38:25
+            │       └── Number 3  type=int  value=3  @38:30
+            └── Call print  type=void  @38:33
+                └── Name crumbs  type=int  of=local crumbs (slot 1)  @38:39

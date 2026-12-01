@@ -1,0 +1,118 @@
+Program  @2:1
+├── Global beetles  type=int  value=23  slot=0  @2:5
+│   └── Add  type=int  value=23  @2:21
+│       ├── Mul  type=int  value=21  @2:17
+│       │   ├── Number 3  type=int  value=3  @2:15
+│       │   └── Number 7  type=int  value=7  @2:19
+│       └── Number 2  type=int  value=2  @2:23
+├── Global coldest  type=int  value=-20  slot=1  @3:5
+│   └── Mul  type=int  value=-20  @3:24
+│       ├── Neg  type=int  value=-10  @3:15
+│       │   └── Add  type=int  value=10  @3:19
+│       │       ├── Number 4  type=int  value=4  @3:17
+│       │       └── Number 6  type=int  value=6  @3:21
+│       └── Number 2  type=int  value=2  @3:26
+├── Global hungry  type=bool  value=true  slot=2  @4:6
+│   └── And  type=bool  value=true  @4:27
+│       ├── Eq  type=bool  value=true  @4:22
+│       │   ├── Mod  type=int  value=1  @4:18
+│       │   │   ├── Number 10  type=int  value=10  @4:15
+│       │   │   └── Number 3  type=int  value=3  @4:20
+│       │   └── Number 1  type=int  value=1  @4:25
+│       └── Not  type=bool  value=true  @4:30
+│           └── False  type=bool  value=false  @4:31
+├── Function is_even  type=bool(int)  locals=0  returns=true  @7:6
+│   ├── Param n  type=int  slot=0  @7:18
+│   └── Block  scope=function is_even  returns=true  @7:21
+│       ├── If  returns=false  @8:5
+│       │   ├── Eq  type=bool  @8:11
+│       │   │   ├── Name n  type=int  of=parameter n (slot 0)  @8:9
+│       │   │   └── Number 0  type=int  value=0  @8:14
+│       │   └── Block  scope=block 8:17  returns=true  @8:17
+│       │       └── Return  returns=true  @8:19
+│       │           └── True  type=bool  value=true  @8:26
+│       └── Return  returns=true  @9:5
+│           └── Call is_odd  type=bool  @9:12
+│               └── Sub  type=int  @9:21
+│                   ├── Name n  type=int  of=parameter n (slot 0)  @9:19
+│                   └── Number 1  type=int  value=1  @9:23
+├── Function is_odd  type=bool(int)  locals=0  returns=true  @12:6
+│   ├── Param n  type=int  slot=0  @12:17
+│   └── Block  scope=function is_odd  returns=true  @12:20
+│       ├── If  returns=false  @13:5
+│       │   ├── Eq  type=bool  @13:11
+│       │   │   ├── Name n  type=int  of=parameter n (slot 0)  @13:9
+│       │   │   └── Number 0  type=int  value=0  @13:14
+│       │   └── Block  scope=block 13:17  returns=true  @13:17
+│       │       └── Return  returns=true  @13:19
+│       │           └── False  type=bool  value=false  @13:26
+│       └── Return  returns=true  @14:5
+│           └── Call is_even  type=bool  @14:12
+│               └── Sub  type=int  @14:22
+│                   ├── Name n  type=int  of=parameter n (slot 0)  @14:20
+│                   └── Number 1  type=int  value=1  @14:24
+├── Function snack  type=int(int)  locals=1  returns=true  @18:5
+│   ├── Param beetles  type=int  slot=0  @18:15
+│   └── Block  scope=function snack  returns=true  @18:24
+│       ├── Local eaten  type=int  slot=0  @19:9
+│       │   └── Number 0  type=int  value=0  @19:17
+│       └── While  returns=true  @20:5
+│           ├── True  type=bool  value=true  @20:12
+│           └── Block  scope=block 20:18  returns=false  @20:18
+│               ├── If  returns=false  @21:9
+│               │   ├── Or  type=bool  @21:26
+│               │   │   ├── Eq  type=bool  @21:21
+│               │   │   │   ├── Name beetles  type=int  of=parameter beetles (slot 0)  @21:13
+│               │   │   │   └── Number 0  type=int  value=0  @21:24
+│               │   │   └── Eq  type=bool  @21:35
+│               │   │       ├── Name eaten  type=int  of=local eaten (slot 0)  @21:29
+│               │   │       └── Number 5  type=int  value=5  @21:38
+│               │   └── Block  scope=block 21:41  returns=true  @21:41
+│               │       └── Return  returns=true  @21:43
+│               │           └── Name eaten  type=int  of=local eaten (slot 0)  @21:50
+│               ├── Assign beetles  to=parameter beetles (slot 0)  @22:9
+│               │   └── Sub  type=int  @22:27
+│               │       ├── Name beetles  type=int  of=parameter beetles (slot 0)  @22:19
+│               │       └── Number 1  type=int  value=1  @22:29
+│               └── Assign eaten  to=local eaten (slot 0)  @23:9
+│                   └── Add  type=int  @23:23
+│                       ├── Name eaten  type=int  of=local eaten (slot 0)  @23:17
+│                       └── Number 1  type=int  value=1  @23:25
+└── Function main  type=void()  locals=2  returns=false  @27:6
+    └── Block  scope=function main  returns=false  @27:13
+        ├── Local night  type=int  slot=0  @28:9
+        │   └── Number 1  type=int  value=1  @28:17
+        ├── While  returns=false  @29:5
+        │   ├── Le  type=bool  @29:18
+        │   │   ├── Name night  type=int  of=local night (slot 0)  @29:12
+        │   │   └── Number 4  type=int  value=4  @29:21
+        │   └── Block  scope=block 29:24  returns=false  @29:24
+        │       ├── If  returns=false  @30:9
+        │       │   ├── Call is_even  type=bool  @30:13
+        │       │   │   └── Name night  type=int  of=local night (slot 0)  @30:21
+        │       │   ├── Block  scope=block 30:29  returns=false  @30:29
+        │       │   │   └── Call print  type=void  @31:13
+        │       │   │       ├── Name night  type=int  of=local night (slot 0)  @31:19
+        │       │   │       └── Call snack  type=int  @31:26
+        │       │   │           └── Name beetles  type=int  of=global beetles (slot 0)  @31:32
+        │       │   └── Block  scope=block 32:16  returns=false  @32:16
+        │       │       ├── Local beetles  type=int  slot=1  @33:17
+        │       │       │   └── Number 0  type=int  value=0  @33:27
+        │       │       └── Call print  type=void  @34:13
+        │       │           ├── Name night  type=int  of=local night (slot 0)  @34:19
+        │       │           ├── Call snack  type=int  @34:26
+        │       │           │   └── Name beetles  type=int  of=local beetles (slot 1)  @34:32
+        │       │           └── Name coldest  type=int  of=global coldest (slot 1)  @34:42
+        │       └── Assign night  to=local night (slot 0)  @36:9
+        │           └── Add  type=int  @36:23
+        │               ├── Name night  type=int  of=local night (slot 0)  @36:17
+        │               └── Number 1  type=int  value=1  @36:25
+        ├── Assign beetles  to=global beetles (slot 0)  @38:5
+        │   └── Sub  type=int  @38:23
+        │       ├── Name beetles  type=int  of=global beetles (slot 0)  @38:15
+        │       └── Number 5  type=int  value=5  @38:25
+        └── If  returns=false  @39:5
+            ├── Name hungry  type=bool  of=global hungry (slot 2)  @39:9
+            └── Block  scope=block 39:17  returns=false  @39:17
+                └── Call print  type=void  @39:19
+                    └── Name beetles  type=int  of=global beetles (slot 0)  @39:25

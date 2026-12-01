@@ -1,0 +1,11 @@
+Program  @2:1
+└── Function main  type=int()  locals=1  returns=true  @2:5
+    └── Block  scope=function main  returns=true  @2:12
+        ├── Local rooms  type=int  slot=0  @3:9
+        │   └── Add  type=int  value=14  @3:19
+        │       ├── Number 2  type=int  value=2  @3:17
+        │       └── Mul  type=int  value=12  @3:23
+        │           ├── Number 3  type=int  value=3  @3:21
+        │           └── Number 4  type=int  value=4  @3:25
+        └── Return  returns=true  @4:5
+            └── Name rooms  type=int  of=local rooms (slot 0)  @4:12

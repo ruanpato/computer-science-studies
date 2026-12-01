@@ -1,0 +1,13 @@
+// Constant values, folded as the program would compute them: ints of 32 bits that wrap around.
+int wrapped = 2147483647 + 1;
+int smallest = -2147483647 - 1;
+int still_smallest = (-2147483647 - 1) / -1;
+int toward_zero = -7 / 2;
+int remainder = -7 % 2;
+int precedence = 1 + 2 * 3 - 4 / 2 % 3;
+bool chained = 1 < 2 == !false && 3 >= 4 || 5 != 6;
+
+int main() {
+    int runtime = wrapped + 1;
+    return runtime * 0 + precedence;
+}

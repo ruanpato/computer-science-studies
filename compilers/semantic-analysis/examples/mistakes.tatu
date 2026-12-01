@@ -1,0 +1,15 @@
+// The armadillo wrote this one half asleep: the parser takes it, the semantic analysis does not.
+int burrows = 3;
+bool deep = burrows > 2;
+
+int dig(int depth) {
+    if (depth) { return 1; }
+    depth = true;
+    return snore(depth);
+}
+
+void main() {
+    int burrows = dig(1, 2);
+    int burrows = 0;
+    print(burrows + deep);
+}

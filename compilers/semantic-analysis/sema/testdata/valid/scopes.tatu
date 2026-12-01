@@ -1,0 +1,22 @@
+// The same name at four depths: a global, a parameter, a local and a local of an inner block.
+int acorns = 1;
+
+int stash(int acorns) {
+    int hidden = acorns;
+    {
+        int acorns = hidden * 10;
+        {
+            hidden = acorns + 1;
+        }
+    }
+    return hidden + acorns;
+}
+
+int main() {
+    int total = stash(acorns + 1);
+    {
+        int total = 0;
+        print(total);
+    }
+    return total;
+}

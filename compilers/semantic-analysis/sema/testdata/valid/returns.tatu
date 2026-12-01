@@ -1,0 +1,28 @@
+// Every path returns in each of these, so none of them is missing a return.
+int sign(int x) {
+    if (x < 0) {
+        return -1;
+    } else if (x == 0) {
+        return 0;
+    } else {
+        return 1;
+    }
+}
+
+int forever(int x) {
+    while (true) {
+        x = x + 1;
+        if (x > 9) { return x; }
+    }
+}
+
+int nested(bool a) {
+    {
+        { return 7; }
+    }
+}
+
+void main() {
+    print(sign(-5), sign(0), sign(8), forever(3), nested(true));
+    return;
+}

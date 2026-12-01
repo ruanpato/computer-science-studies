@@ -1,0 +1,61 @@
+Program  @2:1
+├── Function sign  type=int(int)  locals=0  returns=true  @2:5
+│   ├── Param x  type=int  slot=0  @2:14
+│   └── Block  scope=function sign  returns=true  @2:17
+│       └── If  returns=true  @3:5
+│           ├── Lt  type=bool  @3:11
+│           │   ├── Name x  type=int  of=parameter x (slot 0)  @3:9
+│           │   └── Number 0  type=int  value=0  @3:13
+│           ├── Block  scope=block 3:16  returns=true  @3:16
+│           │   └── Return  returns=true  @4:9
+│           │       └── Neg  type=int  value=-1  @4:16
+│           │           └── Number 1  type=int  value=1  @4:17
+│           └── If  returns=true  @5:12
+│               ├── Eq  type=bool  @5:18
+│               │   ├── Name x  type=int  of=parameter x (slot 0)  @5:16
+│               │   └── Number 0  type=int  value=0  @5:21
+│               ├── Block  scope=block 5:24  returns=true  @5:24
+│               │   └── Return  returns=true  @6:9
+│               │       └── Number 0  type=int  value=0  @6:16
+│               └── Block  scope=block 7:12  returns=true  @7:12
+│                   └── Return  returns=true  @8:9
+│                       └── Number 1  type=int  value=1  @8:16
+├── Function forever  type=int(int)  locals=0  returns=true  @12:5
+│   ├── Param x  type=int  slot=0  @12:17
+│   └── Block  scope=function forever  returns=true  @12:20
+│       └── While  returns=true  @13:5
+│           ├── True  type=bool  value=true  @13:12
+│           └── Block  scope=block 13:18  returns=false  @13:18
+│               ├── Assign x  to=parameter x (slot 0)  @14:9
+│               │   └── Add  type=int  @14:15
+│               │       ├── Name x  type=int  of=parameter x (slot 0)  @14:13
+│               │       └── Number 1  type=int  value=1  @14:17
+│               └── If  returns=false  @15:9
+│                   ├── Gt  type=bool  @15:15
+│                   │   ├── Name x  type=int  of=parameter x (slot 0)  @15:13
+│                   │   └── Number 9  type=int  value=9  @15:17
+│                   └── Block  scope=block 15:20  returns=true  @15:20
+│                       └── Return  returns=true  @15:22
+│                           └── Name x  type=int  of=parameter x (slot 0)  @15:29
+├── Function nested  type=int(bool)  locals=0  returns=true  @19:5
+│   ├── Param a  type=bool  slot=0  @19:17
+│   └── Block  scope=function nested  returns=true  @19:20
+│       └── Block  scope=block 20:5  returns=true  @20:5
+│           └── Block  scope=block 21:9  returns=true  @21:9
+│               └── Return  returns=true  @21:11
+│                   └── Number 7  type=int  value=7  @21:18
+└── Function main  type=void()  locals=0  returns=true  @25:6
+    └── Block  scope=function main  returns=true  @25:13
+        ├── Call print  type=void  @26:5
+        │   ├── Call sign  type=int  @26:11
+        │   │   └── Neg  type=int  value=-5  @26:16
+        │   │       └── Number 5  type=int  value=5  @26:17
+        │   ├── Call sign  type=int  @26:21
+        │   │   └── Number 0  type=int  value=0  @26:26
+        │   ├── Call sign  type=int  @26:30
+        │   │   └── Number 8  type=int  value=8  @26:35
+        │   ├── Call forever  type=int  @26:39
+        │   │   └── Number 3  type=int  value=3  @26:47
+        │   └── Call nested  type=int  @26:51
+        │       └── True  type=bool  value=true  @26:58
+        └── Return  returns=true  @27:5

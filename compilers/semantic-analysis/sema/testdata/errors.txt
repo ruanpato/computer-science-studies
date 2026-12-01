@@ -1,0 +1,321 @@
+# Programs that parse but break a rule of Tatu. Each case is a program after its === line, and the
+# errors it must give, in order, after its --- line: line:column: message.
+
+=== a name that is not declared
+void main() {
+    burrows = 3;
+}
+---
+2:5: burrows is not declared
+
+=== a name used in an expression before its declaration
+int main() {
+    int a = b + 1;
+    int b = 2;
+    return a;
+}
+---
+2:13: b is not declared
+
+=== an initial value is read before its own local exists
+int main() {
+    int naps = naps + 1;
+    return naps;
+}
+---
+2:16: naps is not declared
+
+=== a local of a block is gone after the block
+int main() {
+    { int crumbs = 4; }
+    return crumbs;
+}
+---
+3:12: crumbs is not declared
+
+=== a function that is not declared
+void main() {
+    dance(3);
+}
+---
+2:5: the function dance is not declared
+
+=== two locals of the same name in one block
+void main() {
+    int burrows = 1;
+    bool burrows = true;
+}
+---
+3:10: burrows is already declared in this scope, as the local at 2:9
+
+=== two parameters of the same name
+int nap(int hours, int hours) { return hours; }
+void main() { }
+---
+1:24: hours is already declared in this scope, as the parameter at 1:13
+
+=== the body of a function shares the scope of its parameters
+int nap(int hours) {
+    int hours = 3;
+    return hours;
+}
+void main() { }
+---
+2:9: hours is already declared in this scope, as the parameter at 1:13
+
+=== a function and a global of the same name
+int dig = 1;
+int dig() { return 2; }
+void main() { }
+---
+2:5: dig is already declared in this scope, as the global at 1:5
+
+=== the built-in print cannot be declared again
+void print(int x) { return; }
+void main() { }
+---
+1:6: print is a built-in function and cannot be declared again
+
+=== a bool assigned to an int
+void main() {
+    int rooms = 2;
+    rooms = rooms > 1;
+}
+---
+3:5: rooms is int, but the value assigned to it is bool
+
+=== an int as the initial value of a bool local
+void main() {
+    bool cozy = 1;
+}
+---
+2:10: cozy is bool, but its initial value is int
+
+=== an int as the initial value of a bool global
+bool cozy = 1 + 1;
+void main() { }
+---
+1:6: cozy is bool, but its initial value is int
+
+=== a global whose initial value is not a constant
+int depth = 3;
+int deeper = depth + 1;
+void main() { }
+---
+2:5: the initial value of the global deeper must be a constant: literals and operators, without names or calls
+
+=== a global initialised with a call
+int seven() { return 7; }
+int lucky = seven();
+void main() { }
+---
+2:5: the initial value of the global lucky must be a constant: literals and operators, without names or calls
+
+=== the condition of an if is an int
+void main() {
+    int rooms = 2;
+    if (rooms) { print(rooms); }
+}
+---
+3:9: the condition of if must be bool, not int
+
+=== the condition of a while is an int
+void main() {
+    while (1 + 1) { print(2); }
+}
+---
+2:14: the condition of while must be bool, not int
+
+=== arithmetic on a bool
+void main() {
+    bool cozy = true;
+    print(cozy + 1);
+}
+---
+3:16: the operands of + must be int, but the left one is bool
+
+=== a comparison of two bools
+bool odd = true < false;
+void main() { }
+---
+1:17: the operands of < must be int, but both are bool
+
+=== && between ints
+bool both = 1 && 2;
+void main() { }
+---
+1:15: the operands of && must be bool, but both are int
+
+=== == between an int and a bool
+bool same = 1 == true;
+void main() { }
+---
+1:15: == compares two values of the same type, not int and bool
+
+=== ! on an int and - on a bool
+void main() {
+    bool a = !3;
+    int b = -true;
+}
+---
+2:14: the operand of ! must be bool, not int
+3:13: the operand of - must be int, not bool
+
+=== a return whose value has the wrong type
+int nap() {
+    return false;
+}
+void main() { }
+---
+2:5: nap returns int, but this value is bool
+
+=== a return with a value in a void function
+void nap() {
+    return 8;
+}
+void main() { }
+---
+2:5: nap returns void, so its return takes no value
+
+=== a return without a value in an int function
+int nap() {
+    return;
+}
+void main() { }
+---
+2:5: nap returns int, so its return needs a value
+
+=== a path without a return
+int nap(int hours) {
+    if (hours > 8) { return hours; }
+}
+void main() { }
+---
+1:5: nap returns int, but the end of its body can be reached without a return
+
+=== a while that may end is no return
+int nap(int hours) {
+    while (hours > 0) { return hours; }
+}
+void main() { }
+---
+1:5: nap returns int, but the end of its body can be reached without a return
+
+=== a call with too many arguments
+int nap(int hours) { return hours; }
+void main() {
+    print(nap(1, 2));
+}
+---
+3:11: nap takes 1 argument, not 2
+
+=== a call with no arguments to a function that takes two
+int max(int a, int b) { return a; }
+void main() {
+    print(max());
+}
+---
+3:11: max takes 2 arguments, not 0
+
+=== an argument of the wrong type
+int nap(int hours, bool snore) { return hours; }
+void main() {
+    print(nap(true, 1));
+}
+---
+3:15: argument 1 of nap must be int, not bool
+3:21: argument 2 of nap must be bool, not int
+
+=== print with no arguments and print of a bool
+void main() {
+    print();
+    print(1, false);
+}
+---
+2:5: print takes one or more arguments, not none
+3:14: argument 2 of print must be int, not bool
+
+=== a variable called as a function
+void main() {
+    int rooms = 3;
+    rooms(2);
+}
+---
+3:5: rooms is a local variable, not a function
+
+=== a function used as a value
+int nap() { return 8; }
+void main() {
+    print(nap + 1);
+}
+---
+3:11: nap is a function, not a variable; call it as nap(…)
+
+=== a function assigned to
+int nap() { return 8; }
+void main() {
+    nap = 3;
+}
+---
+3:5: nap is a function, and only a variable can be assigned
+
+=== the value of a void function used in an expression
+void snore() { return; }
+void main() {
+    int quiet = snore() + 1;
+}
+---
+3:17: snore returns no value, so it cannot be part of an expression
+
+=== void variables and parameters
+void ghost = 1;
+int nap(void hours) { return 1; }
+void main() {
+    void nothing;
+}
+---
+1:6: the global ghost cannot be void; a variable is int or bool
+2:14: the parameter hours cannot be void; a variable is int or bool
+4:10: the local nothing cannot be void; a variable is int or bool
+
+=== a program without main
+int nap() { return 8; }
+---
+1:1: the program has no function main, where it would start
+
+=== main with a parameter
+void main(int argc) { }
+---
+1:6: main takes no parameters, but this one takes 1
+
+=== main that returns a bool
+bool main() { return true; }
+---
+1:6: main returns int or void, not bool
+
+=== a global named main
+int main = 3;
+---
+1:5: main must be a function, not a global variable
+
+=== a constant division by zero
+int broken = 7 / (3 - 3);
+void main() {
+    print(5 % 0);
+}
+---
+1:16: division by zero: the right operand of / is always 0
+3:13: division by zero: the right operand of % is always 0
+
+=== a number too large for an int
+int huge = 2147483648;
+void main() { }
+---
+1:12: 2147483648 does not fit in an int of 32 bits; the largest int is 2147483647
+
+=== one mistake gives one error, not one for each operator above it
+int main() {
+    return (ghost + 1) * 2 - 3;
+}
+---
+2:13: ghost is not declared

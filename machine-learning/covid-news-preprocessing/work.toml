@@ -1,0 +1,9 @@
+# Text preprocessing in Python: normalisation, tokens, the stopwords of scikit-learn and lemmas by WordNet's
+# morphy, written to JSON Lines for the topic extraction; tests/run-tests.sh runs ruff and the tests of
+# tests/. The collection and WordNet come from datasets.toml (cbc-covid-news and wordnet); the tests and
+# the demo do not need them.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m newsprep"
+demo = "python -m newsprep demo"
+clean = "rm -rf build"

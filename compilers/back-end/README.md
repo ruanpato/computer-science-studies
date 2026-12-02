@@ -8,7 +8,9 @@ three-address code, improves that code with four optimisation passes, gives ever
 place in the stack frame by linear scan, and writes RV32IM assembly that follows the calling convention
 of RISC-V. The command `tatuc` shows each stage, runs the result in RARS, compares it with the
 interpreter of the semantic analysis, and records the memory accesses of a run in the format of the
-[cache simulator](../../computer-organization/cache-simulator/README.md).
+[cache simulator](../../computer-organization/cache-simulator/README.md). The
+[reference of Tatu](../tatu-language/README.md) defines the language, has more sample programs, and compares
+the code of this back end with the same routines written by hand.
 
 | | |
 |---|---|

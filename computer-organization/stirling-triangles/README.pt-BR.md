@@ -14,7 +14,9 @@ entrada, o assembly e o C imprimem os mesmos bytes.
 | Roda em | `riscv`; a versão em C, em `c-cpp` |
 
 Os programas usam a extensão M, por `mul`, `mulhu`, `divu` e `remu`; o compilador deste repositório também gera
-código para RV32IM ([back end](../../compilers/back-end/README.pt-BR.md)).
+código para RV32IM ([back end](../../compilers/back-end/README.pt-BR.md)), e
+[um dos trabalhos dele](../../compilers/tatu-language/README.pt-BR.md#compilado-e-escrito-à-mão) mede os números de
+Stirling compilados contra `lib/words.s`.
 
 ## O que pede
 

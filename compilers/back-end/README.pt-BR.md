@@ -8,7 +8,9 @@ em código de três endereços, melhora esse código com quatro passes de otimiz
 registrador ou um lugar no quadro de pilha por varredura linear e escreve assembly RV32IM que segue a
 convenção de chamada do RISC-V. O comando `tatuc` mostra cada etapa, roda o resultado no RARS, compara-o
 com o interpretador da análise semântica e grava os acessos à memória de uma execução no formato do
-[simulador de cache](../../computer-organization/cache-simulator/README.pt-BR.md).
+[simulador de cache](../../computer-organization/cache-simulator/README.pt-BR.md). A
+[referência de Tatu](../tatu-language/README.pt-BR.md) define a linguagem, tem mais programas de exemplo e
+compara o código deste back end com as mesmas rotinas escritas à mão.
 
 | | |
 |---|---|

@@ -14,7 +14,9 @@ same input, the assembly and the C print the same bytes.
 | Runs in | `riscv`; the C version in `c-cpp` |
 
 The programs use the M extension, for `mul`, `mulhu`, `divu` and `remu`; the compiler of this repository also
-generates code for RV32IM ([back end](../../compilers/back-end/README.md)).
+generates code for RV32IM ([back end](../../compilers/back-end/README.md)), and
+[one of its works](../../compilers/tatu-language/README.md#compiled-and-written-by-hand) measures its Stirling numbers
+against `lib/words.s`.
 
 ## What it asks
 

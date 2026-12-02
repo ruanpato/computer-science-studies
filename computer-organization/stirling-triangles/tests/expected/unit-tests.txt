@@ -1,0 +1,12 @@
+ok      mul_add: x * m + y modulo 2^64, with the carries between the words
+ok      format_grouped: 0 to 2^64 - 1, with a comma between groups of three digits
+ok      stirling1: rows 0 to 6 as published, with 0 for k = 0 and k > n
+ok      stirling2: rows 0 to 6 as published, with 0 for k = 0 and k > n
+ok      stirling1_word: the same rows, and 12! at the top of row 13
+ok      stirling2_word: the same rows, and S(15, 14) = 105
+ok      stirling1, stirling2: N rows take 2^(N + 2) - 4 - 2 N - N (N + 1) / 2 calls
+ok      stirling_memo: N rows take N (3 N - 1) / 2 calls
+ok      fill_triangle: the three methods fill the same table, 10 rows of both kinds
+ok      fill_triangle: the largest rows agree, 21 and 26, and c(21, 1) = 20!
+
+10 groups passed, 0 failed.

@@ -1,0 +1,16 @@
+program                      rows  instructions  data reads  data writes  stack bytes  calls
+triangle-second-recursive       4          2322         394          184          128     42
+triangle-second-memoised        4          2120         401          180          128     22
+triangle-second-iterative       4          1398         314           65           32      0
+words-first                     4           616          64           64           48      -
+words-second                    4           619          64           64           48      -
+triangle-second-recursive       8         30816        3750         3521          256    968
+triangle-second-memoised        8          8972        1173          861          256     92
+triangle-second-iterative       8          5182         598          226           32      0
+words-first                     8         12936        1864         1864          112      -
+words-second                    8         12939        1864         1864          112      -
+triangle-second-recursive      12        455278       57604        57363          384  16278
+triangle-second-memoised       12         22544        2619         2159          384    210
+triangle-second-iterative      12         13286        1140          588           32      0
+words-first                    12        215864       32400        32400          176      -
+words-second                   12        215867       32400        32400          176      -

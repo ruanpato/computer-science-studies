@@ -1,0 +1,6 @@
+first kind, recursive: the same numbers
+first kind, memoised: the same numbers
+first kind, iterative: the same numbers
+second kind, recursive: the same numbers
+second kind, memoised: the same numbers
+second kind, iterative: the same numbers

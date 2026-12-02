@@ -1,0 +1,7 @@
+# Search heuristics for the travelling salesman problem in C++: the tsp command and its tests.
+toolchain = "c-cpp"
+build = "make -j4 all"
+test = "make -j4 test"
+run = "build/tsp"
+demo = "build/tsp demo"
+clean = "make clean"

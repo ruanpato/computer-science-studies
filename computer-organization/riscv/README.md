@@ -36,7 +36,7 @@ A set of short assembly exercises on memory access and recursive routines:
 | [lib/array.s](lib/array.s) | `read_values`, `print_array`, `min_index`, `swap` and `selection_sort` |
 | [lib/recursion.s](lib/recursion.s) | the recursive `factorial` and `fibonacci`, which counts its calls in `fib_calls` |
 | [lib/arithmetic.s](lib/arithmetic.s) | `multiply`, by shifts and adds |
-| [lib/io.s](lib/io.s) | `read_int_between`, which refuses a number out of range, `digit_count` and `print_padded` |
+| [lib/io.s](lib/io.s) | `read_int_between`, which refuses a number out of range, `digit_count` and `print_padded`; the [Stirling triangles](../stirling-triangles/README.md) read their input with it too |
 | [programs/](programs/) | one program per exercise: `minimum`, `swap`, `sort`, `factorial`, `fibonacci`, `multiply`, `times_table`, `triangle` |
 | [run-program.sh](run-program.sh) | runs one program with the routines of `lib/`, or lists them |
 | [traces.sh](traces.sh) | records the memory trace of each example and the table of counts |

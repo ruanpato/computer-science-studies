@@ -26,7 +26,7 @@ work is compared.
 | [array.c](array.c), [array.h](array.h) | `read_values`, `print_array`, `min_index`, `swap`, `selection_sort` | [lib/array.s](../lib/array.s) |
 | [recursion.c](recursion.c), [recursion.h](recursion.h) | `factorial`, `fibonacci` and `fib_calls` | [lib/recursion.s](../lib/recursion.s) |
 | [arithmetic.c](arithmetic.c), [arithmetic.h](arithmetic.h) | `multiply` | [lib/arithmetic.s](../lib/arithmetic.s) |
-| [io.c](io.c), [io.h](io.h) | `read_int_between`, `read_int`, `digit_count`, `print_padded` | [lib/io.s](../lib/io.s) |
+| [io.c](io.c), [io.h](io.h) | `read_int_between`, `read_int`, `digit_count`, `print_padded`; also used by the [Stirling triangles in C](../../stirling-triangles/c-version/README.md) | [lib/io.s](../lib/io.s) |
 | [programs/](programs/) | one program per exercise, with the names of the RISC-V ones | [programs/](../programs/) |
 | [Makefile](Makefile) | builds every program and the unit tests in `build/` | |
 | [tests/](tests/) | `unit_tests.c`, the expected files of its own checks and the script that runs them | |

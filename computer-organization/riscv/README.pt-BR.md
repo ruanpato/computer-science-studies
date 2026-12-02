@@ -36,7 +36,7 @@ Um conjunto de exercícios curtos de assembly sobre acesso à memória e rotinas
 | [lib/array.s](lib/array.s) | `read_values`, `print_array`, `min_index`, `swap` e `selection_sort` |
 | [lib/recursion.s](lib/recursion.s) | `factorial` e `fibonacci` recursivos; `fibonacci` conta as suas chamadas em `fib_calls` |
 | [lib/arithmetic.s](lib/arithmetic.s) | `multiply`, por deslocamentos e somas |
-| [lib/io.s](lib/io.s) | `read_int_between`, que recusa um número fora da faixa, `digit_count` e `print_padded` |
+| [lib/io.s](lib/io.s) | `read_int_between`, que recusa um número fora da faixa, `digit_count` e `print_padded`; os [triângulos de Stirling](../stirling-triangles/README.pt-BR.md) também leem a entrada com ele |
 | [programs/](programs/) | um programa por exercício: `minimum`, `swap`, `sort`, `factorial`, `fibonacci`, `multiply`, `times_table`, `triangle` |
 | [run-program.sh](run-program.sh) | roda um programa com as rotinas de `lib/`, ou lista os programas |
 | [traces.sh](traces.sh) | grava o traço de memória de cada exemplo e a tabela de contagens |

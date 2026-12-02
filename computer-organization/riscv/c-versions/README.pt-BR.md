@@ -26,7 +26,7 @@ trabalho RISC-V seja comparado.
 | [array.c](array.c), [array.h](array.h) | `read_values`, `print_array`, `min_index`, `swap`, `selection_sort` | [lib/array.s](../lib/array.s) |
 | [recursion.c](recursion.c), [recursion.h](recursion.h) | `factorial`, `fibonacci` e `fib_calls` | [lib/recursion.s](../lib/recursion.s) |
 | [arithmetic.c](arithmetic.c), [arithmetic.h](arithmetic.h) | `multiply` | [lib/arithmetic.s](../lib/arithmetic.s) |
-| [io.c](io.c), [io.h](io.h) | `read_int_between`, `read_int`, `digit_count`, `print_padded` | [lib/io.s](../lib/io.s) |
+| [io.c](io.c), [io.h](io.h) | `read_int_between`, `read_int`, `digit_count`, `print_padded`; usados também pelos [triângulos de Stirling em C](../../stirling-triangles/c-version/README.pt-BR.md) | [lib/io.s](../lib/io.s) |
 | [programs/](programs/) | um programa por exercício, com os nomes dos programas RISC-V | [programs/](../programs/) |
 | [Makefile](Makefile) | compila cada programa e os testes de unidade em `build/` | |
 | [tests/](tests/) | `unit_tests.c`, os arquivos esperados das verificações próprias e o script que as roda | |

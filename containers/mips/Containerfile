@@ -5,7 +5,9 @@ LABEL org.opencontainers.image.title="computer-science-studies mips"       org.o
 
 ARG MARS_SHA256=ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096
 ADD https://github.com/dpetersanderson/MARS/releases/download/v.4.5.1/Mars4_5.jar /opt/mars/mars.jar
-RUN echo "${MARS_SHA256}  /opt/mars/mars.jar" | sha256sum -c -  && chmod -R a+rX /opt/mars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar /opt/mars/mars.jar nc "$@"\n' > /usr/local/bin/mars  && chmod 0755 /usr/local/bin/mars
+# The wrapper runs Java without its performance data file in /tmp, whose lock warning on stderr parallel
+# runs could print.
+RUN echo "${MARS_SHA256}  /opt/mars/mars.jar" | sha256sum -c -  && chmod -R a+rX /opt/mars  && printf '#!/bin/sh\nexec java -XX:-UsePerfData -Djava.awt.headless=true -jar /opt/mars/mars.jar nc "$@"\n' > /usr/local/bin/mars  && chmod 0755 /usr/local/bin/mars
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
 ARG USER_UID=1000

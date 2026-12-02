@@ -22,7 +22,9 @@ ENV PATH=/usr/local/go/bin:$PATH \
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 \
  && rm -rf /var/lib/apt/lists/*
-RUN chmod -R a+rX /opt/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar /opt/rars/rars.jar nc "$@"\n' > /usr/local/bin/rars  && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -cp /opt/rars/rars.jar:/opt/rars/trace RarsTrace "$@"\n' > /usr/local/bin/rars-trace  && chmod 0755 /usr/local/bin/rars /usr/local/bin/rars-trace
+# The wrappers run Java without its performance data file in /tmp, whose lock warning on stderr parallel
+# runs could print.
+RUN chmod -R a+rX /opt/rars  && printf '#!/bin/sh\nexec java -XX:-UsePerfData -Djava.awt.headless=true -jar /opt/rars/rars.jar nc "$@"\n' > /usr/local/bin/rars  && printf '#!/bin/sh\nexec java -XX:-UsePerfData -Djava.awt.headless=true -cp /opt/rars/rars.jar:/opt/rars/trace RarsTrace "$@"\n' > /usr/local/bin/rars-trace  && chmod 0755 /usr/local/bin/rars /usr/local/bin/rars-trace
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
 ARG USER_UID=1000

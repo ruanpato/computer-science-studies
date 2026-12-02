@@ -5,9 +5,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.Scanner;
 
 /** Lines that are not numbers, and the rules of customers, employees and the company. */
@@ -56,6 +58,25 @@ class InputAndPeopleTest {
                 "|\n|   The amount of money must be a number with at most two decimals, not 3.333."
                         + " Type it again: |\n|   Type a number, not \"NaN\": ",
                 printedText());
+    }
+
+    @Test
+    void theDecimalPointIsTheSameOnAComputerInPortuguese() throws Exception {
+        Locale before = Locale.getDefault();
+        Locale.setDefault(new Locale.Builder().setLanguage("pt").setRegion("BR").build());
+        try {
+            byte[] typed = "8.9\n600.5\n".getBytes(StandardCharsets.UTF_8);
+            Scanner in = Input.from(new ByteArrayInputStream(typed));
+
+            Money price = Input.nextMoney(in);
+
+            assertEquals(Money.of("8.9"), price);
+            assertEquals(600.5, Input.nextDouble(in), 1e-9);
+            assertEquals("8.9", price.toString());
+            assertEquals("", printedText());
+        } finally {
+            Locale.setDefault(before);
+        }
     }
 
     @Test

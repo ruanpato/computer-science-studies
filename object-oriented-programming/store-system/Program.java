@@ -5,7 +5,7 @@ import java.util.Scanner;
 class Program {
 
     public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+        Scanner in = Input.from(System.in);
         try {
             new MainMenu(SampleStore.create(), in).show();
         } catch (NoSuchElementException e) {

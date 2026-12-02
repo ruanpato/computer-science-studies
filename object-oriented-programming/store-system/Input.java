@@ -1,4 +1,6 @@
+import java.io.InputStream;
 import java.util.InputMismatchException;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -7,6 +9,11 @@ import java.util.Scanner;
  */
 final class Input {
     private Input() {}
+
+    /** A scanner for what is typed, with a decimal point whatever the language of the system. */
+    static Scanner from(InputStream in) {
+        return new Scanner(in).useLocale(Locale.ROOT);
+    }
 
     /** The line typed after a number: what is left of the line of the number is dropped. */
     static String lineAfterNumber(Scanner in) {

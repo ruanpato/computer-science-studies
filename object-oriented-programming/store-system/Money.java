@@ -1,6 +1,8 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
 /**
  * An amount of money, kept in decimal with two decimals, so that sums and products of amounts are
@@ -61,8 +63,8 @@ final class Money implements Comparable<Money> {
     }
 
     /**
-     * The amount with a decimal point, whatever the language of the system, and at least one
-     * decimal: "2.0", "1.5", "21.99". {@link #of(String)} reads it back.
+     * The amount with at least one decimal: "2.0", "1.5", "21.99". {@link #of(String)} reads it
+     * back.
      */
     String decimal() {
         String text = amount.toPlainString();
@@ -72,7 +74,8 @@ final class Money implements Comparable<Money> {
     /** The amount as the menus print it: up to two decimals, without trailing zeros. */
     @Override
     public String toString() {
-        return new DecimalFormat("0.##").format(amount);
+        return new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT))
+                .format(amount);
     }
 
     @Override

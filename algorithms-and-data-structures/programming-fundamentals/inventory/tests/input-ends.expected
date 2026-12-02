@@ -1,0 +1,18 @@
+
+0 items, worth 0.00
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 2
+Code (1 to 9999): 1
+Name: Unfinished sandwich
+Units: 1
+Minimum units: 0
+Price of one unit: 2
+Place, such as B12: A1
+Done.
+
+1 item, worth 2.00 (not saved)
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 
+The input ended, and the changes since the last save were lost.

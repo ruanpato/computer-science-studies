@@ -1,0 +1,2 @@
+build/inventory/sessions/broken.txt: line 3 is not an item, or repeats a code or a place.
+A line looks like 7;12;5;3.50;B12;Rubber duck

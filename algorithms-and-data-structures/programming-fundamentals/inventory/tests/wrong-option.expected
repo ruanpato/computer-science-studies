@@ -1,0 +1,10 @@
+Unexpected argument: --colour
+
+Usage: inventory [--no-color] [file]
+
+Keeps the items of a storeroom: what there is, how many, where and for how much.
+With a file, it starts with the items in it, and saves them there. The file is
+created by the first save when it does not exist.
+
+  --no-color   plain output (also NO_COLOR=1)
+  --help       this text

@@ -1,0 +1,73 @@
+Read build/inventory/sessions/lair.txt.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 1
+Code  Name                            Place    Units  Minimum      Price          Value
+   1  Rubber duck, menacing           A1         200       50       1.25         250.00
+   2  Banana peel, slippery side up   A2           3       10       0.40           1.20  low
+   3  Cardboard shark                 B1          12        4      89.90        1078.80
+   4  Self-destruct button            C1           1        1    5000.00        5000.00
+   5  Cue card for monologues         A3          40       60       0.15           6.00  low
+   6  Fake moustache                  B2           7        2      15.00         105.00
+   7  Left sock                       D4         500      100       0.05          25.00
+   8  Instant coffee, 1 kg            D1           2        6      32.75          65.50  low
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 4
+Code: 2
+Banana peel, slippery side up, units now: 3
+How many units? 25
+Done.
+Code  Name                            Place    Units  Minimum      Price          Value
+   2  Banana peel, slippery side up   A2          28       10       0.40          11.20
+
+8 items, worth 6541.50 (not saved)
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 5
+Code: 4
+Self-destruct button, units now: 1
+How many units? 1
+Done.
+Code  Name                            Place    Units  Minimum      Price          Value
+   4  Self-destruct button            C1           0        1    5000.00           0.00  low
+
+8 items, worth 1541.50 (not saved)
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 6
+Code: 4
+Code  Name                            Place    Units  Minimum      Price          Value
+   4  Self-destruct button            C1           0        1    5000.00           0.00  low
+Remove this item? (y/n) y
+Done.
+
+7 items, worth 1541.50 (not saved)
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 7
+Sort by 1 code, 2 name or 3 value? 3
+Code  Name                            Place    Units  Minimum      Price          Value
+   3  Cardboard shark                 B1          12        4      89.90        1078.80
+   1  Rubber duck, menacing           A1         200       50       1.25         250.00
+   6  Fake moustache                  B2           7        2      15.00         105.00
+   8  Instant coffee, 1 kg            D1           2        6      32.75          65.50  low
+   7  Left sock                       D4         500      100       0.05          25.00
+   2  Banana peel, slippery side up   A2          28       10       0.40          11.20
+   5  Cue card for monologues         A3          40       60       0.15           6.00  low
+
+7 items, worth 1541.50 (not saved)
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 9
+Saved in build/inventory/sessions/lair.txt.
+
+7 items, worth 1541.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 0
+Bye!

@@ -1,0 +1,9 @@
+# code;quantity;minimum;price;place;name
+1;200;50;1.25;A1;Rubber duck, menacing
+2;3;10;0.40;A2;Banana peel, slippery side up
+3;12;4;89.90;B1;Cardboard shark
+4;1;1;5000.00;C1;Self-destruct button
+5;40;60;0.15;A3;Cue card for monologues
+6;7;2;15.00;B2;Fake moustache
+7;500;100;0.05;D4;Left sock
+8;2;6;32.75;D1;Instant coffee, 1 kg

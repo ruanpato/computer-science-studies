@@ -1,4 +1,6 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "build/inventory/inventory"
+demo = "sh inventory/demo.sh"
 clean = "make clean"

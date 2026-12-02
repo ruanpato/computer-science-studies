@@ -1,0 +1,88 @@
+Read inventory/lair.txt.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: dance
+Type a whole number from 0 to 9, or nothing to go back.
+Option: 10
+Type a whole number from 0 to 9, or nothing to go back.
+Option: 5
+Code: 42
+No item has this code. List the items to see their codes.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 5
+Code: 4
+Self-destruct button, units now: 1
+How many units? 2
+There are not that many units. Nothing was taken out.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 5
+Code: 4
+Self-destruct button, units now: 1
+How many units? lots
+Type a whole number from 1 to 1000000, or nothing to go back.
+How many units? 
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 2
+Code (1 to 9999): 1
+Another item has this code. Choose another one.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 2
+Code (1 to 9999): 9
+Name: A name that is much too long for the label
+The name is too long. Type at most 30 characters, or nothing to go back.
+Name: Fog machine
+Units: 1
+Minimum units: 1
+Price of one unit: cheap
+Type a price up to 100000, such as 12.50, or nothing to go back.
+Price of one unit: 99.90
+Place, such as B12: basement
+Type a shelf from A to Z and a slot from 1 to 99, such as B12, or nothing to go back.
+Place, such as B12: B1
+Another item is in this place. Choose another shelf or slot.
+Place, such as B12: 
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 6
+Code: 4
+Code  Name                            Place    Units  Minimum      Price          Value
+   4  Self-destruct button            C1           1        1    5000.00        5000.00
+Remove this item? (y/n) n
+Nothing was removed.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 3
+Part of the name: dragon
+No name has "dragon" in it.
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 7
+Sort by 1 code, 2 name or 3 value? 4
+Type a whole number from 1 to 3, or nothing to go back.
+Sort by 1 code, 2 name or 3 value? 
+
+8 items, worth 6531.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 0
+Bye!

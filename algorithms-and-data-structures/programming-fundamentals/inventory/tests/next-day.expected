@@ -1,0 +1,23 @@
+Read build/inventory/sessions/lair.txt.
+
+7 items, worth 1541.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 3
+Part of the name: banana
+Code  Name                            Place    Units  Minimum      Price          Value
+   2  Banana peel, slippery side up   A2          28       10       0.40          11.20
+
+7 items, worth 1541.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 8
+Code  Name                            Place    Units  Minimum      Price          Value
+   8  Instant coffee, 1 kg            D1           2        6      32.75          65.50  low
+   5  Cue card for monologues         A3          40       60       0.15           6.00  low
+
+7 items, worth 1541.50
+  1 list     2 add     3 find           4 receive units   5 withdraw units
+  6 remove   7 sort    8 running low    9 save            0 quit
+Option: 0
+Bye!

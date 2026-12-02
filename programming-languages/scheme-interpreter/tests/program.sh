@@ -25,6 +25,12 @@ gives() { # what it shows, the expected text, command... ; compares stdout, stde
     same "$what" "$out/expected" "$out/actual"
 }
 
+for program in examples/*.scm; do
+    name=$(basename "$program" .scm)
+    "$scheme" "$program" > "$out/$name.txt" 2>&1
+    same "$program prints what examples/expected/$name.txt has" "examples/expected/$name.txt" "$out/$name.txt"
+done
+
 gives "an expression on the command line prints its value, and a definition nothing" '42
 "text"
 [exit 0]' "$scheme" -e '(define x 42) x "text"'

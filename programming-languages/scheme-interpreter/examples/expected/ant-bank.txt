@@ -1,0 +1,10 @@
+Antonia brings 10 crumbs: 10
+Antonio brings 3: 3
+Antonia takes 4: 6
+Antonio wants 50: not-enough-crumbs
+Antonia has: 6
+Antonio has: 3
+statement: ("Antonia" (in 10) (out 4))
+transfer of 2: 5
+transfer of 200: not-enough-crumbs
+balances: (4 5)

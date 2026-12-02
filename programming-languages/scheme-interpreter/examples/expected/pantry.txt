@@ -1,0 +1,9 @@
+things: (honey secret cookies beans beans corn pizza-crust older pizza-crust beans)
+how many: 10
+backwards: (beans pizza-crust older pizza-crust corn beans beans cookies secret honey)
+without repeats: (honey secret cookies beans corn pizza-crust older)
+more things: (half-a-sandwich honey)
+tally: ((honey . 1) (secret . 1) (cookies . 1) (beans . 3) (corn . 1) (pizza-crust . 2) (older . 1))
+beans: 3
+carrots: #f
+most common first: (beans pizza-crust honey secret cookies corn older)

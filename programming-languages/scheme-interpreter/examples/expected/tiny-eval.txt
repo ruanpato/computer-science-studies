@@ -1,0 +1,9 @@
+(+ 1 (* 2 3))
+  => 7
+(((lambda (x) (lambda (y) (- x y))) 10) 3)
+  => 7
+((lambda (x) (if (= x 0) 'zero 'potato)) 7)
+  => potato
+((lambda (f) (f f 10)) (lambda (f n) (if (= n 0) 1 (* n (f f (- n 1))))))
+  => 3628800
+(closure ((x) (+ x y)) ((y . 41)))

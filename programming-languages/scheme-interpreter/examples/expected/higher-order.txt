@@ -1,0 +1,11 @@
+names: (margherita four-cheeses five-cheeses pineapple mystery)
+one of each costs: 132
+quick ones: (margherita mystery)
+cheapest first: (mystery pineapple margherita four-cheeses five-cheeses)
+fastest: mystery
+cheapest for its time: pineapple
+four cheeses, coupon and then Tuesday: 14
+four cheeses, Tuesday and then coupon: 9
+a slice of five cheeses: 47/8
+eight slices: 47
+with the box: (32 40 49 14 7)

@@ -1,0 +1,17 @@
+1 cats: 1 peaceful naps
+2 cats: 0 peaceful naps
+3 cats: 0 peaceful naps
+4 cats: 2 peaceful naps
+5 cats: 10 peaceful naps
+6 cats: 4 peaceful naps
+7 cats: 40 peaceful naps
+8 cats: 92 peaceful naps
+
+ . . . @ . . . .
+ . @ . . . . . .
+ . . . . . . @ .
+ . . @ . . . . .
+ . . . . . @ . .
+ . . . . . . . @
+ . . . . @ . . .
+ @ . . . . . . .

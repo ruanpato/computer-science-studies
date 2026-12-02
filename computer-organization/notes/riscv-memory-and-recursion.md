@@ -12,7 +12,8 @@ by the rules of the calling convention, and the stack that makes recursion possi
 [MIPS assembly and the calling convention](mips-calling-convention.md) covers the same ideas for MIPS;
 RISC-V differs mostly in names and details, which this note points out.
 **In this repository:** [RISC-V assembly](../riscv/README.md), eight programs run in the RARS simulator,
-and their [C versions](../riscv/c-versions/README.md).
+and their [C versions](../riscv/c-versions/README.md). The note on
+[Stirling numbers](stirling-recursion-and-wide-integers.md) goes on from the recursion of this one.
 
 ## RV32I in one page
 

@@ -12,7 +12,8 @@ chamar uma rotina pelas regras da convenção de chamada, e a pilha que torna a 
 [assembly MIPS e a convenção de chamada](mips-calling-convention.pt-BR.md) trata das mesmas ideias para o
 MIPS; o RISC-V muda sobretudo nomes e detalhes, que este texto aponta.
 **Neste repositório:** [assembly RISC-V](../riscv/README.pt-BR.md), oito programas rodados no simulador
-RARS, e as [versões em C](../riscv/c-versions/README.pt-BR.md) deles.
+RARS, e as [versões em C](../riscv/c-versions/README.pt-BR.md) deles. O texto sobre
+[números de Stirling](stirling-recursion-and-wide-integers.pt-BR.md) continua a partir da recursão deste.
 
 ## O RV32I em uma página
 

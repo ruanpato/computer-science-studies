@@ -117,6 +117,8 @@ A [regressão linear de três maneiras](../../self-study/machine-learning/linear
 importa o pacote assim: `lstsq_normal` e `lstsq_qr` para a equação normal, `cholesky` e `cholesky_solve`
 para o Ridge, `power_method` para o passo da descida do gradiente e `inverse_iteration` para o número de
 condição.
+[k-means, PCA e misturas de gaussianas](../../self-study/machine-learning/clustering-and-mixtures/README.pt-BR.md) usa
+`symmetric_eigenpairs` para as componentes principais, `qr_decompose` para a sua SVD e `cholesky` para as densidades.
 
 ### Exemplo
 

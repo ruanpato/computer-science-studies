@@ -214,6 +214,10 @@ de um modelo de trigramas.
 A parte oculta sozinha, uma cadeia que se pode ver, é o assunto das
 [cadeias de Markov](../markov-chains/README.pt-BR.md): a cadeia `weather` de lá é a do modelo `weather` daqui.
 
+[k-means, PCA e misturas de gaussianas](../../machine-learning/clustering-and-mixtures/README.pt-BR.md) entrega a
+`posteriors` as densidades das suas gaussianas: com linhas iguais na matriz de transição, o modelo é uma mistura, e as
+posterioris são as do passo E dela.
+
 As características do [processamento de sinais de fala](../../speech/signal-processing/README.pt-BR.md) são o
 tipo de observação que um reconhecedor com modelos ocultos de Markov pontuaria deste jeito.
 

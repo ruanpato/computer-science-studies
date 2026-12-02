@@ -208,6 +208,10 @@ own scores for words never seen, and pairs of tags as the states of a trigram mo
 The hidden part alone, a chain that can be seen, is the subject of [Markov chains](../markov-chains/README.md): its
 `weather` chain is the one of the `weather` model here.
 
+[k-means, PCA and Gaussian mixtures](../../machine-learning/clustering-and-mixtures/README.md) gives `posteriors` the
+densities of its Gaussians: with equal rows in the transition matrix, the model is a mixture, and the posteriors are
+those of its E step.
+
 The features of [speech signal processing](../../speech/signal-processing/README.md) are the kind of
 observation that a recogniser with hidden Markov models would score this way.
 

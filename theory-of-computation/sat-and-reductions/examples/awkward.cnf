@@ -1,0 +1,10 @@
+c What a reader of formulas has to get right: a clause over two lines, a repeated literal, a clause that comes twice,
+c a clause that is always true, and a variable that is in no clause.
+p cnf 6 6
+1 -2
+3 4 5 0
+-1 -1 2 0
+-1 2 0
+4 -4 1 0
+-2 0
+-3 -5 0

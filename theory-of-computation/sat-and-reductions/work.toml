@@ -1,0 +1,7 @@
+# The SAT solver and the reductions between NP-complete problems in Go: the sat package and the sat command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/sat ./cmd/sat"
+test = "sh test.sh"
+run = "build/sat"
+demo = "build/sat demo"
+clean = "rm -rf build"

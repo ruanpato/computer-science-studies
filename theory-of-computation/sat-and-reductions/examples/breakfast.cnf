@@ -1,0 +1,8 @@
+c Small enough to draw: the graph of its clique has six vertices and nine edges.
+c var 1 tea
+c var 2 coffee
+c var 3 cake
+p cnf 3 3
+1 2 0
+-1 2 0
+-2 3 0

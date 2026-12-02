@@ -1,0 +1,19 @@
+c Who comes to the party of Café Quântico?
+c var 1 armadillo
+c var 2 macaw
+c var 3 capybara
+c var 4 sloth
+c var 5 parrot
+p cnf 5 6
+c somebody brings the coffee
+1 2 3 4 0
+c the armadillo and the macaw are not on speaking terms
+-1 -2 0
+c the capybara does not go without the sloth
+-3 4 0
+c the sloth needs a ride, from the armadillo or from the macaw
+-4 1 2 0
+c the macaw does not go without the capybara
+-2 3 0
+c the parrot comes, invited or not, but stays away from the armadillo
+5 -1 0

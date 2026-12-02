@@ -1,0 +1,14 @@
+c The party of party.cnf, in the week in which the sloth sleeps.
+c var 1 armadillo
+c var 2 macaw
+c var 3 capybara
+c var 4 sloth
+p cnf 4 6
+1 2 3 4 0
+-1 -2 0
+-3 4 0
+-2 3 0
+c the armadillo only comes to see the sloth
+-1 4 0
+c the sloth sleeps
+-4 0

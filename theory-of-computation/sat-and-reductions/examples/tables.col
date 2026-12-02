@@ -1,0 +1,22 @@
+c Eight guests of Café Quântico and the pairs that must not sit at the same table. Two tables are not enough.
+c vertex 1 armadillo
+c vertex 2 macaw
+c vertex 3 capybara
+c vertex 4 sloth
+c vertex 5 parrot
+c vertex 6 tapir
+c vertex 7 anteater
+c vertex 8 toucan
+p edge 8 12
+e 1 2
+e 1 5
+e 2 5
+e 2 8
+e 3 7
+e 4 7
+e 4 8
+e 5 8
+e 6 7
+e 6 1
+e 3 6
+e 4 5

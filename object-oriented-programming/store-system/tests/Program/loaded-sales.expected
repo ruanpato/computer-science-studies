@@ -1,0 +1,136 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Store with 3 products, 2 customers, 1 employee and 3 sales loaded from store-system/tests/files/festa.txt.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Every sale|
+|   When              Kind   Product               Rule                  Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé       unit price               12     78|
+|   2026-06-23 19:40  Snack  Pé de Moleque Adulto  3 for the price of 2      9    7.5|
+|   2026-06-24 00:15  Drink  Quentão do Pajé       unit price                2     13|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Totals per product|
+|   Kind        Product               Sales  Units  Total|
+|   Drink       Quentão do Pajé           2     14     91|
+|   Snack       Pé de Moleque Adulto      1      9    7.5|
+|   Everything                            3     23   98.5|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Everything in the store|
+|   Kind              Name                  Summary                                         |
+|   Drink             Quentão do Pajé       13% alcohol, 200.0 ml, 38 in stock              |
+|   Returnable drink  Guaraná Jurássico     0% alcohol, 600.0 ml, 20 in stock, deposit 0.5  |
+|   Snack             Pé de Moleque Adulto  filled with peanuts; or so they say, 91 in stock|
+|   Customer          Noiva da Quadrilha    buys on credit                                  |
+|   Customer          Noivo em Fuga         pays up front                                   |
+|   Employee          Sinhá Sanfona         Forrozeira, id 12                               |
+|   Company           Bodega do Joãozin     runs the store                                  |
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

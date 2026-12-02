@@ -55,14 +55,14 @@ final class SalesReport {
 
     /** One row per sale, in the order they were made. */
     static Table everySale(List<Sale> sales) {
-        Table table = new Table(1, "When", "Kind", "Product", "Units", "Rule", "Total");
+        Table table = new Table(2, "When", "Kind", "Product", "Rule", "Units", "Total");
         for (Sale sale : sales) {
             table.add(
                     MINUTE.format(sale.when()),
                     sale.kind(),
                     sale.product(),
-                    String.valueOf(sale.quantity()),
                     sale.rule(),
+                    String.valueOf(sale.quantity()),
                     sale.total().toString());
         }
         return table;

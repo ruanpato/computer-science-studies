@@ -1,0 +1,184 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   There is no file no-such-file.txt. Option 1 saves the store to a new file.|
+|   The open store stays as it was.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   store-system/tests/files/broken.txt is not a store that can be loaded. Line 4: The stock must be a whole number, not "a few".|
+|   The open store stays as it was.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Could not read store-system (IOException).|
+|   The open store stays as it was.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   The name of the file cannot be blank.|
+|   The open store stays as it was.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Could not write no-such-folder/store.txt (NoSuchFileException). Check that its folder exists and can be written to.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Could not write store-system (FileSystemException). Check that its folder exists and can be written to.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Invalid option|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Everything in the store|
+|   Kind              Name                                         Summary                                          |
+|   Drink             Whisky                                       48.8% alcohol, 900.0 ml, 15 in stock             |
+|   Drink             Mixtus Artis Cabernet Sauvignon Merlot 2017  11,5% alcohol, 750.0 ml, 41 in stock             |
+|   Drink             Corote                                       100% alcohol, 500.0 ml, 150 in stock             |
+|   Returnable drink  Litrão Estupidamente Gelado                  4.7% alcohol, 1000.0 ml, 48 in stock, deposit 1.5|
+|   Snack             Pastel de Vento                              filled with air, 30 in stock                     |
+|   Snack             Coxinha de Ontem                             filled with yesterday's chicken, 12 in stock     |
+|   Snack             Ovo Colorido                                 filled with a mystery, 24 in stock               |
+|   Customer          Coltrane                                     buys on credit                                   |
+|   Customer          Charlie Sheen                                pays up front                                    |
+|   Customer          Palindrumus sumurdnilaP                      buys on credit                                   |
+|   Employee          Ada Crosby                                   Bodegueiro, id 0                                 |
+|   Employee          Albert Armstrong                             Bodegueiro, id 1                                 |
+|   Employee          Alan Martin                                  Bodegueiro, id 2                                 |
+|   Company           Bodega do Joãozin                            runs the store                                   |
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

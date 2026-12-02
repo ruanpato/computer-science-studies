@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 /** A drink in a returnable bottle: each bottle carries a deposit, charged with the drink. */
 class ReturnableDrink extends Drink {
     private final Money deposit;
@@ -35,6 +38,13 @@ class ReturnableDrink extends Drink {
     @Override
     public String summary() {
         return super.summary() + ", deposit " + deposit;
+    }
+
+    @Override
+    public List<String> ownValues() {
+        List<String> values = new ArrayList<>(super.ownValues());
+        values.add(deposit.decimal());
+        return values;
     }
 
     @Override

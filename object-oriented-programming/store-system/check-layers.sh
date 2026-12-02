@@ -15,7 +15,7 @@ domain="Money Require Table Priced Printable Product Drink ReturnableDrink Snack
     Company Sale ProductTotal SalesReport Store StoreException UnknownProductException DuplicateProductException
     InsufficientStockException InvalidValueException InvalidNameException InvalidPriceException
     InvalidQuantityException"
-files="PriceList"
+files="PriceList Fields StoreFile StoreFileException TextFile"
 
 sources() { for class in "$@"; do printf '%s.java ' "$class"; done; }
 

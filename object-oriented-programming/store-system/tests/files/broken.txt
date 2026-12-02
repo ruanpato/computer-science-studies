@@ -1,0 +1,5 @@
+store-system 1
+company;Bodega do Joãozin;none;none
+product;Snack;Coxinha de Amanhã;12;3.5;tomorrow's chicken
+product;Snack;Pastel de Vento;a few;2.0;air
+end;3

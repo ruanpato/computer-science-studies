@@ -16,13 +16,33 @@ class Employee implements Printable {
             String employeeCpf,
             Money employeeSalary,
             String hiringDate) {
+        this(
+                employeeIdSequence,
+                employeeName,
+                employeeRole,
+                employeePhone,
+                employeeCpf,
+                employeeSalary,
+                hiringDate);
+    }
+
+    /** An employee who already has an id; the counter goes on after it. */
+    public Employee(
+            int employeeId,
+            String employeeName,
+            String employeeRole,
+            String employeePhone,
+            String employeeCpf,
+            Money employeeSalary,
+            String hiringDate) {
         this.employeeName = Require.name("name of an employee", employeeName);
         this.employeeRole = employeeRole;
         this.employeePhone = employeePhone;
         this.employeeCpf = employeeCpf;
         this.employeeSalary = Require.price("salary", employeeSalary);
         this.hiringDate = hiringDate;
-        this.employeeId = Employee.employeeIdSequence++;
+        this.employeeId = Require.atLeast("id of an employee", 0, employeeId);
+        Employee.employeeIdSequence = Math.max(Employee.employeeIdSequence, employeeId + 1);
     }
 
     @Override

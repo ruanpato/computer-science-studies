@@ -105,8 +105,8 @@ class SalesTest {
         store.sell("Corote", 10);
 
         assertEquals(
-                "|   When              Kind   Product  Units  Rule        Total|\n"
-                        + "|   2026-05-01 18:30  Drink  Corote   10     unit price     15|\n",
+                "|   When              Kind   Product  Rule        Units  Total|\n"
+                        + "|   2026-05-01 18:30  Drink  Corote   unit price     10     15|\n",
                 SalesReport.everySale(store.sales()).toString());
     }
 

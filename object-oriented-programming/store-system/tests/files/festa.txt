@@ -1,0 +1,12 @@
+store-system 1
+company;Bodega do Joãozin;none;none
+product;Drink;Quentão do Pajé;38;6.5;13;200.0
+product;Returnable drink;Guaraná Jurássico;20;4.0;0;600.0;0.5
+product;Snack;Pé de Moleque Adulto;91;1.25;peanuts\; or so they say
+customer;Noiva da Quadrilha;none;yes;none
+customer;Noivo em Fuga;none;no;none
+employee;12;Sinhá Sanfona;Forrozeira;none;none;1212.5;24/06/1980
+sale;2026-06-23T19:05:00;Drink;Quentão do Pajé;12;unit price;78.0
+sale;2026-06-23T19:40:10;Snack;Pé de Moleque Adulto;9;3 for the price of 2;7.5
+sale;2026-06-24T00:15:59;Drink;Quentão do Pajé;2;unit price;13.0
+end;10

@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /** The main menu: it leads to the other menus and lists everything in the store. */
 class MainMenu {
-    private final Store store;
+    private Store store;
     private final Scanner in;
 
     public MainMenu(Store store, Scanner in) {
@@ -14,7 +14,7 @@ class MainMenu {
         int choice;
         do {
             System.out.print(
-                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   5) Sales menu.|\n|   0) Exit|\n\n\n");
+                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   5) Sales menu.|\n|   6) Files menu.|\n|   0) Exit|\n\n\n");
             choice = Input.nextInt(in);
             switch (choice) {
                 case 1:
@@ -34,6 +34,9 @@ class MainMenu {
                     break;
                 case 5:
                     new SalesMenu(store, in).show();
+                    break;
+                case 6:
+                    store = new FilesMenu(store, in).show();
                     break;
                 case 0:
                     exit();

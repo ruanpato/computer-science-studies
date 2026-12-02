@@ -1,3 +1,6 @@
+import java.util.Collections;
+import java.util.List;
+
 /** A snack from the counter, sold three for the price of two. */
 class Snack extends Product {
     private final String filling;
@@ -27,6 +30,11 @@ class Snack extends Product {
     @Override
     public String summary() {
         return "filled with " + filling + ", " + stock() + " in stock";
+    }
+
+    @Override
+    public List<String> ownValues() {
+        return Collections.singletonList(filling);
     }
 
     @Override

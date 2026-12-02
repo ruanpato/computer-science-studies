@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.List;
+
 /** A drink: a product with an alcohol content and the volume of one bottle. */
 class Drink extends Product {
     private final String alcoholContent;
@@ -17,6 +20,11 @@ class Drink extends Product {
     @Override
     public String summary() {
         return alcoholContent + "% alcohol, " + volume + " ml, " + stock() + " in stock";
+    }
+
+    @Override
+    public List<String> ownValues() {
+        return Arrays.asList(alcoholContent, String.valueOf(volume));
     }
 
     @Override

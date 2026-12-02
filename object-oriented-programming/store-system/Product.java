@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Something the store sells: a name, a unit price and a quantity in stock.
  *
@@ -76,6 +78,12 @@ abstract class Product implements Priced, Printable {
 
     /** The lines of the data card that belong to this kind of product, each ending in a newline. */
     protected abstract String details();
+
+    /**
+     * The values that only this kind of product has, as texts and in the order of its constructor.
+     * With the kind, the name, the stock and the price, they are all it takes to build it again.
+     */
+    public abstract List<String> ownValues();
 
     @Override
     public final String toString() {

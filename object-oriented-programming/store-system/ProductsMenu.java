@@ -1,6 +1,3 @@
-import java.io.IOException;
-import java.nio.file.InvalidPathException;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
 
@@ -198,37 +195,13 @@ class ProductsMenu {
         }
     }
 
-    /**
-     * Saves the price table for the quantity typed in the file named, relative to the folder the
-     * program runs in. A file that cannot be written is reported, and the menu goes on.
-     */
+    /** Saves the price table for the quantity typed in the file named. */
     public void savePriceTable() {
         System.out.print("\n\n|   Enter the quantity: ");
         int quantity = Input.nextInt(in);
-        System.out.print("|\n|   Enter the name of the file: ");
-        String name = Input.lineAfterNumber(in);
-        System.out.print("|\n\n");
-        try {
-            PriceList.save(
-                    Paths.get(Require.name("name of the file", name)),
-                    catalog.products(),
-                    quantity);
-            System.out.print("|   Price table saved in " + name + ".|\n\n\n");
-        } catch (InvalidValueException e) {
-            System.out.print("|   " + e.getMessage() + "|\n|   Nothing was saved.|\n\n\n");
-        } catch (InvalidPathException e) {
-            System.out.print(
-                    "|   "
-                            + name
-                            + " is not a file name this system accepts.|\n|   Nothing was saved.|\n\n\n");
-        } catch (IOException e) {
-            System.out.print(
-                    "|   Could not write "
-                            + name
-                            + " ("
-                            + e.getClass().getSimpleName()
-                            + "). Check that its folder exists and can be written to.|\n\n\n");
-        }
+        System.out.print("|\n");
+        FileQuestion.write(
+                in, "Price table", file -> PriceList.save(file, catalog.products(), quantity));
     }
 
     /** Prints what each product would cost for the quantity typed, by the rule of its kind. */

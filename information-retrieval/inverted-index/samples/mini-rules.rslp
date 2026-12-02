@@ -1,0 +1,45 @@
+# A few rules in the format of RSLP, written by hand for the invented gazette and the tests. They cover the
+# steps of the algorithm with one to eight rules each; the real file has a few hundred.
+
+{"Plural", 3, 1, {"s"},
+  {"ões", 3, "ão"},                # licitações -> licitação
+  {"éis", 2, "el"},                # pastéis -> pastel
+  {"ais", 2, "al"},                # municipais -> municipal
+  {"ns", 1, "m"},                  # homens -> homem
+  {"res", 3, "r"},                 # cantores -> cantor
+  {"s", 2, "", {"ônibus", "lápis"}}};
+
+{"Adverb", 0, 0, {},
+  {"mente", 4}};                   # corretamente -> correta
+
+{"Feminine", 3, 1, {"a", "ã"},
+  {"eira", 3, "eiro", {"feira", "terceira", "barreira"}},
+  {"osa", 3, "oso"},
+  {"ida", 3, "ido", {"comida", "torcida"}}};
+
+{"Augmentative", 0, 1, {},
+  {"íssimo", 3},                   # calmíssimo -> calm
+  {"inho", 3, "", {"caminho", "pedalinho"}}};
+
+{"Noun", 0, 0, {},
+  {"amento", 3, "", {"orçamento"}},
+  {"ação", 3, "", {"natação", "dotação"}},   # licitação -> licit
+  {"ador", 3},                     # cobrador -> cobr
+  {"ável", 2},
+  {"al", 4, "", {"fiscal", "municipal"}}};
+
+{"Verb", 0, 0, {},
+  {"izaram", 4},                   # fiscalizaram -> fiscal
+  {"izar", 4},
+  {"iza", 4},
+  {"aram", 2},
+  {"ando", 2},
+  {"ará", 2},
+  {"arão", 2},
+  {"ou", 3},
+  {"ar", 2},
+  {"er", 2},
+  {"ir", 3}};
+
+{"Vowel", 0, 0, {},
+  {"a", 3}, {"e", 3}, {"o", 3}};

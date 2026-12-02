@@ -1,0 +1,43 @@
+ | The stopwords of the invented gazette, in the format of the Snowball lists: a word at the start of a
+ | line, and a comment after the bar.
+
+a        | article, preposition
+o
+as
+os
+um
+uma
+à        | a + a
+às
+ao
+aos
+de
+da
+do
+das
+dos
+em
+na
+no
+nas
+nos
+e        | conjunctions
+mas
+ou
+que
+se
+para     | also the verb "parar" in the third person
+por
+com
+sem
+não
+já
+mais
+até
+sua
+seu
+foi      | forms of "ser" and "estar"
+ser
+são
+estava
+estavam

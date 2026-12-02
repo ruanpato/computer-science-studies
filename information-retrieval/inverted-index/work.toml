@@ -1,0 +1,9 @@
+# Text analysis for Portuguese and a positional inverted index in Python, standard library only; tests/run-tests.sh
+# runs ruff and the tests of tests/. The collection, the RSLP rules and the stopword list come from
+# datasets.toml (juristcu-documents, rslp-portuguese and portuguese-stopwords); the tests and the demo do not
+# need them.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m ptindex"
+demo = "python -m ptindex demo"
+clean = "rm -rf build"

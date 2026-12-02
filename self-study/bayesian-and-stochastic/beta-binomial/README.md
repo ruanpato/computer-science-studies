@@ -142,7 +142,8 @@ and the 42 tests of `tests/` with unittest, each named after what it shows:
 
 - One proportion only: no hierarchical model, no prior other than the Beta, and no model without a closed
   form posterior. [Markov chain Monte Carlo](../mcmc/README.md) starts from this same posterior and goes on to
-  one without a closed form.
+  one without a closed form. Cut in 200 values of the rate, the model is also a
+  [Bayesian network](../../../artificial-intelligence/bayesian-networks/README.md), which finds the same mean.
 - The highest-density interval is refused for a U-shaped prior or posterior, $a, b < 1$, whose densest set is
   two pieces.
 - The inverse of $I_x(a, b)$ is found by bisection, a few hundred evaluations of the continued fraction, which

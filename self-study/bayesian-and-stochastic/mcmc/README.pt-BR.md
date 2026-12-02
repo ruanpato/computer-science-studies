@@ -271,7 +271,9 @@ run.draws[..., 0].mean(), rhat(run.draws[..., 0]), effective_size(run.draws[...,
 ```
 
 Uma variável observada fica fixa quando a atualização dela não está na lista. O teste
-`test_discrete_variables_of_a_small_network` faz isso com a chuva, uma janela e um gato molhado.
+`test_discrete_variables_of_a_small_network` faz isso com a chuva, uma janela e um gato molhado. As
+[redes bayesianas](../../../artificial-intelligence/bayesian-networks/README.pt-BR.md) usam o `gibbs`, o `categorical` e os
+diagnósticos, em redes de qualquer forma, e mostram uma em que a amostragem de Gibbs nunca sai do lugar.
 
 ## Referências
 

@@ -269,7 +269,8 @@ run.draws[..., 0].mean(), rhat(run.draws[..., 0]), effective_size(run.draws[...,
 ```
 
 An observed variable stays fixed when its update is not in the list. `test_discrete_variables_of_a_small_network` does this
-with rain, a window and a wet cat.
+with rain, a window and a wet cat. The [Bayesian networks](../../../artificial-intelligence/bayesian-networks/README.md)
+use `gibbs`, `categorical` and the diagnostics, on networks of any shape, and show one where Gibbs sampling never moves.
 
 ## References
 

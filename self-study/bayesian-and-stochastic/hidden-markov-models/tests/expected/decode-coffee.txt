@@ -1,0 +1,12 @@
+                  posterior P(state | all)
+  t sees             cold   heating     ready
+  1 silence        0.8795    0.1205         0
+  2 silence        0.4952    0.4143   0.09047
+  3 beep           0.1887     0.379    0.4323
+  4 beep           0.1551    0.1513    0.6936
+
+Viterbi    cold heating ready ready
+           P(path, sequence) = 0.002867  (ln -5.854419)
+Posterior  cold cold ready ready
+           P(path, sequence) = 0  (ln -inf)
+           This path is impossible: the states were chosen one by one.

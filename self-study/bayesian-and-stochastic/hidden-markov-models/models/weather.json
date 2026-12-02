@@ -1,0 +1,8 @@
+{
+  "about": "The office has no windows. The cat, Sir Pounce, sleeps by the skylight, hides in a box or shakes himself over the printer, and the weather has to be guessed from that.",
+  "states": ["sunny", "rainy"],
+  "symbols": ["nap", "box", "splash"],
+  "initial": [0.5, 0.5],
+  "transition": [[0.8, 0.2], [0.4, 0.6]],
+  "emission": [[0.7, 0.2, 0.1], [0.1, 0.4, 0.5]]
+}

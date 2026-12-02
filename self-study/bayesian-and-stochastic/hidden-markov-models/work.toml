@@ -1,0 +1,8 @@
+# Hidden Markov models in Python with NumPy: forward and backward with scaling and with logarithms, Viterbi,
+# posterior decoding and Baum-Welch, each compared with the enumeration of every path and with NLTK;
+# tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m hmm"
+demo = "python -m hmm demo"
+clean = "rm -rf build"

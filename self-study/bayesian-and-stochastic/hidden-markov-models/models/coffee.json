@@ -1,0 +1,8 @@
+{
+  "about": "The office coffee machine goes from cold to heating to ready and never skips a stage. Behind the door only its noises are heard.",
+  "states": ["cold", "heating", "ready"],
+  "symbols": ["silence", "gurgle", "beep"],
+  "initial": [0.8, 0.2, 0.0],
+  "transition": [[0.6, 0.4, 0.0], [0.0, 0.5, 0.5], [0.3, 0.0, 0.7]],
+  "emission": [[0.8, 0.1, 0.1], [0.2, 0.7, 0.1], [0.5, 0.1, 0.4]]
+}

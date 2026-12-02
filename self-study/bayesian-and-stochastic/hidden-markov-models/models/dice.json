@@ -1,0 +1,11 @@
+{
+  "about": "Captain Quindim rolls a fair die until the parrot swaps it for a loaded one, and back. Only the rolls are seen.",
+  "states": ["fair", "loaded"],
+  "symbols": ["1", "2", "3", "4", "5", "6"],
+  "initial": [1.0, 0.0],
+  "transition": [[0.9, 0.1], [0.2, 0.8]],
+  "emission": [
+    [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666],
+    [0.05, 0.05, 0.05, 0.15, 0.2, 0.5]
+  ]
+}

@@ -408,6 +408,14 @@ class CommandLineTest(NetworkTest):
             status = process.wait(LIMIT)
         self.assertEqual(status, 0, output)
 
+    def test_measurement(self) -> None:
+        """The measurement prints a row with and one without poisoned reverse, which needs more tables."""
+        result = self.run_script("convergence.py", str(WORK / "topologies" / "bakery-line.config"))
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        rows = [line.split() for line in result.stdout.splitlines() if line.startswith("bakery-line")]
+        self.assertEqual([row[3] for row in rows], ["yes", "no"])
+        self.assertTrue(all(len(row) == 10 for row in rows), rows)
+
 
 @unittest.skipIf(CHECKED, "Valgrind does not run programs built with AddressSanitizer")
 @unittest.skipIf(shutil.which("valgrind") is None, "valgrind is not installed")

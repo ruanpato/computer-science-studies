@@ -1,0 +1,40 @@
+model       the pocket text, 3,051 letters
+ciphertext  1,734 letters, read with the spaces of the words
+key         hprujnlemxstzifkcqobgwayvd
+not seen    a s v (their places are a guess)
+score       -3.073 bits per triple
+in clear    -2.389, the score of the text of the model
+climbs      30 of 31 ended at the best pair score
+right       100.0% of the letters, against the key given
+
+RELATORIO CONFIDENCIAL DO SERVICO SECRETO DAS CAPIVARAS
+
+Assunto: o desaparecimento da ultima pamonha da festa junina
+
+Na noite de sexta-feira, por volta das onze horas, alguem entrou na cozinha do clube da lagoa e levou a
+ultima pamonha. A porta estava trancada por dentro, a janela estava aberta por fora, e o cachorro de guarda
+dormia abracado a uma espiga de milho. O agente Barnabe chegou ao local em menos de duas horas, porque parou
+para tomar banho de lama no caminho.
+
+As primeiras testemunhas foram ouvidas ainda de madrugada. O tatu Evaristo jura que estava cavando um buraco
+e que nao viu nada, o que e verdade, porque estava dentro do buraco. A garca Filomena disse que passou a
+noite inteira em um pe so, e que ninguem rouba pamonha em um pe so. O quati Nestor nao quis dizer onde
+estava, mas pediu um copo de agua tres vezes e tinha palha de milho no bigode.
+
+O agente Barnabe seguiu as pegadas ate a margem da lagoa. Elas eram grandes, redondas e muito parecidas com
+as dele. Por seguranca, ele seguiu as proprias pegadas por mais quarenta minutos, ate encontrar a si mesmo.
+Interrogado, negou tudo. A equipe considerou a resposta convincente e voltou para a cozinha.
+
+Foi entao que a agente Dolores reparou no forno. A pamonha nao tinha sido roubada: estava guardada la
+dentro, embrulhada em um pano de prato, com um bilhete da cozinheira. O bilhete dizia que aquela pamonha
+era do turno da noite e que, se alguma capivara encostasse nela, o proximo prato da festa seria uma surpresa.
+
+Conclusao: a pamonha foi encontrada, examinada e, por motivos de seguranca nacional, comida pela equipe de
+investigacao. O caso esta encerrado. O bilhete foi arquivado na pasta dos assuntos perigosos, junto com a
+receita do bolo de fuba e a lista de quem deve dinheiro ao sapo.
+
+Recomendacoes: trocar o cachorro de guarda por um ganso, trocar a fechadura por uma que feche, e nunca mais
+deixar a cozinheira sem resposta. Esta mensagem deve ser cifrada antes de sair da lagoa. Quem conseguir ler
+estas palavras sem a chave ganha uma vaga no servico secreto e um chapeu de palha.
+
+Assinado: agente Dolores, chefe da secao de pamonhas, canjicas e outros assuntos de Estado

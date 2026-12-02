@@ -1,0 +1,8 @@
+# The attack on the substitution cipher of security/huffman-and-substitution, in Python with NumPy; it imports
+# the package coding of that work. tests/run-tests.sh runs ruff and the tests of tests/. The corpus comes from
+# datasets.toml (ud-portuguese-bosque); without it, the work counts an invented text and some tests are skipped.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m breaker"
+demo = "python -m breaker demo"
+clean = "rm -rf build"

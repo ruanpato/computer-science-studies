@@ -1,0 +1,108 @@
+# Analogies in Portuguese, as pairs of words with the same relation. Lines starting with # are comments, and a line
+# starting with ":" opens a relation. Every ordered couple of pairs of a relation is one question:
+# "frança paris" and "itália roma" ask which word is to "itália" as "paris" is to "frança", and expect "roma".
+# The questions are facts of geography and of grammar, in lower case, with one word on each side. None is about
+# groups of people.
+
+: country and capital
+frança paris
+itália roma
+espanha madrid
+portugal lisboa
+alemanha berlim
+inglaterra londres
+rússia moscou
+japão tóquio
+china pequim
+grécia atenas
+áustria viena
+bélgica bruxelas
+polônia varsóvia
+suécia estocolmo
+noruega oslo
+dinamarca copenhague
+egito cairo
+cuba havana
+peru lima
+hungria budapeste
+irlanda dublin
+turquia ancara
+
+: Brazilian state and capital
+bahia salvador
+ceará fortaleza
+paraná curitiba
+pernambuco recife
+amazonas manaus
+goiás goiânia
+pará belém
+alagoas maceió
+sergipe aracaju
+piauí teresina
+
+: singular and plural
+cidade cidades
+país países
+rio rios
+livro livros
+ano anos
+região regiões
+animal animais
+canção canções
+jogo jogos
+língua línguas
+montanha montanhas
+hospital hospitais
+avião aviões
+mês meses
+flor flores
+navio navios
+estação estações
+jornal jornais
+árvore árvores
+mar mares
+
+: infinitive and third person of the past
+escrever escreveu
+receber recebeu
+perder perdeu
+vencer venceu
+nascer nasceu
+publicar publicou
+começar começou
+ganhar ganhou
+criar criou
+chegar chegou
+terminar terminou
+entrar entrou
+abrir abriu
+decidir decidiu
+partir partiu
+assumir assumiu
+
+: adjective and its opposite
+grande pequeno
+alto baixo
+novo velho
+rápido lento
+primeiro último
+maior menor
+melhor pior
+superior inferior
+positivo negativo
+interno externo
+quente frio
+
+: verb and noun of the action
+construir construção
+produzir produção
+destruir destruição
+participar participação
+formar formação
+publicar publicação
+explorar exploração
+criar criação
+educar educação
+organizar organização
+administrar administração
+comunicar comunicação

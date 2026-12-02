@@ -1,0 +1,23 @@
+# Groups of words in Portuguese, for the map of the vectors and for the measure of how well they separate. Lines starting
+# with # are comments, and a line starting with ":" opens a group. None is about groups of people.
+
+: months
+janeiro março abril maio junho julho setembro novembro
+
+: colours
+azul vermelho verde amarelo branco preto cinza roxo
+
+: animals
+gato cavalo cachorro porco coelho galinha peixe rato
+
+: instruments
+guitarra piano violino flauta violão bateria trompete saxofone
+
+: sciences
+física química biologia matemática geologia astronomia botânica ecologia
+
+: countries
+frança itália espanha alemanha portugal japão china grécia
+
+: parts of the body
+braço perna pescoço joelho ombro cabeça pulmão fígado

@@ -9,7 +9,7 @@ becomes a VHDL description that a simulator can check.
 
 **Before reading:** binary numbers and the operations AND, OR and NOT.
 **In this repository:** [digital systems](../digital-systems/README.md), the Gray code converters and the
-adders in VHDL.
+adders in VHDL; [sequential circuits](../sequential-circuits/README.md), a 6-bit adder in two's complement.
 
 ## Boolean functions and XOR
 
@@ -132,10 +132,44 @@ $$
 T_{\text{ripple}}(n) = \Theta(n)
 $$
 
-The adders of this repository do not ripple from bit to bit: they compute every carry of a 4-bit block
+The 6-bit [`signed_adder.vhd`](../sequential-circuits/signed-adder/signed_adder.vhd) ripples like this. The
+adders of the digital systems work do not: they compute every carry of a 4-bit block
 from the inputs directly, which is the subject of [carry lookahead](carry-lookahead.md). The sum of each
 bit is still the full-adder sum: `sum(1) <= x(1) xor y(1) xor carry(1);` in
 [`adder_4_bits.vhd`](../digital-systems/eight-bit-adder/adder_4_bits.vhd).
+
+### Negative numbers in two's complement
+
+In **two's complement** with $n$ bits, the top bit has a negative weight:
+
+$$
+x = -x_{n-1} \, 2^{n-1} + \sum_{i=0}^{n-2} x_i \, 2^i
+$$
+
+Six bits go from $-32$ (`100000`) to $31$ (`011111`). To change the sign of a number, invert every bit and
+add 1: $7$ is `000111`, its bits inverted are `111000`, and one more is `111001`, which is
+$-32 + 16 + 8 + 1 = -7$.
+
+The same adder serves both readings. The weight of the top bit changes by $2^n$ between them, and the adder
+works modulo $2^n$, so it does not notice. Subtraction comes for free: $x - y = x + \overline{y} + 1$, with the
+1 going in as the first carry.
+
+What changes is how to tell that the result does not fit. For numbers without sign, the carry out of the last
+bit says it. For two's complement it is the **overflow**: two numbers of the same sign whose sum shows the
+other sign. That happens exactly when the carry into the top bit and the carry out of it differ:
+
+$$
+\text{overflow} = c_n \oplus c_{n-1}
+$$
+
+| Sum in six bits | Result | $c_6$ | $c_5$ | Overflow |
+|---|---|---|---|---|
+| $20 + (-7)$: `010100 + 111001` | `001101` = 13 | 1 | 1 | 0: correct, and the carry out is dropped |
+| $31 + 1$: `011111 + 000001` | `100000` = $-32$ | 0 | 1 | 1: 32 does not fit |
+| $-32 + (-1)$: `100000 + 111111` | `011111` = 31 | 1 | 0 | 1: $-33$ does not fit |
+
+[`signed_adder.vhd`](../sequential-circuits/signed-adder/signed_adder.vhd) is this adder, with one full adder
+per bit, and its testbench compares all the sums of two 6-bit numbers with integers.
 
 ## Common mistakes
 

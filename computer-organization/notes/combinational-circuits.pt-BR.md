@@ -10,7 +10,8 @@ conferir.
 
 **Antes de ler:** números binários e as operações AND, OR e NOT.
 **Neste repositório:** [sistemas digitais](../digital-systems/README.pt-BR.md), os conversores de código Gray
-e os somadores em VHDL.
+e os somadores em VHDL; [circuitos sequenciais](../sequential-circuits/README.pt-BR.md), um somador de 6 bits
+em complemento de dois.
 
 ## Funções booleanas e XOR
 
@@ -134,11 +135,45 @@ $$
 T_{\text{ripple}}(n) = \Theta(n)
 $$
 
-Os somadores deste repositório não propagam o vai-um de bit em bit: eles calculam cada vai-um de um bloco
+O [`signed_adder.vhd`](../sequential-circuits/signed-adder/signed_adder.vhd), de 6 bits, propaga assim. Os
+somadores do trabalho de sistemas digitais não: eles calculam cada vai-um de um bloco
 de 4 bits direto das entradas, que é o assunto da
 [antecipação de vai-um (carry lookahead)](carry-lookahead.pt-BR.md). A soma de cada bit continua sendo a
 soma do somador completo: `sum(1) <= x(1) xor y(1) xor carry(1);` em
 [`adder_4_bits.vhd`](../digital-systems/eight-bit-adder/adder_4_bits.vhd).
+
+### Números negativos em complemento de dois
+
+Em **complemento de dois** com $n$ bits, o bit mais alto tem peso negativo:
+
+$$
+x = -x_{n-1} \, 2^{n-1} + \sum_{i=0}^{n-2} x_i \, 2^i
+$$
+
+Seis bits vão de $-32$ (`100000`) a $31$ (`011111`). Para trocar o sinal de um número, inverta todos os bits e
+some 1: $7$ é `000111`, os bits dele invertidos são `111000`, e mais um dá `111001`, que é
+$-32 + 16 + 8 + 1 = -7$.
+
+O mesmo somador serve às duas leituras. O peso do bit mais alto muda $2^n$ de uma para a outra, e o somador
+trabalha módulo $2^n$, então ele não percebe. A subtração vem de graça: $x - y = x + \overline{y} + 1$, com o
+1 entrando como o primeiro vai-um.
+
+O que muda é como saber que o resultado não cabe. Para números sem sinal, quem diz é o vai-um que sai do
+último bit. Para complemento de dois é o **overflow**: dois números do mesmo sinal cuja soma mostra o outro
+sinal. Isso acontece exatamente quando o vai-um que entra no bit mais alto e o que sai dele são diferentes:
+
+$$
+\text{overflow} = c_n \oplus c_{n-1}
+$$
+
+| Soma em seis bits | Resultado | $c_6$ | $c_5$ | Overflow |
+|---|---|---|---|---|
+| $20 + (-7)$: `010100 + 111001` | `001101` = 13 | 1 | 1 | 0: certo, e o vai-um que sai é descartado |
+| $31 + 1$: `011111 + 000001` | `100000` = $-32$ | 0 | 1 | 1: 32 não cabe |
+| $-32 + (-1)$: `100000 + 111111` | `011111` = 31 | 1 | 0 | 1: $-33$ não cabe |
+
+[`signed_adder.vhd`](../sequential-circuits/signed-adder/signed_adder.vhd) é esse somador, com um somador
+completo por bit, e o testbench dele compara todas as somas de dois números de 6 bits com inteiros.
 
 ## Erros comuns
 

@@ -5,9 +5,26 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Writes the price table of the products to a text file in UTF-8. */
+/** The price table of the products, and its copy in a text file in UTF-8. */
 final class PriceList {
     private PriceList() {}
+
+    /**
+     * The table of what {@code quantity} units of each item cost, by the rule of its kind.
+     *
+     * @throws InvalidQuantityException if the quantity is negative
+     */
+    static Table table(List<? extends Product> items, int quantity) {
+        Table table = new Table(true, "Kind", "Name", "Rule", "Total");
+        for (Product item : items) {
+            table.add(
+                    item.kind(),
+                    item.name(),
+                    item.pricingRule(),
+                    item.priceFor(quantity).toString());
+        }
+        return table;
+    }
 
     /**
      * Writes what {@code quantity} units of each product cost to {@code file}, replacing what it
@@ -17,7 +34,7 @@ final class PriceList {
      * @throws IOException if the file cannot be opened or written
      */
     static void save(Path file, List<? extends Product> products, int quantity) throws IOException {
-        Table table = ProductsMenu.priceTable(products, quantity);
+        Table table = table(products, quantity);
         try (Writer out = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             out.write("|   Price of " + quantity + " of each product|\n");
             out.write(table.toString());

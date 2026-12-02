@@ -188,7 +188,7 @@ class ProductErrorsTest {
     }
 
     @Test
-    void theSampleCatalogBuildsWithoutErrors() {
-        assertEquals(7, Program.sampleCatalog().products().size());
+    void theSampleStoreBuildsWithoutErrors() {
+        assertEquals(7, SampleStore.create().catalog().products().size());
     }
 }

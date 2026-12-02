@@ -29,8 +29,7 @@ class PriceListTest {
         PriceList.save(file, products, 3);
 
         String expected =
-                "|   Price of 3 of each product|\n"
-                        + ProductsMenu.priceTable(products, 3).toString();
+                "|   Price of 3 of each product|\n" + PriceList.table(products, 3).toString();
         assertEquals(expected, new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
     }
 

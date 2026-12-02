@@ -52,7 +52,7 @@ class ProductTest {
     void thePriceTableHasOneAlignedRowPerProduct() {
         List<Product> products = Arrays.asList(drink, returnable, snack);
 
-        String[] lines = ProductsMenu.priceTable(products, 3).toString().split("\n");
+        String[] lines = PriceList.table(products, 3).toString().split("\n");
 
         assertEquals(4, lines.length);
         for (String line : lines) {

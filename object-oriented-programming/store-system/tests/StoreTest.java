@@ -2,30 +2,21 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import java.util.Scanner;
 
 class StoreTest {
-    private final InputStream standardInput = System.in;
-
-    @AfterEach
-    void restoreStandardInput() {
-        System.setIn(standardInput);
-    }
-
     @Test
     void addingACustomerLeavesTheOtherCustomersAsTheyWere() {
-        String typed = "\nMaria\nnone\n+1-555-012-3456\n1\n";
-        System.setIn(new ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)));
-        Customer coltrane = new Customer("Coltrane", "none", true, "+1-001-709-1967");
+        Store store = new Store(new Company("Bodega do Joãozin", "none", "none"));
+        store.customers().add(new Customer("Coltrane", "none", true, "+1-001-709-1967"));
+        Scanner in = new Scanner("1\nMaria\nnone\n+1-555-012-3456\n1\n0\n");
 
-        Customer maria = coltrane.addCustomer(new ArrayList<>());
+        new CustomersMenu(store, in).show();
 
+        Customer coltrane = store.customers().get(0);
+        Customer maria = store.customers().get(1);
         assertEquals("+1-001-709-1967", coltrane.customerPhone);
         assertEquals("Maria", maria.customerName);
         assertEquals("+1-555-012-3456", maria.customerPhone);

@@ -1,7 +1,8 @@
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Paths;
-import java.util.*;
+import java.util.List;
+import java.util.Scanner;
 
 /**
  * The menu of the products: register, sell, restock, list, show one and price them all. It knows
@@ -12,11 +13,11 @@ import java.util.*;
  */
 class ProductsMenu {
     private final Catalog catalog;
+    private final Scanner in;
 
-    Scanner in = new Scanner(System.in);
-
-    public ProductsMenu(Catalog catalog) {
-        this.catalog = catalog;
+    public ProductsMenu(Store store, Scanner in) {
+        this.catalog = store.catalog();
+        this.in = in;
     }
 
     public void show() {
@@ -50,8 +51,7 @@ class ProductsMenu {
                 case 0:
                     break;
                 case 1938:
-                    System.out.println("\n\n|   Exiting...|\n\n");
-                    System.exit(0);
+                    MainMenu.exit();
                     break;
                 default:
                     System.out.println("\n\n|   Invalid option|\n\n");
@@ -72,8 +72,7 @@ class ProductsMenu {
             return;
         }
         System.out.print("|\n|   Enter the data of the product:|\n|   Name: ");
-        String name = in.nextLine();
-        name = in.nextLine();
+        String name = Input.lineAfterNumber(in);
         try {
             catalog.add(readProduct(kind, name));
             System.out.print("|\n\n\n");
@@ -165,8 +164,7 @@ class ProductsMenu {
     /** Asks for the name of a product and returns it, or says it is missing and returns null. */
     private Product askForProduct() {
         System.out.print("\n|   Enter the name of the product: ");
-        String name = in.nextLine();
-        name = in.nextLine();
+        String name = Input.lineAfterNumber(in);
         System.out.println("|\n");
         try {
             return catalog.find(name);
@@ -185,8 +183,7 @@ class ProductsMenu {
 
     public void showProduct() {
         System.out.print("\n\n|   Enter the name of the product whose data you want to see: ");
-        String name = in.nextLine();
-        name = in.nextLine();
+        String name = Input.lineAfterNumber(in);
         System.out.println("|");
         try {
             System.out.println("\n|   Data of product " + "|" + catalog.find(name));
@@ -203,8 +200,7 @@ class ProductsMenu {
         System.out.print("\n\n|   Enter the quantity: ");
         int quantity = Input.nextInt(in);
         System.out.print("|\n|   Enter the name of the file: ");
-        String name = in.nextLine();
-        name = in.nextLine();
+        String name = Input.lineAfterNumber(in);
         System.out.print("|\n\n");
         try {
             PriceList.save(
@@ -235,29 +231,12 @@ class ProductsMenu {
         int quantity = Input.nextInt(in);
         System.out.println("|\n");
         try {
-            Table table = priceTable(catalog.products(), quantity);
+            Table table = PriceList.table(catalog.products(), quantity);
             System.out.println("|   Price of " + quantity + " of each product|");
             System.out.print(table);
         } catch (InvalidQuantityException e) {
             System.out.println("|   " + e.getMessage() + "|");
         }
         System.out.println();
-    }
-
-    /**
-     * The table of what {@code quantity} units of each item cost, by the rule of its kind.
-     *
-     * @throws InvalidQuantityException if the quantity is negative
-     */
-    public static Table priceTable(List<? extends Product> items, int quantity) {
-        Table table = new Table(true, "Kind", "Name", "Rule", "Total");
-        for (Product item : items) {
-            table.add(
-                    item.kind(),
-                    item.name(),
-                    item.pricingRule(),
-                    item.priceFor(quantity).toString());
-        }
-        return table;
     }
 }

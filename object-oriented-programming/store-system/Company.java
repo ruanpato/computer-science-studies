@@ -1,11 +1,8 @@
-import java.util.*;
-
+/** The company that runs the store. */
 class Company implements Printable {
     public String companyTradeName;
     public String companyCnpj;
     public String companyPhone;
-
-    Scanner in = new Scanner(System.in);
 
     public Company(String companyTradeName, String companyCnpj, String companyPhone) {
         this.companyTradeName = Require.name("trade name of a company", companyTradeName);
@@ -34,29 +31,5 @@ class Company implements Printable {
                 + "|\n|   CNPJ: "
                 + this.companyCnpj
                 + "|\n";
-    }
-
-    public void showCompanies(ArrayList<Company> companies) {
-        int i;
-        for (i = 0; i < companies.size(); i++) {
-            Company aux = companies.get(i);
-            String data = aux.toString();
-            System.out.println("\n|   Data of company " + (i + 1) + "|" + data);
-        }
-    }
-
-    public void showCompany(String cnpj, ArrayList<Company> companies) { // search by cnpj
-        int find = 0, i;
-        for (i = 0; i < companies.size(); i++) {
-            Company aux = companies.get(i);
-            if (aux.companyCnpj.equals(cnpj)) {
-                String data = aux.toString();
-                System.out.println("\n|   Data of company " + "|" + data);
-                find++;
-            } else {
-
-            }
-        }
-        if (find == 0) System.out.println("|   No company has the CNPJ given.|");
     }
 }

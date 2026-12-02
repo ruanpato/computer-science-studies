@@ -257,17 +257,17 @@ diante):
 
 ```java
 interface Priced {
-    double unitPrice();
+    Money unitPrice();
 
-    default double priceFor(int quantity) {
-        return unitPrice() * quantity;
+    default Money priceFor(int quantity) {
+        return unitPrice().times(quantity);
     }
     ...
 }
 
 abstract class Product implements Priced, Printable {
     ...
-    public double sell(int amount) {
+    public Money sell(int amount) {
         stock -= amount;
         return priceFor(amount); // which priceFor? the one of the object's class
     }
@@ -280,26 +280,26 @@ que sobrescreve, e `Snack` dá de graça um salgado a cada três:
 ```java
 class ReturnableDrink extends Drink {
     @Override
-    public double priceFor(int quantity) {
-        return super.priceFor(quantity) + deposit * quantity;
+    public Money priceFor(int quantity) {
+        return super.priceFor(quantity).plus(deposit.times(quantity));
     }
 }
 
 class Snack extends Product {
     @Override
-    public double priceFor(int quantity) {
-        return unitPrice() * (quantity - quantity / 3);
+    public Money priceFor(int quantity) {
+        return unitPrice().times(quantity - quantity / 3);
     }
 }
 ```
 
-Quando o menu de produtos vende três unidades, ele chama `sell` numa variável do tipo `Product`. `sell` é
+Quando alguém compra três unidades, `Store` chama `sell` numa variável do tipo `Product`. `sell` é
 escrito uma vez, em `Product`, mas a sua chamada a `priceFor` é resolvida em tempo de execução pela classe
 do objeto, um mecanismo chamado *despacho dinâmico*:
 
 ```mermaid
 sequenceDiagram
-    participant M as ProductsMenu
+    participant M as Store
     participant P as Product (um Snack)
     M->>P: sell(3)
     Note over P: stock -= 3
@@ -326,22 +326,22 @@ Sem os métodos sobrescritos, o cálculo do preço teria de perguntar a cada obj
 não está no repositório):
 
 ```java
-double total;
+Money total;
 if (product instanceof ReturnableDrink) {
     ReturnableDrink returnable = (ReturnableDrink) product;
-    total = (returnable.unitPrice() + returnable.deposit()) * quantity;
+    total = returnable.unitPrice().plus(returnable.deposit()).times(quantity);
 } else if (product instanceof Snack) {
-    total = product.unitPrice() * (quantity - quantity / 3);
+    total = product.unitPrice().times(quantity - quantity / 3);
 } else {
-    total = product.unitPrice() * quantity;
+    total = product.unitPrice().times(quantity);
 }
 ```
 
 A ordem dos testes importa (`ReturnableDrink` também é um `Drink`), a cadeia se repete onde quer que um
 preço seja preciso, e um tipo novo de produto obriga a achar todas as cadeias. Com
-`product.priceFor(quantity)`, a regra mora na classe do produto, e um tipo novo é uma classe nova. O único
-lugar em que a loja ainda escolhe pelo tipo é o menu de cadastro, onde o tipo digitado escolhe o
-construtor: um objeto precisa existir antes de responder a uma chamada.
+`product.priceFor(quantity)`, a regra mora na classe do produto, e um tipo novo é uma classe nova. A loja
+ainda escolhe pelo tipo em dois lugares, o menu de cadastro e a leitura de um arquivo, onde o tipo digitado
+ou lido escolhe o construtor: um objeto precisa existir antes de responder a uma chamada.
 
 ### Interfaces ou uma classe abstrata
 
@@ -365,12 +365,14 @@ todos os objetos. O `Employee` da loja numera os seus objetos com um:
 ```java
 public static int employeeIdSequence = 0;
 ...
-this.employeeId = Employee.employeeIdSequence++;
+this.employeeId = Require.atLeast("id of an employee", 0, employeeId);
+Employee.employeeIdSequence = Math.max(Employee.employeeIdSequence, employeeId + 1);
 ```
 
-Os três funcionários de exemplo recebem os ids 0, 1 e 2, e o contratado pelo menu recebe 3. Ler o atributo
-como `this.employeeIdSequence` também funciona, mas esconde que ele é compartilhado; o `javac -Xlint` avisa
-sobre isso.
+Um funcionário novo pega o valor do contador como id, e um lido de um arquivo já tem o seu; os dois deixam o
+contador depois do maior id até então. Os três funcionários de exemplo recebem os ids 0, 1 e 2, e o
+contratado pelo menu recebe 3. Ler o atributo como `this.employeeIdSequence` também funciona, mas esconde
+que ele é compartilhado; o `javac -Xlint` avisa sobre isso.
 
 ## Erros comuns
 
@@ -411,7 +413,7 @@ testes; o último está descrito nas limitações dos trabalhos que o têm.
    corpos de `priceFor` rodam para calcular isso? Confira cadastrando uma no menu de produtos da loja e
    dando o preço de quatro de cada produto com a opção 6.
 7. Acrescente de cabeça à loja um tipo de produto vendido por peso. Que classe você escreve, que métodos
-   ela precisa ter, e que linha de `ProductsMenu` muda?
+   ela precisa ter, e que linhas de `ProductsMenu` e de `StoreFile` mudam?
 
 ## Referências
 

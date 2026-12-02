@@ -22,33 +22,39 @@ exception and its stack trace.
 
 The Corote has 150 bottles in stock, and someone asks for 151 in the products menu.
 
-1. `ProductsMenu.sellProduct` finds the Corote and calls `product.sell(151)` inside a `try`.
+1. `ProductsMenu.sellProduct` calls `store.sell("Corote", 151)` inside a `try`. `Store.sell` finds the Corote
+   and calls `product.sell(151)`, without a `try`.
 2. `Product.sell` checks the amount, which is at least 1, then the stock, which is smaller than the amount,
    and throws:
 
    ```java
-   public double sell(int amount) throws InsufficientStockException {
+   public Money sell(int amount) throws InsufficientStockException {
        Require.atLeast("quantity to sell", 1, amount);
        if (!checkStock(amount)) {
            throw new InsufficientStockException(name, stock, amount);
        }
-       double total = priceFor(amount);
+       Money total = priceFor(amount);
        stock -= amount; // never reached for 151
        return total;
    }
    ```
 
 3. The lines after `throw` do not run, so the stock is still 150.
-4. The exception reaches `sellProduct`, whose `catch` prints the message, and the menu shows itself again.
+4. `Store.sell` has no `catch`, so it stops too, before it records a sale.
+5. The exception reaches `sellProduct`, whose `catch` prints the message, and the menu shows itself again.
 
 ```mermaid
 sequenceDiagram
     participant M as ProductsMenu.sellProduct
+    participant S as Store.sell
     participant P as Product.sell
-    M->>P: sell(151)
+    M->>S: sell("Corote", 151)
+    S->>P: sell(151)
     Note over P: amount ≥ 1: passes
     Note over P: 151 > stock 150
-    P--)M: throws InsufficientStockException(available 150, requested 151)
+    P--)S: throws InsufficientStockException(available 150, requested 151)
+    Note over S: no catch: no sale is recorded
+    S--)M: the same exception
     Note over M: catch: "Less in stock than requested", "Sale not made."
 ```
 
@@ -74,6 +80,7 @@ classDiagram
     StoreException <|-- UnknownProductException
     StoreException <|-- DuplicateProductException
     StoreException <|-- InsufficientStockException
+    StoreException <|-- StoreFileException
     class StoreException {
         <<abstract>>
     }
@@ -81,12 +88,13 @@ classDiagram
 
 | Exception | Kind | Thrown when |
 |---|---|---|
-| `InvalidPriceException` | unchecked | a price, a deposit or a salary is negative or not a number |
+| `InvalidPriceException` | unchecked | a price, a deposit or a salary is negative, or an amount of money has more than two decimals |
 | `InvalidQuantityException` | unchecked | a stock is negative, a volume is not above 0, a sale or a restock is of less than one unit, or a price is asked for a negative quantity |
 | `InvalidNameException` | unchecked | a name, a trade name, a filling or a file name is blank |
 | `UnknownProductException` | checked | no product of the catalog has the name typed |
 | `DuplicateProductException` | checked | a product is added under a name the catalog already has |
 | `InsufficientStockException` | checked | a sale asks for more units than the stock holds |
+| `StoreFileException` | checked | a line of a store file does not follow the format; it wraps the message of the exception above that found the problem, with the number of the line |
 
 The unchecked ones extend `IllegalArgumentException`, the exception the Java library throws for a bad
 argument, and they come from the constructors and methods that check their arguments. Code that passes
@@ -95,7 +103,7 @@ menus, which build objects from what someone typed, catch them. The checked ones
 argument valid: a sale of 151 is a valid quantity, the stock is just smaller. The compiler makes sure
 that each caller of `Catalog.find`, `Catalog.add` and `Product.sell` plans for that.
 
-`StoreException` is `abstract`, so a `catch (StoreException e)` would cover the three, but nothing throws
+`StoreException` is `abstract`, so a `catch (StoreException e)` would cover the four, but nothing throws
 a `StoreException` that is not one of them.
 
 ## Validate first, then change
@@ -161,11 +169,12 @@ try {
 ```
 
 The first form is shorter, closes several resources in the reverse order of their opening, and keeps the
-first exception when `close` throws another one. `PriceList.save` declares `IOException`, and the products
-menu catches it and says which file could not be written.
+first exception when `close` throws another one. `PriceList.save` declares `IOException`, and
+`FileQuestion.write`, which the menus call to write any file, catches it and says which file could not be
+written. [Saving objects to files](saving-objects-to-files.md) goes on from here, with the store file.
 
-The store does not close its `Scanner` objects on the console: closing one closes `System.in`, and the
-other menus could no longer read.
+The store does not close its `Scanner` on the console, which all the menus share: closing it closes
+`System.in`, and no menu could read any more.
 
 ## Common mistakes
 

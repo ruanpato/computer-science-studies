@@ -255,17 +255,17 @@ interface (Java 8 and later):
 
 ```java
 interface Priced {
-    double unitPrice();
+    Money unitPrice();
 
-    default double priceFor(int quantity) {
-        return unitPrice() * quantity;
+    default Money priceFor(int quantity) {
+        return unitPrice().times(quantity);
     }
     ...
 }
 
 abstract class Product implements Priced, Printable {
     ...
-    public double sell(int amount) {
+    public Money sell(int amount) {
         stock -= amount;
         return priceFor(amount); // which priceFor? the one of the object's class
     }
@@ -278,26 +278,26 @@ overrides through `super`, and `Snack` gives every third snack away:
 ```java
 class ReturnableDrink extends Drink {
     @Override
-    public double priceFor(int quantity) {
-        return super.priceFor(quantity) + deposit * quantity;
+    public Money priceFor(int quantity) {
+        return super.priceFor(quantity).plus(deposit.times(quantity));
     }
 }
 
 class Snack extends Product {
     @Override
-    public double priceFor(int quantity) {
-        return unitPrice() * (quantity - quantity / 3);
+    public Money priceFor(int quantity) {
+        return unitPrice().times(quantity - quantity / 3);
     }
 }
 ```
 
-When the products menu sells three units, it calls `sell` on a variable of type `Product`. `sell` is
+When someone buys three units, `Store` calls `sell` on a variable of type `Product`. `sell` is
 written once, in `Product`, but its call to `priceFor` is resolved at run time by the class of the object,
 a mechanism called *dynamic dispatch*:
 
 ```mermaid
 sequenceDiagram
-    participant M as ProductsMenu
+    participant M as Store
     participant P as Product (a Snack)
     M->>P: sell(3)
     Note over P: stock -= 3
@@ -324,22 +324,22 @@ Without the overriding methods, pricing would have to ask each object what it is
 repository):
 
 ```java
-double total;
+Money total;
 if (product instanceof ReturnableDrink) {
     ReturnableDrink returnable = (ReturnableDrink) product;
-    total = (returnable.unitPrice() + returnable.deposit()) * quantity;
+    total = returnable.unitPrice().plus(returnable.deposit()).times(quantity);
 } else if (product instanceof Snack) {
-    total = product.unitPrice() * (quantity - quantity / 3);
+    total = product.unitPrice().times(quantity - quantity / 3);
 } else {
-    total = product.unitPrice() * quantity;
+    total = product.unitPrice().times(quantity);
 }
 ```
 
 The order of the tests matters (`ReturnableDrink` is also a `Drink`), the chain is repeated wherever a
 price is needed, and a new kind of product means finding every chain. With `product.priceFor(quantity)`,
-the rule lives in the class of the product, and a new kind is a new class. The only place the store still
-chooses by kind is the registration menu, where the kind typed picks the constructor: an object has to
-exist before it can answer a call.
+the rule lives in the class of the product, and a new kind is a new class. The store still chooses by kind
+in two places, the registration menu and the loading of a file, where the kind typed or read picks the
+constructor: an object has to exist before it can answer a call.
 
 ### Interfaces or an abstract class
 
@@ -363,12 +363,14 @@ objects. The `Employee` of the store numbers its objects with one:
 ```java
 public static int employeeIdSequence = 0;
 ...
-this.employeeId = Employee.employeeIdSequence++;
+this.employeeId = Require.atLeast("id of an employee", 0, employeeId);
+Employee.employeeIdSequence = Math.max(Employee.employeeIdSequence, employeeId + 1);
 ```
 
-The three sample employees get the ids 0, 1 and 2, and the one hired through the menu gets 3. Reading the
-field as `this.employeeIdSequence` also works, but hides that the field is shared; `javac -Xlint` warns
-about it.
+A new employee takes the value of the counter as the id, and one loaded from a file already has an id; both
+leave the counter after the largest id so far. The three sample employees get the ids 0, 1 and 2, and the
+one hired through the menu gets 3. Reading the field as `this.employeeIdSequence` also works, but hides that
+the field is shared; `javac -Xlint` warns about it.
 
 ## Common mistakes
 
@@ -408,7 +410,7 @@ last one is described in the limitations of the works that have it.
    which bodies of `priceFor` run to compute it? Check it by registering one in the products menu of the
    store and pricing four of each product with option 6.
 7. Add a kind of product sold by weight to the store in your head. Which class do you write, which methods
-   must it have, and which line of `ProductsMenu` changes?
+   must it have, and which lines of `ProductsMenu` and `StoreFile` change?
 
 ## References
 

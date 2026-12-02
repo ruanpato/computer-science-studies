@@ -22,33 +22,39 @@ sua pilha de chamadas.
 
 O Corote tem 150 garrafas em estoque, e alguém pede 151 no menu de produtos.
 
-1. `ProductsMenu.sellProduct` acha o Corote e chama `product.sell(151)` dentro de um `try`.
+1. `ProductsMenu.sellProduct` chama `store.sell("Corote", 151)` dentro de um `try`. `Store.sell` acha o
+   Corote e chama `product.sell(151)`, sem `try`.
 2. `Product.sell` confere a quantidade, que é pelo menos 1, depois o estoque, que é menor que a quantidade,
    e lança:
 
    ```java
-   public double sell(int amount) throws InsufficientStockException {
+   public Money sell(int amount) throws InsufficientStockException {
        Require.atLeast("quantity to sell", 1, amount);
        if (!checkStock(amount)) {
            throw new InsufficientStockException(name, stock, amount);
        }
-       double total = priceFor(amount);
+       Money total = priceFor(amount);
        stock -= amount; // never reached for 151
        return total;
    }
    ```
 
 3. As linhas depois do `throw` não rodam, então o estoque continua 150.
-4. A exceção chega a `sellProduct`, cujo `catch` imprime a mensagem, e o menu se mostra de novo.
+4. `Store.sell` não tem `catch`, então também para, antes de registrar uma venda.
+5. A exceção chega a `sellProduct`, cujo `catch` imprime a mensagem, e o menu se mostra de novo.
 
 ```mermaid
 sequenceDiagram
     participant M as ProductsMenu.sellProduct
+    participant S as Store.sell
     participant P as Product.sell
-    M->>P: sell(151)
+    M->>S: sell("Corote", 151)
+    S->>P: sell(151)
     Note over P: quantidade ≥ 1: passa
     Note over P: 151 > estoque 150
-    P--)M: lança InsufficientStockException(disponível 150, pedido 151)
+    P--)S: lança InsufficientStockException(disponível 150, pedido 151)
+    Note over S: sem catch: nenhuma venda é registrada
+    S--)M: a mesma exceção
     Note over M: catch: "Less in stock than requested", "Sale not made."
 ```
 
@@ -74,6 +80,7 @@ classDiagram
     StoreException <|-- UnknownProductException
     StoreException <|-- DuplicateProductException
     StoreException <|-- InsufficientStockException
+    StoreException <|-- StoreFileException
     class StoreException {
         <<abstract>>
     }
@@ -81,12 +88,13 @@ classDiagram
 
 | Exceção | Tipo | Lançada quando |
 |---|---|---|
-| `InvalidPriceException` | não verificada | um preço, um depósito ou um salário é negativo ou não é número |
+| `InvalidPriceException` | não verificada | um preço, um depósito ou um salário é negativo, ou uma quantia de dinheiro tem mais de duas casas decimais |
 | `InvalidQuantityException` | não verificada | um estoque é negativo, um volume não é maior que 0, uma venda ou reposição é de menos de uma unidade, ou se pede o preço de uma quantidade negativa |
 | `InvalidNameException` | não verificada | um nome, um nome fantasia, um recheio ou um nome de arquivo está em branco |
 | `UnknownProductException` | verificada | nenhum produto do catálogo tem o nome digitado |
 | `DuplicateProductException` | verificada | um produto é acrescentado com um nome que o catálogo já tem |
 | `InsufficientStockException` | verificada | uma venda pede mais unidades do que o estoque tem |
+| `StoreFileException` | verificada | uma linha de um arquivo da loja não segue o formato; ela leva a mensagem da exceção acima que achou o problema, com o número da linha |
 
 As não verificadas estendem `IllegalArgumentException`, a exceção que a biblioteca do Java lança para um
 argumento ruim, e vêm dos construtores e métodos que conferem os seus argumentos. Um código que passa
@@ -95,7 +103,7 @@ os menus, que montam objetos a partir do que alguém digitou, as capturam. As ve
 com todos os argumentos válidos: uma venda de 151 é uma quantidade válida, o estoque é que é menor. O
 compilador garante que cada chamada a `Catalog.find`, `Catalog.add` e `Product.sell` se prepare para isso.
 
-`StoreException` é `abstract`, então um `catch (StoreException e)` cobriria as três, mas nada lança uma
+`StoreException` é `abstract`, então um `catch (StoreException e)` cobriria as quatro, mas nada lança uma
 `StoreException` que não seja uma delas.
 
 ## Validar primeiro, mudar depois
@@ -161,11 +169,12 @@ try {
 ```
 
 A primeira forma é mais curta, fecha vários recursos na ordem inversa da abertura e guarda a primeira
-exceção quando `close` lança outra. `PriceList.save` declara `IOException`, e o menu de produtos a captura
-e diz qual arquivo não pôde ser escrito.
+exceção quando `close` lança outra. `PriceList.save` declara `IOException`, e `FileQuestion.write`, que os
+menus chamam para escrever qualquer arquivo, a captura e diz qual arquivo não pôde ser escrito.
+[Salvar objetos em arquivos](saving-objects-to-files.pt-BR.md) continua daqui, com o arquivo da loja.
 
-A loja não fecha os seus objetos `Scanner` sobre o console: fechar um fecha o `System.in`, e os outros
-menus não conseguiriam mais ler.
+A loja não fecha o seu `Scanner` sobre o console, que todos os menus compartilham: fechá-lo fecha o
+`System.in`, e nenhum menu conseguiria mais ler.
 
 ## Erros comuns
 

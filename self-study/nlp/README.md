@@ -10,12 +10,14 @@ of its own, with its README, its `work.toml` and its tests.
 | [ngram-models](ngram-models/README.md) | n-gram language models of words and of letters, smoothed by Laplace, add-$k$ and Kneser-Ney (interpolated and backoff), their perplexity on held-out text, generation from a seed and a next-word prompt; compared with NLTK | `python` |
 | [text-classification](text-classification/README.md) | sentiment classifiers on bag-of-words and TF-IDF features of unigrams and bigrams, with the multinomial Naive Bayes and the logistic regression of [machine learning](../machine-learning/README.md); held-out and cross-validated scores against the majority baseline, the terms that weigh most, an error analysis, training on one site and testing on another, and a prompt that explains each decision; compared with scikit-learn | `python` |
 | [pos-tagging](pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](../bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python` |
+| [bpe-tokenizer](bpe-tokenizer/README.md) | a byte-pair encoding tokenizer with the standard library only: the merges learned from a corpus, any UTF-8 text encoded and given back exactly, a text format for the vocabulary, tokens per word by size of the vocabulary beside bytes, characters and words, and a view that colours the tokens and explains the training step by step; compared with the library tokenizers, whose results are saved | `python` |
 
-The corpus of the n-gram models and of the tagger, the Portuguese Bosque treebank of Universal Dependencies, and
+The corpus of the n-gram models, of the tagger and of the tokenizer, the Portuguese Bosque treebank of Universal Dependencies, and
 the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, are fetched by a script
 and listed in [datasets](../../docs/datasets.md). The ideas are explained in
-[N-gram language models](../notes/ngram-language-models.md), [Text classification](../notes/text-classification.md)
-and [Part-of-speech tagging](../notes/part-of-speech-tagging.md), and the references are in the
+[N-gram language models](../notes/ngram-language-models.md), [Text classification](../notes/text-classification.md),
+[Part-of-speech tagging](../notes/part-of-speech-tagging.md) and
+[Subword tokenization](../notes/subword-tokenization.md), and the references are in the
 [self-study references](../../docs/references/self-study.md).
 
 The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),

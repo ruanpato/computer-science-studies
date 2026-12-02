@@ -7,7 +7,7 @@ the Fibonacci numbers, troops shared among commanders, a news scraper and an API
 a study of Bayesian updating, from the binomial to the Beta-Binomial model; Markov chains, PageRank, random
 walks and Poisson processes, simulated and exact; Markov chain Monte Carlo from scratch; hidden Markov models,
 from the likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; n-gram language
-models and a part-of-speech tagger of Portuguese text; linear regression three ways, logistic regression and
+models, a part-of-speech tagger and a subword tokenizer of Portuguese text; linear regression three ways, logistic regression and
 Naive Bayes written from scratch, the validation of those models, nearest neighbours, trees and forests,
 clusters, principal components and mixtures without labels, and sentiment classifiers built on the linear models.
 Each folder below is a work of its own, with its README, its `work.toml` and its tests.
@@ -29,6 +29,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [machine-learning/linear-regression](machine-learning/linear-regression/README.md) | least squares by the normal equation, batch, mini-batch and stochastic gradient descent, Ridge and Lasso by coordinate descent, regularisation paths and feature scaling; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
 | [nlp/text-classification](nlp/text-classification/README.md) | sentiment classifiers on bag-of-words and TF-IDF features of unigrams and bigrams, with the Naive Bayes and the logistic regression of the work below; held-out and cross-validated scores against the majority baseline, the terms that weigh most, an error analysis and a prompt that explains each decision; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
 | [nlp/pos-tagging](nlp/pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
+| [nlp/bpe-tokenizer](nlp/bpe-tokenizer/README.md) | a byte-pair encoding tokenizer with the standard library only: the merges learned from a Portuguese corpus, any UTF-8 text encoded and given back exactly, a documented file, tokens per word by size of the vocabulary and a view that colours the tokens; compared with the library tokenizers, whose results are saved | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.md) | binary and softmax logistic regression by gradient descent, Gaussian and multinomial Naive Bayes, precision, recall, F1, ROC curves and calibration; compared with scikit-learn | `python` |
 | [machine-learning/model-validation](machine-learning/model-validation/README.md) | k-fold and stratified cross-validation, the bias-variance decomposition by simulation and exactly, learning and validation curves, leakage and its correction by a pipeline, nested cross-validation, bootstrap intervals, grid and random search, and a case study with a part held out; compared with scikit-learn | `python` |
 | [machine-learning/trees-and-forests](machine-learning/trees-and-forests/README.md) | k-nearest neighbours, decision trees by entropy and Gini, and random forests with the out-of-bag error and two importances of each feature; decision boundaries, trees drawn as text, DOT and Mermaid, and nested cross-validation; compared with scikit-learn, the trees split by split | `python` |
@@ -52,6 +53,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/machine-learning/linear-regression demo          # three ways to the same line, scene by scene
 ./run self-study/nlp/text-classification demo                # features, two classifiers and their mistakes
 ./run self-study/nlp/pos-tagging demo                        # tag sentences about ducks, scene by scene
+./run self-study/nlp/bpe-tokenizer demo                      # papa, pata, pato and the merges that join them
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # two classifiers, scene by scene
 ./run self-study/machine-learning/model-validation demo           # folds, curves, leaks and a case study
 ./run self-study/machine-learning/trees-and-forests demo          # a goat, her hats and three classifiers
@@ -82,5 +84,6 @@ pages recorded in its `tests/pages/`.
 | [Clusters, components and mixtures](notes/clusters-components-and-mixtures.md) | k-means and why it stops, k-means++, the elbow, the silhouette and the BIC, principal components as eigenvectors and as singular vectors, the E and M steps derived, why the likelihood never falls, and k-means and hidden Markov models as relatives of the mixture |
 | [Text classification](notes/text-classification.md) | tokens and n-grams, the bag of words and TF-IDF, Naive Bayes and logistic regression on words as one weight per term, negation marking, the majority baseline, macro F1 and cross-validation without leaks |
 | [Part-of-speech tagging](notes/part-of-speech-tagging.md) | the tagset and the baseline, the hidden Markov model of words and tags, counts with a prior, unknown words by their endings and shapes, trigrams as pairs of tags, and how to measure a tagger |
+| [Subword tokenization](notes/subword-tokenization.md) | words, characters and the units between them, the bytes of UTF-8, byte-pair encoding with its ties and its two ways of counting, why no string is learned twice, encoding in the order of the merges, special tokens, and the size of a vocabulary |
 
 The books, the papers and the manuals are in the [self-study references](../docs/references/self-study.md).

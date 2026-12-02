@@ -10,13 +10,15 @@ trabalho, com o seu README, o seu `work.toml` e os seus testes.
 | [ngram-models](ngram-models/README.pt-BR.md) | modelos de linguagem de n-gramas de palavras e de letras, suavizados por Laplace, soma $k$ e Kneser-Ney (interpolado e com backoff), a perplexidade deles num texto separado, a geração a partir de uma semente e um prompt da próxima palavra; comparado com o NLTK | `python` |
 | [text-classification](text-classification/README.pt-BR.md) | classificadores de sentimento em features de saco de palavras e TF-IDF de unigramas e bigramas, com o Naive Bayes multinomial e a regressão logística de [aprendizado de máquina](../machine-learning/README.pt-BR.md); resultados numa parte separada e em validação cruzada contra a linha de base majoritária, os termos que mais pesam, uma análise de erros, treino num site e teste em outro, e um prompt que explica cada decisão; comparado com o scikit-learn | `python` |
 | [pos-tagging](pos-tagging/README.pt-BR.md) | um etiquetador morfossintático do português como modelo oculto de Markov de uma ou duas etiquetas de contexto, decodificado pelo Viterbi dos [modelos ocultos de Markov](../bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md), com sufixos e formas para as palavras desconhecidas, a acurácia nas conhecidas e nas desconhecidas com a matriz de confusão, e um prompt que colore as etiquetas; comparado com a etiqueta mais frequente e com dois etiquetadores do NLTK | `python` |
+| [bpe-tokenizer](bpe-tokenizer/README.pt-BR.md) | um tokenizador por codificação de pares de bytes só com a biblioteca padrão: as fusões aprendidas num corpus, qualquer texto em UTF-8 codificado e devolvido exatamente, um formato de texto para o vocabulário, os tokens por palavra por tamanho do vocabulário ao lado de bytes, caracteres e palavras, e uma visão que colore os tokens e explica o treino passo a passo; comparado com a biblioteca tokenizers, cujos resultados estão gravados | `python` |
 
-O corpus dos modelos de n-gramas e do etiquetador, o treebank Bosque do português do Universal Dependencies, e o
+O corpus dos modelos de n-gramas, do etiquetador e do tokenizador, o treebank Bosque do português do Universal Dependencies, e o
 dataset dos classificadores, o Sentiment Labelled Sentences do repositório UCI, são baixados por um script e
 listados em [datasets](../../docs/datasets.md). As ideias estão explicadas em
 [modelos de linguagem de n-gramas](../notes/ngram-language-models.pt-BR.md), em
-[classificação de texto](../notes/text-classification.pt-BR.md) e em
-[etiquetagem morfossintática](../notes/part-of-speech-tagging.pt-BR.md), e as referências estão nas
+[classificação de texto](../notes/text-classification.pt-BR.md), em
+[etiquetagem morfossintática](../notes/part-of-speech-tagging.pt-BR.md) e em
+[tokenização em subpalavras](../notes/subword-tokenization.pt-BR.md), e as referências estão nas
 [referências de estudo por conta própria](../../docs/references/self-study.md).
 
 O [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),

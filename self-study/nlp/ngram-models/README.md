@@ -139,7 +139,8 @@ $ printf 'O pato\nA pata Gertrudes\n\n' | ./run self-study/nlp/ngram-models run 
   an n-gram model keeps only the last $n - 1$ words of each history. Each sentence is padded with $n - 1$
   start markers `<s>` and one end marker `</s>`, which is predicted like a word.
 - **Vocabulary.** Words seen at least `--min-count` times, plus `</s>` and `<unk>`, which stands for every
-  other word, so that held-out text never meets a word the model cannot score.
+  other word, so that held-out text never meets a word the model cannot score. The
+  [byte-pair encoding tokenizer](../bpe-tokenizer/README.md) cuts rare words into parts instead, and needs no `<unk>`.
 - **Maximum likelihood.** $P(w \mid h) = c(h\,w)/c(h)$: every unseen n-gram gets zero.
 - **Laplace and add-$k$.** $P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)$; Laplace is $k = 1$.
 - **Kneser-Ney.** Subtracts a discount $d$ from every count and gives the mass taken to a lower order,

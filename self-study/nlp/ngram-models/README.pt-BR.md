@@ -142,6 +142,8 @@ $ printf 'O pato\nA pata Gertrudes\n\n' | ./run self-study/nlp/ngram-models run 
   como uma palavra.
 - **Vocabulário.** As palavras vistas pelo menos `--min-count` vezes, mais `</s>` e `<unk>`, que representa
   todas as outras, para que o texto de teste nunca encontre uma palavra que o modelo não sabe pontuar.
+  O [tokenizador por codificação de pares de bytes](../bpe-tokenizer/README.pt-BR.md) corta as palavras raras em partes e
+  dispensa o `<unk>`.
 - **Máxima verossimilhança.** $P(w \mid h) = c(h\,w)/c(h)$: todo n-grama não visto recebe zero.
 - **Laplace e soma $k$.** $P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)$; Laplace é $k = 1$.
 - **Kneser-Ney.** Subtrai um desconto $d$ de cada contagem e dá a massa retirada a uma ordem mais baixa,

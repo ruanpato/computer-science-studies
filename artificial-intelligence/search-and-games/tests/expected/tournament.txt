@@ -1,0 +1,8 @@
+6 deals for each pair, each played from both sides: 12 games per pair
+  player  v. open  v. course  v. random  won  drawn  lost  total  share
+  open          -         10         10   20      0     4     20  83.3%
+  course        2          -          8    9      2    13     10  41.7%
+  random        2          4          -    5      2    17      6  25.0%
+
+  Each cell counts the wins of the row against the column, with a draw as half a win.
+exit 0

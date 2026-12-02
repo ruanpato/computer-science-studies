@@ -1,0 +1,7 @@
+# Search and game playing in Python: breadth-first search and A* on the board of the minesweeper, minimax and
+# alpha-beta on dominoes; tests/run-tests.sh runs the unit tests, the comparisons and the end-to-end runs.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m searchgames"
+demo = "sh demo.sh"
+clean = "rm -rf build"

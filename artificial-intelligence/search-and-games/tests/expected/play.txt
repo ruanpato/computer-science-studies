@@ -1,0 +1,37 @@
+Dominoes against Dona Zuleide (fair)
+  Type the two numbers of a piece, such as 3 5. 'hint' asks for advice, 'quit' leaves.
+  When nothing fits you draw or pass without being asked.
+
+
+  (the table is empty)
+  the other hand: 7, the pile: 14
+  your hand: [0|0] [0|3] [0|4] [2|4] [2|6] [3|5] [4|6]
+your piece> hint
+  Dona Zuleide would play [0|0].
+your piece> 6 6
+  [6|6] is not in your hand.
+your piece> 3 x
+  Type two numbers from 0 to 6, such as 3 5, or 'hint', or 'quit'.
+your piece> 0 0
+  Dona Zuleide (fair) draws.
+  Dona Zuleide (fair) draws.
+  Dona Zuleide (fair) draws.
+  Dona Zuleide (fair) draws.
+  Dona Zuleide (fair) draws.
+  Dona Zuleide (fair) plays [0|6].
+
+  [0|0][0|6]
+  the other hand: 11, the pile: 9
+  your hand: [0|3] [0|4] [2|4] [2|6] [3|5] [4|6]
+your piece> 2 4
+  [2|4] does not fit: the ends are 0 and 6.
+your piece> 4 6
+  Dona Zuleide (fair) plays [4|4].
+
+  [0|0][0|6][6|4][4|4]
+  the other hand: 10, the pile: 9
+  your hand: [0|3] [0|4] [2|4] [2|6] [3|5]
+your piece> quit
+
+You leave the table. The pieces stay where they are.
+exit 0

@@ -1,0 +1,13 @@
+20 fields of 7x7, seeds 1 to 20, cost model 'steps'
+  search        expanded (mean)  of BFS  cost (mean)  cheapest path
+  BFS                    3206.4  100.0%        18.40       20 of 20
+  uniform cost           3206.4  100.0%        18.40       20 of 20
+  A* count               1450.8   45.2%        18.40       20 of 20
+  A* farthest             163.1    5.1%        18.40       20 of 20
+  A* tree                 211.3    6.6%        18.40       20 of 20
+  A* both                 109.4    3.4%        18.40       20 of 20
+  A* sum                   46.0    1.4%        23.95        0 of 20
+
+  A state is expanded when it leaves the frontier, is not a goal, and its successors are
+  computed. The count is the same for every search.
+exit 0

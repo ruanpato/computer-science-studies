@@ -1,0 +1,12 @@
+The 6279 states of 10 fields of 5x5, cost model 'steps'
+  heuristic  states with h > h*  admissible here  mean of h / h*
+  zero                        0              yes            0.0%
+  count                       0              yes           41.8%
+  farthest                    0              yes           93.9%
+  tree                        0              yes           82.9%
+  both                        0              yes           96.5%
+  sum                      3822               no          125.4%
+
+  h* is the exact cost of finishing from a state, computed backwards from the goals.
+  The README shows why the first five can never be above it, on any field.
+exit 0

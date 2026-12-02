@@ -1,0 +1,10 @@
+Positions expanded (mean) in 30 positions of dominoes: the first move of 15 deals,
+and 15 positions a few actions into other games
+  depth  minimax  alpha-beta  alpha-beta, ordered  iterative deepening  same value
+      2      6.0         6.0                  6.0                  7.0    30 of 30
+      4     50.4        31.7                 23.4                 41.6    30 of 30
+      6    268.1       102.1                 54.1                131.4    30 of 30
+
+  A position is expanded when its successors are computed; finished games and positions at
+  the depth limit are not. Iterative deepening adds up the passes of every depth.
+exit 0

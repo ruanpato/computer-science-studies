@@ -20,7 +20,7 @@ class Score:
 
     @property
     def points(self) -> float:
-        """One point for a win and half a point for a draw."""
+        """The wins, with a draw as half a win."""
         return self.won + self.drawn / 2
 
     def add(self, result: int) -> None:

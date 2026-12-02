@@ -1,0 +1,2 @@
+stderr: searchgames: cannot read fields/nowhere.txt: No such file or directory
+exit 2

@@ -1,0 +1,5 @@
+stderr: usage: python -m searchgames compare [-h] [--no-color] [--seed SEED]
+stderr:                                      [--costs {steps,nerves}] [--size SIZE]
+stderr:                                      [--boards BOARDS]
+stderr: python -m searchgames compare: error: argument --size: 40 is not between 2 and 9
+exit 2

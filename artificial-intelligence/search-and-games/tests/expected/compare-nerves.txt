@@ -1,0 +1,13 @@
+10 fields of 7x7, seeds 1 to 10, cost model 'nerves'
+  search        expanded (mean)  of BFS  cost (mean)  cheapest path
+  BFS                    3486.8  100.0%        28.00        4 of 10
+  uniform cost           2974.3   85.3%        26.80       10 of 10
+  A* count               1778.8   51.0%        26.80       10 of 10
+  A* farthest             478.5   13.7%        26.80       10 of 10
+  A* tree                 547.0   15.7%        26.80       10 of 10
+  A* both                 386.6   11.1%        26.80       10 of 10
+  A* sum                  103.4    3.0%        30.50        1 of 10
+
+  A state is expanded when it leaves the frontier, is not a goal, and its successors are
+  computed. The count is the same for every search.
+exit 0

@@ -1,0 +1,2 @@
+stderr: searchgames: unknown player 'wizard'; use one of: random, course, fair, open
+exit 2

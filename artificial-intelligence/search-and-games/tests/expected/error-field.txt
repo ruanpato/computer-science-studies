@@ -1,0 +1,2 @@
+stderr: searchgames: tests/broken-field.txt: line 2, column 2: '?' is not a cell; use '*' for a bomb, '.' for a safe cell and 'S' for the start
+exit 2

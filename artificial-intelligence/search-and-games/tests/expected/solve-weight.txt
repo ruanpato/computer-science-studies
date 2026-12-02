@@ -1,0 +1,25 @@
+A 7x7 field with 7 bombs
+    1 2 3 4 5 6 7
+  1 @ 2 2 1 1 * 1
+  2 1 * * 2 2 1 1
+  3 1 2 3 * 1 . .
+  4 1 1 2 2 2 1 .
+  5 1 * 2 2 * 1 .
+  6 1 2 * 2 1 1 .
+  7 . 1 1 1 . . .
+  @ Jurema, * a live bomb, a number: the live bombs around the cell
+
+The path found by A* with the heuristic 'both' and weight 3, cost model 'nerves'
+  bomb  actions                  cost  total  left
+     1  right, disarm down          4      4     6
+     2  right, disarm down          3      7     5
+     3  right x2, disarm right      4     11     4
+     4  left, down, disarm down     4     15     3
+     5  down x3, disarm right       7     22     2
+     6  left, disarm down           4     26     1
+     7  disarm left                 1     27     0
+
+  17 actions, cost 27
+  96 states expanded, 361 generated, at most 114 in the frontier
+  The cheapest path may cost less, but this one costs at most 3 times it.
+exit 0

@@ -52,6 +52,20 @@ sha256 = "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
 licence = "CC BY-SA 4.0"
 source = "https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt"
 
+# The development and test files of the same treebank. With the training file above, used by
+# self-study/nlp/pos-tagging.
+[datasets.ud-portuguese-bosque-dev]
+url = "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.19/pt_bosque-ud-dev.conllu"
+sha256 = "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
+licence = "CC BY-SA 4.0"
+source = "https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt"
+
+[datasets.ud-portuguese-bosque-test]
+url = "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.19/pt_bosque-ud-test.conllu"
+sha256 = "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
+licence = "CC BY-SA 4.0"
+source = "https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt"
+
 # Airfoil Self-Noise, UCI Machine Learning Repository: 1503 wind-tunnel measurements of NACA 0012 blade
 # sections, five features and the scaled sound pressure level in dB, tab-separated in airfoil_self_noise.dat
 # inside the zip. Used by self-study/machine-learning/linear-regression.

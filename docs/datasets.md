@@ -61,7 +61,9 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `fsdd-digit-5` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `fsdd-digit-7` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
 | `fsdd-digit-9` | CC BY-SA 4.0 | [FSDD v1.0.10, licence](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10#license) | [speech signal processing](../self-study/speech/signal-processing/README.md) |
-| `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md) and [breaking the substitution cipher](../security/breaking-substitution/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes |
+| `ud-portuguese-bosque` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [n-gram language models](../self-study/nlp/ngram-models/README.md) and [breaking the substitution cipher](../security/breaking-substitution/README.md): the training file of the Portuguese Bosque treebank of Universal Dependencies, 7,018 sentences of newspaper text from Brazil and Portugal, 11,291,250 bytes; also [part-of-speech tagging](../self-study/nlp/pos-tagging/README.md), which reads its words and tags |
+| `ud-portuguese-bosque-dev` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [part-of-speech tagging](../self-study/nlp/pos-tagging/README.md): the development file of the same treebank, 1,172 sentences, 1,873,903 bytes |
+| `ud-portuguese-bosque-test` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [part-of-speech tagging](../self-study/nlp/pos-tagging/README.md): the test file of the same treebank, 1,167 sentences, 1,819,980 bytes |
 | `airfoil-self-noise` | CC BY 4.0 | [UCI Machine Learning Repository, Airfoil Self-Noise](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise) | [linear regression three ways](../self-study/machine-learning/linear-regression/README.md): the zip of the UCI page, 60,126 bytes, holding `airfoil_self_noise.dat`, 1503 rows of five features and the target |
 | `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
 | `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes |
@@ -78,6 +80,16 @@ The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the
 9) from each of six speakers, mono 16-bit WAV at 8 kHz, 4 to 11 KB each. The dataset is distributed under
 the Creative Commons Attribution-ShareAlike 4.0 International licence; the files are fetched into `data/`
 and are not changed.
+
+The three `ud-portuguese-bosque*` entries are the training, development and test files of UD_Portuguese-Bosque,
+a treebank of Universal Dependencies, at the tag r2.19: sentences of newspapers from Brazil (CETENFolha) and
+Portugal (CETEMPúblico), each word with its part of speech. The licence, Creative Commons
+Attribution-ShareAlike 4.0 International, was read in the LICENSE.txt of the tag on 2026-12-02; the files are
+fetched into `data/` and are not changed. The citation its README asks for:
+
+- Alexandre Rademaker, Fabricio Chalub, Livy Real, Cláudia Freitas, Eckhard Bick, and Valeria de Paiva.
+  Universal Dependencies for Portuguese. In Proceedings of the Fourth International Conference on Dependency
+  Linguistics (Depling 2017), pages 197–206, Pisa, 2017. https://aclanthology.org/W17-6523/.
 
 `airfoil-self-noise` is the Airfoil Self-Noise dataset of the UCI Machine Learning Repository: NASA
 measurements of NACA 0012 airfoil blade sections in an anechoic wind tunnel, with the frequency, the angle of

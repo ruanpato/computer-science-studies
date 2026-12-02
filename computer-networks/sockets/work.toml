@@ -1,0 +1,5 @@
+# TCP and UDP echo servers and clients, all on 127.0.0.1 inside the container.
+toolchain = "c-cpp"
+build = "make -s"
+test = "make -s test"
+clean = "make clean"

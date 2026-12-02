@@ -1,0 +1,9 @@
+# The MQTT broker in Go, its simulated devices and the pubsub command.
+# The mqtt service is Mosquitto, which the tests compare with this broker.
+toolchain = "go"
+services = ["mqtt"]
+build = "go build -buildvcs=false -o build/pubsub ./cmd/pubsub"
+test = "sh test.sh"
+run = "build/pubsub"
+demo = "build/pubsub demo"
+clean = "rm -rf build"

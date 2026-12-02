@@ -1,0 +1,10 @@
+Workload: standard input, 2000 processes
+Policy: first come, first served (fcfs)
+
+There is a chart and a table of up to 40 processes; --csv prints the times of all.
+On average: waiting 37.81, turnaround 45.88, response 37.81.
+
+CPU
+busy for 79.96 % of the 20164 units of time, with 1999 context switches
+0.0992 processes finished per unit of time; 3.75 in the ready queue on average
+exit 0

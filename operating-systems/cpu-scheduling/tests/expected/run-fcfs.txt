@@ -1,0 +1,28 @@
+Workload: workloads/office-microwave.txt, 5 processes
+Policy: first come, first served (fcfs)
+
+Gantt chart (# running, . waiting; 3 columns per unit of time)
+         0     2     4     6     8     10    12    14    16    18
+         |-----|-----|-----|-----|-----|-----|-----|-----|-----|--
+lasagna  #####################
+noodles        ...............############
+coffee               .....................###
+popcorn                 .....................############
+fish                       ..............................#########
+
+Sequence (the numbers are the instants of the changes)
+  0 [lasagna] 7 [noodles] 11 [coffee] 12 [popcorn] 16 [fish] 19
+
+Processes
+process  arrival  burst  priority  start  finish  waiting  turnaround  response
+lasagna        0      7         3      0       7        0           7         0
+noodles        2      4         2      7      11        5           9         5
+coffee         4      1         1     11      12        7           8         7
+popcorn        5      4         2     12      16        7          11         7
+fish           6      3         4     16      19       10          13        10
+average                                              5.80        9.60      5.80
+
+CPU
+busy for 100.00 % of the 19 units of time, with 4 context switches
+0.2632 processes finished per unit of time; 1.53 in the ready queue on average
+exit 0

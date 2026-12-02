@@ -1,0 +1,13 @@
+Workload: workloads/office-microwave.txt, 5 processes
+
+policy                                waiting     turnaround       response   longest wait       switches
+fcfs                                     5.80           9.60           5.80             10*             4*
+sjf                                      4.80           8.60           4.80             10*             4*
+srtf                                     3.80*          7.60*          1.20*            12              6
+priority                                 5.20           9.00           5.20             10*             4*
+priority-preemptive                      4.40           8.20           2.40             10*             6
+rr, quantum 2                            6.80          10.60           2.20             12             10
+multilevel, quantum 2, ageing 4          5.20           9.00           1.80             11              9
+
+Averages of the waiting, turnaround and response times; * marks the smallest of a column.
+exit 0

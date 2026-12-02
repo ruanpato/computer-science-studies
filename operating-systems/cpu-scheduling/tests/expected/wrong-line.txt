@@ -1,0 +1,2 @@
+stderr: error: standard input:3: the burst time 'half' is not a whole number from 1 to 10000000
+exit 1

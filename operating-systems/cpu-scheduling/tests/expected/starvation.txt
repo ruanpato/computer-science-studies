@@ -1,0 +1,37 @@
+Workload: workloads/starvation.txt, 9 processes
+Policy: priority, preemptive (priority-preemptive)
+
+Gantt chart (# running, . waiting; 1 column per unit of time)
+            0    5    10   15   20   25   30   35
+            |----|----|----|----|----|----|----|-
+old-backup  ................................#####
+selfie-1    ####
+selfie-2       .####
+selfie-3           .####
+selfie-4               .####
+selfie-5                   .####
+selfie-6                       .####
+selfie-7                           .####
+selfie-8                               .####
+
+Sequence (the numbers are the instants of the changes)
+  0 [selfie-1] 4 [selfie-2] 8 [selfie-3] 12 [selfie-4] 16 [selfie-5] 20
+  [selfie-6] 24 [selfie-7] 28 [selfie-8] 32 [old-backup] 37
+
+Processes
+process     arrival  burst  priority  start  finish  waiting  turnaround  response
+old-backup        0      5         5     32      37       32          37        32
+selfie-1          0      4         1      0       4        0           4         0
+selfie-2          3      4         1      4       8        1           5         1
+selfie-3          7      4         1      8      12        1           5         1
+selfie-4         11      4         1     12      16        1           5         1
+selfie-5         15      4         1     16      20        1           5         1
+selfie-6         19      4         1     20      24        1           5         1
+selfie-7         23      4         1     24      28        1           5         1
+selfie-8         27      4         1     28      32        1           5         1
+average                                                 4.33        8.44      4.33
+
+CPU
+busy for 100.00 % of the 37 units of time, with 8 context switches
+0.2432 processes finished per unit of time; 1.05 in the ready queue on average
+exit 0

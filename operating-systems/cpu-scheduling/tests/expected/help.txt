@@ -1,0 +1,33 @@
+A simulator of CPU scheduling.
+
+  schedule run WORKLOAD       one policy: the Gantt chart and the times of each process
+  schedule compare WORKLOAD   every policy on the same workload, in one table
+  schedule quanta WORKLOAD    round-robin with a longer and longer quantum, against FCFS
+  schedule generate           write a random workload that depends only on the seed
+  schedule help               this text
+
+WORKLOAD is a file with one process per line, 'name arrival burst [priority]', or - for
+standard input. Times are whole numbers, and priority 0 is the most urgent.
+
+Policies, for run --policy NAME (fcfs when there is none), and what each one runs next:
+  fcfs                 the process that arrived first, until it finishes
+  sjf                  the shortest burst, until it finishes
+  srtf                 the shortest remaining time; a shorter arrival takes the CPU
+  priority             the most urgent priority, until it finishes
+  priority-preemptive  the most urgent priority; a more urgent arrival takes the CPU
+  rr                   the front of the queue, for at most one quantum
+  multilevel           a round-robin queue per priority; a long wait moves a process up
+
+Options, with the default in parentheses:
+  --quantum N       run and compare: the quantum of rr and multilevel (4)
+  --ageing N        run and compare: the wait after which multilevel moves a process up (10)
+  --explain         run: what happens at each instant, with the ready queue
+  --csv             run: only the times of each process, as comma-separated values
+  --width N         run: the columns of the chart (72)
+  --seed N          generate: the seed (1)
+  --count N         generate: the number of processes (8)
+  --mean-gap N      generate: the mean time between arrivals (4)
+  --mean-burst N    generate: the mean burst (5)
+  --priorities N    generate: the priorities go from 1 to N (3)
+  --no-color        no colours; the NO_COLOR variable does the same
+exit 0

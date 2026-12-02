@@ -1,0 +1,82 @@
+Workload: workloads/starvation.txt, 9 processes
+Policy: multilevel queue with ageing (multilevel, quantum 4, ageing 5)
+
+Instant by instant (the first of the ready queue is the next choice)
+     0  old-backup arrives; selfie-1 arrives
+        CPU: selfie-1; ready queue: old-backup
+     3  selfie-2 arrives
+        CPU: selfie-1; ready queue: selfie-2, old-backup
+     4  selfie-1 finishes
+        CPU: selfie-2; ready queue: old-backup
+     5  old-backup moves up
+        CPU: selfie-2; ready queue: old-backup
+     7  selfie-3 arrives
+        CPU: selfie-2; ready queue: selfie-3, old-backup
+     8  selfie-2 finishes
+        CPU: selfie-3; ready queue: old-backup
+    10  old-backup moves up
+        CPU: selfie-3; ready queue: old-backup
+    11  selfie-4 arrives
+        CPU: selfie-3; ready queue: selfie-4, old-backup
+    12  selfie-3 finishes
+        CPU: selfie-4; ready queue: old-backup
+    15  selfie-5 arrives; old-backup moves up
+        CPU: selfie-4; ready queue: selfie-5, old-backup
+    16  selfie-4 finishes
+        CPU: selfie-5; ready queue: old-backup
+    19  selfie-6 arrives
+        CPU: selfie-5; ready queue: selfie-6, old-backup
+    20  selfie-5 finishes; old-backup moves up
+        CPU: selfie-6; ready queue: old-backup
+    23  selfie-7 arrives
+        CPU: selfie-6; ready queue: old-backup, selfie-7
+    24  selfie-6 finishes
+        CPU: old-backup; ready queue: selfie-7
+    27  selfie-8 arrives
+        CPU: old-backup; ready queue: selfie-7, selfie-8
+    28  the quantum of old-backup ends
+        CPU: selfie-7; ready queue: selfie-8, old-backup
+    32  selfie-7 finishes
+        CPU: selfie-8; ready queue: old-backup
+    33  old-backup moves up
+        CPU: selfie-8; ready queue: old-backup
+    36  selfie-8 finishes
+        CPU: old-backup; ready queue: empty
+    37  old-backup finishes
+        CPU: idle; ready queue: empty
+
+Gantt chart (# running, . waiting; 1 column per unit of time)
+            0    5    10   15   20   25   30   35
+            |----|----|----|----|----|----|----|-
+old-backup  ........................####........#
+selfie-1    ####
+selfie-2       .####
+selfie-3           .####
+selfie-4               .####
+selfie-5                   .####
+selfie-6                       .####
+selfie-7                           .....####
+selfie-8                               .....####
+
+Sequence (the numbers are the instants of the changes)
+  0 [selfie-1] 4 [selfie-2] 8 [selfie-3] 12 [selfie-4] 16 [selfie-5] 20
+  [selfie-6] 24 [old-backup] 28 [selfie-7] 32 [selfie-8] 36
+  [old-backup] 37
+
+Processes
+process     arrival  burst  priority  start  finish  waiting  turnaround  response
+old-backup        0      5         5     24      37       32          37        24
+selfie-1          0      4         1      0       4        0           4         0
+selfie-2          3      4         1      4       8        1           5         1
+selfie-3          7      4         1      8      12        1           5         1
+selfie-4         11      4         1     12      16        1           5         1
+selfie-5         15      4         1     16      20        1           5         1
+selfie-6         19      4         1     20      24        1           5         1
+selfie-7         23      4         1     28      32        5           9         5
+selfie-8         27      4         1     32      36        5           9         5
+average                                                 5.22        9.33      4.33
+
+CPU
+busy for 100.00 % of the 37 units of time, with 9 context switches
+0.2432 processes finished per unit of time; 1.27 in the ready queue on average
+exit 0

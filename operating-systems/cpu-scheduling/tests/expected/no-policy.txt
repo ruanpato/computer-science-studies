@@ -1,0 +1,3 @@
+stderr: error: --policy needs one of these: fcfs, sjf, srtf, priority, priority-preemptive, rr, multilevel
+stderr: Try: schedule help
+exit 2

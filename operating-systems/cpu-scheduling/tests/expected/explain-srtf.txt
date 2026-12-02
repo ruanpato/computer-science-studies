@@ -1,0 +1,49 @@
+Workload: workloads/office-microwave.txt, 5 processes
+Policy: shortest remaining time first (srtf)
+
+Instant by instant (the first of the ready queue is the next choice)
+     0  lasagna arrives
+        CPU: lasagna; ready queue: empty
+     2  noodles arrives; lasagna loses the CPU
+        CPU: noodles; ready queue: lasagna
+     4  coffee arrives; noodles loses the CPU
+        CPU: coffee; ready queue: noodles, lasagna
+     5  popcorn arrives; coffee finishes
+        CPU: noodles; ready queue: popcorn, lasagna
+     6  fish arrives
+        CPU: noodles; ready queue: fish, popcorn, lasagna
+     7  noodles finishes
+        CPU: fish; ready queue: popcorn, lasagna
+    10  fish finishes
+        CPU: popcorn; ready queue: lasagna
+    14  popcorn finishes
+        CPU: lasagna; ready queue: empty
+    19  lasagna finishes
+        CPU: idle; ready queue: empty
+
+Gantt chart (# running, . waiting; 3 columns per unit of time)
+         0     2     4     6     8     10    12    14    16    18
+         |-----|-----|-----|-----|-----|-----|-----|-----|-----|--
+lasagna  ######....................................###############
+noodles        ######...######
+coffee               ###
+popcorn                 ...............############
+fish                       ...#########
+
+Sequence (the numbers are the instants of the changes)
+  0 [lasagna] 2 [noodles] 4 [coffee] 5 [noodles] 7 [fish] 10
+  [popcorn] 14 [lasagna] 19
+
+Processes
+process  arrival  burst  priority  start  finish  waiting  turnaround  response
+lasagna        0      7         3      0      19       12          19         0
+noodles        2      4         2      2       7        1           5         0
+coffee         4      1         1      4       5        0           1         0
+popcorn        5      4         2     10      14        5           9         5
+fish           6      3         4      7      10        1           4         1
+average                                              3.80        7.60      1.20
+
+CPU
+busy for 100.00 % of the 19 units of time, with 6 context switches
+0.2632 processes finished per unit of time; 1.00 in the ready queue on average
+exit 0

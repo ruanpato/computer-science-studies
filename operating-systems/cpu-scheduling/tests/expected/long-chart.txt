@@ -1,0 +1,51 @@
+Workload: standard input, 13 processes
+Policy: round-robin (rr, quantum 25)
+
+Gantt chart (# running, + running for part of the column, . waiting; 20 units of time per column)
+          0    100  200  300  400  500  600
+          |----|----|----|----|----|----|----
+goblin-1  #+++........++.........++...++.++
+waffle-1  .++.....++........+#+.....+
+yeti-1     ..+#........++.........++...++.+#+
+kazoo-1     ...#+........++
+llama-1     ....++
+turnip-1    .....++........+
+ninja-1      ......+#+........++
+sock-1       ........++.........#+..+#+.++
+goblin-2       .........++
+waffle-2       ..........+
+yeti-2           .........+
+kazoo-2            ........++......++
+llama-2              ..........+
+
+Sequence (the numbers are the instants of the changes)
+  0 [goblin-1] 25 [waffle-1] 50 [goblin-1] 75 [yeti-1] 100
+  [kazoo-1] 125 [llama-1] 147 [turnip-1] 172 [waffle-1] 197
+  [ninja-1] 222 [sock-1] 247 [goblin-1] 272 [yeti-1] 297
+  [goblin-2] 305 [waffle-2] 309 [kazoo-1] 331 [yeti-2] 340
+  [turnip-1] 352 [kazoo-2] 377 [waffle-1] 402 [ninja-1] 422
+  [llama-2] 440 [sock-1] 465 [goblin-1] 490 [yeti-1] 515
+  [kazoo-2] 535 [waffle-1] 538 [sock-1] 563 [goblin-1] 588
+  [yeti-1] 613 [sock-1] 636 [goblin-1] 658 [yeti-1] 692
+
+Processes
+process   arrival  burst  priority  start  finish  waiting  turnaround  response
+goblin-1        0    147         1      0     658      511         658         0
+waffle-1       15     78         1     25     538      445         523        10
+yeti-1         27    134         3     75     692      531         665        48
+kazoo-1        44     47         1    100     331      240         287        56
+llama-1        45     22         2    125     147       80         102        80
+turnip-1       46     37         1    147     352      269         306       101
+ninja-1        64     45         1    197     422      313         358       133
+sock-1         72     98         1    222     636      466         564       150
+goblin-2      102      8         2    297     305      195         203       195
+waffle-2      119      4         1    305     309      186         190       186
+yeti-2        150      9         3    331     340      181         190       181
+kazoo-2       183     45         1    352     535      307         352       169
+llama-2       227     18         2    422     440      195         213       195
+average                                             301.46      354.69    115.69
+
+CPU
+busy for 100.00 % of the 692 units of time, with 31 context switches
+0.0188 processes finished per unit of time; 5.66 in the ready queue on average
+exit 0

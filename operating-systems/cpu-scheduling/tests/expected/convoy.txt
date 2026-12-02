@@ -1,0 +1,13 @@
+Workload: workloads/convoy.txt, 5 processes
+
+policy                                 waiting     turnaround       response   longest wait       switches
+fcfs                                     32.20          41.40          32.20             41              4*
+sjf                                      32.00          41.20          32.00             41              4*
+srtf                                      2.00*         11.20*          0.80*             6*             5
+priority                                 32.20          41.40          32.20             41              4*
+priority-preemptive                      24.60          33.80          24.40             41              5
+rr, quantum 4                             4.60          13.80           3.40              6*             5
+multilevel, quantum 4, ageing 10          3.80          13.00           2.60              6*             6
+
+Averages of the waiting, turnaround and response times; * marks the smallest of a column.
+exit 0

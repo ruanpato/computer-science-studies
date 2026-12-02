@@ -1,0 +1,27 @@
+Workload: workloads/night-shift.txt, 4 processes
+Policy: first come, first served (fcfs)
+
+Gantt chart (# running, . waiting; 2 columns per unit of time)
+         0         5         10        15        20        25        30
+         |---------|---------|---------|---------|---------|---------|-
+owl                              ########
+raccoon        ##########
+vampire                            ......####
+moth                                                                 ##
+
+Sequence (the numbers are the instants of the changes)
+  0 [idle] 3 [raccoon] 8 [idle] 12 [owl] 16 [vampire] 18 [idle] 30
+  [moth] 31
+
+Processes
+process  arrival  burst  priority  start  finish  waiting  turnaround  response
+owl           12      4         0     12      16        0           4         0
+raccoon        3      5         0      3       8        0           5         0
+vampire       13      2         0     16      18        3           5         3
+moth          30      1         0     30      31        0           1         0
+average                                              0.75        3.75      0.75
+
+CPU
+busy for 38.71 % of the 31 units of time, with 3 context switches
+0.1290 processes finished per unit of time; 0.10 in the ready queue on average
+exit 0

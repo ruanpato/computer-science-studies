@@ -1,0 +1,7 @@
+process,arrival,burst,priority,start,finish,waiting,turnaround,response
+lasagna,0,7,3,0,7,0,7,0
+noodles,2,4,2,11,15,9,13,9
+coffee,4,1,1,7,8,3,4,3
+popcorn,5,4,2,15,19,10,14,10
+fish,6,3,4,8,11,2,5,2
+exit 0

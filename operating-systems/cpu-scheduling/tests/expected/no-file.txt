@@ -1,0 +1,2 @@
+stderr: error: workloads/dinner.txt could not be opened; the sample workloads are in workloads/
+exit 1

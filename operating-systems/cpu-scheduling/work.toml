@@ -1,5 +1,7 @@
-# The CPU scheduling simulator.
+# The CPU scheduling simulator; run takes a command, such as: run workloads/office-microwave.txt --policy rr.
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "build/schedule"
+demo = "sh demo.sh"
 clean = "make clean"

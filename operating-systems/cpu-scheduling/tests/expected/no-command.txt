@@ -1,0 +1,3 @@
+stderr: error: no such command: shcedule
+stderr: Try: schedule help
+exit 2

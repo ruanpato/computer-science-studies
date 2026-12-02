@@ -1,0 +1,7 @@
+# Topics of the CBC news collection in Python: bigrams by NPMI, latent Dirichlet allocation by Gibbs sampling
+# compiled with numba, the number of topics chosen by coherence, and a map in one HTML file; tests/run-tests.sh
+# runs ruff and the tests of tests/. The collection comes from datasets.toml (cbc-covid-news and wordnet)
+# through covid-news-preprocessing; the tests and the demo do not need it.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

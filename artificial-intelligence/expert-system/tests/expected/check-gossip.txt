@@ -1,0 +1,7 @@
+The surprise party of Dona Zuleide
+  5 rules, 2 questions, 0 given facts
+  goal: party (no surprise)
+
+  remark   line 8: no rule uses the answer to the question about 'balloon'
+  remark   line 10: these rules depend on each other: clodoaldo-from-neide, neide-from-clodoaldo
+exit 0

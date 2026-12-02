@@ -1,0 +1,21 @@
+digraph reasoning {
+    rankdir=LR;
+    f1 [label="fault is an unplugged cable", shape=box];
+    r1 [label="dog-on-the-cables", shape=hexagon];
+    f2 [label="amplifier is without power", shape=box];
+    f3 [label="dog is on the cables", shape=ellipse];
+    r2 [label="amplifier-off", shape=hexagon];
+    f4 [label="battery is charged", shape=box];
+    f5 [label="amplifier light is off", shape=ellipse];
+    r3 [label="battery-charged", shape=hexagon];
+    f6 [label="dashboard is bright", shape=ellipse];
+    f2 -> r1;
+    f3 -> r1;
+    r1 -> f1;
+    f4 -> r2;
+    f5 -> r2;
+    r2 -> f2;
+    f6 -> r3;
+    r3 -> f4;
+}
+exit 0

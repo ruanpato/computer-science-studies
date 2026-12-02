@@ -1,0 +1,13 @@
+The silent pamonha car: 6 cases, looking for the fault
+  case          fault                              agree  answers given  asked  rules fired  rules tried
+  all-is-well   unknown                         56 of 56              4      4            4           16
+  corn-cob      a corn cob in the wrong socket  56 of 56              7      6            5           16
+  farofa        an unplugged cable              56 of 56              9      5            6           10
+  flat-battery  a flat battery                  56 of 56              4      2            4            6
+  speed-bump    unknown                         56 of 56              3      5            2           16
+  two-faults    wet spark plugs                 56 of 56              7      4            6            3
+
+  agree: the facts of the base on which both strategies say the same, yes or no.
+  answers given, rules fired: forward chaining, which starts from all the answers of the case.
+  asked, rules tried: backward chaining, which stops at the first value that it establishes.
+exit 0

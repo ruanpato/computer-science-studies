@@ -1,0 +1,44 @@
+The search
+  party is no surprise?
+    rule no-surprise
+    zuleide is informed?
+      rule zuleide-from-both
+      clodoaldo is informed?
+        rule clodoaldo-from-neide
+        neide is informed?
+          rule neide-from-clodoaldo
+          clodoaldo is informed: already being proved, so this way is a circle
+        neide is informed: not established
+        rule clodoaldo-from-the-bakery
+        cake is a cake with her name?
+          asks: What did Seu Clodoaldo see in the window of the bakery? a cake with her name
+        cake is a cake with her name: yes
+      clodoaldo is informed: yes
+      neide is informed: already tried without success
+    zuleide is informed: not established
+  party is no surprise: not established
+  a circle was cut and new facts were learned: party is no surprise again
+  party is no surprise?
+    rule no-surprise
+    zuleide is informed?
+      rule zuleide-from-both
+      clodoaldo is informed: known
+      neide is informed?
+        rule neide-from-clodoaldo
+        clodoaldo is informed: known
+      neide is informed: yes
+    zuleide is informed: yes
+  party is no surprise: yes
+
+Yes: party is no surprise
+  party is no surprise: by rule no-surprise, because
+    (She will act surprised anyway, and very well.)
+    zuleide is informed: by rule zuleide-from-both, because
+      (One of them swears to keep the secret, and the other one was told first.)
+      clodoaldo is informed: by rule clodoaldo-from-the-bakery, because
+        cake is a cake with her name: answered
+      neide is informed: by rule neide-from-clodoaldo, because
+        clodoaldo is informed: explained above, by rule clodoaldo-from-the-bakery
+
+  1 question asked, 8 rules tried
+exit 0

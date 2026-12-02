@@ -1,0 +1,2 @@
+stderr: expert: the base never says 'fault is bad luck'; it knows fault: a bad earth connection, a blown fuse, a corn cob in the wrong socket, a flat battery, a hot amplifier, a loose wire, a tired battery, an empty tank, an unplugged cable, the volume knob, wet spark plugs
+exit 2

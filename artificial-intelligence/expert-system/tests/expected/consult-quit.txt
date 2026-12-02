@@ -1,0 +1,17 @@
+Who was in the yard last night?
+  I will try to find out: creature.
+  Answer with a number, or with 'unknown', 'why' or 'quit'.
+
+How many legs did it have?
+  1. none
+  2. one
+  3. two
+  4. four
+answer> 1
+How did it arrive?
+  1. in a whirlwind
+  2. out of the river
+  3. over the wall
+answer> quit
+You leave, and the mystery stays.
+exit 0

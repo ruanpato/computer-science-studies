@@ -1,0 +1,9 @@
+tests/bases/suspicious.rules
+  4 rules, 3 questions, 0 given facts
+  goal: plan (a nap, digging for gold)
+
+  remark   line 5: no rule uses the answer to the question about 'tie'
+  remark   line 11: rule nap-in-the-rain adds nothing: rule nap concludes the same from less
+  problem  line 16: rule rainbow never fires: one question cannot have the answers 'sun' and 'rain'
+  problem  line 21: rule treasure never fires: nothing gives, asks or concludes 'shovel is at home'
+exit 1

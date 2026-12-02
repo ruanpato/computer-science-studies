@@ -1,0 +1,16 @@
+It does not follow: party is no surprise
+  party is no surprise: not established; one rule concludes it
+    rule no-surprise: 0 of 1 conditions known
+      zuleide is informed: not established; one rule concludes it
+        rule zuleide-from-both: 0 of 2 conditions known
+          clodoaldo is informed: not established; 2 rules conclude it
+            rule clodoaldo-from-neide: 0 of 1 conditions known
+              neide is informed: not established; one rule concludes it
+                rule neide-from-clodoaldo: 0 of 1 conditions known
+                  clodoaldo is informed: see above
+            rule clodoaldo-from-the-bakery: 0 of 1 conditions known
+              cake is a cake with her name: the answer was bread
+          neide is informed: see above
+
+  1 question asked, 10 rules tried
+exit 0

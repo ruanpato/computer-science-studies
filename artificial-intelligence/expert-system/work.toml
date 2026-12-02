@@ -1,0 +1,7 @@
+# A rule-based expert system shell in Python; tests/run-tests.sh runs the unit tests, the comparison of both
+# strategies on the sample cases and on random bases, and the end-to-end runs.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m expert"
+demo = "sh demo.sh"
+clean = "rm -rf build"

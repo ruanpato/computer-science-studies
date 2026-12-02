@@ -1,0 +1,6 @@
+The silent pamonha car
+  25 rules, 11 questions, 1 given fact
+  goal: fault (an empty tank, wet spark plugs, a flat battery, a tired battery, a blown fuse, an unplugged cable, a hot amplifier, a loose wire, a bad earth connection, the volume knob, a corn cob in the wrong socket)
+
+  Nothing suspicious.
+exit 0

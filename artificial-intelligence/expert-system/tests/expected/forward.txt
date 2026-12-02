@@ -1,0 +1,34 @@
+What is known at the start
+  car is a kombi (given)
+  dashboard is bright (answered)
+  engine is starts (answered)
+  fuel gauge is half (answered)
+  weather is dry (answered)
+  amplifier light is off (answered)
+  loudspeaker is silence (answered)
+  smell is corn (answered)
+  dog is on the cables (answered)
+  speed bump is no (answered)
+
+The rules that fire
+  pass 1
+    battery-charged: battery is charged
+    battery-charged-by-engine: nothing new
+    amplifier-off: amplifier is without power
+    dog-on-the-cables: fault is an unplugged cable
+    move-the-dog: remedy is a biscuit at the other end of the car
+    town-eats-bread: town is eating bread
+  pass 2: no rule fires, so the work is done
+
+  6 rules fired, 54 conditions checked
+
+How: remedy is a biscuit at the other end of the car
+  remedy is a biscuit at the other end of the car: by rule move-the-dog, because
+    fault is an unplugged cable: by rule dog-on-the-cables, because
+      (Farofa sleeps where it is warm, and the plug of the amplifier is warm.)
+      amplifier is without power: by rule amplifier-off, because
+        battery is charged: by rule battery-charged, because
+          dashboard is bright: answered
+        amplifier light is off: answered
+      dog is on the cables: answered
+exit 0

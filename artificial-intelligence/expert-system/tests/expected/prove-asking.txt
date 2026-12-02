@@ -1,0 +1,11 @@
+What did Seu Clodoaldo see in the window of the bakery?
+  1. a cake with her name
+  2. bread
+answer> 1
+Yes: neide is informed
+  neide is informed: by rule neide-from-clodoaldo, because
+    clodoaldo is informed: by rule clodoaldo-from-the-bakery, because
+      cake is a cake with her name: answered
+
+  1 question asked, 3 rules tried
+exit 0

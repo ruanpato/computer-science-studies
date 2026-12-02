@@ -1,0 +1,23 @@
+flowchart LR
+    r1{{"clodoaldo-from-neide"}}
+    f1["neide is informed"]
+    f2["clodoaldo is informed"]
+    r2{{"neide-from-clodoaldo"}}
+    r3{{"clodoaldo-from-the-bakery"}}
+    f3(["cake is a cake with her name"])
+    r4{{"zuleide-from-both"}}
+    f4["zuleide is informed"]
+    r5{{"no-surprise"}}
+    f5["party is no surprise"]
+    f1 --> r1
+    r1 --> f2
+    f2 --> r2
+    r2 --> f1
+    f3 --> r3
+    r3 --> f2
+    f2 --> r4
+    f1 --> r4
+    r4 --> f4
+    f4 --> r5
+    r5 --> f5
+exit 0

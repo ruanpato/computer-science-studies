@@ -1,0 +1,23 @@
+The silent pamonha car
+  I will try to find out: fault.
+
+  What do the dashboard lights do when the key turns? bright
+  What does the engine do when the key turns? starts
+  What colour is the light of the amplifier? off
+  What does the inside of the car smell of? corn
+  Where is Farofa, the dog? on the cables
+
+Conclusion: fault is an unplugged cable
+  fault is an unplugged cable: by rule dog-on-the-cables, because
+    (Farofa sleeps where it is warm, and the plug of the amplifier is warm.)
+    amplifier is without power: by rule amplifier-off, because
+      battery is charged: by rule battery-charged, because
+        dashboard is bright: answered
+      amplifier light is off: answered
+    dog is on the cables: answered
+
+It also follows
+  remedy is a biscuit at the other end of the car: by rule move-the-dog
+
+  5 questions asked, 10 rules tried; the base has 11 questions and 25 rules
+exit 0

@@ -1,0 +1,16 @@
+What is known at the start
+  cake is a cake with her name (answered)
+
+The rules that fire
+  pass 1
+    clodoaldo-from-the-bakery: clodoaldo is informed
+  pass 2
+    neide-from-clodoaldo: neide is informed
+    zuleide-from-both: zuleide is informed
+    no-surprise: party is no surprise
+  pass 3
+    clodoaldo-from-neide: nothing new
+  pass 4: no rule fires, so the work is done
+
+  5 rules fired, 12 conditions checked
+exit 0

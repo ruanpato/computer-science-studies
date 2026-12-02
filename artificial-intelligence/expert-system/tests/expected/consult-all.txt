@@ -1,0 +1,33 @@
+The silent pamonha car
+  I will try to find out: fault.
+
+  What do the dashboard lights do when the key turns? bright
+  What does the engine do when the key turns? coughs
+  Where is the needle of the fuel gauge? half
+  What was the weather like last night? rain
+  What colour is the light of the amplifier? off
+  What does the inside of the car smell of? burnt plastic
+  Where is Farofa, the dog? on the roof
+
+Conclusion: fault is wet spark plugs
+  fault is wet spark plugs: by rule wet-spark-plugs, because
+    (The bonnet has closed with a string since the Carnival parade.)
+    battery is charged: by rule battery-charged, because
+      dashboard is bright: answered
+    engine is coughs: answered
+    fuel gauge is half: answered
+    weather is rain: answered
+Conclusion: fault is a blown fuse
+  fault is a blown fuse: by rule blown-fuse, because
+    amplifier is without power: by rule amplifier-off, because
+      battery is charged: by rule battery-charged, because
+        dashboard is bright: answered
+      amplifier light is off: answered
+    smell is burnt plastic: answered
+
+It also follows
+  remedy is a hair dryer and patience: by rule dry-the-plugs
+  remedy is a new fuse and not the foil of a chocolate: by rule replace-the-fuse
+
+  7 questions asked, 16 rules tried; the base has 11 questions and 25 rules
+exit 0

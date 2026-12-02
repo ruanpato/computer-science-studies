@@ -1,0 +1,15 @@
+# Every kind of slip in a few lines. The reader reports them all at once.
+goal happiness
+question weather: What is the weather like? [sun, rain]
+
+rule picnic
+  if weather is sunny
+  then plan is a picnic
+
+rule picnic
+  if weather = rain
+  then plan is a nap
+
+rule nap
+  if weather is rain
+  but the hammock is free

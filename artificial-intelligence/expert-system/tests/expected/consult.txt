@@ -1,0 +1,93 @@
+The silent pamonha car
+  I will try to find out: fault.
+  Answer with a number, or with 'unknown', 'why' or 'quit'.
+
+What do the dashboard lights do when the key turns?
+  1. bright
+  2. dim
+  3. dark
+answer> why
+  To find out whether battery is charged, I am trying rule battery-charged:
+    if dashboard is bright (what I am asking about)
+    then battery is charged
+answer> why
+  To find out whether fault is an empty tank, I am trying rule no-fuel:
+    if battery is charged (what I am trying to establish)
+    and engine is coughs (to be checked later)
+    and fuel gauge is empty (to be checked later)
+    then fault is an empty tank
+answer> why
+  That is the goal: to find out whether fault is an empty tank.
+answer> bri
+What does the engine do when the key turns?
+  1. starts
+  2. coughs
+  3. clicks
+  4. nothing
+answer> purple
+  Type a number from 1 to 4, the answer itself, or 'unknown'.
+  'why' tells what the answer is for, and 'quit' ends the consultation.
+answer> 1
+What colour is the light of the amplifier?
+  1. green
+  2. red
+  3. off
+answer> 1
+What comes out of the loudspeaker?
+  1. the pamonha song
+  2. a hum
+  3. crackling
+  4. silence
+answer> 4
+Where does the volume knob point?
+  1. to the street
+  2. to the floor
+answer> 2
+
+Conclusion: fault is the volume knob
+  fault is the volume knob: by rule volume-down, because
+    amplifier is working: by rule amplifier-on, because
+      battery is charged: by rule battery-charged, because
+        dashboard is bright: answered
+      amplifier light is green: answered
+    loudspeaker is silence: answered
+    volume knob is to the floor: answered
+
+It also follows
+  town is eating bread: by rule town-eats-bread
+
+  5 questions asked, 15 rules tried; the base has 11 questions and 25 rules
+
+Ask 'how FACT', 'why not FACT' or 'known', or type 'quit'.
+question> unknown
+  Type 'how FACT', 'why not FACT', 'known' or 'quit'.
+question> how fault is the volume knob
+  fault is the volume knob: by rule volume-down, because
+    amplifier is working: by rule amplifier-on, because
+      battery is charged: by rule battery-charged, because
+        dashboard is bright: answered
+      amplifier light is green: answered
+    loudspeaker is silence: answered
+    volume knob is to the floor: answered
+question> why not fault is a blown fuse
+  fault is a blown fuse: not established; one rule concludes it
+    rule blown-fuse: 0 of 2 conditions known
+      amplifier is without power: not established; one rule concludes it
+        rule amplifier-off: 1 of 2 conditions known
+          amplifier light is off: the answer was green
+      smell is burnt plastic: not answered, or answered with unknown
+question> known
+  car is a kombi (given)
+  dashboard is bright (answered)
+  battery is charged (rule battery-charged)
+  engine is starts (answered)
+  amplifier light is green (answered)
+  amplifier is working (rule amplifier-on)
+  loudspeaker is silence (answered)
+  volume knob is to the floor (answered)
+  fault is the volume knob (rule volume-down)
+  town is eating bread (rule town-eats-bread)
+question> how fault is love
+  the base never says 'fault is love'; it knows fault: a bad earth connection, a blown fuse, a corn cob in the wrong socket, a flat battery, a hot amplifier, a loose wire, a tired battery, an empty tank, an unplugged cable, the volume knob, wet spark plugs.
+question> quit
+exit 0

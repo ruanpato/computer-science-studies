@@ -1,0 +1,13 @@
+The silent pamonha car
+  I will try to find out: fault.
+
+  What do the dashboard lights do when the key turns? bright
+  What does the engine do when the key turns? unknown
+  What colour is the light of the amplifier? green
+  What comes out of the loudspeaker? crackling
+  Did the car take the speed bump of Rua das Couves at full speed? unknown
+
+I cannot tell: nothing that I know leads to the fault.
+
+  5 questions asked, 16 rules tried; the base has 11 questions and 25 rules
+exit 0

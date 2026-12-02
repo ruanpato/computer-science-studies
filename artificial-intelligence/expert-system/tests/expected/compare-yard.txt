@@ -1,0 +1,11 @@
+Who was in the yard last night?: 4 cases, looking for the creature
+  case        creature              agree  answers given  asked  rules fired  rules tried
+  boto        the boto           35 of 35              4      4            2            9
+  fish        the cat next door  35 of 35              5      5            2           12
+  footprints  the curupira       35 of 35              4      3            3            4
+  pipe        the saci           35 of 35              2      3            2            4
+
+  agree: the facts of the base on which both strategies say the same, yes or no.
+  answers given, rules fired: forward chaining, which starts from all the answers of the case.
+  asked, rules tried: backward chaining, which stops at the first value that it establishes.
+exit 0

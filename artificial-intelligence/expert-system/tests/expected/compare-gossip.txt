@@ -1,0 +1,9 @@
+The surprise party of Dona Zuleide: 2 cases, looking for the party
+  case   party         agree  answers given  asked  rules fired  rules tried
+  bread  unknown      8 of 8              2      1            0           10
+  cake   no surprise  8 of 8              1      1            5            8
+
+  agree: the facts of the base on which both strategies say the same, yes or no.
+  answers given, rules fired: forward chaining, which starts from all the answers of the case.
+  asked, rules tried: backward chaining, which stops at the first value that it establishes.
+exit 0

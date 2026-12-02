@@ -1,0 +1,7 @@
+stderr: expert: tests/bases/broken.rules:2: nothing in the base says anything about the goal 'happiness'
+stderr: expert: tests/bases/broken.rules:6: 'sunny' is not an answer to the question about 'weather', which takes: sun, rain
+stderr: expert: tests/bases/broken.rules:9: there is already a rule 'picnic' on line 5
+stderr: expert: tests/bases/broken.rules:10: 'weather = rain' is not a fact; write it as 'attribute is value'
+stderr: expert: tests/bases/broken.rules:13: the rule 'nap' has no 'then'
+stderr: expert: tests/bases/broken.rules:15: 'but' does not start a statement; use title, goal, question, fact, rule, if, and, then or because
+exit 2

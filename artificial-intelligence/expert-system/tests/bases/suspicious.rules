@@ -1,0 +1,24 @@
+# It can be read, but some of its rules can never fire and others say nothing new.
+goal plan
+question weather: What is the weather like? [sun, rain]
+question hammock: Is the hammock free? [yes, no]
+question tie: What colour is your tie? [green, blue]
+
+rule nap
+  if hammock is yes
+  then plan is a nap
+
+rule nap-in-the-rain
+  if hammock is yes
+  and weather is rain
+  then plan is a nap
+
+rule rainbow
+  if weather is sun
+  and weather is rain
+  then sky is a rainbow
+
+rule treasure
+  if sky is a rainbow
+  and shovel is at home
+  then plan is digging for gold

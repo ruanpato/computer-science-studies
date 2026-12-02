@@ -1,0 +1,4 @@
+stderr: expert: cases/gossip/cake.case:2: the base says nothing about 'cake'
+stderr: expert: cases/gossip/cake.case:3: the base says nothing about 'party'
+stderr: expert: cases/gossip/cake.case:4: the base says nothing about 'neide'
+exit 2

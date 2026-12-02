@@ -1,0 +1,16 @@
+The silent pamonha car
+  I will try to find out: battery.
+
+  What do the dashboard lights do when the key turns? dark
+  What does the engine do when the key turns? nothing
+
+Conclusion: battery is flat
+  battery is flat: by rule battery-flat, because
+    dashboard is dark: answered
+
+It also follows
+  fault is a flat battery: by rule flat-battery-fault
+  remedy is a push downhill: by rule push-the-car
+
+  2 questions asked, 4 rules tried; the base has 11 questions and 25 rules
+exit 0

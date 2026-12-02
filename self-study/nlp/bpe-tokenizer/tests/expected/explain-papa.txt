@@ -1,0 +1,16 @@
+start     p|a|p|a   ␣|p|a|t|a   ␣|p|a|t|o
+          pairs: p+a 4   ␣+p 2   a+t 2   a+p 1   t+a 1   and 1 more
+
+merge 1   pa becomes id 256, seen 4 times
+          pa|pa   ␣|pa|t|a   ␣|pa|t|o
+          pairs: ␣+pa 2   pa+t 2   t+a 1   t+o 1   pa+pa 1
+
+merge 2   ␣pa becomes id 257, seen 2 times
+          pa|pa   ␣pa|t|a   ␣pa|t|o
+          pairs: ␣pa+t 2   t+a 1   t+o 1   pa+pa 1
+
+merge 3   ␣pat becomes id 258, seen 2 times
+          pa|pa   ␣pat|a   ␣pat|o
+          pairs: pa+pa 1   ␣pat+a 1   ␣pat+o 1
+
+end       stops: no pair occurs twice

@@ -1,0 +1,9 @@
+# A byte-pair encoding tokenizer in Python, written with the standard library only: training by recounting and
+# by updating the counts, encoding, decoding, a text format for the merges and a view that colours the tokens;
+# tests/run-tests.sh runs ruff and the tests of tests/. The corpus comes from datasets.toml
+# (ud-portuguese-bosque and -test); the demo and most tests do not need it.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m bpe"
+demo = "python -m bpe demo"
+clean = "rm -rf build"

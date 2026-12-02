@@ -1,0 +1,12 @@
+Text: the sample text of Vila Marreca
+  training      40 sentences       518 words       2,863 bytes
+  test           8 sentences       107 words         593 bytes
+
+vocabulary    tokens  per word  bytes each  whole words
+       257       593     5.542        1.00         7.6%
+       300       416     3.888        1.43        26.7%
+       350       329     3.075        1.80        37.1%
+       400       287     2.682        2.07        47.6%
+       500       232     2.168        2.56        59.0%
+       570       217     2.028        2.73        66.7%
+At 570 ids no pair of the training text occurs twice: the larger sizes do not exist.

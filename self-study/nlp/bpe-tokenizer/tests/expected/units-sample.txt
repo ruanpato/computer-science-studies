@@ -1,0 +1,9 @@
+Text: the sample text of Vila Marreca
+  training      40 sentences       518 words       2,863 bytes
+  test           8 sentences       107 words         593 bytes
+
+unit        vocabulary    tokens  per word  not in vocabulary
+bytes              256       593     5.542              0.00%
+characters          56       572     5.346              0.35%
+BPE tokens         570       217     2.028              0.00%
+words              223       107     1.000             24.30%

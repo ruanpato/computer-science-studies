@@ -1,0 +1,10 @@
+# Part-of-speech tagging of Portuguese in Python with NumPy: a hidden Markov model of words and tags, decoded by
+# the Viterbi of self-study/bayesian-and-stochastic/hidden-markov-models, with suffixes and shapes for unknown
+# words, beside the most frequent tag and two taggers of NLTK; tests/run-tests.sh runs ruff and the tests of
+# tests/. The treebank comes from datasets.toml (ud-portuguese-bosque, -dev and -test); the demo and most tests
+# do not need it.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m postag"
+demo = "python -m postag demo"
+clean = "rm -rf build"

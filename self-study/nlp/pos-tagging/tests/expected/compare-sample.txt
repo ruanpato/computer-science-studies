@@ -1,0 +1,11 @@
+Text: the sample text
+  training     45 sentences      361 words
+  test         12 sentences      106 words
+
+tagger                      all words      known    unknown  sentences
+most frequent tag              86.79%     95.65%     28.57%     16.67%
+bigram, rare words only        92.45%     98.91%     50.00%     50.00%
+bigram, with the shape         95.28%     98.91%     71.43%     58.33%
+bigram, with the suffix        93.40%     98.91%     57.14%     50.00%
+bigram, with both              97.17%     98.91%     85.71%     75.00%
+trigram, with both            100.00%    100.00%    100.00%    100.00%

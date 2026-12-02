@@ -1,0 +1,14 @@
+# Invented sentences about Vila Marreca, held out from the training text. They bring words it does not have.
+
+O/DET pato/NOUN não/ADV nada/VERB nada/PRON ./PUNCT
+A/DET Dona/PROPN Marreca/PROPN não/ADV vende/VERB nada/PRON na=em/ADP+a/DET lagoa/NOUN ./PUNCT
+Eu/PRON canto/VERB e/CCONJ o/DET canto/NOUN é/AUX horrível/ADJ ./PUNCT
+O/DET prefeito/NOUN Ganso/PROPN inaugurou/VERB a/DET estação/NOUN de/ADP pesca/NOUN ./PUNCT
+A/DET reclamação/NOUN do=de/ADP+o/DET gato/NOUN chegou/VERB ao=a/ADP+o/DET prefeito/NOUN ./PUNCT
+A/DET pata/NOUN nadou/VERB calmamente/ADV em/ADP Vila/PROPN Seca/PROPN ./PUNCT
+O/DET sapo/NOUN Anacleto/PROPN está/AUX dançando/VERB na=em/ADP+a/DET padaria/NOUN ./PUNCT
+Em/ADP 2031/NUM ,/PUNCT a/DET vila/NOUN tem/VERB 75/NUM patos/NOUN ./PUNCT
+O/DET Bigode/PROPN jogou/VERB o/DET chapéu/NOUN na=em/ADP+a/DET água/NOUN ./PUNCT
+Quem/PRON canta/VERB na=em/ADP+a/DET janela/NOUN acorda/VERB a/DET vila/NOUN ./PUNCT
+Os/DET gansos/NOUN que/PRON moram/VERB perto/ADV da=de/ADP+a/DET lagoa/NOUN são/AUX barulhentos/ADJ ./PUNCT
+A/DET Gertrudes/PROPN disse/VERB que/SCONJ a/DET corrida/NOUN acabou/VERB ./PUNCT

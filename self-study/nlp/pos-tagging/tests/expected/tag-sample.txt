@@ -1,0 +1,9 @@
+O/DET pato/NOUN não/ADV nada/VERB nada/PRON ./PUNCT
+
+word  tag    meaning                     P(tag)
+O     DET    determiner or article        0.999
+pato  NOUN   noun                         1.000
+não   ADV    adverb                       0.998
+nada  VERB   verb                         0.950
+nada  PRON   pronoun                      0.922
+.     PUNCT  punctuation                  1.000

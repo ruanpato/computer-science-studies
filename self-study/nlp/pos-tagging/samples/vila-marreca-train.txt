@@ -1,0 +1,49 @@
+# Invented sentences about Vila Marreca, a village of ducks that does not exist. Every name is made up.
+# One sentence a line, word/TAG, with the tags of Universal Dependencies. A written word made of two, such as
+# na, is written na=em/ADP+a/DET. The tests and the demo without the corpus learn from this text.
+
+O/DET pato/NOUN Quincas/PROPN nada/VERB na=em/ADP+a/DET lagoa/NOUN ./PUNCT
+A/DET pata/NOUN Gertrudes/PROPN nada/VERB na=em/ADP+a/DET lagoa/NOUN gelada/ADJ ./PUNCT
+O/DET gato/NOUN Bigode/PROPN não/ADV nada/VERB ./PUNCT
+O/DET gato/NOUN Bigode/PROPN não/ADV diz/VERB nada/PRON ./PUNCT
+O/DET sapo/NOUN não/ADV quer/VERB nada/PRON ./PUNCT
+Ninguém/PRON disse/VERB nada/PRON sobre/ADP o/DET bolo/NOUN ./PUNCT
+A/DET Dona/PROPN Marreca/PROPN vende/VERB pão/NOUN de/ADP milho/NOUN ./PUNCT
+A/DET Dona/PROPN Marreca/PROPN abre/VERB a/DET padaria/NOUN às=a/ADP+as/DET seis/NUM ./PUNCT
+A/DET padaria/NOUN da=de/ADP+a/DET vila/NOUN fecha/VERB às=a/ADP+as/DET onze/NUM ./PUNCT
+O/DET pato/NOUN Quincas/PROPN come/VERB pão/NOUN e/CCONJ canta/VERB ./PUNCT
+O/DET canto/NOUN do=de/ADP+o/DET sapo/NOUN é/AUX bonito/ADJ ./PUNCT
+Eu/PRON canto/VERB na=em/ADP+a/DET festa/NOUN da=de/ADP+a/DET vila/NOUN ./PUNCT
+Eu/PRON nado/VERB devagar/ADV ,/PUNCT mas/CCONJ chego/VERB ./PUNCT
+O/DET sapo/NOUN Doutor/PROPN Coaxo/PROPN canta/VERB todas/DET as/DET noites/NOUN ./PUNCT
+O/DET gato/NOUN dorme/VERB na=em/ADP+a/DET janela/NOUN da=de/ADP+a/DET padaria/NOUN ./PUNCT
+A/DET janela/NOUN da=de/ADP+a/DET padaria/NOUN é/AUX grande/ADJ ./PUNCT
+O/DET bolo/NOUN de/ADP fubá/NOUN é/AUX enorme/ADJ ./PUNCT
+Quem/PRON chega/VERB tarde/ADV come/VERB bolo/NOUN de/ADP fubá/NOUN ./PUNCT
+O/DET pato/NOUN chegou/VERB tarde/ADV e/CCONJ perdeu/VERB a/DET corrida/NOUN ./PUNCT
+A/DET pata/NOUN Gertrudes/PROPN ganhou/VERB a/DET corrida/NOUN de/ADP natação/NOUN ./PUNCT
+A/DET votação/NOUN da=de/ADP+a/DET vila/NOUN acabou/VERB rapidamente/ADV ./PUNCT
+O/DET gato/NOUN Bigode/PROPN reclamou/VERB da=de/ADP+a/DET votação/NOUN ./PUNCT
+O/DET sapo/NOUN cantou/VERB alegremente/ADV na=em/ADP+a/DET festa/NOUN ./PUNCT
+A/DET pata/NOUN disse/VERB que/SCONJ o/DET pato/NOUN canta/VERB mal/ADV ./PUNCT
+O/DET pato/NOUN disse/VERB que/SCONJ a/DET lagoa/NOUN é/AUX funda/ADJ ./PUNCT
+O/DET bolo/NOUN que/PRON a/DET Dona/PROPN Marreca/PROPN vende/VERB é/AUX bom/ADJ ./PUNCT
+O/DET gato/NOUN que/PRON dorme/VERB na=em/ADP+a/DET janela/NOUN é/AUX o/DET Bigode/PROPN ./PUNCT
+A/DET vila/NOUN tem/VERB 48/NUM patos/NOUN e/CCONJ 1/NUM gato/NOUN ./PUNCT
+Em/ADP 1987/NUM ,/PUNCT a/DET lagoa/NOUN secou/VERB ./PUNCT
+A/DET pata/NOUN nadou/VERB 200/NUM metros/NOUN em/ADP 12/NUM minutos/NOUN ./PUNCT
+Os/DET patos/NOUN da=de/ADP+a/DET vila/NOUN são/AUX felizes/ADJ ./PUNCT
+Os/DET sapos/NOUN cantam/VERB e/CCONJ os/DET patos/NOUN reclamam/VERB ./PUNCT
+Os/DET gatos/NOUN não/ADV gostam/VERB de/ADP água/NOUN ./PUNCT
+O/DET Quincas/PROPN foi/VERB a/ADP Vila/PROPN Seca/PROPN ./PUNCT
+O/DET Bigode/PROPN mora/VERB em/ADP Vila/PROPN Marreca/PROPN ./PUNCT
+A/DET Gertrudes/PROPN voltou/VERB a/ADP pé/NOUN ./PUNCT
+Ela/PRON tem/VERB uma/DET boia/NOUN amarela/ADJ ./PUNCT
+Ele/PRON comprou/VERB um/DET chapéu/NOUN novo/ADJ ./PUNCT
+A/DET Gertrudes/PROPN está/AUX nadando/VERB agora/ADV ./PUNCT
+O/DET Quincas/PROPN está/AUX cantando/VERB de/ADP novo/ADV ./PUNCT
+Quando/SCONJ o/DET sapo/NOUN canta/VERB ,/PUNCT o/DET gato/NOUN acorda/VERB ./PUNCT
+Se/SCONJ o/DET pão/NOUN acaba/VERB ,/PUNCT o/DET pato/NOUN chora/VERB ./PUNCT
+A/DET lagoa/NOUN fica/VERB perto/ADV da=de/ADP+a/DET padaria/NOUN ./PUNCT
+O/DET prefeito/NOUN Ganso/PROPN prometeu/VERB uma/DET lagoa/NOUN maior/ADJ ./PUNCT
+A/DET promessa/NOUN do=de/ADP+o/DET prefeito/NOUN é/AUX antiga/ADJ ./PUNCT

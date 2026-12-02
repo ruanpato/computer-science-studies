@@ -1,0 +1,44 @@
+Text: the sample text
+  training     45 sentences      361 words
+  test         12 sentences      106 words
+  of them       92 known and 14 unknown words (13.2%)
+
+tagger                      all words      known    unknown  sentences
+most frequent tag              86.79%     95.65%     28.57%     16.67%
+bigram HMM                     97.17%     98.91%     85.71%     75.00%
+
+Confusion matrix of the bigram HMM, real tags in rows:
+real      ADJ   ADP   ADV   AUX CCONJ   DET  NOUN   NUM  PRON PROPN PUNCT SCONJ  VERB
+ADJ         .     .     .     .     .     .     2     .     .     .     .     .     .
+ADP         .     9     .     .     .     1     .     .     .     .     .     .     .
+ADV         .     .     4     .     .     .     .     .     .     .     .     .     .
+AUX         .     .     .     3     .     .     .     .     .     .     .     .     .
+CCONJ       .     .     .     .     1     .     .     .     .     .     .     .     .
+DET         .     .     .     .     .    22     .     .     .     .     .     .     .
+NOUN        .     .     .     .     .     .    21     .     .     .     .     .     .
+NUM         .     .     .     .     .     .     .     2     .     .     .     .     .
+PRON        .     .     .     .     .     .     .     .     5     .     .     .     .
+PROPN       .     .     .     .     .     .     .     .     .     8     .     .     .
+PUNCT       .     .     .     .     .     .     .     .     .     .    13     .     .
+SCONJ       .     .     .     .     .     .     .     .     .     .     .     1     .
+VERB        .     .     .     .     .     .     .     .     .     .     .     .    14
+
+tag      words  precision   recall       F1
+ADJ          2     0.0000   0.0000   0.0000
+ADP         10     1.0000   0.9000   0.9474
+ADV          4     1.0000   1.0000   1.0000
+AUX          3     1.0000   1.0000   1.0000
+CCONJ        1     1.0000   1.0000   1.0000
+DET         22     0.9565   1.0000   0.9778
+NOUN        21     0.9130   1.0000   0.9545
+NUM          2     1.0000   1.0000   1.0000
+PRON         5     1.0000   1.0000   1.0000
+PROPN        8     1.0000   1.0000   1.0000
+PUNCT       13     1.0000   1.0000   1.0000
+SCONJ        1     1.0000   1.0000   1.0000
+VERB        14     1.0000   1.0000   1.0000
+
+Most frequent mistakes:
+real   given   times  seen most in
+ADJ    NOUN        2  barulhentos, horrível
+ADP    DET         1  a

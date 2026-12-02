@@ -1,0 +1,5 @@
+Kind: 1 (first) or 2 (second)
+Method: 1 (recursive), 2 (memoised) or 3 (iterative)
+Rows: 1 to 21
+Expected a number from 1 to 21, got 22.
+(exit status 1)

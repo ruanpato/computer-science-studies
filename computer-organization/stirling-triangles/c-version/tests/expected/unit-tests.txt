@@ -1,0 +1,12 @@
+ok      rows 0 to 6 of both kinds are the published ones, with 0 for k = 0 and k > n
+ok      c(n, k) counts the permutations of n with k cycles, all of them listed, up to n = 8
+ok      S(n, k) counts the partitions of n things in k blocks, all of them listed, up to n = 10
+ok      the three methods fill the same triangle, for every number of rows they take
+ok      one value takes 2 C(n, k) - 1 plain calls; N rows take N (3N - 1) / 2 memoised ones
+ok      row n of the first kind adds up to n!, which is also c(n + 1, 1), up to n = 20
+ok      row n of the second kind adds up to the Bell number of n, from the Bell triangle, up to n = 25
+ok      with alternating signs, the two triangles are inverse matrices, up to 12 rows
+ok      the 32-bit routines agree with the 64-bit ones on every row that fits: 13 and 15
+ok      format_grouped writes the digits of printf, with a comma before each group of three
+
+10 groups passed, 0 failed.

@@ -1,0 +1,8 @@
+triangle.first-recursive: rows 1 to 6 as published
+triangle.first-memoised: rows 1 to 6 as published
+triangle.first-iterative: rows 1 to 6 as published
+words.first: rows 1 to 6 as published
+triangle.second-recursive: rows 1 to 6 as published
+triangle.second-memoised: rows 1 to 6 as published
+triangle.second-iterative: rows 1 to 6 as published
+words.second: rows 1 to 6 as published

@@ -1,0 +1,11 @@
+Kind: 1 (first) or 2 (second)
+Method: 1 (recursive), 2 (memoised) or 3 (iterative)
+Rows: 1 to 16
+
+Stirling numbers of the second kind, recursive: row n holds k = 1 to n
+ 1 | 1
+ 2 | 1  1
+ 3 | 1  3  1
+ 4 | 1  7  6  1
+ 5 | 1 15 25 10 1
+Recursive calls: 99

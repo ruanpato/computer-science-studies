@@ -1,0 +1,22 @@
+# One case per line: its name, then what it demonstrates. The name starts with the program, triangle or
+# words; the program reads tests/input/<case>.in, one number per line. The C programs run the same cases.
+triangle.example five socks in up to five drawers: the second kind, rows 1 to 5, by the plain recursion
+triangle.one-row the smallest triangle is the number 1, and takes one call
+triangle.first-recursive the first kind by the plain recursion, 10 rows
+triangle.first-memoised the same triangle with the results kept in the table, in 145 calls instead of 4017
+triangle.first-iterative the same triangle by loops, without a call of the recursion
+triangle.second-recursive the second kind by the plain recursion, 10 rows
+triangle.second-memoised the same triangle with the results kept in the table
+triangle.second-iterative the same triangle by loops
+triangle.recursive-largest the plain recursion at its 16 rows, which take 261972 calls
+triangle.first-largest 21 rows of the first kind: the widest number is above 2^63, so it has no sign
+triangle.first-largest-memoised the same 21 rows with the results kept in the table
+triangle.second-largest 26 rows of the second kind, the last that fit in 64 bits without a sign
+triangle.second-largest-memoised the same 26 rows with the results kept in the table
+triangle.third-kind there is no third kind: the program says what it expected and ends with status 1
+triangle.recursive-too-many 17 rows are refused for the plain recursion, with the limit in the message
+triangle.first-too-many 22 rows of the first kind would not fit in 64 bits, so they are refused
+words.first the first kind as 32-bit values, one per line, 8 rows
+words.second the second kind as 32-bit values, one per line, 8 rows
+words.second-largest 15 rows of the second kind, the last that fit in a signed word
+words.second-too-many 16 rows of the second kind would not fit in a signed word, so they are refused

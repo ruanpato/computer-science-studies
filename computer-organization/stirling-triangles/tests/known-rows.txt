@@ -1,0 +1,14 @@
+# The first six rows of each triangle: the kind, n, and the values for k = 1 to n. They are the first terms
+# of A132393, without its column k = 0, and of A008277, in the On-Line Encyclopedia of Integer Sequences.
+1 1 1
+1 2 1 1
+1 3 2 3 1
+1 4 6 11 6 1
+1 5 24 50 35 10 1
+1 6 120 274 225 85 15 1
+2 1 1
+2 2 1 1
+2 3 1 3 1
+2 4 1 7 6 1
+2 5 1 15 25 10 1
+2 6 1 31 90 65 15 1

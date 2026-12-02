@@ -1,0 +1,7 @@
+Kind: 1 (first) or 2 (second)
+Method: 1 (recursive), 2 (memoised) or 3 (iterative)
+Rows: 1 to 16
+
+Stirling numbers of the first kind, recursive: row n holds k = 1 to n
+ 1 | 1
+Recursive calls: 1

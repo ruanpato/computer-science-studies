@@ -1,0 +1,3 @@
+Kind: 1 (first) or 2 (second)
+Expected a number from 1 to 2, got 3.
+(exit status 1)

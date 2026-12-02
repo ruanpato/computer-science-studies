@@ -10,6 +10,7 @@ tasks: walking a graph from a vertex, and choosing a cheapest set of edges that 
 [data structures](../data-structures/README.md) area.
 **In this repository:** [graph search](../graphs/graph-search/README.md) and
 [minimum spanning tree](../graphs/minimum-spanning-tree/README.md).
+**After reading:** [Shortest paths and topological sort](shortest-paths.md), on graphs with weights and directions.
 
 All the graphs here are undirected: an edge between $u$ and $v$ can be walked both ways. $V$ is the number
 of vertices and $E$ the number of edges.

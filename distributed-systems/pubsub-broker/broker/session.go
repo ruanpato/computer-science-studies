@@ -133,15 +133,15 @@ func (s *session) ack(c *conn, id uint16) {
 }
 
 // next gives the packet that c has to send now, or else how long to wait before something has to be sent
-// again; 0 stands for no limit. ok is false when the session has another connection.
+// again; 0 stands for no limit. ok is false when the connection has ended or another one has the session.
 //
 // What has to go again comes first. After it, messages go in the order in which they were routed, but a
 // QoS 0 message may overtake one that waits for room in the window.
 func (s *session) next(c *conn) (p *packet.Publish, wait time.Duration, ok bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.conn != c {
-		return nil, 0, false
+	if s.conn != c || c.closed() {
+		return nil, 0, false // what comes between the end of a connection and detach waits for the next one
 	}
 	now, retry := time.Now(), s.b.opts.Retry
 	for _, f := range s.flying {

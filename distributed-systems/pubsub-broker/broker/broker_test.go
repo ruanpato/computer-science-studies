@@ -2,6 +2,7 @@ package broker
 
 import (
 	"fmt"
+	"net"
 	"slices"
 	"strings"
 	"testing"
@@ -168,6 +169,29 @@ func TestQueueOfAClientThatLeaves(t *testing.T) {
 	})
 }
 
+// A message that comes between the end of a connection and the moment when the session notices is not spent on that connection: the
+// next one gets it as a new message.
+func TestEndedConnectionGetsNothing(t *testing.T) {
+	b := New(Options{})
+	connection := func() *conn {
+		here, _ := net.Pipe()
+		return newConn(b, here)
+	}
+	first, second := connection(), connection()
+	s := &session{b: b, id: "s"}
+	s.attach(first)
+	first.close(errDisconnect)
+	s.add(&message{topic: "a", qos: 1}, 1, false)
+	if p, _, ok := s.next(first); ok || p != nil {
+		t.Errorf("the ended connection got %v", p)
+	}
+	s.detach(first)
+	s.attach(second)
+	if p, _, ok := s.next(second); !ok || p == nil || p.Dup {
+		t.Errorf("the next connection got %v", p)
+	}
+}
+
 // At most Window messages wait for a PUBACK at a time. A QoS 0 message does not wait for them.
 func TestWindow(t *testing.T) {
 	bubble(t, Options{Window: 2}, func(t *testing.T, b *testBroker) {
@@ -193,6 +217,7 @@ func TestIdentifiersGoRound(t *testing.T) {
 	bubble(t, Options{Window: 3}, func(t *testing.T, b *testBroker) {
 		s, sender := b.connect("s"), b.connect("sender")
 		s.subscribe(1, 1, "a")
+		s.take()
 		sender.publish(1, 1, "a", "the first")
 		s.take()
 		session := b.sessions["s"]
@@ -477,6 +502,7 @@ func TestOrder(t *testing.T) {
 // The broker publishes its counters under $SYS, and nobody else can write there.
 func TestStats(t *testing.T) {
 	bubble(t, Options{Stats: time.Second}, func(t *testing.T, b *testBroker) {
+		synctest.Wait() // for the first counters, without a client
 		p := b.connect("p")
 		p.retain("$SYS/broker/clients/connected", "a million")
 		p.subscribe(1, 0, "$SYS/broker/clients/+", "#")

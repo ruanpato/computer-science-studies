@@ -60,6 +60,15 @@ func (c *conn) close(why error) {
 	}
 }
 
+func (c *conn) closed() bool {
+	select {
+	case <-c.done:
+		return true
+	default:
+		return false
+	}
+}
+
 func (c *conn) wakeUp() {
 	select {
 	case c.wake <- struct{}{}:

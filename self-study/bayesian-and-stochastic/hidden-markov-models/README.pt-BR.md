@@ -207,6 +207,10 @@ best = viterbi(log_initial, log_transition, log_emissions, log_final)
 best.path, best.log_probability
 ```
 
+O [etiquetador morfossintático](../../nlp/pos-tagging/README.pt-BR.md) decodifica frases deste jeito, com as
+etiquetas como estados, a sua própria pontuação para palavras nunca vistas, e pares de etiquetas como os estados
+de um modelo de trigramas.
+
 As características do [processamento de sinais de fala](../../speech/signal-processing/README.pt-BR.md) são o
 tipo de observação que um reconhecedor com modelos ocultos de Markov pontuaria deste jeito.
 

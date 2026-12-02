@@ -202,6 +202,9 @@ best = viterbi(log_initial, log_transition, log_emissions, log_final)
 best.path, best.log_probability
 ```
 
+The [part-of-speech tagger](../../nlp/pos-tagging/README.md) decodes sentences this way, with the tags as states, its
+own scores for words never seen, and pairs of tags as the states of a trigram model.
+
 The features of [speech signal processing](../../speech/signal-processing/README.md) are the kind of
 observation that a recogniser with hidden Markov models would score this way.
 

@@ -13,7 +13,8 @@ que foi visto.
 [regra de Bayes](bayesian-updating.pt-BR.md#a-regra-de-bayes-para-uma-proporção) e a hipótese de Markov dos
 [modelos de n-gramas](ngram-language-models.pt-BR.md).
 **Neste repositório:** o trabalho [modelos ocultos de Markov](../bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md),
-que calcula todos os números abaixo.
+que calcula todos os números abaixo, e a [etiquetagem morfossintática](part-of-speech-tagging.pt-BR.md), que usa o
+Viterbi dele em frases.
 
 ## O modelo
 

@@ -6,9 +6,9 @@ Small programs and a first REST API, written while learning: the subsets of a wo
 the Fibonacci numbers, troops shared among commanders, a news scraper and an API in Flask on PostgreSQL;
 a study of Bayesian updating, from the binomial to the Beta-Binomial model; hidden Markov models, from the
 likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; n-gram language
-models of Portuguese text; linear regression three ways, logistic regression and Naive Bayes written from
-scratch; and sentiment classifiers built on them. Each folder below is a work of its own, with its README,
-its `work.toml` and its tests.
+models and a part-of-speech tagger of Portuguese text; linear regression three ways, logistic regression and
+Naive Bayes written from scratch; and sentiment classifiers built on them. Each folder below is a work of its
+own, with its README, its `work.toml` and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -24,6 +24,7 @@ its `work.toml` and its tests.
 | [nlp/ngram-models](nlp/ngram-models/README.md) | n-gram language models of words and letters of a Portuguese corpus, smoothed by Laplace, add-$k$ and Kneser-Ney, their perplexity on held-out text, generated sentences and a next-word prompt; compared with NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [machine-learning/linear-regression](machine-learning/linear-regression/README.md) | least squares by the normal equation, batch, mini-batch and stochastic gradient descent, Ridge and Lasso by coordinate descent, regularisation paths and feature scaling; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
 | [nlp/text-classification](nlp/text-classification/README.md) | sentiment classifiers on bag-of-words and TF-IDF features of unigrams and bigrams, with the Naive Bayes and the logistic regression of the work below; held-out and cross-validated scores against the majority baseline, the terms that weigh most, an error analysis and a prompt that explains each decision; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
+| [nlp/pos-tagging](nlp/pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.md) | binary and softmax logistic regression by gradient descent, Gaussian and multinomial Naive Bayes, precision, recall, F1, ROC curves and calibration; compared with scikit-learn | `python` |
 
 [algorithms-basics](algorithms-basics/README.md) is the folder where these programs started: it keeps the
@@ -41,6 +42,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/nlp/ngram-models demo                       # count, smooth, measure and generate text
 ./run self-study/machine-learning/linear-regression demo          # three ways to the same line, scene by scene
 ./run self-study/nlp/text-classification demo                # features, two classifiers and their mistakes
+./run self-study/nlp/pos-tagging demo                        # tag sentences about ducks, scene by scene
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # two classifiers, scene by scene
 ./run --all test                                     # test every work of the repository
 ```
@@ -62,5 +64,6 @@ pages recorded in its `tests/pages/`.
 | [Linear regression three ways](notes/linear-regression.md) | least squares and the normal equations by Cholesky and QR, Ridge and shrinkage, gradient descent with the step 1/L and the condition number, feature scaling, mini-batches, learning-rate schedules and averaging, the Lasso by coordinate descent with the duality gap, and regularisation paths |
 | [Logistic regression and Naive Bayes](notes/logistic-regression-and-naive-bayes.md) | the cross-entropy and its gradient, the softmax, gradient descent and the gradient check, the Naive Bayes decision rule with smoothing, precision, recall, F1, the ROC curve, and calibration |
 | [Text classification](notes/text-classification.md) | tokens and n-grams, the bag of words and TF-IDF, Naive Bayes and logistic regression on words as one weight per term, negation marking, the majority baseline, macro F1 and cross-validation without leaks |
+| [Part-of-speech tagging](notes/part-of-speech-tagging.md) | the tagset and the baseline, the hidden Markov model of words and tags, counts with a prior, unknown words by their endings and shapes, trigrams as pairs of tags, and how to measure a tagger |
 
 The books, the papers and the manuals are in the [self-study references](../docs/references/self-study.md).

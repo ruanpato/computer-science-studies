@@ -205,6 +205,8 @@ from markov.stationary import balance_gap, by_linear_solve, frequency_errors
 pagerank(make_graph([("home", ["shop"]), ("shop", ["home"])])).scores
 ```
 
+- [Markov chain Monte Carlo](../mcmc/README.md) goes the other way, from a stationary distribution to a chain that has it.
+  It checks its samplers on a few states with `by_linear_solve` and `balance_gap`, and takes its tolerances from `compare`.
 - The [hidden Markov models](../hidden-markov-models/README.md) hide a chain like the ones of this work: `weather` is the
   chain behind the cat of its first example.
 - The [retrieval models](../../../information-retrieval/retrieval-models/README.md) rank by the words of the query, and

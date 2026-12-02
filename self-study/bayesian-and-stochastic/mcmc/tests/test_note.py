@@ -1,5 +1,5 @@
-"""Every number of the worked examples of the concept note self-study/notes/markov-chain-monte-carlo.md, in both
-languages."""
+"""Every number of the worked examples of the concept note self-study/notes/markov-chain-monte-carlo.md, and the tables of
+results of the README, in both languages."""
 
 import math
 import unittest
@@ -12,11 +12,17 @@ from markov.chain import mermaid
 from mcmc.diagnostics import rhat
 from mcmc.finite import snacks
 from mcmc.models import Hills, Mugs, Pastel, Ridge, Shelf
+from mcmc.reference import against_pymc, load_reference
 from mcmc.report import Plan, comparisons, health, race, sample
 
 NOTES = Path(__file__).resolve().parents[3] / "notes"
 ENGLISH = (NOTES / "markov-chain-monte-carlo.md").read_text(encoding="utf-8")
 PORTUGUESE = (NOTES / "markov-chain-monte-carlo.pt-BR.md").read_text(encoding="utf-8")
+
+
+WORK = Path(__file__).resolve().parents[1]
+README = (WORK / "README.md").read_text(encoding="utf-8")
+LEIAME = (WORK / "README.pt-BR.md").read_text(encoding="utf-8")
 
 
 def swapped(text: str, decimal: str) -> str:
@@ -107,6 +113,50 @@ class Note(unittest.TestCase):
     def test_the_shelf(self) -> None:
         a, b = Shelf().exact
         self.assert_says(f"{-a.mean:.3f}", f"{-b.mean:.3f}")
+
+
+class Readme(unittest.TestCase):
+    def assert_row(self, row: str) -> None:
+        self.assertIn(row, README)
+        self.assertIn(swapped(row, ","), LEIAME)
+
+    def test_the_race_of_the_samplers(self) -> None:
+        for model in (Pastel(), Shelf(), Ridge()):
+            for one in race(model, Plan()):
+                share = (
+                    "100%" if one.sampler == "gibbs" else f"{one.run.acceptance:.1%}"
+                )
+                self.assert_row(
+                    f"| {share} | {one.effective:,.0f} | {one.per_thousand:.1f} |"
+                )
+
+    def test_the_table_of_pymc(self) -> None:
+        """The means and the intervals of both, with the digits of each row."""
+        lines = against_pymc(load_reference())
+        found = {(one.model, one.quantity, one.statistic): one for one in lines}
+        for model, quantity, digits in (
+            ("mugs", "p", (5, 3)),
+            ("pastel", "mean", (2, 1)),
+            ("pastel", "variance", (2, 1)),
+            ("shelf", "a", (4, 3)),
+            ("shelf", "b", (3, 3)),
+            ("ridge", "x", (4, 2)),
+        ):
+            mean, low, high = (
+                found[model, quantity, name] for name in ("mean", "low", "high")
+            )
+            means, ends = digits
+            row = f"| {mean.ours.value:.{means}f} | {mean.theirs.value:.{means}f} |"
+            self.assert_row(row)
+            for pair in (
+                (low.exact, high.exact),
+                (low.ours.value, high.ours.value),
+                (low.theirs.value, high.theirs.value),
+            ):
+                first, last = (f"{value:.{ends}f}" for value in pair)
+                self.assertIn(f"| {first} to {last} |", README)
+                self.assertIn(swapped(f"| {first} a {last} |", ","), LEIAME)
+        self.assertLess(max(one.distance for one in lines), 1.45)
 
 
 if __name__ == "__main__":

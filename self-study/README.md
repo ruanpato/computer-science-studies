@@ -5,8 +5,8 @@
 Small programs and a first REST API, written while learning: the subsets of a word,
 the Fibonacci numbers, troops shared among commanders, a news scraper and an API in Flask on PostgreSQL;
 a study of Bayesian updating, from the binomial to the Beta-Binomial model; Markov chains, PageRank, random
-walks and Poisson processes, simulated and exact; hidden Markov models, from the
-likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; n-gram language
+walks and Poisson processes, simulated and exact; Markov chain Monte Carlo from scratch; hidden Markov models,
+from the likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; n-gram language
 models and a part-of-speech tagger of Portuguese text; linear regression three ways, logistic regression and
 Naive Bayes written from scratch, the validation of those models, nearest neighbours, trees and forests, and
 sentiment classifiers built on the linear models.
@@ -22,6 +22,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [voice commands](algorithms-basics/py_implementations/voice_recognition/README.md) | the plan of a voice interface for the troop splitter; it has no code | nothing to run |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.md) | a Beta prior updated by binomial data, its credible intervals beside the Wald, Wilson and Clopper-Pearson confidence intervals, their coverage for small samples and the posterior predictive; compared with SciPy | `python` |
 | [bayesian-and-stochastic/markov-chains](bayesian-and-stochastic/markov-chains/README.md) | finite Markov chains with their stationary distribution by linear solve, by power iteration and by a long run, PageRank alone and added to BM25, the gambler's ruin and absorbing chains, returns of random walks to the origin, and Poisson processes, each simulation within a tolerance of its exact result; compared with SciPy | `python` |
+| [bayesian-and-stochastic/mcmc](bayesian-and-stochastic/mcmc/README.md) | random-walk Metropolis-Hastings with a tuned step, Gibbs sampling and Hamiltonian Monte Carlo, with traces, autocorrelation, effective sample size and R-hat, on posteriors with an exact answer; detailed balance checked on a few states; compared with PyMC and ArviZ, whose summaries are saved | `python` |
 | [bayesian-and-stochastic/hidden-markov-models](bayesian-and-stochastic/hidden-markov-models/README.md) | forward and backward with scaling and with logarithms, Viterbi with its trellis drawn step by step, posterior decoding and Baum-Welch with restarts, on the weather guessed from a cat, a loaded die and a coffee machine; compared with the enumeration of every path and with NLTK | `python` |
 | [speech/signal-processing](speech/signal-processing/README.md) | WAV files, the FFT, the spectrogram, pre-emphasis and filters, the mel filter bank and MFCCs, with deltas and pitch, each written with NumPy and compared with SciPy and librosa; synthetic signals and recordings of spoken digits | `python` |
 | [nlp/ngram-models](nlp/ngram-models/README.md) | n-gram language models of words and letters of a Portuguese corpus, smoothed by Laplace, add-$k$ and Kneser-Ney, their perplexity on held-out text, generated sentences and a next-word prompt; compared with NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
@@ -43,6 +44,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/flask-restful-api test              # start the PostgreSQL service and check the API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # play the Bayesian update, scene by scene
 ./run self-study/bayesian-and-stochastic/markov-chains demo   # chains, PageRank, ruin, walks and capybaras
+./run self-study/bayesian-and-stochastic/mcmc demo            # three samplers and how to tell when they fail
 ./run self-study/bayesian-and-stochastic/hidden-markov-models demo   # likelihood, decoding and learning, scene by scene
 ./run self-study/speech/signal-processing demo                # from synthetic sounds to MFCCs, scene by scene
 ./run self-study/nlp/ngram-models demo                       # count, smooth, measure and generate text
@@ -67,6 +69,7 @@ pages recorded in its `tests/pages/`.
 | [HTTP, scraping and a REST API](notes/http-scraping-and-rest.md) | requests, methods and status codes, finding elements in HTML, resources and REST in Flask, and bound parameters in SQL |
 | [Bayesian updating of a proportion](notes/bayesian-updating.md) | Bayes' rule, the conjugate Beta prior of the binomial, credible and confidence intervals, their coverage, the posterior predictive and the incomplete beta function |
 | [Markov chains and random walks](notes/markov-chains.md) | transition matrices and diagrams, the stationary distribution with its classes and periods, how far a simulation may be from it, detailed balance, PageRank alone and in a search, absorbing chains and the gambler's ruin, returns to the origin and Pólya's theorem, the Poisson process and its wait, and tolerances in standard errors |
+| [Markov chain Monte Carlo](notes/markov-chain-monte-carlo.md) | draws instead of integrals, Metropolis-Hastings, Gibbs sampling and Hamiltonian Monte Carlo with why detailed balance makes each one work, the size of a step, and traces, autocorrelation, effective sample size and R-hat with what they cannot show |
 | [Hidden Markov models](notes/hidden-markov-models.md) | the model and its two assumptions, forward and backward on a trellis, scaling and logarithms, posteriors, Viterbi, and Baum-Welch with the argument for its growing likelihood |
 | [Speech signal processing](notes/speech-signal-processing.md) | WAV files, the DFT and the FFT, windows and the STFT, pre-emphasis and filters, the mel scale, MFCCs, deltas and pitch by autocorrelation |
 | [N-gram language models](notes/ngram-language-models.md) | the chain rule and the Markov assumption, sentence markers, counts and maximum likelihood, Laplace and add-$k$, absolute discounting and Kneser-Ney with continuation counts, interpolation and backoff, perplexity and sampling |

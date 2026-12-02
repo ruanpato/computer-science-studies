@@ -2,15 +2,16 @@
 
 # Estudo por conta própria
 
-Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
-subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
-notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
-Beta-Binomial; cadeias de Markov, PageRank, passeios aleatórios e processos de Poisson, simulados e exatos;
-modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
+Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os subconjuntos de uma palavra, os
+números de Fibonacci, tropas divididas entre comandantes, um raspador de notícias e uma API em Flask sobre o
+PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo Beta-Binomial; cadeias de Markov,
+PageRank, passeios aleatórios e processos de Poisson, simulados e exatos; Monte Carlo via cadeias de Markov
+feito do zero; modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
 do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas e um etiquetador morfossintático de
 texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes escritos do zero, a
 validação desses modelos, vizinhos mais próximos, árvores e florestas, e classificadores de sentimento feitos
-com os modelos lineares. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.toml` e os seus testes.
+com os modelos lineares. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.toml` e os seus
+testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -22,6 +23,7 @@ com os modelos lineares. Cada pasta abaixo é um trabalho, com o seu README, o s
 | [comandos de voz](algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md) | o plano de uma interface de voz para o divisor de tropas; não tem código | nada a rodar |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.pt-BR.md) | uma priori Beta atualizada por dados binomiais, os intervalos de credibilidade dela ao lado dos intervalos de confiança de Wald, Wilson e Clopper-Pearson, a cobertura deles para amostras pequenas e a preditiva a posteriori; comparado com o SciPy | `python` |
 | [bayesian-and-stochastic/markov-chains](bayesian-and-stochastic/markov-chains/README.pt-BR.md) | cadeias de Markov finitas com a distribuição estacionária por sistema linear, pelo método da potência e por uma execução longa, o PageRank sozinho e somado ao BM25, a ruína do jogador e as cadeias absorventes, as voltas de passeios aleatórios à origem, e processos de Poisson, cada simulação dentro de uma tolerância do seu resultado exato; comparados com o SciPy | `python` |
+| [bayesian-and-stochastic/mcmc](bayesian-and-stochastic/mcmc/README.pt-BR.md) | Metropolis-Hastings de passeio aleatório com o passo ajustado, amostragem de Gibbs e Monte Carlo hamiltoniano, com traços, autocorrelação, tamanho efetivo da amostra e R-hat, em posterioris com resposta exata; o balanço detalhado conferido em poucos estados; comparados com o PyMC e o ArviZ, cujos resumos estão guardados | `python` |
 | [bayesian-and-stochastic/hidden-markov-models](bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md) | forward e backward com escala e com logaritmos, o Viterbi com a treliça desenhada passo a passo, a decodificação pela posteriori e o Baum-Welch com recomeços, no tempo adivinhado por um gato, num dado viciado e numa máquina de café; comparados com a enumeração de todos os caminhos e com o NLTK | `python` |
 | [speech/signal-processing](speech/signal-processing/README.pt-BR.md) | arquivos WAV, a FFT, o espectrograma, a pré-ênfase e os filtros, o banco de filtros mel e os MFCC, com deltas e pitch, cada um escrito com NumPy e comparado com o SciPy e o librosa; sinais sintéticos e gravações de dígitos falados | `python` |
 | [nlp/ngram-models](nlp/ngram-models/README.pt-BR.md) | modelos de linguagem de n-gramas de palavras e de letras de um corpus em português, suavizados por Laplace, soma $k$ e Kneser-Ney, a perplexidade deles num texto separado, frases geradas e um prompt da próxima palavra; comparado com o NLTK | `python`, com um corpus baixado por `tools/fetch_dataset.py` |
@@ -43,6 +45,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/flask-restful-api test              # sobe o serviço PostgreSQL e confere a API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # passa a atualização bayesiana, cena a cena
 ./run self-study/bayesian-and-stochastic/markov-chains demo   # cadeias, PageRank, ruína, passeios e capivaras
+./run self-study/bayesian-and-stochastic/mcmc demo            # três amostradores e como perceber quando falham
 ./run self-study/bayesian-and-stochastic/hidden-markov-models demo   # verossimilhança, decodificação e aprendizado, cena a cena
 ./run self-study/speech/signal-processing demo                # de sons sintéticos aos MFCC, cena a cena
 ./run self-study/nlp/ngram-models demo                       # conta, suaviza, mede e gera texto
@@ -67,6 +70,7 @@ páginas gravadas no seu `tests/pages/`.
 | [HTTP, raspagem e uma API REST](notes/http-scraping-and-rest.pt-BR.md) | requisições, métodos e códigos de estado, achar elementos no HTML, recursos e REST no Flask, e parâmetros em SQL |
 | [Atualização bayesiana de uma proporção](notes/bayesian-updating.pt-BR.md) | a regra de Bayes, a priori Beta conjugada da binomial, intervalos de credibilidade e de confiança, a cobertura deles, a preditiva a posteriori e a função beta incompleta |
 | [Cadeias de Markov e passeios aleatórios](notes/markov-chains.pt-BR.md) | matrizes e diagramas de transição, a distribuição estacionária com as classes e os períodos, a que distância dela uma simulação pode ficar, o balanço detalhado, o PageRank sozinho e numa busca, as cadeias absorventes e a ruína do jogador, as voltas à origem e o teorema de Pólya, o processo de Poisson e a sua espera, e tolerâncias em erros padrão |
+| [Monte Carlo via cadeias de Markov](notes/markov-chain-monte-carlo.pt-BR.md) | sorteios no lugar de integrais, Metropolis-Hastings, amostragem de Gibbs e Monte Carlo hamiltoniano com o porquê de o balanço detalhado fazer cada um funcionar, o tamanho de um passo, e traços, autocorrelação, tamanho efetivo da amostra e R-hat com o que eles não conseguem mostrar |
 | [Modelos ocultos de Markov](notes/hidden-markov-models.pt-BR.md) | o modelo e as suas duas hipóteses, forward e backward numa treliça, escala e logaritmos, posterioris, Viterbi, e o Baum-Welch com o argumento da verossimilhança que cresce |
 | [Processamento de sinais de fala](notes/speech-signal-processing.pt-BR.md) | arquivos WAV, a DFT e a FFT, janelas e a STFT, pré-ênfase e filtros, a escala mel, MFCC, deltas e pitch por autocorrelação |
 | [Modelos de linguagem de n-gramas](notes/ngram-language-models.pt-BR.md) | a regra da cadeia e a hipótese de Markov, marcadores de frase, contagens e máxima verossimilhança, Laplace e soma $k$, desconto absoluto e Kneser-Ney com contagens de continuação, interpolação e backoff, perplexidade e sorteio |

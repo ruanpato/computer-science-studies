@@ -10,7 +10,8 @@ note also covers the Poisson process, the forgetful model of things that happen 
 **Before reading:** conditional probability, matrix products and [eigenvectors by the power
 method](../../mathematics-for-computing/notes/linear-algebra.md).
 **In this repository:** [Markov chains](../bayesian-and-stochastic/markov-chains/README.md) computes every number
-below; [hidden Markov models](hidden-markov-models.md) put a chain behind a curtain; the [retrieval
+below; [Markov chain Monte Carlo](markov-chain-monte-carlo.md) builds a chain for a given stationary distribution;
+[hidden Markov models](hidden-markov-models.md) put a chain behind a curtain; the [retrieval
 models](../../information-retrieval/notes/ranking-and-measuring.md) rank documents, and PageRank adds a signal to them.
 
 ## The chain

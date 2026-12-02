@@ -208,6 +208,9 @@ from markov.stationary import balance_gap, by_linear_solve, frequency_errors
 pagerank(make_graph([("home", ["shop"]), ("shop", ["home"])])).scores
 ```
 
+- O [Monte Carlo via cadeias de Markov](../mcmc/README.pt-BR.md) vai no outro sentido, de uma distribuição estacionária a
+  uma cadeia que a tem. Ele confere os amostradores em poucos estados com `by_linear_solve` e `balance_gap`, e tira as
+  tolerâncias do `compare`.
 - Os [modelos ocultos de Markov](../hidden-markov-models/README.pt-BR.md) escondem uma cadeia como as deste trabalho:
   `weather` é a cadeia por trás do gato do primeiro exemplo deles.
 - Os [modelos de recuperação](../../../information-retrieval/retrieval-models/README.pt-BR.md) ordenam pelas palavras da

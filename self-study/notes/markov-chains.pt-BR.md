@@ -10,7 +10,9 @@ texto também trata do processo de Poisson, o modelo sem memória das coisas que
 **Antes de ler:** probabilidade condicional, produto de matrizes e [autovetores pelo método da
 potência](../../mathematics-for-computing/notes/linear-algebra.pt-BR.md).
 **Neste repositório:** as [cadeias de Markov](../bayesian-and-stochastic/markov-chains/README.pt-BR.md) calculam todos os
-números abaixo; os [modelos ocultos de Markov](hidden-markov-models.pt-BR.md) põem uma cadeia atrás de uma cortina; os
+números abaixo; o [Monte Carlo via cadeias de Markov](markov-chain-monte-carlo.pt-BR.md) constrói uma cadeia para uma
+distribuição estacionária dada; os [modelos ocultos de Markov](hidden-markov-models.pt-BR.md) põem uma cadeia atrás de uma
+cortina; os
 [modelos de recuperação](../../information-retrieval/notes/ranking-and-measuring.pt-BR.md) ordenam documentos, e o
 PageRank acrescenta um sinal a eles.
 

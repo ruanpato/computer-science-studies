@@ -67,6 +67,9 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes |
 | `wordnet` | WordNet 3.0 licence | [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): the release WordNet 3.0 of Princeton University, a tar.gz archive of 11,537,239 bytes, read for its index and exception files |
 | `titanic` | Kaggle competition rules | [rules of the competition](https://www.kaggle.com/competitions/titanic/rules) | [Titanic competition on Kaggle](../machine-learning/titanic-competition/README.md): `titanic.zip` of the competition, 34,877 bytes, holding `train.csv`, `test.csv` and `gender_submission.csv`; behind a Kaggle login, so it is fetched by hand (`kaggle = "titanic"`) and `tools/fetch_dataset.py` checks it |
+| `juristcu-documents` | CC BY 4.0 | [card of JurisTCU at the revision fetched](https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/blob/3315ff726bd0870cf857623a4c88860c9c60ec6a/README.md) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md): `doc.csv`, 16,045 documents in Portuguese from the selected case law of the Brazilian Federal Court of Accounts, 94,482,415 bytes |
+| `rslp-portuguese` | Apache-2.0 | [LICENSE.txt of Apache Lucene 10.5.2](https://github.com/apache/lucene/blob/releases/lucene/10.5.2/LICENSE.txt) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md): `portuguese.rslp`, the 242 rules of the RSLP stemmer, 12,300 bytes |
+| `portuguese-stopwords` | BSD-3-Clause | [licence of the Snowball project](https://snowballstem.org/license.html) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md): `portuguese_stop.txt`, the 203 Portuguese stopwords of Snowball, 4,589 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -128,6 +131,20 @@ and keeps it only when the files inside have these SHA-256:
 The SHA-256 in `datasets.toml` is that of the zip downloaded from the data page on 2026-12-01. The citation
 the competition page gives: Will Cukierski. Titanic - Machine Learning from Disaster.
 https://www.kaggle.com/competitions/titanic, 2012. Kaggle.
+
+`juristcu-documents` is `doc.csv` of JurisTCU, at the revision `3315ff726bd0870cf857623a4c88860c9c60ec6a` of
+2026-10-16. Each document is a statement of the selected case law of the Tribunal de Contas da União, with the
+excerpt of the decision it was taken from and the indexing terms of the court. The card of the dataset, read
+on 2026-12-02, says that it is provided under the CC BY 4.0 licence and asks to cite the paper. The decisions
+are public and name real people, so no text of the collection is committed, only identifiers and counts. The
+citation of the card: Fernandes, L. C.; Ribeiro, L. dos S.; de Castro, M. V. B.; da Silva Pacheco, L. A.; de
+Oliveira Sandes, E. F. JurisTCU: a Brazilian Portuguese information retrieval dataset with query relevance
+judgments. Language Resources and Evaluation, 60(1), 2026. https://doi.org/10.1007/s10579-025-09881-w.
+
+`rslp-portuguese` and `portuguese-stopwords` are two files that Apache Lucene 10.5.2 distributes with its
+analyser for Portuguese: the rules of RSLP, the stemmer of Orengo and Huyck, under the licence of Lucene, and
+the stopword list of the Snowball project, whose first lines state its BSD licence. The licences were read on
+2026-12-02. The works read the files and do not change them.
 
 ## Datasets that come with a library
 

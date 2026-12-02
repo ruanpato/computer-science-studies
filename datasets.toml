@@ -106,3 +106,29 @@ licence = "Kaggle competition rules"
 source = "https://www.kaggle.com/competitions/titanic/rules"
 file = "titanic.zip"
 kaggle = "titanic"
+
+# JurisTCU, a Portuguese collection for information retrieval made from the selected case law of the Brazilian
+# Federal Court of Accounts (TCU): doc.csv, 16,045 documents with a statement, the excerpt of the decision it
+# comes from and 19 other columns, at the revision of 2026-10-16. The texts are public decisions and name real
+# people, so no text of them is committed. Used by information-retrieval/inverted-index.
+[datasets.juristcu-documents]
+url = "https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/resolve/3315ff726bd0870cf857623a4c88860c9c60ec6a/doc.csv"
+sha256 = "5edd78a7e34457a015c345bbdca6b8fee3530423b29cdebfa9a907ce254300a8"
+licence = "CC BY 4.0"
+source = "https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/blob/3315ff726bd0870cf857623a4c88860c9c60ec6a/README.md"
+
+# The 242 rules of the RSLP stemmer for Portuguese, as Apache Lucene 10.5.2 distributes them. Used by
+# information-retrieval/inverted-index.
+[datasets.rslp-portuguese]
+url = "https://raw.githubusercontent.com/apache/lucene/releases/lucene/10.5.2/lucene/analysis/common/src/resources/org/apache/lucene/analysis/pt/portuguese.rslp"
+sha256 = "7f0f6d5b7b1419786f37fcbfcc51024eb6ff229bb5f35bd7ef85904a01614534"
+licence = "Apache-2.0"
+source = "https://github.com/apache/lucene/blob/releases/lucene/10.5.2/LICENSE.txt"
+
+# The Portuguese stopword list of the Snowball project, 203 words, as Apache Lucene 10.5.2 distributes it.
+# Used by information-retrieval/inverted-index.
+[datasets.portuguese-stopwords]
+url = "https://raw.githubusercontent.com/apache/lucene/releases/lucene/10.5.2/lucene/analysis/common/src/resources/org/apache/lucene/analysis/snowball/portuguese_stop.txt"
+sha256 = "1e3b65480bbc293597eeb2a6a84409ec166447a485014650e36a90d2805a0eea"
+licence = "BSD-3-Clause"
+source = "https://snowballstem.org/license.html"

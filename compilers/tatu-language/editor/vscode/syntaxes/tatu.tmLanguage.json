@@ -1,0 +1,37 @@
+{
+  "name": "Tatu",
+  "scopeName": "source.tatu",
+  "fileTypes": ["tatu"],
+  "patterns": [
+    { "name": "comment.line.double-slash.tatu", "match": "//.*$" },
+    { "name": "comment.block.tatu", "begin": "/\\*", "end": "\\*/" },
+    { "name": "storage.type.tatu", "match": "(int|bool|void)\\b" },
+    { "name": "keyword.control.tatu", "match": "(if|else|while|return)\\b" },
+    { "name": "constant.language.tatu", "match": "(true|false)\\b" },
+    {
+      "match": "(print)\\s*(\\()",
+      "captures": {
+        "1": { "name": "support.function.tatu" },
+        "2": { "name": "punctuation.parenthesis.tatu" }
+      }
+    },
+    {
+      "match": "([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.tatu" },
+        "2": { "name": "punctuation.parenthesis.tatu" }
+      }
+    },
+    { "name": "variable.other.tatu", "match": "[A-Za-z_][A-Za-z0-9_]*" },
+    { "name": "constant.numeric.decimal.tatu", "match": "[0-9]+" },
+    { "name": "keyword.operator.comparison.tatu", "match": "==|!=|<=|>=|<|>" },
+    { "name": "keyword.operator.logical.tatu", "match": "&&|\\|\\||!" },
+    { "name": "keyword.operator.assignment.tatu", "match": "=" },
+    { "name": "keyword.operator.arithmetic.tatu", "match": "\\+|-|\\*|/|%" },
+    { "name": "punctuation.parenthesis.tatu", "match": "[()]" },
+    { "name": "punctuation.brace.tatu", "match": "[{}]" },
+    { "name": "punctuation.separator.comma.tatu", "match": "," },
+    { "name": "punctuation.terminator.statement.tatu", "match": ";" },
+    { "name": "invalid.illegal.tatu", "match": "[^\\s]" }
+  ]
+}

@@ -2,8 +2,8 @@
 
 # Data structures
 
-Programs in C on pointers and dynamic allocation, stacks, linked lists, sorting, searching, hashing and
-trees, most of them with a menu in the terminal.
+Programs in C on pointers and dynamic allocation, stacks, queues, linked lists, sorting, searching, hashing,
+heaps and trees, most of them with a menu or commands in the terminal.
 
 | | |
 |---|---|
@@ -28,6 +28,10 @@ shows each program run on a recorded input and says what its tests cover.
 | | `product_list.c` | a list of products, with a menu to insert, remove and list |
 | [doubly-linked-list](doubly-linked-list/) | `doubly_linked_list.c` | a doubly linked list of products, with a menu to insert, remove and list |
 | [circular-linked-list](circular-linked-list/) | `circular_list.c` | a circular list of integers: insertion, removal and printing of a fixed set of values |
+| [queue-and-deque](queue-and-deque/) | `queues.c` | a queue and a deque of names on circular arrays, drawn after each command; the structures are in `circular_array.c`, `queue.c` and `deque.c` |
+| [heap](heap/) | `priority_queue.c` | a to-do list on a binary min-heap, drawn as a tree after each command; the heap and the heapsort are in `heap.c` |
+| | `heap_costs.c` | counts the comparisons of each operation of the heap |
+| | `sorting_times.c` | times the heapsort next to `qsort()` and the sorts of `product_sorting.c` |
 | [sorting](sorting/) | `product_sorting.c` | a doubly linked list of products, typed or filled at random, sorted by insertion or selection sort on code or price, then searched by binary search |
 | [binary-search](binary-search/) | `binary_search.c` | reads ten values, keeps them sorted by insertion, and finds the position of a value by binary search |
 | [hashing](hashing/) | `hash_table.c` | a hash table of integers with eight buckets and chaining, with a menu to insert, search and list |
@@ -35,8 +39,11 @@ shows each program run on a recorded input and says what its tests cover.
 | [avl-tree](avl-tree/) | `avl_tree.c` | an AVL tree: insert, delete and print each node with its balance factor |
 | [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [a game of dominoes against the computer](domino-game/README.md), with the pieces in doubly linked lists |
 
-The full explanation is in three texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
-and linked lists; [Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search
+[common](common/) has what the command programs share: reading commands, colours and the drawing of a tree.
+
+The full explanation is in four texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
+and linked lists; [Queues and heaps](../notes/queues-and-heaps.md), on circular arrays, heaps and heapsort;
+[Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search
 and hashing; and [Search trees](../notes/search-trees.md), on binary search trees and AVL trees.
 
 ## How to run
@@ -47,10 +54,12 @@ on any warning, and `make test` runs the tests described below.
 In a container, from the root of the repository:
 
 ```sh
-./run algorithms-and-data-structures/data-structures test
+./run algorithms-and-data-structures/data-structures test     # build everything and run the tests
+./run algorithms-and-data-structures/data-structures demo     # play the sessions of demo.sh, without input
 ```
 
-One program by hand, in this folder: `make build/hashing/hash_table && build/hashing/hash_table`.
+`demo` plays the structures with a command program, says what each step shows and stops at the first step that
+does not print what it should. One program by hand, in this folder: `make build/hashing/hash_table && build/hashing/hash_table`.
 
 Natively, in this folder:
 
@@ -66,8 +75,11 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 [run-tests.sh](run-tests.sh) runs each program on every input in `tests/<program>/` and compares what it
 prints with the recorded output next to it: `tests/stack/reverse_words/long-word.in` is an input of
-`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 39 cases. A failure shows
+`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 46 cases. A failure shows
 the case, the exit status or the first lines of the difference.
+
+The queue, the deque and the heap also have unit tests, in the `tests` folder of each one, described in its README.
+`make test` runs them after the cases, under Valgrind when it is installed, and then runs the demo.
 
 - The programs run with `TERM=dumb`, where clearing the screen prints nothing.
 - The sorting program, the tree that inserts at random and the domino game seed `rand()` with the clock.

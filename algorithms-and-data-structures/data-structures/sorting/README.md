@@ -107,7 +107,8 @@ larger, and takes $\Theta(n)$ on a sorted list. Removal goes on to the end of th
 found. The binary search recurses, so its space is the depth of the recursion.
 
 The full explanation is in [Sorting and searching](../../notes/sorting-and-searching.md), which follows both
-sorts on the five codes of the test `random-fill`.
+sorts on the five codes of the test `random-fill`. The [heap](../heap/README.md#the-times) times both sorts next to a
+heapsort.
 
 ## Tests
 

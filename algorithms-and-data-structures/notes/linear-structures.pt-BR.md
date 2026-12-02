@@ -123,6 +123,8 @@ um ponteiro para cada um.
 `stack->top + 1 < count` é falso. `reverse_words.c` guarda a sua pilha num `char items[1123]` e escreve com
 `p->items[++p->top] = c`, que primeiro move o topo e depois escreve.
 
+As filas, em que o primeiro a entrar é o primeiro a sair, estão em [Filas e heaps](queues-and-heaps.pt-BR.md).
+
 ## Listas simplesmente encadeadas
 
 Uma lista encadeada guarda cada elemento num nó próprio, alocado à parte, e cada nó guarda o endereço do

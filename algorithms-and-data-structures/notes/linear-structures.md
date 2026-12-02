@@ -123,6 +123,8 @@ each.
 `stack->top + 1 < count` is false. `reverse_words.c` keeps its stack in a `char items[1123]` and writes with
 `p->items[++p->top] = c`, which moves the top first and then writes.
 
+Queues, where the first one in is the first one out, are in [Queues and heaps](queues-and-heaps.md).
+
 ## Singly linked lists
 
 A linked list keeps each element in a node of its own, allocated apart, and each node holds the address of the

@@ -1,0 +1,23 @@
+From 3 coins to 10 or to nothing, winning each bet of 1 coin with probability 0.5.
+
+20,000 games, with seed 2026
+         exact  simulated  std. error  apart
+P(ruin)    0.7    0.69375   0.0032404   1.93
+bets        21     21.063        0.14   0.45
+All within 4.5 standard errors.
+
+The longest game took 177 bets.
+
+From other purses, by the formulas
+coins  P(ruin)  bets
+0      1.00000   0.0  ##############################
+1      0.90000   9.0  ###########################
+2      0.80000  16.0  ########################
+3      0.70000  21.0  #####################
+4      0.60000  24.0  ##################
+5      0.50000  25.0  ###############
+6      0.40000  24.0  ############
+7      0.30000  21.0  #########
+8      0.20000  16.0  ######
+9      0.10000   9.0  ###
+10     0.00000   0.0

@@ -1,0 +1,6 @@
+# Two ways of losing a surfer who only clicks: "press" has no links, and "club" and "members" link only to each other.
+home: shop club press
+shop: home
+press:
+club: members
+members: club

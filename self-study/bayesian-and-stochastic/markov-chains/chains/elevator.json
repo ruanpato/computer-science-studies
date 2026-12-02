@@ -1,0 +1,5 @@
+{
+  "about": "The elevator of the town hall of Brejo goes up or down one floor at a time, at random, and turns back at both ends. It is on even floors every second stop.",
+  "states": ["ground", "first", "second", "third"],
+  "transition": [[0.0, 1.0, 0.0, 0.0], [0.5, 0.0, 0.5, 0.0], [0.0, 0.5, 0.0, 0.5], [0.0, 0.0, 1.0, 0.0]]
+}

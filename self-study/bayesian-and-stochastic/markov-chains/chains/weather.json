@@ -1,0 +1,5 @@
+{
+  "about": "The weather outside the office without windows, one day after the other. It is the hidden chain of the work on hidden Markov models.",
+  "states": ["sunny", "rainy"],
+  "transition": [[0.8, 0.2], [0.4, 0.6]]
+}

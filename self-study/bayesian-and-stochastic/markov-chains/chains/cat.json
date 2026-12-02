@@ -1,0 +1,5 @@
+{
+  "about": "Sir Pounce, the office cat, hour by hour: he naps, hides in a box, hunts a paper clip or pushes a mug off a desk.",
+  "states": ["nap", "box", "hunt", "mug"],
+  "transition": [[0.6, 0.2, 0.2, 0.0], [0.5, 0.3, 0.2, 0.0], [0.2, 0.1, 0.3, 0.4], [0.7, 0.3, 0.0, 0.0]]
+}

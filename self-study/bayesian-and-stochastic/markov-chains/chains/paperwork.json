@@ -1,0 +1,12 @@
+{
+  "about": "A form at the town hall of Brejo. The parrot of the front desk passes it on or eats it, and only two things end the trip: an approval or a lost form.",
+  "states": ["counter", "stamp", "parrot", "signature", "approved", "lost"],
+  "transition": [
+    [0.0, 0.6, 0.3, 0.0, 0.0, 0.1],
+    [0.4, 0.0, 0.0, 0.6, 0.0, 0.0],
+    [0.0, 0.5, 0.0, 0.0, 0.0, 0.5],
+    [0.2, 0.0, 0.0, 0.0, 0.8, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+  ]
+}

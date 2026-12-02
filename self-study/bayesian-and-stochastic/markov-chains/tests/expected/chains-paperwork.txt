@@ -1,0 +1,12 @@
+paperwork
+A form at the town hall of Brejo. The parrot of the front desk passes it on or eats it, and only two things end the trip: an approval or a lost form.
+
+from \ to  counter  stamp  parrot  signature  approved  lost
+counter          0    0.6     0.3          0         0   0.1
+stamp          0.4      0       0        0.6         0     0
+parrot           0    0.5       0          0         0   0.5
+signature      0.2      0       0          0       0.8     0
+approved         0      0       0          0         1     0
+lost             0      0       0          0         0     1
+
+classes: {counter, stamp, parrot, signature} left for good some day; {approved} closed, aperiodic; {lost} closed, aperiodic

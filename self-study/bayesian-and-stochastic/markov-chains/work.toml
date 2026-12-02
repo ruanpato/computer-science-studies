@@ -1,0 +1,8 @@
+# Markov chains, PageRank, the gambler's ruin, random walks on a grid and Poisson processes in Python with NumPy,
+# each simulated beside its exact result and compared with SciPy; the search scene imports the index and BM25 of
+# information-retrieval; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m markov"
+demo = "python -m markov demo"
+clean = "rm -rf build"

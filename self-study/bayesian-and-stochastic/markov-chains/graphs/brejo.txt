@@ -1,0 +1,16 @@
+# Which acts of the invented gazette of Brejo cite which other acts. The texts of the acts are in
+# information-retrieval/inverted-index/samples/brejo-gazette.csv. An act without citations gets a line too.
+B-01: B-11 B-09
+B-02: B-03
+B-03: B-08
+B-04:
+B-05: B-07
+B-06: B-10 B-03
+B-07:
+B-08: B-03 B-10
+B-09: B-01
+B-10: B-12
+B-11: B-01
+B-12: B-05 B-03
+B-13: B-01 B-10
+B-14: B-03 B-02

@@ -103,7 +103,9 @@ a cobertura de cada intervalo para $n = 10$.
 - **Intervalos de confiança.** Wald inverte a aproximação normal em $\hat p$, Wilson em $p$, e
   Clopper-Pearson as caudas exatas da binomial, cujas pontas são quantis da Beta.
 - **Cobertura.** Para $n$ tentativas, a cobertura em $p$ é uma soma exata sobre os $n + 1$ resultados; a
-  simulação a estima a partir de uma semente, com erro padrão $\sqrt{C(1 - C)/D}$.
+  simulação a estima a partir de uma semente, com erro padrão $\sqrt{C(1 - C)/D}$. O trabalho de
+  [simulação de Monte Carlo](../../../probability-and-statistics/monte-carlo/README.pt-BR.md) faz o mesmo para
+  médias e para testes.
 - **Preditiva a posteriori.** As próximas $m$ tentativas seguem uma distribuição Beta-Binomial,
   $\binom{m}{k} B(a' + k, b' + m - k)/B(a', b')$.
 - **A função Beta do zero.** O `special.py` calcula $I_x(a, b)$ pela fração contínua dela com o método de

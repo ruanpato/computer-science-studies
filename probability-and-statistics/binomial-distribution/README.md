@@ -73,4 +73,5 @@ explained, with examples worked from the test cases, in [binomial distribution](
 
 With $p$ unknown, the same likelihood updates a Beta prior into a Beta posterior in the
 [Beta-Binomial model](../../self-study/bayesian-and-stochastic/beta-binomial/README.md), which checks its
-likelihood against the shared cases above.
+likelihood against the shared cases above. How an interval for $p$ behaves, sample after sample, is simulated in
+[Monte Carlo simulation](../monte-carlo/README.md).

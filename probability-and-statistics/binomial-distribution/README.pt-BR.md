@@ -72,4 +72,5 @@ exemplos resolvidos a partir dos casos de teste, em [distribuição binomial](..
 
 Com $p$ desconhecido, a mesma verossimilhança atualiza uma priori Beta numa posteriori Beta no
 [modelo Beta-Binomial](../../self-study/bayesian-and-stochastic/beta-binomial/README.pt-BR.md), que confere
-a verossimilhança dele com os casos comuns acima.
+a verossimilhança dele com os casos comuns acima. Como um intervalo para $p$ se comporta, amostra após amostra, é
+simulado em [simulação de Monte Carlo](../monte-carlo/README.pt-BR.md).

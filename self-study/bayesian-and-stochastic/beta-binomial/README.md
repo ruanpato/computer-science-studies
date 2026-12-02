@@ -102,7 +102,9 @@ $n = 10$.
 - **Confidence intervals.** Wald inverts the normal approximation at $\hat p$, Wilson at $p$, and
   Clopper-Pearson the exact binomial tails, whose ends are Beta quantiles.
 - **Coverage.** For $n$ trials the coverage at $p$ is an exact sum over the $n + 1$ outcomes; the simulation
-  estimates it from a seed, with standard error $\sqrt{C(1 - C)/D}$.
+  estimates it from a seed, with standard error $\sqrt{C(1 - C)/D}$. The work on
+  [Monte Carlo simulation](../../../probability-and-statistics/monte-carlo/README.md) does the same for
+  means and for tests.
 - **Posterior predictive.** The next $m$ trials follow a Beta-Binomial distribution,
   $\binom{m}{k} B(a' + k, b' + m - k)/B(a', b')$.
 - **The Beta function from scratch.** `special.py` computes $I_x(a, b)$ from its continued fraction with the

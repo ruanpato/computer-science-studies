@@ -1,0 +1,6 @@
+# k-nearest neighbours, decision trees and random forests from scratch with NumPy, with feature importances and the
+# out-of-bag error, compared with scikit-learn on public datasets that come with it. The data and the folds come
+# from the neighbouring works, put on the path by trees/siblings.py.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

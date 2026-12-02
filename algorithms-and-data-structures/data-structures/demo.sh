@@ -48,7 +48,18 @@ insert 5 water the plastic plants\nnext\n" "Next: put out the dragon's fire (pri
     build/heap/heap_costs
 }
 
+red_black_tree() {
+    show red-black-tree/red_black_set \
+        "A red-black tree, with the red nodes in parentheses. Seven keys in ascending order would be a list in a plain
+   search tree; here the rotations and the colours keep it short." \
+        'insert 1 2 3 4 5 6 7\nlevels\n' '  level 3: (5) (7)'
+    show red-black-tree/red_black_set \
+        "Without the 1, the paths on its side have a black node less than the others. One rotation gives it back." \
+        'insert 1 2 3 4 5\nremove 1\norder\n' '2 3 4 5'
+}
+
 queue_and_deque
 heap
+red_black_tree
 
 echo "The demo is over. The README of each folder shows how to type the commands by hand."

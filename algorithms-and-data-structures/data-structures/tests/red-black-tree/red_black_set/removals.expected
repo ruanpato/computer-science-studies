@@ -1,0 +1,84 @@
+A set of whole numbers in a red-black tree. Red nodes are in parentheses. Type help for the commands.
+> insert 1 2 3 4 5 6
+Inserted 1: 0 rotations, 1 change of colour.
+Inserted 2: 0 rotations, 0 changes of colour.
+Inserted 3: 1 rotation, 2 changes of colour.
+Inserted 4: 0 rotations, 4 changes of colour.
+Inserted 5: 1 rotation, 2 changes of colour.
+Inserted 6: 0 rotations, 3 changes of colour.
+
+       2
+     +-+---+
+     1    (4)
+         +-+-+
+         3   5
+             +-+
+              (6)
+
+> remove 1
+Removed 1: 1 rotation, 4 changes of colour.
+
+         4
+     +---+-+
+     2     5
+     +-+   +-+
+      (3)   (6)
+
+> remove 2
+Removed 2: 0 rotations, 1 change of colour.
+
+       4
+     +-+-+
+     3   5
+         +-+
+          (6)
+
+> remove 4
+Removed 4: 0 rotations, 1 change of colour.
+
+      5
+    +-+-+
+    3   6
+
+> remove 4
+4 is not there.
+
+      5
+    +-+-+
+    3   6
+
+> insert -7 70
+Inserted -7: 0 rotations, 0 changes of colour.
+Inserted 70: 0 rotations, 0 changes of colour.
+
+           5
+        +--+--+
+        3     6
+     +--+     +--+
+    (-7)        (70)
+
+> dot
+digraph red_black_tree {
+  node [shape=circle, style=filled, fontcolor=white];
+  n0 [label="5", fillcolor=black];
+  n1 [label="3", fillcolor=black];
+  n0:sw -> n1;
+  n2 [label="6", fillcolor=black];
+  n0:se -> n2;
+  n3 [label="-7", fillcolor=red3];
+  n1:sw -> n3;
+  n4 [label="70", fillcolor=red3];
+  n2:se -> n4;
+}
+> remove 3 5 6 70 -7
+Removed 3: 0 rotations, 1 change of colour.
+Removed 5: 0 rotations, 1 change of colour.
+Removed 6: 0 rotations, 1 change of colour.
+Removed 70: 0 rotations, 1 change of colour.
+Removed -7: 0 rotations, 0 changes of colour.
+The tree is empty.
+> order
+The tree is empty.
+> levels
+The tree is empty.
+> quit

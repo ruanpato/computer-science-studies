@@ -1,0 +1,85 @@
+A set of whole numbers in a red-black tree. Red nodes are in parentheses. Type help for the commands.
+> help
+  insert NUMBER...  add numbers
+  remove NUMBER...  take numbers out
+  find NUMBER       say whether a number is in the set
+  order             the numbers in ascending order
+  levels            the nodes, level by level
+  show              draw the tree
+  dot               the tree as a Graphviz graph
+  clear             start again
+  help              this text
+  quit              leave
+> insert 1
+Inserted 1: 0 rotations, 1 change of colour.
+
+    1
+
+> insert 2
+Inserted 2: 0 rotations, 0 changes of colour.
+
+     1
+     +-+
+      (2)
+
+> insert 3
+Inserted 3: 1 rotation, 2 changes of colour.
+
+       2
+     +-+-+
+    (1) (3)
+
+> insert 4
+Inserted 4: 0 rotations, 4 changes of colour.
+
+       2
+     +-+-+
+     1   3
+         +-+
+          (4)
+
+> insert 5
+Inserted 5: 1 rotation, 2 changes of colour.
+
+       2
+     +-+---+
+     1     4
+         +-+-+
+        (3) (5)
+
+> insert 6 7 8
+Inserted 6: 0 rotations, 3 changes of colour.
+Inserted 7: 1 rotation, 2 changes of colour.
+Inserted 8: 1 rotation, 5 changes of colour.
+
+           4
+       +---+---+
+      (2)     (6)
+     +-+-+   +-+-+
+     1   3   5   7
+                 +-+
+                  (8)
+
+> order
+1 2 3 4 5 6 7 8
+> levels
+  level 0: 4
+  level 1: (2) (6)
+  level 2: 1 3 5 7
+  level 3: (8)
+> find 5
+5 is there.
+> find 9
+9 is not there.
+> insert 5
+5 is already there.
+
+           4
+       +---+---+
+      (2)     (6)
+     +-+-+   +-+-+
+     1   3   5   7
+                 +-+
+                  (8)
+
+> 

@@ -1,0 +1,33 @@
+table           1NF  2NF  3NF  BCNF  with the primary key as the only dependency
+customer        yes  yes  yes  yes   BCNF
+product         yes  no   no   no    BCNF
+address         yes  yes  yes  no    BCNF
+purchase_order  yes  yes  yes  yes   BCNF
+
+customer
+  candidate keys:
+    {cpf}
+    {customer_code}
+    {email}
+  the left side of every dependency contains a key
+
+product
+  candidate keys:
+    {product_code}
+    {name, color, brand}
+  breaks 2NF: {name, brand} -> {description, weight, category}
+    the right side depends on a part of the key {brand, color, name}
+
+address
+  candidate keys:
+    {address_id}
+    {postal_code, street, number}
+    {street, number, city, state}
+  breaks BCNF: {postal_code} -> {city, state}
+    the left side contains no key, and the right side is part of one
+
+purchase_order
+  candidate keys:
+    {order_id}
+  the left side of every dependency contains a key
+exit 0

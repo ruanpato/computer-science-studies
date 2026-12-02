@@ -1,0 +1,132 @@
+# The functional dependencies of the tables of store-schema/create_schema.sql.
+#
+# `holds` is what the model claims. Its source is "key" when the schema declares it, as a primary key, and
+# "assumption" when it is a reading of what the data means, which the schema does not say. "*" is every other
+# column. `fails` is what may look true and is not: the sample data has two rows against each one.
+
+[[customer.holds]]
+left = ["customer_code"]
+right = ["*"]
+source = "key"
+
+[[customer.holds]]
+left = ["cpf"]
+right = ["customer_code"]
+source = "assumption"
+why = "a CPF belongs to one person, and a person has one account"
+
+[[customer.holds]]
+left = ["email"]
+right = ["customer_code"]
+source = "assumption"
+why = "a person signs in with the e-mail"
+
+[[customer.fails]]
+left = ["name"]
+right = ["cpf"]
+why = "two people can have the same name"
+
+[[customer.fails]]
+left = ["password"]
+right = ["customer_code"]
+why = "two people can choose the same password"
+
+[[product.holds]]
+left = ["product_code"]
+right = ["*"]
+source = "key"
+
+[[product.holds]]
+left = ["name", "brand"]
+right = ["description", "weight", "category"]
+source = "assumption"
+why = "a model is its name within its brand, and its colours differ only in colour"
+
+[[product.holds]]
+left = ["name", "brand", "color"]
+right = ["product_code"]
+source = "assumption"
+why = "each colour of a model has one code"
+
+[[product.fails]]
+left = ["name"]
+right = ["brand"]
+why = "another brand can use the same name"
+
+[[product.fails]]
+left = ["brand"]
+right = ["category"]
+why = "a brand can sell socks and robot dogs"
+
+[[product.fails]]
+left = ["name", "brand"]
+right = ["price"]
+why = "a colour can cost more than another"
+
+[[product.fails]]
+left = ["img_list"]
+right = ["product_code"]
+why = "two products can share a picture"
+
+[[address.holds]]
+left = ["address_id"]
+right = ["*"]
+source = "key"
+
+[[address.holds]]
+left = ["postal_code"]
+right = ["city", "state"]
+source = "assumption"
+why = "a postal code belongs to one city"
+
+[[address.holds]]
+left = ["street", "number", "city", "state"]
+right = ["postal_code"]
+source = "assumption"
+why = "a city has no two streets with the same name, and a building has one postal code"
+
+[[address.holds]]
+left = ["postal_code", "street", "number"]
+right = ["address_id"]
+source = "assumption"
+why = "an address is registered once, and its orders share it"
+
+[[address.fails]]
+left = ["city"]
+right = ["state"]
+why = "two states can have a city with the same name"
+
+[[address.fails]]
+left = ["postal_code"]
+right = ["street"]
+why = "a small city has one postal code for all its streets"
+
+[[address.fails]]
+left = ["street", "city", "state"]
+right = ["postal_code"]
+why = "a long avenue has several postal codes"
+
+[[purchase_order.holds]]
+left = ["order_id"]
+right = ["*"]
+source = "key"
+
+[[purchase_order.fails]]
+left = ["product_code"]
+right = ["final_value"]
+why = "the price changes, and the order keeps the one that was paid"
+
+[[purchase_order.fails]]
+left = ["customer_code"]
+right = ["address_id"]
+why = "a customer can send a present"
+
+[[purchase_order.fails]]
+left = ["purchase_date"]
+right = ["delivery_date"]
+why = "the delivery depends on where it goes, and on the avenue"
+
+[[purchase_order.fails]]
+left = ["customer_code", "product_code", "address_id", "purchase_date", "delivery_date", "final_value"]
+right = ["order_id"]
+why = "a customer can order the same thing twice on the same day"

@@ -1,0 +1,32 @@
+customer
+  in BCNF: it stays as it is
+    customer {customer_code, name, email, password, cpf}
+      BCNF, keys: {cpf}, {customer_code}, {email}
+  joined back: 0 rows missing and 0 made up; with any rows, the same
+
+product
+  {name, brand} -> {description, weight, category}
+  breaks 2NF, and the table is split on it
+    product_model {name, description, weight, category, brand}
+      BCNF, keys: {name, brand}
+    product {product_code, name, color, stock, price, brand, promotion, img_list, img_promo}
+      BCNF, keys: {product_code}, {name, color, brand}
+  joined back: 0 rows missing and 0 made up; with any rows, the same
+
+address
+  {postal_code} -> {city, state}
+  breaks BCNF, and the table is split on it
+    place {postal_code, city, state}
+      BCNF, keys: {postal_code}
+    address {address_id, postal_code, street, number}
+      BCNF, keys: {address_id}, {postal_code, street, number}
+  no longer inside one table: {street, number, city, state} -> {postal_code}
+  joined back: 0 rows missing and 0 made up; with any rows, the same
+
+purchase_order
+  in BCNF: it stays as it is
+    purchase_order {order_id, delivery_date, purchase_date, final_value, customer_code, product_code, address_id}
+      BCNF, keys: {order_id}
+  joined back: 0 rows missing and 0 made up; with any rows, the same
+
+exit 0

@@ -1,0 +1,17 @@
+model.md
+  the model, mapped to tables, and the original schema: the same (4 tables, 3 relationships)
+  the decomposed tables and their schema: the same (6 tables, 5 relationships)
+  in the model, not declared in the schema: customer: unique (cpf)
+  in the model, not declared in the schema: customer: unique (email)
+model.pt-BR.md
+  the model, mapped to tables, and the original schema: the same (4 tables, 3 relationships)
+  the decomposed tables and their schema: the same (6 tables, 5 relationships)
+  in the model, not declared in the schema: customer: unique (cpf)
+  in the model, not declared in the schema: customer: unique (email)
+
+the relationships of the model
+one                 many            the many, for each one  the one, for each of the many
+customer  places    purchase_order  0 or more               exactly 1
+product   is in     purchase_order  0 or more               exactly 1
+address   receives  purchase_order  0 or more               exactly 1
+exit 0

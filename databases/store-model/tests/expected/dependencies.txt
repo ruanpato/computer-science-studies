@@ -1,0 +1,82 @@
+customer, 5 rows
+  claimed:
+    {customer_code} -> {name, email, password, cpf}
+        no rows against it; key: the primary key
+    {cpf} -> {customer_code}
+        no rows against it; assumption: a CPF belongs to one person, and a person has one account
+    {email} -> {customer_code}
+        no rows against it; assumption: a person signs in with the e-mail
+  rejected:
+    {name} -> {cpf}
+        two people can have the same name
+        two rows with name Iara Tidewell: 101; 303
+    {password} -> {customer_code}
+        two people can choose the same password
+        two rows with password swordfish: 1; 4
+  neither: 0 with one column on each side are true in these rows
+
+product, 6 rows
+  claimed:
+    {product_code} -> {name, description, color, stock, weight, category, price, brand, promotion, img_list, img_promo}
+        no rows against it; key: the primary key
+    {name, brand} -> {description, weight, category}
+        no rows against it; assumption: a model is its name within its brand, and its colours differ only in colour
+    {name, color, brand} -> {product_code}
+        no rows against it; assumption: each colour of a model has one code
+  rejected:
+    {name} -> {brand}
+        another brand can use the same name
+        two rows with name Drizzle Denier: Nimbus & Sons; Puddle Inc
+    {brand} -> {category}
+        a brand can sell socks and robot dogs
+        two rows with brand Solemate: clothing; pet
+    {name, brand} -> {price}
+        a colour can cost more than another
+        two rows with name Drizzle Denier, brand Nimbus & Sons: 39.5; 44.5
+    {img_list} -> {product_code}
+        two products can share a picture
+        two rows with img_list sock.txt: 21; 22
+  neither: 42 with one column on each side are true in these rows, such as {name} -> {category}
+
+address, 6 rows
+  claimed:
+    {address_id} -> {postal_code, street, number, city, state}
+        no rows against it; key: the primary key
+    {postal_code} -> {city, state}
+        no rows against it; assumption: a postal code belongs to one city
+    {street, number, city, state} -> {postal_code}
+        no rows against it; assumption: a city has no two streets with the same name, and a building has one postal code
+    {postal_code, street, number} -> {address_id}
+        no rows against it; assumption: an address is registered once, and its orders share it
+  rejected:
+    {city} -> {state}
+        two states can have a city with the same name
+        two rows with city Mudville: Lower Nowhere; Upper Nowhere
+    {postal_code} -> {street}
+        a small city has one postal code for all its streets
+        two rows with postal_code 2000: Only Street; The Other Street
+    {street, city, state} -> {postal_code}
+        a long avenue has several postal codes
+        two rows with street Endless Queue Avenue, city Port Yesterday, state Upper Nowhere: 1000; 1500
+  neither: 2 with one column on each side are true in these rows, such as {street} -> {city}
+
+purchase_order, 7 rows
+  claimed:
+    {order_id} -> {delivery_date, purchase_date, final_value, customer_code, product_code, address_id}
+        no rows against it; key: the primary key
+  rejected:
+    {product_code} -> {final_value}
+        the price changes, and the order keeps the one that was paid
+        two rows with product_code 21: 6.0; 12.0
+    {customer_code} -> {address_id}
+        a customer can send a present
+        two rows with customer_code 1: 1; 4
+    {purchase_date} -> {delivery_date}
+        the delivery depends on where it goes, and on the avenue
+        two rows with purchase_date 2017-11-20: 2017-11-24; 2017-12-01
+    {delivery_date, purchase_date, final_value, customer_code, product_code, address_id} -> {order_id}
+        a customer can order the same thing twice on the same day
+        two rows with delivery_date 2017-12-01, purchase_date 2017-11-24, final_value 6.0, customer_code 5, product_code 21, address_id 3: 3; 4
+  neither: 14 with one column on each side are true in these rows, such as {delivery_date} -> {customer_code}
+
+exit 0

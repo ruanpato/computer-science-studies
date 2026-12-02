@@ -1,0 +1,2 @@
+stderr: error: no table is named warehouse. The tables are: customer, product, address, purchase_order.
+exit 2

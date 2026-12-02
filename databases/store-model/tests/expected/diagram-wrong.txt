@@ -1,0 +1,30 @@
+wrong-model.md
+  the model, mapped to tables, and the original schema: different (5 tables, 3 relationships)
+    mother_in_law: only in the diagram
+    product: only in PostgreSQL: price REAL
+    only in the diagram: customer (exactly 1) with purchase_order (1 or more)
+    only in PostgreSQL: customer (exactly 1) with purchase_order (0 or more)
+  the decomposed tables and their schema: different (2 tables, 1 relationships)
+    customer: only in PostgreSQL
+    product: only in PostgreSQL
+    product_model: only in PostgreSQL
+    purchase_order: only in PostgreSQL
+    product: FK only in PostgreSQL: brand
+    product: FK only in PostgreSQL: name
+    address: FK only in PostgreSQL: postal_code
+    purchase_order: FK only in PostgreSQL: address_id
+    purchase_order: FK only in PostgreSQL: customer_code
+    purchase_order: FK only in PostgreSQL: product_code
+    only in PostgreSQL: address (exactly 1) with purchase_order (0 or more)
+    only in PostgreSQL: customer (exactly 1) with purchase_order (0 or more)
+    only in PostgreSQL: product (0 or more) with product_model (exactly 1)
+    only in PostgreSQL: product (exactly 1) with purchase_order (0 or more)
+  in the model, not declared in the schema: customer: unique (cpf)
+  in the model, not declared in the schema: customer: unique (email)
+
+the relationships of the model
+one                 many            the many, for each one  the one, for each of the many
+customer  places    purchase_order  1 or more               exactly 1
+product   is in     purchase_order  0 or more               exactly 1
+address   receives  purchase_order  0 or more               exactly 1
+exit 1

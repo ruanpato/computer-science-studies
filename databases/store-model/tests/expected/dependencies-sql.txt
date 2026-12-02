@@ -1,0 +1,43 @@
+address, 6 rows
+  claimed:
+    {address_id} -> {postal_code, street, number, city, state}
+        no rows against it; key: the primary key
+        | SELECT address_id
+        | FROM original.address
+        | GROUP BY address_id
+        | HAVING COUNT(DISTINCT (city, number, postal_code, state, street)) > 1
+        | ORDER BY address_id
+    {postal_code} -> {city, state}
+        no rows against it; assumption: a postal code belongs to one city
+        | SELECT postal_code
+        | FROM original.address
+        | GROUP BY postal_code
+        | HAVING COUNT(DISTINCT (city, state)) > 1
+        | ORDER BY postal_code
+    {street, number, city, state} -> {postal_code}
+        no rows against it; assumption: a city has no two streets with the same name, and a building has one postal code
+        | SELECT city, number, state, street
+        | FROM original.address
+        | GROUP BY city, number, state, street
+        | HAVING COUNT(DISTINCT postal_code) > 1
+        | ORDER BY city, number, state, street
+    {postal_code, street, number} -> {address_id}
+        no rows against it; assumption: an address is registered once, and its orders share it
+        | SELECT number, postal_code, street
+        | FROM original.address
+        | GROUP BY number, postal_code, street
+        | HAVING COUNT(DISTINCT address_id) > 1
+        | ORDER BY number, postal_code, street
+  rejected:
+    {city} -> {state}
+        two states can have a city with the same name
+        two rows with city Mudville: Lower Nowhere; Upper Nowhere
+    {postal_code} -> {street}
+        a small city has one postal code for all its streets
+        two rows with postal_code 2000: Only Street; The Other Street
+    {street, city, state} -> {postal_code}
+        a long avenue has several postal codes
+        two rows with street Endless Queue Avenue, city Port Yesterday, state Upper Nowhere: 1000; 1500
+  neither: 2 with one column on each side are true in these rows, such as {street} -> {city}
+
+exit 0

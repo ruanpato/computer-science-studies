@@ -1,0 +1,8 @@
+# The entity-relationship model and the normal forms of the store schema, checked against PostgreSQL by a
+# Python program; tests/run-tests.sh runs ruff, the unit tests and the end-to-end runs of the command line.
+toolchain = "python"
+services = ["postgres"]
+test = "sh tests/run-tests.sh"
+run = "python -m store_model"
+demo = "sh demo.sh"
+clean = "rm -rf build"

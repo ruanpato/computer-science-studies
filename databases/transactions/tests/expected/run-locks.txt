@@ -1,0 +1,27 @@
+Two customers take the last loaves at the same time, with two-phase locking.
+on the disk: loaves = 10
+T1 begin
+    log     0  <T1 start>
+T2 begin
+    log    48  <T2 start>
+T1 read loaves  -> 10
+T1 write loaves = loaves - 3  -> 7
+    log    96  <T1, loaves, 10, 7>
+T2 has to wait for the end of T1, and then reads what T1 left.
+T2 read loaves  ... waits for T1
+T2 write loaves = loaves - 4  ... later, T2 is waiting
+  locks: loaves: T1 X, then T2 S
+T1 commit
+    log   183  <T1 commit>
+    disk: flush the log
+T2 read loaves  -> 7
+T2 write loaves = loaves - 4  -> 3
+    log   232  <T2, loaves, 7, 3>
+T2 commit
+    log   318  <T2 commit>
+    disk: flush the log
+as expected: loaves=3
+  what was done: r1(loaves) w1(loaves) c1 r2(loaves) w2(loaves) c2
+  conflicts: T1 -> T2
+  conflict-serialisable, as if one after the other: T1, T2
+exit 0

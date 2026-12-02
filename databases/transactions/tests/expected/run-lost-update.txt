@@ -1,0 +1,25 @@
+The same two customers, without locks. Both read 10.
+two-phase locking is off
+on the disk: loaves = 10
+T1 begin
+    log     0  <T1 start>
+T2 begin
+    log    48  <T2 start>
+T1 read loaves  -> 10
+T2 read loaves  -> 10
+T1 write loaves = loaves - 3  -> 7
+    log    96  <T1, loaves, 10, 7>
+T2 write loaves = loaves - 4  -> 6
+    log   183  <T2, loaves, 7, 6>
+T1 commit
+    log   269  <T1 commit>
+    disk: flush the log
+T2 commit
+    log   318  <T2 commit>
+    disk: flush the log
+Seven loaves are gone, and the database believes that six are left.
+as expected: loaves=6
+  what was done: r1(loaves) r2(loaves) w1(loaves) w2(loaves) c1 c2
+  conflicts: T1 -> T2, T2 -> T1
+  not conflict-serialisable: no serial order has these conflicts
+exit 0

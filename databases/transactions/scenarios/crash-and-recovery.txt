@@ -1,0 +1,24 @@
+# The bakery of the neighbourhood keeps its accounts here. T1 pays 30 from A to B, and commits.
+# T2 starts to pay 50 more, and the power goes out before it ends.
+set A=100 B=50 C=10
+T1 begin
+T1 read A
+T1 write A = A - 30
+T1 read B
+T1 write B = B + 30
+T1 commit
+T2 begin
+T2 read A
+T2 write A = A - 50
+# The block of A goes to the disk with a change of T2, which did not commit. The record goes first.
+write back A
+# The block of B, which T1 changed, is still only in memory.
+show data
+show log
+crash keeping blocks
+# The disk has A = 20 and B = 50: a change that did not commit, and not one that did. The log repairs
+# both: it repeats everything, and then takes back what T2 did.
+recover
+show data
+expect A=70 B=80 C=10
+show log

@@ -1,0 +1,36 @@
+# Six transactions, one that gives up and one that never ends, with two checkpoints. crash-test uses it.
+buffer 2
+set A=100 B=50 C=10 D='empty'
+T1 begin
+T1 read A
+T1 write A = A - 30
+T1 read B
+T1 write B = B + 30
+T1 commit
+T2 begin
+T2 write C = 11
+T2 write C = 12
+T3 begin
+T3 write A = 0
+write back A
+T3 write D = 'full'
+checkpoint start
+T3 abort
+T2 write B = 5
+write back B
+checkpoint end
+T4 begin
+T4 write A = 7
+T4 write C = 13
+T2 commit
+T4 delete D
+T4 write E = 1
+T4 commit
+checkpoint
+T5 begin
+T5 write A = 1000
+T5 write B = 1000
+T5 write C = 1000
+T6 begin
+T6 write D = 'never mind'
+T6 commit

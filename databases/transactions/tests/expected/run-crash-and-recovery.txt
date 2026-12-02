@@ -1,0 +1,62 @@
+The bakery of the neighbourhood keeps its accounts here. T1 pays 30 from A to B, and commits.
+T2 starts to pay 50 more, and the power goes out before it ends.
+on the disk: A = 100, B = 50, C = 10
+T1 begin
+    log     0  <T1 start>
+T1 read A  -> 100
+T1 write A = A - 30  -> 70
+    log    48  <T1, A, 100, 70>
+T1 read B  -> 50
+T1 write B = B + 30  -> 80
+    log   132  <T1, B, 50, 80>
+T1 commit
+    log   215  <T1 commit>
+    disk: flush the log
+T2 begin
+    log   264  <T2 start>
+T2 read A  -> 70
+T2 write A = A - 50  -> 20
+    log   312  <T2, A, 70, 20>
+The block of A goes to the disk with a change of T2, which did not commit. The record goes first.
+write back A
+    disk: flush the log, write the block of A
+The block of B, which T1 changed, is still only in memory.
+  key  in memory  on its way  on the disk
+  A    20         20          100
+  B    80         -           50
+  C    -          -           10
+  position  record
+         0  <T1 start>        safe
+        48  <T1, A, 100, 70>  safe
+       132  <T1, B, 50, 80>   safe
+       215  <T1 commit>       safe
+       264  <T2 start>        safe
+       312  <T2, A, 70, 20>   safe
+CRASH: the memory is gone, and so are 0 bytes of the log; blocks that arrived: A
+The disk has A = 20 and B = 50: a change that did not commit, and not one that did. The log repairs
+both: it repeats everything, and then takes back what T2 did.
+recovery: read 6 records, from position 0
+  committed: T1
+  unfinished: T2
+  redo     48  <T1, A, 100, 70>
+  redo    132  <T1, B, 50, 80>
+  redo    312  <T2, A, 70, 20>
+  undo    312  <T2, A, 70, 20>
+  changes repeated: 3, undone: 1. A checkpoint ends it.
+  key  in memory  on its way  on the disk
+  A    70         -           70
+  B    80         -           80
+  C    -          -           10
+as expected: A=70 B=80 C=10
+  position  record
+         0  <T1 start>                          safe
+        48  <T1, A, 100, 70>                    safe
+       132  <T1, B, 50, 80>                     safe
+       215  <T1 commit>                         safe
+       264  <T2 start>                          safe
+       312  <T2, A, 70, 20>                     safe
+       395  <T2, A, 70, undoes 312>             safe
+       488  <T2 abort>                          safe
+       536  <checkpoint start, active: nobody>  safe  the last checkpoint
+       588  <checkpoint end, of 536>            safe
+exit 0

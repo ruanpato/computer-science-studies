@@ -1,0 +1,12 @@
+999 transactions, of two changes each, and a crash in the next one:
+
+checkpoint  records read   bytes  repeated  undone  blocks moved  blocks written before
+never               3998  277908      1999       1          3198                   1579
+every 500           2000  139370       999       1          1564                   1582
+every 100            400   27850       199       1           310                   1596
+every 20              80    5553        39       1            64                   1689
+every 5               20    1370         9       1            14                   1910
+
+blocks moved: read and written by the recovery. blocks written before: by the transactions
+and by the checkpoints, until the crash. The numbers are counts, the same on every machine.
+exit 0

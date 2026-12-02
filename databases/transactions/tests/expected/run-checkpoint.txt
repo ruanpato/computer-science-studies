@@ -1,0 +1,70 @@
+A checkpoint starts while T2 is in the middle of its work. T2 goes on before the checkpoint ends.
+on the disk: A = 1, B = 2, C = 3, D = 4
+T1 begin
+    log     0  <T1 start>
+T1 write A = 10  -> 10
+    log    48  <T1, A, 1, 10>
+T1 commit
+    log   130  <T1 commit>
+    disk: flush the log
+T2 begin
+    log   179  <T2 start>
+T2 write B = 20  -> 20
+    log   227  <T2, B, 2, 20>
+checkpoint start
+    log   309  <checkpoint start, active: T2>
+T2 write C = 30  -> 30
+    log   370  <T2, C, 3, 30>
+checkpoint end
+    log   452  <checkpoint end, of 309>
+    disk: write the block of A, flush the log, write the block of B, sync the blocks, flush the log, write the place of the checkpoint
+The changes of T1 are on the disk now, so the recovery does not need them.
+T3 begin
+    log   502  <T3 start>
+T3 write D = 40  -> 40
+    log   550  <T3, D, 4, 40>
+T3 commit
+    log   632  <T3 commit>
+    disk: flush the log
+  position  record
+         0  <T1 start>                      safe
+        48  <T1, A, 1, 10>                  safe
+       130  <T1 commit>                     safe
+       179  <T2 start>                      safe
+       227  <T2, B, 2, 20>                  safe
+       309  <checkpoint start, active: T2>  safe  the last checkpoint
+       370  <T2, C, 3, 30>                  safe
+       452  <checkpoint end, of 309>        safe
+       502  <T3 start>                      safe
+       550  <T3, D, 4, 40>                  safe
+       632  <T3 commit>                     safe
+CRASH: the memory is gone, and so are 0 bytes of the log
+It repeats only what came after the start of the checkpoint. To undo T2, it reads the log from the
+start of T2, which the checkpoint wrote down.
+recovery: read 8 records, from position 179
+  committed: T3
+  unfinished: T2
+  redo    370  <T2, C, 3, 30>
+  redo    550  <T3, D, 4, 40>
+  undo    370  <T2, C, 3, 30>
+  undo    227  <T2, B, 2, 20>
+  changes repeated: 2, undone: 2. A checkpoint ends it.
+as expected: A=10 B=2 C=3 D=40
+  position  record
+         0  <T1 start>                          safe
+        48  <T1, A, 1, 10>                      safe
+       130  <T1 commit>                         safe
+       179  <T2 start>                          safe
+       227  <T2, B, 2, 20>                      safe
+       309  <checkpoint start, active: T2>      safe
+       370  <T2, C, 3, 30>                      safe
+       452  <checkpoint end, of 309>            safe
+       502  <T3 start>                          safe
+       550  <T3, D, 4, 40>                      safe
+       632  <T3 commit>                         safe
+       681  <T2, C, 3, undoes 370>              safe
+       773  <T2, B, 2, undoes 227>              safe
+       865  <T2 abort>                          safe
+       913  <checkpoint start, active: nobody>  safe  the last checkpoint
+       965  <checkpoint end, of 913>            safe
+exit 0

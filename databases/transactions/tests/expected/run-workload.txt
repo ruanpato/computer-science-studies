@@ -1,0 +1,86 @@
+Six transactions, one that gives up and one that never ends, with two checkpoints. crash-test uses it.
+the memory has room for 2 blocks
+on the disk: A = 100, B = 50, C = 10, D = 'empty'
+T1 begin
+    log     0  <T1 start>
+T1 read A  -> 100
+T1 write A = A - 30  -> 70
+    log    48  <T1, A, 100, 70>
+T1 read B  -> 50
+T1 write B = B + 30  -> 80
+    log   132  <T1, B, 50, 80>
+T1 commit
+    log   215  <T1 commit>
+    disk: flush the log
+T2 begin
+    log   264  <T2 start>
+T2 write C = 11  -> 11
+    log   312  <T2, C, 10, 11>
+    disk: write the block of A
+T2 write C = 12  -> 12
+    log   395  <T2, C, 11, 12>
+T3 begin
+    log   478  <T3 start>
+T3 write A = 0  -> 0
+    log   526  <T3, A, 70, 0>
+    disk: write the block of B
+write back A
+    disk: flush the log, write the block of A
+T3 write D = 'full'  -> 'full'
+    log   608  <T3, D, 'empty', 'full'>
+    disk: write the block of C
+checkpoint start
+    log   700  <checkpoint start, active: T2, T3>
+T3 abort
+    log   772  <T3, D, 'empty', undoes 608>
+    log   870  <T3, A, 70, undoes 526>
+    log   963  <T3 abort>
+T2 write B = 5  -> 5
+    log  1011  <T2, B, 80, 5>
+    disk: flush the log, write the block of D
+write back B
+    disk: flush the log, write the block of B
+checkpoint end
+    log  1093  <checkpoint end, of 700>
+    disk: sync the blocks, flush the log, write the place of the checkpoint
+T4 begin
+    log  1143  <T4 start>
+T4 write A = 7  -> 7
+    log  1191  <T4, A, 70, 7>
+T4 write C = 13  ... waits for T2
+T2 commit
+    log  1273  <T2 commit>
+    disk: flush the log
+T4 write C = 13  -> 13
+    log  1322  <T4, C, 12, 13>
+T4 delete D  -> nothing
+    log  1405  <T4, D, 'empty', nothing>
+    disk: write the block of A
+T4 write E = 1  -> 1
+    log  1495  <T4, E, nothing, 1>
+    disk: flush the log, write the block of C
+T4 commit
+    log  1579  <T4 commit>
+    disk: flush the log
+checkpoint
+    log  1628  <checkpoint start, active: nobody>
+    log  1680  <checkpoint end, of 1628>
+    disk: write the block of D, write the block of E, sync the blocks, flush the log, write the place of the checkpoint
+T5 begin
+    log  1731  <T5 start>
+T5 write A = 1000  -> 1000
+    log  1779  <T5, A, 7, 1000>
+T5 write B = 1000  -> 1000
+    log  1863  <T5, B, 5, 1000>
+T5 write C = 1000  -> 1000
+    log  1947  <T5, C, 13, 1000>
+    disk: flush the log, write the block of A
+T6 begin
+    log  2032  <T6 start>
+T6 write D = 'never mind'  -> 'never mind'
+    log  2080  <T6, D, nothing, 'never mind'>
+    disk: write the block of B
+T6 commit
+    log  2175  <T6 commit>
+    disk: flush the log
+exit 0

@@ -1,0 +1,14 @@
+# Two customers take the last loaves at the same time, with two-phase locking.
+set loaves=10
+T1 begin
+T2 begin
+T1 read loaves
+T1 write loaves = loaves - 3
+# T2 has to wait for the end of T1, and then reads what T1 left.
+T2 read loaves
+T2 write loaves = loaves - 4
+show locks
+T1 commit
+T2 commit
+expect loaves=3
+show history

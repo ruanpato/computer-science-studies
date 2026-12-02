@@ -1,0 +1,32 @@
+The power goes out while a record is being written, and half of it stays on the disk.
+on the disk: A = 'bread', B = 'cheese'
+T1 begin
+    log     0  <T1 start>
+T1 write A = 'toast'  -> 'toast'
+    log    48  <T1, A, 'bread', 'toast'>
+T1 commit
+    log   141  <T1 commit>
+    disk: flush the log
+T2 begin
+    log   190  <T2 start>
+T2 write B = 'cheese bread'  -> 'cheese bread'
+    log   238  <T2, B, 'cheese', 'cheese bread'>
+flush log
+    disk: flush the log
+T2 commit
+    log   339  <T2 commit>
+    disk: flush the log
+T3 begin
+    log   388  <T3 start>
+T3 write A = 'burnt toast'  -> 'burnt toast'
+    log   436  <T3, A, 'toast', 'burnt toast'>
+CRASH: the memory is gone, and so are 49 bytes of the log
+The checksum of the last record is wrong, so the log ends before it.
+recovery: read 7 records, from position 0, and cut 50 bytes of a broken one
+  committed: T1, T2
+  unfinished: T3
+  redo     48  <T1, A, 'bread', 'toast'>
+  redo    238  <T2, B, 'cheese', 'cheese bread'>
+  changes repeated: 2, undone: 0. A checkpoint ends it.
+as expected: A='toast' B='cheese bread'
+exit 0

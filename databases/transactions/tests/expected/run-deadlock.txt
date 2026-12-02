@@ -1,0 +1,44 @@
+T1 moves money from A to B, and T2 from B to A. Each one locks what the other one needs.
+on the disk: A = 100, B = 100
+T1 begin
+    log     0  <T1 start>
+T2 begin
+    log    48  <T2 start>
+T1 read A  -> 100
+T1 write A = A - 10  -> 90
+    log    96  <T1, A, 100, 90>
+T2 read B  -> 100
+T2 write B = B - 20  -> 80
+    log   180  <T2, B, 100, 80>
+  locks: A: T1 X; B: T2 X
+T1 read B  ... waits for T2
+T1 waits for T2. When T2 asks for A, each of them waits for the other.
+T2 read A  ... waits for T1
+DEADLOCK: T2 -> T1 -> T2. The youngest, T2, is aborted.
+T2 abort
+    log   264  <T2, B, 100, undoes 180>
+    log   358  <T2 abort>
+T1 read B  -> 100
+T2 write A = A + 20  ... dropped, T2 was aborted
+T1 write B = B + 10  -> 110
+    log   406  <T1, B, 100, 110>
+T1 commit
+    log   491  <T1 commit>
+    disk: flush the log
+T2 was undone, and has to start again.
+T3 begin
+    log   540  <T3 start>
+T3 read B  -> 110
+T3 write B = B - 20  -> 90
+    log   588  <T3, B, 110, 90>
+T3 read A  -> 90
+T3 write A = A + 20  -> 110
+    log   672  <T3, A, 90, 110>
+T3 commit
+    log   756  <T3 commit>
+    disk: flush the log
+as expected: A=110 B=90
+  what was done: r1(A) w1(A) r2(B) w2(B) a2 r1(B) w1(B) c1 r3(B) w3(B) r3(A) w3(A) c3
+  conflicts: T1 -> T3
+  conflict-serialisable, as if one after the other: T1, T3
+exit 0

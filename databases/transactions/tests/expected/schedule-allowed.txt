@@ -1,0 +1,20 @@
+As it is written, without locks
+asked: r1(A) r2(A) w2(B) c2 r1(B) w1(C)
+conflicts: T2 -> T1
+conflict-serialisable, as if one after the other: T2, T1
+
+With strict two-phase locking
+T1     T2     locks
+r1(A)         A: T1 S
+       r2(A)  A: T1 S, T2 S
+       w2(B)  A: T1 S, T2 S; B: T2 X
+       c2     A: T1 S
+r1(B)         A: T1 S; B: T1 S
+w1(C)         A: T1 S; B: T1 S; C: T1 X
+c1            none
+
+what was done: r1(A) r2(A) w2(B) c2 r1(B) w1(C) c1
+conflicts: T2 -> T1
+conflict-serialisable, as if one after the other: T2, T1
+Nothing had to wait: two-phase locking allows this schedule.
+exit 0

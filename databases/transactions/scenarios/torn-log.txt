@@ -1,0 +1,15 @@
+# The power goes out while a record is being written, and half of it stays on the disk.
+set A='bread' B='cheese'
+T1 begin
+T1 write A = 'toast'
+T1 commit
+T2 begin
+T2 write B = 'cheese bread'
+flush log
+T2 commit
+T3 begin
+T3 write A = 'burnt toast'
+crash keeping half a record
+# The checksum of the last record is wrong, so the log ends before it.
+recover
+expect A='toast' B='cheese bread'

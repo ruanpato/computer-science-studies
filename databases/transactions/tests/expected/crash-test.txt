@@ -1,0 +1,66 @@
+    during                     crash before                       kept     answered  found  repeated  undone  values after
+ 0  T1 begin                   append a record                    nothing         0      0         0       0  A=100 B=50 C=10 D='empty' E=nothing  right
+ 1  T1 write A = A - 30        append a record                    nothing         0      0         0       0  A=100 B=50 C=10 D='empty' E=nothing  right
+ 2  T1 write B = B + 30        append a record                    nothing         0      0         0       0  A=100 B=50 C=10 D='empty' E=nothing  right
+ 3  T1 commit                  append a record                    nothing         0      0         0       0  A=100 B=50 C=10 D='empty' E=nothing  right
+ 4  T1 commit                  flush the log                      nothing         0      0         0       0  A=100 B=50 C=10 D='empty' E=nothing  right
+ 5  T2 begin                   append a record                    nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+ 6  T2 write C = 11            write the block of A               nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+ 7  T2 write C = 11            append a record                    nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+ 8  T2 write C = 12            append a record                    nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+ 9  T3 begin                   append a record                    nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+10  T3 write A = 0             write the block of B               nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+11  T3 write A = 0             append a record                    nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+12  write back A               flush the log                      nothing         1      1         2       0  A=70 B=80 C=10 D='empty' E=nothing   right
+13  write back A               write the block of A               nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+14  T3 write D = 'full'        write the block of C               nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+15  T3 write D = 'full'        append a record                    nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+16  checkpoint start           append a record                    nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+17  T3 abort                   append a record                    nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+18  T3 abort                   append a record                    nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+19  T3 abort                   append a record                    nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+20  T2 write B = 5             flush the log                      nothing         1      1         5       3  A=70 B=80 C=10 D='empty' E=nothing   right
+21  T2 write B = 5             write the block of D               nothing         1      1         8       2  A=70 B=80 C=10 D='empty' E=nothing   right
+22  T2 write B = 5             append a record                    nothing         1      1         8       2  A=70 B=80 C=10 D='empty' E=nothing   right
+23  write back B               flush the log                      nothing         1      1         8       2  A=70 B=80 C=10 D='empty' E=nothing   right
+24  write back B               write the block of B               nothing         1      1         9       3  A=70 B=80 C=10 D='empty' E=nothing   right
+25  checkpoint end             sync the blocks                    nothing         1      1         9       3  A=70 B=80 C=10 D='empty' E=nothing   right
+26  checkpoint end             append a record                    nothing         1      1         9       3  A=70 B=80 C=10 D='empty' E=nothing   right
+27  checkpoint end             flush the log                      nothing         1      1         9       3  A=70 B=80 C=10 D='empty' E=nothing   right
+28  checkpoint end             write the place of the checkpoint  nothing         1      1         9       3  A=70 B=80 C=10 D='empty' E=nothing   right
+29  T4 begin                   append a record                    nothing         1      1         3       3  A=70 B=80 C=10 D='empty' E=nothing   right
+30  T4 write A = 7             append a record                    nothing         1      1         3       3  A=70 B=80 C=10 D='empty' E=nothing   right
+31  T2 commit                  append a record                    nothing         1      1         3       3  A=70 B=80 C=10 D='empty' E=nothing   right
+32  T2 commit                  flush the log                      nothing         1      1         3       3  A=70 B=80 C=10 D='empty' E=nothing   right
+33  T2 commit                  append a record                    nothing         2      2         4       1  A=70 B=5 C=12 D='empty' E=nothing    right
+34  T4 delete D                write the block of A               nothing         2      2         4       1  A=70 B=5 C=12 D='empty' E=nothing    right
+35  T4 delete D                append a record                    nothing         2      2         4       1  A=70 B=5 C=12 D='empty' E=nothing    right
+36  T4 write E = 1             flush the log                      nothing         2      2         4       1  A=70 B=5 C=12 D='empty' E=nothing    right
+37  T4 write E = 1             write the block of C               nothing         2      2         6       3  A=70 B=5 C=12 D='empty' E=nothing    right
+38  T4 write E = 1             append a record                    nothing         2      2         6       3  A=70 B=5 C=12 D='empty' E=nothing    right
+39  T4 commit                  append a record                    nothing         2      2         6       3  A=70 B=5 C=12 D='empty' E=nothing    right
+40  T4 commit                  flush the log                      nothing         2      2         6       3  A=70 B=5 C=12 D='empty' E=nothing    right
+41  checkpoint                 append a record                    nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+42  checkpoint                 write the block of D               nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+43  checkpoint                 write the block of E               nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+44  checkpoint                 sync the blocks                    nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+45  checkpoint                 append a record                    nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+46  checkpoint                 flush the log                      nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+47  checkpoint                 write the place of the checkpoint  nothing         3      3         7       0  A=7 B=5 C=13 D=nothing E=1           right
+48  T5 begin                   append a record                    nothing         3      3         0       0  A=7 B=5 C=13 D=nothing E=1           right
+49  T5 write A = 1000          append a record                    nothing         3      3         0       0  A=7 B=5 C=13 D=nothing E=1           right
+50  T5 write B = 1000          append a record                    nothing         3      3         0       0  A=7 B=5 C=13 D=nothing E=1           right
+51  T5 write C = 1000          flush the log                      nothing         3      3         0       0  A=7 B=5 C=13 D=nothing E=1           right
+52  T5 write C = 1000          write the block of A               nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+53  T5 write C = 1000          append a record                    nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+54  T6 begin                   append a record                    nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+55  T6 write D = 'never mind'  write the block of B               nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+56  T6 write D = 'never mind'  append a record                    nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+57  T6 commit                  append a record                    nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+58  T6 commit                  flush the log                      nothing         3      3         2       2  A=7 B=5 C=13 D=nothing E=1           right
+59                             the end                            nothing         4      4         4       3  A=7 B=5 C=13 D='never mind' E=1      right
+
+60 points, 263 crashes with the parts that may survive: all of them right.
+answered: commits that returned before the crash. found: commits whose records survived.
+The values have to be those after the commits found, and no commit answered may be missing.
+exit 0

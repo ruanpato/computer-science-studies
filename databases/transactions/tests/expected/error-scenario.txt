@@ -1,0 +1,2 @@
+stderr: there is no scenario atlantis. list shows them.
+exit 1

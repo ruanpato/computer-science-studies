@@ -1,0 +1,14 @@
+# The same two customers, without locks. Both read 10.
+locks off
+set loaves=10
+T1 begin
+T2 begin
+T1 read loaves
+T2 read loaves
+T1 write loaves = loaves - 3
+T2 write loaves = loaves - 4
+T1 commit
+T2 commit
+# Seven loaves are gone, and the database believes that six are left.
+expect loaves=6
+show history

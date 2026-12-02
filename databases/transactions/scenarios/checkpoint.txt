@@ -1,0 +1,21 @@
+# A checkpoint starts while T2 is in the middle of its work. T2 goes on before the checkpoint ends.
+set A=1 B=2 C=3 D=4
+T1 begin
+T1 write A = 10
+T1 commit
+T2 begin
+T2 write B = 20
+checkpoint start
+T2 write C = 30
+checkpoint end
+# The changes of T1 are on the disk now, so the recovery does not need them.
+T3 begin
+T3 write D = 40
+T3 commit
+show log
+crash
+# It repeats only what came after the start of the checkpoint. To undo T2, it reads the log from the
+# start of T2, which the checkpoint wrote down.
+recover
+expect A=10 B=2 C=3 D=40
+show log

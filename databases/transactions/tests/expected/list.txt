@@ -1,0 +1,12 @@
+scenario            what happens
+checkpoint          A checkpoint starts while T2 is in the middle of its work. T2 goes on before the checkpoint ends.
+crash-and-recovery  The bakery of the neighbourhood keeps its accounts here. T1 pays 30 from A to B, and commits.
+deadlock            T1 moves money from A to B, and T2 from B to A. Each one locks what the other one needs.
+locks               Two customers take the last loaves at the same time, with two-phase locking.
+lost-update         The same two customers, without locks. Both read 10.
+rollback            T1 changes its mind. Taking the changes back is written down too, as new records.
+torn-log            The power goes out while a record is being written, and half of it stays on the disk.
+workload            Six transactions, one that gives up and one that never ends, with two checkpoints. crash-test uses it.
+
+run <scenario> plays one of them, or a file of yours. --help lists the other commands.
+exit 0

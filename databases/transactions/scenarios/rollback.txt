@@ -1,0 +1,14 @@
+# T1 changes its mind. Taking the changes back is written down too, as new records.
+set A=1 B=2
+T1 begin
+T1 write A = 10
+T1 write A = 11
+T1 write B = 20
+T1 abort
+# T2 changes A after that. A recovery that just undid what did not commit would put the 1 back.
+T2 begin
+T2 write A = 5
+T2 commit
+crash
+recover
+expect A=5 B=2

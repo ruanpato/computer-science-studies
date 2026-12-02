@@ -1,0 +1,9 @@
+schedules
+ways to mix the transactions                            252
+conflict-serialisable                                    56
+done in the order asked by two-phase locking              2
+with something that waited                              110
+with a deadlock                                         140
+serialisable, and not done in the order asked            54
+results of two-phase locking that are not serialisable    0
+exit 0

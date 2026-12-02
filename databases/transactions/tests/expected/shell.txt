@@ -1,0 +1,29 @@
+Type the lines of a scenario. help lists them, and quit ends.
+> set A=1
+on the disk: A = 1
+> T1 begin
+T1 begin
+    log     0  <T1 start>
+> T1 write A = A + 1
+error: the transaction did not read A before using it
+> T1 read A
+T1 read A  -> 1
+> T1 write A = A + 1
+T1 write A = A + 1  -> 2
+    log    48  <T1, A, 1, 2>
+> show data
+  key  in memory  on its way  on the disk
+  A    2          -           1
+> crash keeping log
+CRASH: the memory is gone, and so are 0 bytes of the log
+> T1 commit
+error: the database crashed. It needs to recover first.
+> recover
+recovery: read 2 records, from position 0
+  committed: nobody
+  unfinished: T1
+  redo     48  <T1, A, 1, 2>
+  undo     48  <T1, A, 1, 2>
+  changes repeated: 1, undone: 1. A checkpoint ends it.
+> 
+exit 1

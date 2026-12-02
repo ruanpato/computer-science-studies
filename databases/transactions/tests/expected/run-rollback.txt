@@ -1,0 +1,37 @@
+T1 changes its mind. Taking the changes back is written down too, as new records.
+on the disk: A = 1, B = 2
+T1 begin
+    log     0  <T1 start>
+T1 write A = 10  -> 10
+    log    48  <T1, A, 1, 10>
+T1 write A = 11  -> 11
+    log   130  <T1, A, 10, 11>
+T1 write B = 20  -> 20
+    log   213  <T1, B, 2, 20>
+T1 abort
+    log   295  <T1, B, 2, undoes 213>
+    log   387  <T1, A, 10, undoes 130>
+    log   480  <T1, A, 1, undoes 48>
+    log   571  <T1 abort>
+T2 changes A after that. A recovery that just undid what did not commit would put the 1 back.
+T2 begin
+    log   619  <T2 start>
+T2 write A = 5  -> 5
+    log   667  <T2, A, 1, 5>
+T2 commit
+    log   748  <T2 commit>
+    disk: flush the log
+CRASH: the memory is gone, and so are 0 bytes of the log
+recovery: read 11 records, from position 0
+  committed: T2
+  unfinished: nobody
+  redo     48  <T1, A, 1, 10>
+  redo    130  <T1, A, 10, 11>
+  redo    213  <T1, B, 2, 20>
+  redo    295  <T1, B, 2, undoes 213>
+  redo    387  <T1, A, 10, undoes 130>
+  redo    480  <T1, A, 1, undoes 48>
+  redo    667  <T2, A, 1, 5>
+  changes repeated: 7, undone: 0. A checkpoint ends it.
+as expected: A=5 B=2
+exit 0

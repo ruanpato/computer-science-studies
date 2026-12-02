@@ -1,0 +1,24 @@
+# T1 moves money from A to B, and T2 from B to A. Each one locks what the other one needs.
+set A=100 B=100
+T1 begin
+T2 begin
+T1 read A
+T1 write A = A - 10
+T2 read B
+T2 write B = B - 20
+show locks
+T1 read B
+# T1 waits for T2. When T2 asks for A, each of them waits for the other.
+T2 read A
+T2 write A = A + 20
+T1 write B = B + 10
+T1 commit
+# T2 was undone, and has to start again.
+T3 begin
+T3 read B
+T3 write B = B - 20
+T3 read A
+T3 write A = A + 20
+T3 commit
+expect A=110 B=90
+show history

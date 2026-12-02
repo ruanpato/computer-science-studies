@@ -1,0 +1,22 @@
+As it is written, without locks
+asked: r1(A) r2(A) w1(A) w2(A)
+conflicts: T1 -> T2, T2 -> T1
+not conflict-serialisable: no serial order has these conflicts
+
+With strict two-phase locking
+T1           T2                locks
+r1(A)                          A: T1 S
+             r2(A)             A: T1 S, T2 S
+w1(A) waits                    A: T1 S, T2 S, then T1 X
+             w2(A) waits       A: T1 S, T2 S, then T2 X, then T1 X
+             deadlock: T2, T1  A: T1 S, T2 S, then T2 X, then T1 X
+             a2                A: T1 X
+w1(A)                          A: T1 X
+c1                             none
+             c2 dropped        none
+
+what was done: r1(A) r2(A) a2 w1(A) c1
+conflicts: none
+conflict-serialisable, as if one after the other: T1
+deadlocks: 1
+exit 0

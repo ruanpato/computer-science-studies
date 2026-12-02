@@ -130,7 +130,8 @@ Loaded store-schema into the database store_schema. From the root of the reposit
   PostgreSQL recusar um pedido cujo cliente não existe.
 
 A explicação completa está em [DDL, triggers e PL/pgSQL](../notes/ddl-triggers-and-plpgsql.pt-BR.md), com
-este esquema como exemplo resolvido de chaves.
+este esquema como exemplo resolvido de chaves. O modelo completo, com todas as colunas, a forma normal de
+cada tabela e linhas de exemplo, está em [o modelo da loja virtual](../store-model/README.pt-BR.md).
 
 ## Testes
 

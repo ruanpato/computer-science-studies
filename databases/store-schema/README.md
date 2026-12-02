@@ -127,7 +127,8 @@ Loaded store-schema into the database store_schema. From the root of the reposit
   refuse an order whose customer does not exist.
 
 The full explanation is in [DDL, triggers and PL/pgSQL](../notes/ddl-triggers-and-plpgsql.md), with this
-schema as its worked example of keys.
+schema as its worked example of keys. The complete model, with every column, the normal form of each table and sample
+rows, is in [the model of the online store](../store-model/README.md).
 
 ## Tests
 

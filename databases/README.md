@@ -3,7 +3,8 @@
 # Databases
 
 SQL and PL/pgSQL from 2017 and 2018: the schema of an online store, and functions and triggers that audit
-changes to a table, raise salaries and take the seats of a flight booking. A DBMS simulator in C, which keeps
+changes to a table, raise salaries and take the seats of a flight booking. The entity-relationship model of that
+schema, with its normal forms checked by a program. A DBMS simulator in C, which keeps
 its tables in pages, finds rows with a B+ tree and counts the pages that each query reads; and a transaction
 engine in Python, with a log that repairs the database after a crash and two-phase locking. The names of
 tables, columns, functions and triggers are in English; the sample rows are as written, in Portuguese. Each
@@ -12,6 +13,7 @@ folder below is a work of its own, with its README, its tests and a command that
 | Work | What it shows | Runs in |
 |---|---|---|
 | [store-schema](store-schema/README.md) | the tables of an online store, with primary and foreign keys | `c-cpp`, with the `postgres` service |
+| [store-model](store-model/README.md) | the entity-relationship model of that schema, its functional dependencies and normal forms, and the decomposed tables, all compared with PostgreSQL | `python`, with the `postgres` service |
 | [triggers](triggers/README.md) | functions and triggers in PL/pgSQL: an audit log, salary raises and flight bookings | `c-cpp`, with the `postgres` service |
 | [dbms-simulator](dbms-simulator/README.md) | a storage engine in C: tables in files of pages with slots, long values in pages of their own, a B+ tree index, a small SQL and the pages read by each query | `c-cpp` |
 | [transactions](transactions/README.md) | an undo/redo log with checkpoints, crashed and repaired at every point, and strict two-phase locking with schedules and deadlocks | `python` |
@@ -35,10 +37,12 @@ The simulator and the transaction engine need no service: `./run databases/dbms-
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments.
 
-The full explanation is in three notes:
+The full explanation is in four notes:
 
 - [DDL, triggers and PL/pgSQL](notes/ddl-triggers-and-plpgsql.md): tables and keys, functions, and what a
   trigger can do with the row it receives;
+- [entities, relationships and normal forms](notes/entities-and-normal-forms.md): cardinalities, the way from a model to
+  tables, functional dependencies, 1NF to BCNF, and splitting a table;
 - [pages and indexes](notes/pages-and-indexes.md): what is inside a page, long values, the B+ tree, and when
   an index costs less than reading the whole table;
 - [transactions, recovery and locks](notes/transactions-and-recovery.md): the undo/redo log, recovery, checkpoints,
@@ -48,7 +52,7 @@ The books, papers and manuals are in the [databases references](../docs/referenc
 
 ## Shared tests
 
-The two SQL works share the scripts in [tests](tests/), which take the folder of a work; the `work.toml`
+`store-schema` and `triggers` share the scripts in [tests](tests/), which take the folder of a work; the `work.toml`
 of each work calls them.
 
 | Script | What it does |

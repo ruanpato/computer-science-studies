@@ -95,6 +95,9 @@ check messages-and-json "the JSON of the messages is the same for the json modul
     python3 tests/messages_and_json.py build/messages
 check config-files "the files of routers and links, right and wrong" build_and_run config_files
 check socket "datagrams between two sockets, and an address that is not valid" build_and_run socket_addresses
+check routing-tables "tables that exchange vectors in memory, compared with the Floyd-Warshall algorithm" \
+    build_and_run routing_tables
+
 [ "$record" = yes ] && exit 0
 echo
 echo "$passed checks passed, $failed failed."

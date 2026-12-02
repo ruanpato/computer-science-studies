@@ -1,0 +1,6 @@
+ok  on links.config, router 1 ends with the costs 0 10 14 12 15 20, all through router 2
+ok  500 random networks converge to the cheapest paths, also after a cost changes and a router stops
+ok  in the line 1 - 2 - 3 without router 1, the others count to 1000, and poisoned reverse avoids it
+ok  between two paths of the same cost, the next hop of today stays
+ok  a vector is text and back, a wrong one is refused, and the one of 32 routers fits in a datagram
+exit 0

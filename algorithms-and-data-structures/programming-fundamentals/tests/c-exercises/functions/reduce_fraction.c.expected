@@ -1,0 +1,8 @@
+Slices of pizza eaten:
+Slices in a whole pizza:
+gcd(18, 48)
+  gcd(48, 18)
+    gcd(18, 12)
+      gcd(12, 6)
+        gcd(6, 0) = 6
+18/48 of a pizza is 3/8 of a pizza

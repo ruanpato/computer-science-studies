@@ -1,0 +1,7 @@
+Socks in the left drawer:
+Socks in the right drawer:
+main, at the start          3   14
+swap_copies, at its end    14    3
+main, after swap_copies     3   14
+swap_values, at its end    14    3
+main, after swap_values    14    3

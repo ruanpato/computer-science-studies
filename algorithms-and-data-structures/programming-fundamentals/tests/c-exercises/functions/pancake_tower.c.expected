@@ -1,0 +1,9 @@
+How many pancakes are in the pile?
+pancake 1: A -> C
+pancake 2: A -> B
+pancake 1: C -> B
+pancake 3: A -> C
+pancake 1: B -> A
+pancake 2: B -> C
+pancake 1: A -> C
+Moves: 7, and the fewest possible is 7

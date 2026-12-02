@@ -6,6 +6,7 @@ line, for bytes or for the end of a process, and LIMIT is only how long it waits
 
 from __future__ import annotations
 
+import http.client
 import os
 import random
 import selectors
@@ -14,10 +15,14 @@ import signal
 import socket
 import struct
 import subprocess
+import sys
 import threading
 import time
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from fixed_http_server import BROKEN, RESPONSES, SILENT, FixedServer  # noqa: E402
 
 WORK = Path(__file__).resolve().parent.parent
 BUILD = WORK / os.environ.get("BUILD", "build")
@@ -366,6 +371,91 @@ class UdpEchoTest(WorkTest):
         self.assertFailed(result, 1, "no program is using that UDP port")
 
 
+class HttpClientTest(WorkTest):
+    server: FixedServer
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.server = FixedServer()
+        cls.thread = threading.Thread(target=cls.server.serve_forever)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.thread.join()
+        cls.server.server_close()
+
+    def get(self, path: str, *options: str) -> subprocess.CompletedProcess[bytes]:
+        return run("http_client", "--timeout", LIMIT_MS, *options, f"http://127.0.0.1:{self.server.port}{path}")
+
+    def test_same_as_http_client_of_python(self) -> None:
+        """Every fixed response is read as Python's http.client reads it, whatever the size of the pieces."""
+        for path in [*RESPONSES, "/missing"]:
+            connection = http.client.HTTPConnection("127.0.0.1", self.server.port, timeout=LIMIT)
+            connection.request("GET", path)
+            expected = connection.getresponse()
+            body = expected.read()
+            connection.close()
+            version = "HTTP/1.1" if expected.version == 11 else "HTTP/1.0"
+            lines = [f"{version} {expected.status} {expected.reason}"]
+            lines += [f"{name}: {value.strip()}" for name, value in expected.getheaders()]
+            head = "\n".join(lines).encode("latin-1") + b"\n\n"
+            for options in [[], ["--header", "X-Piece-Size: 1", "--buffer", "3"], ["--header", "X-Piece-Size: 777"]]:
+                if path == "/large" and "X-Piece-Size: 1" in options:
+                    continue  # 300,000 send() calls show nothing that /every-byte does not
+                with self.subTest(path=path, options=options):
+                    self.assertRan(self.get(path, "--body", *options), body)
+                    newline = b"" if body.endswith(b"\n") or not body else b"\n"
+                    self.assertRan(self.get(path, *options), head + body + newline)
+
+    def test_interim_responses(self) -> None:
+        """103 Early Hints comes before the response and is not taken for it."""
+        self.assertRan(self.get("/hints-first"), b"HTTP/1.1 200 OK\nContent-Length: 3\n\noi\n")
+
+    def test_broken_responses(self) -> None:
+        """A response that breaks the protocol is refused with the reason, and nothing of it is printed."""
+        for path, (_, reason) in BROKEN.items():
+            with self.subTest(path=path):
+                result = self.get(path)
+                self.assertFailed(result, 1, reason)
+                self.assertEqual(result.stdout, b"")
+
+    def test_silent_server(self) -> None:
+        """A server that takes the request and never answers does not hold the client for ever."""
+        self.assertFailed(self.get(SILENT, "--timeout", "50"), 1, "silent for 50 ms")
+
+    def test_the_request(self) -> None:
+        """The server gets the request line, the Host header and the added header, and nothing after them."""
+        self.server.requests.clear()
+        self.assertEqual(self.get("/menu?day=friday#top", "--header", "X-Hungry: very").returncode, 0)
+        self.assertEqual(
+            self.server.requests,
+            [
+                b"GET /menu?day=friday HTTP/1.1\r\n"
+                b"Host: 127.0.0.1:%d\r\n"
+                b"User-Agent: sockets-http-client\r\n"
+                b"Accept: */*\r\n"
+                b"Connection: close\r\n"
+                b"X-Hungry: very\r\n\r\n" % self.server.port
+            ],
+        )
+
+    def test_trace(self) -> None:
+        """--trace writes the request and how the body ended to the standard error, apart from the body."""
+        result = self.get("/chunked", "--trace", "--body")
+        self.assertEqual(result.stdout, b"capivara burger\nsuco de caju\npastel de vento, extra vento\n")
+        self.assertIn(b"> GET /chunked HTTP/1.1\n", result.stderr)
+        self.assertIn(b"* body: 58 bytes, in 3 chunks\n", result.stderr)
+
+    def test_host_names(self) -> None:
+        """localhost is looked up, and an address that does not exist is reported."""
+        result = run("http_client", "--body", f"http://localhost:{self.server.port}/no-reason")
+        self.assertRan(result, b"oi\n")
+        result = run("http_client", "http://capivara.invalid/")
+        self.assertFailed(result, 1, "cannot connect to capivara.invalid port 80")
+
+
 class CommandLineTest(WorkTest):
     def test_mistakes(self) -> None:
         """A wrong command line ends with status 2, says what is wrong and how to get help."""
@@ -379,6 +469,10 @@ class CommandLineTest(WorkTest):
             ("udp_echo_server", "--drop", "-1"): "--drop must be",
             ("udp_echo_client", "--tries", "2x", "9000"): "--tries must be",
             ("udp_echo_client",): "the port of the server is missing",
+            ("http_client",): "give one URL",
+            ("http_client", "https://capivara.example/"): "https needs TLS",
+            ("http_client", "--header", "oi", "http://capivara.example/"): "--header takes 'Name: value'",
+            ("http_client", "--pastel"): "the command line has a mistake",
         }
         for command, reason in cases.items():
             with self.subTest(command=command):

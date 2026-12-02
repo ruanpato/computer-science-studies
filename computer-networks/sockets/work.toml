@@ -1,4 +1,4 @@
-# TCP and UDP echo servers and clients, all on 127.0.0.1 inside the container.
+# TCP and UDP echo servers and clients and an HTTP/1.1 client, all on 127.0.0.1 inside the container.
 toolchain = "c-cpp"
 build = "make -s"
 test = "make -s test"

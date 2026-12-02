@@ -351,6 +351,10 @@ A failing property test prints the seed and the formula that broke it.
 - **A scripted tour:** `./run theory-of-computation/sat-and-reductions demo`, which stops with an error if a
   step does not show what it says.
 
+The search here is exact: it answers for sure and may take too long. The
+[search heuristics for the travelling salesman problem](../../metaheuristics/travelling-salesman/README.md) take the
+other way out, and give a good answer within a fixed budget without proving that it is the best.
+
 ## References
 
 - COOK, S. A. The complexity of theorem-proving procedures. STOC '71, 151–158, 1971. DOI

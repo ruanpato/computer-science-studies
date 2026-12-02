@@ -355,6 +355,10 @@ Um teste de propriedade que falha imprime a semente e a fórmula que o quebrou.
 - **Um passeio roteirizado:** `./run theory-of-computation/sat-and-reductions demo`, que para com um erro se
   um passo não mostra o que diz.
 
+A busca aqui é exata: responde com certeza e pode demorar demais. As
+[heurísticas de busca para o caixeiro-viajante](../../metaheuristics/travelling-salesman/README.pt-BR.md) tomam a outra
+saída, e dão uma resposta boa dentro de um orçamento fixo, sem demonstrar que é a melhor.
+
 ## Referências
 
 - COOK, S. A. The complexity of theorem-proving procedures. STOC '71, 151–158, 1971. DOI

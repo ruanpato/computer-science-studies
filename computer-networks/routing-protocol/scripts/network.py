@@ -161,6 +161,8 @@ class Network:
         self.limit = limit
         self.cuts: set[tuple[int, int]] = set()
         self.ids = sorted({router for link in links for router in link})
+        self.quiet = max(0.3, 3 * interval_ms / 1000)
+        self.last_change = time.monotonic()
         self.options = ["--interval", str(interval_ms), "--timeout", str(timeout_ms)]
         if not poisoned_reverse:
             self.options.append("--no-poisoned-reverse")
@@ -325,6 +327,7 @@ class Network:
             if event["event"] == "table":
                 routes = event["routes"].items()
                 self.tables[event["router"]] = {int(to): tuple(route) if route else None for to, route in routes}
+                self.last_change = time.monotonic()
             event["at"] = time.monotonic()
             self.events.append(event)
             self.changed.notify_all()
@@ -336,12 +339,24 @@ class Network:
                 raise NetworkError(f"{what} did not happen in {self.limit:.0f} s")
             return condition()
 
-    def wait_until_converged(self) -> None:
-        """Waits until every table has the shortest paths of the network as it is now."""
+    def wait_until_converged(self) -> dict[int, Table]:
+        """Waits until every table has the shortest paths of the network as it is now, and returns the tables.
+
+        While the routers count to infinity, the tables may be right for a moment and change again. So they also have to
+        stay as they are for some periods, in which every router hears its neighbours again.
+        """
+        deadline = time.monotonic() + self.limit
         with self.changed:
-            if not self.changed.wait_for(lambda: not self.wrong_routes(), self.limit):
-                wrong = "\n  ".join(self.wrong_routes())
-                raise NetworkError(f"the tables did not converge in {self.limit:.0f} s:\n  {wrong}")
+            while True:
+                now = time.monotonic()
+                wrong = self.wrong_routes()
+                quiet = now - self.last_change
+                if not wrong and quiet >= self.quiet:
+                    return dict(self.tables)
+                if now >= deadline:
+                    reason = "\n  ".join(wrong or ["they are right, and go on changing"])
+                    raise NetworkError(f"the tables did not converge in {self.limit:.0f} s:\n  {reason}")
+                self.changed.wait(deadline - now if wrong else self.quiet - quiet)
 
     def measure(self, change: Callable[[], object]) -> tuple[float, int]:
         """Makes a change and waits for the tables. Returns the seconds and how many tables were printed."""
@@ -349,6 +364,8 @@ class Network:
             first = len(self.events)
         start = time.monotonic()
         change()
+        with self.changed:
+            self.last_change = time.monotonic()
         self.wait_until_converged()
         with self.changed:
             tables = [event["at"] for event in self.events[first:] if event["event"] == "table"]

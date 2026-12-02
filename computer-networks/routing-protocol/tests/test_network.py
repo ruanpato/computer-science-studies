@@ -60,15 +60,14 @@ class ConvergenceTest(NetworkTest):
         for path in TOPOLOGIES:
             with self.subTest(topology=path.stem):
                 network = self.network(read_links(path))
-                network.wait_until_converged()
-                self.assertEqual(len(network.tables), len(network.ids))
+                self.assertEqual(len(network.wait_until_converged()), len(network.ids))
 
     def test_table_of_the_note(self) -> None:
         """The tables of links.config are the ones that the note works out by hand."""
         network = self.network(read_links(DEFAULT_LINKS))
-        network.wait_until_converged()
-        self.assertEqual(network.tables[1], {1: (0, 0), 2: (10, 2), 3: (14, 2), 4: (12, 2), 5: (15, 2), 6: (20, 2)})
-        self.assertEqual(network.tables[6], {1: (20, 5), 2: (10, 5), 3: (12, 4), 4: (10, 4), 5: (5, 5), 6: (0, 0)})
+        tables = network.wait_until_converged()
+        self.assertEqual(tables[1], {1: (0, 0), 2: (10, 2), 3: (14, 2), 4: (12, 2), 5: (15, 2), 6: (20, 2)})
+        self.assertEqual(tables[6], {1: (20, 5), 2: (10, 5), 3: (12, 4), 4: (10, 4), 5: (5, 5), 6: (0, 0)})
 
     def test_random_networks(self) -> None:
         """Three networks of nine routers with random links and costs converge, in pieces too when they have them."""
@@ -86,8 +85,7 @@ class ConvergenceTest(NetworkTest):
                 network = self.network(read_links(path))
                 network.wait_until_converged()
                 network.stop(victim)
-                network.wait_until_converged()
-                for router, table in network.tables.items():
+                for router, table in network.wait_until_converged().items():
                     self.assertIsNone(table[victim])
                     self.assertNotIn(victim, {route[1] for route in table.values() if route}, f"router {router}")
                 reasons = {event["reason"] for event in network.events if event.get("state") == "lost"}
@@ -101,9 +99,9 @@ class ConvergenceTest(NetworkTest):
         network.wait_until_converged()
         network.stop(2)
         network.stop(3)
-        network.wait_until_converged()
-        self.assertEqual({to for to, route in network.tables[1].items() if route}, {1})
-        self.assertEqual({to for to, route in network.tables[4].items() if route}, {4, 5, 6})
+        tables = network.wait_until_converged()
+        self.assertEqual({to for to, route in tables[1].items() if route}, {1})
+        self.assertEqual({to for to, route in tables[4].items() if route}, {4, 5, 6})
 
     def test_links_fail_and_change(self) -> None:
         """Links are cut, put back and change their cost, and the tables follow each time."""
@@ -119,22 +117,22 @@ class ConvergenceTest(NetworkTest):
             lambda: network.set_cost(1, 2, 1),
         ]:
             change()
-            network.wait_until_converged()
-        self.assertEqual(network.tables[1][6], (4, 2))
+            tables = network.wait_until_converged()
+        self.assertEqual(tables[1][6], (4, 2))
 
     def test_beyond_infinity(self) -> None:
         """A path that costs 1000 or more is no path, even when every link works."""
         network = self.network({(1, 2): 600, (2, 3): 399, (3, 4): 1})
-        network.wait_until_converged()
-        self.assertEqual(network.tables[1], {1: (0, 0), 2: (600, 2), 3: (999, 2), 4: None})
+        tables = network.wait_until_converged()
+        self.assertEqual(tables[1], {1: (0, 0), 2: (600, 2), 3: (999, 2), 4: None})
 
     def test_without_poisoned_reverse(self) -> None:
         """Without poisoned reverse the routers count to infinity, which is 1000, and then agree too."""
         network = self.network(read_links(WORK / "topologies" / "bakery-line.config"), poisoned_reverse=False)
         network.wait_until_converged()
         network.cut(1, 2)
-        network.wait_until_converged()
-        self.assertTrue(all(network.tables[router][1] is None for router in range(2, 9)))
+        tables = network.wait_until_converged()
+        self.assertTrue(all(tables[router][1] is None for router in range(2, 9)))
 
 
 class MessageTest(NetworkTest):

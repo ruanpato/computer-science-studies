@@ -29,20 +29,17 @@ class Demo:
         for line in run_command(network, command):
             print(f"  {line}")
 
-    def send(self, network: Network, origin: int, destination: int, text: str, expected: list[int]) -> None:
-        """Sends a message until it arrives, since UDP may lose one, and checks the way that it took."""
+    def send(
+        self, network: Network, origin: int, destination: int, text: str, way: list[int], result: str = "delivered"
+    ) -> None:
+        """Sends a message and checks its way. It goes again if UDP loses it, or if the tables were still changing."""
         print(f"  {STYLE.dim}network> send {origin} {destination} {text}{STYLE.reset}")
         deadline = time.monotonic() + LIMIT
-        while True:
-            path, result = network.send(origin, destination, text)
-            if result == "delivered":
-                break
-            print(f"  {' -> '.join(map(str, path))}: {result}, so it goes again")
-            if time.monotonic() > deadline:
-                raise NetworkError(f"the message from {origin} to {destination} did not arrive")
+        while (answer := network.send(origin, destination, text)) != (way, result):
+            print(f"  {' -> '.join(map(str, answer[0]))}: {answer[1]}, so it goes again")
+            self.expect(time.monotonic() < deadline, f"the message should have gone through {way}: {result}")
             network.wait_until_converged()
-        print(f"  {' -> '.join(map(str, path))}: delivered")
-        self.expect(path == expected, f"the message should have gone through {expected}")
+        print(f"  {' -> '.join(map(str, way))}: {result}")
 
     @staticmethod
     def expect(condition: bool, otherwise: str) -> None:
@@ -82,9 +79,7 @@ def play(demo: Demo) -> None:
         network.cut(1, 2)
         network.cut(1, 3)
         network.wait_until_converged()
-        path, result = network.send(6, 1, "anybody home?")
-        print(f"  {' -> '.join(map(str, path))}: not delivered, {result}")
-        demo.expect((path, result) == ([6], "there is no path"), "router 6 should have no path to 1")
+        demo.send(network, 6, 1, "anybody home?", [6], "there is no path")
 
     demo.title("The count to infinity: router 1 of a line of eight is cut off, without poisoned reverse and with it")
     line = read_links(WORK / "topologies" / "bakery-line.config")

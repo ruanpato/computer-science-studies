@@ -8,6 +8,7 @@ is a work of its own, with its README, its `work.toml` and its tests.
 | Work | What it shows | Runs in |
 |---|---|---|
 | [pubsub-broker](pubsub-broker/README.md) | `pubsub`: an MQTT 3.1.1 broker over TCP with topic wildcards, QoS 0 and 1, acknowledgement and retransmission, kept sessions, retained messages and wills; simulated sensors; an edge node that summarises their readings in windows of time and takes duplicates out; a command that starts all of it as processes; a dashboard, a trace of every packet and a benchmark. The tests lose acknowledgements on purpose, move a simulated clock and compare the broker with Mosquitto | `go`, with the service `mqtt` |
+| [chord](chord/README.md) | `chord` and the Go package `chord`: a simulation of a distributed hash table on a ring, with consistent hashing, finger tables and a count of the hops; nodes that join, say goodbye and fail; stabilisation, lists of successors and copies of the keys; a drawing of the ring, lookups explained step by step, a language of events, simulations from a seed, and charts of the load and of the hops. Every lookup is compared with a search of the whole ring, and after each simulation everything that every node knows is checked | `go` |
 
 From the root of the repository:
 
@@ -15,6 +16,9 @@ From the root of the repository:
 ./run distributed-systems/pubsub-broker test                  # every test, with the race detector
 ./run distributed-systems/pubsub-broker demo                  # ten scenes, without input
 ./run distributed-systems/pubsub-broker run up --dashboard    # a broker, ten sensors, an edge node and the dashboard
+./run distributed-systems/chord test                          # every test of the distributed hash table
+./run distributed-systems/chord demo                          # nine scenes, without input
+./run distributed-systems/chord run simulate                  # 200 rounds in which nodes join, leave and fail
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of each work gives the native commands.
@@ -27,9 +31,10 @@ and the standard library has the network and a simulated clock for tests.
 | Note | What it explains |
 |---|---|
 | [Publish/subscribe and message delivery](notes/publish-subscribe.md) | a broker in the middle and what it decouples, topics and wildcards and the tree that matches them, a message on the wire, at most once, at least once and exactly once, duplicates and the two ends, order, sessions, retained messages and wills, silence and failure, slow subscribers, and windows over measured time, with a worked example of each on the broker |
+| [Consistent hashing and Chord](notes/consistent-hashing-and-chord.md) | why the remainder of a hash moves nearly every key, the ring and the successor, how uneven the load is and what virtual nodes do about it, finger tables and the logarithm, joining and stabilisation, goodbyes, failures, lists of successors and copies, and what Chord does not promise, with a worked example of each on the ring that the program draws |
 
 Two subjects have no work yet: time, order and the election of a leader
 ([#151](https://github.com/ruanpato/computer-science-studies/issues/151)), and replication and consistency
-([#152](https://github.com/ruanpato/computer-science-studies/issues/152)). The note says where each one starts.
+([#152](https://github.com/ruanpato/computer-science-studies/issues/152)). The notes say where each one starts.
 
 The books, papers and standards are in the [distributed systems references](../docs/references/distributed-systems.md).

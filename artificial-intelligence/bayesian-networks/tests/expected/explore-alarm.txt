@@ -1,0 +1,78 @@
+alarm: A burglar alarm that earthquakes also set off, and two neighbours who call when they hear it.
+Burglary    yes  0.0010
+            no   0.9990  ##############################
+Earthquake  yes  0.0020
+            no   0.9980  ##############################
+Alarm       yes  0.0025
+            no   0.9975  ##############################
+JohnCalls   yes  0.0521  ##
+            no   0.9479  ############################
+MaryCalls   yes  0.0117
+            no   0.9883  ##############################
+Name=state    observe something     clear             forget everything
+forget Name   take one back         why One Other     are they independent now?
+list          the variables         quit              leave
+> JohnCalls=yes
+Burglary    yes  0.0163
+            no   0.9837  ##############################
+Earthquake  yes  0.0114
+            no   0.9886  ##############################
+Alarm       yes  0.0434  #
+            no   0.9566  #############################
+JohnCalls   yes  1.0000  ############################## observed
+            no   0.0000
+MaryCalls   yes  0.0400  #
+            no   0.9600  #############################
+> why Burglary Earthquake
+open    Burglary -> Alarm <- Earthquake
+Burglary and Earthquake may depend on each other given JohnCalls.
+With these tables, learning Earthquake moves Burglary by at most 0.0134.
+> Alarm=maybe
+Alarm has no state 'maybe'; it has yes, no.
+> what?
+Name=state    observe something     clear             forget everything
+forget Name   take one back         why One Other     are they independent now?
+list          the variables         quit              leave
+> forget Alarm
+Alarm is not observed.
+> Alarm=yes
+Burglary    yes  0.3736  ###########
+            no   0.6264  ###################
+Earthquake  yes  0.2310  #######
+            no   0.7690  #######################
+Alarm       yes  1.0000  ############################## observed
+            no   0.0000
+JohnCalls   yes  1.0000  ############################## observed
+            no   0.0000
+MaryCalls   yes  0.7000  #####################
+            no   0.3000  #########
+> forget JohnCalls
+Burglary    yes  0.3736  ###########
+            no   0.6264  ###################
+Earthquake  yes  0.2310  #######
+            no   0.7690  #######################
+Alarm       yes  1.0000  ############################## observed
+            no   0.0000
+JohnCalls   yes  0.9000  ###########################
+            no   0.1000  ###
+MaryCalls   yes  0.7000  #####################
+            no   0.3000  #########
+> clear
+Burglary    yes  0.0010
+            no   0.9990  ##############################
+Earthquake  yes  0.0020
+            no   0.9980  ##############################
+Alarm       yes  0.0025
+            no   0.9975  ##############################
+JohnCalls   yes  0.0521  ##
+            no   0.9479  ############################
+MaryCalls   yes  0.0117
+            no   0.9883  ##############################
+> list
+variable    states  parents              Markov blanket
+Burglary    yes no  -                    Earthquake Alarm
+Earthquake  yes no  -                    Burglary Alarm
+Alarm       yes no  Burglary Earthquake  Burglary Earthquake JohnCalls MaryCalls
+JohnCalls   yes no  Alarm                Alarm
+MaryCalls   yes no  Alarm                Alarm
+> quit

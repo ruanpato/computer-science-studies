@@ -1,0 +1,19 @@
+P(Burglary | JohnCalls=yes, MaryCalls=yes), order min-fill
+factors: f(Burglary), f(Earthquake), f(Burglary, Earthquake, Alarm), f(Alarm), f(Alarm)
+1. Eliminate Earthquake
+   add over Earthquake: f(Earthquake) * f(Burglary, Earthquake, Alarm), 8 numbers
+   gives f(Burglary, Alarm)
+      yes yes  0.94002
+      yes no   0.05998
+      no yes   0.001578
+      no no    0.998422
+2. Eliminate Alarm
+   add over Alarm: f(Alarm) * f(Alarm) * f(Burglary, Alarm), 4 numbers
+   gives f(Burglary)
+      yes  0.592243
+      no   0.00149335
+What is left mentions only Burglary. Multiply it, and divide by the sum:
+yes  0.2842  #########
+no   0.7158  #####################
+The sum is P(evidence) = 0.0020841.
+18 multiplications, 8 numbers in the largest product.

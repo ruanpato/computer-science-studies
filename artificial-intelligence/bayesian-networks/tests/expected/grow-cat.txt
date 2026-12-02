@@ -1,0 +1,28 @@
+P(Mood | Rug=coffee, Memo=intern), regal: 0.497030
+root mean square error of 40 runs, and the standard error of theory
+
+samples  rejection  expected  weighting  expected   gibbs  expected
+100         0.1534    0.1479     0.0854    0.0803  0.0850    0.0800
+300         0.0757    0.0854     0.0460    0.0464  0.0449    0.0462
+1,000       0.0591    0.0468     0.0222    0.0254  0.0292    0.0253
+3,000       0.0276    0.0270     0.0136    0.0147  0.0158    0.0146
+10,000      0.0137    0.0148     0.0087    0.0080  0.0079    0.0080
+
+     0.15 |r
+          |
+          |*
+          |              r
+    0.057 |                              r
+          |              *
+          |
+          |                              g             r
+    0.021 |                              w
+          |                                            g
+          |                                            w               r
+          |
+   0.0079 |                                                            *
+  samples  100                                                    10,000
+           error, r rejection, w weighting, g gibbs, * more than one
+
+rejection needs 3.4 times the samples of gibbs for the same error.
+weighting needs 1.0 times the samples of gibbs for the same error.

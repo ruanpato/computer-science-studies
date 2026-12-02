@@ -1,0 +1,17 @@
+P(Upstairs | Lamp=on)
+P(evidence) = 0.54; 3 of the 4 variables matter
+enumeration takes 18 multiplications and elimination 8; they agree within 1e-15
+
+state    exact  rejection  weighting    gibbs
+up     0.77778    0.77200    0.78247  0.70000
+down   0.22222    0.22800    0.21753  0.30000
+
+method      drawn    used  effective  std. error  apart  R-hat
+rejection  20,000  10,772     10,772   0.0040005   1.44      -
+weighting  20,000  10,711     10,711   0.0040005   1.17      -
+gibbs      20,000  20,000         10     0.13144   0.59    inf
+gibbs: its chains disagree or hardly move (R-hat below 1.01 and 400 effective draws are wanted).
+Gibbs sampling cannot reach every world: they form 2 islands, and no update joins them.
+    island 1, probability 0.7778, with Upstairs=up Downstairs=down
+    island 2, probability 0.2222, with Upstairs=down Downstairs=up
+    --block One,Other draws variables together, and may build a bridge

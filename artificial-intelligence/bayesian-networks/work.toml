@@ -1,0 +1,8 @@
+# Bayesian networks in Python with NumPy: exact inference by enumeration and by variable elimination, and sampling by
+# rejection, by likelihood weighting and by Gibbs; the loop and the diagnostics of the Gibbs sampler come from
+# self-study/bayesian-and-stochastic/mcmc; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m bayesnet"
+demo = "python -m bayesnet demo"
+clean = "rm -rf build"

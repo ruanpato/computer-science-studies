@@ -1,0 +1,29 @@
+alarm: 5 variables, 4 arrows, 10 numbers instead of 31
+A burglar alarm that earthquakes also set off, and two neighbours who call when they hear it.
+
+variable    states  parents              Markov blanket
+Burglary    yes no  -                    Earthquake Alarm
+Earthquake  yes no  -                    Burglary Alarm
+Alarm       yes no  Burglary Earthquake  Burglary Earthquake JohnCalls MaryCalls
+JohnCalls   yes no  Alarm                Alarm
+MaryCalls   yes no  Alarm                Alarm
+
+Burglary    yes     no
+-         0.001  0.999
+
+Earthquake    yes     no
+-           0.002  0.998
+
+Alarm | Burglary Earthquake    yes     no
+yes yes                       0.95   0.05
+yes no                        0.94   0.06
+no yes                        0.29   0.71
+no no                        0.001  0.999
+
+JohnCalls | Alarm   yes    no
+yes                 0.9   0.1
+no                 0.05  0.95
+
+MaryCalls | Alarm   yes    no
+yes                 0.7   0.3
+no                 0.01  0.99

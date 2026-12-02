@@ -1,0 +1,52 @@
+# Invented. Sir Pounce is the office cat of the works on Bayesian statistics of this repository.
+network cat
+about Sir Pounce, the office cat, the mug on the shelf, and the memo that says whose fault it was.
+
+variable Day: monday other
+variable Breakfast: late punctual
+variable Mood: regal hungry feral
+variable Mug: edge middle
+variable Walk: shelf floor
+variable Crash: yes no
+variable Rug: coffee clean
+variable Memo: cat wind intern
+
+table Day
+    0.2 0.8
+
+table Breakfast | Day
+    monday: 0.6 0.4
+    other: 0.1 0.9
+
+table Mood | Breakfast
+    late: 0.1 0.5 0.4
+    punctual: 0.7 0.2 0.1
+
+table Mug | Day
+    monday: 0.5 0.5
+    other: 0.2 0.8
+
+table Walk | Mood
+    regal: 0.2 0.8
+    hungry: 0.5 0.5
+    feral: 0.9 0.1
+
+# With the cat on the floor, only the wind is left.
+table Crash | Walk Mug
+    shelf edge: 0.95 0.05
+    shelf middle: 0.4 0.6
+    floor edge: 0.02 0.98
+    floor middle: 0.001 0.999
+
+table Rug | Crash
+    yes: 0.75 0.25
+    no: 0.05 0.95
+
+# Nobody blames a cat with that face.
+table Memo | Crash Mood
+    yes regal: 0.05 0.25 0.7
+    yes hungry: 0.2 0.3 0.5
+    yes feral: 0.6 0.1 0.3
+    no regal: 0.01 0.09 0.9
+    no hungry: 0.02 0.08 0.9
+    no feral: 0.1 0.1 0.8

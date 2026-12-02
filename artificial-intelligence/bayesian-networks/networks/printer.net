@@ -1,0 +1,98 @@
+# Invented, and everybody has met it.
+network printer
+about An office printer that smells deadlines. Many of its trails meet again, which makes the order of elimination matter.
+
+variable Deadline: today later
+variable Moon: full other
+variable Fear: smelt hidden
+variable Paper: plenty out
+variable Toner: full low claims_low
+variable Jam: yes no
+variable Light: green orange disco
+variable Noise: purr grind opera
+variable Queue: long empty
+variable Kick: yes no
+variable Page: perfect smudged nothing
+variable Technician: called hiding
+variable Cake: yes no
+
+table Deadline
+    0.25 0.75
+
+table Moon
+    1/30 29/30
+
+table Fear | Deadline
+    today: 0.9 0.1
+    later: 0.05 0.95
+
+table Paper | Deadline
+    today: 0.6 0.4
+    later: 0.9 0.1
+
+table Toner
+    0.5 0.2 0.3
+
+table Jam | Fear Paper
+    smelt plenty: 0.7 0.3
+    smelt out: 0.2 0.8
+    hidden plenty: 0.1 0.9
+    hidden out: 0.02 0.98
+
+table Light | Jam Toner
+    yes full: 0.1 0.7 0.2
+    yes low: 0.05 0.75 0.2
+    yes claims_low: 0.05 0.55 0.4
+    no full: 0.9 0.05 0.05
+    no low: 0.3 0.6 0.1
+    no claims_low: 0.2 0.7 0.1
+
+table Noise | Jam Moon
+    yes full: 0.05 0.25 0.7
+    yes other: 0.1 0.85 0.05
+    no full: 0.6 0.1 0.3
+    no other: 0.94 0.05 0.01
+
+table Queue | Deadline Jam
+    today yes: 0.95 0.05
+    today no: 0.6 0.4
+    later yes: 0.5 0.5
+    later no: 0.1 0.9
+
+table Kick | Noise Queue
+    purr long: 0.1 0.9
+    purr empty: 0.01 0.99
+    grind long: 0.6 0.4
+    grind empty: 0.2 0.8
+    opera long: 0.3 0.7
+    opera empty: 0.05 0.95
+
+table Page | Jam Toner Kick
+    yes full yes: 0.3 0.2 0.5
+    yes full no: 0.05 0.05 0.9
+    yes low yes: 0.1 0.4 0.5
+    yes low no: 0.01 0.09 0.9
+    yes claims_low yes: 0.3 0.2 0.5
+    yes claims_low no: 0.05 0.05 0.9
+    no full yes: 0.6 0.2 0.2
+    no full no: 0.95 0.04 0.01
+    no low yes: 0.1 0.7 0.2
+    no low no: 0.2 0.7 0.1
+    no claims_low yes: 0.6 0.2 0.2
+    no claims_low no: 0.9 0.05 0.05
+
+table Technician | Light Queue
+    green long: 0.1 0.9
+    green empty: 0.01 0.99
+    orange long: 0.7 0.3
+    orange empty: 0.3 0.7
+    disco long: 0.5 0.5
+    disco empty: 0.4 0.6
+
+table Cake | Page Technician
+    perfect called: 0.9 0.1
+    perfect hiding: 0.3 0.7
+    smudged called: 0.6 0.4
+    smudged hiding: 0.1 0.9
+    nothing called: 0.2 0.8
+    nothing hiding: 0.01 0.99

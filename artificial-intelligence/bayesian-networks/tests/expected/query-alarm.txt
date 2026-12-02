@@ -1,0 +1,14 @@
+P(Burglary | JohnCalls=yes, MaryCalls=yes)
+P(evidence) = 0.0020841; 5 of the 5 variables matter
+enumeration takes 30 multiplications and elimination 18; they agree within 1e-15
+
+state    exact  rejection  weighting    gibbs
+yes    0.28417    0.35897    0.35296  0.27765
+no     0.71583    0.64103    0.64704  0.72235
+
+method      drawn    used  effective  std. error  apart   R-hat
+rejection  20,000      39         39    0.069859   1.07       -
+weighting  20,000  20,000         91     0.05275   1.30       -
+gibbs      20,000  20,000     12,210   0.0041155   1.58  1.0001
+rejection: it has only 39 effective draws.
+weighting: it has only 91 effective draws.

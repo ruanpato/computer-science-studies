@@ -1,0 +1,24 @@
+# Invented. The lamp table has only zeros and ones, which is where Gibbs sampling gets stuck.
+network lamp
+about A corridor lamp with a switch at each end, on when the switches disagree, and a moth that likes it.
+
+variable Upstairs: up down
+variable Downstairs: up down
+variable Lamp: on off
+variable Moth: dancing asleep
+
+table Upstairs
+    0.7 0.3
+
+table Downstairs
+    0.4 0.6
+
+table Lamp | Upstairs Downstairs
+    up up: 0 1
+    up down: 1 0
+    down up: 1 0
+    down down: 0 1
+
+table Moth | Lamp
+    on: 0.9 0.1
+    off: 0.05 0.95

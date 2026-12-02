@@ -9,7 +9,7 @@ pasta abaixo é um trabalho, com o seu README e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
-| [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, e uma lista que refaz alguns deles com funções e tabelas formatadas | `c-cpp` |
+| [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, duas listas sobre funções e structs, uma lista que refaz alguns deles com tabelas formatadas, e um inventário com menu | `c-cpp` |
 | [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, listas encadeadas, ordenação, busca, hashing e árvores, a maior parte com um menu no terminal | `c-cpp` |
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
@@ -30,6 +30,7 @@ nativos.
 
 | Texto | O que explica |
 |---|---|
+| [Funções e registros](notes/functions-and-records.pt-BR.md) | dividir um programa em funções, parâmetros por valor e por ponteiro, recursão, e structs em vetores e umas dentro das outras |
 | [Estruturas lineares](notes/linear-structures.pt-BR.md) | vetores, pilhas e listas encadeadas: como cada uma guarda os seus elementos na memória, e quais operações isso deixa baratas |
 | [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | duas ordenações simples, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |
 | [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |

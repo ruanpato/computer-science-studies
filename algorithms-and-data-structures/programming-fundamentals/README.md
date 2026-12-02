@@ -2,8 +2,9 @@
 
 # Programming fundamentals
 
-First programs in C: sequential code, conditionals, loops and arrays, in five exercise lists, and a later
-list (`list-00`) that redoes some of them with functions and formatted tables.
+First programs in C: sequential code, conditionals, loops, arrays, functions and structs, in seven exercise
+lists, a list (`list-00`) that redoes some of them with formatted tables, and an inventory with a menu that puts
+functions and structs together.
 
 | | |
 |---|---|
@@ -23,7 +24,12 @@ its programs do not handle.
 | [c-exercises/repetition](c-exercises/repetition/) | counted and conditional loops | 5 |
 | [c-exercises/repetition-while](c-exercises/repetition-while/) | `while` loops and text patterns | 8 |
 | [c-exercises/arrays](c-exercises/arrays/) | arrays | 4 |
+| [c-exercises/functions](c-exercises/functions/) | functions, parameters by value and by pointer, recursion | 8 |
+| [c-exercises/structs](c-exercises/structs/) | records, arrays of records and nested records | 6 |
 | [list-00](list-00/) | functions, structs and formatted tables | 5 in C, 1 in Python |
+| [inventory](inventory/) | a program with a menu, in several source files | 1 |
+
+The note on [functions and records](../notes/functions-and-records.md) explains the ideas of the last lists.
 
 ### intro-to-c
 
@@ -82,6 +88,30 @@ its programs do not handle.
 | `digit_by_digit_sum.c` | reads two numbers as arrays of digits and prints their sum digit by digit |
 | `maximum_segment_sum.cpp` | reads a sequence and prints the largest sum of a contiguous segment |
 
+### functions
+
+| File | What it does |
+|---|---|
+| `number_classification.c` | reads numbers until 0 and says whether each is perfect, deficient or abundant |
+| `split_the_bill.c` | splits a bill and its tip among pirates, in whole coins |
+| `swap_two_values.c` | swaps two numbers by value and by pointer, and shows what each call changed |
+| `seconds_to_clock.c` | turns seconds into hours, minutes and seconds, and back |
+| `order_three_values.c` | prints three heights in ascending order and counts the swaps |
+| `array_statistics.c` | prints the smallest, the largest and the mean of an array |
+| `reduce_fraction.c` | reduces a fraction with a recursive greatest common divisor, showing each call |
+| `pancake_tower.c` | moves a pile of pancakes from plate to plate, as in the tower of Hanoi |
+
+### structs
+
+| File | What it does |
+|---|---|
+| `segment_midpoint.c` | prints the distance between two points and the point halfway |
+| `recipe_scaling.c` | changes a recipe to another number of servings, in a copy and in the recipe itself |
+| `days_later.c` | prints the date some days after another one |
+| `favourite_bands.c` | keeps five bands in an array and finds them by position, genre and name |
+| `rectangle_overlap.c` | prints the part that two rectangles share |
+| `library_fines.c` | prints the days late and the fine of each loan of a library |
+
 ### list-00
 
 | File | What it does |
@@ -93,18 +123,30 @@ its programs do not handle.
 | `empty_program.c` | an empty program |
 | `mean_until_negative.c` | reads numbers until a negative one and prints their mean |
 
+### inventory
+
+| File | What it does |
+|---|---|
+| `main.c` | the menu, the questions and the tables |
+| `inventory.c` | the records of the items and the operations on them |
+| `storage.c` | turns items into lines of text and keeps them in a file |
+
 ## How to run
 
 The folder is one work. `make` builds every C and C++ program into `build/` with `-Wall -Wextra -Wpedantic`
 and stops on any warning. `make test` then runs each program on its input in `tests/` and compares what it
 prints with the recorded output next to it (`tests/<file>.in` and `tests/<file>.expected`), and runs each
 C and C++ program under Valgrind, failing on any memory error. The Python script runs when `python3` is
-installed.
+installed. Then come the unit tests of the functions and structs lists (`tests/unit/`) and of the inventory, the
+wrong inputs that the two lists have to refuse (`tests/wrong-inputs.sh`), and the recorded sessions of the
+inventory (`inventory/tests/sessions.sh`).
 
 In a container, from the root of the repository:
 
 ```sh
-./run algorithms-and-data-structures/programming-fundamentals test
+./run algorithms-and-data-structures/programming-fundamentals test                       # build and test everything
+./run algorithms-and-data-structures/programming-fundamentals run inventory/lair.txt     # the menu of the inventory
+./run algorithms-and-data-structures/programming-fundamentals demo                       # the inventory, played by itself
 ```
 
 One program by hand, in this folder: `make build/c-exercises/arrays/reverse_array && build/c-exercises/arrays/reverse_array`.
@@ -125,8 +167,13 @@ warnings or to fail under Valgrind; both are empty.
 ## Limitations
 
 - `digit_by_digit_sum.c` carries only into the next digit: 099 + 001 prints `0 0 10 0` instead of `1 0 0`.
-- The programs read with `scanf` and do not check what it returns, so an input that is not a number gives
+- Except for the functions and structs lists and the inventory, the programs read with `scanf` and do not check
+  what it returns, so an input that is not a number gives
   results that make no sense, and a menu or loop waits for input that never comes.
 - The README of each list names the inputs its programs do not handle.
-- `make test` compares the output for one input per program; it does not check each program's arithmetic on
-  other inputs.
+- `make test` compares the output for one input per program. Only the functions and structs lists and the
+  inventory have unit tests that check other inputs.
+
+## References
+
+The books are in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

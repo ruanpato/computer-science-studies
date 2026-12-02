@@ -1,0 +1,7 @@
+# How a rumour grows in the coffee queue: it starts in a whisper, and each teller adds something. A
+# rumour begins with a tale and a tale with a rumour, so the left recursion takes two rules to show.
+rumour -> tale "allegedly"
+        | "psst"
+tale   -> rumour "says" "who"
+        | tale "and"
+        | "apparently"

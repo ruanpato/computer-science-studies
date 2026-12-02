@@ -1,0 +1,12 @@
+# An order at Café Quântico: a drink, with a size or not, and any number of extras. It has everything that
+# Chomsky normal form does not allow: ε, a unit production, long right sides, and terminals inside them.
+order  -> size drink extras
+size   -> "big"
+        | ε
+drink  -> "espresso"
+        | tea
+tea    -> "mate"
+extras -> extras "and" extra
+        | ε
+extra  -> "foam"
+        | "doubt"

@@ -1,0 +1,8 @@
+# Sums and products of x with parentheses. * binds tighter than +, and both group to the left, which takes
+# two left-recursive rules. The compiler's front end reads this same format.
+E -> E "+" T
+   | T
+T -> T "*" F
+   | F
+F -> "(" E ")"
+   | x

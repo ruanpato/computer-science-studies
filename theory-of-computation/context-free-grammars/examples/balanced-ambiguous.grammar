@@ -1,0 +1,5 @@
+# The same tunnels, as the armadillo's cousin describes them. S → S S with S → ε lets a tree grow for
+# ever without adding a tunnel, so every word has infinitely many trees.
+S -> S S
+   | "(" S ")"
+   | ε

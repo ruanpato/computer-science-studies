@@ -1,0 +1,30 @@
+# The macaw remembers the first half of a word and checks the second half against it. It cannot see the
+# middle coming, so at each letter it guesses: not yet, this letter is the middle, or the middle was just now.
+states  first second done
+start   first
+bottom  Z
+accept  done
+
+# The first half goes on the stack.
+first a Z -> first A Z
+first a A -> first A A
+first a R -> first A R
+first r Z -> first R Z
+first r A -> first R A
+first r R -> first R R
+
+# The middle: between two letters, or on a letter that nothing has to match.
+first ε Z -> second Z
+first ε A -> second A
+first ε R -> second R
+first a Z -> second Z
+first a A -> second A
+first a R -> second R
+first r Z -> second Z
+first r A -> second A
+first r R -> second R
+
+# The second half comes off it.
+second a A -> second ε
+second r R -> second ε
+second ε Z -> done Z

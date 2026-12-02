@@ -1,0 +1,5 @@
+# The same words with one rule. It does not say which operator goes first, so x+x*x has two parse trees.
+E -> E "+" E
+   | E "*" E
+   | "(" E ")"
+   | x

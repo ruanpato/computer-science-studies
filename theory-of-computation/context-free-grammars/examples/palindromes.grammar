@@ -1,0 +1,6 @@
+# The macaws of Parque das Capivaras only say words that read the same both ways, such as arara.
+P -> "a" P "a"
+   | "r" P "r"
+   | "a"
+   | "r"
+   | ε

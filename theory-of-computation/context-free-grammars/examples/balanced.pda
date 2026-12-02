@@ -1,0 +1,10 @@
+# The armadillo counts open tunnels on the stack: one O each. The bottom symbol Z can go at any time, so the
+# stack empties only when no tunnel is open.
+mode    empty-stack
+states  dig
+start   dig
+bottom  Z
+dig ( Z -> dig O Z
+dig ( O -> dig O O
+dig ) O -> dig ε
+dig ε Z -> dig ε

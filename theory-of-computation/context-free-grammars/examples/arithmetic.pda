@@ -1,0 +1,23 @@
+# Sums and products of x with parentheses, without a guess. The states say whether an operand must come next
+# or has just come, outside every parenthesis or inside one. The stack keeps the open parentheses: B for the
+# outermost, which leads back outside when it closes, and P for the others.
+states  want have want-in have-in
+start   want
+bottom  Z
+accept  have
+
+want    x Z -> have    Z
+want    ( Z -> want-in B Z
+have    + Z -> want    Z
+have    * Z -> want    Z
+
+want-in x B -> have-in B
+want-in x P -> have-in P
+want-in ( B -> want-in P B
+want-in ( P -> want-in P P
+have-in + B -> want-in B
+have-in + P -> want-in P
+have-in * B -> want-in B
+have-in * P -> want-in P
+have-in ) P -> have-in ε
+have-in ) B -> have    ε

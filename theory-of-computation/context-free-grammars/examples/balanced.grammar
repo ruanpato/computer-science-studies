@@ -1,0 +1,3 @@
+# The tunnels of the armadillo: ( digs one, ) fills it in, and none stays open. Each word has one tree.
+S -> "(" S ")" S
+   | ε

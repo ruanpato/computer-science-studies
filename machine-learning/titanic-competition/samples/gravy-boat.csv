@@ -1,0 +1,17 @@
+PassengerId,Survived,Pclass,Name,Sex,Age,SibSp,Parch,Ticket,Fare,Cabin,Embarked
+1,0,3,"Wobblebottom, Mr. Alphonse Crumb",male,30,0,0,GRAVY 101,7.25,,S
+2,1,1,"Pennyfeather, Mrs. Ottoline (Ottoline Marmalade)",female,41,1,0,GB-PF 7,82.5,C23 C25,C
+3,1,2,"Fizzwick, Miss. Tansy",female,,0,0,GRAVY 233,13,,Q
+4,0,3,"Puddleford, Master. Bartholomew",male,4,3,2,GB 5512,31.275,,S
+5,1,3,"Puddleford, Mrs. Hortense",female,38,1,4,GB 5512,31.275,,S
+6,1,1,"Crumpet, the Grand Duchess. Marmalade (Tiddlywink)",female,52,0,0,PC 1,227.5,B5,C
+7,0,1,"Snoot, Sir. Reginald",male,61,0,0,PC 2,35,A6,S
+8,1,2,"Quibble, Mlle. Fleurette",female,24,0,0,GRAVY 400,15.5,,
+9,0,2,"Bramblesnatch, Rev. Ambrose",male,,0,0,GRAVY 401,13,,S
+10,1,2,"Bramblesnatch, Mme. Delphine",female,33,0,1,GRAVY 402,26,F2,S
+11,0,3,"Gubbins, Capt. Horatio Pickle",male,58,0,0,GRAVY 999,,,Q
+12,1,3,"Tumbleweed, Ms. Juniper",female,19,1,0,GB 77,9.5,,S
+13,0,3,"Tumbleweed, Mr. Ignatius",male,22,1,0,GB 77,9.5,,S
+14,1,1,"Pennyfeather, Lady. Augustina",female,47,0,1,GB-PF 7,82.5,C23 C25,C
+15,0,3,"Noodle, Master. Kipper",male,0.83,0,2,GB 3,15.24,,C
+16,1,2,"Puddingham, Master. Wilfred",male,8,1,1,GRAVY 88,26.25,E101,S

@@ -1,0 +1,9 @@
+# Survival on the Titanic competition of Kaggle in Python with scikit-learn: exploratory analysis, feature
+# engineering in pipelines, stratified cross-validation, the submission file and the notebook for Kaggle;
+# tests/run-tests.sh runs ruff and the tests of tests/. The competition files come from Kaggle into
+# data/titanic/ (fetch.py, run on the host); the tests and the demo do not need them.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m titanic"
+demo = "python -m titanic demo"
+clean = "rm -rf build"

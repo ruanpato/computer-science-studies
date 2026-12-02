@@ -1,0 +1,6 @@
+# Root finding, Gauss-Seidel, interpolation, quadrature and initial value problems from scratch, each with its
+# measured order of convergence; the direct systems and the matrix files are those of
+# mathematics-for-computing/linear-algebra, put on the path here. tests/run-tests.sh runs ruff and the tests.
+toolchain = "python"
+test = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra sh tests/run-tests.sh"
+clean = "rm -rf build"

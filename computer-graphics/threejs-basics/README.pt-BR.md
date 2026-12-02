@@ -117,8 +117,8 @@ Uma falha imprime a diferença com o arquivo esperado. Os
 ## Limitações
 
 - As duas páginas carregam o three.js de `http://threejs.org/build/three.min.js`, que responde 404, então
-  num navegador não desenham nada. A [#93](https://github.com/ruanpato/computer-science-studies/issues/93)
-  traz uma cena que roda.
+  num navegador não desenham nada. A [cena](../threejs-scene/README.pt-BR.md) tem uma versão do three.js que
+  carrega.
 - `learning-1.js` usa `scene`, `mesh1` e `mesh2` sem declarar; é um trecho sobre grupos, não um programa,
   e para na segunda linha.
 - Em `learning-0.js`, `mesh1` tem o tamanho e o lugar do cubo, então os dois se sobrepõem.

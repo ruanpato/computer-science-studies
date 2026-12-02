@@ -2,19 +2,17 @@
 
 # Computer graphics
 
-Real-time 3D in the browser with three.js, from 2019: a scene with five glTF models, lights, a GUI and keys
-that move the camera, and two study pages, a spinning cube and a group of meshes. Each folder below is a
+Real-time 3D in the browser with three.js: a bus stop in the desert made of simple shapes, with lights, a panel and keys that
+move the camera, and two study pages from 2019, a spinning cube and a group of meshes. Each folder below is a
 work of its own, with its README, its tests and a command that serves it.
 
 | Work | What it shows | Runs in |
 |---|---|---|
-| [threejs-scene](threejs-scene/README.md) | a sky, a ground and five models (a scenery, SpongeBob, Pickle Rick, Fat Psyduck and Mew), with a GUI that plays Mew's animations and rolls Pickle Rick, and keys that move the point the camera orbits | `node`, with the `web` service |
+| [threejs-scene](threejs-scene/README.md) | a scene of spheres, cylinders and boxes, with a computed texture, shadows, a panel that plays the moves of a cactus and rolls a barrel, and keys that walk; tests that look at what a browser draws | `node`, with the `web` service |
 | [threejs-basics](threejs-basics/README.md) | a cube that turns a little every frame, and a group that gets two meshes, hides one and removes it | `node`, with the `web` service |
 
-The scene needs a texture and five models that are not in the repository, so in a browser it shows only
-the sky and a black ground; [#93](https://github.com/ruanpato/computer-science-studies/issues/93) brings a
-scene that runs with models that can be published. The study pages load three.js from an address that no
-longer answers, so they draw nothing. The tests check both works without a browser.
+The scene uses a fixed version of three.js, which the build copies from the image, so it opens without internet access. The study pages
+load three.js from an address that no longer answers, so they draw nothing, and their tests run them without a browser.
 
 From the root of the repository:
 
@@ -29,7 +27,7 @@ whole repository read-only, and only on this machine. On Windows PowerShell, use
 arguments.
 
 The full explanation is in [Scenes in three.js](notes/three-js-scenes.md): the scene graph and its
-matrices, the perspective camera, Lambert shading with the two lights of the scene, the render loop,
+matrices, shapes and textures, the perspective camera, Lambert shading with the two lights of the scene, the render loop,
 animations and orbit controls. The books and the documentation it cites are in the
 [computer graphics references](../docs/references/computer-graphics.md).
 
@@ -40,9 +38,9 @@ The works share the scripts in [tests](tests/); the `work.toml` of each work cal
 
 | Script | What it does |
 |---|---|
-| [tests/run-tests.sh](tests/run-tests.sh) | runs every check of one work and compares what each prints with `tests/expected/<work>/`; `--record` writes those files |
-| [tests/trace.mjs](tests/trace.mjs) | runs a script under Node.js with three.js, dat.gui and the page replaced by recorders, and prints every object it creates, property it sets and method it calls |
-| [tests/served.mjs](tests/served.mjs) | loads each page of a work from the web service, with the local files it references and the files its script asks three.js to load; files on other sites are listed and not requested |
+| [tests/run-tests.sh](tests/run-tests.sh) | runs every check of one work; most compare what they print with `tests/expected/<work>/`, and `--record` writes those files. For the scene it also runs the tests of the [work itself](threejs-scene/README.md#tests), in a browser |
+| [tests/trace.mjs](tests/trace.mjs) | runs a study script under Node.js with three.js and the page replaced by recorders, and prints every object it creates, property it sets and method it calls |
+| [tests/served.mjs](tests/served.mjs) | loads each page of a work from the web service, with the local files it references; files on other sites are listed and not requested |
 | [tests/open.sh](tests/open.sh) | checks that the pages of one work load and prints their addresses |
 
 `run-tests.sh` also checks the format with prettier, the scripts with the rules of
@@ -52,7 +50,7 @@ draws, and its stand-ins answer every question, so a trace says nothing about th
 
 ### Natively
 
-The scene is an ES module, which browsers do not load from a file: serve the repository over HTTP. From
+The scene is made of ES modules, which browsers do not load from a file: serve the repository over HTTP. From
 its root:
 
 | System | Requirements | Serve the pages |
@@ -61,10 +59,10 @@ its root:
 | macOS | Python 3 (`brew install python`) | `python3 -m http.server 8000` |
 | Windows | Python 3 from [python.org](https://www.python.org/downloads/), with the `py` launcher | `py -m http.server 8000` |
 
-Then open <http://127.0.0.1:8000/computer-graphics/threejs-scene/index.html>; the browser needs internet
-access to load three.js. With Node.js installed, in this folder, `node tests/served.mjs threejs-scene
+Then open <http://127.0.0.1:8000/computer-graphics/threejs-scene/index.html>, after the two commands that the
+[README of the scene](threejs-scene/README.md#natively) gives for three.js. With Node.js installed, in this folder, `node tests/served.mjs threejs-scene
 http://127.0.0.1:8000` checks the pages against that server, and
-`node tests/trace.mjs scene threejs-scene/script.js` prints the trace of the scene. The format and lint
+`node tests/trace.mjs script threejs-basics/learning-0.js` prints the trace of a study page. The format and lint
 checks need the tools of the [node image](../containers/node/web-tools/package.json): in this folder,
 `npm ci --prefix ../containers/node/web-tools`, then, with `../containers/node/web-tools/node_modules/.bin`
 on the `PATH`, `prettier --check threejs-scene` and `eslint threejs-scene/script.js`. These commands were

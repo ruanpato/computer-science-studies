@@ -2,8 +2,8 @@
 
 The books come from the bibliography of the course on computer graphics. Each ISBN-13 was found in the
 records named under "Checked", for the edition given, and its check digit was computed again. Where a
-record gives another year or publisher than the bibliography, the table says so. The works of the area use
-three.js release r110, so the documentation is cited at that release.
+record gives another year or publisher than the bibliography, the table says so. The scene uses
+three.js release r187, and the study pages are read with the documentation of r110.
 
 ## Books
 
@@ -24,6 +24,8 @@ None yet.
 | Key | Reference | URL and version | Checked | Used for |
 |---|---|---|---|---|
 | `threejs-docs` | THREE.JS AUTHORS. three.js documentation. | <https://github.com/mrdoob/three.js/tree/r110/docs>, release r110: the pages of `Object3D`, `Group`, `PerspectiveCamera`, `HemisphereLight`, `DirectionalLight`, `MeshLambertMaterial`, `Clock`, `AnimationMixer`, `AnimationAction` and `OrbitControls` | 2026-11-30 | what each call of the scene does: [scenes in three.js](../../computer-graphics/notes/three-js-scenes.md) and the works of [computer graphics](../../computer-graphics/README.md) |
+| `threejs-r187` | THREE.JS AUTHORS. three.js documentation. | <https://threejs.org/docs/>, read for release r187, whose source, with the same comments, is <https://github.com/mrdoob/three.js/tree/r187/src>: the pages of `Object3D`, `BoxGeometry`, `CylinderGeometry`, `SphereGeometry`, `DataTexture`, `MeshLambertMaterial`, `DirectionalLight`, `HemisphereLight`, `Timer`, `AnimationMixer`, `QuaternionKeyframeTrack` and `OrbitControls` | 2026-12-02 | what each call of [threejs-scene](../../computer-graphics/threejs-scene/README.md) does: [scenes in three.js](../../computer-graphics/notes/three-js-scenes.md) |
+| `chrome-devtools` | CHROME DEVTOOLS TEAM. Chrome DevTools Protocol. | <https://chromedevtools.github.io/devtools-protocol/>, which shows no version; the `node` image runs Chromium 156 | 2026-12-02 | the browser tests of [threejs-scene](../../computer-graphics/threejs-scene/README.md) |
 | `threejs-examples` | THREE.JS AUTHORS. three.js examples: `webgl_animation_skinning_morph` and `webgl_animation_cloth`. MIT License. | <https://github.com/mrdoob/three.js/tree/r110/examples>, release r110, with the [licence](https://github.com/mrdoob/three.js/blob/r110/LICENSE) | 2026-11-30 | the examples the GUI and the ground of [threejs-scene](../../computer-graphics/threejs-scene/README.md) adapt |
 | `mdn-raf` | MOZILLA. MDN Web Docs: Window: requestAnimationFrame() method. | <https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame>, which shows no version | 2026-11-30 | the render loop: [scenes in three.js](../../computer-graphics/notes/three-js-scenes.md) |
 

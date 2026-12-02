@@ -2,20 +2,17 @@
 
 # Computação gráfica
 
-3D em tempo real no navegador com three.js, de 2019: uma cena com cinco modelos glTF, luzes, uma GUI e
-teclas que movem a câmera, e duas páginas de estudo, um cubo girando e um grupo de malhas. Cada pasta
-abaixo é um trabalho próprio, com o seu README, os seus testes e um comando que o serve.
+3D em tempo real no navegador com three.js: uma parada de ônibus no deserto feita de formas simples, com luzes, um painel e teclas que
+movem a câmera, e duas páginas de estudo de 2019, um cubo girando e um grupo de malhas. Cada pasta abaixo é um trabalho próprio, com o seu
+README, os seus testes e um comando que o serve.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
-| [threejs-scene](threejs-scene/README.pt-BR.md) | um céu, um chão e cinco modelos (um cenário, SpongeBob, Pickle Rick, Fat Psyduck e Mew), com uma GUI que toca as animações do Mew e gira o Pickle Rick, e teclas que movem o ponto em volta do qual a câmera orbita | `node`, com o serviço `web` |
+| [threejs-scene](threejs-scene/README.pt-BR.md) | uma cena de esferas, cilindros e caixas, com uma textura calculada, sombras, um painel que toca os movimentos de um cacto e rola um barril, e teclas que andam; testes que olham o que um navegador desenha | `node`, com o serviço `web` |
 | [threejs-basics](threejs-basics/README.pt-BR.md) | um cubo que gira um pouco a cada quadro, e um grupo que recebe duas malhas, esconde uma e a remove | `node`, com o serviço `web` |
 
-A cena precisa de uma textura e de cinco modelos que não estão no repositório, então num navegador ela
-mostra só o céu e um chão preto; a [#93](https://github.com/ruanpato/computer-science-studies/issues/93)
-traz uma cena que roda com modelos que podem ser publicados. As páginas de estudo carregam o three.js de um
-endereço que não responde mais, então não desenham nada. Os testes conferem os dois trabalhos sem
-navegador.
+A cena usa uma versão fixa do three.js, que a construção copia da imagem, então ela abre sem internet. As páginas de estudo carregam o
+three.js de um endereço que não responde mais, então não desenham nada, e os seus testes as rodam sem navegador.
 
 Da raiz do repositório:
 
@@ -30,7 +27,7 @@ repositório inteiro, só para leitura e só nesta máquina. No Windows PowerShe
 mesmos argumentos.
 
 A explicação completa está em [Cenas em three.js](notes/three-js-scenes.pt-BR.md): o grafo de cena e as
-suas matrizes, a câmera perspectiva, o sombreamento de Lambert com as duas luzes da cena, o laço de
+suas matrizes, as formas e as texturas, a câmera perspectiva, o sombreamento de Lambert com as duas luzes da cena, o laço de
 desenho, as animações e os controles de órbita. Os livros e a documentação que ela cita estão nas
 [referências de computação gráfica](../docs/references/computer-graphics.md).
 
@@ -41,9 +38,9 @@ Os trabalhos usam os scripts de [tests](tests/); o `work.toml` de cada trabalho 
 
 | Script | O que faz |
 |---|---|
-| [tests/run-tests.sh](tests/run-tests.sh) | roda todas as conferências de um trabalho e compara o que cada uma imprime com `tests/expected/<trabalho>/`; `--record` grava esses arquivos |
-| [tests/trace.mjs](tests/trace.mjs) | roda um script no Node.js com o three.js, o dat.gui e a página trocados por gravadores, e imprime cada objeto que ele cria, propriedade que define e método que chama |
-| [tests/served.mjs](tests/served.mjs) | carrega cada página de um trabalho do serviço web, com os arquivos locais que ela cita e os arquivos que o seu script pede ao three.js; arquivos de outros sites são listados e não pedidos |
+| [tests/run-tests.sh](tests/run-tests.sh) | roda todas as conferências de um trabalho; a maioria compara o que imprime com `tests/expected/<trabalho>/`, e `--record` grava esses arquivos. Para a cena, roda também os testes do [próprio trabalho](threejs-scene/README.pt-BR.md#testes), num navegador |
+| [tests/trace.mjs](tests/trace.mjs) | roda um script de estudo no Node.js com o three.js e a página trocados por gravadores, e imprime cada objeto que ele cria, propriedade que define e método que chama |
+| [tests/served.mjs](tests/served.mjs) | carrega cada página de um trabalho do serviço web, com os arquivos locais que ela cita; arquivos de outros sites são listados e não pedidos |
 | [tests/open.sh](tests/open.sh) | confere que as páginas de um trabalho carregam e imprime os endereços |
 
 `run-tests.sh` também confere o formato com o prettier, os scripts com as regras de
@@ -54,7 +51,7 @@ versão do three.js.
 
 ### Nativo
 
-A cena é um módulo ES, que os navegadores não carregam de um arquivo: sirva o repositório por HTTP. Da
+A cena é feita de módulos ES, que os navegadores não carregam de um arquivo: sirva o repositório por HTTP. Da
 raiz dele:
 
 | Sistema | Requisitos | Servir as páginas |
@@ -63,10 +60,10 @@ raiz dele:
 | macOS | Python 3 (`brew install python`) | `python3 -m http.server 8000` |
 | Windows | Python 3 de [python.org](https://www.python.org/downloads/), com o lançador `py` | `py -m http.server 8000` |
 
-Depois abra <http://127.0.0.1:8000/computer-graphics/threejs-scene/index.html>; o navegador precisa de
-internet para carregar o three.js. Com o Node.js instalado, nesta pasta,
+Depois abra <http://127.0.0.1:8000/computer-graphics/threejs-scene/index.html>, com os dois comandos que o
+[README da cena](threejs-scene/README.pt-BR.md#nativo) dá para o three.js já rodados. Com o Node.js instalado, nesta pasta,
 `node tests/served.mjs threejs-scene http://127.0.0.1:8000` confere as páginas contra esse servidor, e
-`node tests/trace.mjs scene threejs-scene/script.js` imprime o trace da cena. As conferências de formato e
+`node tests/trace.mjs script threejs-basics/learning-0.js` imprime o trace de uma página de estudo. As conferências de formato e
 de lint precisam das ferramentas da [imagem node](../containers/node/web-tools/package.json): nesta pasta,
 `npm ci --prefix ../containers/node/web-tools` e depois, com `../containers/node/web-tools/node_modules/.bin`
 no `PATH`, `prettier --check threejs-scene` e `eslint threejs-scene/script.js`. Esses comandos foram

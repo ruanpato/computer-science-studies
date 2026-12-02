@@ -117,8 +117,7 @@ explain each script.
 ## Limitations
 
 - Both pages load three.js from `http://threejs.org/build/three.min.js`, which answers 404, so in a browser
-  they draw nothing. [#93](https://github.com/ruanpato/computer-science-studies/issues/93) brings a scene
-  that runs.
+  they draw nothing. The [scene](../threejs-scene/README.md) has a version of three.js that loads.
 - `learning-1.js` uses `scene`, `mesh1` and `mesh2` without declaring them; it is a passage on groups, not a
   program, and stops at its second line.
 - In `learning-0.js`, `mesh1` has the size and place of the cube, so the two overlap.

@@ -9,8 +9,8 @@ colour, and a loop that draws a new frame many times a second. three.js names th
 the area.
 
 **Before reading:** vectors, the dot product and matrix multiplication; angles in radians.
-**In this repository:** [threejs-scene](../threejs-scene/README.md), a scene with five models, a GUI and
-keys that move the camera, and [threejs-basics](../threejs-basics/README.md), a spinning cube and a group of
+**In this repository:** [threejs-scene](../threejs-scene/README.md), a bus stop in the desert made of spheres,
+cylinders and boxes, with a panel and keys that move the camera, and [threejs-basics](../threejs-basics/README.md), a spinning cube and a group of
 meshes.
 
 ## The scene graph
@@ -42,8 +42,8 @@ rotation on the right, so successive calls add up.
 
 ### Worked example
 
-The ground of the scene is a `PlaneBufferGeometry`, which lies in the xy plane with its normal along $+z$.
-The scene sets `mesh.rotation.x = -Math.PI / 2`. A rotation of $\theta$ about x is
+The ground of the scene is a `PlaneGeometry`, which lies in the xy plane with its normal along $+z$.
+The scene sets `ground.rotation.x = -Math.PI / 2`. A rotation of $\theta$ about x is
 
 $$
 R_x(\theta) =
@@ -60,19 +60,31 @@ The first study page builds a small graph of its own: a group added to the scene
 the group, then the second mesh hidden and removed. After those lines `group.children` holds only `mesh1`
 and `group.parent` is the scene, as the comments at the end of `learning-0.js` say.
 
-The scene of [threejs-scene](../threejs-scene/README.md) is a flat tree:
+The scene of [threejs-scene](../threejs-scene/README.md) is a deeper tree. A part of it:
 
 ```mermaid
 flowchart TD
-    S[Scene: sky colour 0x87ceeb] --> H[HemisphereLight]
+    S[Scene] --> H[HemisphereLight]
     S --> D[DirectionalLight]
-    S --> G[ground: Mesh, 20000 x 20000, rotated -pi/2 about x]
-    S --> B[bikini: the scenery, scale 60]
-    S --> SB[SpongeBob, scale 80]
-    S --> P[Pickle Rick, scale 10]
-    S --> F[Fat Psyduck, scale 90]
-    S --> M[Mew, scale 0.4]
+    S --> G["ground: Mesh, turned -pi/2 about x"]
+    S --> B[barrel]
+    S --> C["cactus: at (-1.7, 0, 1.1), turned 18 degrees about y"]
+    C --> K[cactus body]
+    K --> T[trunk, eyes, mouth, flower]
+    K --> L[left arm]
+    K --> R["right arm: at (0.3, 1.2, 0)"]
+    R --> F[four meshes]
 ```
+
+The arm waves when its group turns, and its four meshes go with it. The cactus hops when its body moves, and the arms go
+too. Where is the shoulder of the right arm in the world? Its position, $(0.3,\ 1.2,\ 0)$, is turned by the $18^\circ$ of
+the cactus and then moved to where the cactus is:
+
+$$
+\begin{pmatrix} -1.7 \\ 0 \\ 1.1 \end{pmatrix} +
+\begin{pmatrix} 0.3\cos 18^\circ \\ 1.2 \\ -0.3\sin 18^\circ \end{pmatrix}
+= \begin{pmatrix} -1.415 \\ 1.2 \\ 1.007 \end{pmatrix}
+$$
 
 ### Cost
 
@@ -81,10 +93,42 @@ product of two $4 \times 4$ matrices, a constant amount of work.
 
 ### In the code
 
-`init()` in [threejs-scene/script.js](../threejs-scene/script.js) adds the lights and the ground to the
-scene, and each `loader.load(...)` callback places a model with `position.set`, `scale.set` and
-`rotateY(Math.PI / 2)` before `scene.add(model.scene)`. The group is at the end of
+The objects are data, in [threejs-scene/objects.js](../threejs-scene/objects.js): a part has a shape or parts of its own,
+and `createObject` in [build-objects.js](../threejs-scene/build-objects.js) makes a `Mesh` or a `Group` of each one.
+`init()` in [script.js](../threejs-scene/script.js) adds them to the scene, with the lights and the ground. A smaller
+group is at the end of
 [threejs-basics/learning-0.js](../threejs-basics/learning-0.js).
+
+## Shapes and textures
+
+A graphics card draws triangles, so every shape is made of them. A `BoxGeometry` has 12. A `CylinderGeometry` with $n$
+faces around has $2n$ triangles on the side and $n$ on each end. More faces make a rounder shape and take longer to draw.
+The normals do part of the work: each vertex of a sphere has the normal of the sphere, and not the one of its triangle, so
+the light changes smoothly across the faces. `flatShading` uses the normal of the triangle, and the faces appear.
+
+A **texture** is a picture put on a surface. Each vertex has coordinates $(u, v)$ in it, from 0 to 1, and a pixel between
+the vertices gets the colour between them. With `RepeatWrapping` and `repeat.set(80, 80)`, the same 128 by 128 pixels cover
+the ground 80 times in each direction. The left edge has to continue the right one, or each copy shows a seam.
+
+### Worked example
+
+The sand is computed, in [sand.js](../threejs-scene/sand.js). With $x$ and $y$ in pixels and
+
+$$
+u = \frac{2\pi x}{128}, \qquad v = \frac{2\pi y}{128},
+$$
+
+the ripples are $\sin(6v + 0.9\sin u + 0.5\sin 2u)$. The term $6v$ makes six ripples from the bottom to the top, and the
+other two bend them. Every angle is a whole number of turns at the edge of the picture, so the value at $x = 128$ is the one at
+$x = 0$, and there is no seam.
+
+Far away, many pixels of the texture fall on one pixel of the screen. Reading only one of them makes the sand flicker as the
+camera moves. The card keeps smaller copies of the texture, each with half the width of the one before, and reads the copy of the
+right size. These are the **mipmaps**, and they take a third more memory:
+
+$$
+1 + \frac14 + \frac1{16} + \cdots = \frac43
+$$
 
 ## The camera and perspective projection
 
@@ -118,7 +162,7 @@ $$
 
 ### Worked example
 
-The scene uses `fov = 45`, near 1 and far 50000, and the test window is 1280 by 720 pixels:
+The scene uses `fov = 45`, near 0.1 and far 200. In a window of 1280 by 720 pixels:
 
 | Quantity | Value |
 |---|---|
@@ -127,19 +171,18 @@ The scene uses `fov = 45`, near 1 and far 50000, and the test window is 1280 by 
 | $f$ | 2.41421 |
 | $f/a$ | 1.35800 |
 
-The camera stands at $(500, 297, 10)$ and looks at $(440, 197, 10)$, a point 116.62 units away; the slice it
-shows there is $2 \times 116.62 \times 0.41421 = 96.61$ units high. It looks down at
-$\arctan(100/60) = 59.04^\circ$ below the horizon, and with half the angle of view, $22.5^\circ$, even the
-top edge of the picture points $36.54^\circ$ below the horizon. The first picture is all ground; the sky
-shows only after the camera is turned up.
+The camera stands at $(7.3, 4, 10.5)$ and looks at $(0.9, 1.1, 0)$, a point 12.63 metres away; the slice it shows there
+is $2 \times 12.63 \times 0.41421 = 10.47$ metres high. It looks down at
+$\arcsin(2.9/12.63) = 13.27^\circ$ below the horizon. Half the angle of view is $22.5^\circ$, so the top edge of the
+picture points $9.23^\circ$ above the horizon, and there is sky in the first view.
 
-When the window becomes 800 by 600, `onWindowResize` sets the aspect to $1.3333$ and rebuilds $P$; the
-trace of the scene test shows both steps.
+When the window becomes 800 by 600, `onWindowResize` sets the aspect to $1.3333$ and rebuilds $P$, and a ball stays
+round.
 
 ### In the code
 
-`init()` creates the camera and `camera.lookAt(new THREE.Vector3(440, 197, 10))`; `onWindowResize()`
-updates it.
+`init()` creates the camera, `resetView()` puts it in its first place, and `onWindowResize()` updates it. A test changes the
+size of the window and compares the aspect.
 
 ## Lights and Lambert shading
 
@@ -151,62 +194,88 @@ $$
 L_\text{diffuse} = k_d \, c_\text{light} \, \max(0,\ \mathbf{n} \cdot \mathbf{l})
 $$
 
-where $k_d$ is the colour of the surface (its texture, here) and $c_\text{light}$ the colour of the light.
-`MeshLambertMaterial` computes this at each vertex and interpolates it across each face.
+where $c_\text{light}$ is the colour of the light times its strength, and $k_d$ says how much of each colour the surface
+gives back: its colour $c$ divided by $\pi$, because the light that arrives leaves in every direction of a half sphere.
+`MeshLambertMaterial` computes this at each pixel, with the normal interpolated across the face.
 
 The scene has two lights:
 
-- a `DirectionalLight`, whose direction goes from its position to its target, the origin by default; all
-  its rays are parallel, as the sun's are;
+- a `DirectionalLight`, the sun, whose direction goes from its position to its target, the origin by default; all
+  its rays are parallel;
 - a `HemisphereLight`, which has a sky colour and a ground colour. three.js mixes them by how far the normal
   points towards the light's direction, up here: the weight is $w = \tfrac12(\mathbf{n} \cdot \mathbf{u}) +
   \tfrac12$, so a normal pointing up gets the sky colour, one pointing down the ground colour.
 
 ### Worked example
 
-The floor's normal is $\mathbf{n} = (0, 1, 0)$. The directional light is at $(0, 20, 10)$, so
+A grey plate, `0x808080`, lies on the ground, so its normal is $\mathbf{n} = (0, 1, 0)$. At 10 in the morning the sun of the
+scene is at $(10,\ 17.32,\ 9)$:
 
 $$
-\mathbf{l} = \frac{(0, 20, 10)}{\lVert (0, 20, 10) \rVert} = (0,\ 0.8944,\ 0.4472),
-\qquad \mathbf{n} \cdot \mathbf{l} = 0.8944
+\mathbf{l} = \frac{(10,\ 17.32,\ 9)}{\lVert (10,\ 17.32,\ 9) \rVert} = (0.456,\ 0.790,\ 0.410),
+\qquad \mathbf{n} \cdot \mathbf{l} = 0.790
 $$
 
-and the floor gets 89 % of the directional light. The hemisphere light is at $(0, 20, 0)$, straight up:
-$\mathbf{n} \cdot \mathbf{u} = 1$, $w = 1$, and the floor gets the full sky colour, `0xffffff`.
+The hemisphere light comes from straight up: $\mathbf{n} \cdot \mathbf{u} = 1$, $w = 1$, and the plate gets the full colour of the
+sky, white. The sun has a strength of 2.6 and the sky of 1.6, so the light that arrives in red, where the sun has the value 1, is
 
-Both are multiplied by $k_d$, the colour of the grass texture. The texture is not in the repository, so
-it never arrives; in a browser the floor draws black, and the sky, `scene.background = 0x87ceeb`, draws as
-the colour $(135, 206, 235)$ where no object covers it.
+$$
+2.6 \times 1 \times 0.790 + 1.6 = 3.653
+$$
+
+A colour such as `0x80`, 128 of 255, is written in sRGB, where equal steps look equal, and light has to be added in values that are
+proportional to it. There `0x80` is 0.216, and not 0.5:
+
+| Channel | Sun colour | in light | Light that arrives | $\times\ 0.216/\pi$ | back to sRGB |
+|---|---|---|---|---|---|
+| red | 255 | 1 | 3.653 | 0.251 | 137 |
+| green | 244 | 0.905 | 3.458 | 0.238 | 134 |
+| blue | 221 | 0.723 | 3.085 | 0.212 | 127 |
+
+A test puts that plate in the scene and reads its pixel, which has to be within 3 of $(137, 134, 127)$ in each channel.
+
+### Shadows
+
+The formula knows the plate and the light, and not what is between them. For shadows, the scene is drawn once more, from where the sun
+is, and only the distances are kept. A point is in the shadow when the sun sees something nearer in its direction. The picture
+of the distances has 2048 by 2048 pixels for 18 by 18 metres, so a pixel of it is 9 millimetres wide, and the edge of a shadow is as
+sharp as that.
 
 ## The render loop
 
-A browser calls `requestAnimationFrame(callback)` once, before its next repaint, usually as many times a
-second as the display refreshes. A loop asks for the next frame at each frame:
+A browser calls the function given to `requestAnimationFrame` once, before its next repaint, usually as many times a
+second as the display refreshes. A loop asks for the next frame at each frame. `renderer.setAnimationLoop(animate)` does the
+asking:
 
 ```text
-animate():
-    update what moves
+animate(time):
+    timer.update(time)
+    move what moves, by its speed times timer.getDelta()
     controls.update()
-    requestAnimationFrame(animate)
     renderer.render(scene, camera)
 ```
 
-`Clock.getDelta()` gives the seconds since its last call, so a speed in units per second, times that
-delta, moves things at the same pace on any display.
+`Timer.getDelta()` gives the seconds between the last two frames, so a speed in units per second, times that delta, moves
+things at the same pace on any display. (Older programs use `Clock`, which release 183 of three.js deprecated.)
 
 ### Worked example
 
 The study cube turns `0.1` radians per frame about x and about y. At 60 frames a second it turns
 $0.1 \times 60 = 6$ radians a second, a full turn in $2\pi/6 \approx 1.05$ seconds; on a 120 Hz display,
-twice as fast. Pickle Rick turns the same way, `rotateX(0.1)` per frame. The animations of Mew use the
-delta instead: `mixer.update(deltaSeconds)` moves each animation by the time that passed.
+twice as fast. The barrel of the scene turns 3 radians per second. At 60 frames a second that is $3/60 = 0.05$ per frame, and at 5
+frames a second, on a computer without a graphics card, $3/5 = 0.6$: in both cases a turn takes $2\pi/3 \approx 2.09$ seconds.
 
 ## Animations and orbit controls
 
-A glTF model can carry animation clips. An `AnimationMixer` plays them on one model:
-`mixer.clipAction(clip)` gives an action, `play()` and `stop()` start and stop it, and `mixer.update(dt)`
-advances every action that plays. An action repeats forever unless its `loop` is `THREE.LoopOnce`; with
-`clampWhenFinished` it then stays on its last frame.
+An animation is a list of **keyframes**: at this second, this part has this position or this rotation. Between two of them the
+value is interpolated, a position along a line, and a rotation, kept as a quaternion, along the shortest arc at a constant
+speed. An `AnimationClip` holds the tracks, one for each part that moves. An `AnimationMixer` plays clips on one model:
+`mixer.clipAction(clip)` gives an action, `play()` and `stop()` start and stop it, and `mixer.update(dt)` advances every
+action that plays. An action repeats forever unless its `loop` is `THREE.LoopOnce`.
+
+The cactus waves with one track, for its right arm. The arm turns about z to $-45^\circ$ at 0.4 seconds and to $-15^\circ$ at 0.7
+seconds. At 0.55 seconds, half of the way, it is at $-30^\circ$. The last keyframe, at 2 seconds, is the first one again, so the
+repetition has no jump.
 
 `OrbitControls` move the camera on a sphere around a `target`. In spherical coordinates, with radius $r$,
 polar angle $\varphi$ measured from $+y$ and azimuth $\theta$, the camera stands at
@@ -215,24 +284,26 @@ $$
 \mathbf{c} = \mathbf{t} + r\,(\sin\varphi \sin\theta,\ \cos\varphi,\ \sin\varphi \cos\theta)
 $$
 
-The scene starts with the camera $(60, 100, 0)$ away from the target: $r = 116.62$,
-$\varphi = \arccos(100/116.62) = 30.96^\circ$ and $\theta = 90^\circ$. `maxPolarAngle = Math.PI * 0.5`
-stops $\varphi$ at $90^\circ$, so the camera never goes below the target's height, and the keys W, A, S, D,
-Shift and Ctrl move the target itself by 2 units along z, x and y.
+The scene starts with the camera $(6.4, 2.9, 10.5)$ away from the target: $r = 12.63$,
+$\varphi = \arccos(2.9/12.63) = 76.73^\circ$ and $\theta = \arctan(6.4/10.5) = 31.36^\circ$. `maxPolarAngle = Math.PI * 0.5`
+stops $\varphi$ at $90^\circ$, so the camera never goes below the target's height, and the target stays at least 0.3 metres above
+the ground. The keys move the target and the camera by the same vector. W goes where the camera looks, level with the
+ground: $(0, 0, -1)$ turned by $\theta$ about y.
 
 ## Common mistakes
 
 - **Changing the camera without rebuilding its matrix.** `camera.aspect = ...` does nothing on screen until
   `camera.updateProjectionMatrix()`.
 - **Speeds per frame.** `rotation.x += 0.1` runs faster on a faster display; multiply by the delta of a
-  `Clock` to get a speed per second.
-- **Using a model before it loads.** `loader.load` returns at once and calls back later. The scene's GUI
-  arrives with Mew, so a roll box can be ticked before Pickle Rick has loaded; `animate()` checks that the
-  model is there before it turns it, or the frame would stop at an error and no frame would follow.
-- **A camera that sees only the ground.** With the angle of the worked example, the first view of the scene
-  holds no sky at all.
-- **Loading three.js twice.** `index.html` loads three.js r105 as a classic script and `script.js` imports
-  r110 as a module; only the module is used.
+  `Timer` to get a speed per second.
+- **Turning about the wrong point.** A group turns about its own origin. The origin of an arm has to be in the shoulder, and the
+  origin of a barrel in its middle.
+- **Adding light in sRGB.** A colour texture has to say that it is sRGB (`texture.colorSpace = THREE.SRGBColorSpace`), or the
+  picture comes out pale.
+- **Two copies of three.js.** A module that loads its own copy has another `Mesh` and another `Vector3`, and tests such as
+  `instanceof` fail. The import map of the page gives the same file to every `import "three"`.
+- **A version that moves.** An address without a version gives another library one day. `package-lock.json` has the version
+  and the checksum.
 
 ## Check yourself
 
@@ -241,7 +312,10 @@ Shift and Ctrl move the target itself by 2 units along z, x and y.
 3. Change `0.1` in [threejs-basics/learning-0.js](../threejs-basics/learning-0.js) to a speed per second
    with a `THREE.Clock`, and check with `./run computer-graphics/threejs-basics test` which lines of the
    trace change.
-4. At which polar angle does `maxPolarAngle` stop the orbit, and what would the camera see past it?
+4. In the panel of the scene, put the sun at strength 0. Which colour does the grey plate of the worked example have then?
+   (Answer: 1.6 of light in the three channels, so $(93, 93, 93)$.)
+5. Turn on the wireframe, and count the triangles of a post. Which number in `build-objects.js` is behind them?
+6. At which polar angle does `maxPolarAngle` stop the orbit, and what would the camera see past it?
 
 ## References
 
@@ -255,6 +329,6 @@ Shift and Ctrl move the target itself by 2 units along z, x and y.
   projection, with the matrices worked out.
 - DUNN, F.; PARBERRY, I. 3D math primer for graphics and game development. 2. ed. A K Peters, 2011. For
   vectors, matrices, rotations and spherical coordinates.
-- three.js documentation, release r110, for each class named above.
+- three.js documentation, for each class named above: of release r187 for the scene, and of r110 for the study pages.
 
 All are listed, with their ISBNs, in the [computer graphics references](../../docs/references/computer-graphics.md).

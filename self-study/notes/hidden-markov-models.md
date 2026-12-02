@@ -8,7 +8,7 @@ grammatical class of a word is hidden and the word is visible. A hidden Markov m
 probability, and three algorithms answer the three questions one can ask about it: how likely is what was
 seen, which states explain it best, and how to learn the model from what was seen.
 
-**Before reading:** conditional probability, [Bayes' rule](bayesian-updating.md#bayes-rule-for-a-proportion),
+**Before reading:** conditional probability, [Markov chains](markov-chains.md#the-chain), [Bayes' rule](bayesian-updating.md#bayes-rule-for-a-proportion),
 and the Markov assumption of the [n-gram models](ngram-language-models.md).
 **In this repository:** the [hidden Markov models](../bayesian-and-stochastic/hidden-markov-models/README.md)
 work, which computes every number below, and [part-of-speech tagging](part-of-speech-tagging.md), which uses

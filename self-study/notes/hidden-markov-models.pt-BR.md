@@ -9,7 +9,7 @@ probabilidade a essa situação, e três algoritmos respondem às três pergunta
 provável é o que foi visto, que estados explicam melhor o que foi visto, e como aprender o modelo a partir do
 que foi visto.
 
-**Antes de ler:** probabilidade condicional, a
+**Antes de ler:** probabilidade condicional, as [cadeias de Markov](markov-chains.pt-BR.md#a-cadeia), a
 [regra de Bayes](bayesian-updating.pt-BR.md#a-regra-de-bayes-para-uma-proporção) e a hipótese de Markov dos
 [modelos de n-gramas](ngram-language-models.pt-BR.md).
 **Neste repositório:** o trabalho [modelos ocultos de Markov](../bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md),

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks the work: the format and the lint of ruff, then the tests of tests/ with unittest: codes worked out by
-# hand, properties on random data and damaged files.
+# hand, properties on random data, damaged files and the cipher.
 # Each check passes when its command exits with 0, and shows what the command printed when it fails.
 set -u
 cd "$(dirname "$0")/.."
@@ -18,7 +18,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: Huffman codes and the .huf file" \
+check unit "the tests of tests/: Huffman codes, the .huf file and the cipher" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

@@ -1,1 +1,1 @@
-"""Huffman coding: the codes (huffman) and the compressed file (container)."""
+"""Huffman coding (huffman, container, report) and a monoalphabetic substitution cipher (substitution)."""

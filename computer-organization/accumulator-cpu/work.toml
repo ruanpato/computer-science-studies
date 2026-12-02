@@ -1,4 +1,8 @@
-# The blocks of a multi-cycle processor with an accumulator, in VHDL, simulated by GHDL.
+# A multi-cycle processor with an accumulator, in VHDL, simulated by GHDL. build.sh analyses the circuits;
+# tools/acc.pl, in Perl, assembles programs, runs them and shows the registers.
 toolchain = "vhdl"
+build = "sh build.sh"
 test = "sh test.sh"
+run = "perl tools/acc.pl"
+demo = "sh demo.sh"
 clean = "rm -rf build"

@@ -1,0 +1,19 @@
+Usage: ./run computer-organization/accumulator-cpu run <command> [program] [options]
+
+  programs            the sample programs
+  run PROGRAM         runs it on the VHDL computer; what you type goes to its console
+  step PROGRAM        runs it and shows the registers cycle by cycle
+  count PROGRAM       runs it and shows how many cycles each kind of instruction took
+  list PROGRAM        the words the assembler makes of it
+  emulate PROGRAM     runs it on the model that the tests compare the VHDL computer with
+  check PROGRAM       runs it on both and compares output, registers, memory and cycles
+
+A program is a name of the first command or the path of an .asm file.
+
+  --from N            step: the first cycle to show (default 0)
+  --cycles N          step: how many cycles to show (default 40)
+  --animate           step: redraws the screen; Enter goes on, q leaves
+  --delay SECONDS     step --animate: goes on by itself
+  --limit N           stops the program after N cycles (default 20000000)
+  --expect A=1,B=2    check: the words these labels must have at the end; W is the accumulator
+  --no-color          no colours; the NO_COLOR variable does the same

@@ -1,0 +1,2 @@
+A
+Stopped at an illegal instruction at address 2 (start+2) after 3 instructions in 8 cycles, with W = 65.

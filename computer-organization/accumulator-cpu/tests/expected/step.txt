@@ -1,0 +1,29 @@
+  cycle  state          PC    IR   MAR   MDR       W  memory        instruction
+      6  fetch           2  240F    15  0000     100     2 -> 1410
+      7  decode          3  1410    15  0000     100                LOAD total
+      8  read_operand    3  1410    16  0000     100    16 -> 0000
+      9  execute         3  1410    16  0000     100
+     10  fetch           3  1410    16  0000       0     3 -> 340F
+     11  decode          4  340F    16  0000       0                ADD number
+     12  read_operand    4  340F    15  0000       0    15 -> 0064
+     13  execute         4  340F    15  0064       0
+     14  fetch           4  340F    15  0064     100     4 -> 2410
+     15  decode          5  2410    15  0064     100                STORE total
+     16  write_word      5  2410    16  0064     100    16 <- 0064
+     17  fetch           5  2410    16  0064     100     5 -> 140F
+     18  decode          6  140F    16  0064     100                LOAD number
+     19  read_operand    6  140F    15  0064     100    15 -> 0064
+     20  execute         6  140F    15  0064     100
+     21  fetch           6  140F    15  0064     100     6 -> 4001
+     22  decode          7  4001    15  0064     100                SUB #1
+     23  execute         7  4001     1  0064     100
+     24  fetch           7  4001     1  0064      99     7 -> 240F
+     25  decode          8  240F     1  0064      99                STORE number
+     26  write_word      8  240F    15  0064      99    15 <- 0063
+     27  fetch           8  240F    15  0064      99     8 -> C40A
+     28  decode          9  C40A    15  0064      99                JZERO done
+     29  fetch           9  C40A    10  0064      99     9 -> B402
+     30  decode         10  B402    10  0064      99                JUMP add_next
+     31  jump           10  B402     2  0064      99
+
+Halted at address 14 (done+4) after 903 instructions in 3066 cycles, with W = 5050.

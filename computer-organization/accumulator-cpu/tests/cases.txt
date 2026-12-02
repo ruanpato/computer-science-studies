@@ -1,0 +1,15 @@
+# One run per line: the case, the program, the values it must leave behind, and what the run shows. The case
+# reads tests/input/<case>.txt when there is one, and its console must be tests/expected/<case>.txt.
+sum|programs/sum.asm|W=5050,total=5050,number=0|the numbers from 1 to 100 add up to 100 * 101 / 2
+snack-bill|programs/snack_bill.asm|W=23,share=23|(42 * 3) / 5 - 2 is 23, with the division rounded towards zero
+largest|programs/largest.asm|W=240,largest=240,position=4|the largest nap is found through a pointer, after a negative one
+primes|programs/primes.asm|W=30,found=30|there are 30 prime numbers up to 120
+numbers|tests/programs/numbers.asm|W=0|print_number writes every number, -32768 included
+every-instruction|tests/programs/every_instruction.asm|W=19,loaded=-5,added=7,subtracted=-13,multiplied=91,divided=-22,rest=-2,anded=496,ored=506,xored=-507,direct_result=19,indirect_result=19,called=19,silence=0,typed=120,line_end=10,ended=-1|each instruction in each mode leaves the value worked out by hand
+pantry-won|programs/pantry.asm|W=0,snacks_left=0,turns=18|Mochi finds the four snacks in 18 moves
+pantry-caught|programs/pantry.asm|snacks_left=3,turns=8|Zorro makes the same moves on another night and meets the dog
+pantry-walls|programs/pantry.asm|snacks_left=4,turns=3|shelves stop the raccoon, unknown letters cost no move, and q gives up
+pantry-asleep|programs/pantry.asm|snacks_left=4,turns=0|the game ends when the input ends
+illegal|tests/programs/illegal.asm|W=65|an opcode that does not exist stops the computer there
+illegal-mode|tests/programs/illegal_mode.asm|W=7|a STORE with a number in the place of the address does too
+divide-by-zero|tests/programs/divide_by_zero.asm|W=7,share=-1|a division by zero stops the computer and leaves W as it was

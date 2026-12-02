@@ -1,0 +1,20 @@
+instruction  mode           times  cycles        total    share
+HALT                            1  2                 2    0.1 %
+LOAD         immediate          2  3                 6    0.3 %
+LOAD         direct           104  4               416   21.2 %
+LOAD         indirect          55  5               275   14.0 %
+STORE        direct           136  3               408   20.8 %
+STORE        indirect           4  4                16    0.8 %
+ADD          immediate         67  3               201   10.2 %
+SUB          immediate         13  3                39    2.0 %
+SUB          indirect           8  5                40    2.0 %
+DIV          immediate          4  20               80    4.1 %
+REM          immediate          4  20               80    4.1 %
+JUMP         direct            60  3               180    9.2 %
+JUMP         indirect           7  4                28    1.4 %
+JZERO        direct            64  2 or 3          135    6.9 %
+JNEG         direct            18  2 or 3           39    2.0 %
+CALL         direct             7  3                21    1.1 %
+all                           554  3.55           1966
+
+Halted at address 33 (done+10) after 554 instructions in 1966 cycles, with W = 240.

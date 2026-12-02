@@ -1,0 +1,2 @@
+Each raccoon pays 23
+Halted at address 11 (start+11) after 197 instructions in 749 cycles, with W = 23.

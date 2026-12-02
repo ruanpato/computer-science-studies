@@ -1,0 +1,5 @@
+largest      The largest number of a list, and its position counting from 0
+pantry       The Pantry Raid, a game where a raccoon collects four snacks in a dark pantry while a sleepy dog wanders about
+primes       The prime numbers up to LAST, by the sieve of Eratosthenes
+snack_bill   What each raccoon pays for the midnight snacks
+sum          Adds the numbers from 1 to LAST, one per turn of a loop

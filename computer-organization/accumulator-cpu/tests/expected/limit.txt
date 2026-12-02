@@ -1,0 +1,2 @@
+Stopped by --limit after 334 instructions in 1000 cycles, with W = 167.
+(exit status 1)

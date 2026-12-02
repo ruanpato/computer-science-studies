@@ -1,0 +1,24 @@
+[H[2Jsum, cycle 8
+
+  fetch decode read_pointer [read_operand] execute iterate write_word jump save_return
+
+  PC      3  the next instruction
+  IR   1410  LOAD total
+  MAR    16  total
+  MDR  0000  0
+  W    0064  100
+
+  memory   16 -> 0000
+
+     0 start            1064        13                  1410
+     1                  240F        14                  0000
+     2 add_next         1410        15 number           0064
+     3                  340F        16 total            0000
+     4                  2410        17 print_number     0000
+     5                  140F        18                  D427
+     6                  4001        19 print_positive   2435
+     7                  240F        20                  143E
+
+  console
+
+Halted at address 14 (done+4) after 903 instructions in 3066 cycles, with W = 5050.

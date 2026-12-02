@@ -1,0 +1,5 @@
+THE PANTRY RAID
+Name of the raccoon: 
+The raccoon fell asleep waiting for you. 0 moves.
+
+Halted at address 111 (finish+6) after 664 instructions in 2223 cycles, with W = 4.

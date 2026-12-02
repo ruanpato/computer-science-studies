@@ -1,0 +1,2 @@
+xy
+Halted at address 73 (calls+19) after 72 instructions in 411 cycles, with W = 19.

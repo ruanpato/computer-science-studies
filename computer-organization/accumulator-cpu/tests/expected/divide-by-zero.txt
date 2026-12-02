@@ -1,0 +1,2 @@
+
+Stopped at a division by zero at address 1 (start+1) after 2 instructions in 7 cycles, with W = 7.

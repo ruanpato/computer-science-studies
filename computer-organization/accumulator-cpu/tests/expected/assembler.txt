@@ -1,0 +1,32 @@
+; tests/programs/syntax.asm
+            ; What the assembler accepts, one thing per line; the test compares the words it makes.
+            .equ TEN 10
+            .equ TWENTY TEN + TEN
+   0  1013  start:  load #TWENTY-1      ; instructions in lower case
+   1  1061          LOAD #'a'
+   2  100A          LOAD #'\n'
+   3  103B          LOAD #';'           ; not a comment
+   4  11FF          LOAD #0x1FF
+   5  1200          LOAD #-512
+   6  3403          ADD start+3
+   7  3809          ADD ( pointer )
+            alone:
+   8  B408          JUMP alone
+   9  0000  pointer: .word start
+  10  FFFF          .word 0xFFFF, -1, 65535, -32768, '\\', ',', TWENTY + 'A' - 1
+  11  FFFF
+  12  FFFF
+  13  8000
+  14  005C
+  15  002C
+  16  0054
+  17  0061          .string "a;\"b\"\n"
+  18  003B
+  19  0022
+  20  0062
+  21  0022
+  22  000A
+  23  0000
+  24  0000          .space 2
+  25  0000
+  26  0000          halt

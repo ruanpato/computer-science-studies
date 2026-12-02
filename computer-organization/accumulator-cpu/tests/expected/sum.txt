@@ -1,0 +1,3 @@
+5050
+
+Halted at address 14 (done+4) after 903 instructions in 3066 cycles, with W = 5050.

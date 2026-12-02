@@ -1,0 +1,3 @@
+There is no command 'fly'
+Run it without arguments to see what it accepts.
+(exit status 2)

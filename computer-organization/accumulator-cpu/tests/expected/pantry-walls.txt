@@ -1,0 +1,45 @@
+THE PANTRY RAID
+Name of the raccoon: 
+###########
+#R..#....*#
+#.#.#.##..#
+#*#...D#.##
+#...##...*#
+#.#..*.#..#
+###########
+Snacks left: 4
+w a s d, or q: 
+Bonk! A shelf.
+###########
+#R..#....*#
+#.#.#.##..#
+#*#...D#.##
+#...##...*#
+#.#..*.#..#
+###########
+Snacks left: 4
+w a s d, or q: 
+Bonk! A shelf.
+###########
+#R..#....*#
+#.#.#.##..#
+#*#..D.#.##
+#...##...*#
+#.#..*.#..#
+###########
+Snacks left: 4
+w a s d, or q: 
+The raccoon only knows w, a, s, d and q.
+w a s d, or q: 
+###########
+#.R.#....*#
+#.#.#.##..#
+#*#..D.#.##
+#...##...*#
+#.#..*.#..#
+###########
+Snacks left: 4
+w a s d, or q: 
+The raccoon leaves on tiptoe. 3 moves.
+
+Halted at address 111 (finish+6) after 8038 instructions in 27010 cycles, with W = 4.

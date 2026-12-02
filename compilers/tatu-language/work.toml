@@ -1,0 +1,8 @@
+# The reference of Tatu and its sample programs, with the command `tatu`, in Go. It runs in the riscv
+# image, which has the Go of the compiler, RARS for the programs and Python for the cache simulator.
+toolchain = "riscv"
+build = "go build -buildvcs=false -o build/tatu ./cmd/tatu"
+test = "sh test.sh"
+run = "build/tatu"
+demo = "build/tatu demo"
+clean = "rm -rf build"

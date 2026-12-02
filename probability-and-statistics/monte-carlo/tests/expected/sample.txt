@@ -1,0 +1,8 @@
+10 values, mean 115.4, standard deviation 4.99333
+t interval at 95%: 111.828 to 118.972
+z interval at 95%: 112.301 to 118.499, with sigma 5
+
+claim: the mean is 120; alternative: it is not 120
+test  statistic    p-value  at 0.05
+t       -2.9132   0.017222   reject
+z       -2.9093  0.0036224   reject

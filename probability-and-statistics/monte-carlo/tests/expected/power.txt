@@ -1,0 +1,13 @@
+How often a false claim is rejected at 0.05, normal data
+the shift is in standard deviations; 20,000 samples of each kind
+n   shift   z test  expected  t test  expected
+10    0.2    9.81%     9.69%   8.76%     8.77%
+10    0.5   35.30%    35.26%  29.23%    29.32%
+10      1   88.43%    88.54%  80.14%    80.31%
+30    0.2   19.17%    19.48%  18.02%    18.52%
+30    0.5   78.06%    78.19%  75.34%    75.40%
+30      1  100.00%    99.98%  99.95%    99.96%
+
+to see a shift of 0.2 with power 80%, a z test needs n = 197
+to see a shift of 0.5 with power 80%, a z test needs n = 32
+to see a shift of 1 with power 80%, a z test needs n = 8

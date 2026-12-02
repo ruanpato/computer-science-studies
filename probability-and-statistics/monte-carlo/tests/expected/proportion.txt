@@ -1,0 +1,21 @@
+95% intervals for a proportion
+20,000 samples of each kind; '!' marks a coverage more than half a point below
+sample                        recipe  covered    exact  std. error      width
+n = 20, p = 0.5                 Wald   95.86%   95.86%       0.14%    0.42697
+n = 20, p = 0.5               Wilson   95.86%   95.86%       0.14%    0.39279
+n = 20, p = 0.5      Clopper-Pearson   95.86%   95.86%       0.14%    0.44614
+n = 20, p = 0.1                 Wald   87.09%!  87.60%       0.23%    0.23247
+n = 20, p = 0.1               Wilson   95.92%   95.68%       0.14%    0.26229
+n = 20, p = 0.1      Clopper-Pearson   99.00%   98.87%       0.07%    0.29084
+n = 20, p = 0.02                Wald   33.25%!  33.18%       0.33%   0.068302
+n = 20, p = 0.02              Wilson   94.01%!  94.01%       0.17%    0.18617
+n = 20, p = 0.02     Clopper-Pearson   99.25%   99.29%       0.06%     0.1985
+n = 100, p = 0.02               Wald   86.61%!  86.64%       0.24%   0.049168
+n = 100, p = 0.02             Wilson   94.86%   94.92%       0.16%   0.062533
+n = 100, p = 0.02    Clopper-Pearson   98.53%   98.45%       0.09%   0.065453
+n = 1000, p = 0.002             Wald   86.04%!  86.39%       0.24%  0.0049454
+n = 1000, p = 0.002           Wilson   94.72%   94.75%       0.16%  0.0065032
+n = 1000, p = 0.002  Clopper-Pearson   98.36%   98.35%       0.09%   0.006699
+n = 1000, p = 0.5               Wald   94.62%   94.63%       0.16%   0.061948
+n = 1000, p = 0.5             Wilson   94.62%   94.63%       0.16%    0.06183
+n = 1000, p = 0.5    Clopper-Pearson   95.40%   95.37%       0.15%    0.06287

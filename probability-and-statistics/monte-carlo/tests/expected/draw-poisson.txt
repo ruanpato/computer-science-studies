@@ -1,0 +1,19 @@
+20,000 draws, Poisson with mean 3.2
+'#' is the share of the draws, and '|' is what the formula says
+ 0  #######|
+ 1  #######################|
+ 2  #####################################|
+ 3  ########################################|
+ 4  ################################|
+ 5  ####################|
+ 6  ###########|
+ 7  #####|
+ 8  ##|
+ 9  #|
+10  |
+
+          exact  simulated  std. error  apart
+mean        3.2     3.2098    0.012649   0.77
+variance    3.2     3.1918     0.03441   0.24
+All within 4.5 standard errors.
+largest gap between the distribution functions: 0.0048, limit 0.0177

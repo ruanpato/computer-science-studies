@@ -1,0 +1,15 @@
+How often a true claim is rejected at 0.05; the data are normal with mean 120 and standard deviation 8
+20,000 samples of each size
+sample       test  rejected  expected  std. error
+n = 5           z     4.93%     5.00%       0.15%
+n = 5    z with s    12.08%    12.16%       0.23%
+n = 5           t     4.81%     5.00%       0.15%
+n = 10          z     4.95%     5.00%       0.15%
+n = 10   z with s     8.09%     8.16%       0.19%
+n = 10          t     4.96%     5.00%       0.15%
+n = 30          z     5.00%     5.00%       0.15%
+n = 30   z with s     5.97%     5.97%       0.17%
+n = 30          t     5.01%     5.00%       0.15%
+n = 100         z     5.10%     5.00%       0.15%
+n = 100  z with s     5.32%     5.28%       0.16%
+n = 100         t     5.04%     5.00%       0.15%

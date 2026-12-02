@@ -1,0 +1,9 @@
+# Probability distributions and Monte Carlo simulation in Python with NumPy: samplers that start from uniform numbers, the
+# central limit theorem, estimates whose error shrinks, confidence intervals with their coverage, and tests with their
+# errors and their power; the tables and the proportion intervals to compare with come from
+# self-study/bayesian-and-stochastic; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m montecarlo"
+demo = "python -m montecarlo demo"
+clean = "rm -rf build"

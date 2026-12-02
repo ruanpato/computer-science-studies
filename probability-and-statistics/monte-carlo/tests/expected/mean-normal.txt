@@ -1,0 +1,15 @@
+95% intervals for a mean; the data are normal with mean 120 and standard deviation 8
+20,000 samples of each size; '!' marks a coverage more than half a point below
+sample        recipe  covered    exact  std. error   width
+n = 5    known sigma   95.07%   95.00%       0.15%  14.024
+n = 5       z with s   87.92%!  87.84%       0.23%  13.154
+n = 5              t   95.19%   95.00%       0.15%  18.634
+n = 10   known sigma   95.06%   95.00%       0.15%  9.9167
+n = 10      z with s   91.92%!  91.84%       0.19%  9.6199
+n = 10             t   95.05%   95.00%       0.15%  11.103
+n = 30   known sigma   95.00%   95.00%       0.15%  5.7254
+n = 30      z with s   94.03%!  94.03%       0.17%  5.6705
+n = 30             t   94.99%   95.00%       0.15%  5.9172
+n = 100  known sigma   94.90%   95.00%       0.15%  3.1359
+n = 100     z with s   94.68%   94.72%       0.16%  3.1284
+n = 100            t   94.95%   95.00%       0.15%  3.1671

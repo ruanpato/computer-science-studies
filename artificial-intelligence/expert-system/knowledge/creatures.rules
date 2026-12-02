@@ -1,0 +1,84 @@
+# Who was in the yard last night? Creatures of Brazilian folklore, and one suspect from next door.
+
+title Who was in the yard last night?
+goal creature
+
+question legs: How many legs did it have? [none, one, two, four]
+question feet: Which way did the feet point? [forwards, backwards]
+question head: What was on its shoulders? [an ordinary head, flames, a hat]
+question hat: What was it wearing? [a red cap, a white hat, nothing]
+question arrival: How did it arrive? [in a whirlwind, out of the river, over the wall]
+question light: What lit up the yard? [its whole body, its eyes, nothing]
+question moon: What was the moon like? [full, not full]
+question missing: What is missing this morning? [the pipe, the fish, the horse's good mood]
+
+rule walks-like-a-person
+  if legs is two
+  then shape is a person
+
+rule hops-like-a-person
+  if legs is one
+  then shape is a person
+
+rule runs-like-an-animal
+  if legs is four
+  then shape is an animal
+
+rule slides-like-a-snake
+  if legs is none
+  then shape is a snake
+
+rule saci
+  if shape is a person
+  and legs is one
+  and hat is a red cap
+  then creature is the Saci
+
+rule saci-by-the-wind
+  if arrival is in a whirlwind
+  and missing is the pipe
+  then creature is the Saci
+  because Nobody else leaves in such a hurry with somebody else's pipe.
+
+rule curupira
+  if shape is a person
+  and feet is backwards
+  then creature is the Curupira
+  because Whoever follows the footprints walks away from it.
+
+rule headless-mule
+  if shape is an animal
+  and head is flames
+  then creature is the Headless Mule
+
+rule boitata
+  if shape is a snake
+  and light is its whole body
+  then creature is the Boitatá
+
+rule boto
+  if shape is a person
+  and arrival is out of the river
+  and hat is a white hat
+  then creature is the Boto
+  because The hat hides the blowhole.
+
+rule werewolf
+  if shape is an animal
+  and moon is full
+  and missing is the horse's good mood
+  then creature is the Werewolf
+
+rule cat-next-door
+  if shape is an animal
+  and arrival is over the wall
+  and missing is the fish
+  then creature is the cat next door
+
+rule braided-mane
+  if creature is the Saci
+  then morning is a horse with a braided mane
+
+rule lost-hunters
+  if creature is the Curupira
+  then morning is three hunters asking for directions

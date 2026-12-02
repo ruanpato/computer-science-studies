@@ -1,0 +1,153 @@
+# An invented car in an invented town. Every Saturday it drives through the streets with a loudspeaker on the
+# roof, announcing fresh pamonhas, until the day when nobody hears it.
+
+title The silent pamonha car
+goal fault
+
+question dashboard: What do the dashboard lights do when the key turns? [bright, dim, dark]
+question engine: What does the engine do when the key turns? [starts, coughs, clicks, nothing]
+question fuel gauge: Where is the needle of the fuel gauge? [full, half, empty]
+question weather: What was the weather like last night? [rain, dry, fog with a smell of corn]
+question amplifier light: What colour is the light of the amplifier? [green, red, off]
+question loudspeaker: What comes out of the loudspeaker? [the pamonha song, a hum, crackling, silence]
+question smell: What does the inside of the car smell of? [corn, burnt plastic, petrol]
+question dog: Where is Farofa, the dog? [on the cables, on the roof, chasing the neighbour's cat]
+question speed bump: Did the car take the speed bump of Rua das Couves at full speed? [yes, no]
+question volume knob: Where does the volume knob point? [to the street, to the floor]
+question pen drive: What is in the socket of the pen drive? [the pen drive, a corn cob]
+
+fact car is a Kombi
+
+# The battery
+
+rule battery-charged
+  if dashboard is bright
+  then battery is charged
+
+rule battery-weak
+  if dashboard is dim
+  and engine is clicks
+  then battery is weak
+  because Dim lights and a clicking starter share what little current there is.
+
+rule battery-flat
+  if dashboard is dark
+  then battery is flat
+
+rule battery-charged-by-engine
+  if engine is starts
+  then battery is charged
+  because A starter takes more current than anything else in the car.
+
+# The engine
+
+rule no-fuel
+  if battery is charged
+  and engine is coughs
+  and fuel gauge is empty
+  then fault is an empty tank
+
+rule wet-spark-plugs
+  if battery is charged
+  and engine is coughs
+  and fuel gauge is half
+  and weather is rain
+  then fault is wet spark plugs
+  because The bonnet has closed with a string since the Carnival parade.
+
+rule flat-battery-fault
+  if battery is flat
+  then fault is a flat battery
+
+rule weak-battery-fault
+  if battery is weak
+  then fault is a tired battery
+
+# The sound
+
+rule amplifier-on
+  if battery is charged
+  and amplifier light is green
+  then amplifier is working
+
+rule amplifier-off
+  if battery is charged
+  and amplifier light is off
+  then amplifier is without power
+
+rule blown-fuse
+  if amplifier is without power
+  and smell is burnt plastic
+  then fault is a blown fuse
+
+rule dog-on-the-cables
+  if amplifier is without power
+  and dog is on the cables
+  then fault is an unplugged cable
+  because Farofa sleeps where it is warm, and the plug of the amplifier is warm.
+
+rule amplifier-too-hot
+  if amplifier light is red
+  then fault is a hot amplifier
+  because The amplifier lives under the sack of corn husks.
+
+rule loose-wire
+  if amplifier is working
+  and loudspeaker is crackling
+  and speed bump is yes
+  then fault is a loose wire
+
+rule bad-earth
+  if amplifier is working
+  and loudspeaker is a hum
+  then fault is a bad earth connection
+
+rule volume-down
+  if amplifier is working
+  and loudspeaker is silence
+  and volume knob is to the floor
+  then fault is the volume knob
+
+rule corn-in-the-socket
+  if amplifier is working
+  and loudspeaker is silence
+  and pen drive is a corn cob
+  then fault is a corn cob in the wrong socket
+  because They are the same size, and it was dark.
+
+# What to do about it
+
+rule push-the-car
+  if fault is a flat battery
+  then remedy is a push downhill
+
+rule push-the-car-again
+  if fault is a tired battery
+  then remedy is a push downhill
+
+rule fill-the-tank
+  if fault is an empty tank
+  then remedy is a walk to the petrol station
+
+rule dry-the-plugs
+  if fault is wet spark plugs
+  then remedy is a hair dryer and patience
+
+rule move-the-dog
+  if fault is an unplugged cable
+  then remedy is a biscuit at the other end of the car
+
+rule replace-the-fuse
+  if fault is a blown fuse
+  then remedy is a new fuse and not the foil of a chocolate
+
+# What the town notices
+
+rule town-hears
+  if amplifier is working
+  and loudspeaker is the pamonha song
+  then town is at the gate with coins in hand
+
+rule town-eats-bread
+  if loudspeaker is silence
+  then town is eating bread

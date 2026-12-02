@@ -1,0 +1,31 @@
+# Who knows about the surprise party? A base with a circle: in a small town, everybody knows because somebody
+# else knows. Without an outside source, nobody does.
+
+title The surprise party of Dona Zuleide
+goal party
+
+question cake: What did Seu Clodoaldo see in the window of the bakery? [a cake with her name, bread]
+question balloon: Did the wind blow a balloon into the bar? [yes, no]
+
+rule clodoaldo-from-neide
+  if Neide is informed
+  then Clodoaldo is informed
+
+rule neide-from-clodoaldo
+  if Clodoaldo is informed
+  then Neide is informed
+
+rule clodoaldo-from-the-bakery
+  if cake is a cake with her name
+  then Clodoaldo is informed
+
+rule zuleide-from-both
+  if Clodoaldo is informed
+  and Neide is informed
+  then Zuleide is informed
+  because One of them swears to keep the secret, and the other one was told first.
+
+rule no-surprise
+  if Zuleide is informed
+  then party is no surprise
+  because She will act surprised anyway, and very well.

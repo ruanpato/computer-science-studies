@@ -1,0 +1,5 @@
+# Huffman coding in Python, with the standard library only; tests/run-tests.sh runs ruff and the tests of
+# tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

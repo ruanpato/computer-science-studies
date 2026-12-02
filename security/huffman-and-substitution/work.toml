@@ -1,5 +1,8 @@
 # Huffman coding and a monoalphabetic substitution cipher in Python, with the standard library only;
 # tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
+build = "mkdir -p build"          # where the examples of the README write their files
 test = "sh tests/run-tests.sh"
+run = "python -m coding"
+demo = "python -m coding demo"
 clean = "rm -rf build"

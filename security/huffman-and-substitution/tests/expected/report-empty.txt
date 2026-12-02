@@ -1,0 +1,8 @@
+The file is empty: there is no symbol and no code.
+
+                     bytes  of original
+original                 0            -
+Huffman (.huf)           9            -
+  header                 9            -
+  payload                0            -
+gzip -9                 20            -

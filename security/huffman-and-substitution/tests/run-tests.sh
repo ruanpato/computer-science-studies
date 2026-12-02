@@ -1,7 +1,8 @@
 #!/bin/sh
 # Checks the work: the format and the lint of ruff, then the tests of tests/ with unittest: codes worked out by
-# hand, properties on random data, damaged files and the cipher.
+# hand, properties on random data, damaged files, the cipher and the terminal interface from end to end.
 # Each check passes when its command exits with 0, and shows what the command printed when it fails.
+# UPDATE_EXPECTED=1 sh tests/run-tests.sh writes the files of tests/expected/ again.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p build
@@ -18,7 +19,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: Huffman codes, the .huf file and the cipher" \
+check unit "the tests of tests/: Huffman codes, the .huf file, the cipher and the interface" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

@@ -1,0 +1,18 @@
+symbol     count   share  bits  canonical  from the tree
+'A'            3   37.5%     2  00         11
+'V'            1   12.5%     2  01         00
+'C'            1   12.5%     3  100        010
+'I'            1   12.5%     3  101        011
+'P'            1   12.5%     3  110        100
+'R'            1   12.5%     3  111        101
+
+                     bytes  of original
+original                 8       100.0%
+Huffman (.huf)          22       275.0%
+  header                19       237.5%
+  payload                3        37.5%
+gzip -9                 28       350.0%
+
+compression ratio   0.364 (original / compressed)
+average code        2.500 bits per symbol, without the header
+entropy             2.406 bits per symbol, the least a code by symbol can do

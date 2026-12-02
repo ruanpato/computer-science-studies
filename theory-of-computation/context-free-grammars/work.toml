@@ -1,0 +1,7 @@
+# The context-free grammar toolkit in Go: the cfg package and the cfg command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/cfg ./cmd/cfg"
+test = "sh test.sh"
+run = "build/cfg"
+demo = "build/cfg demo"
+clean = "rm -rf build"

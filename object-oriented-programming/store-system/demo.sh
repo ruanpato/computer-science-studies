@@ -71,4 +71,39 @@ if ! grep -q 'Pastel de Vento  *3 for the price of 2  *4|' "$saved"; then
     exit 1
 fi
 
+play "The sales are added up: each product has a row with its sales, its units and its total, and the \
+refused sale of 999 bottles is in none of them." \
+    "3     14   42.8|" \
+    1 2 Corote 10 2 "Litrão Estupidamente Gelado" 2 2 Corote 999 2 "Coxinha de Ontem" 2 0 5 2 0 0
+
+store=build/store-system-demo-store.txt
+rm -f "$store"
+play "Two sales are made and the store is saved to a file before the program closes." \
+    "Store with 7 products, 3 customers, 3 employees and 2 sales saved in $store." \
+    1 2 "Ovo Colorido" 12 2 Whisky 1 0 6 1 "$store" 0 0
+printf '=== The lines of %s with eggs in them:\n' "$store"
+grep 'Ovo' "$store"
+
+play "The program is open again, with its sample data: 24 eggs. Loading the file brings back the 12 \
+that were left and the two sales." \
+    "2     13  310.5|" \
+    1 5 "Ovo Colorido" 0 6 2 "$store" 0 1 5 "Ovo Colorido" 0 5 2 0 0
+
+play "A file that someone edited badly is refused with the number of the line, and the open store \
+stays as it was." \
+    'Line 4: The stock must be a whole number, not "a few".' \
+    6 2 store-system/tests/files/broken.txt 0 0
+
+table=build/store-system-demo-sales.csv
+rm -f "$table"
+play "The sales of a loaded store, exported for a spreadsheet." \
+    "Table with 3 sales saved in $table." \
+    6 2 store-system/tests/files/festa.txt 3 "$table" 0 0
+printf '=== The file %s holds:\n' "$table"
+cat "$table"
+if [ "$(wc -l < "$table")" -ne 4 ]; then
+    printf '=== FAILED: %s should have a header and three sales\n' "$table" >&2
+    exit 1
+fi
+
 printf '\n=== The %d steps passed.\n' "$step"

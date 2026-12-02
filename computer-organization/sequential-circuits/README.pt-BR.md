@@ -259,7 +259,9 @@ intencional.
   testbench dele: `./run computer-organization/sequential-circuits run counter`.
 - A síntese como teste, para todos os projetos.
 - Larguras como generics: `signed_adder`, `shift_register` e `ripple_counter` funcionam com qualquer número de
-  bits, então um circuito maior pode ser construído com eles.
+  bits. A [CPU de acumulador](../accumulator-cpu/README.pt-BR.md) é construída com eles: os registradores dela são feitos de
+  `d_flip_flop`, a ULA soma com um `signed_adder` de 16 bits, a fonte aleatória é um `shift_register` de 16 bits, e a
+  unidade de controle é uma máquina de estados com saídas de Moore e de Mealy.
 
 ## Referências
 

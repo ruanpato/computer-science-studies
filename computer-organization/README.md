@@ -3,8 +3,8 @@
 # Computer organization
 
 Combinational and sequential circuits in VHDL, programs in MIPS and RISC-V assembly, and a cache simulator:
-code converters between binary and Gray code, adders, registers and state machines, simulated with GHDL; a
-loop over two vectors, a menu, a MIDI note and a minesweeper game, run in the MARS simulator, with C versions
+code converters between binary and Gray code, adders, registers, state machines and a processor with an
+accumulator that runs a game, simulated with GHDL; a loop over two vectors, a menu, a MIDI note and a minesweeper game, run in the MARS simulator, with C versions
 of two of them; exercises on arrays, recursion and loops in RV32I, run in RARS with their memory traces, each
 with a C version; and a cache whose mapping and policies are parameters, which replays the memory accesses
 of RISC-V programs recorded in RARS. Each folder below is a work of its own, with its README and its tests.
@@ -13,6 +13,7 @@ of RISC-V programs recorded in RARS. Each folder below is a work of its own, wit
 |---|---|---|
 | [digital-systems](digital-systems/README.md) | Gray code converters, a four-bit carry lookahead adder and an eight-bit adder made of two lookahead blocks, with self-checking testbenches | `vhdl` |
 | [sequential-circuits](sequential-circuits/README.md) | a 6-bit adder in two's complement, a shift register and an asynchronous counter made of D flip-flops, and one sequence detector as a Moore and as a Mealy machine, with exhaustive testbenches and waveforms drawn in the terminal | `vhdl` |
+| [accumulator-cpu](accumulator-cpu/README.md) | a 16-bit multi-cycle processor with an accumulator, its datapath and control unit, a memory and a console, with an assembler, programs up to a game, a view of the registers cycle by cycle, and a model that every run is compared with | `vhdl` |
 | [mips](mips/README.md) | MIPS programs run in MARS without its window: the exercises and the minesweeper game, with recorded games and the machine code of each kind of instruction | `mips` |
 | [mips/c-versions](mips/c-versions/README.md) | the vector exercise and the minesweeper game in C, built with warnings as checks and run under Valgrind | `c-cpp` |
 | [riscv](riscv/README.md) | RV32I programs run in RARS: the minimum, a swap and a selection sort of an array, recursive factorial and Fibonacci, multiplication by shifts and adds, a times table and Floyd's triangle, with unit tests that check the calling convention and the memory trace of each run | `riscv` |
@@ -26,6 +27,8 @@ From the root of the repository:
 ./run computer-organization/digital-systems test    # simulate every testbench and compare the waveforms
 ./run computer-organization/sequential-circuits test  # synthesise the registers and state machines and run their testbenches
 ./run computer-organization/sequential-circuits demo  # a scripted session, with the waveforms in the terminal
+./run computer-organization/accumulator-cpu test    # test the blocks of the processor and run the programs on it
+./run computer-organization/accumulator-cpu run run pantry   # play a game on the processor
 ./run computer-organization/mips test               # run every program in MARS and compare its output
 ./run computer-organization/mips shell              # open a shell where mars minesweeper/main.s plays the game
 ./run computer-organization/riscv test              # run every RISC-V program in RARS and compare its output
@@ -43,6 +46,7 @@ commands.
 |---|---|
 | [Combinational circuits](notes/combinational-circuits.md) | Boolean functions and XOR, Gray code and the conversion both ways, the half and the full adder, why a ripple-carry adder is slow, and two's complement with its overflow |
 | [Sequential circuits and state machines](notes/sequential-circuits.md) | the D flip-flop, the shift register and the asynchronous counter, Moore and Mealy machines and how their outputs differ, and the detector of any pattern |
+| [A processor in several cycles](notes/multicycle-processor.md) | the accumulator and the addressing modes, the datapath, the control unit with its states, cycles per instruction, multiplication and division in steps, routines without a stack, and memory-mapped devices |
 | [Carry lookahead](notes/carry-lookahead.md) | the generate and propagate signals, the carry equations of a 4-bit block, the group signals, and the two ways of joining blocks |
 | [Cache memory](notes/cache-memory.md) | locality, the split of an address into tag, index and offset, the three mappings, the replacement and write policies, the three kinds of misses and the average access time, with traces worked out by hand |
 | [MIPS assembly and the calling convention](notes/mips-calling-convention.md) | the instruction formats and their machine code, the registers, `jal` and `jr`, the stack frame and the system calls of MARS, with the departures of the game from the convention |

@@ -256,8 +256,10 @@ adder is in [combinational circuits](../notes/combinational-circuits.md).
 - The passing counts of the asynchronous counter, with a delay per flip-flop, asserted in its testbench:
   `./run computer-organization/sequential-circuits run counter`.
 - Synthesis as a test, for every design.
-- Widths as generics: `signed_adder`, `shift_register` and `ripple_counter` work with any number of bits, so a
-  larger circuit can be built from them.
+- Widths as generics: `signed_adder`, `shift_register` and `ripple_counter` work with any number of bits. The
+  [accumulator CPU](../accumulator-cpu/README.md) is built from them: its registers are made of `d_flip_flop`, its ALU
+  adds with a 16-bit `signed_adder`, its random source is a 16-bit `shift_register`, and its control unit is a state
+  machine with Moore and Mealy outputs.
 
 ## References
 

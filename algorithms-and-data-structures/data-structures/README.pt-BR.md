@@ -37,16 +37,20 @@ cada programa rodando com uma entrada gravada e diz o que os testes dela cobrem.
 | [hashing](hashing/) | `hash_table.c` | uma tabela hash de inteiros com oito posições e encadeamento, com menu para inserir, buscar e listar |
 | [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | uma árvore binária de busca: insere, remove, insere ao acaso e imprime em ordem, pré-ordem e pós-ordem |
 | [avl-tree](avl-tree/) | `avl_tree.c` | uma árvore AVL: insere, remove e imprime cada nó com o seu fator de balanceamento |
+| [red-black-tree](red-black-tree/) | `red_black_set.c` | um conjunto de números inteiros numa árvore rubro-negra, desenhada depois de cada comando; a árvore está em `red_black_tree.c` |
+| | `tree_comparison.c` | compara as alturas e as rotações da árvore AVL, da rubro-negra e da árvore B para as mesmas chaves |
+| [b-tree](b-tree/) | `b_tree_index.c` | um índice sobre uma árvore B, com os nós mostrados nível por nível depois de cada comando; a árvore está em `b_tree.c` |
 | [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [uma partida de dominó contra o computador](domino-game/README.pt-BR.md), com as peças em listas duplamente encadeadas |
 
 [common](common/) tem o que os programas de comandos compartilham: a leitura dos comandos, as cores e o desenho de
 uma árvore.
 
-A explicação completa está em quatro textos: [Estruturas lineares](../notes/linear-structures.pt-BR.md), sobre
+A explicação completa está em cinco textos: [Estruturas lineares](../notes/linear-structures.pt-BR.md), sobre
 vetores, pilhas e listas encadeadas; [Filas e heaps](../notes/queues-and-heaps.pt-BR.md), sobre vetores circulares,
 heaps e heapsort; [Ordenação e busca](../notes/sorting-and-searching.pt-BR.md), sobre as
-duas ordenações, a busca binária e o hashing; e [Árvores de busca](../notes/search-trees.pt-BR.md), sobre
-árvores binárias de busca e árvores AVL.
+duas ordenações, a busca binária e o hashing; [Árvores de busca](../notes/search-trees.pt-BR.md), sobre
+árvores binárias de busca e árvores AVL; e [Árvores balanceadas](../notes/balanced-trees.pt-BR.md), sobre árvores
+rubro-negras e árvores B.
 
 ## Como rodar
 
@@ -77,11 +81,11 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 O [run-tests.sh](run-tests.sh) roda cada programa com cada entrada de `tests/<programa>/` e compara o que
 ele imprime com a saída gravada ao lado: `tests/stack/reverse_words/long-word.in` é uma entrada de
-`build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 46 casos. Uma falha mostra o
+`build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 53 casos. Uma falha mostra o
 caso, o código de saída ou as primeiras linhas da diferença.
 
-A fila, o deque e o heap têm também testes de unidade, na pasta `tests` de cada um, descritos no README dele. O
-`make test` os roda depois dos casos, no Valgrind quando ele está instalado, e depois roda o demo.
+A fila, o deque, o heap, a árvore rubro-negra e a árvore B têm também testes de unidade, na pasta `tests` de cada um,
+descritos no README dele. O `make test` os roda depois dos casos, no Valgrind quando ele está instalado, e depois roda o demo.
 
 - Os programas rodam com `TERM=dumb`, em que limpar a tela não imprime nada.
 - O programa de ordenação, a árvore que insere ao acaso e o dominó alimentam o `rand()` com o relógio. O

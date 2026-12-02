@@ -153,7 +153,9 @@ As sessões gravadas em `tests/queue-and-deque/` rodam o programa e comparam o q
 
 - Um programa que desenha o vetor circular depois de cada operação: `build/queue-and-deque/queues`, ou o comando
   `demo`.
-- Itens de qualquer tamanho: as estruturas os copiam para dentro e para fora, e servem para nomes, números e registros.
+- Itens de qualquer tamanho: as estruturas os copiam para dentro e para fora, e servem para nomes,
+  números e registros. As visitas nível por nível da [árvore rubro-negra](../red-black-tree/README.pt-BR.md) e da
+  [árvore B](../b-tree/README.pt-BR.md) guardam os nós delas nesta fila.
 
 ## Referências
 

@@ -5,7 +5,8 @@
 A binary search tree keeps its keys in order the way binary search reads a sorted array, but in nodes linked
 by pointers, so a key can be added or removed without moving the others. Its cost depends on its height,
 which can be anything from $\log_2 n$ to $n$; an AVL tree keeps the height near $\log_2 n$ with rotations
-after each change.
+after each change. Red-black trees and B-trees, two other ways of doing it, are in
+[Balanced trees](balanced-trees.md).
 
 **Before reading:** linked nodes, in [Linear structures](linear-structures.md); binary search, in
 [Sorting and searching](sorting-and-searching.md); and recursion.

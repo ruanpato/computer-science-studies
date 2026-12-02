@@ -98,7 +98,8 @@ it visits every node, so each operation of the menu costs $\Theta(n)$ although t
 $\Theta(\log n)$. The functions are recursive; their space is the height.
 
 The full explanation is in [Search trees](../../notes/search-trees.md), which follows the rotations of the
-test `create-ascending` step by step.
+test `create-ascending` step by step. The [red-black tree](../red-black-tree/README.md#the-comparison)
+compares its height and its rotations with those of this tree.
 
 ## Tests
 

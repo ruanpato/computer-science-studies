@@ -37,14 +37,18 @@ shows each program run on a recorded input and says what its tests cover.
 | [hashing](hashing/) | `hash_table.c` | a hash table of integers with eight buckets and chaining, with a menu to insert, search and list |
 | [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | a binary search tree: insert, remove, insert at random and print in, pre and post order |
 | [avl-tree](avl-tree/) | `avl_tree.c` | an AVL tree: insert, delete and print each node with its balance factor |
+| [red-black-tree](red-black-tree/) | `red_black_set.c` | a set of whole numbers in a red-black tree, drawn after each command; the tree is in `red_black_tree.c` |
+| | `tree_comparison.c` | compares the heights and the rotations of the AVL tree, the red-black tree and the B-tree for the same keys |
+| [b-tree](b-tree/) | `b_tree_index.c` | an index on a B-tree, with its nodes shown level by level after each command; the tree is in `b_tree.c` |
 | [domino-game](domino-game/) | `main.c`, `domino.c`, `piece_list.c` | [a game of dominoes against the computer](domino-game/README.md), with the pieces in doubly linked lists |
 
 [common](common/) has what the command programs share: reading commands, colours and the drawing of a tree.
 
-The full explanation is in four texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
+The full explanation is in five texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
 and linked lists; [Queues and heaps](../notes/queues-and-heaps.md), on circular arrays, heaps and heapsort;
-[Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search
-and hashing; and [Search trees](../notes/search-trees.md), on binary search trees and AVL trees.
+[Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search and hashing;
+[Search trees](../notes/search-trees.md), on binary search trees and AVL trees; and
+[Balanced trees](../notes/balanced-trees.md), on red-black trees and B-trees.
 
 ## How to run
 
@@ -75,11 +79,11 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 [run-tests.sh](run-tests.sh) runs each program on every input in `tests/<program>/` and compares what it
 prints with the recorded output next to it: `tests/stack/reverse_words/long-word.in` is an input of
-`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 46 cases. A failure shows
+`build/stack/reverse_words`, and `long-word.expected` what it prints. There are 53 cases. A failure shows
 the case, the exit status or the first lines of the difference.
 
-The queue, the deque and the heap also have unit tests, in the `tests` folder of each one, described in its README.
-`make test` runs them after the cases, under Valgrind when it is installed, and then runs the demo.
+The queue, the deque, the heap, the red-black tree and the B-tree also have unit tests, in the `tests` folder of
+each one, described in its README. `make test` runs them after the cases, under Valgrind when it is installed, and then runs the demo.
 
 - The programs run with `TERM=dumb`, where clearing the screen prints nothing.
 - The sorting program, the tree that inserts at random and the domino game seed `rand()` with the clock.

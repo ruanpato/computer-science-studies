@@ -10,7 +10,7 @@ pasta abaixo é um trabalho, com o seu README e os seus testes.
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, duas listas sobre funções e structs, uma lista que refaz alguns deles com tabelas formatadas, e um inventário com menu | `c-cpp` |
-| [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, a maior parte com um menu ou comandos no terminal | `c-cpp` |
+| [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps, árvores de busca, árvores balanceadas e árvores B, a maior parte com um menu ou comandos no terminal | `c-cpp` |
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
@@ -19,7 +19,7 @@ Da raiz do repositório:
 
 ```sh
 ./run algorithms-and-data-structures/data-structures test           # compila, confere e roda os programas de um trabalho
-./run algorithms-and-data-structures/data-structures demo           # toca as sessões da fila, do deque e do heap
+./run algorithms-and-data-structures/data-structures demo           # toca as sessões da fila, do heap e das árvores
 ./run algorithms-and-data-structures/graphs/graph-search run        # roda um programa, lendo o teclado
 ./run --all test                                                    # testa todos os trabalhos do repositório
 ```
@@ -36,6 +36,7 @@ nativos.
 | [Filas e heaps](notes/queues-and-heaps.pt-BR.md) | filas e deques num vetor circular, heaps binários como filas de prioridades, a construção de um em tempo linear, e o heapsort |
 | [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | duas ordenações simples, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |
 | [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |
+| [Árvores balanceadas](notes/balanced-trees.pt-BR.md) | árvores rubro-negras e árvores B: as regras delas, cada caso das inserções e remoções, e como elas se comparam com as árvores AVL |
 | [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |
 
 Os livros e artigos estão nas [referências de algoritmos e estruturas de dados](../docs/references/algorithms-and-data-structures.md).

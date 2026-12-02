@@ -99,7 +99,8 @@ visita todos os nós, então cada operação do menu custa $\Theta(n)$, embora a
 $\Theta(\log n)$. As funções são recursivas; o espaço delas é a altura.
 
 A explicação completa está em [Árvores de busca](../../notes/search-trees.pt-BR.md), que acompanha passo a
-passo as rotações do teste `create-ascending`.
+passo as rotações do teste `create-ascending`. A [árvore rubro-negra](../red-black-tree/README.pt-BR.md#a-comparação)
+compara a altura e as rotações dela com as desta árvore.
 
 ## Testes
 

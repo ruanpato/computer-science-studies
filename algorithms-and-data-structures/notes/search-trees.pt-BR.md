@@ -5,7 +5,8 @@
 Uma árvore binária de busca guarda as suas chaves em ordem do jeito que a busca binária lê um vetor ordenado,
 mas em nós ligados por ponteiros, então uma chave pode ser posta ou tirada sem mover as outras. O custo dela
 depende da sua altura, que pode ser qualquer valor de $\log_2 n$ a $n$; uma árvore AVL mantém a altura perto
-de $\log_2 n$ com rotações depois de cada mudança.
+de $\log_2 n$ com rotações depois de cada mudança. As árvores rubro-negras e as árvores B, dois outros jeitos de fazer
+isso, estão em [Árvores balanceadas](balanced-trees.pt-BR.md).
 
 **Antes de ler:** nós ligados, em [Estruturas lineares](linear-structures.pt-BR.md); busca binária, em
 [Ordenação e busca](sorting-and-searching.pt-BR.md); e recursão.

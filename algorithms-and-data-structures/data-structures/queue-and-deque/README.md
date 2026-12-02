@@ -150,7 +150,9 @@ The recorded sessions in `tests/queue-and-deque/` run the program and compare wh
 
 - A program that draws the circular array after each operation: `build/queue-and-deque/queues`, or the `demo`
   command.
-- Items of any size: the structures copy them in and out, and work for names, numbers and records.
+- Items of any size: the structures copy them in and out, and work for names, numbers and
+  records. The visits level by level of the [red-black tree](../red-black-tree/README.md) and of the
+  [B-tree](../b-tree/README.md) keep their nodes in this queue.
 
 ## References
 

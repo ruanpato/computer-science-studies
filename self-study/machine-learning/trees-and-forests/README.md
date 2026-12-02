@@ -160,7 +160,7 @@ fifteen, on 96.2%. A tree without limits, on 87.1%; a small one draws a box, 92.
 - **Bagging and random forest.** The mean of $B$ trees with variance $\sigma^2$ and correlation $\rho$ has the
   variance $\rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2$. Bootstrap samples and random subsets of the features lower
   $\rho$.
-- **Out-of-bag error.** Each tree misses about $e^{-1} \approx 37\%$ of the samples, which can judge it.
+- **Out-of-bag error.** Each tree misses about $e^{-1} \approx 37$% of the samples, which can judge it.
 - **Importance.** By impurity: the decrease each feature brought, free and biased. By permutation: the accuracy lost
   when its column is shuffled, on samples the model has not seen.
 

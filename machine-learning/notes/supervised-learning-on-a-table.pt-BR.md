@@ -31,9 +31,9 @@ resultado mais comum entre as linhas de treino com esse valor.
 ### Exemplo resolvido
 
 Dos dezesseis passageiros de [gravy-boat.csv](../titanic-competition/samples/gravy-boat.csv), nove
-sobreviveram. A classe majoritária prevê "sobreviveu" para todos e acerta $9/16 = 56{,}25\%$ das vezes. Por
+sobreviveram. A classe majoritária prevê "sobreviveu" para todos e acerta $9/16 = 56{,}25$% das vezes. Por
 sexo, as oito mulheres sobreviveram e um dos oito homens também (Master Puddingham), então a regra por sexo
-prevê "sobreviveu" para as mulheres e "não" para os homens, e acerta $15/16 = 93{,}75\%$ nessas linhas. Um
+prevê "sobreviveu" para as mulheres e "não" para os homens, e acerta $15/16 = 93{,}75$% nessas linhas. Um
 modelo só vale a sua complexidade pelo que acrescenta a elas.
 
 ### No código

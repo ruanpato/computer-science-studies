@@ -168,7 +168,7 @@ etiquetados**, o número dos seus sentidos que foram encontrados nas concordânc
 foi construído (o campo `tagsense_cnt` do índice):
 
 $$
-\hat\ell(w) = \operatorname*{arg\,max}_{(p,\ c)\ :\ c \in C_p(w) \cap L_p} t_p(c)
+\hat\ell(w) = \arg\max_{(p,\ c)\ :\ c \in C_p(w) \cap L_p} t_p(c)
 $$
 
 com empates indo para o substantivo, depois verbo, adjetivo e advérbio, e depois para o lema mais curto. Uma

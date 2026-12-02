@@ -220,7 +220,7 @@ lowers variance. If $B$ estimates have the same variance $\sigma^2$ and are inde
 $\sigma^2 / B$. But they come from one dataset, so they are alike. With a correlation $\rho$ between each two,
 
 $$
-\operatorname{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
+\mathrm{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
 = \frac{1}{B^2}\Bigl(B \sigma^2 + B(B - 1)\,\rho\,\sigma^2\Bigr)
 = \rho\,\sigma^2 + \frac{1 - \rho}{B}\,\sigma^2 .
 $$

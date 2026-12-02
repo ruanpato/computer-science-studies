@@ -219,7 +219,7 @@ vazamento silencioso.
    acontece com o seu peso se um quinto texto, positivo, "bolo" for acrescentado?
 2. Calcule a linha de TF-IDF de "café bom bom" no exemplo resolvido. Por que ela é igual às contagens
    divididas pelo seu comprimento? (Resposta: $(0{,}8944;\ 0{,}4472)$, porque *bom* e *café* têm o mesmo idf.)
-3. Mostre que, para duas classes, a decisão do Naive Bayes é $\operatorname{sign}(w \cdot x + b)$, e escreva $b$.
+3. Mostre que, para duas classes, a decisão do Naive Bayes é $\mathrm{sign}(w \cdot x + b)$, e escreva $b$.
 4. Rode `./run self-study/nlp/text-classification run evaluate --sample` e depois com `--negation`. Qual
    modelo ganha, e quais frases da amostra explicam isso?
 5. Por que o idf precisa ser ajustado dentro de cada dobra da validação cruzada?

@@ -166,7 +166,7 @@ senses**, the number of its senses that were found in the semantic concordances 
 (the field `tagsense_cnt` of the index):
 
 $$
-\hat\ell(w) = \operatorname*{arg\,max}_{(p,\ c)\ :\ c \in C_p(w) \cap L_p} t_p(c)
+\hat\ell(w) = \arg\max_{(p,\ c)\ :\ c \in C_p(w) \cap L_p} t_p(c)
 $$
 
 with ties going to noun, then verb, adjective and adverb, and then to the shorter lemma. A word that WordNet

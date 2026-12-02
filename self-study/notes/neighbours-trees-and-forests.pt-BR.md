@@ -222,7 +222,7 @@ baixa a variância. Se $B$ estimativas têm a mesma variância $\sigma^2$ e são
 $\sigma^2 / B$. Mas elas vêm de um dataset só, então se parecem. Com uma correlação $\rho$ entre cada duas,
 
 $$
-\operatorname{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
+\mathrm{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
 = \frac{1}{B^2}\Bigl(B \sigma^2 + B(B - 1)\,\rho\,\sigma^2\Bigr)
 = \rho\,\sigma^2 + \frac{1 - \rho}{B}\,\sigma^2 .
 $$

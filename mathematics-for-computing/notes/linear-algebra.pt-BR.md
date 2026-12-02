@@ -275,7 +275,7 @@ a reflexão
 
 $$
 H = I - 2 v v^\top, \qquad v = \frac{x - \alpha e_1}{\lVert x - \alpha e_1 \rVert}, \qquad
-\alpha = -\operatorname{sign}(x_1) \lVert x \rVert,
+\alpha = -\mathrm{sign}(x_1) \lVert x \rVert,
 $$
 
 leva $x$ a $\alpha e_1$: uma coluna inteira fica zero abaixo da primeira entrada num só passo. O sinal de
@@ -363,7 +363,7 @@ $$
 e o método da potência em $B$ acha $\lambda_2$. Para uma matriz de covariância, esses são as *componentes
 principais*: as direções em que os dados mais se espalham. Os três autopares da covariância dos dragões são
 $5.66$, $1.44$ e $0.40$, e o primeiro, quase só envergadura e comprimento da chama, explica
-$5.66 / 7.5 \approx 75\%$ da variância total $\operatorname{tr} A = 7.5$.
+$5.66 / 7.5 \approx 75$% da variância total $\mathrm{tr}\,A = 7.5$.
 
 ### Custo
 

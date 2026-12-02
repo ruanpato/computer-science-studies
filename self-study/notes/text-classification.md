@@ -218,7 +218,7 @@ vocabulary built from all the texts would let the test texts decide which terms 
    weight if a fifth, positive text "bolo" is added?
 2. Compute the TF-IDF row of "café bom bom" in the worked example. Why is it the same as the counts divided
    by their length? (Answer: $(0.8944,\ 0.4472)$, since *bom* and *café* have the same idf.)
-3. Show that, for two classes, the Naive Bayes decision is $\operatorname{sign}(w \cdot x + b)$, and write $b$.
+3. Show that, for two classes, the Naive Bayes decision is $\mathrm{sign}(w \cdot x + b)$, and write $b$.
 4. Run `./run self-study/nlp/text-classification run evaluate --sample` and then with `--negation`. Which
    model gains, and which sentences of the sample explain it?
 5. Why must the idf be fitted inside each fold of the cross-validation?

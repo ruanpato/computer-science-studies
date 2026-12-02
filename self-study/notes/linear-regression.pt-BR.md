@@ -266,7 +266,7 @@ constante. Para $w_j > 0$ o mínimo está em $(\rho_j - \alpha)/z_j$, que só va
 modo para $w_j < 0$; e quando $\lvert\rho_j\rvert \le \alpha$ o melhor é $w_j = 0$. Juntando:
 
 $$
-w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \operatorname{sinal}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
+w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \mathrm{sinal}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
 $$
 
 A **descida por coordenadas** percorre $j = 1, \dots, d$ e repete, atualizando $r$ depois de cada mudança.
@@ -294,7 +294,7 @@ que tenham sido os passos. O trabalho para quando o gap fica abaixo de $10^{-12}
 
 ### As condições de otimalidade
 
-No mínimo, $\frac{1}{n}x_j^\top r = \alpha \operatorname{sinal}(w_j)$ para todo $w_j \neq 0$, e
+No mínimo, $\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sinal}(w_j)$ para todo $w_j \neq 0$, e
 $\lvert\frac{1}{n}x_j^\top r\rvert \le \alpha$ para todo $w_j = 0$: uma variável fica de fora enquanto a sua
 correlação com o resíduo está abaixo de $\alpha$. Com colunas ortonormais ($X_c^\top X_c / n = I$) as
 coordenadas não interagem, e o Lasso é o limiar suave dos mínimos quadrados, $w_j = S(w_j^{\text{mq}}, \alpha)$.

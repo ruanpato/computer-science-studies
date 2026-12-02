@@ -266,7 +266,7 @@ constant. For $w_j > 0$ the minimum is at $(\rho_j - \alpha)/z_j$, which is vali
 symmetrically for $w_j < 0$; and when $\lvert\rho_j\rvert \le \alpha$ the best is $w_j = 0$. Together:
 
 $$
-w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \operatorname{sign}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
+w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \mathrm{sign}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
 $$
 
 **Coordinate descent** sweeps $j = 1, \dots, d$ and repeats, updating $r$ after each change. Each sweep
@@ -293,7 +293,7 @@ steps were. The work stops when the gap is below $10^{-12}$ times $P(0)$.
 
 ### The optimality conditions
 
-At the minimum, $\frac{1}{n}x_j^\top r = \alpha \operatorname{sign}(w_j)$ for every $w_j \neq 0$, and
+At the minimum, $\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sign}(w_j)$ for every $w_j \neq 0$, and
 $\lvert\frac{1}{n}x_j^\top r\rvert \le \alpha$ for every $w_j = 0$: a feature stays out as long as its
 correlation with the residual is below $\alpha$. With orthonormal columns ($X_c^\top X_c / n = I$) the
 coordinates do not interact, and Lasso is the soft threshold of least squares, $w_j = S(w_j^{\text{ols}}, \alpha)$.

@@ -191,9 +191,9 @@ onde $\omega = 2\pi f / f_s$ vai de 0 a $\pi$ (a frequência de Nyquist) e $|H|$
   $-3{,}76$ dB, perto dos $-3$ dB do circuito analógico. O **passa-alta RC** é
   $y[n] = \beta\,(y[n-1] + x[n] - x[n-1])$, $\beta = RC / (RC + \Delta t)$.
 - **Sinc janelado.** O passa-baixa ideal tem a resposta ao impulso infinita
-  $h[m] = 2f \operatorname{sinc}(2fm)$, $f = f_c / f_s$. Corte-a em $L$ coeficientes em volta de $m = 0$,
+  $h[m] = 2f\,\mathrm{sinc}(2fm)$, $f = f_c / f_s$. Corte-a em $L$ coeficientes em volta de $m = 0$,
   multiplique por uma janela e escale para ganho 1 em 0 Hz; o passa-alta é
-  $\operatorname{sinc}(m) - 2f\operatorname{sinc}(2fm)$, escalado para ganho 1 na frequência de Nyquist. Mais
+  $\mathrm{sinc}(m) - 2f\,\mathrm{sinc}(2fm)$, escalado para ganho 1 na frequência de Nyquist. Mais
   coeficientes dão uma borda mais íngreme.
 
 ### Exemplo resolvido

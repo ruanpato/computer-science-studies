@@ -162,7 +162,7 @@ quinze, em 96,2%. Uma árvore sem limites, em 87,1%; uma pequena desenha uma cai
 - **Bagging e floresta aleatória.** A média de $B$ árvores com variância $\sigma^2$ e correlação $\rho$ tem a variância
   $\rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2$. Amostras bootstrap e subconjuntos aleatórios das variáveis baixam o
   $\rho$.
-- **Erro out-of-bag.** Cada árvore perde cerca de $e^{-1} \approx 37\%$ das amostras, que podem julgá-la.
+- **Erro out-of-bag.** Cada árvore perde cerca de $e^{-1} \approx 37$% das amostras, que podem julgá-la.
 - **Importância.** Pela impureza: a diminuição que cada variável trouxe, de graça e com viés. Por permutação: a acurácia
   perdida quando a coluna dela é embaralhada, em amostras que o modelo não viu.
 

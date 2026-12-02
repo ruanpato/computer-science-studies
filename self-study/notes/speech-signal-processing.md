@@ -189,8 +189,8 @@ where $\omega = 2\pi f / f_s$ runs from 0 to $\pi$ (the Nyquist frequency) and $
   $-3.76$ dB, near the $-3$ dB of the analogue circuit. The **RC high-pass** is
   $y[n] = \beta\,(y[n-1] + x[n] - x[n-1])$, $\beta = RC / (RC + \Delta t)$.
 - **Windowed sinc.** The ideal low-pass filter has the infinite impulse response
-  $h[m] = 2f \operatorname{sinc}(2fm)$, $f = f_c / f_s$. Cut it to $L$ taps around $m = 0$, multiply by a
-  window and scale it to gain 1 at 0 Hz; the high-pass is $\operatorname{sinc}(m) - 2f\operatorname{sinc}(2fm)$,
+  $h[m] = 2f\,\mathrm{sinc}(2fm)$, $f = f_c / f_s$. Cut it to $L$ taps around $m = 0$, multiply by a
+  window and scale it to gain 1 at 0 Hz; the high-pass is $\mathrm{sinc}(m) - 2f\,\mathrm{sinc}(2fm)$,
   scaled to gain 1 at the Nyquist frequency. More taps give a steeper edge.
 
 ### Worked example

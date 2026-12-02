@@ -272,7 +272,7 @@ vector $x$, the reflection
 
 $$
 H = I - 2 v v^\top, \qquad v = \frac{x - \alpha e_1}{\lVert x - \alpha e_1 \rVert}, \qquad
-\alpha = -\operatorname{sign}(x_1) \lVert x \rVert,
+\alpha = -\mathrm{sign}(x_1) \lVert x \rVert,
 $$
 
 maps $x$ to $\alpha e_1$: a whole column becomes zero below its first entry in one step. The sign of $\alpha$
@@ -359,7 +359,7 @@ $$
 and the power method on $B$ finds $\lambda_2$. For a covariance matrix these are the *principal components*:
 the directions in which the data spread the most. The three eigenpairs of the dragon covariance are
 $5.66$, $1.44$ and $0.40$, and the first, mostly wingspan and flame length, explains
-$5.66 / 7.5 \approx 75\%$ of the total variance $\operatorname{tr} A = 7.5$.
+$5.66 / 7.5 \approx 75$% of the total variance $\mathrm{tr}\,A = 7.5$.
 
 ### Cost
 

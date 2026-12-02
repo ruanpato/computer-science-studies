@@ -30,9 +30,9 @@ outcome most common among the training rows with that value.
 ### Worked example
 
 Of the sixteen passengers of [gravy-boat.csv](../titanic-competition/samples/gravy-boat.csv), nine survived.
-The majority class predicts "survived" for all and is right $9/16 = 56.25\%$ of the time. By sex, the eight
+The majority class predicts "survived" for all and is right $9/16 = 56.25$% of the time. By sex, the eight
 women all survived and one of the eight men did (Master Puddingham), so the rule by sex predicts "survived"
-for women and "did not" for men, and is right $15/16 = 93.75\%$ on these rows. A model is worth its
+for women and "did not" for men, and is right $15/16 = 93.75$% on these rows. A model is worth its
 complexity only by what it adds to these.
 
 ### In the code

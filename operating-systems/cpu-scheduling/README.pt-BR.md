@@ -215,7 +215,9 @@ Uma escala é a mesma em qualquer máquina porque todo empate tem uma regra:
 As sete políticas dividem o mesmo laço de simulação. Cada uma é uma linha da tabela `policies` do
 [scheduler.c](scheduler.c): uma chave que diz quem vai primeiro, e se ela preempta, tem quantum e envelhece. O
 [simulador de cache](../../computer-organization/cache-simulator/README.pt-BR.md) é construído do mesmo jeito, com as
-políticas de substituição escolhidas por parâmetro.
+políticas de substituição escolhidas por parâmetro, e também o
+[simulador de substituição de páginas](../page-replacement/README.pt-BR.md), que ainda usa os números aleatórios, as
+cores e a leitura de opções deste.
 
 A explicação completa, com cada escala do exemplo resolvida à mão, está em
 [escalonamento da CPU](../notes/cpu-scheduling.pt-BR.md).

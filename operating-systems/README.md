@@ -3,9 +3,10 @@
 # Operating systems
 
 Concurrency in C with POSIX threads: two threads that avoid a deadlock, the dining philosophers, threads
-taking turns, an iterative computation held together by a barrier, and the sleeping barber. And a simulator of
-what the operating system decides by itself: which process gets the CPU. Each folder below is a work of its
-own, named after the problem it solves, with its README, its Makefile and its tests.
+taking turns, an iterative computation held together by a barrier, and the sleeping barber. And two
+simulators of what the operating system decides by itself: which process gets the CPU, and which page leaves the
+memory. Each folder below is a work of its own, named after the problem it solves, with its README, its Makefile
+and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -15,6 +16,7 @@ own, named after the problem it solves, with its README, its Makefile and its te
 | [iterative-averaging](iterative-averaging/README.md) | each cell of an array becomes the mean of its neighbours, with the array split among threads and a barrier between iterations | `c-cpp` |
 | [sleeping-barber](sleeping-barber/README.md) | a barber who sleeps until a customer arrives, and customers who wait on a chair or leave | `c-cpp` |
 | [cpu-scheduling](cpu-scheduling/README.md) | a simulator of CPU scheduling with seven policies, from first come, first served to a multilevel queue with ageing, with Gantt charts in the terminal | `c-cpp` |
+| [page-replacement](page-replacement/README.md) | a simulator of demand paging with FIFO, LRU, optimal and clock replacement, the fault rate for each number of frames, Belady's anomaly and the working set | `c-cpp` |
 
 From the root of the repository:
 
@@ -22,6 +24,7 @@ From the root of the repository:
 ./run operating-systems/dining-philosophers test       # build, check the format and run the checks of one work
 ./run operating-systems/sleeping-barber run 4 10       # run a program: 4 chairs and 10 customers
 ./run operating-systems/cpu-scheduling demo            # play a scripted session of the scheduling simulator
+./run operating-systems/page-replacement demo          # the same for the page replacement simulator
 ./run --all test                                       # test every work of the repository
 ```
 
@@ -36,5 +39,6 @@ in the container on WSL 2.
 |---|---|
 | [Synchronising threads](notes/synchronisation.md) | race conditions and mutexes, the four conditions of a deadlock, semaphores, condition variables and barriers, with a diagram for each problem of this area |
 | [CPU scheduling](notes/cpu-scheduling.md) | bursts and the ready queue, waiting, turnaround and response times, and the classic policies worked by hand on one workload |
+| [Virtual memory and page replacement](notes/page-replacement.md) | pages, frames and faults, the four policies worked by hand on one string, why more frames may fault more, and the working set |
 
 The books and manuals are in the [operating systems references](../docs/references/operating-systems.md).

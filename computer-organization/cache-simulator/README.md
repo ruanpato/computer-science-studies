@@ -175,8 +175,9 @@ print(cache.stats.hit_rate)  # 0.0
 - **Average access time.** $T = t_{\text{hit}} + m \cdot t_{\text{penalty}}$, where $m$ is the miss rate.
 
 The full explanation is in [cache memory](../notes/cache-memory.md). The
-[CPU scheduling simulator](../../operating-systems/cpu-scheduling/README.md) also chooses its policy by parameter,
-to decide which process runs next.
+[page replacement simulator](../../operating-systems/page-replacement/README.md) applies the same idea of a policy
+by parameter one level down, to the pages of virtual memory, and reads the traces of this one; the
+[CPU scheduling simulator](../../operating-systems/cpu-scheduling/README.md) does so to decide which process runs next.
 
 ## Tests
 

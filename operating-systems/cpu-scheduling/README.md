@@ -215,7 +215,8 @@ A schedule is the same on every machine because every tie has a rule:
 The seven policies share the same simulation loop. Each one is a row of the table `policies` of
 [scheduler.c](scheduler.c): a key that says who goes first, and whether it preempts, has a quantum and ages. The
 [cache simulator](../../computer-organization/cache-simulator/README.md) is built in the same way, with its
-replacement policies chosen by parameter.
+replacement policies chosen by parameter, and so is the [page replacement simulator](../page-replacement/README.md),
+which also uses the random numbers, the colours and the reading of options of this one.
 
 The full explanation, with each schedule of the example worked by hand, is in
 [CPU scheduling](../notes/cpu-scheduling.md).

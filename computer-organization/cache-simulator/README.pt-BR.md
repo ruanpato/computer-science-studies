@@ -176,8 +176,10 @@ print(cache.stats.hit_rate)  # 0.0
 - **Tempo médio de acesso.** $T = t_{\text{acerto}} + m \cdot t_{\text{penalidade}}$, onde $m$ é a taxa de falta.
 
 A explicação completa está em [memória cache](../notes/cache-memory.pt-BR.md). O
-[simulador de escalonamento da CPU](../../operating-systems/cpu-scheduling/README.pt-BR.md) também escolhe a política
-por parâmetro, para decidir qual processo roda em seguida.
+[simulador de substituição de páginas](../../operating-systems/page-replacement/README.pt-BR.md) aplica a mesma ideia de
+política por parâmetro um nível abaixo, às páginas da memória virtual, e lê os traços deste; o
+[simulador de escalonamento da CPU](../../operating-systems/cpu-scheduling/README.pt-BR.md) faz isso para decidir qual
+processo roda em seguida.
 
 ## Testes
 

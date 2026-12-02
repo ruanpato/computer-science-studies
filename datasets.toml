@@ -94,10 +94,11 @@ source = "https://wordnet.princeton.edu/license-and-commercial-use"
 
 # Titanic - Machine Learning from Disaster, the getting-started competition of Kaggle: titanic.zip with
 # train.csv (891 passengers with their outcome), test.csv (418 without) and gender_submission.csv. The files
-# are behind a Kaggle login and the acceptance of the competition rules, so url is the data page and
-# tools/fetch_dataset.py cannot download them; machine-learning/titanic-competition/fetch.py puts a zip
-# downloaded from that page, or by the Kaggle client, into data/titanic/ and checks the SHA-256 of the files
-# inside it. Used by machine-learning/titanic-competition.
+# are behind a Kaggle login and the acceptance of the competition rules, so url is the data page and kaggle
+# names the competition: tools/fetch_dataset.py checks a zip already in data/titanic/ and otherwise says how
+# to get it. machine-learning/titanic-competition/fetch.py, run on the host, puts a zip downloaded from that
+# page, or by the Kaggle client, into data/titanic/ and checks the SHA-256 of the files inside it. Used by
+# machine-learning/titanic-competition.
 [datasets.titanic]
 url = "https://www.kaggle.com/competitions/titanic/data"
 sha256 = "bb1bda464cc6819d412b41d34be69fd89d26b372dc24c09421c3dbca1b0dbe9f"

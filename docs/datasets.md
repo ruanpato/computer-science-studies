@@ -66,7 +66,7 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
 | `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes |
 | `wordnet` | WordNet 3.0 licence | [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): the release WordNet 3.0 of Princeton University, a tar.gz archive of 11,537,239 bytes, read for its index and exception files |
-| `titanic` | Kaggle competition rules | [rules of the competition](https://www.kaggle.com/competitions/titanic/rules) | [Titanic competition on Kaggle](../machine-learning/titanic-competition/README.md): `titanic.zip` of the competition, 34,877 bytes, holding `train.csv`, `test.csv` and `gender_submission.csv`; behind a Kaggle login, so `tools/fetch_dataset.py` only checks a file that is already there |
+| `titanic` | Kaggle competition rules | [rules of the competition](https://www.kaggle.com/competitions/titanic/rules) | [Titanic competition on Kaggle](../machine-learning/titanic-competition/README.md): `titanic.zip` of the competition, 34,877 bytes, holding `train.csv`, `test.csv` and `gender_submission.csv`; behind a Kaggle login, so it is fetched by hand (`kaggle = "titanic"`) and `tools/fetch_dataset.py` checks it |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -113,10 +113,11 @@ read on 2026-12-01, allow the data to be used for non-commercial purposes only, 
 academic research and education, and ask participants not to publish, redistribute or otherwise make it
 available to anyone who has not joined the competition. So nothing from the files is committed: no file, no
 row, and no group of fewer than five passengers in the aggregates the work reports. The files are reached
-only after logging in and joining the competition, so `tools/fetch_dataset.py` cannot download them;
-`machine-learning/titanic-competition/fetch.py` takes a zip downloaded from the data page (`--zip`) or
-downloads it with the Kaggle client and the user's own API token, and keeps it only when the files inside have
-these SHA-256:
+only after logging in and joining the competition, so the entry has `kaggle = "titanic"`:
+`tools/fetch_dataset.py titanic` checks the zip in `data/titanic/` and, without it, says how to get it.
+`machine-learning/titanic-competition/fetch.py`, run on the host with `uv run --no-project`, takes a zip
+downloaded from the data page (`--zip`) or downloads it with the Kaggle client and the user's own API token,
+and keeps it only when the files inside have these SHA-256:
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

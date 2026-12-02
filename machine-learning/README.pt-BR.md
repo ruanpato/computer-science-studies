@@ -2,12 +2,14 @@
 
 # Aprendizado de máquina
 
-Aprendizado de máquina em coleções reais de texto, dos arquivos brutos ao que um modelo lê. Cada pasta abaixo
-é um trabalho, com o seu README, o seu `work.toml` e os seus testes.
+Aprendizado de máquina em dados reais, dos arquivos brutos ao que um modelo lê e a quão bem ele prevê: uma
+coleção de notícias e a lista de passageiros de uma competição do Kaggle. Cada pasta abaixo é um trabalho, com
+o seu README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [covid-news-preprocessing](covid-news-preprocessing/README.pt-BR.md) | `newsprep`, um pacote e uma ferramenta de terminal: a coleção de notícias da CBC sobre COVID-19 lida e descrita, a linha malformada e os artigos repetidos descartados, e o título, a descrição e o texto de cada artigo normalizados, tokenizados, passados para minúsculas, limpos de stopwords e lematizados com o morphy do WordNet; o resultado gravado em JSON Lines com um vocabulário e um manifesto, uma amostra conferida à mão, o vocabulário depois de cada passo; o morphy comparado com o do NLTK | `python`, com a coleção e o WordNet baixados por `tools/fetch_dataset.py` |
+| [titanic-competition](titanic-competition/README.pt-BR.md) | `titanic`, um pacote e uma ferramenta de terminal para a competição Titanic do Kaggle: as listas de passageiros descritas com a sobrevivência por variável principal e gráficos SVG, atributos do título no nome, da família e da cabine, campos vazios preenchidos dentro dos folds, oito modelos comparados por validação cruzada estratificada repetida com sementes fixas, uma ablação, uma busca aleatória com a sua estimativa aninhada, uma curva de aprendizado, importância por permutação e erros por grupo; o arquivo de envio gravado e conferido contra o formato, um registro dos envios e o notebook para o Kaggle | `python`, com os arquivos da competição baixados do Kaggle pelo `fetch.py` |
 
 A partir da raiz do repositório:
 
@@ -17,6 +19,11 @@ uv run tools/fetch_dataset.py cbc-covid-news wordnet                           #
 ./run machine-learning/covid-news-preprocessing demo                          # sete cenas, sem entrada
 ./run machine-learning/covid-news-preprocessing run process                   # a coleção processada, em data/
 ./run machine-learning/covid-news-preprocessing run text "Ducks weren't wearing masks"
+uv run --no-project machine-learning/titanic-competition/fetch.py --zip CAMINHO/titanic.zip   # uma vez, no host
+./run machine-learning/titanic-competition test                               # ruff e todos os testes
+./run machine-learning/titanic-competition demo                               # sete cenas, sem entrada
+./run machine-learning/titanic-competition run compare                        # oito modelos, folds estratificados
+./run machine-learning/titanic-competition run predict --model boosting       # o arquivo de envio
 ```
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos. O README do trabalho dá os comandos
@@ -26,13 +33,17 @@ Os trabalhos desta área são escritos em Python, ao lado dos modelos clássicos
 [estudo de aprendizado de máquina](../self-study/machine-learning/README.pt-BR.md) e dos trabalhos de
 [processamento de linguagem natural](../self-study/nlp/README.pt-BR.md), cujos tokenizadores e
 classificadores leem texto do mesmo jeito. A coleção processada é a entrada da extração de tópicos que vem
-depois.
+depois. A competição Titanic aplica a prática de validação do
+[estudo de validação de modelos](https://github.com/ruanpato/computer-science-studies/issues/113): folds
+estratificados, cada passo que aprende ajustado dentro deles, e uma estimativa aninhada para um modelo
+ajustado por busca.
 
 ## Conceitos
 
 | Texto | O que explica |
 |---|---|
 | [Pré-processamento de texto](notes/text-preprocessing.pt-BR.md) | tokens e tipos, um tokenizador como lista ordenada de padrões, clíticos e siglas, caixa baixa, listas de stopwords e os seus problemas conhecidos, radicalização contra lematização, o morphy do WordNet com as suas regras de destacamento e listas de exceções, a escolha da classe gramatical por sentidos etiquetados, e o vocabulário depois de cada passo da coleção da CBC |
+| [Aprendizado supervisionado numa tabela](notes/supervised-learning-on-a-table.pt-BR.md) | linhas de base, atributos e o preenchimento de campos vazios aprendido no fit, vazamento e pipelines, validação cruzada k-fold estratificada e repetida e o que a sua dispersão diz, os modelos comparados, uma busca aleatória e a validação cruzada aninhada, curvas de aprendizado e importância por permutação, com exemplos resolvidos sobre dezesseis passageiros escritos à mão |
 
 Os livros, artigos e manuais estão nas
 [referências de aprendizado de máquina](../docs/references/machine-learning.md), e os datasets em

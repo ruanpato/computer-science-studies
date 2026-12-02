@@ -15,4 +15,6 @@ As ideias estão explicadas em [regressão linear de três maneiras](../notes/li
 e as referências estão nas [referências de estudo por conta própria](../../docs/references/self-study.md).
 
 A área de [aprendizado de máquina](../../machine-learning/README.pt-BR.md) na raiz trabalha com coleções
-reais de texto, a começar pelo [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md).
+reais de texto, a começar pelo [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),
+e com a [competição Titanic do Kaggle](../../machine-learning/titanic-competition/README.pt-BR.md), que compara
+classificadores do scikit-learn por validação cruzada estratificada com cada passo ajustado dentro dos folds.

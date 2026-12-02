@@ -15,4 +15,6 @@ The ideas are explained in [Linear regression three ways](../notes/linear-regres
 and the references are in the [self-study references](../../docs/references/self-study.md).
 
 The [machine learning](../../machine-learning/README.md) area at the root works on real collections of text,
-starting with the [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md).
+starting with the [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),
+and on the [Titanic competition on Kaggle](../../machine-learning/titanic-competition/README.md), which compares
+classifiers of scikit-learn by stratified cross-validation with every step fitted inside the folds.

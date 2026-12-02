@@ -2,4 +2,6 @@
 toolchain = "c-cpp"
 build = "make -s"
 test = "make -s test"
+run = "sh scripts/localhost.sh"
+demo = "sh scripts/demo.sh"
 clean = "make clean"

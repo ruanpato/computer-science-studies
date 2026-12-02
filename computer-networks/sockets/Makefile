@@ -1,4 +1,4 @@
-# Builds the echo servers and clients, and the HTTP client into build/.
+# Builds the echo servers and clients, the HTTP client and the benchmark into build/.
 #   make            build the programs
 #   make checked    build them again in build/checked/, with AddressSanitizer and UBSan
 #   make test       build both and run every test
@@ -9,7 +9,7 @@ CFLAGS ?= -O2 -g
 STANDARD := -std=c11 -Wall -Wextra -Wpedantic -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE
 SANITIZERS := -fsanitize=address,undefined -fno-sanitize-recover=all
 
-PROGRAMS := tcp_echo_server tcp_echo_client udp_echo_server udp_echo_client http_client unit_tests
+PROGRAMS := tcp_echo_server tcp_echo_client udp_echo_server udp_echo_client http_client echo_benchmark unit_tests
 BUILD ?= build
 HEADERS := $(wildcard src/*.h)
 COMMON := $(BUILD)/net.o $(BUILD)/options.o

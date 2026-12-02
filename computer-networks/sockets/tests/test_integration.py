@@ -473,6 +473,7 @@ class CommandLineTest(WorkTest):
             ("http_client", "https://capivara.example/"): "https needs TLS",
             ("http_client", "--header", "oi", "http://capivara.example/"): "--header takes 'Name: value'",
             ("http_client", "--pastel"): "the command line has a mistake",
+            ("echo_benchmark",): "give the port",
         }
         for command, reason in cases.items():
             with self.subTest(command=command):
@@ -492,6 +493,17 @@ class CommandLineTest(WorkTest):
         server = self.start("tcp_echo_server")
         result = run("tcp_echo_server", "--port", str(server.port))
         self.assertFailed(result, 1, f"cannot listen on port {server.port}: Address already in use. Try another")
+
+    def test_benchmark(self) -> None:
+        """The benchmark runs against both servers and prints a row of seven numbers."""
+        for program, option in [("tcp_echo_server", []), ("udp_echo_server", ["--udp"])]:
+            server = self.start(program)
+            result = run(
+                "echo_benchmark", *option, "--clients", "3", "--round-trips", "50", "--size", "100", str(server.port)
+            )
+            self.assertEqual((result.returncode, result.stderr), (0, b""))
+            self.assertEqual([float(number) for number in result.stdout.split()][:2], [3, 100])
+            self.assertEqual(len(result.stdout.split()), 7)
 
 
 @unittest.skipIf(BUILD.name == "checked", "Valgrind does not run programs built with AddressSanitizer")

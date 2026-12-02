@@ -1,0 +1,3 @@
+stderr: error: this command does not take the option: --frames
+stderr: Try: paging help
+exit 2

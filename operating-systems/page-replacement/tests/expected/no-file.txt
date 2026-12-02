@@ -1,0 +1,2 @@
+stderr: error: strings/novel.txt could not be opened; the sample strings are in strings/
+exit 1

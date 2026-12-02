@@ -1,0 +1,3 @@
+stderr: error: --policy needs one of these: fifo, lru, optimal, clock
+stderr: Try: paging help
+exit 2

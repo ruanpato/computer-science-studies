@@ -1,0 +1,7 @@
+References: strings/cookbook.txt, 12 to 5 pages
+Policy: least recently used (lru), 3 frames
+
+Page faults
+8 of 12 references, a fault rate of 66.67 %
+5 at the first use of a page, and 3 to bring back a page that had left
+exit 0

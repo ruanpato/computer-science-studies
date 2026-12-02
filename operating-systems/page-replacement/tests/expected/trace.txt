@@ -1,0 +1,13 @@
+References: ../../computer-organization/cache-simulator/traces/matrix-columns.trace, 3262 to 6 pages of 256 bytes
+
+        page faults                              fault rate
+frames     fifo       lru   optimal     clock         fifo        lru    optimal      clock
+     1     1027      1027      1027      1027      31.48 %    31.48 %    31.48 %    31.48 %
+     2      194       130       130       194       5.95 %     3.99 %     3.99 %     5.95 %
+     3      173       130        88       131       5.30 %     3.99 %     2.70 %     4.02 %
+     4      162       130        47       131       4.97 %     3.99 %     1.44 %     4.02 %
+     5        7         6         6         7       0.21 %     0.18 %     0.18 %     0.21 %
+     6        6         6         6         6       0.18 %     0.18 %     0.18 %     0.18 %
+
+With one frame for each of the 6 pages, a page faults only at its first use: 0.18 %.
+exit 0

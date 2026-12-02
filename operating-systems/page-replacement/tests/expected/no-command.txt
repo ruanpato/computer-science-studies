@@ -1,0 +1,3 @@
+stderr: error: no such command: rnu
+stderr: Try: paging help
+exit 2

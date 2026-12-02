@@ -1,0 +1,29 @@
+References: build/phases.txt, 2000 to 59 pages
+
+Fault rate against the number of frames
+ 40.0 % |
+        |
+ 36.0 % |
+        |
+ 32.0 % |
+        |
+ 28.0 % |
+        |
+ 24.0 % |   F
+        |   C
+ 20.0 % |   L
+        |
+ 16.0 % |
+        |   O   F
+ 12.0 % |       *   *
+        |       O       *   *
+  8.0 % |           O       C   *   *   *
+        |               O   O   O           *   *
+  4.0 % |                           O   O   O   O   *   *   *   *
+        |                                                   O   O   *
+  0.0 % |
+        +------------------------------------------------------------
+   frames   4   8  12  16  20  24  28  32  36  40  44  48  52  56  59
+
+F fifo, L lru, O optimal, C clock, * more than one
+exit 0

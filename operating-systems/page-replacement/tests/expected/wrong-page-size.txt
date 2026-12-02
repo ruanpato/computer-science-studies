@@ -1,0 +1,3 @@
+stderr: error: --page-size needs a power of two: such as 256 or 4096
+stderr: Try: paging help
+exit 2

@@ -1,0 +1,33 @@
+A simulator of demand paging and page replacement.
+
+  paging run STRING           one policy and one number of frames: the page faults
+  paging table STRING         the faults and the fault rate of every policy, for each number of frames
+  paging plot STRING          the same fault rates as a plot
+  paging working-set STRING   a memory that keeps the pages of the last references, however many
+  paging generate             write a random string with locality that depends only on the seed
+  paging help                 this text
+
+STRING is a file with the numbers of the pages, in the order of the references, or - for standard
+input. With --page-size it is a trace of memory accesses, 'I|R|W address [size]' in each line.
+
+Policies, for run --policy NAME (lru when there is none), and which page leaves:
+  fifo     the page that has been in memory the longest
+  lru      the page that has not been used for the longest
+  optimal  the page whose next use is the farthest, which takes knowing the future
+  clock    the first page, in a circle, not used since the hand last passed
+
+Options, with the default in parentheses:
+  --frames N        run: the number of frames (3)
+  --verbose         run: the contents of the frames after each reference, for up to 16 frames
+  --min-frames N    table and plot: the first number of frames (1)
+  --max-frames N    table and plot: the last number of frames (one for each page, up to 64)
+  --step N          table and plot: from one number of frames to the next (about 16 rows)
+  --page-size N     all but generate: STRING is a trace, and a page has N bytes, a power of two
+  --seed N          generate: the seed (1)
+  --count N         generate: the number of references (200)
+  --pages N         generate: the pages of the process (20)
+  --locality N      generate: the neighbouring pages it uses at a time (4)
+  --stay N          generate: the mean number of references before it moves to others (40)
+  --strays N        generate: the percentage of references to any page (5)
+  --no-color        no colours; the NO_COLOR variable does the same
+exit 0

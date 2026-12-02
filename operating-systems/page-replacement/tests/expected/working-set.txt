@@ -1,0 +1,19 @@
+References: build/phases.txt, 2000 to 59 pages
+
+ window   faults  fault rate  mean pages    most pages  frames  lru faults
+      1     1552     77.60 %        1.00             1       1        1552
+      2     1206     60.30 %        1.78             2       2        1140
+      4      801     40.05 %        2.88             4       3         747
+      8      414     20.70 %        4.11             8       5         262
+     16      259     12.95 %        5.37            12       6         244
+     32      232     11.60 %        7.26            16       8         234
+     64      218     10.90 %       10.76            20      11         227
+    128      191      9.55 %       16.91            33      17         197
+    256      164      8.20 %       26.63            42      27         165
+    512      104      5.20 %       39.91            51      40         120
+   1024       67      3.35 %       48.51            57      49          86
+   2048       59      2.95 %       50.76            59      51          79
+
+A window of n keeps in memory the pages of the last n references. The last two columns are LRU with
+a fixed number of frames: the mean of the working set, rounded up.
+exit 0

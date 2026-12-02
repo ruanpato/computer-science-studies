@@ -1,0 +1,2 @@
+stderr: error: ../../computer-organization/cache-simulator/traces/ping-pong.trace:4: expected a page number from 0 to 999999999: R
+exit 1

@@ -1,5 +1,7 @@
-# The page replacement simulator.
+# The page replacement simulator; run takes a command, such as: run strings/cookbook.txt --policy clock --verbose.
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "build/paging"
+demo = "sh demo.sh"
 clean = "make clean"

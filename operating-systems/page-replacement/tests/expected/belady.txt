@@ -1,0 +1,14 @@
+References: strings/belady.txt, 12 to 5 pages
+
+        page faults                              fault rate
+frames     fifo       lru   optimal     clock         fifo        lru    optimal      clock
+     1       12        12        12        12     100.00 %   100.00 %   100.00 %   100.00 %
+     2       12        12         9        12     100.00 %   100.00 %    75.00 %   100.00 %
+     3        9        10         7         9      75.00 %    83.33 %    58.33 %    75.00 %
+     4       10!        8         6        10!     83.33 %    66.67 %    50.00 %    83.33 %
+     5        5         5         5         5      41.67 %    41.67 %    41.67 %    41.67 %
+
+Belady's anomaly: fifo has 9 faults with 3 frames and 10 with 4.
+Belady's anomaly: clock has 9 faults with 3 frames and 10 with 4.
+With one frame for each of the 5 pages, a page faults only at its first use: 41.67 %.
+exit 0

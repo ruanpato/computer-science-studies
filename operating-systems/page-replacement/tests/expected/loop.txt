@@ -1,0 +1,12 @@
+References: strings/karaoke.txt, 30 to 5 pages
+
+        page faults                              fault rate
+frames     fifo       lru   optimal     clock         fifo        lru    optimal      clock
+     1       30        30        30        30     100.00 %   100.00 %   100.00 %   100.00 %
+     2       30        30        23        30     100.00 %   100.00 %    76.67 %   100.00 %
+     3       30        30        17        30     100.00 %   100.00 %    56.67 %   100.00 %
+     4       30        30        11        30     100.00 %   100.00 %    36.67 %   100.00 %
+     5        5         5         5         5      16.67 %    16.67 %    16.67 %    16.67 %
+
+With one frame for each of the 5 pages, a page faults only at its first use: 16.67 %.
+exit 0

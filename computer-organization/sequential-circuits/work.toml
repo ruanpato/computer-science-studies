@@ -1,0 +1,4 @@
+# The 6-bit adder, the registers and the state machines in VHDL, simulated by GHDL.
+toolchain = "vhdl"
+test = "sh test.sh"
+clean = "rm -rf build"

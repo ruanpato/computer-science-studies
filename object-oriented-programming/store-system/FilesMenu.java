@@ -4,7 +4,7 @@ import java.nio.file.NoSuchFileException;
 import java.util.List;
 import java.util.Scanner;
 
-/** The menu of the files: save the store, and load one that was saved. */
+/** The menu of the files: save the store, load one that was saved, and export the sales. */
 class FilesMenu {
     private Store store;
     private final Scanner in;
@@ -19,7 +19,7 @@ class FilesMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Files menu|\n|   1) Save the store to a file.|\n|   2) Load a store from a file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n|   Files menu|\n|   1) Save the store to a file.|\n|   2) Load a store from a file.|\n|   3) Export the sales to a CSV file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -27,6 +27,9 @@ class FilesMenu {
                     break;
                 case 2:
                     load();
+                    break;
+                case 3:
+                    exportSales();
                     break;
                 case 0:
                     break;
@@ -44,6 +47,14 @@ class FilesMenu {
         System.out.print("\n\n");
         FileQuestion.write(
                 in, "Store with " + contents(store), file -> StoreFile.save(file, store));
+    }
+
+    private void exportSales() {
+        System.out.print("\n\n");
+        FileQuestion.write(
+                in,
+                "Table with " + count(store.sales(), "sale"),
+                file -> SalesCsv.save(file, store.sales()));
     }
 
     /** Puts the store of the file named in the place of the open one, which a bad file leaves. */

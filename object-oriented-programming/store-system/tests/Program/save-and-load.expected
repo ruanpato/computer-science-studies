@@ -67,6 +67,7 @@ What quantity is requested:
 |   Files menu|
 |   1) Save the store to a file.|
 |   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -83,6 +84,7 @@ What quantity is requested:
 |   Files menu|
 |   1) Save the store to a file.|
 |   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -182,6 +184,7 @@ What quantity is requested:
 |   Files menu|
 |   1) Save the store to a file.|
 |   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -198,6 +201,7 @@ What quantity is requested:
 |   Files menu|
 |   1) Save the store to a file.|
 |   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 

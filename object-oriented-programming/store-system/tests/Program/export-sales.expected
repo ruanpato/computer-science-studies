@@ -1,0 +1,90 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Store with 3 products, 2 customers, 1 employee and 3 sales loaded from store-system/tests/files/festa.txt.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Table with 3 sales saved in build/store-system-sales.csv.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Could not write no-such-folder/sales.csv (NoSuchFileException). Check that its folder exists and can be written to.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

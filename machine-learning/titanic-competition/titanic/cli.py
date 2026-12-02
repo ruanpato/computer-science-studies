@@ -12,7 +12,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 from typing import TextIO
 
@@ -525,17 +525,30 @@ def cmd_log(args: argparse.Namespace, ctx: Context) -> int:
             table(
                 ("#", "date", "model", "SHA-256", "CV", "public"),
                 [
-                    (e.number, e.date, e.model, e.sha256[:12], acc(e.cv), acc(e.public))
+                    (
+                        e.number,
+                        e.date,
+                        e.model,
+                        e.sha256[:12],
+                        acc(e.cv),
+                        f"{e.public:.5f}",
+                    )
                     for e in entries
                 ],
                 numeric=(0, 4, 5),
             )
         )
-    today = args.today or datetime.now(UTC).date().isoformat()
+    today = args.today or date.today().isoformat()
     used = sum(1 for e in entries if e.date == today)
     ctx.say()
     ctx.say(
         f"logged on {today}: {used}; the rules allow {DAILY_LIMIT} a day, so {max(0, DAILY_LIMIT - used)} more fit"
+    )
+    ctx.say(
+        ctx.style.dim(
+            "today is the date of this clock (UTC in the container; --today YYYY-MM-DD for another day); "
+            "the Submit form of Kaggle shows how many are left"
+        )
     )
     return 0
 
@@ -744,7 +757,11 @@ def build_parser() -> argparse.ArgumentParser:
         "log", help="the submissions recorded in submissions.md, and how many fit today"
     )
     p.add_argument("--file", help=argparse.SUPPRESS)
-    p.add_argument("--today", help=argparse.SUPPRESS)
+    p.add_argument(
+        "--today",
+        metavar="YYYY-MM-DD",
+        help="the day to count (the date of this clock)",
+    )
     p.set_defaults(handler=cmd_log)
 
     p = sub.add_parser("demo", help="a scripted session, without input")

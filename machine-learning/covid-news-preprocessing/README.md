@@ -6,7 +6,7 @@ A pipeline that turns the CBC news collection about COVID-19 into lists of lemma
 describes its fields, drops what is broken or repeated, and passes the title, description and text of every
 article through normalisation, tokenisation, case folding, stopword removal and lemmatisation with WordNet.
 The processed collection is written in a documented format for the
-[topic extraction](https://github.com/ruanpato/computer-science-studies/issues/102) that comes next, and a
+[topic extraction](../covid-news-topics/README.md) that comes next, and a
 terminal tool shows each step on any article, sentence or word.
 
 | | |

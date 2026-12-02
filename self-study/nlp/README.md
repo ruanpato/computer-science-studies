@@ -22,4 +22,5 @@ and listed in [datasets](../../docs/datasets.md). The ideas are explained in
 
 The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),
 in the [machine learning](../../machine-learning/README.md) area, adds stopwords and lemmatisation with
-WordNet to the tokens of these works.
+WordNet to the tokens of these works, and the
+[topics of that collection](../../machine-learning/covid-news-topics/README.md) join its bigrams into one token.

@@ -6,7 +6,7 @@ Um pipeline que transforma a coleção de notícias da CBC sobre COVID-19 em lis
 descreve os seus campos, descarta o que está quebrado ou repetido e passa o título, a descrição e o texto de
 cada artigo por normalização, tokenização, caixa baixa, remoção de stopwords e lematização com o WordNet. A
 coleção processada é gravada num formato documentado para a
-[extração de tópicos](https://github.com/ruanpato/computer-science-studies/issues/102) que vem depois, e uma
+[extração de tópicos](../covid-news-topics/README.pt-BR.md) que vem depois, e uma
 ferramenta de terminal mostra cada passo em qualquer artigo, frase ou palavra.
 
 | | |

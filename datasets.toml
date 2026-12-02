@@ -89,7 +89,7 @@ file = "sentiment-labelled-sentences.zip"
 # description, text and address, in one CSV file. This is the copy on Zenodo (DOI 10.5281/zenodo.4722470) of
 # a Kaggle dataset that is no longer online. The texts belong to CBC. Zenodo labels the copy CC BY 4.0; the
 # Kaggle original was CC BY-NC-SA 4.0, the licence recorded here. Used by
-# machine-learning/covid-news-preprocessing.
+# machine-learning/covid-news-preprocessing and, from its output, machine-learning/covid-news-topics.
 [datasets.cbc-covid-news]
 url = "https://zenodo.org/records/4722470/files/cbc_news.csv?download=1"
 sha256 = "aa35306cb07a19aa813dc9ebba7e714e407f5056376fdc84239d591720e4bf3f"

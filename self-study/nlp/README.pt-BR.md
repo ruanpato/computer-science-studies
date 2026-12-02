@@ -23,4 +23,5 @@ listados em [datasets](../../docs/datasets.md). As ideias estão explicadas em
 
 O [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),
 na área de [aprendizado de máquina](../../machine-learning/README.pt-BR.md), acrescenta stopwords e
-lematização com o WordNet aos tokens destes trabalhos.
+lematização com o WordNet aos tokens destes trabalhos, e os
+[tópicos dessa coleção](../../machine-learning/covid-news-topics/README.pt-BR.md) unem os bigramas dela num token só.

@@ -119,6 +119,8 @@ para o Ridge, `power_method` para o passo da descida do gradiente e `inverse_ite
 condição.
 [k-means, PCA e misturas de gaussianas](../../self-study/machine-learning/clustering-and-mixtures/README.pt-BR.md) usa
 `symmetric_eigenpairs` para as componentes principais, `qr_decompose` para a sua SVD e `cholesky` para as densidades.
+[Métodos numéricos](../numerical-methods/README.pt-BR.md) resolve sistemas por Gauss-Seidel e os confere com `solve`,
+reconhece matrizes positivas definidas com `cholesky`, e lê os mesmos arquivos de matrizes.
 
 ### Exemplo
 

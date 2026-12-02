@@ -118,6 +118,8 @@ way: `lstsq_normal` and `lstsq_qr` for the normal equation, `cholesky` and `chol
 `power_method` for the step of gradient descent and `inverse_iteration` for the condition number.
 [k-means, PCA and Gaussian mixtures](../../self-study/machine-learning/clustering-and-mixtures/README.md) takes
 `symmetric_eigenpairs` for the principal components, `qr_decompose` for its SVD and `cholesky` for the densities.
+[Numerical methods](../numerical-methods/README.md) solves systems by Gauss-Seidel and checks them with `solve`, recognises
+positive definite matrices with `cholesky`, and reads the same matrix files.
 
 ### Example
 

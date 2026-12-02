@@ -262,7 +262,8 @@ loses the thread after a few words.
 
 Nothing above needs the units to be words. Over characters, with `_` for the space, a unigram model is the
 table of letter frequencies and a bigram model the table of letter pairs: the frequency analysis that breaks
-a substitution cipher, which a letter trigram model scores even better.
+a substitution cipher, which a letter trigram model scores even better. The work
+[Breaking the substitution cipher](../../security/breaking-substitution/README.md) does it.
 
 ## Common mistakes
 

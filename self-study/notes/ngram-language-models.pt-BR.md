@@ -267,7 +267,8 @@ fio depois de poucas palavras.
 
 Nada acima precisa que as unidades sejam palavras. Sobre caracteres, com `_` no lugar do espaço, um modelo de
 unigramas é a tabela de frequências de letras e um de bigramas a tabela de pares de letras: a análise de
-frequências que quebra uma cifra de substituição, e que um modelo de trigramas de letras pontua melhor ainda.
+frequências que quebra uma cifra de substituição, e que um modelo de trigramas de letras pontua melhor ainda. O trabalho
+[Quebrar a cifra de substituição](../../security/breaking-substitution/README.pt-BR.md) faz isso.
 
 ## Erros comuns
 

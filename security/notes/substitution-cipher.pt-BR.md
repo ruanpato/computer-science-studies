@@ -9,7 +9,8 @@ a sua inversa, quantas chaves existem, e o que a cifra não esconde.
 
 **Antes de ler:** funções e as suas inversas; fatoriais.
 **Neste repositório:** [codificação de Huffman e cifra de
-substituição](../huffman-and-substitution/README.pt-BR.md).
+substituição](../huffman-and-substitution/README.pt-BR.md), e [o ataque a
+ela](../breaking-substitution/README.pt-BR.md).
 
 ## A chave é uma permutação
 
@@ -90,7 +91,8 @@ ficam.
 
 Uma consequência que dá para medir: o tamanho de um código de Huffman depende só da lista das contagens (veja
 [codificação de Huffman](huffman-coding.pt-BR.md)), então um texto e o seu cifrado são comprimidos para o
-mesmo número de bytes. A última cena da demo do trabalho mostra isso.
+mesmo número de bytes. A última cena da demo do trabalho mostra isso. Como usar essas contagens para achar a
+chave está em [Análise de frequência](frequency-analysis.pt-BR.md).
 
 ### Caracteres fora do alfabeto
 

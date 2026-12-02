@@ -8,7 +8,8 @@ This note explains the key as a permutation, encryption and decryption as a perm
 many keys there are, and what the cipher does not hide.
 
 **Before reading:** functions and their inverses; factorials.
-**In this repository:** [Huffman coding and a substitution cipher](../huffman-and-substitution/README.md).
+**In this repository:** [Huffman coding and a substitution cipher](../huffman-and-substitution/README.md), and
+[the attack on it](../breaking-substitution/README.md).
 
 ## The key is a permutation
 
@@ -87,7 +88,8 @@ repeated words, for doubled letters as in *carro*, and for the length of each wo
 
 A consequence that can be measured: the size of a Huffman code depends only on the list of counts (see
 [Huffman coding](huffman-coding.md)), so a text and its ciphertext compress to the same number of bytes. The
-last scene of the demo of the work shows it.
+last scene of the demo of the work shows it. How to use these counts to find the key is in [Frequency
+analysis](frequency-analysis.md).
 
 ### Characters outside the alphabet
 

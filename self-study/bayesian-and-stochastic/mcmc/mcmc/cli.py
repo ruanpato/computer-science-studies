@@ -1,4 +1,5 @@
-"""The terminal interface: python -m mcmc models | sample | tune | compare | explore | balance | plot | demo."""
+"""The terminal interface: python -m mcmc models | sample | tune | compare | pymc | explore | balance | plot |
+demo."""
 
 import argparse
 import os
@@ -15,6 +16,7 @@ from markov.stationary import balance_gap, by_linear_solve
 from mcmc import diagnostics
 from mcmc.finite import snacks
 from mcmc.models import MODELS, Model, load_model, surface
+from mcmc.reference import LIMIT, against_pymc, load_reference
 from mcmc.render import correlogram, density_map, trace
 from mcmc.report import SAMPLERS, Plan, comparisons, health, race, sample
 from mcmc.samplers import Run
@@ -151,6 +153,39 @@ def compare_report(
     return lines
 
 
+def pymc_report(seed: int, style: Style) -> list[str]:
+    """Metropolis, the exact answer and the saved summaries of PyMC, one row for each number."""
+    reference = load_reference()
+    lines = against_pymc(reference, seed)
+    settings, versions = reference["settings"], reference["versions"]
+    size = f"{settings['chains']} chains of {settings['draws']:,} draws"
+    theirs = f"{settings['sampler']}, {size}, seed {settings['seed']}"
+    names = {"low": "2.5%", "high": "97.5%"}
+    rows = [
+        (
+            f"{one.model}: {names.get(one.statistic, one.statistic)} of {one.quantity}",
+            number(one.exact),
+            number(one.ours.value),
+            number(one.theirs.value),
+            f"{one.distance:.2f}",
+        )
+        for one in lines
+    ]
+    header = ("", "exact", "this work", "PyMC", "apart")
+    found = [
+        f"This work: Metropolis, 4 chains of 20,000 draws, seed {seed}.",
+        f"PyMC {versions['pymc']}: {theirs}, saved by reference/run_pymc.py.",
+        "",
+        *table(header, rows, style),
+    ]
+    wrong = [row[0] for row, one in zip(rows, lines, strict=True) if not one.agrees]
+    if wrong:
+        text = f"More than {LIMIT} standard errors apart: {', '.join(wrong)}."
+        return [*found, style.red(text)]
+    text = f"This work and PyMC are within {LIMIT} standard errors of their difference."
+    return [*found, style.green(text)]
+
+
 def balance_report(style: Style) -> list[str]:
     chain, target = snacks()
     flow = Chain(chain.states, chain.transition).transition * target[:, None]
@@ -273,6 +308,12 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     walk.add_argument(
         "--delay", type=float, default=0.08, help="seconds between draws on a terminal"
     )
+    saved = command(
+        "pymc", "the posteriors of PyMC, saved, beside the ones of this work"
+    )
+    saved.add_argument(
+        "--seed", type=int, default=2026, help="seed of this work, default 2026"
+    )
     command("balance", "detailed balance of Metropolis on three states")
     plot = command("plot", "write the SVG charts, with matplotlib")
     plot.add_argument("--out", default="build/plots", help="default build/plots")
@@ -293,6 +334,8 @@ def run(args: argparse.Namespace, out: TextIO, style: Style) -> int:
     check_numbers(args)
     if args.command == "models":
         lines = models_report(style)
+    elif args.command == "pymc":
+        lines = pymc_report(args.seed, style)
     elif args.command == "balance":
         lines = balance_report(style)
     elif args.command == "plot":

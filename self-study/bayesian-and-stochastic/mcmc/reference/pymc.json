@@ -1,0 +1,238 @@
+{
+  "versions": {
+    "pymc": "5.28.5",
+    "pytensor": "2.38.2",
+    "arviz": "0.23.4",
+    "numpy": "2.5.5"
+  },
+  "settings": {
+    "sampler": "NUTS",
+    "chains": 4,
+    "draws": 5000,
+    "tune": 1000,
+    "seed": 2026
+  },
+  "models": {
+    "mugs": {
+      "p": {
+        "mean": 0.565921028406861,
+        "sd": 0.08909679562686389,
+        "low": 0.38882980916893434,
+        "high": 0.7353505359593836,
+        "error_of_sd": 0.0005651559151512632,
+        "error_of_low": 0.0021827321011331224,
+        "error_of_high": 0.0015342848770469875,
+        "effective": 8657.601184186424,
+        "rhat": 1.0002183647044862,
+        "rank_rhat": 1.0002240209243005,
+        "standard_error": 0.0009575540487037662
+      }
+    },
+    "pastel": {
+      "mean": {
+        "mean": 117.23265084048079,
+        "sd": 2.9473783948050394,
+        "low": 111.40257256321394,
+        "high": 122.97414582825012,
+        "error_of_sd": 0.02420576045021379,
+        "error_of_low": 0.07481847967670774,
+        "error_of_high": 0.07650931232160474,
+        "effective": 15072.868303481606,
+        "rhat": 0.999970845780705,
+        "rank_rhat": 1.0000755680936697,
+        "standard_error": 0.02400700281463047
+      },
+      "variance": {
+        "mean": 110.4708376987715,
+        "sd": 44.47576588307368,
+        "low": 53.63597311008579,
+        "high": 221.69906590447164,
+        "error_of_sd": 0.5566644356088304,
+        "error_of_low": 0.3368411069695334,
+        "error_of_high": 2.441135290350985,
+        "effective": 14399.484075561799,
+        "rhat": 1.0001431614772835,
+        "rank_rhat": 1.0001185043886232,
+        "standard_error": 0.3706380220438783
+      }
+    },
+    "shelf": {
+      "a": {
+        "mean": -0.6375934270718479,
+        "sd": 0.46954518453547955,
+        "low": -1.6154141825104043,
+        "high": 0.2241581917675791,
+        "error_of_sd": 0.0035059225351451234,
+        "error_of_low": 0.013022529303177599,
+        "error_of_high": 0.008998273032936405,
+        "effective": 12099.509082074388,
+        "rhat": 1.0001314228494171,
+        "rank_rhat": 1.0001422173785206,
+        "standard_error": 0.00426867918141275
+      },
+      "b": {
+        "mean": -2.8773282415694825,
+        "sd": 0.7348099730940202,
+        "low": -4.471575759216159,
+        "high": -1.6024826006605426,
+        "error_of_sd": 0.005769154444444819,
+        "error_of_low": 0.025216267200195652,
+        "error_of_high": 0.007293428563257653,
+        "effective": 10667.628556333011,
+        "rhat": 0.9999844034554214,
+        "rank_rhat": 1.0003648543751045,
+        "standard_error": 0.0071144461980186735
+      }
+    },
+    "ridge": {
+      "x": {
+        "mean": -0.0037383373891774186,
+        "sd": 1.0126370578987778,
+        "low": -2.0013188265937223,
+        "high": 2.001440796780279,
+        "error_of_sd": 0.011935386407720572,
+        "error_of_low": 0.03549874804724262,
+        "error_of_high": 0.03708134192227963,
+        "effective": 3526.601583066885,
+        "rhat": 1.0020655159853213,
+        "rank_rhat": 1.002066979064391,
+        "standard_error": 0.017052011523900255
+      },
+      "y": {
+        "mean": -0.006161904871744025,
+        "sd": 1.012495424271396,
+        "low": -2.0003463305233127,
+        "high": 1.967573839700054,
+        "error_of_sd": 0.01196099817147432,
+        "error_of_low": 0.04142004211108319,
+        "error_of_high": 0.038717613338611345,
+        "effective": 3475.0778001753292,
+        "rhat": 1.0021443923997801,
+        "rank_rhat": 1.0021426878166373,
+        "standard_error": 0.01717555593764094
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "model": "mugs",
+      "sampler": "metropolis",
+      "scale": null,
+      "quantity": "p",
+      "effective": 4784.4637540434305,
+      "rhat": 1.0008798169854218,
+      "rank_rhat": 1.0008938005375947,
+      "standard_error": 0.0012695002987794656
+    },
+    {
+      "model": "pastel",
+      "sampler": "gibbs",
+      "scale": null,
+      "quantity": "mean",
+      "effective": 19450.741916290935,
+      "rhat": 0.9998189559717581,
+      "rank_rhat": 0.9998792986094414,
+      "standard_error": 0.020836854129626936
+    },
+    {
+      "model": "pastel",
+      "sampler": "gibbs",
+      "scale": null,
+      "quantity": "variance",
+      "effective": 18047.006554220447,
+      "rhat": 1.0000593542769374,
+      "rank_rhat": 0.9999669985135927,
+      "standard_error": 0.3331651028470087
+    },
+    {
+      "model": "shelf",
+      "sampler": "metropolis",
+      "scale": null,
+      "quantity": "a",
+      "effective": 2027.4436764346783,
+      "rhat": 1.0023383399553953,
+      "rank_rhat": 1.0022584843656475,
+      "standard_error": 0.01025065672570766
+    },
+    {
+      "model": "shelf",
+      "sampler": "metropolis",
+      "scale": null,
+      "quantity": "b",
+      "effective": 1586.0528370277184,
+      "rhat": 1.0051847975041632,
+      "rank_rhat": 1.0051544875811227,
+      "standard_error": 0.01811293283408583
+    },
+    {
+      "model": "ridge",
+      "sampler": "metropolis",
+      "scale": null,
+      "quantity": "x",
+      "effective": 265.92054946640786,
+      "rhat": 1.0103885027771897,
+      "rank_rhat": 1.0103734332611736,
+      "standard_error": 0.06227511411122171
+    },
+    {
+      "model": "ridge",
+      "sampler": "metropolis",
+      "scale": null,
+      "quantity": "y",
+      "effective": 274.3459005177597,
+      "rhat": 1.0113087014474178,
+      "rank_rhat": 1.011290592639949,
+      "standard_error": 0.0612065195857284
+    },
+    {
+      "model": "ridge",
+      "sampler": "gibbs",
+      "scale": null,
+      "quantity": "x",
+      "effective": 964.8073392873039,
+      "rhat": 1.0017898424526583,
+      "rank_rhat": 1.0017576319679624,
+      "standard_error": 0.031943791911490056
+    },
+    {
+      "model": "ridge",
+      "sampler": "gibbs",
+      "scale": null,
+      "quantity": "y",
+      "effective": 963.5786548315144,
+      "rhat": 1.0019555763261039,
+      "rank_rhat": 1.0019194287985742,
+      "standard_error": 0.03204467949996225
+    },
+    {
+      "model": "ridge",
+      "sampler": "hmc",
+      "scale": null,
+      "quantity": "x",
+      "effective": 51629.896449512606,
+      "rhat": 0.9998976953318122,
+      "rank_rhat": 1.000751928228493,
+      "standard_error": 0.004435738932738034
+    },
+    {
+      "model": "ridge",
+      "sampler": "hmc",
+      "scale": null,
+      "quantity": "y",
+      "effective": 51062.500348034824,
+      "rhat": 0.9999017980914675,
+      "rank_rhat": 1.0005027036409178,
+      "standard_error": 0.004465168528604668
+    },
+    {
+      "model": "hills",
+      "sampler": "metropolis",
+      "scale": 0.3,
+      "quantity": "x",
+      "effective": 4.10502956021515,
+      "rhat": 6.536833520971378,
+      "rank_rhat": 1.7344747714905957,
+      "standard_error": 2.984908656022438
+    }
+  ]
+}

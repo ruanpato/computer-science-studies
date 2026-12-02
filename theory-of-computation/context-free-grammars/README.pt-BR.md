@@ -305,6 +305,9 @@ do bombeamento, está em
 passo depois deste trabalho é um analisador em tempo linear, no
 [front end do compilador](../../compilers/front-end/README.pt-BR.md).
 
+O que nenhuma gramática gera, como tantos `a` quantos `b` quantos `c`, é tarefa para uma máquina com uma
+fita: o [simulador de máquinas de Turing](../turing-machines/README.pt-BR.md) é o próximo trabalho da área.
+
 ## Usando o pacote
 
 ```go

@@ -5,14 +5,15 @@
 Autômatos, gramáticas e as linguagens que eles descrevem, escritos como código que roda: um kit que lê
 autômatos finitos de arquivos de texto, roda palavras neles, converte entre os modelos, minimiza, combina e
 desenha, e os constrói a partir de expressões regulares; um gerador de analisadores léxicos que põe o kit
-para trabalhar nos tokens de uma linguagem de programação; e um kit de gramáticas livres de contexto e
-autômatos com pilha.
+para trabalhar nos tokens de uma linguagem de programação; um kit de gramáticas livres de contexto e
+autômatos com pilha; e um simulador de máquinas de Turing, com uma universal entre elas.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [automata](automata/README.pt-BR.md) | o `fa` e o pacote Go `automata`: AFD, AFN e AFN-ε, o fecho-ε, a construção de subconjuntos, a minimização por refinamento de partições, união, concatenação, estrela, complemento, interseção e diferença, a construção de Thompson a partir de expressões regulares, a eliminação de estados de volta a uma expressão, a equivalência com uma palavra mais curta que distingue, e desenhos em Graphviz. `fa regex --to min '(a\|b)*abb'` imprime o AFD de quatro estados | `go` |
 | [lexer-generator](lexer-generator/README.pt-BR.md) | o `lexgen` e o pacote Go `lexgen`: especificações de tokens com definições, regras e prioridades, um só AFD mínimo para todas as regras por autômatos de Thompson com etiquetas, a construção de subconjuntos e a minimização, classes de caracteres, o maior prefixo com linha e coluna de cada token e erro, avisos de regras que nunca vencem, e o analisador escrito como tabela, como arquivo Go ou como JSON. É o analisador léxico de Tatu, a linguagem da trilha do compilador; `lexgen tokens examples/tatu.lex examples/fibonacci.tatu` imprime 130 tokens | `go` |
 | [context-free-grammars](context-free-grammars/README.pt-BR.md) | o `cfg` e o pacote Go `cfg`: gramáticas no formato do front end do compilador, a remoção da recursão à esquerda direta, indireta e escondida, a forma normal de Chomsky etapa por etapa, a tabela do CYK com uma árvore de derivação, a contagem de árvores e a busca por palavras ambíguas, e autômatos com pilha que aceitam por estado final ou por pilha vazia, com conversões entre gramáticas e autômatos nos dois sentidos. `cfg cyk examples/arithmetic.grammar 'x+x*x'` imprime a tabela e a árvore | `go` |
+| [turing-machines](turing-machines/README.pt-BR.md) | o `tm` e o pacote Go `turing`: máquinas de uma fita ou mais em arquivos de texto, todas as configurações de uma execução, uma fita animada, um limite de passos e as execuções sem fim em que uma configuração volta, a soma em unário, a cópia de uma palavra com uma fita e com duas, o reconhecimento de aⁿbⁿcⁿ, castores ocupados, o código de uma máquina sobre 0 e 1, uma máquina universal que o roda, e o argumento da diagonal em códigos reais. `tm universal examples/unary-addition.tm 11+1` roda uma máquina diretamente e pela universal | `go` |
 
 Da raiz do repositório:
 
@@ -24,6 +25,8 @@ Da raiz do repositório:
 ./run theory-of-computation/lexer-generator demo                              # um passeio pelo lexgen, sem entrada
 ./run theory-of-computation/context-free-grammars test                        # todos os testes do kit de gramáticas
 ./run theory-of-computation/context-free-grammars demo                        # um passeio pelo cfg, sem entrada
+./run theory-of-computation/turing-machines test                              # todos os testes do simulador
+./run theory-of-computation/turing-machines demo                              # um passeio pelo tm, sem entrada
 ```
 
 No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O README do trabalho dá os comandos
@@ -40,5 +43,6 @@ pelos próximos trabalhos dessa trilha.
 | [Autômatos finitos](notes/finite-automata.pt-BR.md) | AFD, AFN e AFN-ε, o fecho-ε, a construção de subconjuntos e o seu pior caso exponencial, a minimização por refinamento de partições, expressões regulares e a construção de Thompson, propriedades de fechamento e a construção do produto, eliminação de estados e equivalência, com um exemplo resolvido de cada um nos autômatos de exemplo |
 | [Análise léxica com autômatos finitos](notes/lexical-analysis.pt-BR.md) | tokens e especificações, um AFD para todas as regras com a menor etiqueta como prioridade, a minimização que mantém as regras separadas, o maior prefixo e o seu laço de varredura com o pior caso quadrático, classes de caracteres, erros léxicos, regras que nunca vencem, e tabela, código gerado ou analisador escrito à mão, com um exemplo resolvido de cada um nas especificações de exemplo |
 | [Gramáticas livres de contexto e autômatos com pilha](notes/context-free-grammars.pt-BR.md) | derivações e árvores de derivação, a ambiguidade e os números de Catalan, a recursão à esquerda e como removê-la, a forma normal de Chomsky, o algoritmo CYK, autômatos com pilha com os seus dois jeitos de aceitar, por que gramáticas e autômatos descrevem as mesmas linguagens, e o lema do bombeamento, com um exemplo resolvido de cada um nos arquivos de exemplo |
+| [Máquinas de Turing, decidibilidade e o problema da parada](notes/decidability.pt-BR.md) | configurações e vereditos, máquinas com mais fitas, o código de uma máquina e a máquina universal, linguagens reconhecíveis e decidíveis, o argumento da diagonal, o problema da parada e o que um simulador pode fazer com ele, castores ocupados, reduções e o teorema de Rice, com um exemplo resolvido nas máquinas de exemplo |
 
 Os livros e artigos estão nas [referências de teoria da computação](../docs/references/theory-of-computation.md).

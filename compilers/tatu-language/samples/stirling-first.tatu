@@ -1,0 +1,25 @@
+// Stirling numbers of the first kind: the ways to seat n capybaras at k round tables, none of them empty.
+// c(n, k) = (n - 1) c(n - 1, k) + c(n - 1, k - 1): the last capybara sits beside one of the others, or alone.
+int stirling1(int n, int k) {
+    if (n == k) {
+        return 1;
+    }
+    if (k <= 0 || n < k) {
+        return 0;
+    }
+    return (n - 1) * stirling1(n - 1, k) + stirling1(n - 1, k - 1);
+}
+
+// Prints the triangle, one value per line and row by row: c(1, 1), c(2, 1), c(2, 2), c(3, 1)...
+void main() {
+    int rows = 8;
+    int n = 1;
+    while (n <= rows) {
+        int k = 1;
+        while (k <= n) {
+            print(stirling1(n, k));
+            k = k + 1;
+        }
+        n = n + 1;
+    }
+}

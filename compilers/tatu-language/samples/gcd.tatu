@@ -1,0 +1,58 @@
+// The greatest common divisor, two ways: the largest square tile that covers the armadillo's kitchen floor.
+int steps = 0;
+
+// Euclid: the divisors that a and b share are those that b and a % b share.
+int gcd(int a, int b) {
+    steps = steps + 1;
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+
+// The same idea with a ruler: cut the longer side by the shorter one until the two are equal.
+int gcd_by_cutting(int a, int b) {
+    while (a != b) {
+        if (a > b) {
+            a = a - b;
+        } else {
+            b = b - a;
+        }
+    }
+    return a;
+}
+
+bool coprime(int a, int b) {
+    return gcd(a, b) == 1;
+}
+
+// The sides of a floor, the side of its largest tile, how many tiles it takes and the calls of gcd.
+// Returns whether the two methods agree.
+bool tile(int width, int length) {
+    steps = 0;
+    int side = gcd(width, length);
+    print(width, length, side, width / side * (length / side), steps);
+    return side == gcd_by_cutting(width, length);
+}
+
+int main() {
+    bool agree = tile(48, 36);
+    agree = tile(1071, 462) && agree;
+    agree = tile(610, 377) && agree;
+    agree = tile(1000, 1) && agree;
+    agree = tile(252, 252) && agree;
+    // How many of the numbers from 1 to 36 share no divisor with 36.
+    int count = 0;
+    int n = 1;
+    while (n <= 36) {
+        if (coprime(n, 36)) {
+            count = count + 1;
+        }
+        n = n + 1;
+    }
+    print(count);
+    if (!agree) {
+        return 1;
+    }
+    return 0;
+}

@@ -1,0 +1,17 @@
+// Factorials by recursion: in how many orders can n capybaras queue for one hot tub?
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+// Prints 0! to 12!, the last factorial that fits in an int.
+void main() {
+    int last = 12;
+    int n = 0;
+    while (n <= last) {
+        print(factorial(n));
+        n = n + 1;
+    }
+}

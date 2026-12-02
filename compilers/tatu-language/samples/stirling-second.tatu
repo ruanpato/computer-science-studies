@@ -1,0 +1,25 @@
+// Stirling numbers of the second kind: the ways to put n odd socks in k equal drawers, none of them empty.
+// S(n, k) = k S(n - 1, k) + S(n - 1, k - 1): the last sock joins one of the k drawers, or gets its own.
+int stirling2(int n, int k) {
+    if (n == k) {
+        return 1;
+    }
+    if (k <= 0 || n < k) {
+        return 0;
+    }
+    return k * stirling2(n - 1, k) + stirling2(n - 1, k - 1);
+}
+
+// Prints the triangle, one value per line and row by row: S(1, 1), S(2, 1), S(2, 2), S(3, 1)...
+void main() {
+    int rows = 8;
+    int n = 1;
+    while (n <= rows) {
+        int k = 1;
+        while (k <= n) {
+            print(stirling2(n, k));
+            k = k + 1;
+        }
+        n = n + 1;
+    }
+}

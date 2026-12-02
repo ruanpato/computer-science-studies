@@ -1,0 +1,41 @@
+// Fibonacci numbers, by recursion and by a loop: the armadillo that digs slowly and the one in a hurry.
+int calls = 0;
+
+// The definition, read aloud. It computes the same numbers over and over, and counts its own calls.
+int slow(int n) {
+    calls = calls + 1;
+    if (n < 2) {
+        return n;
+    }
+    return slow(n - 1) + slow(n - 2);
+}
+
+// Only the last two numbers are kept.
+int fast(int n) {
+    int a = 0;
+    int b = 1;
+    while (n > 0) {
+        int next = a + b;
+        a = b;
+        b = next;
+        n = n - 1;
+    }
+    return a;
+}
+
+// One line for each n: n, its Fibonacci number, and the calls the recursion made. Then the 40th, for which
+// the recursion would make more than three hundred million calls.
+int main() {
+    int n = 0;
+    while (n <= 15) {
+        calls = 0;
+        int number = slow(n);
+        if (number != fast(n)) {
+            return 1;
+        }
+        print(n, number, calls);
+        n = n + 1;
+    }
+    print(40, fast(40));
+    return 0;
+}

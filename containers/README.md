@@ -188,7 +188,9 @@ label `io.github.ruanpato.computer-science-studies.cache`. `./run` mounts a name
 Downloading needs the network, which a work turns on with `network = true` in its `work.toml`.
 
 Cabal looks up the package index of Hackage even for a package that only needs `base`, so a Haskell work
-built with `cabal` needs `network = true`; `ghc` alone works without the network.
+built with `cabal` needs `network = true`, or an empty file in `--config-file` when it uses only the packages
+that come with GHC, as in the [Scheme interpreter](../programming-languages/scheme-interpreter/container.sh).
+`ghc` alone works without the network.
 
 ## Services
 

@@ -190,7 +190,10 @@ rótulo `io.github.ruanpato.computer-science-studies.cache`. O `./run` monta um 
 novo. Baixar precisa de rede, que um trabalho liga com `network = true` no seu `work.toml`.
 
 O Cabal consulta o índice de pacotes do Hackage mesmo para um pacote que só depende de `base`, então um
-trabalho em Haskell compilado com `cabal` precisa de `network = true`; o `ghc` sozinho funciona sem rede.
+trabalho em Haskell compilado com `cabal` precisa de `network = true`, ou de um arquivo vazio em
+`--config-file` quando só usa os pacotes que vêm com o GHC, como no
+[interpretador de Scheme](../programming-languages/scheme-interpreter/container.sh). O `ghc` sozinho funciona
+sem rede.
 
 ## Serviços
 

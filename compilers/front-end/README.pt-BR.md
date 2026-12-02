@@ -107,6 +107,10 @@ Os erros são relatados com a linha e a coluna, como em `bad.grammar:1:15: error
 write ε (or %empty) to mean the empty string`. Um não terminal que não deriva nenhuma cadeia de terminais é
 um erro; um que o símbolo inicial nunca alcança é um aviso.
 
+O [kit de gramáticas livres de contexto](../../theory-of-computation/context-free-grammars/README.pt-BR.md) lê os
+mesmos arquivos: remove a recursão à esquerda, converte para a forma normal de Chomsky e procura palavras
+ambíguas.
+
 ## A gramática de Tatu
 
 [examples/tatu.grammar](examples/tatu.grammar) é a gramática de Tatu, a linguagem da trilha do compilador;

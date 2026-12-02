@@ -102,6 +102,9 @@ Mistakes are reported with the line and the column, as in `bad.grammar:1:15: err
 write ε (or %empty) to mean the empty string`. A non-terminal that derives no string of terminals is an
 error; one that the start symbol never reaches is a warning.
 
+The [context-free grammar toolkit](../../theory-of-computation/context-free-grammars/README.md) reads the same
+files: it removes left recursion, converts to Chomsky normal form and looks for ambiguous words.
+
 ## The grammar of Tatu
 
 [examples/tatu.grammar](examples/tatu.grammar) is the grammar of Tatu, the language of the compiler track;

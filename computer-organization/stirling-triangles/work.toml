@@ -1,6 +1,7 @@
 # The Stirling number triangles in RISC-V assembly, run in RARS without its window; tests/run-tests.sh
-# compares what they print.
+# compares what they print, and compare.sh, on the host, runs them and the C programs of c-version/.
 toolchain = "riscv"
 test = "sh tests/run-tests.sh"
 run = "sh run-program.sh"
+demo = "sh demo.sh"
 clean = "rm -rf build"

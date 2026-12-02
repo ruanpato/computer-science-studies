@@ -1,0 +1,11 @@
+c A guess that fails: sat solve --trace --branch first examples/conflict.cnf
+c var 1 a
+c var 2 b
+c var 3 c
+c var 4 d
+p cnf 4 5
+-1 2 0
+-1 -2 3 0
+-2 -3 0
+1 4 0
+-4 2 3 0

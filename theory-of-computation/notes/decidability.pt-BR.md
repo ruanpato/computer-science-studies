@@ -392,7 +392,8 @@ linguagens. Quase toda linguagem está na caixa de fora.
 7. Na demonstração sobre $A_{TM}$, onde importa que $H$ sempre pare? Repita a construção com a máquina
    universal no lugar de $H$, e diga o que $D$ faz no próprio código.
 
-A próxima pergunta é quanto tempo um problema decidível leva, e é aí que começa o estudo da complexidade.
+A próxima pergunta é quanto tempo um problema decidível leva:
+[NP-completude, SAT e reduções](np-completeness.pt-BR.md).
 
 ## Referências
 

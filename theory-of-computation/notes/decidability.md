@@ -386,7 +386,8 @@ language is in the outermost box.
 7. In the proof about $A_{TM}$, where does it matter that $H$ always stops? Repeat the construction with the
    universal machine in the place of $H$, and say what $D$ does on its own code.
 
-The next question is how much time a decidable problem takes, which is where the study of complexity begins.
+The next question is how much time a decidable problem takes:
+[NP-completeness, SAT and reductions](np-completeness.md).
 
 ## References
 

@@ -4,7 +4,8 @@
 
 `ptindex` turns texts in Portuguese into terms and builds a positional inverted index from them. The analysis
 knows the pronouns attached to verbs, the stopwords and the RSLP stemmer. The index answers words and phrases
-in milliseconds, is saved in a documented format, and is a package that other works import.
+in milliseconds, is saved in a documented format, and is a package that other works import, as the [retrieval
+models](../retrieval-models/README.md) do.
 
 | | |
 |---|---|

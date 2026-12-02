@@ -4,7 +4,8 @@
 
 O `ptindex` transforma textos em português em termos e constrói com eles um índice invertido posicional. A
 análise conhece os pronomes ligados aos verbos, as stopwords e o stemmer RSLP. O índice responde a palavras e
-frases em milissegundos, é salvo em um formato documentado e é um pacote que outros trabalhos importam.
+frases em milissegundos, é salvo em um formato documentado e é um pacote que outros trabalhos importam, como
+fazem os [modelos de recuperação](../retrieval-models/README.pt-BR.md).
 
 | | |
 |---|---|

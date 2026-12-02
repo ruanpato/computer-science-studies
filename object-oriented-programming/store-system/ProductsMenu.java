@@ -12,10 +12,12 @@ import java.util.Scanner;
  * not done and why, and the menu goes on.
  */
 class ProductsMenu {
+    private final Store store;
     private final Catalog catalog;
     private final Scanner in;
 
     public ProductsMenu(Store store, Scanner in) {
+        this.store = store;
         this.catalog = store.catalog();
         this.in = in;
     }
@@ -146,9 +148,13 @@ class ProductsMenu {
                         + "|\nWhat quantity is requested: ");
         int quantity = Input.nextInt(in);
         try {
-            String rule = product.pricingRule();
-            Money value = product.sell(quantity);
-            System.out.print("\n\n|   Total: " + value + " (" + rule + ")|\n|   Sale made.|\n\n\n");
+            Sale sale = store.sell(product.name(), quantity);
+            System.out.print(
+                    "\n\n|   Total: "
+                            + sale.total()
+                            + " ("
+                            + sale.rule()
+                            + ")|\n|   Sale made.|\n\n\n");
         } catch (InsufficientStockException e) {
             System.out.print(
                     "\n\n|   Less in stock than requested.|\n|   Quantity in stock: "
@@ -156,7 +162,7 @@ class ProductsMenu {
                             + "|\n|   Quantity requested: "
                             + e.requested()
                             + "|\n|   Sale not made.|\n\n\n");
-        } catch (InvalidQuantityException e) {
+        } catch (UnknownProductException | InvalidQuantityException e) {
             System.out.print("\n\n|   " + e.getMessage() + "|\n|   Sale not made.|\n\n\n");
         }
     }

@@ -14,7 +14,7 @@ interface Printable {
 
     /** A table with one row per item, whatever the class of each one. */
     static Table table(List<? extends Printable> items) {
-        Table table = new Table(false, "Kind", "Name", "Summary");
+        Table table = new Table(0, "Kind", "Name", "Summary");
         for (Printable item : items) {
             table.add(item.kind(), item.name(), item.summary());
         }

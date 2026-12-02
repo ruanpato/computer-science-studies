@@ -80,7 +80,7 @@ class PrintableTest {
 
     @Test
     void aRowNeedsOneCellPerColumn() {
-        Table table = new Table(false, "Kind", "Name");
+        Table table = new Table(0, "Kind", "Name");
 
         assertThrows(IllegalArgumentException.class, () -> table.add("only one"));
     }

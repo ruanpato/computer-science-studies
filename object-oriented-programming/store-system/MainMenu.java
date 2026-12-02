@@ -14,7 +14,7 @@ class MainMenu {
         int choice;
         do {
             System.out.print(
-                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   0) Exit|\n\n\n");
+                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   5) Sales menu.|\n|   0) Exit|\n\n\n");
             choice = Input.nextInt(in);
             switch (choice) {
                 case 1:
@@ -31,6 +31,9 @@ class MainMenu {
                             "\n\n|   Everything in the store|\n"
                                     + Printable.table(store.everything())
                                     + "\n\n");
+                    break;
+                case 5:
+                    new SalesMenu(store, in).show();
                     break;
                 case 0:
                     exit();

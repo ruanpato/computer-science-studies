@@ -14,11 +14,17 @@ final class Require {
 
     /** An amount of money of 0 or more, and below a limit that no price comes near. */
     static Money price(String what, Money value) {
-        if (value.compareTo(Money.ZERO) < 0) {
-            throw new InvalidPriceException(what, "a number of 0 or more", value.decimal());
-        }
+        notNegative(what, value);
         if (value.compareTo(PRICE_LIMIT) >= 0) {
             throw new InvalidPriceException(what, "below " + PRICE_LIMIT, value.decimal());
+        }
+        return value;
+    }
+
+    /** An amount of money of 0 or more, with no limit: a total can be larger than any price. */
+    static Money notNegative(String what, Money value) {
+        if (value.compareTo(Money.ZERO) < 0) {
+            throw new InvalidPriceException(what, "a number of 0 or more", value.decimal());
         }
         return value;
     }

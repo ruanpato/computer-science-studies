@@ -1,0 +1,260 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   No sale yet. Option 2 of the products menu sells a product.|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   No sale yet. Option 2 of the products menu sells a product.|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 30|
+What quantity is requested: 
+
+|   Total: 4 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 150|
+What quantity is requested: 
+
+|   Total: 15 (unit price)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 48|
+What quantity is requested: 
+
+|   Total: 20.8 (plus 1.5 deposit a bottle)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 15|
+What quantity is requested: 
+
+|   Less in stock than requested.|
+|   Quantity in stock: 15|
+|   Quantity requested: 100|
+|   Sale not made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 27|
+What quantity is requested: 
+
+|   Total: 10 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Totals per product|
+|   Kind              Product                      Sales  Units  Total|
+|   Returnable drink  Litrão Estupidamente Gelado      1      2   20.8|
+|   Drink             Corote                           1     10     15|
+|   Snack             Pastel de Vento                  2     10     14|
+|   Everything                                         4     22   49.8|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

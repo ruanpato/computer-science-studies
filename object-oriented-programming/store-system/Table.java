@@ -3,14 +3,14 @@ import java.util.List;
 
 /**
  * Rows of text laid out in columns, each as wide as its widest cell, inside the frame of the menus.
- * The first row is the header; the last column can be aligned to the right, for amounts.
+ * The first row is the header; the last columns can be aligned to the right, for numbers.
  */
 final class Table {
     private final List<String[]> rows = new ArrayList<>();
-    private final boolean lastColumnToTheRight;
+    private final int columnsToTheRight;
 
-    Table(boolean lastColumnToTheRight, String... header) {
-        this.lastColumnToTheRight = lastColumnToTheRight;
+    Table(int columnsToTheRight, String... header) {
+        this.columnsToTheRight = columnsToTheRight;
         rows.add(header);
     }
 
@@ -36,7 +36,7 @@ final class Table {
         for (String[] row : rows) {
             text.append("|   ");
             for (int c = 0; c < columns; c++) {
-                boolean right = lastColumnToTheRight && c == columns - 1;
+                boolean right = c >= columns - columnsToTheRight;
                 String format = "%" + (right ? "" : "-") + widths[c] + "s";
                 text.append(String.format(format, row[c]));
                 text.append(c == columns - 1 ? "|\n" : "  ");

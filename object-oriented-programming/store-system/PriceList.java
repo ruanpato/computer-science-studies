@@ -15,7 +15,7 @@ final class PriceList {
      * @throws InvalidQuantityException if the quantity is negative
      */
     static Table table(List<? extends Product> items, int quantity) {
-        Table table = new Table(true, "Kind", "Name", "Rule", "Total");
+        Table table = new Table(1, "Kind", "Name", "Rule", "Total");
         for (Product item : items) {
             table.add(
                     item.kind(),

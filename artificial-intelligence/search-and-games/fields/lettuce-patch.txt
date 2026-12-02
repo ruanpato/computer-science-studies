@@ -1,0 +1,5 @@
+# The lettuce patch of Dona Cotinha, who insists that the round things are cabbages.
+# Small enough to search by hand. With the heuristic 'sum', A* walks past the first bomb and comes back.
+S*.
+.*.
+*..

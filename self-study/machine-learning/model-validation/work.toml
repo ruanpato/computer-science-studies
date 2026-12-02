@@ -1,6 +1,8 @@
 # Cross-validation, the bias-variance decomposition, learning and validation curves, leakage and nested
-# cross-validation from scratch with NumPy.
+# cross-validation from scratch with NumPy, compared with scikit-learn, and a case study on a public dataset.
 # The models come from the neighbouring works, put on the path by validation/neighbours.py.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m validation"
+demo = "python -m validation demo"
 clean = "rm -rf build"

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Checks the model validation work: the format and the lint of ruff, then the unit tests of tests/ with
-# unittest. Each check passes when its command exits with 0, and shows what the command printed when it fails.
+# unittest, among them the comparison with scikit-learn and the terminal interface from end to end. Each check
+# passes when its command exits with 0, and shows what the command printed when it fails.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p build
@@ -17,7 +18,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: folds, curves, the decomposition, leaks and intervals" \
+check unit "the tests of tests/: folds, curves, the decomposition, leaks, scikit-learn and the interface" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

@@ -1,0 +1,8 @@
+# Markov chain Monte Carlo in Python with NumPy: random-walk Metropolis-Hastings, Gibbs sampling and Hamiltonian
+# Monte Carlo, with autocorrelation, effective sample size and R-hat, on posteriors whose exact answer comes from a
+# closed form or from quadrature; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m mcmc"
+demo = "python -m mcmc demo"
+clean = "rm -rf build"

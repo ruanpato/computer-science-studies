@@ -1,0 +1,32 @@
+mugs
+Sir Pounce breaks a mug on some of his walks. He was thought to do it in 4 of 10, and did it in 13 of 20: the posterior of the share is Beta(17, 13).
+
+exact     mean        sd     2.5%    97.5%
+p      0.56667  0.089001  0.38936  0.73554
+
+pastel
+The fair of Brejo sells a pastel of 120 grams, they say. Twelve were weighed, and both the mean weight and the variance from one pastel to the next are unknown.
+
+exact       mean      sd    2.5%   97.5%
+mean      117.23  2.9261  111.43  123.03
+variance  111.31  45.441  54.023  225.59
+
+shelf
+How far from the edge is a mug safe from Sir Pounce? Mugs stood at six distances, eight at each one, and the logit of the chance of a broken mug is a + b z, with z the distance in tens of centimetres from 15.
+
+exact      mean       sd     2.5%    97.5%
+a      -0.63248  0.46886   -1.603  0.24024
+b       -2.8714   0.7338  -4.4637  -1.5954
+
+ridge
+Two standard normals with a correlation of 0.95: a narrow ridge along the diagonal. A step along one axis soon falls off it, so the samplers that move that way advance slowly.
+
+exact  mean  sd   2.5%  97.5%
+x         0   1  -1.96   1.96
+y         0   1  -1.96   1.96
+
+hills
+Half of the time a normal around -6 and half of the time another around 6, with a valley between them that small steps never cross.
+
+exact  mean      sd     2.5%   97.5%
+x         0  6.0828  -7.6449  7.6449

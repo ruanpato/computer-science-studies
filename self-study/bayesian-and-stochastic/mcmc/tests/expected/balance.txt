@@ -1,0 +1,17 @@
+Sir Pounce picks a snack with weights 1, 2 and 3. Metropolis proposes one of the other two, and accepts
+with probability min(1, weight of the new one / weight of the old one).
+
+from \ to     tuna   cheese  pastel
+tuna             0      0.5     0.5
+cheese        0.25     0.25     0.5
+pastel     0.16667  0.33333     0.5
+
+The flow from each row to each column, target * probability
+from \ to      tuna    cheese    pastel
+tuna              0  0.083333  0.083333
+cheese     0.083333  0.083333   0.16667
+pastel     0.083333   0.16667      0.25
+
+The table is symmetric up to 0e+00: detailed balance.
+Stationary distribution by linear solve: tuna 0.1667  cheese 0.3333  pastel 0.5000.
+Weights over their sum:                  tuna 0.1667  cheese 0.3333  pastel 0.5000.

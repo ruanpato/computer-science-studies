@@ -466,7 +466,7 @@ $vwx$ has at most $p$ symbols, so it cannot have both an $a$ and a $c$. Then $uv
 two letters and no more of a third: it is not in $L$, for any split.
 
 A stack can compare two counts, and comparing them spends one of them. What recognises $a^n b^n c^n$ is a
-machine that can go back and read what it wrote: a Turing machine, the next step of the hierarchy.
+machine that can go back and read what it wrote: a [Turing machine](decidability.md), the next step of the hierarchy.
 
 | Question about context-free languages | |
 |---|---|

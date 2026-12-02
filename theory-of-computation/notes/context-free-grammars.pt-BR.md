@@ -475,7 +475,7 @@ $vwx$ tem no máximo $p$ símbolos, e não pode ter um $a$ e um $c$. Então $uv^
 letras e não tem mais de uma terceira: não está em $L$, seja qual for a divisão.
 
 Uma pilha consegue comparar duas contagens, e comparar gasta uma delas. O que reconhece $a^n b^n c^n$ é uma
-máquina que pode voltar e ler o que escreveu: uma máquina de Turing, o próximo passo da hierarquia.
+máquina que pode voltar e ler o que escreveu: uma [máquina de Turing](decidability.pt-BR.md), o próximo passo da hierarquia.
 
 | Pergunta sobre linguagens livres de contexto | |
 |---|---|

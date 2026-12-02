@@ -66,6 +66,7 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
 | `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes |
 | `wordnet` | WordNet 3.0 licence | [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): the release WordNet 3.0 of Princeton University, a tar.gz archive of 11,537,239 bytes, read for its index and exception files |
+| `titanic` | Kaggle competition rules | [rules of the competition](https://www.kaggle.com/competitions/titanic/rules) | [Titanic competition on Kaggle](../machine-learning/titanic-competition/README.md): `titanic.zip` of the competition, 34,877 bytes, holding `train.csv`, `test.csv` and `gender_submission.csv`; behind a Kaggle login, so `tools/fetch_dataset.py` only checks a file that is already there |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -105,6 +106,27 @@ https://doi.org/10.5281/zenodo.4722470.
 database to be used, copied, modified and distributed for any purpose, with the copyright notice kept on every
 copy; the archive holds the licence as `WordNet-3.0/LICENSE`. The licence was read on 2026-12-01, in the copy
 of its page in the Internet Archive of 2025-01-07. The work reads the archive without unpacking it.
+
+`titanic` is the data of "Titanic - Machine Learning from Disaster", the getting-started competition of
+Kaggle (2012, no end date). Its data page gives the licence as "Subject to Competition Rules", and the rules,
+read on 2026-12-01, allow the data to be used for non-commercial purposes only, for the competition and for
+academic research and education, and ask participants not to publish, redistribute or otherwise make it
+available to anyone who has not joined the competition. So nothing from the files is committed: no file, no
+row, and no group of fewer than five passengers in the aggregates the work reports. The files are reached
+only after logging in and joining the competition, so `tools/fetch_dataset.py` cannot download them;
+`machine-learning/titanic-competition/fetch.py` takes a zip downloaded from the data page (`--zip`) or
+downloads it with the Kaggle client and the user's own API token, and keeps it only when the files inside have
+these SHA-256:
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `train.csv` | 61,194 | `7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f` |
+| `test.csv` | 28,629 | `56023b9948236f3c7a1c9448fcf418b283e109ef177fa8c7e069158dd7dd52b2` |
+| `gender_submission.csv` | 3,258 | `7a262a7f4cb807f53911dccc84257ed3976b21b7b50ffc468b58446bff8bb6a4` |
+
+The SHA-256 in `datasets.toml` is that of the zip downloaded from the data page on 2026-12-01. The citation
+the competition page gives: Will Cukierski. Titanic - Machine Learning from Disaster.
+https://www.kaggle.com/competitions/titanic, 2012. Kaggle.
 
 ## Datasets that come with a library
 

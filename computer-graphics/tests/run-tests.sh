@@ -1,8 +1,8 @@
 #!/bin/sh
-# Checks the pages of one work of the area and the scripts they run, and compares what each check prints
-# with tests/expected/<work>/. The pages are validated, their references listed and loaded from the web
-# service; each script runs under Node.js with three.js replaced by recorders (tests/trace.mjs), and its
-# trace is compared. No browser is needed, so what a page draws is not checked.
+# Checks the pages of one work of the area and the scripts they run: the format, the lint and the markup of
+# each file are compared with tests/expected/<work>/. The page of the scene is then opened in a browser without a
+# window, with the tests of the work itself. The study scripts run under Node.js with three.js replaced by
+# recorders (tests/trace.mjs), and their traces are compared, so what those pages draw is not checked.
 #
 #   sh tests/run-tests.sh <work>            check, for example: sh tests/run-tests.sh threejs-scene
 #   sh tests/run-tests.sh <work> --record   write the expected files from what the checks print now
@@ -14,11 +14,11 @@ record=no
 case "$work" in
     threejs-scene)
         pages=threejs-scene/index.html stylesheets=threejs-scene/style.css
-        scripts=threejs-scene/script.js modules=threejs-scene/script.js ;;
+        scripts="$(echo threejs-scene/*.js threejs-scene/*.mjs threejs-scene/tests/*.mjs) threejs-scene/package.json" ;;
     threejs-basics)
         pages="threejs-basics/learning-0.html threejs-basics/learning-1.html"
         stylesheets=threejs-basics/style.css
-        scripts="threejs-basics/learning-0.js threejs-basics/learning-1.js" modules= ;;
+        scripts="threejs-basics/learning-0.js threejs-basics/learning-1.js" ;;
     *)
         echo "usage: sh tests/run-tests.sh threejs-scene|threejs-basics [--record]" >&2
         exit 2 ;;
@@ -55,7 +55,7 @@ format() {
 
 # What eslint says of each script, in the rules of eslint.config.js, without line numbers.
 lint() {
-    eslint $scripts $shared > "$build/lint.log" 2>&1
+    eslint $(echo "$scripts" | sed 's/[^ ]*\.json//') $shared > "$build/lint.log" 2>&1
     echo "exit $?"
     sed -e "s#^$(pwd)/##" -e 's/^ *[0-9]*:[0-9]* *//' "$build/lint.log"
 }
@@ -74,14 +74,12 @@ validate() {
     done
 }
 
-# The title of each page, each file it loads, and each module a module script imports outside comments:
-# a local file is present or missing.
+# The title of each page and each file it loads: a local file is present or missing.
 references() {
-    for file in $pages $modules; do
+    for file in $pages; do
         echo "$file"
         sed -n 's#.*<title>\(.*\)</title>.*#    title: \1#p' "$file"
-        grep -v '^ *//' "$file" | grep -o -e '\(src\|href\)=["'"'"'][^"'"'"']*' -e 'from "[^"]*' |
-            sed 's/^[a-z]*=["'"'"']//; s/^from "//' |
+        grep -o '\(src\|href\)=["'"'"'][^"'"'"']*' "$file" | sed 's/^[a-z]*=["'"'"']//' |
             while read -r ref; do
                 case "$ref" in
                     http:* | https:*) echo "    $ref: on the web" ;;
@@ -94,15 +92,23 @@ references() {
 check format "the pages, stylesheets and scripts follow prettier" format
 check lint "the scripts pass the rules of eslint.config.js" lint
 check validate "the pages follow html-validate:standard and the stylesheets are valid CSS" validate
-check references "the title of each page, the files it loads and the modules it imports" references
-check served "each page and its local files load from the web service" \
-    sh -c "node tests/served.mjs $work; echo \"exit \$?\""
 if [ "$work" = threejs-scene ]; then
-    check scene "the three.js scene: what it builds, the models it loads, its keys, GUI and frames" \
-        sh -c 'node tests/trace.mjs scene threejs-scene/script.js; echo "exit $?"'
-    check scene-early-roll "ticking RollX before Pickle Rick loads keeps the frames coming" \
-        sh -c 'node tests/trace.mjs scene-early-roll threejs-scene/script.js; echo "exit $?"'
+    [ "$record" = yes ] && exit 0
+    if node --test --test-reporter=spec threejs-scene/tests/*.test.mjs > "$build/node-test.txt" 2>&1; then
+        passed=$((passed + 1)); echo "ok      node-test: the objects of the scene, and the page in a browser"
+    else
+        failed=$((failed + 1)); echo "FAILED  node-test: the objects of the scene, and the page in a browser"
+    fi
+    sed 's/^/        | /' "$build/node-test.txt"
+    if (cd threejs-scene && node tests/demo.mjs) > "$build/demo.txt" 2>&1; then
+        passed=$((passed + 1)); echo "ok      demo: the demo plays to the end, and each step does what it says"
+    else
+        failed=$((failed + 1)); echo "FAILED  demo: the demo plays to the end"; sed 's/^/        | /' "$build/demo.txt"
+    fi
 else
+    check references "the title of each page and the files it loads" references
+    check served "each page and its local files load from the web service" \
+        sh -c "node tests/served.mjs $work; echo \"exit \$?\""
     check learning-0 "the first study page: a spinning cube, then the part on groups" \
         sh -c 'node tests/trace.mjs script threejs-basics/learning-0.js; echo "exit $?"'
     check learning-1 "the second study page: the part on groups" \

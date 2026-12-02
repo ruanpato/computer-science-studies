@@ -1,7 +1,9 @@
-# The three.js scene with Mew, Pickle Rick and their friends; the tests validate and trace it, and load it
-# from the web service.
+# The three.js scene of the bus stop. The build copies three.js from the node image; the tests open the page of the
+# web service in Chromium and look at what it draws.
 toolchain = "node"
 services = ["web"]
+build = "sh copy-three.sh"
 test = "cd .. && sh tests/run-tests.sh threejs-scene"
 run = "cd .. && sh tests/open.sh threejs-scene"
+demo = "node tests/demo.mjs"
 clean = "rm -rf build"

@@ -2,16 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Three.js scene</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The bus stop</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./style.css" />
-    <!--Calls script three.js from CDN-->
-    <script src="http://threejs.org/build/three.min.js"></script>
-    <script src="http://threejs.org/examples/js/libs/tween.min.js"></script>
-    <script src="http://threejs.org/examples/js/libs/stats.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js"></script>
+    <!-- copy-three.sh puts three.js in build/three, in the version of package-lock.json. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./build/three/three.module.js",
+          "three/addons/": "./build/three/addons/"
+        }
+      }
+    </script>
   </head>
   <body>
-    <!--Calls code-->
+    <p id="loading">
+      The scene is loading. If this text stays here, three.js may be missing:
+      run
+      <code>sh copy-three.sh</code> in the folder of this page, as its README
+      says, and serve the page over HTTP.
+    </p>
+    <p id="keys">Drag to look around. W A S D walk, E and Q go up and down.</p>
     <script type="module" src="./script.js"></script>
   </body>
 </html>

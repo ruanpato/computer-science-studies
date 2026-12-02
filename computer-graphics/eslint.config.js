@@ -1,8 +1,6 @@
 // The rules of eslint for the scripts of the area: names that are not declared, not used or declared twice,
-// var, and loose comparisons. script.js is an ES module that runs in a browser, the study scripts are
-// classic scripts that find THREE as a global, and the scripts of tests/ run with Node.js. script.js keeps the
-// Stats import, the raycaster and the rotation object that nothing reads, so it is not checked for names
-// that are not used.
+// var, and loose comparisons. The scripts of the scene are ES modules that run in a browser, the study scripts
+// are classic scripts that find THREE as a global, and the .mjs files run with Node.js.
 const browser = {
   console: "readonly",
   document: "readonly",
@@ -21,13 +19,17 @@ const rules = {
 
 export default [
   {
-    files: ["threejs-scene/script.js"],
+    files: ["threejs-scene/*.js"],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "module",
-      globals: browser,
+      globals: {
+        ...browser,
+        HTMLInputElement: "readonly",
+        globalThis: "readonly",
+      },
     },
-    rules: { ...rules, "no-unused-vars": "off" },
+    rules,
   },
   {
     files: ["eslint.config.js"],
@@ -44,12 +46,14 @@ export default [
     rules,
   },
   {
-    files: ["tests/**/*.mjs"],
+    files: ["**/*.mjs"],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "module",
       globals: {
+        Buffer: "readonly",
         URL: "readonly",
+        WebSocket: "readonly",
         console: "readonly",
         fetch: "readonly",
         globalThis: "readonly",

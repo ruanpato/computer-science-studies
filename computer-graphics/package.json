@@ -1,5 +1,5 @@
 {
   "private": true,
-  "description": "The three.js scene and the study pages of computer graphics; script.js is an ES module that runs in a browser.",
+  "description": "The study pages of computer graphics and the checks of the area; the scene has a package.json of its own.",
   "type": "module"
 }

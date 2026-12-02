@@ -1,0 +1,13 @@
+{
+  "name": "threejs-scene",
+  "private": true,
+  "description": "A three.js scene made of simple shapes, with a pinned version of three.js.",
+  "type": "module",
+  "scripts": {
+    "build": "sh copy-three.sh",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

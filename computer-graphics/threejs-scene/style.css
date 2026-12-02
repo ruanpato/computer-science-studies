@@ -1,16 +1,32 @@
 body {
-  padding: 0;
   margin: 0;
+  overflow: hidden;
+  background: #87ceeb;
   color: #222;
+  font-family: sans-serif;
 }
 
-a {
-  color: #2fa1d6;
+canvas {
+  display: block;
 }
 
-p {
+#loading {
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 20vh auto;
   padding: 0 2em;
+}
+
+#keys {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.4em 0.8em;
+  background: #ffffffb0;
+  font-size: 0.85rem;
+}
+
+/* Chromium without a graphics card does not draw the canvas in the mirror image of an opaque panel over it. */
+.lil-gui.root {
+  opacity: 0.93;
 }

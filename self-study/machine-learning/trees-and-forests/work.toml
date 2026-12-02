@@ -3,4 +3,6 @@
 # from the neighbouring works, put on the path by trees/siblings.py.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m trees"
+demo = "python -m trees demo"
 clean = "rm -rf build"

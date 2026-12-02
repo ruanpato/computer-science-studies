@@ -10,7 +10,8 @@
 - data: the goat Jurema and her hats, and the datasets of the classifiers work;
 - reference: the comparison with scikit-learn;
 - experiments: the out-of-bag error beside cross-validation, the importances and the nested validation;
-- siblings: the path to the neighbouring works.
+- siblings: the path to the neighbouring works;
+- cli, demo and plots: the terminal interface and the charts.
 
 Other works import the models from here, for example `from trees import RandomForest`.
 """

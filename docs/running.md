@@ -21,7 +21,7 @@ and Git installed.
   The services of the database and web works also need Compose: the Compose plugin of Docker, or
   `podman compose` with a provider installed.
 - **Disk space**: only the images of the works you run are built. All of them together, with the service
-  images, take about 16 GB; the largest is `haskell`, at 5.2 GB. [containers/README.md](../containers/README.md)
+  images, take about 20 GB; the largest is `haskell`, at 5.4 GB. [containers/README.md](../containers/README.md)
   lists each image and its versions.
 
 ## 2. Install a container engine

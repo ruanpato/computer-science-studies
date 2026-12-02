@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hello from three.js</title>
+  </head>
+  <body>
+    <p>nothing was drawn</p>
+    <script type="module">
+      // Draws a red square on a blue background and writes the colours of the middle and of a corner.
+      import * as THREE from "file:///opt/three/node_modules/three/build/three.module.js";
+
+      const renderer = new THREE.WebGLRenderer();
+      renderer.setSize(64, 64);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0000ff);
+      scene.add(
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(1, 1),
+          new THREE.MeshBasicMaterial({ color: 0xff0000 }),
+        ),
+      );
+      renderer.render(scene, new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1));
+
+      const gl = renderer.getContext();
+      const pixel = (x, y) => {
+        const colour = new Uint8Array(4);
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, colour);
+        return colour.join(" ");
+      };
+      document.querySelector("p").textContent =
+        `three.js ${THREE.REVISION}: middle ${pixel(32, 32)}, corner ${pixel(2, 2)}`;
+    </script>
+  </body>
+</html>

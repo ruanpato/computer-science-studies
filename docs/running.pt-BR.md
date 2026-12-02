@@ -21,7 +21,7 @@ Desktop e o Git instalados.
   Os serviços dos trabalhos de banco de dados e de web também precisam do Compose: o plugin Compose do
   Docker, ou o `podman compose` com um provedor instalado.
 - **Espaço em disco**: só são construídas as imagens dos trabalhos que você roda. Todas juntas, com as
-  imagens dos serviços, ocupam cerca de 16 GB; a maior é a `haskell`, com 5,2 GB. O
+  imagens dos serviços, ocupam cerca de 20 GB; a maior é a `haskell`, com 5,4 GB. O
   [containers/README.pt-BR.md](../containers/README.pt-BR.md) lista cada imagem e as suas versões.
 
 ## 2. Instalar um motor de containers

@@ -224,17 +224,21 @@ node hello.mjs
 node --test --test-reporter=dot hello.test.mjs
 echo "node --test: passed"
 echo "prettier $(prettier --version), html-validate $(html-validate --version), $(python3 --version), $(php --version | head -n 1)"
-prettier --check hello.html hello.css
+prettier --check hello.html hello-three.html hello.css
 eslint --version
 eslint --no-config-lookup --rule "no-unused-vars: error" hello.mjs && echo "eslint: hello.mjs passes"
 echo "typescript $(tsc --version)"
 tsc --noEmit --strict hello.ts && echo "tsc: hello.ts typechecks"
 eslint --config eslint.config.mjs hello.ts && echo "eslint: hello.ts passes the rules of typescript-eslint"
-html-validate hello.html && echo "html-validate: hello.html is valid"
+html-validate hello.html hello-three.html && echo "html-validate: the pages are valid"
 csstree-validator hello.css && echo "csstree-validator: hello.css is valid"
 php hello.php
 php-cs-fixer --version
 php-cs-fixer check --rules=@PSR12 --using-cache=no --show-progress=none hello.php > /dev/null && echo "php-cs-fixer: hello.php follows PSR-12"
+chromium-headless-shell --version
+chromium-headless-shell --no-sandbox --enable-unsafe-swiftshader --allow-file-access-from-files \
+    --virtual-time-budget=10000 --dump-dom "file://$PWD/hello-three.html" > /tmp/hello-three.txt 2> /tmp/chromium.log
+grep -o "three.js [0-9]*: middle 255 0 0 255, corner 0 0 255 255" /tmp/hello-three.txt
 '
 }
 

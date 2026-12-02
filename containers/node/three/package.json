@@ -1,0 +1,8 @@
+{
+  "name": "computer-science-studies-three",
+  "private": true,
+  "description": "three.js, installed in the node image for the 3D scenes.",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

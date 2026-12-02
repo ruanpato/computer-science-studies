@@ -16,7 +16,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | `go` | Go | [go/Containerfile](go/Containerfile) |
 | `rust` | Rust, com Cargo | [rust/Containerfile](rust/Containerfile) |
 | `haskell` | Haskell, com GHC e Cabal; o ormolu, o formatador, e o hlint, o linter | [haskell/Containerfile](haskell/Containerfile) |
-| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o eslint com o typescript-eslint, o linter de JavaScript e TypeScript, e o typescript; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
+| `node` | JavaScript e TypeScript no Node.js, com npm; o formatador e os validadores de HTML, CSS e PHP; o eslint com o typescript-eslint, o linter de JavaScript e TypeScript, e o typescript; o three.js, e o Chromium sem janela, que desenha as cenas dele nos testes; o cliente do MariaDB | [node/Containerfile](node/Containerfile) |
 | `r` | R | [r/Containerfile](r/Containerfile) |
 
 ## Versões
@@ -82,6 +82,8 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `node` | PHP de linha de comando | 8.4.28 (Debian 8.4.28-1~deb13u1) |
 | `node` | php-cs-fixer | 3.95.29, SHA-256 `5ec1e3b9dae2d3a7e4af11580501e29738968d4b986caf2cb14a2e04e6bb650c` |
 | `node` | Cliente do MariaDB, para os esquemas dos trabalhos em PHP | 11.8.9 (Debian 11.8.9+ds-0+deb13u1) |
+| `node` | three.js, do npm (travado em [node/three/package-lock.json](node/three/package-lock.json)) | 0.187.0 |
+| `node` | Chromium sem janela, `chromium-headless-shell` | 156.0.8078.114 (Debian 156.0.8078.114-1~deb13u1) |
 | `r` | R | 4.6.2 |
 
 Os jars do JUnit, do google-java-format, do RARS e do MARS, o phar do php-cs-fixer e o wheel do fprettify são
@@ -93,7 +95,14 @@ do Maven Central, do [PyPI](https://pypi.org/project/fprettify/0.3.7/) e das ver
 [MARS](https://github.com/dpetersanderson/MARS/releases/tag/v.4.5.1), o repositório de um dos seus autores.
 
 Na imagem `node`, `/node_modules` aponta para os pacotes de `web-tools`, para que o `eslint.config.js` de um
-trabalho em `/work` possa importar o `typescript-eslint`.
+trabalho em `/work` possa importar o `typescript-eslint`. O three.js fica à parte, em `/opt/three/node_modules/three`: um
+trabalho copia de lá os arquivos que a sua página carrega.
+
+O `chromium-headless-shell` abre uma página sem janela. Os contêineres não o deixam montar o seu isolamento (*sandbox*),
+então ele precisa de `--no-sandbox`, que serve para as páginas deste repositório e não para outras. Com
+`--enable-unsafe-swiftshader`, ele desenha WebGL no processador. O teste da imagem abre
+[uma página](node/smoke/hello-three.html) e compara as cores desenhadas. O Debian atualiza esse pacote com frequência,
+então uma construção posterior da imagem pode ter uma versão mais nova.
 
 | Simulador | Licença |
 |---|---|

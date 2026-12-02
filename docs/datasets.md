@@ -74,6 +74,7 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `juristcu-judgements` | CC BY 4.0 | [card of JurisTCU at the revision fetched](https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/blob/3315ff726bd0870cf857623a4c88860c9c60ec6a/README.md) | [retrieval models](../information-retrieval/retrieval-models/README.md): `qrel.csv`, 2,250 relevance judgements, 15 per query, 74,290 bytes |
 | `rslp-portuguese` | Apache-2.0 | [LICENSE.txt of Apache Lucene 10.5.2](https://github.com/apache/lucene/blob/releases/lucene/10.5.2/LICENSE.txt) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md) and [retrieval models](../information-retrieval/retrieval-models/README.md): `portuguese.rslp`, the 242 rules of the RSLP stemmer, 12,300 bytes |
 | `portuguese-stopwords` | BSD-3-Clause | [licence of the Snowball project](https://snowballstem.org/license.html) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md) and [retrieval models](../information-retrieval/retrieval-models/README.md): `portuguese_stop.txt`, the 203 Portuguese stopwords of Snowball, 4,589 bytes |
+| `tsplib-symmetric` | none stated | [TSPLIB, with its FAQ and manual](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) | [search heuristics for the travelling salesman problem](../metaheuristics/travelling-salesman/README.md): `ALL_tsp.tar.gz`, 111 symmetric instances of TSPLIB and 32 optimal tours, 2,024,677 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -164,6 +165,13 @@ degrees were given by a language model and reviewed by a person, according to th
 analyser for Portuguese: the rules of RSLP, the stemmer of Orengo and Huyck, under the licence of Lucene, and
 the stopword list of the Snowball project, whose first lines state its BSD licence. The licences were read on
 2026-12-02. The works read the files and do not change them.
+
+`tsplib-symmetric` is the package of symmetric instances of TSPLIB95, by Gerhard Reinelt, at the Universität
+Heidelberg: 111 files `.tsp` and 32 files `.opt.tour`, each compressed with gzip. The main page, the list of
+instances, the FAQ and the manual were read on 2026-12-02, and none of them states a licence or terms of use. The
+file is fetched from the university and not changed, and no instance is committed: the work has their names, their
+numbers of cities and the published optima. The paper about the library: Reinelt, G. TSPLIB—A Traveling Salesman
+Problem Library. ORSA Journal on Computing, 3(4), 376–384, 1991. https://doi.org/10.1287/ijoc.3.4.376.
 
 ## Datasets that come with a library
 

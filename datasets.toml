@@ -162,3 +162,12 @@ url = "https://raw.githubusercontent.com/apache/lucene/releases/lucene/10.5.2/lu
 sha256 = "1e3b65480bbc293597eeb2a6a84409ec166447a485014650e36a90d2805a0eea"
 licence = "BSD-3-Clause"
 source = "https://snowballstem.org/license.html"
+
+# TSPLIB95 of the Universität Heidelberg: the package of symmetric instances of the travelling salesman problem, 111
+# .tsp files with 32 optimal tours, each compressed. The pages, the FAQ and the manual of TSPLIB state no licence. Used
+# by metaheuristics/travelling-salesman.
+[datasets.tsplib-symmetric]
+url = "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/ALL_tsp.tar.gz"
+sha256 = "0b0b9a2958ea0ac7c854bf2589b37b76b38b27bca04815d86489e4d76fa3ac61"
+licence = "none stated"
+source = "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/"

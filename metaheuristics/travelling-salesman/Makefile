@@ -10,7 +10,18 @@ OBJECTS := $(LIBRARY:src/%.cpp=build/%.o)
 TESTS := $(wildcard tests/*.cpp)
 CHECKED := $(LIBRARY:src/%.cpp=build/checked/%.o) $(TESTS:tests/%.cpp=build/checked/tests-%.o)
 
-all: build/tsp
+# The instances of TSPLIB go to build/tsplib/ when tools/fetch_dataset.py has fetched them.
+TSPLIB := $(wildcard ../../data/tsplib-symmetric/ALL_tsp.tar.gz)
+TSPLIB_SHA256 := 0b0b9a2958ea0ac7c854bf2589b37b76b38b27bca04815d86489e4d76fa3ac61
+
+all: build/tsp $(TSPLIB:%=build/tsplib/unpacked)
+
+build/tsplib/unpacked: $(TSPLIB)
+	@echo "$(TSPLIB_SHA256)  $<" | sha256sum -c - > /dev/null
+	@rm -rf build/tsplib && mkdir -p build/tsplib
+	tar -xzmf $< -C build/tsplib
+	gzip -d build/tsplib/*.gz
+	@touch $@
 
 build/tsp: $(OBJECTS) build/main.o
 	$(CXX) $(CXXFLAGS) -pthread -o $@ $^
@@ -33,7 +44,7 @@ build/checked/tests-%.o: tests/%.cpp
 format:
 	clang-format --dry-run --Werror src/*.cpp src/*.hpp tests/*.cpp tests/*.hpp
 
-test: format build/tsp build/checked/tests
+test: format all build/checked/tests
 	build/checked/tests
 	@build/tsp demo > build/demo.txt || { cat build/demo.txt; exit 1; }
 	@tail -n 1 build/demo.txt

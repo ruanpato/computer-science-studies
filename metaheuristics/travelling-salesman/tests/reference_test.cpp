@@ -67,6 +67,8 @@ TEST("the shortest tour is known by name and size, by the comment, by the exact 
     CHECK(!known_optimum(named));
     named.name = "berlin52";
     CHECK(known_optimum(named)->length == 7542 && known_optimum(named)->source == "published");
+    named.name = "berlin52.tsp";
+    CHECK(known_optimum(named)->length == 7542) << "some files of TSPLIB have the ending in the name";
     Instance small = random_points(8, 1);
     small.name = "berlin52";
     CHECK(known_optimum(small)->source == "exact") << "eight cities are not berlin52";

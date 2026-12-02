@@ -16,8 +16,9 @@ double hundredths(double x) {
     return std::round(x * 100) / 100;
 }
 
-// The optima of TSPLIB, from https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html, with
-// the number of cities.
+// The optima that https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html lists for the
+// instances that can be read here, with the number of cities. The one of dsj1000 is for CEIL_2D, the function
+// in its file.
 struct Published {
     int cities;
     std::int64_t length;
@@ -25,15 +26,40 @@ struct Published {
 
 const std::map<std::string, Published> &published_optima() {
     static const std::map<std::string, Published> optima = {
-        {"a280", {280, 2579}},     {"att48", {48, 10628}},   {"att532", {532, 27686}},
-        {"berlin52", {52, 7542}},  {"burma14", {14, 3323}},  {"ch130", {130, 6110}},
-        {"ch150", {150, 6528}},    {"d198", {198, 15780}},   {"dsj1000", {1000, 18660188}},
-        {"eil51", {51, 426}},      {"eil76", {76, 538}},     {"eil101", {101, 629}},
-        {"gr17", {17, 2085}},      {"gr666", {666, 294358}}, {"kroA100", {100, 21282}},
-        {"kroA200", {200, 29368}}, {"lin105", {105, 14379}}, {"lin318", {318, 42029}},
-        {"pcb442", {442, 50778}},  {"pr76", {76, 108159}},   {"pr1002", {1002, 259045}},
-        {"st70", {70, 675}},       {"tsp225", {225, 3916}},  {"ulysses16", {16, 6859}},
-        {"ulysses22", {22, 7013}},
+        {"a280", {280, 2579}},      {"ali535", {535, 202339}},   {"att48", {48, 10628}},
+        {"att532", {532, 27686}},   {"bayg29", {29, 1610}},      {"bays29", {29, 2020}},
+        {"berlin52", {52, 7542}},   {"bier127", {127, 118282}},  {"brazil58", {58, 25395}},
+        {"brg180", {180, 1950}},    {"burma14", {14, 3323}},     {"ch130", {130, 6110}},
+        {"ch150", {150, 6528}},     {"d198", {198, 15780}},      {"d493", {493, 35002}},
+        {"d657", {657, 48912}},     {"d1291", {1291, 50801}},    {"d1655", {1655, 62128}},
+        {"d2103", {2103, 80450}},   {"dantzig42", {42, 699}},    {"dsj1000", {1000, 18660188}},
+        {"eil51", {51, 426}},       {"eil76", {76, 538}},        {"eil101", {101, 629}},
+        {"fl417", {417, 11861}},    {"fl1400", {1400, 20127}},   {"fl1577", {1577, 22249}},
+        {"fl3795", {3795, 28772}},  {"fnl4461", {4461, 182566}}, {"fri26", {26, 937}},
+        {"gil262", {262, 2378}},    {"gr17", {17, 2085}},        {"gr21", {21, 2707}},
+        {"gr24", {24, 1272}},       {"gr48", {48, 5046}},        {"gr96", {96, 55209}},
+        {"gr120", {120, 6942}},     {"gr137", {137, 69853}},     {"gr202", {202, 40160}},
+        {"gr229", {229, 134602}},   {"gr431", {431, 171414}},    {"gr666", {666, 294358}},
+        {"hk48", {48, 11461}},      {"kroA100", {100, 21282}},   {"kroA150", {150, 26524}},
+        {"kroA200", {200, 29368}},  {"kroB100", {100, 22141}},   {"kroB150", {150, 26130}},
+        {"kroB200", {200, 29437}},  {"kroC100", {100, 20749}},   {"kroD100", {100, 21294}},
+        {"kroE100", {100, 22068}},  {"lin105", {105, 14379}},    {"lin318", {318, 42029}},
+        {"nrw1379", {1379, 56638}}, {"p654", {654, 34643}},      {"pa561", {561, 2763}},
+        {"pcb442", {442, 50778}},   {"pcb1173", {1173, 56892}},  {"pcb3038", {3038, 137694}},
+        {"pr76", {76, 108159}},     {"pr107", {107, 44303}},     {"pr124", {124, 59030}},
+        {"pr136", {136, 96772}},    {"pr144", {144, 58537}},     {"pr152", {152, 73682}},
+        {"pr226", {226, 80369}},    {"pr264", {264, 49135}},     {"pr299", {299, 48191}},
+        {"pr439", {439, 107217}},   {"pr1002", {1002, 259045}},  {"pr2392", {2392, 378032}},
+        {"rat99", {99, 1211}},      {"rat195", {195, 2323}},     {"rat575", {575, 6773}},
+        {"rat783", {783, 8806}},    {"rd100", {100, 7910}},      {"rd400", {400, 15281}},
+        {"rl1304", {1304, 252948}}, {"rl1323", {1323, 270199}},  {"rl1889", {1889, 316536}},
+        {"si175", {175, 21407}},    {"si535", {535, 48450}},     {"si1032", {1032, 92650}},
+        {"st70", {70, 675}},        {"swiss42", {42, 1273}},     {"ts225", {225, 126643}},
+        {"tsp225", {225, 3916}},    {"u159", {159, 42080}},      {"u574", {574, 36905}},
+        {"u724", {724, 41910}},     {"u1060", {1060, 224094}},   {"u1432", {1432, 152970}},
+        {"u1817", {1817, 57201}},   {"u2152", {2152, 64253}},    {"u2319", {2319, 234256}},
+        {"ulysses16", {16, 6859}},  {"ulysses22", {22, 7013}},   {"vm1084", {1084, 239297}},
+        {"vm1748", {1748, 336556}},
     };
     return optima;
 }
@@ -235,7 +261,9 @@ std::int64_t lower_bound(const Instance &instance, int rounds) {
 }
 
 std::optional<Reference> known_optimum(const Instance &instance) {
-    const auto published = published_optima().find(instance.name);
+    // Some files have the ending in the name, as in ulysses16.tsp.
+    const std::string name = instance.name.substr(0, instance.name.rfind(".tsp"));
+    const auto published = published_optima().find(name);
     if (published != published_optima().end() && published->second.cities == instance.cities())
         return Reference{published->second.length, "published"};
     const auto found = instance.comment.find(by_construction);

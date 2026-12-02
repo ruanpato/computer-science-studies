@@ -15,6 +15,9 @@ struct Test {
 std::vector<Test> &tests();
 int &failures();
 
+// Says why a test could not run. The test should return after it.
+std::string &skipped();
+
 struct Register {
     Register(const std::string &sentence, void (*body)()) {
         tests().push_back({sentence, body});

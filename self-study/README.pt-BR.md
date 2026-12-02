@@ -5,10 +5,10 @@
 Programas pequenos e uma primeira API REST, escritos enquanto eu aprendia: os
 subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre comandantes, um raspador de
 notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
-Beta-Binomial; processamento de sinais de fala do zero, de um arquivo WAV até os MFCC; modelos de linguagem
-de n-gramas de texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes
-escritos do zero; e classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho, com o seu
-README, o seu `work.toml` e os seus testes.
+Beta-Binomial; modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
+do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas de texto em português; regressão
+linear de três maneiras, regressão logística e Naive Bayes escritos do zero; e classificadores de sentimento
+feitos com eles. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -19,6 +19,7 @@ README, o seu `work.toml` e os seus testes.
 | [flask-restful-api](flask-restful-api/README.pt-BR.md) | uma API REST em Flask com um recurso, e um ajudante que lista e acrescenta pessoas no PostgreSQL com parâmetros | `python`, com o serviço `postgres` |
 | [comandos de voz](algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md) | o plano de uma interface de voz para o divisor de tropas; não tem código | nada a rodar |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.pt-BR.md) | uma priori Beta atualizada por dados binomiais, os intervalos de credibilidade dela ao lado dos intervalos de confiança de Wald, Wilson e Clopper-Pearson, a cobertura deles para amostras pequenas e a preditiva a posteriori; comparado com o SciPy | `python` |
+| [bayesian-and-stochastic/hidden-markov-models](bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md) | forward e backward com escala e com logaritmos, o Viterbi com a treliça desenhada passo a passo, a decodificação pela posteriori e o Baum-Welch com recomeços, no tempo adivinhado por um gato, num dado viciado e numa máquina de café; comparados com a enumeração de todos os caminhos e com o NLTK | `python` |
 | [speech/signal-processing](speech/signal-processing/README.pt-BR.md) | arquivos WAV, a FFT, o espectrograma, a pré-ênfase e os filtros, o banco de filtros mel e os MFCC, com deltas e pitch, cada um escrito com NumPy e comparado com o SciPy e o librosa; sinais sintéticos e gravações de dígitos falados | `python` |
 | [nlp/ngram-models](nlp/ngram-models/README.pt-BR.md) | modelos de linguagem de n-gramas de palavras e de letras de um corpus em português, suavizados por Laplace, soma $k$ e Kneser-Ney, a perplexidade deles num texto separado, frases geradas e um prompt da próxima palavra; comparado com o NLTK | `python`, com um corpus baixado por `tools/fetch_dataset.py` |
 | [machine-learning/linear-regression](machine-learning/linear-regression/README.pt-BR.md) | mínimos quadrados pela equação normal, descida do gradiente em lote, em mini-lotes e estocástica, Ridge e Lasso pela descida por coordenadas, caminhos de regularização e escala das variáveis; comparado com o scikit-learn | `python`, com um conjunto de dados baixado por `tools/fetch_dataset.py` |
@@ -35,6 +36,7 @@ Da raiz do repositório:
 echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma linha de entrada
 ./run self-study/flask-restful-api test              # sobe o serviço PostgreSQL e confere a API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # passa a atualização bayesiana, cena a cena
+./run self-study/bayesian-and-stochastic/hidden-markov-models demo   # verossimilhança, decodificação e aprendizado, cena a cena
 ./run self-study/speech/signal-processing demo                # de sons sintéticos aos MFCC, cena a cena
 ./run self-study/nlp/ngram-models demo                       # conta, suaviza, mede e gera texto
 ./run self-study/machine-learning/linear-regression demo          # três caminhos para a mesma reta, cena a cena
@@ -54,6 +56,7 @@ páginas gravadas no seu `tests/pages/`.
 | [Subconjuntos, sequências e partilhas](notes/subsets-sequences-and-shares.pt-BR.md) | o conjunto das partes contado em binário, a recorrência de Fibonacci por iteração, e a partilha por quociente e resto |
 | [HTTP, raspagem e uma API REST](notes/http-scraping-and-rest.pt-BR.md) | requisições, métodos e códigos de estado, achar elementos no HTML, recursos e REST no Flask, e parâmetros em SQL |
 | [Atualização bayesiana de uma proporção](notes/bayesian-updating.pt-BR.md) | a regra de Bayes, a priori Beta conjugada da binomial, intervalos de credibilidade e de confiança, a cobertura deles, a preditiva a posteriori e a função beta incompleta |
+| [Modelos ocultos de Markov](notes/hidden-markov-models.pt-BR.md) | o modelo e as suas duas hipóteses, forward e backward numa treliça, escala e logaritmos, posterioris, Viterbi, e o Baum-Welch com o argumento da verossimilhança que cresce |
 | [Processamento de sinais de fala](notes/speech-signal-processing.pt-BR.md) | arquivos WAV, a DFT e a FFT, janelas e a STFT, pré-ênfase e filtros, a escala mel, MFCC, deltas e pitch por autocorrelação |
 | [Modelos de linguagem de n-gramas](notes/ngram-language-models.pt-BR.md) | a regra da cadeia e a hipótese de Markov, marcadores de frase, contagens e máxima verossimilhança, Laplace e soma $k$, desconto absoluto e Kneser-Ney com contagens de continuação, interpolação e backoff, perplexidade e sorteio |
 | [Regressão linear de três maneiras](notes/linear-regression.pt-BR.md) | os mínimos quadrados e as equações normais por Cholesky e QR, o Ridge e o encolhimento, a descida do gradiente com o passo 1/L e o número de condição, a escala das variáveis, mini-lotes, cronogramas da taxa de aprendizado e a média, o Lasso pela descida por coordenadas com o gap de dualidade, e os caminhos de regularização |

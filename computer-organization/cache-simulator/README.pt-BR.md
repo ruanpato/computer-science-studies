@@ -175,7 +175,9 @@ print(cache.stats.hit_rate)  # 0.0
   cache LRU totalmente associativa do mesmo tamanho o teria perdido, e de conflito nos outros casos.
 - **Tempo médio de acesso.** $T = t_{\text{acerto}} + m \cdot t_{\text{penalidade}}$, onde $m$ é a taxa de falta.
 
-A explicação completa está em [memória cache](../notes/cache-memory.pt-BR.md).
+A explicação completa está em [memória cache](../notes/cache-memory.pt-BR.md). O
+[simulador de escalonamento da CPU](../../operating-systems/cpu-scheduling/README.pt-BR.md) também escolhe a política
+por parâmetro, para decidir qual processo roda em seguida.
 
 ## Testes
 

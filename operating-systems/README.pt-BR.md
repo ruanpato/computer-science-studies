@@ -3,8 +3,9 @@
 # Sistemas operacionais
 
 Concorrência em C com threads POSIX: duas threads que evitam um deadlock, o jantar dos filósofos, threads
-revezando a vez, uma conta iterativa mantida junta por uma barreira e o barbeiro dorminhoco. Cada pasta
-abaixo é um trabalho, com o nome do problema que resolve, o seu README, o seu Makefile e os seus testes.
+revezando a vez, uma conta iterativa mantida junta por uma barreira e o barbeiro dorminhoco. E um simulador do
+que o sistema operacional decide sozinho: qual processo fica com a CPU. Cada pasta abaixo é um trabalho, com o
+nome do problema que resolve, o seu README, o seu Makefile e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -13,12 +14,14 @@ abaixo é um trabalho, com o nome do problema que resolve, o seu README, o seu M
 | [taking-turns](taking-turns/README.pt-BR.md) | três threads que somam a um contador numa ordem fixa, com `pthread_mutex_trylock` e com uma variável de condição | `c-cpp` |
 | [iterative-averaging](iterative-averaging/README.pt-BR.md) | cada casa de um vetor vira a média das vizinhas, com o vetor dividido entre threads e uma barreira entre as iterações | `c-cpp` |
 | [sleeping-barber](sleeping-barber/README.pt-BR.md) | um barbeiro que dorme até chegar um cliente, e clientes que esperam numa cadeira ou vão embora | `c-cpp` |
+| [cpu-scheduling](cpu-scheduling/README.pt-BR.md) | um simulador de escalonamento da CPU com sete políticas, da ordem de chegada a uma fila multinível com envelhecimento, com gráficos de Gantt no terminal | `c-cpp` |
 
 Da raiz do repositório:
 
 ```sh
 ./run operating-systems/dining-philosophers test       # compila, confere o formato e roda as conferências de um trabalho
 ./run operating-systems/sleeping-barber run 4 10       # roda um programa: 4 cadeiras e 10 clientes
+./run operating-systems/cpu-scheduling demo            # toca uma sessão roteirizada do simulador de escalonamento
 ./run --all test                                       # testa todos os trabalhos do repositório
 ```
 
@@ -32,5 +35,6 @@ com "unexpected memory mapping" no contêiner sobre o WSL 2.
 | Texto | O que explica |
 |---|---|
 | [Sincronizar threads](notes/synchronisation.pt-BR.md) | condições de corrida e mutexes, as quatro condições de um deadlock, semáforos, variáveis de condição e barreiras, com um diagrama para cada problema desta área |
+| [Escalonamento da CPU](notes/cpu-scheduling.pt-BR.md) | rajadas e a fila de prontos, os tempos de espera, de retorno e de resposta, e as políticas clássicas resolvidas à mão sobre uma carga |
 
 Os livros e manuais estão nas [referências de sistemas operacionais](../docs/references/operating-systems.md).

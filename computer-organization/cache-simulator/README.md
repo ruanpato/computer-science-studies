@@ -174,7 +174,9 @@ print(cache.stats.hit_rate)  # 0.0
   associative LRU cache of the same size would have lost it, and conflict otherwise.
 - **Average access time.** $T = t_{\text{hit}} + m \cdot t_{\text{penalty}}$, where $m$ is the miss rate.
 
-The full explanation is in [cache memory](../notes/cache-memory.md).
+The full explanation is in [cache memory](../notes/cache-memory.md). The
+[CPU scheduling simulator](../../operating-systems/cpu-scheduling/README.md) also chooses its policy by parameter,
+to decide which process runs next.
 
 ## Tests
 

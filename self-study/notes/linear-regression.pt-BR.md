@@ -173,6 +173,8 @@ $$
 Então o número de passos cresce com $\kappa(H)$: cerca de $\tfrac{\kappa}{2}\ln(1/\varepsilon)$ para reduzir
 $J - J^\ast$ por um fator $\varepsilon$. Um passo acima de $2/L$ faz a direção de $L$ crescer e a execução
 divergir. O trabalho acha $L$ com o método das potências e $\mu$ com a iteração inversa com deslocamento 0.
+[Métodos numéricos](../../mathematics-for-computing/notes/numerical-methods.pt-BR.md#a-descida-do-gradiente-é-euler)
+explica o limite $2/L$ como a estabilidade do método de Euler.
 
 ### Exemplo resolvido
 

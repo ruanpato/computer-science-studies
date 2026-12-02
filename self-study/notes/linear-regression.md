@@ -174,6 +174,8 @@ $$
 So the number of steps grows with $\kappa(H)$: about $\tfrac{\kappa}{2}\ln(1/\varepsilon)$ to bring
 $J - J^\ast$ down by a factor $\varepsilon$. A step above $2/L$ makes the direction of $L$ grow and the run
 diverge. The work finds $L$ with the power method and $\mu$ with inverse iteration at shift 0.
+[Numerical methods](../../mathematics-for-computing/notes/numerical-methods.md#gradient-descent-is-euler) explains the
+limit $2/L$ as the stability of Euler's method.
 
 ### Worked example
 

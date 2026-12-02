@@ -20,6 +20,10 @@ The ideas are explained in [Linear regression three ways](../notes/linear-regres
 [Clusters, components and mixtures](../notes/clusters-components-and-mixtures.md),
 and the references are in the [self-study references](../../docs/references/self-study.md).
 
+[Supervised learning](../../machine-learning/notes/supervised-learning.md) and
+[Unsupervised learning](../../machine-learning/notes/unsupervised-learning.md) put all of these models side by side on one
+table of six samples, and say when to use each.
+
 The [machine learning](../../machine-learning/README.md) area at the root works on real collections of text,
 starting with the [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),
 and on the [Titanic competition on Kaggle](../../machine-learning/titanic-competition/README.md), which compares

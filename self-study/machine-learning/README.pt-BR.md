@@ -20,6 +20,10 @@ As ideias estão explicadas em [regressão linear de três maneiras](../notes/li
 [grupos, componentes e misturas](../notes/clusters-components-and-mixtures.pt-BR.md),
 e as referências estão nas [referências de estudo por conta própria](../../docs/references/self-study.md).
 
+[Aprendizado supervisionado](../../machine-learning/notes/supervised-learning.pt-BR.md) e
+[Aprendizado não supervisionado](../../machine-learning/notes/unsupervised-learning.pt-BR.md) põem todos estes modelos lado
+a lado numa tabela de seis amostras, e dizem quando usar cada um.
+
 A área de [aprendizado de máquina](../../machine-learning/README.pt-BR.md) na raiz trabalha com coleções
 reais de texto, a começar pelo [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),
 e com a [competição Titanic do Kaggle](../../machine-learning/titanic-competition/README.pt-BR.md), que compara

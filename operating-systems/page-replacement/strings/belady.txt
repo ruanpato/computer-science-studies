@@ -1,0 +1,2 @@
+# With FIFO, four frames fault more than three on these references: Belady's anomaly.
+1 2 3 4 1 2 5 1 2 3 4 5

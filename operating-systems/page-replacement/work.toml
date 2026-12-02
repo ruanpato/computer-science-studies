@@ -1,0 +1,5 @@
+# The page replacement simulator.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+clean = "make clean"

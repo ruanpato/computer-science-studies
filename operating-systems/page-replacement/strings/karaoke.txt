@@ -1,0 +1,8 @@
+# The office has five karaoke songs and sings them in the same order, over and over. With four frames, the next
+# song is always the one that FIFO, LRU and the clock have just thrown away.
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5

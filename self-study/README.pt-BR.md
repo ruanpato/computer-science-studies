@@ -9,8 +9,8 @@ Beta-Binomial; cadeias de Markov, PageRank, passeios aleatórios e processos de 
 modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
 do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas e um etiquetador morfossintático de
 texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes escritos do zero, a
-validação desses modelos, e classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho,
-com o seu README, o seu `work.toml` e os seus testes.
+validação desses modelos, vizinhos mais próximos, árvores e florestas, e classificadores de sentimento feitos
+com os modelos lineares. Cada pasta abaixo é um trabalho, com o seu README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -30,6 +30,7 @@ com o seu README, o seu `work.toml` e os seus testes.
 | [nlp/pos-tagging](nlp/pos-tagging/README.pt-BR.md) | um etiquetador morfossintático do português como modelo oculto de Markov de uma ou duas etiquetas de contexto, decodificado pelo Viterbi dos [modelos ocultos de Markov](bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md), com sufixos e formas para as palavras desconhecidas, a acurácia nas conhecidas e nas desconhecidas com a matriz de confusão, e um prompt que colore as etiquetas; comparado com a etiqueta mais frequente e com dois etiquetadores do NLTK | `python`, com um corpus baixado pelo `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, precisão, revocação, F1, curvas ROC e calibração; comparado com o scikit-learn | `python` |
 | [machine-learning/model-validation](machine-learning/model-validation/README.pt-BR.md) | validação cruzada em k folds e estratificada, a decomposição em viés e variância por simulação e exata, curvas de aprendizado e de validação, o vazamento e a correção por um pipeline, validação cruzada aninhada, intervalos bootstrap, busca em malha e aleatória, e um estudo de caso com uma parte reservada; comparado com o scikit-learn | `python` |
+| [machine-learning/trees-and-forests](machine-learning/trees-and-forests/README.pt-BR.md) | os k vizinhos mais próximos, árvores de decisão por entropia e Gini, e florestas aleatórias com o erro out-of-bag e duas importâncias para cada variável; fronteiras de decisão, árvores desenhadas como texto, DOT e Mermaid, e validação cruzada aninhada; comparados com o scikit-learn, as árvores corte a corte | `python` |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
 regras de nomes daquela época.
@@ -50,6 +51,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/nlp/pos-tagging demo                        # etiqueta frases sobre patos, cena a cena
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # dois classificadores, cena a cena
 ./run self-study/machine-learning/model-validation demo           # folds, curvas, vazamentos e um estudo de caso
+./run self-study/machine-learning/trees-and-forests demo          # uma cabra, os chapéus dela e três classificadores
 ./run --all test                                     # testa todos os trabalhos do repositório
 ```
 
@@ -71,6 +73,7 @@ páginas gravadas no seu `tests/pages/`.
 | [Regressão linear de três maneiras](notes/linear-regression.pt-BR.md) | os mínimos quadrados e as equações normais por Cholesky e QR, o Ridge e o encolhimento, a descida do gradiente com o passo 1/L e o número de condição, a escala das variáveis, mini-lotes, cronogramas da taxa de aprendizado e a média, o Lasso pela descida por coordenadas com o gap de dualidade, e os caminhos de regularização |
 | [Regressão logística e Naive Bayes](notes/logistic-regression-and-naive-bayes.pt-BR.md) | a entropia cruzada e o seu gradiente, a softmax, a descida do gradiente e a checagem do gradiente, a regra de decisão do Naive Bayes com suavização, precisão, revocação, F1, a curva ROC e a calibração |
 | [Validação de modelos e o compromisso entre viés e variância](notes/model-validation.pt-BR.md) | o erro em dados novos como viés, variância e ruído, a validação cruzada em k folds e a estratificada e o que a dispersão delas diz, como ler curvas de aprendizado e de validação, o vazamento, o otimismo da vencedora de uma busca e a validação cruzada aninhada, e um estudo em ordem |
+| [Vizinhos, árvores e florestas](notes/neighbours-trees-and-forests.pt-BR.md) | as distâncias e a escolha do $k$, a entropia, Gini e o ganho de um corte, árvores gulosas e os seus limites, por que funciona a média de árvores correlacionadas, o bagging e o erro out-of-bag, e o que duas importâncias dizem de uma variável |
 | [Classificação de texto](notes/text-classification.pt-BR.md) | tokens e n-gramas, o saco de palavras e o TF-IDF, Naive Bayes e regressão logística em palavras como um peso por termo, marcação de negação, a linha de base majoritária, F1 macro e validação cruzada sem vazamentos |
 | [Etiquetagem morfossintática](notes/part-of-speech-tagging.pt-BR.md) | o conjunto de etiquetas e a linha de base, o modelo oculto de Markov de palavras e etiquetas, contagens com uma priori, as palavras desconhecidas pela terminação e pela forma, trigramas como pares de etiquetas, e como medir um etiquetador |
 

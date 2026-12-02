@@ -270,8 +270,8 @@ table = nested(options, X, y, StratifiedKFold(5, 1), StratifiedKFold(5, 2), ACCU
 table.estimate().outer.mean()
 ```
 
-The study of [k-NN, decision trees and random forests](https://github.com/ruanpato/computer-science-studies/issues/111)
-can be validated this way. The [Titanic competition](../../../machine-learning/titanic-competition/README.md)
+The study of [k-NN, decision trees and random forests](../trees-and-forests/README.md) is validated this way, on the
+folds of the case study. The [Titanic competition](../../../machine-learning/titanic-competition/README.md)
 applies the same practice with the tools of scikit-learn: stratified folds, every step in the pipeline, a
 nested estimate for a tuned model, and the score of a part held out by Kaggle that came out lower than the
 cross-validation.

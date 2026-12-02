@@ -279,8 +279,8 @@ table = nested(options, X, y, StratifiedKFold(5, 1), StratifiedKFold(5, 2), ACCU
 table.estimate().outer.mean()
 ```
 
-O estudo de [k-NN, árvores de decisão e florestas aleatórias](https://github.com/ruanpato/computer-science-studies/issues/111)
-pode ser validado assim. A [competição do Titanic](../../../machine-learning/titanic-competition/README.pt-BR.md)
+O estudo de [k-NN, árvores de decisão e florestas aleatórias](../trees-and-forests/README.pt-BR.md) é validado assim,
+nos folds do estudo de caso. A [competição do Titanic](../../../machine-learning/titanic-competition/README.pt-BR.md)
 aplica a mesma prática com as ferramentas do scikit-learn: folds estratificados, cada passo no pipeline, uma
 estimativa aninhada para um modelo ajustado, e o resultado de uma parte reservada pelo Kaggle que saiu mais
 baixo que o da validação cruzada.

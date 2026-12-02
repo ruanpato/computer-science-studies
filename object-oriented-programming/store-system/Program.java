@@ -20,7 +20,7 @@ class Program {
                         "Bodegueiro",
                         "+44-20-7946-0963",
                         "000.000.000-00",
-                        101218.15,
+                        Money.of("101218.15"),
                         "14/08/1977");
         bodegaKeepers.add(auxEmp);
         bodegaKeepers.add(
@@ -29,7 +29,7 @@ class Program {
                         "Bodegueiro",
                         "+49-00-000-00000",
                         "000.000.000-00",
-                        140418.79,
+                        Money.of("140418.79"),
                         "06/06/1971"));
         bodegaKeepers.add(
                 new Employee(
@@ -37,7 +37,7 @@ class Program {
                         "Bodegueiro",
                         "+44-20-1954-1995",
                         "000.000.000-00",
-                        230619.12,
+                        Money.of("230619.12"),
                         "25/12/1995"));
         Company bodega = new Company("Bodega do Joãozin", "00.000.000/0001-00", "+55-00 0000-0000");
         ProductsMenu productsMenu = new ProductsMenu(catalog);
@@ -81,16 +81,26 @@ class Program {
     static Catalog sampleCatalog() {
         Catalog catalog = new Catalog();
         try {
-            catalog.add(new Drink("Whisky", "48.8", 900, 15, 300.5));
+            catalog.add(new Drink("Whisky", "48.8", 900, 15, Money.of("300.5")));
             catalog.add(
                     new Drink(
-                            "Mixtus Artis Cabernet Sauvignon Merlot 2017", "11,5", 750, 41, 21.99));
-            catalog.add(new Drink("Corote", "100", 500, 150, 1.5));
+                            "Mixtus Artis Cabernet Sauvignon Merlot 2017",
+                            "11,5",
+                            750,
+                            41,
+                            Money.of("21.99")));
+            catalog.add(new Drink("Corote", "100", 500, 150, Money.of("1.5")));
             catalog.add(
-                    new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5));
-            catalog.add(new Snack("Pastel de Vento", "air", 30, 2.0));
-            catalog.add(new Snack("Coxinha de Ontem", "yesterday's chicken", 12, 3.5));
-            catalog.add(new Snack("Ovo Colorido", "a mystery", 24, 1.25));
+                    new ReturnableDrink(
+                            "Litrão Estupidamente Gelado",
+                            "4.7",
+                            1000,
+                            48,
+                            Money.of("8.9"),
+                            Money.of("1.5")));
+            catalog.add(new Snack("Pastel de Vento", "air", 30, Money.of("2.0")));
+            catalog.add(new Snack("Coxinha de Ontem", "yesterday's chicken", 12, Money.of("3.5")));
+            catalog.add(new Snack("Ovo Colorido", "a mystery", 24, Money.of("1.25")));
         } catch (DuplicateProductException e) {
             throw new IllegalStateException("two sample products have the same name", e);
         }

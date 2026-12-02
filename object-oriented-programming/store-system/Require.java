@@ -10,10 +10,15 @@ final class Require {
         return value;
     }
 
-    /** An amount of money of 0 or more. */
-    static double price(String what, double value) {
-        if (Double.isNaN(value) || Double.isInfinite(value) || value < 0) {
-            throw new InvalidPriceException(what, value);
+    private static final Money PRICE_LIMIT = Money.of("1000000000000");
+
+    /** An amount of money of 0 or more, and below a limit that no price comes near. */
+    static Money price(String what, Money value) {
+        if (value.compareTo(Money.ZERO) < 0) {
+            throw new InvalidPriceException(what, "a number of 0 or more", value.decimal());
+        }
+        if (value.compareTo(PRICE_LIMIT) >= 0) {
+            throw new InvalidPriceException(what, "below " + PRICE_LIMIT, value.decimal());
         }
         return value;
     }

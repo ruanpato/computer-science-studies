@@ -6,15 +6,15 @@
  */
 abstract class Product implements Priced, Printable {
     private final String name;
-    private final double price;
+    private final Money price;
     private int stock;
 
     /**
      * @throws InvalidNameException if the name is blank
-     * @throws InvalidPriceException if the price is negative or not a number
+     * @throws InvalidPriceException if the price is negative
      * @throws InvalidQuantityException if the stock is negative
      */
-    protected Product(String name, double price, int stock) {
+    protected Product(String name, Money price, int stock) {
         this.name = Require.name("name of a product", name);
         this.price = Require.price("price", price);
         this.stock = Require.atLeast("stock", 0, stock);
@@ -26,7 +26,7 @@ abstract class Product implements Priced, Printable {
     }
 
     @Override
-    public double unitPrice() {
+    public Money unitPrice() {
         return price;
     }
 
@@ -46,12 +46,12 @@ abstract class Product implements Priced, Printable {
      * @throws InvalidQuantityException if the amount is below 1
      * @throws InsufficientStockException if the stock holds fewer units than the amount
      */
-    public double sell(int amount) throws InsufficientStockException {
+    public Money sell(int amount) throws InsufficientStockException {
         Require.atLeast("quantity to sell", 1, amount);
         if (!checkStock(amount)) {
             throw new InsufficientStockException(name, stock, amount);
         }
-        double total = priceFor(amount);
+        Money total = priceFor(amount);
         stock -= amount;
         return total;
     }
@@ -86,7 +86,7 @@ abstract class Product implements Priced, Printable {
                 + "|\n"
                 + details()
                 + "|   Price: "
-                + price
+                + price.decimal()
                 + "|\n|   Quantity in stock: "
                 + stock
                 + "|\n";

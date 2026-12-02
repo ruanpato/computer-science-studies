@@ -3,7 +3,7 @@ class Drink extends Product {
     private final String alcoholContent;
     private final double volume; // In ml
 
-    public Drink(String name, String alcoholContent, double volume, int stock, double price) {
+    public Drink(String name, String alcoholContent, double volume, int stock, Money price) {
         super(name, price, stock);
         this.alcoholContent = alcoholContent;
         this.volume = Require.positive("volume", volume);

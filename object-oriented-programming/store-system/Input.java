@@ -30,4 +30,18 @@ final class Input {
             }
         }
     }
+
+    /** The next amount of money typed, with a decimal point or without one. */
+    static Money nextMoney(Scanner in) {
+        while (true) {
+            try {
+                return Money.of(in.nextBigDecimal());
+            } catch (InputMismatchException e) {
+                System.out.print("|\n|   Type a number, not \"" + in.nextLine().trim() + "\": ");
+            } catch (InvalidPriceException e) {
+                in.nextLine();
+                System.out.print("|\n|   " + e.getMessage() + " Type it again: ");
+            }
+        }
+    }
 }

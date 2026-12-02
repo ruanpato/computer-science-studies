@@ -19,8 +19,8 @@ class PriceListTest {
 
     private final List<Product> products =
             Arrays.asList(
-                    new Drink("Corote", "100", 500, 150, 1.5),
-                    new Snack("Pastel de Vento", "air", 30, 2.0));
+                    new Drink("Corote", "100", 500, 150, Money.of("1.5")),
+                    new Snack("Pastel de Vento", "air", 30, Money.of("2.0")));
 
     @Test
     void theFileHoldsTheTableThatTheMenuPrints() throws IOException {

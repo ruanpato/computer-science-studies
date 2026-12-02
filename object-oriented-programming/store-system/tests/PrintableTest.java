@@ -10,12 +10,24 @@ import java.util.List;
 class PrintableTest {
     private final List<Printable> everything =
             Arrays.asList(
-                    new Drink("Corote", "100", 500, 150, 1.5),
-                    new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5),
-                    new Snack("Ovo Colorido", "a mystery", 24, 1.25),
+                    new Drink("Corote", "100", 500, 150, Money.of("1.5")),
+                    new ReturnableDrink(
+                            "Litrão Estupidamente Gelado",
+                            "4.7",
+                            1000,
+                            48,
+                            Money.of("8.9"),
+                            Money.of("1.5")),
+                    new Snack("Ovo Colorido", "a mystery", 24, Money.of("1.25")),
                     new Customer("Coltrane", "none", true, "none"),
                     new Customer("Charlie Sheen", "none", false, "none"),
-                    new Employee("Ada Crosby", "Bodegueiro", "none", "none", 101218.15, "none"),
+                    new Employee(
+                            "Ada Crosby",
+                            "Bodegueiro",
+                            "none",
+                            "none",
+                            Money.of("101218.15"),
+                            "none"),
                     new Company("Bodega do Joãozin", "none", "none"));
 
     @Test
@@ -46,7 +58,8 @@ class PrintableTest {
     @Test
     void anEmployeeSummaryGivesTheRoleAndTheId() {
         Employee keeper =
-                new Employee("Alan Martin", "Bodegueiro", "none", "none", 230619.12, "none");
+                new Employee(
+                        "Alan Martin", "Bodegueiro", "none", "none", Money.of("230619.12"), "none");
 
         assertEquals("Bodegueiro, id " + keeper.employeeId, keeper.summary());
     }

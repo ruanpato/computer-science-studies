@@ -48,6 +48,17 @@ class InputAndPeopleTest {
     }
 
     @Test
+    void anAmountOfMoneyWithThreeDecimalsIsAskedForAgain() throws Exception {
+        Scanner in = new Scanner("3.333\nNaN\n3.33\n");
+
+        assertEquals(Money.of("3.33"), Input.nextMoney(in));
+        assertEquals(
+                "|\n|   The amount of money must be a number with at most two decimals, not 3.333."
+                        + " Type it again: |\n|   Type a number, not \"NaN\": ",
+                printedText());
+    }
+
+    @Test
     void aNumberIsReadWithoutAMessage() throws Exception {
         assertEquals(1938, Input.nextInt(new Scanner("1938\n")));
         assertEquals("", printedText());
@@ -68,10 +79,17 @@ class InputAndPeopleTest {
         InvalidPriceException e =
                 assertThrows(
                         InvalidPriceException.class,
-                        () -> new Employee("Bia", "Caixa", "none", "none", -100, "01/02/2003"));
+                        () ->
+                                new Employee(
+                                        "Bia",
+                                        "Caixa",
+                                        "none",
+                                        "none",
+                                        Money.of("-100"),
+                                        "01/02/2003"));
         assertThrows(
                 InvalidNameException.class,
-                () -> new Employee(" ", "Caixa", "none", "none", 2500, "01/02/2003"));
+                () -> new Employee(" ", "Caixa", "none", "none", Money.of("2500"), "01/02/2003"));
 
         assertEquals("The salary must be a number of 0 or more, not -100.0.", e.getMessage());
         assertEquals(next, Employee.employeeIdSequence);

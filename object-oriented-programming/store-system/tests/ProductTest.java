@@ -8,10 +8,16 @@ import java.util.List;
 
 /** The data card and the price table of each kind of product, reached through Product. */
 class ProductTest {
-    private final Product drink = new Drink("Corote", "100", 500, 150, 1.5);
+    private final Product drink = new Drink("Corote", "100", 500, 150, Money.of("1.5"));
     private final Product returnable =
-            new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5);
-    private final Product snack = new Snack("Pastel de Vento", "air", 30, 2.0);
+            new ReturnableDrink(
+                    "Litrão Estupidamente Gelado",
+                    "4.7",
+                    1000,
+                    48,
+                    Money.of("8.9"),
+                    Money.of("1.5"));
+    private final Product snack = new Snack("Pastel de Vento", "air", 30, Money.of("2.0"));
 
     @Test
     void eachKindNamesItself() {

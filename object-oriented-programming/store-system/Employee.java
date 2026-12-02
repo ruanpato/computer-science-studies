@@ -7,7 +7,7 @@ class Employee implements Printable {
     public String employeeRole;
     public String employeePhone;
     public String employeeCpf;
-    public double employeeSalary;
+    public Money employeeSalary;
     public String hiringDate;
 
     Scanner in = new Scanner(System.in);
@@ -17,7 +17,7 @@ class Employee implements Printable {
             String employeeRole,
             String employeePhone,
             String employeeCpf,
-            double employeeSalary,
+            Money employeeSalary,
             String hiringDate) {
         this.employeeName = Require.name("name of an employee", employeeName);
         this.employeeRole = employeeRole;
@@ -55,7 +55,7 @@ class Employee implements Printable {
                 + "|\n|   CPF: "
                 + this.employeeCpf
                 + "|\n|   Salary: "
-                + this.employeeSalary
+                + this.employeeSalary.decimal()
                 + "|\n|   Hiring date: "
                 + this.hiringDate
                 + "|\n";
@@ -101,7 +101,7 @@ class Employee implements Printable {
 
     public Employee hireEmployee(ArrayList<Employee> bodegaKeepers) {
         String employeeName, employeeRole, employeePhone, employeeCpf, hiringDate;
-        double employeeSalary;
+        Money employeeSalary;
         System.out.print("\n|   Enter the data of the new employee:|\n|   Name: ");
         employeeName = in.nextLine();
         employeeName = in.nextLine();
@@ -112,7 +112,7 @@ class Employee implements Printable {
         System.out.print("|\n|   CPF: ");
         employeeCpf = in.nextLine();
         System.out.print("|\n|   Salary: ");
-        employeeSalary = Input.nextDouble(in);
+        employeeSalary = Input.nextMoney(in);
         System.out.println("|\n|   Hiring date: ");
         hiringDate = in.nextLine();
         hiringDate = in.nextLine();

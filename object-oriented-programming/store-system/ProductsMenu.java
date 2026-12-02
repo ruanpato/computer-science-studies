@@ -91,7 +91,7 @@ class ProductsMenu {
             System.out.print("|\n|   Filling: ");
             String filling = in.nextLine();
             int stock = readStock();
-            double price = readPrice();
+            Money price = readPrice();
             return new Snack(name, filling, stock, price);
         }
         System.out.print("|\n|   Alcohol content: ");
@@ -99,12 +99,12 @@ class ProductsMenu {
         System.out.print("|\n|   Quantity (In ml): ");
         double volume = Input.nextDouble(in);
         int stock = readStock();
-        double price = readPrice();
+        Money price = readPrice();
         if (kind == 1) {
             return new Drink(name, content, volume, stock, price);
         }
         System.out.print("|\n|   Bottle deposit: $");
-        double deposit = Input.nextDouble(in);
+        Money deposit = Input.nextMoney(in);
         return new ReturnableDrink(name, content, volume, stock, price, deposit);
     }
 
@@ -113,9 +113,9 @@ class ProductsMenu {
         return Input.nextInt(in);
     }
 
-    private double readPrice() {
+    private Money readPrice() {
         System.out.print("|\n|   Price: $");
-        return Input.nextDouble(in);
+        return Input.nextMoney(in);
     }
 
     public void restockProduct() {
@@ -148,7 +148,7 @@ class ProductsMenu {
         int quantity = Input.nextInt(in);
         try {
             String rule = product.pricingRule();
-            String value = Priced.money(product.sell(quantity));
+            Money value = product.sell(quantity);
             System.out.print("\n\n|   Total: " + value + " (" + rule + ")|\n|   Sale made.|\n\n\n");
         } catch (InsufficientStockException e) {
             System.out.print(
@@ -256,7 +256,7 @@ class ProductsMenu {
                     item.kind(),
                     item.name(),
                     item.pricingRule(),
-                    Priced.money(item.priceFor(quantity)));
+                    item.priceFor(quantity).toString());
         }
         return table;
     }

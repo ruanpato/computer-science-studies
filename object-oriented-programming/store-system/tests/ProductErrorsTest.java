@@ -18,21 +18,28 @@ class ProductErrorsTest {
     @Test
     void aBlankNameIsRefused() {
         InvalidNameException e =
-                assertThrows(InvalidNameException.class, () -> new Drink(" ", "5", 350, 10, 2));
+                assertThrows(
+                        InvalidNameException.class,
+                        () -> new Drink(" ", "5", 350, 10, Money.of("2")));
         assertEquals("The name of a product cannot be blank.", e.getMessage());
-        assertThrows(InvalidNameException.class, () -> new Snack(null, "air", 1, 1));
-        assertThrows(InvalidNameException.class, () -> new Snack("Bolinho", "", 1, 1));
+        assertThrows(InvalidNameException.class, () -> new Snack(null, "air", 1, Money.of("1")));
+        assertThrows(InvalidNameException.class, () -> new Snack("Bolinho", "", 1, Money.of("1")));
     }
 
     @Test
-    void aNegativeOrMissingPriceIsRefused() {
+    void aNegativeOrEnormousPriceIsRefused() {
         InvalidPriceException e =
-                assertThrows(InvalidPriceException.class, () -> new Snack("Bolinho", "cod", 5, -2));
+                assertThrows(
+                        InvalidPriceException.class,
+                        () -> new Snack("Bolinho", "cod", 5, Money.of("-2")));
         assertEquals("The price must be a number of 0 or more, not -2.0.", e.getMessage());
-        assertThrows(InvalidPriceException.class, () -> new Snack("Bolinho", "cod", 5, Double.NaN));
-        assertThrows(
-                InvalidPriceException.class,
-                () -> new Drink("Corote", "100", 500, 150, Double.POSITIVE_INFINITY));
+        InvalidPriceException enormous =
+                assertThrows(
+                        InvalidPriceException.class,
+                        () -> new Drink("Corote", "100", 500, 150, Money.of("1000000000000")));
+        assertEquals(
+                "The price must be below 1000000000000, not 1000000000000.0.",
+                enormous.getMessage());
     }
 
     @Test
@@ -40,7 +47,14 @@ class ProductErrorsTest {
         InvalidPriceException e =
                 assertThrows(
                         InvalidPriceException.class,
-                        () -> new ReturnableDrink("Tubaína Cara", "0", 600, 10, 3.0, -1));
+                        () ->
+                                new ReturnableDrink(
+                                        "Tubaína Cara",
+                                        "0",
+                                        600,
+                                        10,
+                                        Money.of("3.0"),
+                                        Money.of("-1")));
         assertEquals("The deposit must be a number of 0 or more, not -1.0.", e.getMessage());
     }
 
@@ -48,12 +62,13 @@ class ProductErrorsTest {
     void aNegativeStockOrAnEmptyBottleIsRefused() {
         InvalidQuantityException stock =
                 assertThrows(
-                        InvalidQuantityException.class, () -> new Snack("Bolinho", "cod", -1, 2));
+                        InvalidQuantityException.class,
+                        () -> new Snack("Bolinho", "cod", -1, Money.of("2")));
         assertEquals("The stock must be 0 or more, not -1.", stock.getMessage());
         InvalidQuantityException volume =
                 assertThrows(
                         InvalidQuantityException.class,
-                        () -> new Drink("Vinho de Garrafão", "12", 0, 5, 20));
+                        () -> new Drink("Vinho de Garrafão", "12", 0, 5, Money.of("20")));
         assertEquals("The volume must be a number greater than 0, not 0.0.", volume.getMessage());
     }
 
@@ -71,7 +86,7 @@ class ProductErrorsTest {
 
     @Test
     void aSaleOfNothingOrOfLessThanNothingChangesNoStock() {
-        Product corote = new Drink("Corote", "100", 500, 150, 1.5);
+        Product corote = new Drink("Corote", "100", 500, 150, Money.of("1.5"));
 
         assertThrows(InvalidQuantityException.class, () -> corote.sell(0));
         assertThrows(InvalidQuantityException.class, () -> corote.sell(-3));
@@ -81,7 +96,7 @@ class ProductErrorsTest {
 
     @Test
     void aSaleLargerThanTheStockChangesNoStock() {
-        Product corote = new Drink("Corote", "100", 500, 150, 1.5);
+        Product corote = new Drink("Corote", "100", 500, 150, Money.of("1.5"));
 
         InsufficientStockException e =
                 assertThrows(InsufficientStockException.class, () -> corote.sell(151));
@@ -94,7 +109,7 @@ class ProductErrorsTest {
 
     @Test
     void theWholeStockCanBeSold() throws InsufficientStockException {
-        Product coxinha = new Snack("Coxinha de Ontem", "yesterday's chicken", 12, 3.5);
+        Product coxinha = new Snack("Coxinha de Ontem", "yesterday's chicken", 12, Money.of("3.5"));
 
         coxinha.sell(12);
 
@@ -105,7 +120,7 @@ class ProductErrorsTest {
 
     @Test
     void aRestockOfNothingOrPastTheLargestStockChangesNoStock() {
-        Product corote = new Drink("Corote", "100", 500, 150, 1.5);
+        Product corote = new Drink("Corote", "100", 500, 150, Money.of("1.5"));
 
         assertThrows(InvalidQuantityException.class, () -> corote.restock(0));
         assertThrows(InvalidQuantityException.class, () -> corote.restock(-5));
@@ -117,9 +132,15 @@ class ProductErrorsTest {
     @Test
     void aNegativeQuantityHasNoPriceForAnyKind() {
         Priced[] items = {
-            new Drink("Corote", "100", 500, 150, 1.5),
-            new ReturnableDrink("Litrão Estupidamente Gelado", "4.7", 1000, 48, 8.9, 1.5),
-            new Snack("Pastel de Vento", "air", 30, 2.0),
+            new Drink("Corote", "100", 500, 150, Money.of("1.5")),
+            new ReturnableDrink(
+                    "Litrão Estupidamente Gelado",
+                    "4.7",
+                    1000,
+                    48,
+                    Money.of("8.9"),
+                    Money.of("1.5")),
+            new Snack("Pastel de Vento", "air", 30, Money.of("2.0")),
         };
         for (Priced item : items) {
             assertThrows(InvalidQuantityException.class, () -> item.priceFor(-1));
@@ -128,7 +149,7 @@ class ProductErrorsTest {
 
     @Test
     void anUnknownNameIsReported() throws DuplicateProductException {
-        Catalog catalog = catalogOf(new Drink("Corote", "100", 500, 150, 1.5));
+        Catalog catalog = catalogOf(new Drink("Corote", "100", 500, 150, Money.of("1.5")));
 
         UnknownProductException e =
                 assertThrows(UnknownProductException.class, () -> catalog.find("Água"));
@@ -139,13 +160,15 @@ class ProductErrorsTest {
 
     @Test
     void aNameAlreadyTakenLeavesTheCatalogAsItWas() throws Exception {
-        Product pastel = new Snack("Pastel de Vento", "air", 30, 2.0);
+        Product pastel = new Snack("Pastel de Vento", "air", 30, Money.of("2.0"));
         Catalog catalog = catalogOf(pastel);
 
         DuplicateProductException e =
                 assertThrows(
                         DuplicateProductException.class,
-                        () -> catalog.add(new Snack("Pastel de Vento", "beef", 10, 3.0)));
+                        () ->
+                                catalog.add(
+                                        new Snack("Pastel de Vento", "beef", 10, Money.of("3.0"))));
 
         assertEquals("Pastel de Vento", e.name());
         assertEquals(1, catalog.products().size());
@@ -154,11 +177,13 @@ class ProductErrorsTest {
 
     @Test
     void theListOfTheCatalogCannotBeChangedFromOutside() throws DuplicateProductException {
-        Catalog catalog = catalogOf(new Drink("Corote", "100", 500, 150, 1.5));
+        Catalog catalog = catalogOf(new Drink("Corote", "100", 500, 150, Money.of("1.5")));
 
         assertThrows(
                 UnsupportedOperationException.class,
-                () -> catalog.products().add(new Snack("Ovo Colorido", "a mystery", 24, 1.25)));
+                () ->
+                        catalog.products()
+                                .add(new Snack("Ovo Colorido", "a mystery", 24, Money.of("1.25"))));
         assertEquals(1, catalog.products().size());
     }
 

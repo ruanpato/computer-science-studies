@@ -1,0 +1,14 @@
+# When the time of pthread_cond_timedwait() ends, the GNU C library may signal the condition variable from the inside,
+# without the lock of the program, and Helgrind takes that for a mistake of the program.
+{
+   the-c-library-signals-in-a-timed-wait
+   Helgrind:Dubious
+   fun:pthread_cond_signal_WRK
+   fun:__pthread_cond_wait_common
+}
+{
+   the-c-library-signals-in-a-timed-wait-while-another-thread-has-the-lock
+   Helgrind:Misc
+   fun:pthread_cond_signal_WRK
+   fun:__pthread_cond_wait_common
+}

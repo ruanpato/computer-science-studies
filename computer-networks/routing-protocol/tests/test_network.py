@@ -26,6 +26,7 @@ sys.path.insert(0, str(WORK / "scripts"))
 from network import DEFAULT_LINKS, Network, read_links, shortest_paths  # noqa: E402
 
 PROGRAM = WORK / os.environ.get("PROGRAM", "sockets-and-routing")
+SUPPRESSIONS = WORK / "tests" / "helgrind.supp"
 CHECKED = "checked" in PROGRAM.parts
 LIMIT = 120.0
 TOPOLOGIES = [DEFAULT_LINKS, *sorted((WORK / "topologies").glob("*.config"))]
@@ -422,9 +423,8 @@ class HelgrindTest(NetworkTest):
         """Helgrind finds no data race between the three threads of a router while messages and vectors come."""
         with tempfile.TemporaryDirectory() as folder:
             wrapper = Path(folder) / "router"
-            wrapper.write_text(
-                f'#!/bin/sh\nexec valgrind --quiet --tool=helgrind --error-exitcode=9 "{PROGRAM}" "$@"\n'
-            )
+            helgrind = f'valgrind --quiet --tool=helgrind --error-exitcode=9 --suppressions="{SUPPRESSIONS}"'
+            wrapper.write_text(f'#!/bin/sh\nexec {helgrind} "{PROGRAM}" "$@"\n')
             wrapper.chmod(0o755)
             network = self.network({(1, 2): 1, (2, 3): 1}, program=wrapper, timeout_ms=20000)
             for number in range(5):

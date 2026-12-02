@@ -96,7 +96,7 @@ check wrong-line "a wrong line is named by its number, with what it should hold"
 # `script` gives the program a terminal. Every colour starts with the escape character.
 colours() { # command line
     script -qec "$1" /dev/null < /dev/null > build/terminal.txt
-    if grep -q "$(printf '')" build/terminal.txt; then echo colours; else echo "no colours"; fi
+    if grep -q "$(printf '\033')" build/terminal.txt; then echo colours; else echo "no colours"; fi
 }
 check colours "there are colours on a terminal" colours "NO_COLOR= build/schedule run $lunch"
 check no-color "--no-color turns them off" colours "NO_COLOR= build/schedule run $lunch --no-color"

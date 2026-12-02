@@ -3,7 +3,9 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
+#define USAGE_ERROR 2
 
 static bool colours;
 
@@ -26,6 +28,28 @@ bool parse_number(const char *text, int minimum, int maximum, int *number) {
         return false;
     *number = (int)value;
     return true;
+}
+
+int usage_error(const char *program, const char *problem, const char *detail) {
+    fprintf(stderr, "error: %s%s%s\nTry: %s help\n", problem, detail != NULL ? ": " : "",
+            detail != NULL ? detail : "", program);
+    return USAGE_ERROR;
+}
+
+int read_number_option(const char *program, const struct number_option *options, size_t count, int command,
+                       const char *name, const char *value) {
+    char problem[128];
+    for (size_t i = 0; i < count; i++) {
+        const struct number_option *option = &options[i];
+        if (strcmp(option->name, name) != 0 || (option->commands & command) == 0)
+            continue;
+        if (value != NULL && parse_number(value, option->minimum, option->maximum, option->number))
+            return 0;
+        snprintf(problem, sizeof problem, "%s needs a whole number from %d to %d", name, option->minimum,
+                 option->maximum);
+        return usage_error(program, problem, value != NULL ? value : "it has none");
+    }
+    return usage_error(program, "this command does not take the option", name);
 }
 
 void detect_colours(void) {

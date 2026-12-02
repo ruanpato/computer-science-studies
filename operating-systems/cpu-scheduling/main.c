@@ -3,7 +3,6 @@
 #include "support.h"
 #include <stdlib.h>
 #include <string.h>
-#define USAGE_ERROR 2
 #define MAXIMUM_SEED 999999999
 
 enum command { RUN = 1, COMPARE = 2, QUANTA = 4, GENERATE = 8 };
@@ -45,20 +44,11 @@ static void print_help(void) {
            "  --no-color        no colours; the NO_COLOR variable does the same\n");
 }
 
-static int usage_error(const char *problem, const char *detail) {
-    fprintf(stderr, "error: %s%s%s\nTry: schedule help\n", problem, detail != NULL ? ": " : "",
-            detail != NULL ? detail : "");
-    return USAGE_ERROR;
+static int wrong_usage(const char *problem, const char *detail) {
+    return usage_error("schedule", problem, detail);
 }
 
 // ---------------------------------------------------------------- options
-
-struct number_option {
-    const char *name;
-    int commands; // the ones that take the option
-    int minimum, maximum;
-    int *number;
-};
 
 static bool read_command(const char *text, enum command *command) {
     static const struct {
@@ -74,7 +64,7 @@ static bool read_command(const char *text, enum command *command) {
 }
 
 // This function and the next ones return 0, or the status the program ends with.
-static int read_number_option(struct options *options, const char *name, const char *value) {
+static int read_number(struct options *options, const char *name, const char *value) {
     const struct number_option number_options[] = {
         {"--quantum", RUN | COMPARE, 1, MAXIMUM_TOTAL_BURST, &options->parameters.quantum},
         {"--ageing", RUN | COMPARE, 1, MAXIMUM_TOTAL_BURST, &options->parameters.ageing},
@@ -85,20 +75,8 @@ static int read_number_option(struct options *options, const char *name, const c
         {"--mean-burst", GENERATE, 1, 500, &options->recipe.mean_burst},
         {"--priorities", GENERATE, 1, MAXIMUM_PRIORITY, &options->recipe.priorities},
     };
-    char problem[128];
-    for (size_t i = 0; i < sizeof number_options / sizeof number_options[0]; i++) {
-        const struct number_option *option = &number_options[i];
-        if (strcmp(option->name, name) != 0)
-            continue;
-        if ((option->commands & (int)options->command) == 0)
-            break;
-        if (value != NULL && parse_number(value, option->minimum, option->maximum, option->number))
-            return 0;
-        snprintf(problem, sizeof problem, "%s needs a whole number from %d to %d", name, option->minimum,
-                 option->maximum);
-        return usage_error(problem, value != NULL ? value : "it has none");
-    }
-    return usage_error("this command does not take the option", name);
+    return read_number_option("schedule", number_options, sizeof number_options / sizeof number_options[0],
+                              options->command, name, value);
 }
 
 static int read_policy_option(struct options *options, const char *name) {
@@ -110,12 +88,12 @@ static int read_policy_option(struct options *options, const char *name) {
         strcat(names, i == 0 ? "" : ", ");
         strcat(names, policies[i].name);
     }
-    return usage_error("--policy needs one of these", names);
+    return wrong_usage("--policy needs one of these", names);
 }
 
 static int read_options(int argc, char **argv, struct options *options) {
     if (!read_command(argv[1], &options->command))
-        return usage_error("no such command", argv[1]);
+        return wrong_usage("no such command", argv[1]);
     for (int i = 2; i < argc; i++) {
         const char *value = i + 1 < argc ? argv[i + 1] : NULL;
         int status = 0;
@@ -129,18 +107,18 @@ static int read_options(int argc, char **argv, struct options *options) {
             status = read_policy_option(options, value);
             i++;
         } else if (strncmp(argv[i], "--", 2) == 0) {
-            status = read_number_option(options, argv[i], value);
+            status = read_number(options, argv[i], value);
             i++;
         } else if (options->workload == NULL && options->command != GENERATE) {
             options->workload = argv[i];
         } else {
-            status = usage_error("one argument too many", argv[i]);
+            status = wrong_usage("one argument too many", argv[i]);
         }
         if (status != 0)
             return status;
     }
     if (options->workload == NULL && options->command != GENERATE)
-        return usage_error("this command needs a workload file, or - for standard input", NULL);
+        return wrong_usage("this command needs a workload file, or - for standard input", NULL);
     return 0;
 }
 

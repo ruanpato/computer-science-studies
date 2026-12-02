@@ -16,8 +16,8 @@ double hundredths(double x) {
     return std::round(x * 100) / 100;
 }
 
-// The optima of TSPLIB, from http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html, with the number
-// of cities.
+// The optima of TSPLIB, from https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html, with
+// the number of cities.
 struct Published {
     int cities;
     std::int64_t length;

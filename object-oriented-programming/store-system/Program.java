@@ -12,7 +12,8 @@ class Program {
             if (in.hasNextLine()) {
                 throw e;
             }
-            System.out.print("\n\n|   The input ended before the program was closed.|");
+            System.out.print(
+                    "\n\n" + Line.problem("The input ended before the program was closed."));
             MainMenu.exit();
         }
     }

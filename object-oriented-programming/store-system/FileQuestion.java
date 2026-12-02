@@ -28,16 +28,18 @@ final class FileQuestion {
         String name = name(in);
         try {
             writing.write(path(name));
-            System.out.print("|   " + what + " saved in " + name + ".|\n\n\n");
+            System.out.print(Line.done(what + " saved in " + name + ".") + "\n\n\n");
         } catch (InvalidValueException e) {
-            System.out.print("|   " + e.getMessage() + "|\n|   Nothing was saved.|\n\n\n");
+            System.out.print(Line.problem(e.getMessage()) + "\n|   Nothing was saved.|\n\n\n");
         } catch (IOException e) {
             System.out.print(
-                    "|   Could not write "
-                            + name
-                            + " ("
-                            + e.getClass().getSimpleName()
-                            + "). Check that its folder exists and can be written to.|\n\n\n");
+                    Line.problem(
+                                    "Could not write "
+                                            + name
+                                            + " ("
+                                            + e.getClass().getSimpleName()
+                                            + "). Check that its folder exists and can be written to.")
+                            + "\n\n\n");
         }
     }
 

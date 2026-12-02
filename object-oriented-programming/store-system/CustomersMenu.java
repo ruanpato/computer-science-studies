@@ -15,7 +15,9 @@ class CustomersMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Customers menu|\n|   1) Register a customer.|\n|   2) See every customer.|\n|   3) Change how reliable a customer is\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n"
+                            + Line.title("Customers menu")
+                            + "\n|   1) Register a customer.|\n|   2) See every customer.|\n|   3) Change how reliable a customer is\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -33,7 +35,7 @@ class CustomersMenu {
                     MainMenu.exit();
                     break;
                 default:
-                    System.out.println("\n\n|   Invalid option|\n\n");
+                    System.out.println("\n\n" + Line.problem("Invalid option") + "\n\n");
             }
         } while (option != 0);
     }
@@ -43,7 +45,8 @@ class CustomersMenu {
         try {
             customers.add(readCustomer());
         } catch (InvalidValueException e) {
-            System.out.print("|\n|   Customer not registered. " + e.getMessage() + "|\n\n");
+            System.out.print(
+                    "|\n" + Line.problem("Customer not registered. " + e.getMessage()) + "\n\n");
         }
     }
 
@@ -83,7 +86,7 @@ class CustomersMenu {
                 return;
             }
         }
-        System.out.println("|   Customer not found.|");
+        System.out.println(Line.problem("Customer not found."));
     }
 
     private void showCustomersNamed(String name) {

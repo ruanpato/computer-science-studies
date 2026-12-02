@@ -14,7 +14,9 @@ class MainMenu {
         int choice;
         do {
             System.out.print(
-                    "\n\n|   Main menu|\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   5) Sales menu.|\n|   6) Files menu.|\n|   0) Exit|\n\n\n");
+                    "\n\n"
+                            + Line.title("Main menu")
+                            + "\n|   1) Products menu.|\n|   2) Customers menu.|\n|   3) Employees menu.|\n|   4) See everything in the store.|\n|   5) Sales menu.|\n|   6) Files menu.|\n|   0) Exit|\n\n\n");
             choice = Input.nextInt(in);
             switch (choice) {
                 case 1:
@@ -28,7 +30,9 @@ class MainMenu {
                     break;
                 case 4:
                     System.out.print(
-                            "\n\n|   Everything in the store|\n"
+                            "\n\n"
+                                    + Line.title("Everything in the store")
+                                    + "\n"
                                     + Printable.table(store.everything())
                                     + "\n\n");
                     break;
@@ -42,7 +46,7 @@ class MainMenu {
                     exit();
                     break;
                 default:
-                    System.out.println("\n\n|   Invalid option|\n\n");
+                    System.out.println("\n\n" + Line.problem("Invalid option") + "\n\n");
             }
         } while (choice != 0);
     }

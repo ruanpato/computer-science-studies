@@ -15,7 +15,9 @@ class EmployeesMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Employees menu|\n|   1) Register an employee.|\n|   2) See every employee.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n"
+                            + Line.title("Employees menu")
+                            + "\n|   1) Register an employee.|\n|   2) See every employee.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -30,7 +32,7 @@ class EmployeesMenu {
                     MainMenu.exit();
                     break;
                 default:
-                    System.out.println("\n\n|   Invalid option|\n\n");
+                    System.out.println("\n\n" + Line.problem("Invalid option") + "\n\n");
             }
         } while (option != 0);
     }
@@ -40,7 +42,8 @@ class EmployeesMenu {
         try {
             employees.add(readEmployee());
         } catch (InvalidValueException e) {
-            System.out.print("|\n|   Employee not hired. " + e.getMessage() + "|\n\n");
+            System.out.print(
+                    "|\n" + Line.problem("Employee not hired. " + e.getMessage()) + "\n\n");
         }
     }
 

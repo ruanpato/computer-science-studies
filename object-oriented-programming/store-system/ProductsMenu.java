@@ -23,7 +23,9 @@ class ProductsMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Products menu|\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n"
+                            + Line.title("Products menu")
+                            + "\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -53,7 +55,7 @@ class ProductsMenu {
                     MainMenu.exit();
                     break;
                 default:
-                    System.out.println("\n\n|   Invalid option|\n\n");
+                    System.out.println("\n\n" + Line.problem("Invalid option") + "\n\n");
             }
         } while (option != 0);
     }
@@ -67,7 +69,7 @@ class ProductsMenu {
                 "\n\n|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|\n|   Kind: ");
         int kind = Input.nextInt(in);
         if (kind < 1 || kind > 3) {
-            System.out.print("|\n|   There is no kind " + kind + ".|\n\n\n");
+            System.out.print("|\n" + Line.problem("There is no kind " + kind + ".") + "\n\n\n");
             return;
         }
         System.out.print("|\n|   Enter the data of the product:|\n|   Name: ");
@@ -76,7 +78,8 @@ class ProductsMenu {
             catalog.add(readProduct(kind, name));
             System.out.print("|\n\n\n");
         } catch (InvalidValueException | DuplicateProductException e) {
-            System.out.print("|\n|   Product not registered. " + e.getMessage() + "|\n\n\n");
+            System.out.print(
+                    "|\n" + Line.problem("Product not registered. " + e.getMessage()) + "\n\n\n");
         }
     }
 
@@ -128,9 +131,10 @@ class ProductsMenu {
         int quantity = Input.nextInt(in);
         try {
             product.restock(quantity);
-            System.out.println("\n\n|   Stock updated|\n\n");
+            System.out.println("\n\n" + Line.done("Stock updated") + "\n\n");
         } catch (InvalidQuantityException e) {
-            System.out.print("\n\n|   " + e.getMessage() + "|\n|   Stock not changed.|\n\n\n");
+            System.out.print(
+                    "\n\n" + Line.problem(e.getMessage()) + "\n|   Stock not changed.|\n\n\n");
         }
     }
 
@@ -151,16 +155,20 @@ class ProductsMenu {
                             + sale.total()
                             + " ("
                             + sale.rule()
-                            + ")|\n|   Sale made.|\n\n\n");
+                            + ")|\n"
+                            + Line.done("Sale made.")
+                            + "\n\n\n");
         } catch (InsufficientStockException e) {
             System.out.print(
-                    "\n\n|   Less in stock than requested.|\n|   Quantity in stock: "
+                    "\n\n"
+                            + Line.problem("Less in stock than requested.")
+                            + "\n|   Quantity in stock: "
                             + e.available()
                             + "|\n|   Quantity requested: "
                             + e.requested()
                             + "|\n|   Sale not made.|\n\n\n");
         } catch (UnknownProductException | InvalidQuantityException e) {
-            System.out.print("\n\n|   " + e.getMessage() + "|\n|   Sale not made.|\n\n\n");
+            System.out.print("\n\n" + Line.problem(e.getMessage()) + "\n|   Sale not made.|\n\n\n");
         }
     }
 
@@ -172,7 +180,7 @@ class ProductsMenu {
         try {
             return catalog.find(name);
         } catch (UnknownProductException e) {
-            System.out.print("\n\n|   " + e.getMessage() + "|\n\n\n");
+            System.out.print("\n\n" + Line.problem(e.getMessage()) + "\n\n\n");
             return null;
         }
     }
@@ -191,7 +199,7 @@ class ProductsMenu {
         try {
             System.out.println("\n|   Data of product " + "|" + catalog.find(name));
         } catch (UnknownProductException e) {
-            System.out.println("|   " + e.getMessage() + "|");
+            System.out.println(Line.problem(e.getMessage()));
         }
     }
 
@@ -211,10 +219,10 @@ class ProductsMenu {
         System.out.println("|\n");
         try {
             Table table = PriceList.table(catalog.products(), quantity);
-            System.out.println("|   Price of " + quantity + " of each product|");
+            System.out.println(Line.title("Price of " + quantity + " of each product"));
             System.out.print(table);
         } catch (InvalidQuantityException e) {
-            System.out.println("|   " + e.getMessage() + "|");
+            System.out.println(Line.problem(e.getMessage()));
         }
         System.out.println();
     }

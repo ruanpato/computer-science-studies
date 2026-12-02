@@ -19,7 +19,9 @@ class FilesMenu {
         int option;
         do {
             System.out.print(
-                    "\n\n|   Files menu|\n|   1) Save the store to a file.|\n|   2) Load a store from a file.|\n|   3) Export the sales to a CSV file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                    "\n\n"
+                            + Line.title("Files menu")
+                            + "\n|   1) Save the store to a file.|\n|   2) Load a store from a file.|\n|   3) Export the sales to a CSV file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -37,7 +39,7 @@ class FilesMenu {
                     MainMenu.exit();
                     break;
                 default:
-                    System.out.println("\n\n|   Invalid option|\n\n");
+                    System.out.println("\n\n" + Line.problem("Invalid option") + "\n\n");
             }
         } while (option != 0);
         return store;
@@ -64,7 +66,8 @@ class FilesMenu {
         try {
             store = StoreFile.load(FileQuestion.path(name));
             System.out.print(
-                    "|   Store with " + contents(store) + " loaded from " + name + ".|\n\n\n");
+                    Line.done("Store with " + contents(store) + " loaded from " + name + ".")
+                            + "\n\n\n");
         } catch (InvalidValueException e) {
             refuse(e.getMessage());
         } catch (StoreFileException e) {
@@ -79,7 +82,7 @@ class FilesMenu {
     }
 
     private static void refuse(String problem) {
-        System.out.print("|   " + problem + "|\n|   The open store stays as it was.|\n\n\n");
+        System.out.print(Line.problem(problem) + "\n|   The open store stays as it was.|\n\n\n");
     }
 
     private static String contents(Store store) {

@@ -154,7 +154,8 @@ bytes. A file with a single distinct symbol gives it the code `0`, one bit each 
 
 The package `coding` has no dependencies and can be imported from its folder: `coding.substitution.Key` is the
 cipher, with `Key.generate(seed)`, `encrypt`, `decrypt` and `inverse`, and `prepare` and `strip_accents`
-reduce a text to the alphabet.
+reduce a text to the alphabet. [Breaking the substitution cipher](../breaking-substitution/README.md) imports
+them to attack the cipher and to measure how often the attack works.
 
 ## Tests
 
@@ -189,8 +190,9 @@ the 60 tests of `tests/` with unittest, each named after what it shows.
   second for 1 MB of text in the container, against 0.05 s to compress it.
 - The checksum detects accidents. It does not detect someone who changes the file on purpose and computes it
   again.
-- The cipher is for study and protects nothing: the counts of the letters, and the spaces when they are kept,
-  are enough to break it. A key made from a word leaves some letters in their places.
+- The cipher is for study and protects nothing: the counts of the letters and of their pairs are enough to
+  break it, which the work [Breaking the substitution cipher](../breaking-substitution/README.md) does. A key
+  made from a word leaves some letters in their places.
 - With the 26-letter alphabet, an accented letter stays as it is and gives itself away, unless
   `--accents strip` takes the accent away, and then the accents are lost. The 38-letter alphabet expects
   composed characters (NFC).

@@ -215,7 +215,8 @@ nunca vista depois de outra recebe probabilidade 0. As duas são opções dos mo
   `run suggest não é`.
 - **Modelos de letras** com `--unit letters`: as mesmas contagens e suavizações sobre caracteres, com `_`
   entre as palavras. As frequências de letras e de pares de letras são o caso mais simples destes modelos, e
-  a pontuação de que a quebra de uma cifra de substituição precisa.
+  a pontuação que o trabalho de
+  [quebrar uma cifra de substituição](../../../security/breaking-substitution/README.pt-BR.md) usa.
 - **Uma demo roteirizada** em sete cenas, cada uma conferida: `./run self-study/nlp/ngram-models demo`.
 
 ## Referências

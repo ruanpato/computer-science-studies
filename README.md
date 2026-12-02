@@ -22,7 +22,7 @@ the help of AI.
 | [Computer organization](computer-organization/) | Digital systems in VHDL (Gray code converters, 4-bit and 8-bit adders); MIPS: Minesweeper in assembly and exercises. | VHDL, MIPS assembly, C |
 | [Operating systems](operating-systems/) | Concurrency with POSIX threads: deadlock avoidance, the dining philosophers, mutexes and semaphores, iterative averaging and the sleeping barber. | C |
 | [Computer networks](computer-networks/) | The first stages of a distance-vector routing protocol, which is incomplete. | C |
-| [Security](security/) | An RSA problem, Huffman coding and a substitution cipher, and a tutorial on signing Git commits with GPG keys. | C, JavaScript, Python |
+| [Security](security/) | An RSA problem, Huffman coding, a substitution cipher and the attack that breaks it, and a tutorial on signing Git commits with GPG keys. | C, JavaScript, Python |
 | [Computer graphics](computer-graphics/) | A three.js scene and study files. The scene needs 3D models that are not included, so it does not run as is. | JavaScript |
 | [Mathematics for computing](mathematics-for-computing/) | Computational linear algebra from scratch: Gaussian elimination, LU, QR, least squares and the power method, each compared with NumPy, with a command-line tool. | Python |
 | [Probability and statistics](probability-and-statistics/) | A binomial distribution calculator: a command-line tool in C, and unfinished Fortran and web versions. | C, Fortran, TypeScript |

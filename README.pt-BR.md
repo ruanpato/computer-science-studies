@@ -23,7 +23,7 @@ ajuda de IA.
 | [Organização de computadores](computer-organization/) | Sistemas digitais em VHDL (conversores de código Gray, somadores de 4 e 8 bits); MIPS: campo minado em assembly e exercícios. | VHDL, assembly MIPS, C |
 | [Sistemas operacionais](operating-systems/) | Concorrência com threads POSIX: prevenção de deadlock, o jantar dos filósofos, mutexes e semáforos, média iterativa e o barbeiro dorminhoco. | C |
 | [Redes de computadores](computer-networks/) | As primeiras etapas de um protocolo de roteamento por vetor de distâncias, que está incompleto. | C |
-| [Segurança](security/) | Um problema de RSA, a codificação de Huffman e uma cifra de substituição, e um tutorial sobre assinar commits do Git com chaves GPG. | C, JavaScript, Python |
+| [Segurança](security/) | Um problema de RSA, a codificação de Huffman, uma cifra de substituição e o ataque que a quebra, e um tutorial sobre assinar commits do Git com chaves GPG. | C, JavaScript, Python |
 | [Computação gráfica](computer-graphics/) | Uma cena em three.js e arquivos de estudo. A cena precisa de modelos 3D que não estão incluídos, então não roda como está. | JavaScript |
 | [Matemática para computação](mathematics-for-computing/) | Álgebra linear computacional do zero: eliminação de Gauss, LU, QR, mínimos quadrados e o método da potência, cada um comparado com o NumPy, com uma ferramenta de linha de comando. | Python |
 | [Probabilidade e estatística](probability-and-statistics/) | Uma calculadora de distribuição binomial: uma ferramenta de linha de comando em C, e versões em Fortran e web não terminadas. | C, Fortran, TypeScript |

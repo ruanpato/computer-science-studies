@@ -211,8 +211,8 @@ word gets probability 0. Both are options of the models here (`vocab_size` and `
 - **A prompt that suggests the next word**: `./run self-study/nlp/ngram-models run`, or
   `run suggest não é`.
 - **Letter models** with `--unit letters`: the same counts and smoothing over characters, with `_` between
-  words. Letter and letter-bigram frequencies are the simplest of these models, and the scorer that breaking
-  a substitution cipher needs.
+  words. Letter and letter-bigram frequencies are the simplest of these models, and the scorer that
+  [breaking a substitution cipher](../../../security/breaking-substitution/README.md) uses.
 - **A scripted demo** in seven scenes, each checked: `./run self-study/nlp/ngram-models demo`.
 
 ## References

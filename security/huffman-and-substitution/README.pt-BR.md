@@ -155,7 +155,8 @@ então ocupa 9 bytes. Um arquivo com um único símbolo distinto dá a ele o có
 
 O pacote `coding` não tem dependências e pode ser importado da sua pasta: `coding.substitution.Key` é a cifra,
 com `Key.generate(seed)`, `encrypt`, `decrypt` e `inverse`, e `prepare` e `strip_accents` reduzem um texto ao
-alfabeto.
+alfabeto. O trabalho [Quebrar a cifra de substituição](../breaking-substitution/README.pt-BR.md) os importa
+para atacar a cifra e para medir quantas vezes o ataque funciona.
 
 ## Testes
 
@@ -191,8 +192,9 @@ e os 60 testes de `tests/` com o unittest, cada um com o nome do que mostra.
 - O arquivo inteiro é lido para a memória. O decodificador lê um bit de cada vez em Python: levou cerca de
   meio segundo para 1 MB de texto no contêiner, contra 0,05 s para comprimir.
 - O checksum detecta acidentes. Ele não detecta quem muda o arquivo de propósito e o calcula de novo.
-- A cifra é para estudo e não protege nada: as contagens das letras, e os espaços quando ficam, bastam para
-  quebrá-la. Uma chave feita de uma palavra deixa algumas letras no lugar.
+- A cifra é para estudo e não protege nada: as contagens das letras e dos seus pares bastam para quebrá-la, o
+  que o trabalho [Quebrar a cifra de substituição](../breaking-substitution/README.pt-BR.md) faz. Uma chave
+  feita de uma palavra deixa algumas letras no lugar.
 - Com o alfabeto de 26 letras, uma letra acentuada fica como está e se entrega, a não ser que
   `--accents strip` tire o acento, e aí os acentos se perdem. O alfabeto de 38 letras espera caracteres
   compostos (NFC).

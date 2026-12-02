@@ -3,8 +3,8 @@
 # Algoritmos e estruturas de dados
 
 Programas em C e C++ dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
-linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos e
-árvores geradoras mínimas, e problemas de juízes online sobre algoritmos gulosos, fluxos e teoria dos números. Cada
+linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos,
+árvores geradoras mínimas e caminhos mínimos, e problemas de juízes online sobre algoritmos gulosos, fluxos e teoria dos números. Cada
 pasta abaixo é um trabalho, com o seu README e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
@@ -13,6 +13,7 @@ pasta abaixo é um trabalho, com o seu README e os seus testes.
 | [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps, árvores de busca, árvores balanceadas e árvores B, a maior parte com um menu ou comandos no terminal | `c-cpp` |
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
+| [graphs/shortest-paths](graphs/shortest-paths/README.pt-BR.md) | os caminhos mínimos de Dijkstra, de Bellman-Ford e de Floyd-Warshall e duas ordenações topológicas, com os passos de cada algoritmo | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
 
 Da raiz do repositório:
@@ -38,5 +39,6 @@ nativos.
 | [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |
 | [Árvores balanceadas](notes/balanced-trees.pt-BR.md) | árvores rubro-negras e árvores B: as regras delas, cada caso das inserções e remoções, e como elas se comparam com as árvores AVL |
 | [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |
+| [Caminhos mínimos e ordenação topológica](notes/shortest-paths.pt-BR.md) | os algoritmos de Dijkstra, de Bellman-Ford e de Floyd-Warshall, o que um ciclo negativo faz com cada um, e as ordens de um grafo sem ciclos |
 
 Os livros e artigos estão nas [referências de algoritmos e estruturas de dados](../docs/references/algorithms-and-data-structures.md).

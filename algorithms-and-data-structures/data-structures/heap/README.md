@@ -107,6 +107,8 @@ static int compare_ints(const void *a, const void *b) {
 heap_sort(numbers, count, sizeof numbers[0], compare_ints);
 ```
 
+The [shortest paths](../../graphs/shortest-paths/README.md), in C++, use the priority queue in Dijkstra's algorithm.
+
 ## Concepts
 
 A heap is a binary tree with every level full, except the last one, which is filled from the left, and with no item

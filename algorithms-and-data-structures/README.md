@@ -3,8 +3,8 @@
 # Algorithms and data structures
 
 Programs in C and C++ from first loops and arrays to graphs: exercise lists on the basics of the language,
-stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches and minimum spanning
-trees, and judge problems on greedy algorithms, flows and number theory. Each folder below is a work of its own, with
+stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches, minimum spanning
+trees and shortest paths, and judge problems on greedy algorithms, flows and number theory. Each folder below is a work of its own, with
 its README and its tests.
 
 | Work | What it shows | Runs in |
@@ -13,6 +13,7 @@ its README and its tests.
 | [data-structures](data-structures/README.md) | pointers and dynamic allocation, stacks, queues, linked lists, sorting, searching, hashing, heaps, search trees, balanced trees and B-trees, most of them with a menu or commands in the terminal | `c-cpp` |
 | [graphs/graph-search](graphs/graph-search/README.md) | depth-first and breadth-first search between two vertices of a graph read as a matrix | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
+| [graphs/shortest-paths](graphs/shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths and two topological sorts, with the steps of each algorithm | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, most of them stubs, and notes of nine lessons | `c-cpp` |
 
 From the root of the repository:
@@ -38,5 +39,6 @@ commands.
 | [Search trees](notes/search-trees.md) | binary search trees and AVL trees, their height and the rotations that keep it near $\log_2 n$ |
 | [Balanced trees](notes/balanced-trees.md) | red-black trees and B-trees: their rules, each case of their insertions and removals, and how they compare with AVL trees |
 | [Graphs](notes/graphs.md) | depth-first and breadth-first search, and Prim's and Kruskal's minimum spanning trees |
+| [Shortest paths and topological sort](notes/shortest-paths.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's algorithms, what a negative cycle does to each, and the orders of a graph without cycles |
 
 The books and papers are in the [algorithms and data structures references](../docs/references/algorithms-and-data-structures.md).

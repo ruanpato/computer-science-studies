@@ -2,26 +2,37 @@
 
 # Graphs
 
-Two programs in C++ on undirected graphs read as adjacency or incidence matrices: one searches a graph depth
-first and breadth first, and the other finds a minimum spanning tree with Prim's and Kruskal's algorithms.
+Three programs in C++. Two work on undirected graphs read as adjacency or incidence matrices: one searches a graph
+depth first and breadth first, and the other finds a minimum spanning tree with Prim's and Kruskal's algorithms. The
+third one reads the same matrices and lists of edges with names, weights and directions, and finds shortest paths and
+topological orders.
 Each folder is a work of its own, with its README, its tests and its commands.
 
 | Work | What it does | Runs in |
 |---|---|---|
 | [graph-search](graph-search/README.md) | depth-first and breadth-first search between two vertices | `c-cpp` |
 | [minimum-spanning-tree](minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
+| [shortest-paths](shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths, and two topological sorts, step by step | `c-cpp` |
 
 From the root of the repository:
 
 ```sh
 ./run algorithms-and-data-structures/graphs/graph-search test
 ./run algorithms-and-data-structures/graphs/minimum-spanning-tree test
+./run algorithms-and-data-structures/graphs/shortest-paths test
+./run algorithms-and-data-structures/graphs/shortest-paths demo
 ```
 
 The full explanation is in [Graphs](../notes/graphs.md): the two matrices, both searches and both
-spanning tree algorithms, with worked examples on the test graphs of these works.
+spanning tree algorithms, with worked examples on the test graphs of these works. Weights, directions and topological
+orders are in [Shortest paths and topological sort](../notes/shortest-paths.md).
+
+[The graph files](shortest-paths/README.md#the-graph-files) describes the format of the lists of edges and converts the
+matrices to it, for a program that has to read the graphs of the three works.
 
 ## Related work
 
+- In the [routing protocol](../../computer-networks/routing-protocol/README.md) of the computer networks area, each router
+  finds its shortest paths from the costs that its neighbours tell it.
 - A study of graph algorithms in a graph database, Neo4j, is planned in the databases area: it loads the
   graphs of these works and compares the results of its queries with the programs here.

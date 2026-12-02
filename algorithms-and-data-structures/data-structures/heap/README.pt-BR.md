@@ -108,6 +108,9 @@ static int compare_ints(const void *a, const void *b) {
 heap_sort(numbers, count, sizeof numbers[0], compare_ints);
 ```
 
+Os [caminhos mínimos](../../graphs/shortest-paths/README.pt-BR.md), em C++, usam a fila de prioridades no algoritmo de
+Dijkstra.
+
 ## Conceitos
 
 Um heap é uma árvore binária com todos os níveis cheios, menos o último, que é preenchido da esquerda, e sem nenhum

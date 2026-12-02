@@ -1,0 +1,38 @@
+;; A call in tail position takes no stack, so a procedure can loop a million times.
+> (define (count-sheep n asleep) (if (= n 0) asleep (count-sheep (- n 1) (+ asleep 1))))
+> (count-sheep 1000000 0)
+1000000
+
+;; The same count with work left to do after each call piles up the calls, up to the limit of the stack.
+> (define (pile-sheep n) (if (= n 0) 0 (+ 1 (pile-sheep (- n 1)))))
+> (pile-sheep 10000)
+10000
+> (pile-sheep 5000000)
+error: the recursion is too deep: too many calls wait for another to end
+  at input 5, line 1, column 1
+    (pile-sheep 5000000)
+    ^
+
+;; The session goes on after that error.
+> (count-sheep 10 0)
+10
+
+;; The tail positions of the other forms: cond, case, and, or, when, let, begin and apply.
+> (define (spin n)
+.   (cond ((= n 0) 'dizzy)
+.         (else (let* ((m (- n 1)))
+.                 (begin (and #t (or #f (when #t (case 1 ((1) (apply spin (list m))))))))))))
+> (spin 300000)
+dizzy
+
+;; Two procedures that call each other in tail position are one loop.
+> (define (ping n) (if (= n 0) 'ping (pong (- n 1))))
+> (define (pong n) (if (= n 0) 'pong (ping (- n 1))))
+> (ping 300001)
+pong
+
+;; The folds and map of the library are loops, so long lists are fine.
+> (fold-left + 0 (map (lambda (n) (* 2 n)) (iota 200000)))
+39999800000
+> (length (filter odd? (iota 200000)))
+100000

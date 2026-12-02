@@ -1,0 +1,46 @@
+;; The part of the library that is written in Scheme.
+> (map + '(1 2 3) '(10 20 30))
+(11 22 33)
+> (map + '(1 2 3) '(10 20))
+(11 22)
+> (for-each (lambda (name age) (display name) (display " is ") (display age) (newline)) '("Rex" "Tom") '(3 9))
+Rex is 3
+Tom is 9
+> (filter even? '(1 2 3 4))
+(2 4)
+> (fold-left cons '() '(1 2 3))
+(((() . 1) . 2) . 3)
+> (fold-right cons '() '(1 2 3))
+(1 2 3)
+> (reduce max 0 '(3 9 2))
+9
+> (reduce max 0 '())
+0
+> (list (any even? '(1 2 3)) (any even? '()) (every even? '(2 4)) (every even? '()))
+(#t #f #t #t)
+> (any (lambda (n) (and (> n 1) (* n 100))) '(1 2 3))
+200
+> (list (iota 4) (iota 3 1) (iota 3 0 1/2) (iota 0))
+((0 1 2 3) (1 2 3) (0 1/2 1) ())
+> (list (list-ref '(a b c) 1) (list-tail '(a b c) 1) (last '(a b c)))
+(b (b c) c)
+> (append '(1) '() '(2 3) 4)
+(1 2 3 . 4)
+> (list (append) (append 5) (append '(1) '(2)))
+(() 5 (1 2))
+> (apply + 1 2 '(3 4))
+10
+> ((compose square (lambda (n) (+ n 1))) 4)
+25
+> ((compose) 'same)
+same
+> (list-sort < '(3 1 2))
+(1 2 3)
+
+;; The sort keeps the order of elements that are equal.
+> (list-sort (lambda (a b) (< (car a) (car b))) '((2 . a) (1 . b) (2 . c) (1 . d)))
+((1 . b) (1 . d) (2 . a) (2 . c))
+> (list (caar '((1) 2)) (cadr '(1 2)) (cdar '((1 3) 2)) (cddr '(1 2 3)) (caddr '(1 2 3)))
+(1 2 (3) (3) 3)
+> (list (zero? 0) (positive? 1) (negative? 1) (odd? -3) (even? 0) (exact-integer? 2.0))
+(#t #t #f #t #t #f)

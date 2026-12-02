@@ -1,0 +1,55 @@
+;; cond takes the first clause whose test is true; => passes the value of the test on.
+> (define (size n) (cond ((< n 0) 'imaginary) ((< n 10) 'small) (else 'large)))
+> (map size '(-1 5 50))
+(imaginary small large)
+> (cond (#f 1))
+> (cond ((memv 3 '(1 2 3 4)) => length) (else 'nothing))
+2
+> (cond ((+ 1 1)))
+2
+
+;; case compares with eqv?.
+> (define (sound animal)
+.   (case animal
+.     ((cat lion) "meow")
+.     ((dog) "woof")
+.     (else "what does it say?")))
+> (map sound '(lion dog fox))
+("meow" "woof" "what does it say?")
+
+;; and gives the last value, or the first false one; or gives the first true value.
+> (list (and 1 2 3) (and 1 #f 3) (and) (or #f 2 3) (or #f #f) (or))
+(3 #f #t 2 #f #f)
+
+;; They stop as soon as they know the answer.
+> (or #t (car '()))
+#t
+> (and #f (car '()))
+#f
+
+;; when and unless run several expressions or none.
+> (when (> 2 1) (display "two wins ") 'yes)
+two wins
+yes
+> (unless (> 2 1) 'no)
+
+;; An if with one arm gives nothing to print when the test is false.
+> (if #f 'never)
+> (list (if #f 'never))
+(#<unspecified>)
+
+;; Underneath there are only procedures and if.
+> ,expand (let ((x 1) (y 2)) (+ x y))
+((lambda (x y) (+ x y)) 1 2)
+> ,expand (let* ((x 1) (y x)) y)
+((lambda (x) ((lambda (y) y) x)) 1)
+> ,expand (cond ((= n 0) 'none) (else 'some))
+(if (= n 0) 'none 'some)
+> ,expand (or a b)
+((lambda (value) (if value value b)) a)
+> ,expand (let loop ((i 0)) (if (< i 3) (loop (+ i 1)) i))
+(((lambda () (define loop (lambda (i) (if (< i 3) (loop (+ i 1)) i))) loop)) 0)
+> ,expand (define (f . all) (unless all (set! all 1)) `(1 ,all))
+(define f (lambda all (if all (if #f #f) (set! all 1)) (cons 1 (cons all '()))))
+> ,expand (case x ((1 2) 'low))
+((lambda (key) (if (memv key '(1 2)) 'low)) x)

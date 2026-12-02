@@ -2,7 +2,7 @@
 # Builds and tests the package in the haskell image, which has no network: an empty configuration keeps
 # cabal from looking for a package index, and every dependency comes with GHC.
 #
-#   sh container.sh build   build the package and its tests
+#   sh container.sh build   build the program as build/scheme
 #   sh container.sh test    build it, check the format and the hints, and run the tests
 set -eu
 cd "$(dirname "$0")"
@@ -21,18 +21,22 @@ quietly() { # log, command... ; shows the log only when the command fails
 
 build() {
     quietly build/cabal.log package build all -v1
+    program=$(package list-bin exe:scheme -v0)
+    # A copy with another name, moved over the old one, also works while the old one runs.
+    cmp -s "$program" build/scheme || { cp "$program" build/scheme.new && mv -f build/scheme.new build/scheme; }
 }
 
 case ${1:-} in
     build) build ;;
     test)
         build
-        find src tests -name '*.hs' -exec ormolu --mode check {} +
+        find app src tests -name '*.hs' -exec ormolu --mode check {} +
         echo "ok      every module follows ormolu"
-        hlint --no-summary src tests
+        hlint --no-summary app src tests
         echo "ok      hlint has no hint"
         quietly build/test.log package test -v1 --test-show-details=direct
         sed -n '/^-- /,/checks passed/p' build/test.log
+        sh tests/program.sh
         ;;
     *) sed -n '2,7p' "$0" >&2; exit 2 ;;
 esac

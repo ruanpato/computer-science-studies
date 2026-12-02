@@ -1,0 +1,60 @@
+;; write shows a value as a program would write it, and display as a person would read it.
+> (write "one\ttwo \"three\" \\ four\n")
+"one\ttwo \"three\" \\ four\n"
+> (display "one\ttwo \"three\" \\ four\n")
+one	two "three" \ four
+> (write #\a)
+#\a
+> (display #\a)
+a
+> (display '("a" #\b c))
+(a b c)
+> (write '|two words|)
+|two words|
+
+;; The output of a program and the values of the session do not share a line.
+> (begin (display "half a line") 'value)
+half a line
+value
+> (newline)
+
+;; Strings hold any character, and their positions count characters.
+> (string-length "pão de açúcar")
+13
+> (string-ref "λx.x" 0)
+#\λ
+> (substring "potato" 2 4)
+"ta"
+> (string-append "pot" "ato" "!")
+"potato!"
+> (string-upcase "ação")
+"AÇÃO"
+> (list->string (reverse (string->list "stressed")))
+"desserts"
+> (string->symbol "two words")
+|two words|
+> (symbol->string 'potato)
+"potato"
+> (map char->integer (string->list "A\n"))
+(65 10)
+> (string-join '("ham" "spam" "jam") ", ")
+"ham, spam, jam"
+> (list (string=? "a" "a" "a") (string<? "apple" "banana" "cherry") (char<? #\b #\a))
+(#t #t #f)
+
+;; Positions outside the string are errors.
+> (string-ref "abc" 3)
+error: string-ref: expected an integer from 0 to 2, got 3
+  at input 20, line 1, column 1
+    (string-ref "abc" 3)
+    ^
+> (substring "abc" 2 1)
+error: substring: the end comes before the start
+  at input 21, line 1, column 1
+    (substring "abc" 2 1)
+    ^
+> (string-ref "" 0)
+error: string-ref: the string is empty
+  at input 22, line 1, column 1
+    (string-ref "" 0)
+    ^

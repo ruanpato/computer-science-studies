@@ -1,0 +1,51 @@
+;; A closure keeps the variables of the place where it was made, after that place is gone.
+> (define (make-greeter greeting)
+.   (lambda (name) (string-append greeting ", " name "!")))
+> (define moo (make-greeter "Moo"))
+> (define quack (make-greeter "Quack"))
+> (moo "Bessie")
+"Moo, Bessie!"
+> (quack "Bessie")
+"Quack, Bessie!"
+
+;; Two closures from the same call share its variables: what one sets, the other sees.
+> (define (make-jar)
+.   (define cookies 10)
+.   (define (eat! count) (set! cookies (- cookies count)) cookies)
+.   (define (look) cookies)
+.   (list eat! look))
+> (define jar (make-jar))
+> (define eat! (car jar))
+> (define look (cadr jar))
+> (eat! 3)
+7
+> (look)
+7
+> (eat! 4)
+3
+> (look)
+3
+
+;; Another call makes other variables, so the second jar is still full.
+> (define other-jar (make-jar))
+> ((cadr other-jar))
+10
+> (look)
+3
+
+;; The closures of a loop have one variable each, because each turn of the loop is a call.
+> (define bells
+.   (let loop ((n 3) (made '()))
+.     (if (= n 0)
+.         made
+.         (loop (- n 1) (cons (lambda () (* n 100)) made)))))
+> (map (lambda (bell) (bell)) bells)
+(100 200 300)
+
+;; A parameter is a variable of its own: setting it does not change what the caller has.
+> (define potatoes 5)
+> (define (steal! potatoes) (set! potatoes 0) potatoes)
+> (steal! potatoes)
+0
+> potatoes
+5

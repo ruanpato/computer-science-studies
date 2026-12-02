@@ -1,0 +1,98 @@
+;; 1. A program is a list. An expression calls the procedure that comes first, and nesting replaces precedence.
+> (+ 1 (* 2 3))
+7
+> (expt 2 100)
+1267650600228229401496703205376
+
+;; 2. Quote stops the evaluation, and then the same text is data.
+> '(+ 1 (* 2 3))
+(+ 1 (* 2 3))
+> (car '(+ 1 (* 2 3)))
++
+
+;; 3. define gives a name to a value, and a procedure is a value.
+> (define (bake potatoes)
+.   (if (= potatoes 0)
+.       '()
+.       (cons 'baked-potato (bake (- potatoes 1)))))
+> (bake 3)
+(baked-potato baked-potato baked-potato)
+
+;; 4. A closure remembers where it was made: each piggy bank has coins of its own.
+> (define (make-piggy-bank coins)
+.   (lambda (more)
+.     (set! coins (+ coins more))
+.     coins))
+> (define pink (make-piggy-bank 0))
+> (define blue (make-piggy-bank 100))
+> (pink 5)
+5
+> (pink 5)
+10
+> (blue 1)
+101
+
+;; 5. Those coins live in a frame that only the closure can reach.
+> ,env pink
+#<procedure>
+  code: (lambda (more) (set! coins (+ coins more)) coins)
+  frame 1: coins = 10
+  frame 2: the global names
+> coins
+error: coins is not defined; did you mean cons?
+  at input 13, line 1, column 1
+    coins
+    ^
+
+;; 6. The scope is lexical: the caller's variables do not change what a procedure sees.
+> (define mood "calm")
+> (define (cat) (string-append "The cat is " mood "."))
+> (define (bath-time mood) (cat))
+> (bath-time "furious")
+"The cat is calm."
+
+;; 7. Procedures go in and out of other procedures.
+> (define (twice f) (lambda (x) (f (f x))))
+> ((twice (twice (lambda (word) (string-append word "!")))) "Goal")
+"Goal!!!!"
+> (map (compose square square) (iota 5 1))
+(1 16 81 256 625)
+
+;; 8. The other forms are short for lambda and if.
+> ,expand (let ((cats 3)) (cond ((= cats 0) 'quiet) (else 'loud)))
+((lambda (cats) (if (= cats 0) 'quiet 'loud)) 3)
+
+;; 9. A call in tail position takes no stack: this loop turns a million times.
+> (define (stir turns)
+.   (if (= turns 0) 'smooth (stir (- turns 1))))
+> (stir 1000000)
+smooth
+
+;; 10. The same loop with work left after each call runs out of stack, and the session goes on.
+> (define (count turns)
+.   (if (= turns 0) 0 (+ 1 (count (- turns 1)))))
+> (count 5000000)
+error: the recursion is too deep: too many calls wait for another to end
+  at input 24, line 1, column 1
+    (count 5000000)
+    ^
+
+;; 11. An error shows the line, and a name that is nearly right gets a suggestion.
+> (define (recipe servings)
+.   (list 'eggs (* 2 servings)
+.         'flour (/ servings "a lot")))
+> (recipe 4)
+error: /: expected a number, got "a lot"
+  at input 25, line 3, column 16
+            'flour (/ servings "a lot")))
+                   ^
+> (lenght (bake 2))
+error: lenght is not defined; did you mean length?
+  at input 27, line 1, column 2
+    (lenght (bake 2))
+     ^
+
+;; 12. An input that ends too early waits for the rest.
+> (string-append "The end"
+.                ".")
+"The end."

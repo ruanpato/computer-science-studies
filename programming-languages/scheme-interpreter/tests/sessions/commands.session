@@ -1,0 +1,55 @@
+;; The commands of the session start with a comma.
+> ,help
+Type an expression to see its value. A form can take several lines.
+  ,help         show this list
+  ,env          list the names that you defined, with their values
+  ,env NAME     show the frames that the procedure NAME closes over
+  ,expand FORM  show the core form that FORM becomes, without running it
+  ,load FILE    run a file in this session
+  ,quit         leave (Ctrl-D does the same)
+> ,env
+nothing is defined yet besides the library
+> (define (make-counter start)
+.   (lambda (step)
+.     (set! start (+ start step))
+.     start))
+> (define count (make-counter 10))
+> (count 5)
+15
+
+;; ,env shows the frames that a procedure closes over.
+> ,env
+  count         #<procedure>
+  make-counter  #<procedure make-counter>
+> ,env count
+#<procedure>
+  code: (lambda (step) (set! start (+ start step)) start)
+  frame 1: start = 15
+  frame 2: the global names
+> ,env make-counter
+#<procedure make-counter>
+  code: (lambda (start) (lambda (step) (set! start (+ start step)) start))
+  frame 1: the global names
+> ,env car
+car is #<procedure car>, which closes over no frame
+> ,env nobody
+error: nobody is not defined
+
+;; ,load runs a file in this session.
+> ,load tests/greeting.scm
+greeting.scm is loaded
+> (greet "potato")
+"Hello, potato"
+> ,load no-such-file.scm
+error: cannot read no-such-file.scm: does not exist
+> ,expand
+error: there is no command ,expand; ,help lists them
+> ,expand (let ((x)) 1)
+error: this form should look like (name value)
+  at the form, line 1, column 7
+    (let ((x)) 1)
+          ^
+> ,dance
+error: there is no command ,dance; ,help lists them
+> (count 1)
+16

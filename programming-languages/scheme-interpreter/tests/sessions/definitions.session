@@ -1,0 +1,64 @@
+;; Two procedures can call each other, whichever is defined first.
+> (define (stay? n) (if (= n 0) #t (leave? (- n 1))))
+> (define (leave? n) (if (= n 0) #f (stay? (- n 1))))
+> (stay? 100000)
+#t
+
+;; The same inside a body, where the definitions belong to each call.
+> (define (parity n)
+.   (define (even-steps? n) (if (= n 0) #t (odd-steps? (- n 1))))
+.   (define (odd-steps? n) (if (= n 0) #f (even-steps? (- n 1))))
+.   (if (even-steps? n) 'even 'odd))
+> (parity 7)
+odd
+> even-steps?
+error: even-steps? is not defined
+  at input 6, line 1, column 1
+    even-steps?
+    ^
+
+;; A variable of a body exists before its definition runs, but has no value yet.
+> (define (hasty)
+.   (define total (+ subtotal 1))
+.   (define subtotal 41)
+.   total)
+> (hasty)
+error: subtotal is used before its definition runs
+  at input 7, line 2, column 20
+      (define total (+ subtotal 1))
+                       ^
+
+;; It hides the parameter with the same name from the start of the body.
+> (define (confused n) (define n (* n 2)) n)
+> (confused 4)
+error: n is used before its definition runs
+  at input 9, line 1, column 35
+    (define (confused n) (define n (* n 2)) n)
+                                      ^
+
+;; A begin in a body shares the body, and so do its definitions.
+> (define (both) (begin (define a 1) (define b 2)) (+ a b))
+> (both)
+3
+
+;; A definition gives a name that exists another value, also for the procedures that use it.
+> (define price 10)
+> (define (total count) (* count price))
+> (define price 12)
+> (total 3)
+36
+
+;; letrec and the named let make the procedures that call themselves.
+> (letrec ((countdown (lambda (n) (if (= n 0) '(liftoff) (cons n (countdown (- n 1))))))) (countdown 3))
+(3 2 1 liftoff)
+> (let again ((n 3) (sheep '())) (if (= n 0) sheep (again (- n 1) (cons 'baa sheep))))
+(baa baa baa)
+
+;; A rest parameter takes the arguments that are left, as a list.
+> (define (order dish . extras) (list dish 'with extras))
+> (order 'soup)
+(soup with ())
+> (order 'soup 'bread 'a-bigger-spoon)
+(soup with (bread a-bigger-spoon))
+> ((lambda all all) 1 2 3)
+(1 2 3)

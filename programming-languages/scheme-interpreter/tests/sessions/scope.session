@@ -1,0 +1,47 @@
+;; The scope is lexical: a free variable means what it means where the procedure is written.
+> (define weather "sunny")
+> (define (report) weather)
+> (define (inside-a-cave weather) (report))
+> (inside-a-cave "dark")
+"sunny"
+
+;; It finds the variable and not a copy of its value, so a later change is seen.
+> (set! weather "raining frogs")
+> (inside-a-cave "dark")
+"raining frogs"
+
+;; An inner variable hides an outer one with the same name, only inside.
+> (define x 'outer)
+> (let ((x 'inner)) x)
+inner
+> x
+outer
+
+;; The values of a let are computed outside it; let* puts each one inside the one before.
+> (let ((x 'new) (y x)) (list x y))
+(new outer)
+> (let* ((x 'new) (y x)) (list x y))
+(new new)
+
+;; No name is reserved: a parameter can be called if, and then if is a variable.
+> ((lambda (if) (* if 2)) 21)
+42
+> (define (pick list) (list 1 2))
+> (pick +)
+3
+
+;; The variables that a derived form needs for itself cannot clash with those of the program.
+> (define value 'mine)
+> (or #f value)
+mine
+> (let ((key 'mine)) (case 2 ((1) 'one) (else key)))
+mine
+> (cond (#f 1) ((assv 2 '((1 . a) (2 . b))) => (lambda (found) (list value found))))
+(mine (2 . b))
+
+;; A program can replace a procedure of the library without breaking the ones that use it.
+> (define (reverse items) "no refunds")
+> (reverse '(1 2 3))
+"no refunds"
+> (map square '(1 2 3))
+(1 4 9)

@@ -44,7 +44,22 @@ library
     Scheme.Primitives
     Scheme.Printer
     Scheme.Reader
+    Scheme.Session
+    Scheme.Source
+    Scheme.Transcript
     Scheme.Types
+
+executable scheme
+  import: settings, limits
+  hs-source-dirs: app
+  main-is: Main.hs
+  other-modules:
+    Repl
+    Terminal
+
+  build-depends:
+    haskeline,
+    scheme-interpreter,
 
 test-suite tests
   import: settings, limits
@@ -56,6 +71,8 @@ test-suite tests
     EvaluatorTests
     Generator
     ReaderTests
+    SessionTests
 
   build-depends:
+    directory,
     scheme-interpreter,

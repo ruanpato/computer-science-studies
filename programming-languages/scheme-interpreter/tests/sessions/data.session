@@ -1,0 +1,70 @@
+;; Quote gives data instead of running it: a program and a list are written the same way.
+> '(define x 10)
+(define x 10)
+> (car '(define x 10))
+define
+> (quote potato)
+potato
+> ''a
+'a
+> (car ''a)
+quote
+
+;; A pair holds two things; a list is a chain of pairs that ends in the empty list.
+> (cons 1 2)
+(1 . 2)
+> (cons 1 (cons 2 '()))
+(1 2)
+> (cons 1 (cons 2 3))
+(1 2 . 3)
+> (list? '(1 2 . 3))
+#f
+> (cdr '(a . b))
+b
+> '(a . (b . (c . ())))
+(a b c)
+
+;; eq? asks whether it is the same pair, and equal? whether it has the same content.
+> (define snack '(cheese crackers))
+> (list (eq? snack snack) (eq? snack (list 'cheese 'crackers)) (equal? snack (list 'cheese 'crackers)))
+(#t #f #t)
+> (list (eqv? 2 2) (eqv? "a" "a") (eq? 'a 'a) (eq? '() '()) (eq? car car))
+(#t #t #t #t #t)
+
+;; Only #f is false: zero, the empty list and the empty string are true.
+> (map (lambda (value) (if value 'true 'false)) '(0 () "" #f #t))
+(true true true false true)
+
+;; A quasiquote is a template: a comma puts a value in it, and ,@ the elements of a list.
+> (define guests '(ana bob))
+> `(party for ,(length guests) people : ,@guests and me)
+(party for 2 people : ana bob and me)
+> `(1 . ,(+ 1 1))
+(1 . 2)
+> `((,(car guests) . "window") (nobody . "door"))
+((ana . "window") (nobody . "door"))
+> `(,@guests . last)
+(ana bob . last)
+
+;; A quasiquote inside another one keeps its own commas.
+> `(a `(b ,(c ,(+ 1 2))))
+(a `(b ,(c 3)))
+
+;; Types.
+> (map (lambda (value) (list (number? value) (symbol? value) (string? value) (pair? value) (procedure? value))) (list 1 'a "a" '(a) car))
+((#t #f #f #f #f) (#f #t #f #f #f) (#f #f #t #f #f) (#f #f #f #t #f) (#f #f #f #f #t))
+> (map null? '(() (1) 0))
+(#t #f #f)
+
+;; Association lists.
+> (define pantry '((eggs . 6) (flour . 1/2)))
+> (assq 'flour pantry)
+(flour . 1/2)
+> (cdr (assoc 'eggs pantry))
+6
+> (assv 'milk pantry)
+#f
+> (memq 'c '(a b c d))
+(c d)
+> (member "b" '("a" "b"))
+("b")

@@ -1,0 +1,243 @@
+;; An error says what went wrong and where, and the session keeps what was defined.
+> (define apples 3)
+> (car apples)
+error: car: expected a pair, got 3
+  at input 2, line 1, column 1
+    (car apples)
+    ^
+> apples
+3
+
+;; The place is inside the procedure when the mistake is there.
+> (define (second items)
+.   (car
+.     (cdr items)))
+> (second '(1))
+error: car: expected a pair, got ()
+  at input 4, line 2, column 3
+      (car
+      ^
+
+;; A mistake in an argument of a procedure of the library is reported where the program calls it.
+> (map car 5)
+error: map: expected a list, got 5
+  at input 6, line 1, column 1
+    (map car 5)
+    ^
+> (filter odd? '(1 . 2))
+error: filter: expected a list, got (1 . 2)
+  at input 7, line 1, column 1
+    (filter odd? '(1 . 2))
+    ^
+> (list-sort < 'apples)
+error: list-sort: expected a list, got apples
+  at input 8, line 1, column 1
+    (list-sort < 'apples)
+    ^
+> (map (lambda (n) (car n)) '((1) 2))
+error: car: expected a pair, got 2
+  at input 9, line 1, column 18
+    (map (lambda (n) (car n)) '((1) 2))
+                     ^
+
+;; Names that do not exist, with a suggestion when one is close.
+> (lenght '(1 2))
+error: lenght is not defined; did you mean length?
+  at input 10, line 1, column 2
+    (lenght '(1 2))
+     ^
+> (completely-made-up)
+error: completely-made-up is not defined
+  at input 11, line 1, column 2
+    (completely-made-up)
+     ^
+> (set! nowhere 1)
+error: nowhere is not defined
+  at input 12, line 1, column 1
+    (set! nowhere 1)
+    ^
+
+;; The wrong number of arguments.
+> (second)
+error: second: expected 1 argument, got 0
+  at input 13, line 1, column 1
+    (second)
+    ^
+> (cons 1)
+error: cons: expected 2 arguments, got 1
+  at input 14, line 1, column 1
+    (cons 1)
+    ^
+> (number->string)
+error: number->string: expected 1 or 2 arguments, got 0
+  at input 15, line 1, column 1
+    (number->string)
+    ^
+> (order)
+error: order is not defined
+  at input 16, line 1, column 2
+    (order)
+     ^
+> ((lambda (a b . c) c) 1)
+error: the procedure: expected at least 2 arguments, got 1
+  at input 17, line 1, column 1
+    ((lambda (a b . c) c) 1)
+    ^
+
+;; Calling something that is not a procedure, like a list that was not quoted.
+> (1 2 3)
+error: 1 is not a procedure, so it cannot be called
+  at input 18, line 1, column 1
+    (1 2 3)
+    ^
+> ("hello")
+error: "hello" is not a procedure, so it cannot be called
+  at input 19, line 1, column 1
+    ("hello")
+    ^
+> ()
+error: () is not an expression; the empty list is written '()
+  at input 20, line 1, column 1
+    ()
+    ^
+
+;; Wrong types.
+> (+ 1 "1")
+error: +: expected a number, got "1"
+  at input 21, line 1, column 1
+    (+ 1 "1")
+    ^
+> (string-append "a" 'b)
+error: string-append: expected a string, got b
+  at input 22, line 1, column 1
+    (string-append "a" 'b)
+    ^
+> (length '(1 2 . 3))
+error: length: expected a list, got (1 2 . 3)
+  at input 23, line 1, column 1
+    (length '(1 2 . 3))
+    ^
+> (vector 1)
+error: vector is not defined
+  at input 24, line 1, column 2
+    (vector 1)
+     ^
+
+;; Errors that the program raises itself.
+> (error "the cat is on the keyboard:" 'cat "Mittens" '(paws 4))
+error: the cat is on the keyboard: cat "Mittens" (paws 4)
+  at input 25, line 1, column 1
+    (error "the cat is on the keyboard:" 'cat "Mittens" '(paws 4))
+    ^
+
+;; Forms with the wrong shape never run, not even in part.
+> (begin (display "not printed") (if))
+error: this form should look like (if test consequent alternative)
+  at input 26, line 1, column 32
+    (begin (display "not printed") (if))
+                                   ^
+> (lambda (x))
+error: this form should look like (lambda (parameter ...) body ...)
+  at input 27, line 1, column 1
+    (lambda (x))
+    ^
+> (lambda (x x) x)
+error: there are two names x here; each parameter needs its own
+  at input 28, line 1, column 1
+    (lambda (x x) x)
+    ^
+> (let ((x 1) (x 2)) x)
+error: there are two names x here; each variable needs its own
+  at input 29, line 1, column 1
+    (let ((x 1) (x 2)) x)
+    ^
+> (let ((x)) x)
+error: this form should look like (name value)
+  at input 30, line 1, column 7
+    (let ((x)) x)
+          ^
+> (define (f 1) 1)
+error: the parameter of a procedure is a name
+  at input 31, line 1, column 12
+    (define (f 1) 1)
+               ^
+> (define)
+error: this form should look like (define name value) or (define (name parameter ...) body ...)
+  at input 32, line 1, column 1
+    (define)
+    ^
+> (if 1 (define x 1) 2)
+error: define belongs at the top level or directly in a body
+  at input 33, line 1, column 7
+    (if 1 (define x 1) 2)
+          ^
+> (define (f) (define x 1))
+error: a body must end with an expression, which gives its value
+  at input 34, line 1, column 1
+    (define (f) (define x 1))
+    ^
+> (else 1)
+error: else is not defined
+  at input 35, line 1, column 2
+    (else 1)
+     ^
+> if
+error: if is a keyword, not a variable
+  at input 36, line 1, column 1
+    if
+    ^
+> (define if 1)
+error: if is a keyword, so it cannot be a global name
+  at input 37, line 1, column 1
+    (define if 1)
+    ^
+> (set! if 1)
+error: if is a keyword, not a variable
+  at input 38, line 1, column 7
+    (set! if 1)
+          ^
+> (cond (else 1) (#t 2))
+error: else must be the last clause
+  at input 39, line 1, column 1
+    (cond (else 1) (#t 2))
+    ^
+> (+ 1 . (2 . 3))
+error: a call cannot have a dot; to write the list as data, quote it
+  at input 40, line 1, column 1
+    (+ 1 . (2 . 3))
+    ^
+> ,x
+error: there is no command ,x; ,help lists them
+> (quote)
+error: this form should look like (quote datum)
+  at input 41, line 1, column 1
+    (quote)
+    ^
+
+;; Forms of the standard that the subset does not have.
+> (do ((i 0 (+ i 1))) ((= i 3)) i)
+error: do is not part of this subset
+  at input 42, line 1, column 1
+    (do ((i 0 (+ i 1))) ((= i 3)) i)
+    ^
+> (define-syntax swap! 1)
+error: define-syntax is not part of this subset
+  at input 43, line 1, column 1
+    (define-syntax swap! 1)
+    ^
+
+;; The text itself.
+> (+ 1 2))
+error: this ) closes nothing
+  at input 44, line 1, column 8
+    (+ 1 2))
+           ^
+> (list 1.2.3)
+error: 1.2.3 is not a number, and a symbol cannot start like one
+  at input 45, line 1, column 7
+    (list 1.2.3)
+          ^
+
+;; After all that, the session is the same.
+> (+ apples 1)
+4

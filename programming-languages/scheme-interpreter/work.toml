@@ -2,4 +2,6 @@
 toolchain = "haskell"
 build = "sh container.sh build"
 test = "sh container.sh test"
+run = "build/scheme"
+demo = "build/scheme --play demo/tour.session"
 clean = "rm -rf build"

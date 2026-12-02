@@ -1,0 +1,7 @@
+# The Turing machine simulator in Go: the turing package and the tm command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/tm ./cmd/tm"
+test = "sh test.sh"
+run = "build/tm"
+demo = "build/tm demo"
+clean = "rm -rf build"

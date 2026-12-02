@@ -19,7 +19,7 @@ the help of AI.
 | [Web development](web-development/) | First HTML pages, a landing page, a personal page, a form processed in PHP and a front-end project. | HTML, CSS, PHP |
 | [Databases](databases/) | A schema, and trigger and function exercises. The DBMS simulator folder holds an empty stub. | SQL, PL/pgSQL, C |
 | [Software engineering](software-engineering/) | A scheduling system for a veterinary clinic. | PHP, MySQL, JavaScript |
-| [Computer organization](computer-organization/) | Digital systems in VHDL (Gray code converters, 4-bit and 8-bit adders); MIPS: Minesweeper in assembly and exercises. | VHDL, MIPS assembly, C |
+| [Computer organization](computer-organization/) | Digital systems in VHDL: Gray code converters, adders, registers, Moore and Mealy state machines, and a 16-bit processor with an accumulator, its assembler and a game that runs on it. MIPS: Minesweeper in assembly and exercises. RISC-V: exercises and the triangles of the Stirling numbers in assembly, each compared with a C version. A cache simulator that replays the memory accesses of the RISC-V programs. | VHDL, MIPS and RISC-V assembly, C, Perl, Python |
 | [Operating systems](operating-systems/) | Concurrency with POSIX threads: deadlock avoidance, the dining philosophers, mutexes and semaphores, iterative averaging and the sleeping barber. | C |
 | [Computer networks](computer-networks/) | The first stages of a distance-vector routing protocol, which is incomplete. | C |
 | [Security](security/) | An RSA problem, Huffman coding, a substitution cipher and the attack that breaks it, and a tutorial on signing Git commits with GPG keys. | C, JavaScript, Python |

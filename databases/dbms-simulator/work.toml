@@ -1,6 +1,7 @@
-# The DBMS simulator and its tests with AddressSanitizer and UBSan.
+# The DBMS simulator: the program, its tests with AddressSanitizer and UBSan, and a scripted session.
 toolchain = "c-cpp"
 build = "make -s"
 test = "make -s test"
 run = "build/dbms"
+demo = "sh demo.sh"
 clean = "make clean"

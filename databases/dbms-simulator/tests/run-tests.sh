@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the tests that make built in build/: the test programs, the reader in Python, the recorded sessions, with the
-# ordinary program and with the one that has AddressSanitizer and UBSan.
+# ordinary program and with the one that has AddressSanitizer and UBSan, the benchmark in a small size and the demo.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected output of the sessions from what the program prints now
@@ -64,8 +64,10 @@ for program in build/dbms build/checked/dbms; do
 done
 if command -v clang-format > /dev/null; then
     run "the code follows the .clang-format of the repository" \
-        clang-format --dry-run --Werror dbms.c src/*.c src/*.h tests/*.c tests/*.h
+        clang-format --dry-run --Werror dbms.c index_costs.c src/*.c src/*.h tests/*.c tests/*.h
 fi
+run "the costs are measured on small tables, and each one is what the structure promises" build/index_costs --small
+run "the demo plays to the end, and each step prints what it says" sh demo.sh
 
 [ "$failed" -eq 0 ] && echo "All the tests passed."
 exit "$failed"

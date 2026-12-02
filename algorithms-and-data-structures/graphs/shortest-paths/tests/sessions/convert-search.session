@@ -1,0 +1,13 @@
+# A graph of the search program, which has no weights: each edge gets 1.
+$ convert ../graph-search/tests/graph_search/two-components.in
+undirected
+vertex 0
+vertex 1
+vertex 2
+vertex 3
+vertex 4
+edge 0 1 1
+edge 2 3 1
+edge 2 4 1
+edge 3 4 1
+exit 0

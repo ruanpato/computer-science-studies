@@ -1,0 +1,5 @@
+# A path that can go around a negative cycle has no lowest cost, and the cycle is shown.
+$ path graphs/goblin-market.graph Purse Crown
+No path from Purse to Crown is the shortest. It can go around a negative cycle, and costs less each time.
+Negative cycle: Cheese -> Candle -> Cat -> Cheese, -1 each time around
+exit 1

@@ -1,0 +1,8 @@
+# Kahn's algorithm and the depth-first search give different orders, and both are right.
+$ sort graphs/dragon-tea.graph
+Kahn's algorithm
+put-on-armour, fetch-water, find-teapot, hum-a-tune, wake-dragon, wash-teapot, say-please, light-fire, boil-water, toast-scones, pour-tea, serve
+
+Depth-first search
+hum-a-tune, find-teapot, wash-teapot, fetch-water, put-on-armour, wake-dragon, say-please, light-fire, toast-scones, boil-water, pour-tea, serve
+exit 0

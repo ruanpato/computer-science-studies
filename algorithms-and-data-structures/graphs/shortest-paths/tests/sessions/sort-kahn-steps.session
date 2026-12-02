@@ -1,0 +1,19 @@
+# Kahn's algorithm takes a task when nothing before it is left.
+$ sort graphs/dragon-tea.graph --algorithm kahn --steps
+Kahn's algorithm
+  step  taken          free to go next
+     1  put-on-armour  fetch-water, find-teapot, hum-a-tune, wake-dragon
+     2  fetch-water    find-teapot, hum-a-tune, wake-dragon
+     3  find-teapot    hum-a-tune, wake-dragon, wash-teapot
+     4  hum-a-tune     wake-dragon, wash-teapot
+     5  wake-dragon    wash-teapot, say-please
+     6  wash-teapot    say-please
+     7  say-please     light-fire
+     8  light-fire     boil-water, toast-scones
+     9  boil-water     toast-scones, pour-tea
+    10  toast-scones   pour-tea
+    11  pour-tea       serve
+    12  serve
+
+put-on-armour, fetch-water, find-teapot, hum-a-tune, wake-dragon, wash-teapot, say-please, light-fire, boil-water, toast-scones, pour-tea, serve
+exit 0

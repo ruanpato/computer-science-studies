@@ -1,0 +1,31 @@
+# The depth-first search leaves a task only after everything that has to wait for it.
+$ sort graphs/dragon-tea.graph --algorithm dfs --steps
+Depth-first search
+  step         vertex         path of the search
+     1  enter  put-on-armour  put-on-armour
+     2  enter  wake-dragon    put-on-armour -> wake-dragon
+     3  enter  say-please     put-on-armour -> wake-dragon -> say-please
+     4  enter  light-fire     put-on-armour -> wake-dragon -> say-please -> light-fire
+     5  enter  boil-water     put-on-armour -> wake-dragon -> say-please -> light-fire -> boil-water
+     6  enter  pour-tea       put-on-armour -> wake-dragon -> say-please -> light-fire -> boil-water -> pour-tea
+     7  enter  serve          put-on-armour -> wake-dragon -> say-please -> light-fire -> boil-water -> pour-tea -> serve
+     8  leave  serve          put-on-armour -> wake-dragon -> say-please -> light-fire -> boil-water -> pour-tea
+     9  leave  pour-tea       put-on-armour -> wake-dragon -> say-please -> light-fire -> boil-water
+    10  leave  boil-water     put-on-armour -> wake-dragon -> say-please -> light-fire
+    11  enter  toast-scones   put-on-armour -> wake-dragon -> say-please -> light-fire -> toast-scones
+    12  leave  toast-scones   put-on-armour -> wake-dragon -> say-please -> light-fire
+    13  leave  light-fire     put-on-armour -> wake-dragon -> say-please
+    14  leave  say-please     put-on-armour -> wake-dragon
+    15  leave  wake-dragon    put-on-armour
+    16  leave  put-on-armour
+    17  enter  fetch-water    fetch-water
+    18  leave  fetch-water
+    19  enter  find-teapot    find-teapot
+    20  enter  wash-teapot    find-teapot -> wash-teapot
+    21  leave  wash-teapot    find-teapot
+    22  leave  find-teapot
+    23  enter  hum-a-tune     hum-a-tune
+    24  leave  hum-a-tune
+
+hum-a-tune, find-teapot, wash-teapot, fetch-water, put-on-armour, wake-dragon, say-please, light-fire, toast-scones, boil-water, pour-tea, serve
+exit 0

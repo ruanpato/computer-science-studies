@@ -1,0 +1,4 @@
+# A vertex that no road reaches has no path, and the program ends with 1.
+$ path graphs/bread-round.graph Bakery Lighthouse
+There is no path from Bakery to Lighthouse.
+exit 1

@@ -1,0 +1,6 @@
+# The path from a vertex to itself has no edges and costs 0.
+$ path graphs/bread-round.graph Mill Mill
+Mill
+
+Cost 0, by Dijkstra's algorithm.
+exit 0

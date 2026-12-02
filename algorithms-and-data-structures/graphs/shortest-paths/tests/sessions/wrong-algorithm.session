@@ -1,0 +1,5 @@
+# An unknown algorithm gets the names of the three.
+$ path graphs/bread-round.graph Bakery Mill --algorithm crystal-ball
+error: there is no path algorithm crystal-ball; use dijkstra, bellman-ford or floyd-warshall
+Run shortest_paths help to see the commands.
+exit 2

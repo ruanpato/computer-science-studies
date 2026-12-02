@@ -1,0 +1,4 @@
+# Dijkstra's algorithm refuses a graph with a negative weight, and says which edge has it.
+$ path graphs/wizard-errands.graph Farm Inn --algorithm dijkstra
+error: Dijkstra's algorithm needs weights of zero or more, and the edge from Wizard to Market has weight -4
+exit 2

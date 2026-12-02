@@ -1,0 +1,12 @@
+# The Floyd-Warshall algorithm gives the same path as Bellman-Ford.
+$ path graphs/wizard-errands.graph Farm Inn --algorithm floyd-warshall
+Farm -> Wizard -> Market -> Palace -> Inn
+
+  edge              weight  so far
+  Farm -> Wizard         5       5
+  Wizard -> Market      -4       1
+  Market -> Palace       3       4
+  Palace -> Inn          1       5
+
+Cost 5, by the Floyd-Warshall algorithm.
+exit 0

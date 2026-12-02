@@ -1,0 +1,5 @@
+# An unknown command gets a way out.
+$ teleport graphs/bread-round.graph Bakery
+error: there is no command teleport
+Run shortest_paths help to see the commands.
+exit 2

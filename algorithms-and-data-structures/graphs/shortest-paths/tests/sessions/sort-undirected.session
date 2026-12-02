@@ -1,0 +1,4 @@
+# A topological sort needs a directed graph.
+$ sort graphs/bread-round.graph
+error: a topological sort needs a directed graph, and this one is undirected
+exit 2

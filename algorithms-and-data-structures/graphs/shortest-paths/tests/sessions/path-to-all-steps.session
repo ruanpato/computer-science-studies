@@ -1,0 +1,23 @@
+# Dijkstra's algorithm takes the vertices from the nearest to the farthest, and lowers the costs of their neighbours.
+$ path graphs/bread-round.graph Bakery --steps
+  step  taken        cost  lowers
+     1  Bakery          0  Square to 4, Bridge to 2
+     2  Bridge          2  Square to 3, Mill to 10
+     3  Square          3  Mill to 9, Castle to 8
+     4  Castle          8  Swamp to 10, Dragon-Cave to 14
+     5  Mill            9
+     6  Swamp          10  Dragon-Cave to 13
+     7  Dragon-Cave    13
+
+From Bakery, by Dijkstra's algorithm
+
+  to           cost  path
+  Bakery          0  Bakery
+  Square          3  Bakery -> Bridge -> Square
+  Bridge          2  Bakery -> Bridge
+  Mill            9  Bakery -> Bridge -> Square -> Mill
+  Castle          8  Bakery -> Bridge -> Square -> Castle
+  Swamp          10  Bakery -> Bridge -> Square -> Castle -> Swamp
+  Dragon-Cave    13  Bakery -> Bridge -> Square -> Castle -> Swamp -> Dragon-Cave
+  Lighthouse      -  no path
+exit 0

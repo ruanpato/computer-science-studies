@@ -1,0 +1,8 @@
+# Papers that need each other have no order: both algorithms show the cycle, and the program ends with 1.
+$ sort graphs/permit-office.graph
+Kahn's algorithm
+No order: the graph has a cycle. form -> stamp -> signature -> form
+
+Depth-first search
+No order: the graph has a cycle. form -> stamp -> signature -> form
+exit 1

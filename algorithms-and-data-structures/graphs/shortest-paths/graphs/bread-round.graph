@@ -1,0 +1,15 @@
+# The bread round of Crumbwick, in minutes on foot. Every road goes both ways.
+undirected
+edge Bakery Square 4
+edge Bakery Bridge 2
+edge Bridge Square 1
+edge Bridge Mill 8
+edge Square Square 1         # once around the fountain
+edge Square Mill 6
+edge Square Castle 5
+edge Square Castle 9         # the scenic road, past the goose that gives advice
+edge Mill Swamp 2
+edge Castle Swamp 2
+edge Castle Dragon-Cave 6
+edge Swamp Dragon-Cave 3
+vertex Lighthouse            # the tide took the road

@@ -1,0 +1,4 @@
+# A file that does not exist gets a message with its name.
+$ show graphs/narnia.graph
+error: graphs/narnia.graph: cannot open the file; check its name and the folder you are in
+exit 2

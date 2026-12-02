@@ -1,0 +1,14 @@
+# Each vertex of an undirected graph lists its edges, with the parallel ones and the loop.
+$ show graphs/bread-round.graph
+Undirected, vertices: 8, edges: 12
+
+  from         to, with the weight of the edge
+  Bakery       Square (4), Bridge (2)
+  Square       Bakery (4), Bridge (1), Square (1), Mill (6), Castle (5), Castle (9)
+  Bridge       Bakery (2), Square (1), Mill (8)
+  Mill         Bridge (8), Square (6), Swamp (2)
+  Castle       Square (5), Square (9), Swamp (2), Dragon-Cave (6)
+  Swamp        Mill (2), Castle (2), Dragon-Cave (3)
+  Dragon-Cave  Castle (6), Swamp (3)
+  Lighthouse   nothing
+exit 0

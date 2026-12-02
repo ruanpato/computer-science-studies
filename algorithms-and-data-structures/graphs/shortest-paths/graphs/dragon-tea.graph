@@ -1,0 +1,14 @@
+# Tea with a dragon. An edge goes from a task to one that has to wait for it.
+directed
+edge put-on-armour wake-dragon
+edge wake-dragon say-please
+edge say-please light-fire
+edge fetch-water boil-water
+edge light-fire boil-water
+edge light-fire toast-scones
+edge find-teapot wash-teapot
+edge wash-teapot pour-tea
+edge boil-water pour-tea
+edge pour-tea serve
+edge toast-scones serve
+vertex hum-a-tune            # at any time

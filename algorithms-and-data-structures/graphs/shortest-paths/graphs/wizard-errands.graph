@@ -1,0 +1,14 @@
+# What each errand costs, in coins. The wizard pays 4 to whoever takes his cat to the market.
+directed
+vertex Farm
+vertex Market
+vertex Wizard
+vertex Palace
+vertex Inn
+edge Palace Inn 1
+edge Market Palace 3
+edge Market Inn 6
+edge Wizard Market -4
+edge Farm Market 2
+edge Farm Wizard 5
+edge Palace Farm 1

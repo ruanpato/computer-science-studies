@@ -1,0 +1,5 @@
+# A name that is not in the graph gets the list of those that are.
+$ path graphs/permit-office.graph form passport
+error: graphs/permit-office.graph has no vertex passport; it has ticket, form, stamp, signature, permit
+Run shortest_paths help to see the commands.
+exit 2

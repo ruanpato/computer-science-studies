@@ -1,0 +1,13 @@
+# Dijkstra's algorithm finds that five short roads beat the direct ones, and shows what each one adds.
+$ path graphs/bread-round.graph Bakery Dragon-Cave
+Bakery -> Bridge -> Square -> Castle -> Swamp -> Dragon-Cave
+
+  edge                  weight  so far
+  Bakery -> Bridge           2       2
+  Bridge -> Square           1       3
+  Square -> Castle           5       8
+  Castle -> Swamp            2      10
+  Swamp -> Dragon-Cave       3      13
+
+Cost 13, by Dijkstra's algorithm.
+exit 0

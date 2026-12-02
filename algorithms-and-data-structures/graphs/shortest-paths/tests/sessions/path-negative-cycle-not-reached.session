@@ -1,0 +1,13 @@
+# The same negative cycle changes nothing for a start that does not reach it.
+$ path graphs/goblin-market.graph Umbrella --algorithm bellman-ford
+From Umbrella, by the Bellman-Ford algorithm
+
+  to        cost  path
+  Purse        -  no path
+  Cheese       -  no path
+  Umbrella     0  Umbrella
+  Candle       -  no path
+  Cat          -  no path
+  Crown        -  no path
+  Soup         2  Umbrella -> Soup
+exit 0

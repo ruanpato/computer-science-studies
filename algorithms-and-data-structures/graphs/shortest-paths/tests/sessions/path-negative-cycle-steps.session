@@ -1,0 +1,24 @@
+# From the purse the goblins' cycle makes four costs go down without end, and the other three are still right.
+$ path graphs/goblin-market.graph Purse --steps
+  round  lowers
+      1  Cheese to 5, Umbrella to 3, Candle to 7, Cat to 8, Cheese to 4, Crown to 15, Soup to 5
+      2  Candle to 6, Cat to 7, Cheese to 3, Crown to 14
+      3  Candle to 5, Cat to 6, Cheese to 2, Crown to 13
+      4  Candle to 4, Cat to 5, Cheese to 1, Crown to 12
+      5  Candle to 3, Cat to 4, Cheese to 0, Crown to 11
+      6  Candle to 2, Cat to 3, Cheese to -1, Crown to 10
+      7  Candle to -inf
+
+From Purse, by the Bellman-Ford algorithm
+
+  to        cost  path
+  Purse        0  Purse
+  Cheese    -inf  none is the shortest: one can go around a negative cycle
+  Umbrella     3  Purse -> Umbrella
+  Candle    -inf  none is the shortest: one can go around a negative cycle
+  Cat       -inf  none is the shortest: one can go around a negative cycle
+  Crown     -inf  none is the shortest: one can go around a negative cycle
+  Soup         5  Purse -> Umbrella -> Soup
+
+Negative cycle: Cheese -> Candle -> Cat -> Cheese, -1 each time around
+exit 0

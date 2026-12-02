@@ -1,0 +1,5 @@
+# An option of another command is refused, and not ignored.
+$ show graphs/bread-round.graph --steps
+error: the command show does not take --steps
+Run shortest_paths help to see the commands.
+exit 2

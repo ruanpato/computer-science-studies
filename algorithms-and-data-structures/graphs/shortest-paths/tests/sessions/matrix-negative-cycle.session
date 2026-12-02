@@ -1,0 +1,13 @@
+# The matrix marks the pairs whose paths can go around a negative cycle, and only those.
+$ matrix graphs/goblin-market.graph
+            Purse  Cheese  Umbrella  Candle   Cat  Crown  Soup
+  Purse         0    -inf         3    -inf  -inf   -inf     5
+  Cheese        -    -inf         -    -inf  -inf   -inf     -
+  Umbrella      -       -         0       -     -      -     2
+  Candle        -    -inf         -    -inf  -inf   -inf     -
+  Cat           -    -inf         -    -inf  -inf   -inf     -
+  Crown         -       -         -       -     -      0     -
+  Soup          -       -         -       -     -      -     0
+
+The graph has a negative cycle. These vertices can go around one and come back: Cheese, Candle, Cat.
+exit 0

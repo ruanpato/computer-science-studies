@@ -1,0 +1,24 @@
+# The matrix as lines for another program, without the pairs that have no path.
+$ matrix graphs/wizard-errands.graph --tsv
+Farm	Farm	0
+Farm	Market	1
+Farm	Wizard	5
+Farm	Palace	4
+Farm	Inn	5
+Market	Farm	4
+Market	Market	0
+Market	Wizard	9
+Market	Palace	3
+Market	Inn	4
+Wizard	Farm	0
+Wizard	Market	-4
+Wizard	Wizard	0
+Wizard	Palace	-1
+Wizard	Inn	0
+Palace	Farm	1
+Palace	Market	2
+Palace	Wizard	6
+Palace	Palace	0
+Palace	Inn	1
+Inn	Inn	0
+exit 0

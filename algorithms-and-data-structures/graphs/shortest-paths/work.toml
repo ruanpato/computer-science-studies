@@ -1,4 +1,6 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "build/shortest_paths"
+demo = "sh demo.sh"
 clean = "make clean"

@@ -1,0 +1,18 @@
+# With a negative weight the program chooses Bellman-Ford, which lowers the costs round after round until none changes.
+$ path graphs/wizard-errands.graph Farm --steps
+  round  lowers
+      1  Market to 2, Wizard to 5
+      2  Palace to 5, Inn to 8, Market to 1
+      3  Inn to 6, Palace to 4
+      4  Inn to 5
+      5  nothing: every cost is final
+
+From Farm, by the Bellman-Ford algorithm
+
+  to      cost  path
+  Farm       0  Farm
+  Market     1  Farm -> Wizard -> Market
+  Wizard     5  Farm -> Wizard
+  Palace     4  Farm -> Wizard -> Market -> Palace
+  Inn        5  Farm -> Wizard -> Market -> Palace -> Inn
+exit 0

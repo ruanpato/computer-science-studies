@@ -1,0 +1,4 @@
+# A file that is not a graph gets the line and what it should be.
+$ show work.toml
+error: work.toml:1: a list of edges starts with a line that says directed or undirected, and a matrix with 1 or 2
+exit 2

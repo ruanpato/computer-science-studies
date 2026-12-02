@@ -1,0 +1,10 @@
+# The goblin market, where anything is swapped for anything. The weight is what the swap costs, in coins, and
+# the goblins have a weakness for cats: cheese, candle, cat and back to cheese leaves one coin more each time.
+directed
+edge Purse Cheese 5
+edge Purse Umbrella 3
+edge Cheese Candle 2
+edge Candle Cat 1
+edge Cat Cheese -4
+edge Cat Crown 7
+edge Umbrella Soup 2

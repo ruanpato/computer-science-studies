@@ -1,0 +1,24 @@
+# The help says what each command and each option does.
+$ help
+Usage: shortest_paths <command> [<file> ...] [options]
+
+  path <file> <from> [<to>]   the shortest path between two vertices, or from one to every other
+  matrix <file>               the cost between every pair of vertices, by the Floyd-Warshall algorithm
+  sort <file>                 the vertices in an order where every edge goes forward
+  show <file>                 the graph: each vertex and the edges that leave it
+  convert <file>              the graph as a list of edges, also when the file has a matrix
+  times [<vertices> ...]      a timing comparison; without sizes, with 50, 100, 200 and 400 vertices
+  help                        this text
+
+Options
+  --algorithm <name>   path: dijkstra, bellman-ford or floyd-warshall. Without it, Dijkstra's when no weight
+                       is negative, and Bellman-Ford when one is.
+                       sort: kahn or dfs. Without it, both.
+  --steps              path, matrix and sort: also what the algorithm does at each step
+  --tsv                matrix: one line for each pair with a path, <from> <to> <cost>, separated by tabs
+  --seed <number>      times: the seed of the random graphs, 79 without it
+  --no-color           no colours; the NO_COLOR variable does the same
+
+It ends with 0 when there is an answer, with 1 when there is none (no path, a negative cycle, or a cycle in a
+sort) and with 2 when the command or the file is wrong. The formats of the files are in the README.
+exit 0

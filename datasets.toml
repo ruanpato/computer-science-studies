@@ -66,6 +66,14 @@ sha256 = "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
 licence = "CC BY-SA 4.0"
 source = "https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt"
 
+# The first part of the articles of the Portuguese Wikipedia, dump of 2022-04-20: pages 1 to 105695, XML with wiki markup,
+# kept by the Internet Archive. Used by self-study/nlp/word-embeddings.
+[datasets.ptwiki-articles-1]
+url = "https://archive.org/download/ptwiki-20220420/ptwiki-20220420-pages-articles1.xml-p1p105695.bz2"
+sha256 = "326bd879b70e73e6408eb98ddae0f8606d6e5b32d56de677626bce76e908dbec"
+licence = "CC BY-SA 3.0"
+source = "https://archive.org/details/ptwiki-20220420"
+
 # Airfoil Self-Noise, UCI Machine Learning Repository: 1503 wind-tunnel measurements of NACA 0012 blade
 # sections, five features and the scaled sound pressure level in dB, tab-separated in airfoil_self_noise.dat
 # inside the zip. Used by self-study/machine-learning/linear-regression.

@@ -4,6 +4,7 @@ version: 1.0.0
 synopsis: An interpreter for a subset of Scheme
 license: MIT
 build-type: Simple
+extra-source-files: library/prelude.scm
 
 -- Every dependency comes with GHC, so the package builds without a network.
 common settings
@@ -18,22 +19,41 @@ common settings
     containers,
     text,
 
+-- The stack of a program is limited, so that a recursion that never ends is an error and not a machine
+-- without memory. The heap has a limit for the same reason. +RTS -K256m -M4g -RTS at the end of the command
+-- line gives a program more.
+common limits
+  ghc-options:
+    -rtsopts
+    "-with-rtsopts=-K64m -M1g"
+
 library
   import: settings
   hs-source-dirs: src
+  build-depends:
+    bytestring,
+    template-haskell,
+
   exposed-modules:
     Scheme.Datum
+    Scheme.Evaluator
+    Scheme.Expander
+    Scheme.Interpreter
     Scheme.Number
+    Scheme.Prelude
+    Scheme.Primitives
     Scheme.Printer
     Scheme.Reader
+    Scheme.Types
 
 test-suite tests
-  import: settings
+  import: settings, limits
   type: exitcode-stdio-1.0
   hs-source-dirs: tests
   main-is: Main.hs
   other-modules:
     Check
+    EvaluatorTests
     Generator
     ReaderTests
 

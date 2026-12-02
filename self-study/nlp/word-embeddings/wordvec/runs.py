@@ -3,7 +3,7 @@ JSON file with the settings, the curve of the loss and the analogies solved alon
 
 import json
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from wordvec import village
@@ -19,18 +19,28 @@ CHECKPOINTS = 10
 
 @dataclass(frozen=True)
 class Plan:
-    """What to learn from and how. The defaults for each corpus are in PLANS."""
+    """What to learn from and how. The defaults for each corpus are in PLANS.
+
+    CBOW has a rate of its own. The gradient of the mean is shared among the neighbours, so each of them takes a small
+    step, and the rate of skip-gram is too low for it. On Wikipedia, 0.2 was the best of eight rates on 5 million words.
+    """
 
     corpus: str
     words: int
     min_count: int
     settings: Settings
+    cbow_rate: float
+
+    def of(self, model: str) -> "Plan":
+        """The same plan with one of the two models, at its own rate."""
+        rate = self.cbow_rate if model == "cbow" else self.settings.rate
+        return replace(self, settings=replace(self.settings, model=model, rate=rate))
 
 
 PLANS = {
-    "wikipedia": Plan("wikipedia", 20_000_000, 25, Settings(epochs=3)),
-    "bosque": Plan("bosque", 0, 5, Settings(epochs=10, subsample=1e-3)),
-    "village": Plan("village", 0, 1, Settings(size=30, epochs=5, subsample=1e-2)),
+    "wikipedia": Plan("wikipedia", 20_000_000, 25, Settings(epochs=3), 0.2),
+    "bosque": Plan("bosque", 0, 5, Settings(epochs=10, subsample=1e-3), 0.2),
+    "village": Plan("village", 0, 1, Settings(size=30, epochs=5, subsample=1e-2), 0.05),
 }
 
 

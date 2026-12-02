@@ -1,0 +1,9 @@
+village-skipgram.txt: 110 words
+
+relation                 questions   solved  in the top 5  baseline
+animal and its young      56 of 56   100.0%        100.0%      0.0%
+
+24 words of 4 groups (food, music, tools, weather)
+  mean cosine in a group      0.98
+  mean cosine across groups   0.37
+  nearest word in the same group: 100.0%, by chance 21.7%

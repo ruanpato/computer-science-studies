@@ -1,0 +1,6 @@
+# gensim and what it needs, for run_gensim.py, on Python 3.13. Nothing else installs them.
+gensim==4.4.0
+numpy==2.5.5
+scipy==1.18.1
+smart_open==10.0.1
+wrapt==2.5.2

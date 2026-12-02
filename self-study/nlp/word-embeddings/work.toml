@@ -1,5 +1,9 @@
-# Word vectors in Python with NumPy: skip-gram and CBOW with negative sampling; tests/run-tests.sh runs ruff and the tests
-# of tests/.
+# Word vectors in Python with NumPy: skip-gram and CBOW with negative sampling, neighbours, analogies and a map on two
+# principal components, which come from self-study/machine-learning/clustering-and-mixtures; tests/run-tests.sh runs ruff
+# and the tests of tests/. The text of Wikipedia comes from datasets.toml (ptwiki-articles-1); the demo and the tests do
+# not need it.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m wordvec"
+demo = "python -m wordvec demo"
 clean = "rm -rf build"

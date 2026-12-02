@@ -1,0 +1,391 @@
+{
+ "gensim": "4.4.0",
+ "numpy": "2.5.5",
+ "python": "3.13.18",
+ "files": {
+  "gensim_reads_this_work": true,
+  "this_work_reads_gensim": true
+ },
+ "runs": [
+  {
+   "corpus": "village",
+   "model": "skipgram",
+   "threads": 1,
+   "seconds": 0.8,
+   "vocabulary": 110,
+   "same_group": 0.9786,
+   "different_groups": 0.3664,
+   "purity": 1.0,
+   "analogies": {
+    "animal and its young": [
+     56,
+     56,
+     56,
+     0
+    ]
+   },
+   "neighbours": {
+    "pastel": [
+     "coxinha",
+     "brigadeiro",
+     "pamonha",
+     "pudim",
+     "paçoca",
+     "gula",
+     "engorda",
+     "frita",
+     "recheio",
+     "forno"
+    ],
+    "patinho": [
+     "nada",
+     "quaquá",
+     "lagoa",
+     "pato",
+     "porquinho",
+     "tabuada",
+     "recreio",
+     "gatinho",
+     "pirraça",
+     "soneca"
+    ]
+   }
+  },
+  {
+   "corpus": "village",
+   "model": "cbow",
+   "threads": 1,
+   "seconds": 0.3,
+   "vocabulary": 110,
+   "same_group": 0.9843,
+   "different_groups": 0.3831,
+   "purity": 1.0,
+   "analogies": {
+    "animal and its young": [
+     56,
+     56,
+     56,
+     0
+    ]
+   },
+   "neighbours": {
+    "pastel": [
+     "coxinha",
+     "brigadeiro",
+     "paçoca",
+     "pamonha",
+     "pudim",
+     "forno",
+     "gula",
+     "assa",
+     "engorda",
+     "recheio"
+    ],
+    "patinho": [
+     "nada",
+     "lagoa",
+     "quaquá",
+     "pato",
+     "porquinho",
+     "burrinho",
+     "bodinho",
+     "gatinho",
+     "sapinho",
+     "peruzinho"
+    ]
+   }
+  },
+  {
+   "corpus": "wikipedia",
+   "model": "skipgram",
+   "threads": 4,
+   "seconds": 39.8,
+   "vocabulary": 34358,
+   "same_group": 0.7017,
+   "different_groups": 0.2379,
+   "purity": 0.9821,
+   "analogies": {
+    "country and capital": [
+     462,
+     183,
+     306,
+     1
+    ],
+    "Brazilian state and capital": [
+     90,
+     29,
+     59,
+     0
+    ],
+    "singular and plural": [
+     380,
+     133,
+     203,
+     19
+    ],
+    "infinitive and third person of the past": [
+     240,
+     94,
+     133,
+     0
+    ],
+    "adjective and its opposite": [
+     110,
+     51,
+     74,
+     50
+    ],
+    "verb and noun of the action": [
+     132,
+     50,
+     74,
+     0
+    ]
+   },
+   "neighbours": {
+    "paris": [
+     "viena",
+     "londres",
+     "antuérpia",
+     "munique",
+     "lyon",
+     "berlim",
+     "amsterdã",
+     "florença",
+     "genebra",
+     "milão"
+    ],
+    "física": [
+     "interdisciplinar",
+     "química",
+     "teórica",
+     "matemática",
+     "astrofísica",
+     "biofísica",
+     "físico-química",
+     "geodésia",
+     "microbiologia",
+     "mecânica"
+    ],
+    "guitarra": [
+     "guitarras",
+     "bateria",
+     "piano",
+     "violão",
+     "percussão",
+     "violino",
+     "contrabaixo",
+     "vocal",
+     "gaita",
+     "saxofone"
+    ],
+    "janeiro": [
+     "março",
+     "fevereiro",
+     "abril",
+     "maio",
+     "setembro",
+     "junho",
+     "novembro",
+     "outubro",
+     "dezembro",
+     "julho"
+    ],
+    "azul": [
+     "vermelho",
+     "vermelha",
+     "esquartelada",
+     "verde",
+     "borlas",
+     "movente",
+     "realçado",
+     "amarelo",
+     "branco",
+     "branca"
+    ],
+    "cavalo": [
+     "burro",
+     "tiro",
+     "armadura",
+     "flecha",
+     "cesto",
+     "cavalos",
+     "carroça",
+     "peão",
+     "fuzil",
+     "pé"
+    ],
+    "chuva": [
+     "precipitação",
+     "precipitações",
+     "granizo",
+     "nebulosidade",
+     "chove",
+     "umidade",
+     "geada",
+     "pluviosidade",
+     "trovoadas",
+     "rajadas"
+    ],
+    "planeta": [
+     "plutão",
+     "orbitando",
+     "netuno",
+     "marte",
+     "anão",
+     "asteroide",
+     "ceres",
+     "planetas",
+     "orbita",
+     "saturno"
+    ]
+   }
+  },
+  {
+   "corpus": "wikipedia",
+   "model": "cbow",
+   "threads": 4,
+   "seconds": 14.5,
+   "vocabulary": 34358,
+   "same_group": 0.6924,
+   "different_groups": 0.0969,
+   "purity": 0.9643,
+   "analogies": {
+    "country and capital": [
+     462,
+     111,
+     189,
+     0
+    ],
+    "Brazilian state and capital": [
+     90,
+     17,
+     48,
+     0
+    ],
+    "singular and plural": [
+     380,
+     104,
+     164,
+     0
+    ],
+    "infinitive and third person of the past": [
+     240,
+     75,
+     136,
+     0
+    ],
+    "adjective and its opposite": [
+     110,
+     50,
+     78,
+     50
+    ],
+    "verb and noun of the action": [
+     132,
+     44,
+     63,
+     0
+    ]
+   },
+   "neighbours": {
+    "paris": [
+     "londres",
+     "berlim",
+     "viena",
+     "zurique",
+     "lyon",
+     "milão",
+     "edimburgo",
+     "munique",
+     "copenhague",
+     "florença"
+    ],
+    "física": [
+     "matemática",
+     "teórica",
+     "mecânica",
+     "biologia",
+     "fisiologia",
+     "química",
+     "quântica",
+     "ciência",
+     "psicologia",
+     "bioquímica"
+    ],
+    "guitarra": [
+     "bateria",
+     "piano",
+     "vocal",
+     "flauta",
+     "sonoridade",
+     "percussão",
+     "vocais",
+     "funk",
+     "sonora",
+     "blues"
+    ],
+    "janeiro": [
+     "março",
+     "abril",
+     "julho",
+     "dezembro",
+     "fevereiro",
+     "outubro",
+     "junho",
+     "agosto",
+     "novembro",
+     "maio"
+    ],
+    "azul": [
+     "amarelo",
+     "vermelha",
+     "vermelho",
+     "escudo",
+     "preta",
+     "águia",
+     "listel",
+     "verde",
+     "marrom",
+     "púrpura"
+    ],
+    "cavalo": [
+     "fogo",
+     "pé",
+     "peito",
+     "flecha",
+     "barco",
+     "bater",
+     "armadura",
+     "carregando",
+     "touro",
+     "cesto"
+    ],
+    "chuva": [
+     "precipitação",
+     "neve",
+     "pluviosidade",
+     "granizo",
+     "umidade",
+     "ºc",
+     "chuvas",
+     "humidade",
+     "geada",
+     "amena"
+    ],
+    "planeta": [
+     "plutão",
+     "marte",
+     "júpiter",
+     "netuno",
+     "órbita",
+     "asteroide",
+     "cometa",
+     "saturno",
+     "cinturão",
+     "urano"
+    ]
+   }
+  }
+ ]
+}

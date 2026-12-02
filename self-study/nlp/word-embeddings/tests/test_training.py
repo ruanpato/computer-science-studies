@@ -90,10 +90,7 @@ class PlantedGroupsTest(unittest.TestCase):
     def setUpClass(cls):
         plan = PLANS["village"]
         cls.learned = {
-            model: learn(
-                replace(plan, settings=replace(plan.settings, model=model)),
-                checkpoints=2,
-            )
+            model: learn(plan.of(model), checkpoints=2)
             for model in ("skipgram", "cbow")
         }
 

@@ -1,6 +1,6 @@
-# The routing protocol: its Makefile, its sources and tests/run-tests.sh, which compares what they print.
+# The routing protocol: its Makefile, its sources, the scripts that start networks of routers and the tests.
 toolchain = "c-cpp"
 build = "make"
 test = "sh tests/run-tests.sh"
-run = "./sockets-and-routing"
+run = "python3 scripts/network.py"
 clean = "make clean && rm -rf build"

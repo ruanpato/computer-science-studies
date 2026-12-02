@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the routing protocol with its Makefile and each source file on its own, runs what builds and
-# compares what it prints with tests/expected/.
+# compares what it prints with tests/expected/. Then tests/test_network.py runs whole networks of routers.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected files from what the programs print now
@@ -71,7 +71,7 @@ build_and_run() { # program
 }
 
 check make "the Makefile builds the program" make_build
-check program "the program built by the Makefile starts and ends without printing anything" sh -c '
+check program "the program built by the Makefile asks for the id of a router" sh -c '
     ./sockets-and-routing; echo "exit $?"'
 
 for source in src/main.c src/services/*.c; do
@@ -101,4 +101,13 @@ check routing-tables "tables that exchange vectors in memory, compared with the 
 [ "$record" = yes ] && exit 0
 echo
 echo "$passed checks passed, $failed failed."
-[ "$failed" -eq 0 ]
+[ "$failed" -eq 0 ] || exit 1
+
+make -s checked || exit 1
+for program in build/checked/sockets-and-routing sockets-and-routing; do
+    echo
+    echo "== networks of $program"
+    PROGRAM=$program python3 tests/test_network.py -v 2>&1 || exit 1
+done
+echo
+echo "Every test passed."

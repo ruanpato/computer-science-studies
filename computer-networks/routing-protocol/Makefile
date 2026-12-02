@@ -41,10 +41,16 @@ $(PROJ_NAME): $(OBJ) ./objects/main.o
 	$(CC) -c $< $(CC_FLAGS) -o $@
 	@ echo ' '
 
+# The same program with AddressSanitizer and UBSan, for the tests
+checked:
+	@ mkdir -p build/checked
+	$(CC) $(CC_FLAGS) -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+		src/main.c $(C_SOURCE) -o build/checked/$(PROJ_NAME) -lpthread
+
 objFolder:
 	@ mkdir -p objects/services
 
 clean:
 	@ $(RM) ./objects/*.o ./objects/services $(PROJ_NAME) *~
 
-.PHONY: all clean objFolder
+.PHONY: all checked clean objFolder

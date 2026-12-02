@@ -1,1 +1,3 @@
-exit 0
+Give the id of one router, such as 1.
+Run sockets-and-routing --help for the options.
+exit 2

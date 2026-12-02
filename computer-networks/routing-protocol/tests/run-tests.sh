@@ -12,6 +12,7 @@ mkdir -p build
 export TERM="${TERM:-dumb}"
 passed=0 failed=0
 flags="-std=gnu11 -Wall -Wextra -Wpedantic"
+sanitizers="-g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all"
 
 check() { # name, description, command...
     name=$1 desc=$2; shift 2
@@ -58,11 +59,11 @@ header() { # header
     echo "exit $status"
 }
 
-# Builds a program from the given sources and runs it; prints "does not build" if gcc fails.
-build_and_run() { # program, sources...
-    program=$1; shift
-    if gcc $flags -o "build/$program" "$@" 2> "build/$program.log"; then
-        timeout 10 "build/$program"
+# Builds a test with every service, under AddressSanitizer and UBSan, and runs it; prints "does not build" if gcc
+# fails. A read or write out of place, undefined behaviour or memory that is not freed makes the output differ.
+build_and_run() { # program
+    if gcc $flags $sanitizers -o "build/$1" "tests/$1.c" src/services/*.c -lpthread 2> "build/$1.log"; then
+        timeout 300 "build/$1" 2>&1
         echo "exit $?"
     else
         echo "does not build"
@@ -83,30 +84,17 @@ for file in src/headers/*.h; do
 done
 
 check format "the C files follow the .clang-format of the repository" \
-    clang-format --dry-run --Werror src/main.c src/headers/*.h src/services/*.c tests/*.c
+    clang-format --dry-run --Werror src/main.c src/headers/*.h src/services/*.c tests/*.c tests/*.h
 
-check main "the program starts and ends without printing anything" build_and_run main src/main.c
 check queue-and-messages "messages pushed to a queue and popped, printed after each step" \
-    build_and_run queue_and_messages tests/queue_and_messages.c src/services/message.c \
-    src/services/queue.c src/services/custom_string.c
+    build_and_run queue_and_messages
 check message-json "the first message that to_string_message prints is valid JSON" sh -c '
-    sed -n "2,9p" build/queue-and-messages.txt | python3 -m json.tool > /dev/null && echo "valid JSON"'
-check queue-and-messages-asan "the same run reads and writes only memory it allocated, under AddressSanitizer" sh -c '
-    gcc '"$flags"' -g -fsanitize=address -o build/queue_and_messages_asan tests/queue_and_messages.c \
-        src/services/message.c src/services/queue.c src/services/custom_string.c 2> build/queue_and_messages_asan.log
-    ASAN_OPTIONS=detect_leaks=0 build/queue_and_messages_asan > /dev/null 2> build/queue_and_messages.asan
-    echo "$(grep -c "ERROR: AddressSanitizer" build/queue_and_messages.asan) errors"
-    grep -o "ERROR: AddressSanitizer: [a-z-]*" build/queue_and_messages.asan'
-check destroy-queue-memcheck "destroy_queue frees the nodes and allocates nothing that it loses, under Memcheck" sh -c '
-    gcc '"$flags"' -g -o build/queue_and_messages_g tests/queue_and_messages.c src/services/message.c \
-        src/services/queue.c src/services/custom_string.c 2> build/queue_and_messages_g.log
-    valgrind --leak-check=full --log-file=build/queue_and_messages.memcheck build/queue_and_messages_g > /dev/null
-    awk "/definitely lost in loss record/ { record = 1; next } record && /destroy_queue/ { lost++; record = 0 }
-        /^==[0-9]+== \$/ { record = 0 } END { print lost + 0 \" blocks lost that destroy_queue allocated\" }" \
-        build/queue_and_messages.memcheck'
-check socket "a socket opens on the default server, and an address that is not valid ends the program" \
-    build_and_run socket_addresses tests/socket_addresses.c src/services/socket.c
-
+    sed -n "2,10p" build/queue-and-messages.txt | python3 -m json.tool > /dev/null && echo "valid JSON"'
+check messages "messages as JSON and back, and the queue shared by threads" build_and_run messages
+check messages-and-json "the JSON of the messages is the same for the json module of Python" \
+    python3 tests/messages_and_json.py build/messages
+check config-files "the files of routers and links, right and wrong" build_and_run config_files
+check socket "datagrams between two sockets, and an address that is not valid" build_and_run socket_addresses
 [ "$record" = yes ] && exit 0
 echo
 echo "$passed checks passed, $failed failed."

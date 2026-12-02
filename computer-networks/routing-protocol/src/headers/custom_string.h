@@ -1,3 +1,9 @@
+#ifndef CUSTOM_STRING_H
+#define CUSTOM_STRING_H
+
+#include <stddef.h>
+#include <stdio.h>
+
 // ########    FONTS COLORS FG  ########//
 #define ANSI_FOREGROUND_BLACK "\033[30m"
 #define ANSI_FOREGROUND_RED "\033[31m"
@@ -27,3 +33,14 @@
 
 // ########    PROTOTYPES      ########//
 extern void print_test(char content[]);
+
+// Memory for a string or a list, or more memory for one that exists; ends the program if there is none
+extern void *allocate_more(void *memory, size_t size);
+
+// A copy of the string in memory of its own, which the caller frees
+extern char *copy_string(const char *content);
+
+// Write the string between quotes as JSON, with its quotes, backslashes and control characters escaped
+extern void write_json_string(FILE *output, const char *content);
+
+#endif

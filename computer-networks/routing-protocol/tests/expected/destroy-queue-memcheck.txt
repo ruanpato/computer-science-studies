@@ -1,1 +1,0 @@
-0 blocks lost that destroy_queue allocated

@@ -1,4 +1,10 @@
-socket open: yes, port 9000
-retrieved: nothing
+sockets open: yes
+513 bytes sent: no
+512 bytes sent: yes
+received: 512 bytes, from the port of the sender
+hello sent: yes
+received: 5 bytes, from the port of the sender
+513 bytes: nothing that is a message
+a zero byte: nothing that is a message
 Can't start server at not an address:9000
 exit 1

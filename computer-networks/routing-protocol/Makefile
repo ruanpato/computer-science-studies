@@ -27,7 +27,7 @@ all: $(PROJ_NAME)
 
 $(PROJ_NAME): $(OBJ) ./objects/main.o
 	@ echo 'Building binary using GCC linker: $@'
-	$(CC) $^ -o $@
+	$(CC) $^ -o $@ -lpthread
 	@ echo 'Finished building binary: $@'
 	@ echo ' '
 

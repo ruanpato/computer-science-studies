@@ -1,0 +1,5 @@
+ok  a message comes back from JSON as it went, whatever its payload has
+ok  a message cut short anywhere is refused
+ok  a full queue refuses a message, and an empty one gives none after the wait
+ok  four threads push 8000 messages and one takes them all, in the order of each thread
+exit 0

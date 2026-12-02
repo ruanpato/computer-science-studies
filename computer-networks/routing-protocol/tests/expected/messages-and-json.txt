@@ -1,0 +1,2 @@
+0 of 2000 random messages changed on the way through the program and back
+0 of 20 wrong messages were accepted

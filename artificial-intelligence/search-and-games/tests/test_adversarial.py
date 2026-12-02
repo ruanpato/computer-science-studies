@@ -4,7 +4,7 @@ import unittest
 from dataclasses import dataclass
 
 from searchgames.adversarial import alpha_beta, iterative_deepening, minimax
-from searchgames.domino import WIN, deal, random_positions
+from searchgames.domino import INDEX, PASS, WIN, Position, deal, hand_of, random_positions
 from searchgames.evaluation import EVALUATIONS, fewest_replies
 
 
@@ -91,6 +91,17 @@ class ByHandTest(unittest.TestCase):
         choice = minimax(EXAMPLE, 1, lambda position, player: guesses[position.node])
         self.assertEqual((choice.move, choice.value, choice.solved), (1, 5, False))
         self.assertEqual((choice.count.expanded, choice.count.estimated), (1, 3))
+
+    def test_the_domino_example_of_the_note(self):
+        hands = hand_of([(0, 2), (5, 6)]), hand_of([(0, 4), (1, 5)])
+        position = Position(hands, 0, 6, ())
+        full, pruned = (search(position, None, no_guess) for search in (minimax, alpha_beta))
+        self.assertEqual((full.value, full.line), (WIN, (INDEX[0, 2], PASS, INDEX[5, 6])))
+        self.assertEqual(pruned.value, WIN)
+        self.assertEqual((full.count.expanded, full.count.finished), (7, 3))
+        self.assertEqual((pruned.count.expanded, pruned.count.finished), (6, 2))
+        # Player 1 answers 5-6 with 0-4 and wins.
+        self.assertEqual(minimax(position.play(INDEX[5, 6]), None, no_guess).value, WIN)
 
     def test_the_second_player_gets_values_from_their_side(self):
         tree = Tree((3, -5, 0), turn=1)

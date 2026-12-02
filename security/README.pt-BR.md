@@ -2,8 +2,9 @@
 
 # Segurança
 
-Criptografia de chave pública na prática: um programa que quebra uma chave RSA pequena para ler uma
-mensagem, e um tutorial sobre assinar commits do Git com uma chave GPG.
+Codificação e criptografia na prática: um programa que quebra uma chave RSA pequena para ler uma mensagem, a
+codificação de Huffman e uma cifra de substituição, e um tutorial sobre assinar commits do Git com uma chave
+GPG.
 
 Cada pasta abaixo é um trabalho, com o seu README e os seus testes, menos o tutorial, que é um texto para
 seguir.
@@ -12,6 +13,7 @@ seguir.
 |---|---|---|
 | [rsa](rsa/README.pt-BR.md) | `rsa.c`: dada uma chave pública $(n, e)$ e um texto cifrado $c$, ele fatora $n$ para achar $\varphi(n)$, calcula o expoente privado $d$ como o inverso de $e$ módulo $\varphi(n)$ com o algoritmo de Euclides estendido, e imprime a mensagem $c^d \bmod n$. Com $n = 3233$, $e = 17$ e $c = 2790$ ele imprime 65 | `c-cpp` |
 | [rsa/javascript](rsa/javascript/README.pt-BR.md) | `rsa.js`, o mesmo programa em JavaScript, conferido com os mesmos casos e arquivos esperados do `rsa.c` | `node` |
+| [huffman-and-substitution](huffman-and-substitution/README.pt-BR.md) | a codificação de Huffman, com a árvore, a tabela de códigos, códigos canônicos e um arquivo comprimido que detecta danos, comparada com o `gzip`; e uma cifra de substituição monoalfabética, com chaves que são permutações do alfabeto. Um texto e o seu cifrado são comprimidos para o mesmo tamanho | `python` |
 | [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.pt-BR.md) | um tutorial, em inglês e em português, sobre criar uma chave GPG Ed25519, adicionar a parte pública dela ao GitHub e assinar commits e tags com o Git | a sua máquina, com `gpg` e `git` |
 
 Da raiz do repositório:
@@ -21,6 +23,8 @@ Da raiz do repositório:
 ./run security/rsa/javascript test                               # confere o rsa.js e o roda nos mesmos casos
 ./run security/rsa run < security/rsa/tests/cases/textbook.in    # o rsa.c lê "n e c" da entrada: imprime 65
 ./run security/rsa/javascript run ../tests/cases/textbook.in     # o rsa.js lê o arquivo que recebe: imprime 65
+./run security/huffman-and-substitution test                     # confere a codificação de Huffman e a cifra
+./run security/huffman-and-substitution demo                     # oito cenas sobre as duas, cada uma conferida
 ```
 
 No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O PowerShell não tem `<`, então mande a
@@ -37,6 +41,8 @@ O README de cada trabalho dá os comandos nativos.
 | Texto | O que explica |
 |---|---|
 | [RSA](notes/rsa.pt-BR.md) | a geração das chaves, a função totiente de Euler e o algoritmo de Euclides estendido, a cifração e a decifração por eleva-e-multiplica e por que uma desfaz a outra, e por que um módulo pequeno entrega a chave privada, com um exemplo resolvido de cada passo |
+| [Codificação de Huffman](notes/huffman-coding.pt-BR.md) | códigos livres de prefixos, a árvore construída à mão, por que nenhum código por símbolo é mais curto, a entropia como limite, e os códigos canônicos que os arquivos guardam |
+| [A cifra de substituição](notes/substitution-cipher.pt-BR.md) | a chave como uma permutação e a sua inversa, quantas chaves existem e por que isso não basta, e o que a cifra não esconde |
 
 Os livros e manuais estão nas [referências de segurança](../docs/references/security.md).
 
@@ -52,4 +58,5 @@ cobre os temas desta área:
 | Tema aqui | Seção do handbook |
 |---|---|
 | Chaves RSA, o expoente privado e a decifração, em [rsa](rsa/) | [8.3 Simétrica × assimétrica](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#83-simétrica--assimétrica); [8.7 Erros frequentes de implementação](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#87-erros-frequentes-de-implementação), entre eles usar uma cifra própria; [8.8 Criptografia pós-quântica](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#88-criptografia-pós-quântica-pqc), sobre fatoração e RSA |
+| Uma cifra para estudo, em [huffman-and-substitution](huffman-and-substitution/) | [8.7 Erros frequentes de implementação](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#87-erros-frequentes-de-implementação), entre eles usar uma cifra própria |
 | Assinar commits com uma chave GPG, no [tutorial](free-theme-tutorial/tutorial/README.md) | [8.4 Integridade e autenticidade](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#84-integridade-e-autenticidade); [8.9 Exemplo trabalhado — assinaturas digitais](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#89-exemplo-trabalhado--assinaturas-digitais); [2.11 Git e controle de versão](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/pt-BR/HANDBOOK.md#211-git-e-controle-de-versão) |

@@ -2,8 +2,8 @@
 
 # Security
 
-Public-key cryptography in practice: a program that breaks a small RSA key to read a message, and a
-tutorial on signing Git commits with a GPG key.
+Coding and cryptography in practice: a program that breaks a small RSA key to read a message, Huffman
+coding and a substitution cipher, and a tutorial on signing Git commits with a GPG key.
 
 Each folder below is a work of its own, with its README and its tests, except the tutorial, which is a
 text to follow.
@@ -12,6 +12,7 @@ text to follow.
 |---|---|---|
 | [rsa](rsa/README.md) | `rsa.c`: given a public key $(n, e)$ and a ciphertext $c$, it factors $n$ to find $\varphi(n)$, takes the private exponent $d$ as the inverse of $e$ modulo $\varphi(n)$ with the extended Euclidean algorithm, and prints the message $c^d \bmod n$. With $n = 3233$, $e = 17$ and $c = 2790$ it prints 65 | `c-cpp` |
 | [rsa/javascript](rsa/javascript/README.md) | `rsa.js`, the same program in JavaScript, checked against the same cases and expected files as `rsa.c` | `node` |
+| [huffman-and-substitution](huffman-and-substitution/README.md) | Huffman coding, with the tree, the code table, canonical codes and a compressed file that detects damage, compared with `gzip`; and a monoalphabetic substitution cipher, with keys that are permutations of the alphabet. A text and its ciphertext compress to the same size | `python` |
 | [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.md) | a tutorial, in English and in Portuguese, on creating an Ed25519 GPG key, adding its public part to GitHub and signing commits and tags with Git | your own machine, with `gpg` and `git` |
 
 From the root of the repository:
@@ -21,6 +22,8 @@ From the root of the repository:
 ./run security/rsa/javascript test                               # check rsa.js and run it on the same cases
 ./run security/rsa run < security/rsa/tests/cases/textbook.in    # rsa.c reads "n e c" from its input: prints 65
 ./run security/rsa/javascript run ../tests/cases/textbook.in     # rsa.js reads the file it is given: prints 65
+./run security/huffman-and-substitution test                     # check Huffman coding and the cipher
+./run security/huffman-and-substitution demo                     # eight scenes on both, each checked
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. PowerShell has no `<`, so pipe the input of
@@ -37,6 +40,8 @@ The README of each work gives the native commands.
 | Note | What it explains |
 |---|---|
 | [RSA](notes/rsa.md) | key generation, Euler's totient and the extended Euclidean algorithm, encryption and decryption by square-and-multiply and why they undo each other, and why a small modulus gives the private key away, with a worked example of each step |
+| [Huffman coding](notes/huffman-coding.md) | prefix-free codes, the tree built by hand, why no code by symbol is shorter, entropy as the limit, and the canonical codes that files store |
+| [The substitution cipher](notes/substitution-cipher.md) | the key as a permutation and its inverse, how many keys there are and why that is not enough, and what the cipher does not hide |
 
 The books and manuals are in the [security references](../docs/references/security.md).
 
@@ -52,4 +57,5 @@ covers the topics of this area:
 | Topic here | Section of the handbook |
 |---|---|
 | RSA keys, the private exponent and decryption, in [rsa](rsa/) | [8.3 Symmetric vs asymmetric](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#83-symmetric-vs-asymmetric); [8.7 Common implementation mistakes](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#87-common-implementation-mistakes), among them using a cipher of your own; [8.8 Post-quantum cryptography](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#88-post-quantum-cryptography-pqc), on factoring and RSA |
+| A cipher for study, in [huffman-and-substitution](huffman-and-substitution/) | [8.7 Common implementation mistakes](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#87-common-implementation-mistakes), among them using a cipher of your own |
 | Signing commits with a GPG key, in [the tutorial](free-theme-tutorial/tutorial/README.md) | [8.4 Integrity and authenticity](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#84-integrity-and-authenticity); [8.9 Worked example — digital signatures](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#89-worked-example--digital-signatures); [2.11 Git and version control](https://github.com/ruanpato/cybersecurity-study-handbook/blob/main/en-US/HANDBOOK.md#211-git-and-version-control) |

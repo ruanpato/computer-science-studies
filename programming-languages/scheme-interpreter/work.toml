@@ -1,0 +1,5 @@
+# An interpreter for a subset of Scheme, in Haskell. container.sh builds and tests the Cabal package without a network.
+toolchain = "haskell"
+build = "sh container.sh build"
+test = "sh container.sh test"
+clean = "rm -rf build"

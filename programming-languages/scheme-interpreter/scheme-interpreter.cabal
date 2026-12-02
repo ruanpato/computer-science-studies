@@ -1,0 +1,41 @@
+cabal-version: 3.0
+name: scheme-interpreter
+version: 1.0.0
+synopsis: An interpreter for a subset of Scheme
+license: MIT
+build-type: Simple
+
+-- Every dependency comes with GHC, so the package builds without a network.
+common settings
+  default-language: GHC2021
+  default-extensions:
+    LambdaCase
+    OverloadedStrings
+
+  ghc-options: -Wall
+  build-depends:
+    base >=4.20 && <5,
+    containers,
+    text,
+
+library
+  import: settings
+  hs-source-dirs: src
+  exposed-modules:
+    Scheme.Datum
+    Scheme.Number
+    Scheme.Printer
+    Scheme.Reader
+
+test-suite tests
+  import: settings
+  type: exitcode-stdio-1.0
+  hs-source-dirs: tests
+  main-is: Main.hs
+  other-modules:
+    Check
+    Generator
+    ReaderTests
+
+  build-depends:
+    scheme-interpreter,

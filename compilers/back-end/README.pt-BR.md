@@ -10,7 +10,9 @@ convenção de chamada do RISC-V. O comando `tatuc` mostra cada etapa, roda o re
 com o interpretador da análise semântica e grava os acessos à memória de uma execução no formato do
 [simulador de cache](../../computer-organization/cache-simulator/README.pt-BR.md). A
 [referência de Tatu](../tatu-language/README.pt-BR.md) define a linguagem, tem mais programas de exemplo e
-compara o código deste back end com as mesmas rotinas escritas à mão.
+compara o código deste back end com as mesmas rotinas escritas à mão. O
+[interpretador de Scheme](../../programming-languages/scheme-interpreter/README.pt-BR.md) roda programas do
+outro jeito: avalia a árvore e não traduz nada.
 
 | | |
 |---|---|

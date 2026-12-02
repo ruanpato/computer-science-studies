@@ -10,7 +10,9 @@ of RISC-V. The command `tatuc` shows each stage, runs the result in RARS, compar
 interpreter of the semantic analysis, and records the memory accesses of a run in the format of the
 [cache simulator](../../computer-organization/cache-simulator/README.md). The
 [reference of Tatu](../tatu-language/README.md) defines the language, has more sample programs, and compares
-the code of this back end with the same routines written by hand.
+the code of this back end with the same routines written by hand. The
+[Scheme interpreter](../../programming-languages/scheme-interpreter/README.md) runs programs in the other
+way: it evaluates the tree and translates nothing.
 
 | | |
 |---|---|

@@ -14,10 +14,20 @@ sessionTests = do
   files <- filter (".session" `isSuffixOf`) . sort <$> listDirectory "tests/sessions"
   sessions <- mapM (\file -> played file ("tests/sessions/" ++ file)) files
   demo <- played "the demonstration" "demo/tour.session"
+  documents <- mapM (\path -> played (path ++ ": its examples") path) documentation
   pure
     [ Group "Recorded sessions" (sessions ++ [demo]),
+      Group "The sessions in the documentation" documents,
       Group "Transcripts" transcripts
     ]
+
+documentation :: [FilePath]
+documentation =
+  [ "README.md",
+    "README.pt-BR.md",
+    "../notes/evaluation-scope-and-closures.md",
+    "../notes/evaluation-scope-and-closures.pt-BR.md"
+  ]
 
 -- | The check of a file, named after its first sentence when it has one.
 played :: String -> FilePath -> IO Check

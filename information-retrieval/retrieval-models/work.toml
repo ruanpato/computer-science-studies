@@ -1,0 +1,10 @@
+# Boolean retrieval, TF-IDF with cosine similarity and BM25 on the index of information-retrieval/inverted-index,
+# put on the path here, measured with precision, recall, MAP and nDCG; tests/run-tests.sh runs ruff and the
+# tests of tests/. The documents, the queries and the judgements come from datasets.toml (juristcu-documents,
+# juristcu-queries, juristcu-judgements, rslp-portuguese and portuguese-stopwords); the tests and the demo do
+# not need them.
+toolchain = "python"
+test = "PYTHONPATH=/work/information-retrieval/inverted-index sh tests/run-tests.sh"
+run = "PYTHONPATH=/work/information-retrieval/inverted-index python -m retrieval"
+demo = "PYTHONPATH=/work/information-retrieval/inverted-index python -m retrieval demo"
+clean = "rm -rf build"

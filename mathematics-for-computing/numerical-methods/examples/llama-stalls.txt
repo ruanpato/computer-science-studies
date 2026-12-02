@@ -1,0 +1,8 @@
+# Six llamas sleep in a row of stalls. Outside one end it is 10 degrees; by the other, the oven is at 38.
+# Each llama is as warm as the mean of its two neighbours, so the answer is a straight line, 4 degrees a stall.
+ 2 -1  0  0  0  0 | 10
+-1  2 -1  0  0  0 | 0
+ 0 -1  2 -1  0  0 | 0
+ 0  0 -1  2 -1  0 | 0
+ 0  0  0 -1  2 -1 | 0
+ 0  0  0  0 -1  2 | 38

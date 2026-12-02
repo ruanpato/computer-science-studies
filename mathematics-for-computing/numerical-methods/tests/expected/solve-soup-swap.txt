@@ -1,0 +1,23 @@
+Three cooks swap ladles of soup. Each pot loses 8, 10 or 9 ladles and gets a few from the other two.
+The diagonal is larger than the rest of its row, so Gauss-Seidel converges from any start. Answer: 3 2 1.
+
+strictly diagonally dominant by rows:  yes
+symmetric positive definite:           no
+spectral radius of one sweep:          0.219728, about 1.5 sweeps per digit
+
+sweep        x1        x2        x3  residual
+    0  0.000000  0.000000  0.000000   1.9e+01
+    1  2.375000  1.612500  0.758333   4.0e+00
+    2  2.872917  1.913542  0.947454   7.9e-01
+    3  2.971817  1.981036  0.988440   1.8e-01
+    4  2.993814  1.995832  0.997460   3.9e-02
+    5  2.998641  1.999084  0.999442   8.5e-03
+  ...       ...       ...       ...       ...
+   13  3.000000  2.000000  1.000000   4.6e-08
+   14  3.000000  2.000000  1.000000   1.0e-08
+   15  3.000000  2.000000  1.000000   2.2e-09
+   16  3.000000  2.000000  1.000000   4.9e-10
+   17  3.000000  2.000000  1.000000   1.1e-10
+   18  3.000000  2.000000  1.000000   2.4e-11
+
+18 sweeps; the solution is 3.8e-12 away from the LU of linear_algebra

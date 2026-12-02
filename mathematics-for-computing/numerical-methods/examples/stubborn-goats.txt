@@ -1,0 +1,4 @@
+# Two stubborn goats answer each other with a louder bleat every time: Gauss-Seidel diverges.
+# With the two rows swapped it converges. Answer: 2 1.
+1 3 | 5
+4 1 | 9

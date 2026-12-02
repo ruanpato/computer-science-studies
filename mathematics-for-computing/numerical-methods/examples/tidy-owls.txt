@@ -1,0 +1,5 @@
+# Two owls who agree on almost everything. No diagonal entry wins over its row, but the matrix is symmetric
+# and positive definite, and that is enough. Answer: 1 1 1.
+1.0 0.6 0.6 | 2.2
+0.6 1.0 0.6 | 2.2
+0.6 0.6 1.0 | 2.2

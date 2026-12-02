@@ -1,0 +1,5 @@
+# Three cooks swap ladles of soup. Each pot loses 8, 10 or 9 ladles and gets a few from the other two.
+# The diagonal is larger than the rest of its row, so Gauss-Seidel converges from any start. Answer: 3 2 1.
+ 8 -2 -1 | 19
+-3 10 -2 | 9
+-1 -4  9 | -2

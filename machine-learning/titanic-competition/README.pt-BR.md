@@ -241,6 +241,12 @@ commit de onde o arquivo saiu, o SHA-256 e o score público vão para [submissio
 SHA-256 identifica o arquivo, já que o mesmo código, os mesmos dados e a mesma semente gravam os mesmos bytes
 de novo, enquanto o hash de um commit muda quando o histórico é rebaseado.
 
+O primeiro envio, o gradient boosting com acurácia de 0,8319 na validação cruzada, fez 0,76315 na parte
+pública da lista de teste, quase sete pontos abaixo e mais que o dobro da dispersão dos folds. A parte
+pública tem algumas centenas de passageiros, então o score muda uma fração de ponto a cada passageiro; uma
+diferença desse tamanho também diz que a lista de treino não é uma amostra perfeita da lista de teste, o que
+uma validação cruzada sobre a lista de treino não consegue ver.
+
 ## O notebook no Kaggle
 
 As regras pedem que o código compartilhado em público seja compartilhado também no Kaggle, num notebook da

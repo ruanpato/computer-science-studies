@@ -234,6 +234,12 @@ the date, the model, the subject of the commit the file was made from, the SHA-2
 into [submissions.md](submissions.md). The SHA-256 identifies the file, since the same code, data and seed
 write the same bytes again, while the hash of a commit changes when the history is rebased.
 
+The first submission, gradient boosting with a cross-validation accuracy of 0.8319, scored 0.76315 on the
+public part of the test list, almost seven points lower and more than twice the spread of the folds. The
+public part is a few hundred passengers, so the score moves by a fraction of a point for each passenger; a
+gap of this size also says that the training list is not a perfect sample of the test list, which a
+cross-validation on the training list cannot see.
+
 ## The notebook on Kaggle
 
 The rules ask that code shared in public be shared on Kaggle too, in a notebook of the competition.

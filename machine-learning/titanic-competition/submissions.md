@@ -9,3 +9,4 @@ two months after it is made; the score stays here. `python -m titanic log` reads
 
 | # | Date | Model | Commit subject | Submission SHA-256 | CV accuracy | Public score |
 |---|---|---|---|---|---|---|
+| 1 | 2026-12-01 | boosting | feat(machine-learning): add the titanic competition package | `3b4ee8ea16819088fd57d996d0aa4196ca8e3186aaa9d1b8bf956c0f1a61df39` | 0.8319 | 0.76315 |

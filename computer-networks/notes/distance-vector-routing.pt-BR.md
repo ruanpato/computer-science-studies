@@ -5,12 +5,14 @@
 Um roteador que recebe um pacote para outra rede tem de escolher o vizinho que o leva mais perto. No
 roteamento por vetor de distâncias nenhum roteador vê a rede inteira: cada um guarda o custo que conhece
 até cada destino e conta aos vizinhos, e do que os vizinhos dizem tira o próximo salto. Este texto explica
-essa troca, a equação de Bellman-Ford por trás dela e o jeito como ela falha, e depois os sockets UDP, a
-mensagem e a fila sobre os quais o programa de roteamento desta área é construído.
+essa troca, a equação de Bellman-Ford por trás dela, os relógios de um roteador de verdade e o jeito como ela
+falha, e depois os sockets UDP, a mensagem e a fila sobre os quais o programa de roteamento desta área é
+construído.
 
 **Antes de ler:** C, ponteiros e listas encadeadas ([estruturas lineares](../../algorithms-and-data-structures/notes/linear-structures.pt-BR.md)),
 e grafos: vértices ligados por arestas com um peso ([grafos](../../algorithms-and-data-structures/notes/graphs.pt-BR.md)).
-**Neste repositório:** [o protocolo de roteamento](../routing-protocol/README.pt-BR.md).
+**Neste repositório:** [o protocolo de roteamento](../routing-protocol/README.pt-BR.md) e, para sockets em geral,
+[Sockets: TCP, UDP e HTTP](sockets.pt-BR.md).
 
 ## O roteamento como um grafo
 
@@ -135,11 +137,74 @@ roteador, dividido entre os roteadores.
 
 ### No código
 
-`src/headers/link.h` guarda um enlace lido de `links.config` (`tp_link_connection_cost`: dois roteadores e
-um custo) e, para um roteador, a lista dos seus vizinhos com o custo até cada um
-(`tp_list_of_linked_routers`). `load_link_config` está declarada para preencher essas listas a partir do
-arquivo, e `src/headers/distributed_bellman_ford.h` está vazio: ler o arquivo e calcular os vetores são as
-etapas que a [#89](https://github.com/ruanpato/computer-science-studies/issues/89) acrescenta.
+`load_link_config`, em `src/services/link.c`, lê o `links.config`, e `list_neighbours` tira dele os enlaces de um
+roteador: os únicos que ele pode conhecer. `src/services/distributed_bellman_ford.c` guarda a tabela. Para cada
+vizinho, `tp_neighbour` guarda o custo do enlace e o último vetor que chegou, e `compute_route` é a equação:
+
+```c
+for (int i = 0; i < table->amount_of_neighbours; i++) {
+    const tp_neighbour *neighbour = &table->neighbours[i];
+    if (!neighbour->reachable)
+        continue;
+    int cost = neighbour->link_cost + announced_cost(neighbour, route->destination_router_id);
+```
+
+Ela roda de novo para cada destino quando chega um vetor (`receive_vector`), quando um vizinho se perde
+(`lose_neighbour`) e quando um custo muda (`change_link_cost`). Nada nesse arquivo manda ou espera, então
+`tests/routing_tables.c` pode entregar vetores entre dez tabelas na memória, em ordem aleatória, e comparar o
+resultado com o algoritmo de Floyd-Warshall.
+
+## Das rodadas a um roteador que roda
+
+Roteadores não têm rodadas: cada um anda no seu ritmo, e um vetor pode se perder. Três regras fazem o papel das
+rodadas.
+
+1. **Vetores periódicos.** Um roteador manda o seu vetor a cada vizinho a cada $T$ segundos, mesmo que nada tenha
+   mudado. Um vetor que se perdeu é substituído pelo próximo, então nada precisa ser confirmado.
+2. **Vetores provocados.** Quando a sua tabela muda, um roteador manda os vetores na hora, em vez de esperar o
+   próximo período.
+3. **Silêncio é falha.** Um vizinho que não mandou nada por algum múltiplo de $T$ está perdido: o seu vetor é
+   esquecido e a tabela é calculada sem ele. Um vetor que chegue basta para tê-lo de volta.
+
+Os vetores que dizem "ainda estou aqui" são os mesmos que levam os custos. O RIP manda um a cada 30 segundos e desiste
+de uma rota depois de 180 segundos sem notícia dela.
+
+### Exemplo resolvido
+
+Com $T = 100$ ms e um limite de 500 ms, o roteador 4 de `links.config` é morto:
+
+| Quando | O que acontece |
+|---|---|
+| 0 ms | o roteador 4 morre; os seus últimos vetores têm até 100 ms |
+| 400 a 500 ms | os roteadores 2, 3 e 6 contam 500 ms desde o último vetor, cada um a partir do seu momento, e perdem o vizinho 4 |
+| na hora | o roteador 2 não tem mais caminho até o 3 e diz isso ao 1 e ao 5; o roteador 3 volta ao seu enlace com o 1 |
+| alguns ms depois | o roteador 1 vai ao 3 pelo enlace direto, 15, e os outros ficam sabendo: do 2, $10 + 15 = 25$ |
+
+Quase todo o tempo vai para perceber a falha. Um limite menor a percebe antes, e toma por morto um roteador que só está
+lento. O limite tem de ser maior que $T$, e várias vezes maior quando há vetores perdidos.
+
+Um roteador começa com $D_x(x) = 0$ e mais nada. Ele não usa um enlace seu até chegar um vetor por ele, já que o vizinho
+pode não estar lá.
+
+### Passar mensagens adiante
+
+Uma mensagem de dados leva o seu destino e nada sobre o caminho. Cada roteador procura o destino na sua tabela e manda a
+mensagem ao próximo salto. Enquanto as tabelas mudam elas podem discordar, e uma mensagem pode andar em círculo: o 2 a
+manda ao 4 e o 4 a devolve ao 2. Um **tempo de vida** na mensagem acaba com isso. Ele começa em 32, perde um a cada salto,
+e um roteador que recebe uma mensagem com 0 a descarta.
+
+### Custo
+
+Numa rede quieta, cada roteador manda um vetor de $n$ custos a cada vizinho em todo período: $2|E|$ datagramas a cada $T$
+segundos, para sempre. É por isso que $T$ é de segundos e não de milissegundos numa rede grande, e que um protocolo desse
+tipo não serve a uma com muitos milhares de destinos.
+
+### No código
+
+`route_messages`, em `src/services/routing_process.c`, é o laço de um roteador. Ele espera uma mensagem até o próximo
+período ou até um vizinho estar em silêncio há tempo demais, o que vier primeiro. Quando a tabela mudou, os vetores só
+saem depois que a fila esvazia, para que várias mensagens que chegaram juntas deem um vetor novo só. `handle_data` passa
+uma mensagem adiante ou a descarta.
 
 ## Contagem ao infinito
 
@@ -182,11 +247,43 @@ sequenceDiagram
 
 - **Um infinito finito.** Os custos têm um teto, e um custo no teto quer dizer "inalcançável". O RIP, um
   protocolo de vetor de distâncias, conta saltos e usa 16 como infinito, então um laço como o de cima acaba
-  em poucas rodadas, e uma rede pode ter no máximo 15 saltos de largura.
+  em poucas rodadas, e uma rede pode ter no máximo 15 saltos de largura. O programa desta área, cujos enlaces têm
+  custos, usa 1000: um caminho que custa 1000 ou mais não existe para ele.
 - **Horizonte dividido** (*split horizon*). Um roteador não conta a um vizinho as rotas cujo próximo salto
   é esse vizinho. O roteador 4 não mandaria $D_4(1) = 12$ ao roteador 2, porque essa rota passa pelo 2.
 - **Reverso envenenado** (*poisoned reverse*). O roteador manda essas rotas, com custo $\infty$. Resolve os
   laços de dois roteadores; um laço de três ou mais ainda pode contar para cima.
+
+No programa, um vetor substitui inteiro o vetor que veio antes dele, então um destino que falta é o mesmo que um de custo
+$\infty$, e os dois últimos remédios são a mesma coisa. Ele usa o reverso envenenado.
+
+### O que o reverso envenenado não resolve
+
+Numa linha de roteadores, todo laço é entre dois vizinhos, e o reverso envenenado acaba com todos. Onde os
+enlaces formam um ciclo, não. Tome o ciclo 2, 4, 6, 5 de `links.config` quando o roteador 1 some:
+
+1. o roteador 2 diz ao 4 e ao 5 que não há caminho;
+2. o roteador 4 ainda tem o último vetor do 6, $D_6(1) = 20$, que não veio envenenado porque o 6 vai pelo 5 e
+   não pelo 4. Ele fica com $10 + 20 = 30$ pelo 6;
+3. o roteador 4 envenena essa rota para o 6 e a anuncia ao 2, que fica com $2 + 30 = 32$ e a anuncia ao 5, que a
+   anuncia ao 6, que a anuncia ao 4.
+
+A rota dá voltas no ciclo, mais cara a cada passo, até custar 1000.
+
+`scripts/convergence.py` conta as tabelas que os roteadores imprimem depois que os enlaces do roteador 1 são cortados. Uma
+execução deu:
+
+| Topologia | Forma | Com reverso envenenado | Sem |
+|---|---|---|---|
+| `bakery-line` | uma linha de 8 | 8 | 4563 |
+| `june-ring` | um anel de 8 | 17 | 1093 |
+| `two-families` | dois triângulos e uma ponte | 545 | 1364 |
+| `links` | a deste texto | 240 | 1493 |
+| `street-market` | uma malha de 3 por 3 | 1379 | 4141 |
+
+A contagem depende de qual vetor chega antes, então muda de uma execução para outra, e sempre termina com as tabelas
+certas, porque o infinito é finito. Os protocolos que a evitam de todo mandam mais do que custos: o caminho inteiro, como o
+BGP, ou o estado de cada enlace, para que cada roteador calcule os caminhos por si.
 
 ## UDP e sockets
 
@@ -219,32 +316,38 @@ sequenceDiagram
 
 ### No código
 
-`create_new_socket`, em `src/services/socket.c`, faz os passos 1 e 2: abre o socket, preenche a sua
-`sockaddr_in` com a porta e o endereço e encerra o programa com uma mensagem quando o `inet_aton` não aceita
-o endereço. `tests/socket_addresses.c` mostra os dois casos. O passo 3 ainda não existe, e o passo 4 é o
-`send_message_socket`, que só está declarado, e o `retrieve_message_socket`, que devolve `NULL`; um
-datagrama vai levar no máximo `MAX_BUFFER_LEN`, 512 bytes.
+Em `src/services/socket.c`, `create_new_socket` faz os passos 1 e 2 e encerra o programa com uma mensagem quando o
+`inet_aton` não aceita o endereço. `bind_socket` é o passo 3, e `send_message_socket` e `retrieve_message_socket` são o
+passo 4. Um datagrama leva no máximo `MAX_BUFFER_LEN`, 512 bytes, que é espaço para o vetor de 32 roteadores; um maior é
+recusado dos dois lados. `tests/socket_addresses.c` mostra cada caso.
+
+Um datagrama pode vir de qualquer lugar. `receive_one`, em `src/services/routing_process.c`, compara o endereço que o
+`recvfrom` deu com os dos vizinhos e joga os outros fora.
 
 ## A mensagem e a fila
 
 ### A mensagem
 
 Uma mensagem do programa (`tp_message`, em `src/headers/message.h`) tem um cabeçalho, com o roteador a que
-se destina, o roteador de onde vem e o seu tipo, e uma carga. Uma mensagem de **controle** vai levar um
-vetor de distâncias (a carga tem um `tp_distance_vector` comentado para isso); uma mensagem de **dados**
-leva um texto de um roteador a outro. `new_message` copia cada string para uma memória própria, e
-`to_string_message` escreve a mensagem em JSON, que é o texto que um datagrama vai levar:
+se destina, o roteador de onde vem, o seu tipo e o seu tempo de vida, e uma carga. Uma mensagem de **controle** leva um
+vetor de distâncias, e uma mensagem de **dados** leva um texto de um roteador a outro. `to_string_message` escreve a
+mensagem em JSON, que é o texto de um datagrama, e `parse_message` a lê de volta. Este é o primeiro vetor que o roteador 1
+manda ao roteador 2, com 1000 para os roteadores que ele não sabe alcançar:
 
 ```json
 {
   "header": {
-    "destination_router_id": "dest_id",
-    "origin_router_id": "orig_id",
-    "type": "control"
+    "destination_router_id": "2",
+    "origin_router_id": "1",
+    "type": "MESSAGE_CONTROL",
+    "time_to_live": 32
   },
-  "payload": "payload content"
+  "payload": "1=0 2=1000 3=1000"
 }
 ```
+
+O que vem da rede pode ser qualquer coisa, então `parse_message` aceita esta forma e nenhuma outra: um nome que falta ou
+se repete, um tipo errado ou algo depois da última chave faz com que ele recuse a mensagem inteira.
 
 ### A fila
 
@@ -252,6 +355,11 @@ Um roteador recebe datagramas enquanto manda outros, então as mensagens esperam
 entrar é a primeira a sair. `tp_struct_queue` (em `src/headers/queue.h`) é uma lista duplamente encadeada
 com um ponteiro para cada ponta: `push_queue` põe na ponta esquerda e `pop_queue` tira da ponta direita,
 então a mensagem que sai é a mais antiga. As duas levam $O(1)$ passos, qualquer que seja o tamanho.
+
+Um roteador tem três threads. Uma tira datagramas do socket, uma tira linhas do teclado, e as duas só põem mensagens na
+fila. A principal as tira e faz todo o resto, então a tabela de roteamento pertence a uma thread só e não precisa de
+trava. A fila, sim, tem uma, com uma variável de condição: `take_queue` dorme até chegar uma mensagem ou passar um limite
+de tempo. Com 100 mensagens esperando, a fila está cheia e um datagrama é jogado fora, como faz um roteador ocupado.
 
 ```mermaid
 flowchart LR
@@ -275,8 +383,11 @@ tira mensagens e imprime as duas pontas depois de cada passo.
   little-endian: 9000 é `0x2328`, lido de volta como `0x2823`, 10275.
 - **Esperar que o UDP entregue.** Um datagrama pode se perder; um protocolo sobre UDP manda de novo, ou
   manda periodicamente, e não espera uma resposta para sempre.
-- **Liberar o nó e não a mensagem.** As strings de uma mensagem têm memória própria, que o `pop_queue` não
+- **Liberar o nó e não a mensagem.** As strings de uma mensagem têm memória própria, e o `destroy_message` as
   libera.
+- **Um limite de tempo perto do período.** Aí um vetor atrasado ou perdido parece um vizinho morto, e as rotas vão e vêm.
+- **Acreditar que o reverso envenenado acaba com toda contagem.** Ele acaba com as que são entre dois vizinhos; só um
+  infinito finito acaba com todas.
 
 ## Confira
 
@@ -284,10 +395,12 @@ tira mensagens e imprime as duas pontas depois de cada passo.
    próximo salto.
 2. Se o custo do enlace 2–4 subir de 2 para 20, que entradas da tabela do roteador 1 mudam?
 3. No exemplo da contagem ao infinito, o que o roteador 4 mandaria ao roteador 2 na rodada 1 com horizonte
-   dividido, e com reverso envenenado?
+   dividido, e com reverso envenenado? Compare os dois com `./run computer-networks/routing-protocol demo`, passo 7.
 4. Por que um datagrama precisa do comprimento no cabeçalho, se um segmento TCP não leva comprimento
    próprio?
-5. Depois de `push_queue` de A, B e C e de um `pop_queue`, o que guardam `most_left` e `most_right`? Confira
+5. Com um vetor a cada 100 ms e um limite de 500 ms, quais são o menor e o maior tempo que um roteador leva para perceber
+   que um vizinho morreu?
+6. Depois de `push_queue` de A, B e C e de um `pop_queue`, o que guardam `most_left` e `most_right`? Confira
    com `tests/queue_and_messages.c`.
 
 ## Referências
@@ -306,6 +419,6 @@ Os ISBNs e onde cada entrada foi conferida estão nas
   em português.
 - POSTEL, J. User Datagram Protocol. RFC 768, 1980. O cabeçalho do UDP, campo a campo.
 - HEDRICK, C. Routing Information Protocol. RFC 1058, 1988. Um protocolo de vetor de distâncias, com o seu
-  infinito de 16 e o horizonte dividido.
-- The Open Group Base Specifications Issue 8 (IEEE Std 1003.1-2024). `socket`, `htons`, `sendto` e
-  `recvfrom`.
+  infinito de 16, os seus relógios, o horizonte dividido e os vetores provocados.
+- The Open Group Base Specifications Issue 8 (IEEE Std 1003.1-2024). `socket`, `bind`, `htons`, `sendto`
+  e `recvfrom`.

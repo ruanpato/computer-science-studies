@@ -1,14 +1,18 @@
 """The terminal interface from end to end, run as a program, with the pocket text as the model."""
 
+import argparse
+import contextlib
+import io
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from breaker import CIPHER_WORK, WORK
-from breaker.corpus import CORPUS, REPORT
+from breaker import CIPHER_WORK, WORK, cli
+from breaker.corpus import REPORT
 from coding.substitution import Key, in_groups, prepare
 
 EXPECTED = WORK / "tests" / "expected"
@@ -117,14 +121,16 @@ class Interface(unittest.TestCase):
             "abc",
         )
 
-    @unittest.skipIf(CORPUS.is_file(), "the corpus was fetched")
     def test_without_the_corpus_the_program_says_how_to_fetch_it(self):
-        self.fails(
-            "fetch_dataset.py ud-portuguese-bosque", "tables", "--model", "corpus"
-        )
-        result = run("tables")
-        self.assertEqual(result.returncode, 0)
-        self.assertIn(b"using the pocket text", result.stderr)
+        with mock.patch("breaker.corpus.CORPUS", WORK / "ghost.conllu"):
+            with self.assertRaisesRegex(
+                cli.UserError, "fetch_dataset.py ud-portuguese-bosque"
+            ):
+                cli.chosen_source(argparse.Namespace(model="corpus"))
+            with contextlib.redirect_stderr(io.StringIO()) as said:
+                source = cli.chosen_source(argparse.Namespace(model=None))
+        self.assertEqual(source.name, "the pocket text")
+        self.assertIn("using the pocket text", said.getvalue())
 
     def test_the_demo_plays_to_the_end(self):
         printed = self.ok("demo", "--model", "pocket")

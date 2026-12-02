@@ -88,9 +88,9 @@ $$
 e $w_{t,d} = 0$ quando o termo não está lá. Os pesos de um documento formam um vetor com uma coordenada por termo do
 vocabulário, e os da consulta também. A pontuação é o **cosseno** do ângulo entre os dois vetores:
 
-$$
+```math
 \mathrm{score}(q, d) = \frac{\sum_t w_{t,q} \, w_{t,d}}{\sqrt{\sum_t w_{t,q}^2} \; \sqrt{\sum_t w_{t,d}^2}}
-$$
+```
 
 Dividir pelos comprimentos dos vetores é o que impede um documento longo de ganhar só por ter mais palavras.
 
@@ -122,10 +122,10 @@ com uma passada pelo índice.
 
 O BM25 vem de uma visão probabilística da relevância. Ele mantém as duas ideias e as torna ajustáveis:
 
-$$
+```math
 \mathrm{score}(q, d) = \sum_{t \in q} \ln\left(1 + \frac{N - \mathrm{df}_t + 0.5}{\mathrm{df}_t + 0.5}\right)
 \cdot \frac{\mathrm{tf}_{t,d} \, (k_1 + 1)}{\mathrm{tf}_{t,d} + k_1 \left(1 - b + b \, \frac{|d|}{\overline{|d|}}\right)}
-$$
+```
 
 em que $|d|$ é o número de tokens indexados do documento e $\overline{|d|}$ é a média dele.
 
@@ -139,7 +139,7 @@ em que $|d|$ é o número de tokens indexados do documento e $\overline{|d|}$ é
 A mesma consulta, com os valores usuais $k_1 = 1{,}2$ e $b = 0{,}75$. O idf das duas palavras é
 $\ln(1 + 2{,}5 / 2{,}5) = \ln 2 = 0{,}693$.
 
-| Documento | $k_1(1 - b + b\,\lvert d\rvert / 3)$ | pastel | feira | Pontuação |
+| Documento | $`k_1(1 - b + b\,\lvert d\rvert / 3)`$ | pastel | feira | Pontuação |
 |---|---:|---:|---:|---:|
 | A | 1,2 | $0{,}693 \cdot 4{,}4 / 3{,}2 = 0{,}953$ | $0{,}693 \cdot 2{,}2 / 2{,}2 = 0{,}693$ | **1,646** |
 | B | 0,9 | $0{,}693 \cdot 2{,}2 / 1{,}9 = 0{,}803$ | 0 | **0,803** |
@@ -234,9 +234,9 @@ quase todos esses são relevantes. Se os outros 5,5 são bons, ninguém sabe. Tr
 2. **Ignorar o que não foi julgado.** O *bpref* só pergunta com que frequência um documento julgado irrelevante vem
    antes de um relevante. Com $R$ relevantes e $I$ irrelevantes julgados,
 
-$$
+```math
 \mathrm{bpref} = \frac{1}{R} \sum_{r} \left( 1 - \frac{\min(\text{irrelevantes antes de } r,\; \min(R, I))}{\min(R, I)} \right)
-$$
+```
 
    sobre os documentos relevantes $r$ que foram devolvidos.
 3. **Comparar só na mesma coleção, com os mesmos julgamentos**, e nunca entre coleções.

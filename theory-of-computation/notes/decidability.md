@@ -18,23 +18,23 @@ A *Turing machine* is $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q
 $Q$, an input alphabet $\Sigma$, a tape alphabet $\Gamma \supset \Sigma$ with a blank symbol
 $\sqcup \in \Gamma \setminus \Sigma$, a start state and two states that stop the machine, and
 
-$$
+```math
 \delta : Q \times \Gamma \to Q \times \Gamma \times \{ L, S, R \}
-$$
+```
 
 The tape has no end. At the start it has the word, with blanks everywhere else, and the head is on the first
 symbol. $\delta(q, a) = (p, b, d)$ says: in state $q$ with $a$ under the head, write $b$, move the head to
 the left, to the right or not at all, and go to state $p$.
 
-A *configuration* is the state, the tape and the place of the head. Write $u\,q\,v$ for the tape $uv$ in
+A *configuration* is the state, the tape and the place of the head. Write $`u\,q\,v`$ for the tape $uv$ in
 state $q$ with the head on the first symbol of $v$. A step is a relation between configurations:
-$u\,q\,a\,v \vdash u\,b\,p\,v$ when $\delta(q, a) = (p, b, R)$, and so on. The machine accepts a word when
+$`u\,q\,a\,v \vdash u\,b\,p\,v`$ when $\delta(q, a) = (p, b, R)$, and so on. The machine accepts a word when
 it gets to $q_{\text{accept}}$, rejects it when it gets to $q_{\text{reject}}$, and there is a third
 outcome, which finite automata do not have: **it never stops**.
 
 ### Worked example
 
-`examples/anbncn.tm` accepts $\{ a^n b^n c^n \mid n \geq 0 \}$, which no context-free grammar generates.
+`examples/anbncn.tm` accepts $`\{ a^n b^n c^n \mid n \geq 0 \}`$, which no context-free grammar generates.
 Each round crosses out one letter of each kind:
 
 ```text
@@ -47,10 +47,10 @@ next:    on Y there is no a left: check that only Y and Z follow, and accept
 
 A state and symbol without a rule stop the machine, and it rejects. On `aabbcc`:
 
-$$
+```math
 \text{next}\,aabbcc \vdash X\,\text{find-b}\,abbcc \vdash Xa\,\text{find-b}\,bbcc \vdash XaY\,\text{find-c}\,bcc \vdash \cdots
 \vdash X\,\text{next}\,aYbZc \vdash \cdots \vdash XXYYZZ\,\text{dry}\,\sqcup
-$$
+```
 
 `tm run --trace examples/anbncn.tm aabbcc` prints the 24 configurations.
 
@@ -67,7 +67,7 @@ of the first note read each symbol once.
 ## More tapes, the same power
 
 A machine with $k$ tapes has a head on each, and
-$\delta : Q \times \Gamma^k \to Q \times \Gamma^k \times \{L, S, R\}^k$. It is easier to program and
+$`\delta : Q \times \Gamma^k \to Q \times \Gamma^k \times \{L, S, R\}^k`$. It is easier to program and
 sometimes faster, and it recognises nothing new.
 
 **Why.** One tape can hold $k$ of them, one after the other with a mark between them, and with the symbol
@@ -82,7 +82,7 @@ $$
 
 ### Worked example
 
-Two machines turn $w$ into $w\#w$. `examples/copy.tm` has one tape and carries the letters one by one, with
+Two machines turn $w$ into $`w\#w`$. `examples/copy.tm` has one tape and carries the letters one by one, with
 a walk to the end and back for each. `examples/copy-two-tapes.tm` writes the word on the second tape while
 it reads it, goes back, and writes it out. `tm steps` counts:
 
@@ -105,9 +105,9 @@ no other definition. From here on, an algorithm in words is enough to say that a
 A machine is a finite text, and a text can be written on a tape. `tm encode` numbers the states, the symbols
 and the moves, and writes each rule as five numbers:
 
-$$
+```math
 \delta(q_i, a_j) = (q_k, a_l, d_m) \qquad\leadsto\qquad 0^i\, 1\, 0^j\, 1\, 0^k\, 1\, 0^l\, 1\, 0^m
-$$
+```
 
 with $11$ between two rules and $111$ at the end. Write $\langle M \rangle$ for the code of $M$, and
 $\langle M, w \rangle$ for that code followed by the code of a word.
@@ -183,10 +183,10 @@ Running one to the end and then the other would not do: the first may never stop
 
 | Language | |
 |---|---|
-| $\{ \langle A, w \rangle \mid A \text{ is a DFA that accepts } w \}$ | decidable: run it |
-| $\{ \langle A, B \rangle \mid A, B \text{ are DFAs with the same words} \}$ | decidable: minimise both |
-| $\{ \langle G, w \rangle \mid G \text{ is a grammar that generates } w \}$ | decidable: CYK |
-| $A_{TM} = \{ \langle M, w \rangle \mid M \text{ accepts } w \}$ | recognisable, not decidable |
+| $`\{ \langle A, w \rangle \mid A \text{ is a DFA that accepts } w \}`$ | decidable: run it |
+| $`\{ \langle A, B \rangle \mid A, B \text{ are DFAs with the same words} \}`$ | decidable: minimise both |
+| $`\{ \langle G, w \rangle \mid G \text{ is a grammar that generates } w \}`$ | decidable: CYK |
+| $`A_{TM} = \{ \langle M, w \rangle \mid M \text{ accepts } w \}`$ | recognisable, not decidable |
 | $\overline{A_{TM}}$ | not even recognisable |
 
 $A_{TM}$ is recognised by the universal machine. The next section proves that nothing decides it.
@@ -258,9 +258,9 @@ right about every `?` of every machine, and the theorem says that there is none.
 
 ## The halting problem
 
-$$
+```math
 HALT = \{ \langle M, w \rangle \mid M \text{ stops on } w \}
-$$
+```
 
 **Theorem.** $HALT$ is recognisable and not decidable.
 
@@ -311,7 +311,7 @@ symbols by writing the others as blocks of them. These machines are called *busy
 ## Questions about what programs do
 
 **Rice's theorem.** Let $P$ be a property of recognisable languages that some have and some do not. Then
-$\{ \langle M \rangle \mid L(M) \text{ has } P \}$ is not decidable.
+$`\{ \langle M \rangle \mid L(M) \text{ has } P \}`$ is not decidable.
 
 **Proof.** Suppose that the empty language does not have $P$; otherwise, use the opposite property. Let $T$
 be a machine whose language has it. Given $\langle M, w \rangle$, write the code of this machine:
@@ -375,13 +375,13 @@ language is in the outermost box.
 
 1. Follow `examples/unary-addition.tm` on `1+1` by hand, then check with `tm run --trace`. Why does it erase
    a 1 at the end?
-2. Write a machine that accepts $\{ ww \mid w \in \{a, b\}^* \}$, with one tape or two. How do its steps
+2. Write a machine that accepts $`\{ ww \mid w \in \{a, b\}^* \}`$, with one tape or two. How do its steps
    grow with the length?
 3. Change `examples/coffee.tm` so that it decides its language. What does it need to notice?
 4. Run `tm encode --table examples/diagonal/nothing.tm` and read the rules back from the code.
 5. Prove that, if $A$ and $B$ are recognisable, $A \cup B$ is too. Why is it not enough to run one machine
    and then the other?
-6. Is $\{ \langle M \rangle \mid M \text{ accepts some word within 100 steps} \}$ decidable? Does Rice's
+6. Is $`\{ \langle M \rangle \mid M \text{ accepts some word within 100 steps} \}`$ decidable? Does Rice's
    theorem apply?
 7. In the proof about $A_{TM}$, where does it matter that $H$ always stops? Repeat the construction with the
    universal machine in the place of $H$, and say what $D$ does on its own code.

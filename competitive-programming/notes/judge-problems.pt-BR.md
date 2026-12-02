@@ -108,9 +108,9 @@ porque o valor guardado é $2{,}67499999999999982\ldots$, um pouco abaixo do mei
 
 O [`1005.py`](../uri-online-judge/python/1005.py) imprime uma média ponderada com cinco casas:
 
-$$
+```math
 \text{média} = \frac{3{,}5\,a + 7{,}5\,b}{11}
-$$
+```
 
 Para $a = 5$ e $b = 7$, a média é $70/11 = 6{,}363636\ldots$, impressa como `MEDIA = 6.36364`: a quinta casa
 sobe por causa do 3 que vem depois dela.
@@ -172,9 +172,9 @@ O [`1987.c`](../uri-online-judge/c/1987.c) soma os dígitos de um número que po
 tipo inteiro e diz, só por essa soma, se o número é múltiplo de 3. Funciona porque $10 \equiv 1 \pmod 3$, então
 toda potência de 10 deixa resto 1:
 
-$$
+```math
 n = \sum_i a_i\,10^i \equiv \sum_i a_i \pmod 3.
-$$
+```
 
 Para 1236, $1 + 2 + 3 + 6 = 12$, múltiplo de 3, e $1236 = 3 \times 412$. Para 1001 a soma é 2, e
 $1001 = 3 \times 333 + 2$. O mesmo vale para 9, já que $10 \equiv 1 \pmod 9$.
@@ -214,7 +214,7 @@ solução contra mudanças, como um teste de caracterização.
 - **Uma quebra de linha ou um espaço a menos ou a mais.** A saída parece certa e é recusada. Compare com
   `diff`, como a checagem faz, e não a olho.
 - **Estouro.** O [`1151.c`](../uri-online-judge/c/1151.c) guarda números de Fibonacci num `int` e num vetor de
-  47: o 47º número, $F_{46} = 1\,836\,311\,903$, é o último que cabe abaixo de $2^{31} - 1$, e um 48º seria
+  47: o 47º número, $`F_{46} = 1\,836\,311\,903`$, é o último que cabe abaixo de $2^{31} - 1$, e um 48º seria
   escrito depois do fim do vetor.
 - **Comparar valores de ponto flutuante por igualdade.** Veja a seção sobre frações binárias acima.
 - **Um buffer pequeno demais para a linha mais longa.** `fgets(v, 51, stdin)` guarda no máximo 50 caracteres;

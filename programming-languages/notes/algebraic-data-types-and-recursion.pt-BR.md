@@ -69,9 +69,9 @@ sign n
 guardas incluídas. `triangleAreaIn` e `triangleAreaWhere` calculam a mesma área pela fórmula de Herão, uma
 com cada um:
 
-$$
+```math
 s = \frac{a + b + c}{2}, \qquad A = \sqrt{s\,(s - a)\,(s - b)\,(s - c)}
-$$
+```
 
 Para os lados 3, 4 e 5: $s = 6$ e $A = \sqrt{6 \cdot 3 \cdot 2 \cdot 1} = 6$.
 
@@ -132,9 +132,9 @@ data NAT = Zero | Suc NAT
 
 O número que um `NAT` representa é a quantidade de `Suc` que ele tem:
 
-$$
+```math
 [\![\mathtt{Zero}]\!] = 0, \qquad [\![\mathtt{Suc}\ n]\!] = 1 + [\![n]\!]
-$$
+```
 
 e assim `Suc (Suc (Suc Zero))` é 3. `natToInteger` é essa definição, palavra por palavra, e `integerToNat`
 faz o caminho inverso.
@@ -232,10 +232,10 @@ natAdd (Suc (Suc Zero)) (Suc Zero)
 ### Demonstração por indução
 
 Recursão e indução têm a mesma forma, e é assim que se mostra que uma função recursiva está certa.
-Afirmação: $[\![a + b]\!] = [\![a]\!] + [\![b]\!]$ para todo `a` e `b`. Por indução em `a`:
+Afirmação: $`[\![a + b]\!] = [\![a]\!] + [\![b]\!]`$ para todo `a` e `b`. Por indução em `a`:
 
-- $a = 0$: $[\![0 + b]\!] = [\![b]\!] = 0 + [\![b]\!]$.
-- $a = S(a')$: $[\![S(a') + b]\!] = [\![S(a' + b)]\!] = 1 + [\![a' + b]\!] = 1 + [\![a']\!] + [\![b]\!] = [\![S(a')]\!] + [\![b]\!]$,
+- $a = 0$: $`[\![0 + b]\!] = [\![b]\!] = 0 + [\![b]\!]`$.
+- $a = S(a')$: $`[\![S(a') + b]\!] = [\![S(a' + b)]\!] = 1 + [\![a' + b]\!] = 1 + [\![a']\!] + [\![b]\!] = [\![S(a')]\!] + [\![b]\!]`$,
   usando a afirmação para $a'$.
 
 `tests/Properties.hs` confere a mesma igualdade, `natAdd is +`, para cada par de naturais de 0 a 12.
@@ -297,7 +297,7 @@ filterContactsNames list specificName = filter (\(contactName, _) -> contactName
 1. Por que `circleArea` precisa de `Floating`, e não só de `Num`?
 2. Quantos valores tem `data Pair = Pair Gender Bool`, pela fórmula dos produtos?
 3. Escreva `natAdd (Suc Zero) (Suc (Suc Zero))` passo a passo, como no exemplo resolvido.
-4. Demonstre por indução em `a` que $[\![a \cdot b]\!] = [\![a]\!] \cdot [\![b]\!]$, usando a afirmação da
+4. Demonstre por indução em `a` que $`[\![a \cdot b]\!] = [\![a]\!] \cdot [\![b]\!]`$, usando a afirmação da
    soma. Depois carregue `NAT.hs` no GHCi e compare `natToInteger (integerToNat 6 *** integerToNat 7)`
    com `6 * 7`.
 5. Escreva `reverse` com um acumulador, `go acc (x : xs) = go (x : acc) xs`, e compare o seu custo com o

@@ -68,9 +68,9 @@ sign n
 `let … in` names a value inside one expression; `where` names values for a whole equation, guards
 included. `triangleAreaIn` and `triangleAreaWhere` compute the same area by Heron's formula, one with each:
 
-$$
+```math
 s = \frac{a + b + c}{2}, \qquad A = \sqrt{s\,(s - a)\,(s - b)\,(s - c)}
-$$
+```
 
 For sides 3, 4 and 5: $s = 6$ and $A = \sqrt{6 \cdot 3 \cdot 2 \cdot 1} = 6$.
 
@@ -131,9 +131,9 @@ data NAT = Zero | Suc NAT
 
 The number a `NAT` stands for is the count of `Suc` in it:
 
-$$
+```math
 [\![\mathtt{Zero}]\!] = 0, \qquad [\![\mathtt{Suc}\ n]\!] = 1 + [\![n]\!]
-$$
+```
 
 so `Suc (Suc (Suc Zero))` is 3. `natToInteger` is this definition, word for word, and `integerToNat` goes
 the other way.
@@ -230,10 +230,10 @@ natAdd (Suc (Suc Zero)) (Suc Zero)
 ### Proof by induction
 
 Recursion and induction have the same shape, which is how a recursive function is shown to be right.
-Claim: $[\![a + b]\!] = [\![a]\!] + [\![b]\!]$ for every `a` and `b`. By induction on `a`:
+Claim: $`[\![a + b]\!] = [\![a]\!] + [\![b]\!]`$ for every `a` and `b`. By induction on `a`:
 
-- $a = 0$: $[\![0 + b]\!] = [\![b]\!] = 0 + [\![b]\!]$.
-- $a = S(a')$: $[\![S(a') + b]\!] = [\![S(a' + b)]\!] = 1 + [\![a' + b]\!] = 1 + [\![a']\!] + [\![b]\!] = [\![S(a')]\!] + [\![b]\!]$,
+- $a = 0$: $`[\![0 + b]\!] = [\![b]\!] = 0 + [\![b]\!]`$.
+- $a = S(a')$: $`[\![S(a') + b]\!] = [\![S(a' + b)]\!] = 1 + [\![a' + b]\!] = 1 + [\![a']\!] + [\![b]\!] = [\![S(a')]\!] + [\![b]\!]`$,
   using the claim for $a'$.
 
 `tests/Properties.hs` checks the same equality, `natAdd is +`, for every pair of naturals from 0 to 12.
@@ -295,7 +295,7 @@ filterContactsNames list specificName = filter (\(contactName, _) -> contactName
 1. Why does `circleArea` need `Floating` and not just `Num`?
 2. How many values does `data Pair = Pair Gender Bool` have, by the formula for products?
 3. Write `natAdd (Suc Zero) (Suc (Suc Zero))` step by step, as in the worked example.
-4. Prove by induction on `a` that $[\![a \cdot b]\!] = [\![a]\!] \cdot [\![b]\!]$, using the claim for
+4. Prove by induction on `a` that $`[\![a \cdot b]\!] = [\![a]\!] \cdot [\![b]\!]`$, using the claim for
    addition. Then load `NAT.hs` in GHCi and compare `natToInteger (integerToNat 6 *** integerToNat 7)`
    with `6 * 7`.
 5. Write `reverse` with an accumulator, `go acc (x : xs) = go (x : acc) xs`, and compare its cost with

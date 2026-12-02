@@ -31,16 +31,16 @@ Terminals have only synthesized attributes, which come from the lexer: `IDENT.le
 
 The rules of a sum in Tatu, with `sum₁` for the occurrence of `sum` in the body:
 
-$$
+```math
 \mathit{sum} \to \mathit{sum}_1 \;\texttt{+}\; \mathit{product}
 \qquad
 \begin{aligned}
 \mathit{sum}_1.\mathit{env} &= \mathit{sum}.\mathit{env} \qquad
-\mathit{product}.\mathit{env} = \mathit{sum}.\mathit{env}\\
-\mathit{sum}.\mathit{type} &= \mathtt{int} \quad\text{(after checking that both operands are int)}\\
+\mathit{product}.\mathit{env} = \mathit{sum}.\mathit{env}\cr
+\mathit{sum}.\mathit{type} &= \mathtt{int} \quad\text{(after checking that both operands are int)}\cr
 \mathit{sum}.\mathit{val} &= \mathit{fold}(+,\ \mathit{sum}_1.\mathit{val},\ \mathit{product}.\mathit{val})
 \end{aligned}
-$$
+```
 
 For `int main() { return 2 + 3 * 4; }`, the part of the parse tree for the expression, after the
 evaluation, with each chain of single children written on one line (`sema tree --cst` prints the whole
@@ -270,10 +270,10 @@ $\mathit{returns}$ true for its body.
 A synthesized attribute $\mathit{val}$ holds the value of an expression when it is known before the
 program runs, and $\bot$ otherwise. Folding must give what the machine would compute: for ints of 32 bits,
 
-$$
+```math
 a \oplus b = \big((a \oplus_{\mathbb{Z}} b + 2^{31}) \bmod 2^{32}\big) - 2^{31}
 \qquad \oplus \in \{+, -, \times\}
-$$
+```
 
 so $2147483647 + 1 = -2147483648$, and division truncates toward zero: $-7 / 2 = -3$, $-7 \bmod 2 = -1$.
 Tatu uses $\mathit{val}$ to require constant initial values for globals, to reject a division by the

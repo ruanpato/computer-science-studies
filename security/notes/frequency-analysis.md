@@ -44,9 +44,9 @@ never happens. A wrong key produces many pairs that the language does not have, 
 
 From a corpus, count how many times each letter $b$ comes after each $a$, and estimate
 
-$$
+```math
 P(b \mid a) = \frac{c(ab) + k}{c(a) + k\,|A|},
-$$
+```
 
 where $|A|$ is the number of symbols, 27 with the separator of words, and $k = 0.5$ avoids a probability of
 zero for a pair that the corpus never had. This is a bigram model whose units are letters, the simplest case
@@ -157,9 +157,9 @@ The same score with $P(c \mid ab)$, the probability of a letter given the **two*
 and *que* are whole pieces of Portuguese. There are $27^3 = 19{,}683$ triples, many of them rare, so the
 estimate leans on the pairs where the corpus has little to say:
 
-$$
+```math
 P(c \mid ab) = \frac{c(abc) + \mu\, P(c \mid b)}{c(ab) + \mu}, \qquad \mu = 4 .
-$$
+```
 
 Each step now costs a sum over the different triples of the ciphertext for each of the 325 neighbours. So the
 work climbs on the pairs from many keys, and only the five best ends climb again on the triples. In the

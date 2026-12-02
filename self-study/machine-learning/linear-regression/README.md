@@ -129,7 +129,7 @@ coefficients, so the tests can say which features Lasso should keep.
   and $w$ solves the normal equations $X_c^\top X_c w = X_c^\top y_c$: by Cholesky, $X_c^\top X_c = LL^\top$, or
   by QR, $X_c = QR$ and $Rw = Q^\top y_c$, which keeps $\kappa(X)$ instead of $\kappa(X)^2$.
 - **Ridge.** $\min \lVert Xw + b\mathbf 1 - y\rVert^2 + \alpha\lVert w\rVert^2$, solved by
-  $(X_c^\top X_c + \alpha I)w = X_c^\top y_c$ or as the least squares of $[X_c; \sqrt\alpha\, I]\,w \approx [y_c; 0]$.
+  $(X_c^\top X_c + \alpha I)w = X_c^\top y_c$ or as the least squares of $`[X_c; \sqrt\alpha\, I]\,w \approx [y_c; 0]`$.
 - **Gradient descent.** On $J = \frac{1}{2n}\lVert r\rVert^2 + \frac{\alpha}{2n}\lVert w\rVert^2$, with
   $\nabla_w J = \frac1n X^\top r + \frac{\alpha}{n}w$ and $\partial J/\partial b = \bar r$. The step $1/L$, with
   $L$ the largest eigenvalue of the Hessian by the power method, never raises $J$; the error shrinks by

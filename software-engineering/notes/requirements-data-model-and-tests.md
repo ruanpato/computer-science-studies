@@ -96,9 +96,9 @@ erDiagram
 
 Step 5 finds a redundancy. The owner of an appointment follows from its animal: the functional dependency
 
-$$
+```math
 \texttt{fk\_animal\_id} \rightarrow \texttt{fk\_owner\_cpf}
-$$
+```
 
 holds through `animal`, so `appointment.fk_user_cpf` repeats what the animal already says, and nothing
 keeps the two equal. The pages read both: the list of `appointments.php` takes the name from
@@ -161,11 +161,11 @@ e-mail typed as `x' OR '1'='1` would turn the `WHERE` of the login into a condit
 A CPF has nine digits and two **check digits**, computed from the others, so that a typing error is caught
 before the database is queried. With $d_1, \dots, d_9$ the first nine digits:
 
-$$
+```math
 v_1 = \left( 10 \sum_{i=1}^{9} (11 - i)\, d_i \bmod 11 \right) \bmod 10
 \qquad
 v_2 = \left( 10 \sum_{i=1}^{10} (12 - i)\, d_i \bmod 11 \right) \bmod 10, \quad d_{10} = v_1
-$$
+```
 
 Since $10 \equiv -1 \pmod{11}$, multiplying by 10 is the same as the usual rule "eleven minus the
 remainder, and 0 when that gives 10 or 11".

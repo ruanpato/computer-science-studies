@@ -37,13 +37,13 @@ A cache tem $L$ **linhas**, cada uma com um bloco, agrupadas em $S$ **conjuntos*
 **vias**), então $L = S \cdot W$. Um bloco pode ir para qualquer linha de um conjunto, e só daquele
 conjunto. Um endereço de $A$ bits se divide em três campos:
 
-$$
+```math
 \underbrace{\text{tag}}_{A - \log_2 S - \log_2 B \text{ bits}}
 \;\Big|\;
 \underbrace{\text{índice}}_{\log_2 S \text{ bits}}
 \;\Big|\;
 \underbrace{\text{deslocamento}}_{\log_2 B \text{ bits}}
-$$
+```
 
 O deslocamento escolhe o byte dentro do bloco, o índice escolhe o conjunto, e a tag fica guardada na
 linha para dizer qual dos muitos blocos que dividem o conjunto está lá. Cada linha guarda também um

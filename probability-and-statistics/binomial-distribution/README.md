@@ -5,9 +5,9 @@
 A calculator of the binomial distribution in three versions. Given the number of trials $n$, the number of
 successes $x$ and the probability of success $p$, it gives
 
-$$
+```math
 P(X = x) = \binom{n}{x}\, p^x\, (1 - p)^{n - x} = \frac{n!}{x!\,(n - x)!}\, p^x\, q^{n - x}, \qquad q = 1 - p,
-$$
+```
 
 and the sums of it for at most, fewer than, at least and more than $x$ successes.
 

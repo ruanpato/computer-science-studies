@@ -158,7 +158,7 @@ $ lexgen tokens --trace examples/tatu.lex --text '/*x'
 ### Cost
 
 Each step of the loop is one table look-up, but the characters read past the last accepting state are
-read again by the next token. With the rules $a$ and $a^*b$ and the input $a^n$, each token reads to the
+read again by the next token. With the rules $a$ and $`a^*b`$ and the input $a^n$, each token reads to the
 end of the input hoping for a $b$, and goes back to a single $a$:
 
 $$
@@ -274,7 +274,7 @@ the measurements.
 
 1. Why does the DFA state reached after $if$ accept for `IF` and not for `IDENT`, when both rules match?
    What would change if `IDENT` came first? Check with `lexgen check`.
-2. Write a specification with the rules $a$ and $a^*b$, and count the characters the scanner reads on
+2. Write a specification with the rules $a$ and $`a^*b`$, and count the characters the scanner reads on
    $aaaa$ with `lexgen tokens --trace`. Compare with the formula of the cost.
 3. Add `token ARROW ->` to Tatu. How many character classes does the table gain, and why? Check with
    `lexgen stats`.

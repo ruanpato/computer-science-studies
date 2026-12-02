@@ -108,7 +108,7 @@ $$
 BF = h_{\text{left}} - h_{\text{right}},
 $$
 
-with $-1$ as the height of an empty subtree, and every node keeps it in $\{-1, 0, 1\}$. An insertion or a
+with $-1$ as the height of an empty subtree, and every node keeps it in $`\{-1, 0, 1\}`$. An insertion or a
 removal changes the heights only along its path, so after it the tree goes back up that path and fixes the
 first node whose factor became $\pm 2$.
 

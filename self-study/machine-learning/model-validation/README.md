@@ -166,7 +166,7 @@ the point, and `validation/case_study.py` is written in that order.
   one left, $k$ times; average. *Stratified*: the labels, sorted by class, are dealt to the folds like cards,
   so that the counts of each class differ by at most one between folds.
 - **Bias and variance.** At a fixed $x$, over training sets that differ in their noise,
-  $\mathbb E\,(y - \hat f)^2 = (\mathbb E \hat f - f)^2 + \mathrm{Var}\,\hat f + \sigma^2$. For a model
+  $`\mathbb E\,(y - \hat f)^2 = (\mathbb E \hat f - f)^2 + \mathrm{Var}\,\hat f + \sigma^2`$. For a model
   that is linear in $y$, $\hat f = Hy$, both parts are exact: the bias is $(H - I)f$, and the variance, averaged
   over the $n$ points, is $\sigma^2 \lVert H \rVert_F^2 / n$, which for least squares with $p$ coefficients is
   $\sigma^2 p / n$.

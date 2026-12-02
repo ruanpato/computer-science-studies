@@ -129,7 +129,7 @@ another router are ignored and counted.
 ## Concepts
 
 - **Distance vector.** Each router keeps the last vector of each neighbour and computes
-  $D_x(y) = \min_{v \in N(x)} \{ c(x, v) + D_v(y) \}$, the Bellman-Ford equation; the neighbour that gives the
+  $`D_x(y) = \min_{v \in N(x)} \{ c(x, v) + D_v(y) \}`$, the Bellman-Ford equation; the neighbour that gives the
   minimum is the next hop.
 - **Periodic and triggered vectors.** A vector goes out every interval and also when the table changes. A neighbour
   that is silent for longer than the timeout is lost, and its vector is forgotten.

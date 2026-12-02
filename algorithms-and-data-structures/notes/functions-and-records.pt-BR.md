@@ -126,9 +126,9 @@ $105 \bmod 6 = 3$ em `missing`. Então 3 piratas pagam 18 e 3 pagam 17, e o tota
 $3 \cdot 18 + 3 \cdot 17 = 105$. Para qualquer total $t$ e $n$ pessoas, com $q = \lfloor t/n \rfloor$ e
 $r = t \bmod n$,
 
-$$
+```math
 r\,(q + 1) + (n - r)\,q = nq + r = t .
-$$
+```
 
 Os testes de unidade conferem essa igualdade para todo total abaixo de 200 e toda mesa com menos de 30 pessoas.
 
@@ -144,13 +144,13 @@ O algoritmo de Euclides acha o máximo divisor comum de dois números. O que div
 $a - qb$ para todo inteiro $q$, e portanto o resto de $a$ por $b$. No outro sentido, o que divide $b$ e esse resto
 divide $a$. Então
 
-$$
+```math
 \gcd(a, b) =
 \begin{cases}
-a & \text{se } b = 0 \\
+a & \text{se } b = 0 \cr
 \gcd(b,\; a \bmod b) & \text{caso contrário.}
 \end{cases}
-$$
+```
 
 O resto é sempre menor que $b$, então o segundo número desce até 0.
 
@@ -185,9 +185,9 @@ flowchart TD
 Quando $a \ge b$, cada dois passos do algoritmo de Euclides ao menos dividem $a$ pela metade, então ele faz
 $O(\log \min(a, b))$ chamadas. A pilha de $n$ panquecas move duas vezes a de $n - 1$:
 
-$$
+```math
 T(n) = 2\,T(n-1) + 1, \quad T(0) = 0 \quad\Rightarrow\quad T(n) = 2^n - 1 .
-$$
+```
 
 Cada panqueca a mais dobra o trabalho: 10 panquecas custam 1023 movimentos, e 30 custariam mais de um bilhão. As
 chamadas abertas ao mesmo tempo são no máximo $n + 1$, então a pilha de chamadas fica pequena.

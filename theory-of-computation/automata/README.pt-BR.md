@@ -234,7 +234,7 @@ A explicação completa, com exemplos resolvidos, está em [Autômatos finitos](
 ```
 
 - **Testes de unidade** ([automata_test.go](automata_test.go)): o formato de texto e os seus erros, a
-  aceitação nos três modelos, o fecho-ε, a construção de subconjuntos de $(a|b)^*abb$ (cinco estados no
+  aceitação nos três modelos, o fecho-ε, a construção de subconjuntos de $`(a|b)^*abb`$ (cinco estados no
   AFD), a minimização com e sem o estado morto, as operações de fechamento, o analisador de expressões e
   os seus erros, o tamanho dos autômatos de Thompson, a eliminação de estados e a saída em Graphviz.
 - **Testes de propriedade** ([property_test.go](property_test.go)), em centenas de autômatos e
@@ -267,7 +267,7 @@ de novo os arquivos golden, e `git diff` mostra o que mudou.
 - A minimização é o refinamento de Moore, que leva tempo $O(k \cdot n^2)$ para $n$ estados e $k$
   símbolos no pior caso; o algoritmo de Hopcroft, em $O(k \cdot n \log n)$, não está implementado.
 - `toregex` devolve uma expressão correta, mas não curta: para o autômato do terceiro bit a partir do fim,
-  ele imprime centenas de caracteres onde $(0|1)^*1(0|1)(0|1)$ bastaria.
+  ele imprime centenas de caracteres onde $`(0|1)^*1(0|1)(0|1)`$ bastaria.
 - A construção de subconjuntos pode levar tempo e memória exponenciais no número de estados do AFN; nada
   a interrompe num autômato grande.
 - O `fa` só lê arquivos; não tem modo interativo.

@@ -84,9 +84,9 @@ preposições, verbos auxiliares. São as palavras mais frequentes de qualquer c
 muito o número de tokens e muito pouco o número de tipos. Com $N_\text{words}$ os tokens antes de aplicar a
 lista e $N_\text{content}$ depois, a fração removida é
 
-$$
+```math
 s = 1 - \frac{N_\text{content}}{N_\text{words}} = 1 - \frac{2\,143\,647}{4\,102\,297} \approx 0.477
-$$
+```
 
 na coleção da CBC: quase metade das palavras sai, enquanto o vocabulário perde 265 dos seus 53.526 tipos.
 
@@ -136,13 +136,13 @@ para uma classe gramatical $p$. Com $L_p$ os lemas de $p$, $E_p$ a sua lista de 
 
 os candidatos são
 
-$$
+```math
 C_p(w) =
 \begin{cases}
-\{w\} \cup E_p(w) & \text{se } w \text{ está em } E_p,\\
+\{w\} \cup E_p(w) & \text{se } w \text{ está em } E_p,\cr
 \{w\} \cup \{\, u r : w = u s,\ (s \to r) \in R_p \,\} & \text{caso contrário,}
 \end{cases}
-$$
+```
 
 e os lemas são os candidatos que o WordNet lista para aquela classe gramatical, $C_p(w) \cap L_p$, na ordem
 em que foram feitos. As regras são aplicadas uma vez: "knives" dá "knif" por ves → f, que não é substantivo,

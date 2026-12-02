@@ -77,11 +77,11 @@ $$
 \frac{}{E \vdash (\mathtt{quote}\ d) \Downarrow d}
 $$
 
-$$
+```math
 \frac{E \vdash a \Downarrow v \quad v \neq \mathtt{\#f} \quad E \vdash b \Downarrow w}{E \vdash (\mathtt{if}\ a\ b\ c) \Downarrow w}
 \qquad
 \frac{E \vdash a \Downarrow \mathtt{\#f} \quad E \vdash c \Downarrow w}{E \vdash (\mathtt{if}\ a\ b\ c) \Downarrow w}
-$$
+```
 
 `if` precisa de uma regra própria porque não pode avaliar os dois braços. Se ele fosse um procedimento,
 `(if (= n 0) 1 (f (- n 1)))` chamaria `f` para todo `n`, e nunca terminaria.
@@ -106,11 +106,11 @@ procedimento está escrito. A seção sobre escopo é toda sobre essa linha depo
 42
 ```
 
-Seja $G$ o ambiente global, em que `scale` é $\langle \mathtt{k},\ \mathtt{(lambda\ (n)\ (*\ k\ n))},\ G \rangle$.
+Seja $G$ o ambiente global, em que `scale` é $`\langle \mathtt{k},\ \mathtt{(lambda\ (n)\ (*\ k\ n))},\ G \rangle`$.
 
 1. O operador de `((scale 3) 14)` é ele mesmo uma chamada, então vai primeiro. `scale` é procurado em $G$, e 3 é 3.
 2. O corpo de `scale` é avaliado em $G[\mathtt{k} \mapsto 3]$. Ele é um `lambda`, então o seu valor é a closure
-   $\langle \mathtt{n},\ \mathtt{(*\ k\ n)},\ G[\mathtt{k} \mapsto 3] \rangle$.
+   $`\langle \mathtt{n},\ \mathtt{(*\ k\ n)},\ G[\mathtt{k} \mapsto 3] \rangle`$.
 3. O operando 14 é 14.
 4. `(* k n)` é avaliado em $G[\mathtt{k} \mapsto 3][\mathtt{n} \mapsto 14]$: `n` está no primeiro quadro, `k` no segundo e
    `*` em $G$. O valor é 42.

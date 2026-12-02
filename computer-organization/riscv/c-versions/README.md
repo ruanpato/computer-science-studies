@@ -83,7 +83,7 @@ The assembly side is explained in [RISC-V: memory access, recursion and the stac
 - `format`: the C files follow the `.clang-format` of the repository;
 - `unit-tests`: `multiply` against the C product on 100 edge pairs and 100000 pseudo-random ones,
   `digit_count` against `snprintf`, `factorial` and `fibonacci` against loops (with the call count
-  $2\,\text{fib}(n+1) - 1$), and `min_index`, `swap` and `selection_sort` on 2000 pseudo-random arrays
+  $`2\,\text{fib}(n+1) - 1`$), and `min_index`, `swap` and `selection_sort` on 2000 pseudo-random arrays
   each, the sort against `qsort`. The numbers come from a fixed xorshift generator, so each run is the same;
 - `valgrind`: the unit tests again, under Valgrind, which must find no invalid read and no leak;
 - one check per case of [`../tests/cases.txt`](../tests/cases.txt): the C program reads

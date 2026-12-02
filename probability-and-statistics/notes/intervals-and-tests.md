@@ -15,12 +15,12 @@ the one of a probability about the unknown, are in [Bayesian updating](../../sel
 
 ### How it works
 
-The mean $\bar x$ of $n$ normal values is within $1.96\,\sigma/\sqrt n$ of the true mean $\mu$ in 95 samples out of 100. Seen from
+The mean $\bar x$ of $n$ normal values is within $`1.96\,\sigma/\sqrt n`$ of the true mean $\mu$ in 95 samples out of 100. Seen from
 the other side, $\mu$ is within that distance of $\bar x$ in 95 samples out of 100:
 
-$$
+```math
 \bar x \pm z\, \frac{\sigma}{\sqrt n}, \qquad z = 1.960 .
-$$
+```
 
 Nobody knows $\sigma$, though. The sample has its own standard deviation $s$, which is a guess and is wrong too, the more so the
 smaller the sample. The statistic
@@ -30,12 +30,12 @@ T = \frac{\bar x - \mu}{s / \sqrt n}
 $$
 
 is then more spread than a normal. It follows the **Student t** with $n - 1$ degrees of freedom, and the interval needs a larger
-factor, $\bar x \pm t\, s/\sqrt n$:
+factor, $`\bar x \pm t\, s/\sqrt n`$:
 
 | $n$ | 2 | 5 | 10 | 30 | 100 |
 |---|---:|---:|---:|---:|---:|
 | $t$ for 95% | 12.706 | 2.776 | 2.262 | 2.045 | 1.984 |
-| share of the samples where $\bar x \pm 1.96\, s/\sqrt n$ holds $\mu$ | 69.97% | 87.84% | 91.84% | 94.03% | 94.72% |
+| share of the samples where $`\bar x \pm 1.96\, s/\sqrt n`$ holds $\mu$ | 69.97% | 87.84% | 91.84% | 94.03% | 94.72% |
 
 The second line is what happens to those who use $s$ and keep the 1.96.
 
@@ -82,9 +82,9 @@ The exact promise of the t needs normal data. For others the central limit theor
 In $n$ trials there were $x$ successes, and the share is $\hat p = x/n$. The usual recipe (**Wald**) treats it as a mean, with the
 standard deviation that $\hat p$ itself suggests:
 
-$$
+```math
 \hat p \pm z \sqrt{\frac{\hat p\,(1 - \hat p)}{n}} .
-$$
+```
 
 ### Where it fails
 
@@ -106,9 +106,9 @@ The lower line is Wald. The other one is the interval of **Wilson**, which asks 
 $z$ of **their own** standard errors from $\hat p$? That is $|\hat p - p| \le z \sqrt{p(1 - p)/n}$, a quadratic inequality, and its
 solution is
 
-$$
+```math
 \frac{x + z^2/2}{n + z^2} \pm \frac{z}{n + z^2} \sqrt{\frac{x\,(n - x)}{n} + \frac{z^2}{4}} .
-$$
+```
 
 With no broken mug it goes from 0 to $z^2/(n + z^2) = 0.161$. The interval of **Clopper and Pearson** keeps every $p$ that is not
 rejected by the exact binomial tails. It never covers less than it promises, and is wider.
@@ -136,7 +136,7 @@ What if there is no formula at all? Let the sample play the population. Draw a n
 repetition**, compute its mean, and do it a thousand times. The spread of those means imitates the spread of $\bar x$.
 
 - The **percentile** interval is the middle 95% of them.
-- The **bootstrap t** computes $(\bar x^* - \bar x)/(s^*/\sqrt n)$ for each copy, and uses the quantiles of these in the place of
+- The **bootstrap t** computes $`(\bar x^* - \bar x)/(s^*/\sqrt n)`$ for each copy, and uses the quantiles of these in the place of
   the ones of Student. When the data lean to one side, so does the interval.
 
 2,000 samples of 10 exponential values, with 999 copies of each (`python -m montecarlo bootstrap exponential`):

@@ -127,10 +127,10 @@ Ache a direção $v$, de comprimento 1, ao longo da qual as amostras mais variam
 a variância ao longo de $v$ é $v^\top S v$, e o melhor $v$ é o autovetor do maior autovalor: $Sv = \lambda v$.
 Para as capivaras
 
-$$
+```math
 S = \begin{pmatrix} 3{,}5 & 3{,}5 \\ 3{,}5 & 4{,}3 \end{pmatrix}, \qquad
 \lambda = \frac{7{,}8 \pm \sqrt{7{,}8^2 - 4 \cdot 2{,}8}}{2} = 7{,}423 \text{ e } 0{,}377 ,
-$$
+```
 
 com 7,8 o traço e 2,8 o determinante. A primeira componente tem $7{,}423/7{,}8 = 95{,}2$% da variância, e a
 direção dela é $(0{,}666, 0{,}746)$: "um dia de sol e melancia", num só número. Manter $q$ componentes é a
@@ -232,9 +232,9 @@ Só as palavras são vistas. A posterior não tem forma fechada, e dois caminhos
 qual a tabela foi feita. O **amostrador de Gibbs colapsado** (Griffiths e Steyvers) integra $\theta$ e $\phi$ e
 sorteia o tópico de uma palavra por vez, dados os tópicos de todas as outras:
 
-$$
+```math
 P(z_i = k \mid \text{o resto}) \;\propto\; (n_{dk} + \alpha) \, \frac{n_{kw} + \beta}{n_k + V\beta} ,
-$$
+```
 
 em que $n_{dk}$ conta as outras palavras do texto no tópico $k$, $n_{kw}$ as outras cópias desta palavra no
 tópico $k$, e $n_k$ todas as outras palavras no tópico $k$. O primeiro fator pergunta de que o texto fala, e o

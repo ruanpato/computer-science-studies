@@ -16,7 +16,7 @@ every example below comes from.
 ## The task and its baselines
 
 Each row is a passenger $x$ with columns such as class, name, sex, age and fare, and an outcome
-$y \in \{0, 1\}$. A classifier $f$ predicts $\hat y = f(x)$; its **accuracy** on $n$ passengers is the share
+$`y \in \{0, 1\}`$. A classifier $f$ predicts $\hat y = f(x)$; its **accuracy** on $n$ passengers is the share
 it gets right:
 
 $$
@@ -55,8 +55,8 @@ other passengers.
 1. `fit` reads the training rows and learns the median age of each title, the median fare of each class and
    the most common port.
 2. `transform` derives, for any row, the title (between the comma after the surname and the next full stop,
-   grouped into Mr, Mrs, Miss, Master and Rare), the family size $1 + \text{siblings and spouses} +
-   \text{parents and children}$ and its kind (alone, 2 to 4, 5 or more), the deck (the letter of the first
+   grouped into Mr, Mrs, Miss, Master and Rare), the family size $`1 + \text{siblings and spouses} +
+   \text{parents and children}`$ and its kind (alone, 2 to 4, 5 or more), the deck (the letter of the first
    cabin), $\log(1 + \text{fare})$ and flags for an empty age and a known cabin, and fills empty fields with
    what `fit` learned, and only that.
 3. `make_encoder` scales each number to $z = (x - \mu)/\sigma$, with $\mu$ and $\sigma$ learned in `fit`,

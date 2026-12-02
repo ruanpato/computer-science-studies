@@ -193,7 +193,7 @@ What the tables show:
   none improves the score. The gains of all of them come from two products of $27 \times 27$ matrices.
 - **Random restarts.** A climb may end at a local maximum, so there are many, from keys drawn with a seed.
 - **Triples.** The five best ends climb again with $P(c \mid ab)$, smoothed with the pairs.
-- **Unicity distance.** $\log_2 26! \,/\, (\log_2 26 - H)$ letters: below that, several keys give likely
+- **Unicity distance.** $`\log_2 26! \,/\, (\log_2 26 - H)`$ letters: below that, several keys give likely
   texts.
 
 ```mermaid
@@ -216,7 +216,7 @@ analysis](../notes/frequency-analysis.md).
 the 42 tests of `tests/` with unittest, each named after what it shows.
 
 - `test_model.py`: how a text becomes numbers, the counts against a plain counter, the probabilities of "aba
-  ab" by hand, every distribution summing to one, and the pairs against the add-$k$ letter bigrams of the
+  ab" by hand, every distribution summing to one, and the pairs against the add-$`k`$ letter bigrams of the
   [n-gram work](../../self-study/nlp/ngram-models/README.md), equal to 12 decimal places;
 - `test_attack.py`: the gain of every exchange against the difference of two scores, for pairs and triples;
   that a climb never goes down and ends where nothing improves; a ciphertext without letters, with two letters

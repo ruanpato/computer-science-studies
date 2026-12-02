@@ -109,8 +109,8 @@ O `tests/run-tests.sh` roda estas conferências:
   que o `rsa.c` é conferido: os dois programas dão a mesma mensagem, ou o mesmo erro, para o mesmo caso. Os
   casos estão listados em [rsa](../README.pt-BR.md#testes);
 - uma conferência por arquivo de `tests/cases/`, os casos só deste trabalho, comparada com
-  `tests/expected/`. O `large-exponent` é $n = 9\,999\,999\,967$, um primo, $e = 65537$ e $c = 12345$: $n$ não
-  cabe no `int` do `rsa.c`, e $d = 5\,251\,079\,525$ passa de $2^{31}$. A mensagem é $3\,206\,150\,494$.
+  `tests/expected/`. O `large-exponent` é $`n = 9\,999\,999\,967`$, um primo, $e = 65537$ e $c = 12345$: $n$ não
+  cabe no `int` do `rsa.c`, e $`d = 5\,251\,079\,525`$ passa de $2^{31}$. A mensagem é $`3\,206\,150\,494`$.
 
 ```sh
 ./run security/rsa/javascript test

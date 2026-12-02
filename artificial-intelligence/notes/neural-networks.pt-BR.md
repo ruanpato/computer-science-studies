@@ -23,7 +23,7 @@ a = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
 A sigmoide vale $1/2$ em $z = 0$, tende a 1 para $z$ grande e a 0 para $z$ muito negativo. A sua derivada
-tem uma forma conveniente, $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, que vale no máximo $1/4$. O conjunto
+tem uma forma conveniente, $`\sigma'(z) = \sigma(z)\,(1 - \sigma(z))`$, que vale no máximo $1/4$. O conjunto
 dos pontos em que $a = 1/2$ é o hiperplano $\mathbf{w}\cdot\mathbf{x} + b = 0$, então um neurônio separa
 classes com uma reta (em duas dimensões); treinado com a entropia cruzada abaixo, ele é a regressão
 logística.
@@ -46,7 +46,7 @@ $d$ multiplicações e somas por amostra, $O(nd)$ para $n$ amostras com $d$ entr
 
 ## Descida do gradiente
 
-Aprender é escolher $\mathbf{w}$ e $b$ que deixem uma perda pequena. Para rótulos $y \in \{0, 1\}$, a
+Aprender é escolher $\mathbf{w}$ e $b$ que deixem uma perda pequena. Para rótulos $`y \in \{0, 1\}`$, a
 entropia cruzada binária pune com força uma resposta errada dada com confiança:
 
 $$
@@ -56,9 +56,9 @@ $$
 A descida do gradiente move cada parâmetro um passo pequeno $\eta$ (a taxa de aprendizado) contra a sua
 derivada, porque o gradiente negativo é a direção em que a perda cai mais depressa:
 
-$$
+```math
 \theta \leftarrow \theta - \eta\,\frac{\partial L}{\partial \theta}
-$$
+```
 
 ### Como funciona
 
@@ -81,7 +81,7 @@ repita a cada época:
 ```
 
 Com o erro quadrático $L = \frac{1}{2n}\sum (a - y)^2$ o fator $a(1-a)$ não se cancela:
-$\partial L/\partial z = (a - y)\,a(1-a)/n$. Quando o neurônio erra com confiança, $a(1-a)$ fica perto de 0
+$`\partial L/\partial z = (a - y)\,a(1-a)/n`$. Quando o neurônio erra com confiança, $a(1-a)$ fica perto de 0
 e o aprendizado quase para; `python -m neuralnet descent --loss mse` mostra o começo mais lento.
 
 ### Exemplo resolvido
@@ -89,10 +89,10 @@ e o aprendizado quase para; `python -m neuralnet descent --loss mse` mostra o co
 O gato do exemplo anterior ronrona, $y = 1$, e $a = 0.6347$, então a perda dessa amostra é
 $-\ln 0.6347 = 0.4547$. O gradiente é
 
-$$
+```math
 a - y = -0.3653, \qquad \frac{\partial L}{\partial \mathbf{w}} = (a - y)\,\mathbf{x} = (0.2752,\ 0.4195), \qquad
 \frac{\partial L}{\partial b} = -0.3653
-$$
+```
 
 Um passo com $\eta = 0.5$ dá $\mathbf{w} = (2.3624, -1.4597)$ e $b = 1.1827$. Agora $a = 0.7464$ e a perda
 é $0.2925$: o passo levou a saída na direção do rótulo. Nos 60 gatos de `treats`, 60 épocas disso levam a
@@ -136,9 +136,9 @@ Ponha as amostras nas linhas de $A^{[0]} = X$. A camada $l$ tem uma matriz de pe
 por unidade da camada anterior e uma coluna por unidade sua, e um vetor de vieses $\mathbf{b}^{[l]}$, somado a
 cada linha:
 
-$$
+```math
 Z^{[l]} = A^{[l-1]}W^{[l]} + \mathbf{b}^{[l]}, \qquad A^{[l]} = f^{[l]}\!\left(Z^{[l]}\right)
-$$
+```
 
 Na rede 4-3-2, $W^{[1]}$ é 4×3 (12 pesos) e $W^{[2]}$ é 3×2 (6 pesos); com os vieses, 23 parâmetros. Sem um
 $f$ não linear as duas camadas se reduziriam a uma matriz $W^{[1]}W^{[2]}$ e traçariam uma reta de novo.
@@ -164,8 +164,8 @@ $-\ln(1 - 0.3725) - \ln 0.4317 = 0.4660 + 0.8400 = 1.3061$.
 
 ### Custo
 
-Uma camada com $s_{l-1}$ entradas e $s_l$ unidades custa $n\,s_{l-1}s_l$ multiplicações, então o cálculo
-direto inteiro é $O\!\left(n \sum_l s_{l-1}s_l\right)$, linear no número de pesos.
+Uma camada com $s_{l-1}$ entradas e $s_l$ unidades custa $`n\,s_{l-1}s_l`$ multiplicações, então o cálculo
+direto inteiro é $`O\!\left(n \sum_l s_{l-1}s_l\right)`$, linear no número de pesos.
 
 ## Retropropagação
 
@@ -183,14 +183,11 @@ $\mathbf{z}^{[l]} = W^{[l]\top}\mathbf{a}^{[l-1]} + \mathbf{b}^{[l]}$:
    $\boldsymbol{\delta}^{[L]} = \mathbf{a}^{[L]} - \mathbf{y}$. Com outra perda,
    $\boldsymbol{\delta}^{[L]} = \partial L/\partial \mathbf{a}^{[L]} \odot f'(\mathbf{z}^{[L]})$.
 2. Voltando, $\mathbf{z}^{[l]}$ só afeta a perda por meio de $\mathbf{z}^{[l+1]}$, então, pela regra da cadeia,
-   $$
-   \boldsymbol{\delta}^{[l]} = \left(W^{[l+1]}\boldsymbol{\delta}^{[l+1]}\right)\odot f'\!\left(\mathbf{z}^{[l]}\right)
-   $$
+
+   $`\displaystyle \boldsymbol{\delta}^{[l]} = \left(W^{[l+1]}\boldsymbol{\delta}^{[l+1]}\right)\odot f'\!\left(\mathbf{z}^{[l]}\right)`$
 3. Cada peso $W^{[l]}_{jk}$ multiplica $a^{[l-1]}_j$ em $z^{[l]}_k$, portanto
-   $$
-   \frac{\partial L}{\partial W^{[l]}} = \mathbf{a}^{[l-1]}\left(\boldsymbol{\delta}^{[l]}\right)^{\top}, \qquad
-   \frac{\partial L}{\partial \mathbf{b}^{[l]}} = \boldsymbol{\delta}^{[l]}
-   $$
+
+   $`\displaystyle \frac{\partial L}{\partial W^{[l]}} = \mathbf{a}^{[l-1]}\left(\boldsymbol{\delta}^{[l]}\right)^{\top}, \qquad \frac{\partial L}{\partial \mathbf{b}^{[l]}} = \boldsymbol{\delta}^{[l]}`$
 
 ```text
 direto:  guarde z[l] e a[l] de cada camada
@@ -205,11 +202,11 @@ Para um lote, os mesmos passos rodam em matrizes, uma linha por amostra. O delta
 porque a perda é uma média, os produtos externos se somam num produto só, e o gradiente do viés soma as
 linhas:
 
-$$
+```math
 \Delta^{[L]} = \frac{1}{n}\left(A^{[L]} - Y\right), \qquad
 \Delta^{[l]} = \left(\Delta^{[l+1]}W^{[l+1]\top}\right)\odot f'\!\left(Z^{[l]}\right), \qquad
 \frac{\partial L}{\partial W^{[l]}} = A^{[l-1]\top}\Delta^{[l]}
-$$
+```
 
 Então o gradiente de um lote é exatamente a média dos gradientes das suas amostras, fato que os testes usam
 para conferir uma forma contra a outra.
@@ -222,9 +219,9 @@ $$
 \boldsymbol{\delta}^{[2]} = \mathbf{a}^{[2]} - \mathbf{y} = (0.3725,\ -0.5683)
 $$
 
-A primeira linha de $\partial L/\partial W^{[2]}$ é $a^{[1]}_1\,\boldsymbol{\delta}^{[2]} = 0.6216\cdot(0.3725, -0.5683) = (0.2315, -0.3533)$.
+A primeira linha de $\partial L/\partial W^{[2]}$ é $`a^{[1]}_1\,\boldsymbol{\delta}^{[2]} = 0.6216\cdot(0.3725, -0.5683) = (0.2315, -0.3533)`$.
 Para a primeira unidade oculta, os seus pesos para as saídas são $(-0.0588, -0.4629)$ e
-$\sigma'(z^{[1]}_1) = 0.6216\,(1 - 0.6216) = 0.2352$:
+$`\sigma'(z^{[1]}_1) = 0.6216\,(1 - 0.6216) = 0.2352`$:
 
 $$
 \delta^{[1]}_1 = \left(0.3725\cdot(-0.0588) + (-0.5683)\cdot(-0.4629)\right)\cdot 0.2352
@@ -238,7 +235,7 @@ $-1.1929\cdot\boldsymbol{\delta}^{[1]} = (-0.0677, -0.0466, 0.0866)$.
 ### Custo
 
 A passada para trás multiplica por cada $W^{[l]}$ uma vez e forma um produto por camada para o gradiente dos
-pesos: cerca de duas vezes o cálculo direto, $O\!\left(n\sum_l s_{l-1}s_l\right)$. Calcular cada uma das $P$
+pesos: cerca de duas vezes o cálculo direto, $`O\!\left(n\sum_l s_{l-1}s_l\right)`$. Calcular cada uma das $P$
 derivadas separadamente por diferenças finitas custaria $O(P)$ cálculos diretos.
 
 ## Conferência do gradiente
@@ -250,9 +247,9 @@ conferência compara cada derivada analítica com uma numérica, calculada só a
 
 Mova um parâmetro de $+h$ e de $-h$, recalcule a perda e divida:
 
-$$
+```math
 \frac{\partial L}{\partial\theta_j} \approx \frac{L(\theta + h\,\mathbf{e}_j) - L(\theta - h\,\mathbf{e}_j)}{2h}
-$$
+```
 
 Pelo teorema de Taylor, os termos de ordem $h^2$ se cancelam na diferença central, então o seu erro é
 $O(h^2)$, contra $O(h)$ da diferença de um lado só. Um $h$ pequeno demais deixa o erro de arredondamento das
@@ -283,9 +280,9 @@ pequenos.
 A descida do gradiente pura ziguezagueia em vales estreitos da perda e se arrasta nos planos. O momento guarda
 uma velocidade, uma soma dos passos anteriores que decai por $\mu$ a cada vez:
 
-$$
+```math
 \mathbf{v} \leftarrow \mu\,\mathbf{v} - \eta\,\mathbf{g}, \qquad \theta \leftarrow \theta + \mathbf{v}
-$$
+```
 
 Passos numa direção constante se somam, até cerca de $\eta/(1-\mu)$ vezes o gradiente, enquanto passos que
 se alternam se cancelam. A partir dos mesmos pesos iniciais em `mood`, com o lote inteiro e 300 épocas

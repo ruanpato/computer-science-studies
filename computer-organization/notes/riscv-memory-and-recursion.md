@@ -239,11 +239,11 @@ C(0) = C(1) = 1, \qquad C(n) = 1 + C(n-1) + C(n-2) .
 $$
 
 Adding 1 to both sides gives $C(n) + 1 = (C(n-1) + 1) + (C(n-2) + 1)$, the Fibonacci recurrence itself,
-with $C(0) + 1 = C(1) + 1 = 2 = 2\,\text{fib}(1) = 2\,\text{fib}(2)$. So
+with $`C(0) + 1 = C(1) + 1 = 2 = 2\,\text{fib}(1) = 2\,\text{fib}(2)`$. So
 
-$$
+```math
 C(n) = 2\,\text{fib}(n+1) - 1 ,
-$$
+```
 
 which grows like $\varphi^n$ with $\varphi = (1 + \sqrt 5)/2 \approx 1.618$: fib(10) takes 177 calls and
 fib(24) takes 150049. The unit tests check this formula for every $n$ from 0 to 24.
@@ -269,9 +269,9 @@ its depth is $n - 1$ frames, since a call with $n < 2$ returns without a frame. 
 RV32I has no `mul`, so `multiply` builds the product from shifts and adds, as long multiplication in base
 2. Write $b$ in binary as $\sum_k b_k 2^k$; then
 
-$$
+```math
 a \times b = \sum_{k \,:\, b_k = 1} a \cdot 2^k = \sum_{k \,:\, b_k = 1} (a \ll k) .
-$$
+```
 
 The loop looks at the lowest bit of $b$, adds $a$ when it is 1, then shifts $a$ left and $b$ right:
 

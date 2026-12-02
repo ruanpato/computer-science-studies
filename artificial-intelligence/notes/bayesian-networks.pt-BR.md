@@ -60,7 +60,7 @@ $$
 
 ### Custo
 
-Com $n$ variáveis de $d$ estados e no máximo $k$ pais cada uma, as tabelas têm no máximo $n\, d^{k+1}$ números em vez de
+Com $n$ variáveis de $d$ estados e no máximo $k$ pais cada uma, as tabelas têm no máximo $`n\, d^{k+1}`$ números em vez de
 $d^n$. A economia vem só das setas que **não** estão lá.
 
 ## Independência condicional
@@ -118,9 +118,9 @@ Quando essa soma é 0 a evidência não pode acontecer, e não há resposta a da
 
 Os dois vizinhos ligam. As variáveis ocultas são o terremoto e o alarme:
 
-$$
+```math
 P(b, j, m) = P(b) \sum_{e} P(e) \sum_{a} P(a \mid b, e)\, P(j \mid a)\, P(m \mid a).
-$$
+```
 
 Com um ladrão isso dá $0{,}001 \cdot 0{,}592243 = 0{,}000592243$, e sem ladrão $0{,}999 \cdot 0{,}00149335 = 0{,}00149186$.
 Eles somam $P(j, m) = 0{,}0020841$, e então $P(b \mid j, m) = 0{,}000592243 / 0{,}0020841 = 0{,}2842$. Duas ligações, e ainda é
@@ -132,7 +132,7 @@ Toda combinação das variáveis ocultas é visitada: tempo $O(d^{h})$ para $h$ 
 
 ## Eliminação de variáveis
 
-A enumeração calcula os mesmos produtos várias vezes: $P(j \mid a)\, P(m \mid a)$ não depende do terremoto, e é multiplicado
+A enumeração calcula os mesmos produtos várias vezes: $`P(j \mid a)\, P(m \mid a)`$ não depende do terremoto, e é multiplicado
 uma vez para cada um dos seus estados. A eliminação de variáveis calcula cada pedaço uma vez e o guarda.
 
 ### Como funciona
@@ -151,10 +151,10 @@ que não está acima da pergunta nem da evidência soma 1, e é deixada de lado 
 
 A mesma pergunta, de `python -m bayesnet steps`. Primeiro o terremoto:
 
-$$
+```math
 f_1(B, A) = \sum_{E} P(E)\, P(A \mid B, E), \qquad
 f_1(b, a) = 0{,}002 \cdot 0{,}95 + 0{,}998 \cdot 0{,}94 = 0{,}94002 .
-$$
+```
 
 Os outros três números são $f_1(b, \lnot a) = 0{,}05998$, $f_1(\lnot b, a) = 0{,}001578$ e
 $f_1(\lnot b, \lnot a) = 0{,}998422$. Depois o alarme, com as duas ligações fixadas:
@@ -163,7 +163,7 @@ $$
 f_2(b) = 0{,}90 \cdot 0{,}70 \cdot 0{,}94002 + 0{,}05 \cdot 0{,}01 \cdot 0{,}05998 = 0{,}592243,
 $$
 
-e $f_2(\lnot b) = 0{,}00149335$. O que resta é $P(B)\, f_2(B)$, os dois produtos da seção anterior. Foram 18 multiplicações, e a
+e $f_2(\lnot b) = 0{,}00149335$. O que resta é $`P(B)\, f_2(B)`$, os dois produtos da seção anterior. Foram 18 multiplicações, e a
 enumeração faz 30. Numa rede com 13 variáveis elas são 170 e 19.566.
 
 ### A ordem
@@ -198,7 +198,7 @@ os nomes das variáveis de cada fator.
 
 ### Custo
 
-$O(n\, d^{w+1})$, em que $w$ é o número de variáveis do maior fator que a ordem cria. Numa rede em que no máximo uma trilha liga
+$`O(n\, d^{w+1})`$, em que $w$ é o número de variáveis do maior fator que a ordem cria. Numa rede em que no máximo uma trilha liga
 duas variáveis quaisquer, uma boa ordem mantém $w$ no máximo igual ao maior número de pais. Em geral, a inferência exata é
 NP-difícil, qualquer que seja o algoritmo, e algumas redes precisam de um fator enorme em toda ordem. As próximas seções são
 para elas.
@@ -214,9 +214,9 @@ Sorteie mundos como se nada fosse conhecido, jogue fora os que discordam da evid
 ficam têm exatamente a distribuição $P(\cdot \mid \mathbf{e})$. Com $n$ sorteios ficam $n P(\mathbf{e})$ em média, e então o erro
 padrão de uma estimativa de $p$ é
 
-$$
+```math
 \sqrt{\frac{p\,(1 - p)}{n\, P(\mathbf{e})}} .
-$$
+```
 
 Os dois vizinhos ligam em 2 mundos de cada 1.000. De 20.000 mundos ficam uns 42, e o erro é 0,0699.
 

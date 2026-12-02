@@ -138,8 +138,8 @@ can only be measured with queries and judgements.
 
 Number the documents from 0. For each term $t$ the index has a **posting list**: the documents that contain
 it, in order, each with the number of occurrences and their positions. The length of the list is the
-**document frequency** $\mathrm{df}_t$, and the occurrences in document $d$ are the **term frequency**
-$\mathrm{tf}_{t,d}$.
+**document frequency** $`\mathrm{df}_t`$, and the occurrences in document $`d`$ are the **term frequency**
+$`\mathrm{tf}_{t,d}`$.
 
 ### How it works
 
@@ -169,7 +169,7 @@ positions after the last one of the field before it, so that no phrase runs from
 ### Cost
 
 Building takes time proportional to the number of tokens $N$. A word query reads one list, so it takes time
-proportional to $\mathrm{df}_t$ instead of $N$: that is the whole point. The index has one posting per pair of
+proportional to $`\mathrm{df}_t`$ instead of $N$: that is the whole point. The index has one posting per pair of
 term and document and one position per indexed token.
 
 ### In the code

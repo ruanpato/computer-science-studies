@@ -276,7 +276,7 @@ rode a partir de `start`, lembre o último estado cujo `accept` não é −1, e 
   etiqueta entre os seus estados do AFN, e a minimização nunca funde estados de regras diferentes.
 - **O maior prefixo.** O analisador roda o AFD até onde der, lembra o último estado de aceitação e volta
   para ele. Cada passo é uma consulta, mas os caracteres lidos depois do fim de um token são lidos de novo;
-  no pior caso, regras $a$ e $a^*b$ sobre $a^n$, isso é $\Theta(n^2)$.
+  no pior caso, regras $a$ e $`a^*b`$ sobre $a^n$, isso é $\Theta(n^2)$.
 - **Classes de caracteres.** Caracteres que todo estado trata do mesmo jeito dividem uma coluna da tabela.
   Para Tatu, a tabela cai de $67 \times 99$ células para $67 \times 38$.
 - **Regras que nunca vencem.** Uma regra cujas palavras as regras anteriores todas casam não tem estado

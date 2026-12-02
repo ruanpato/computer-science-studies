@@ -36,13 +36,13 @@ The cache has $L$ **lines**, each holding one block, grouped in $S$ **sets** of 
 **ways**), so $L = S \cdot W$. A block may go to any line of one set, and only of that set. An address
 of $A$ bits splits into three fields:
 
-$$
+```math
 \underbrace{\text{tag}}_{A - \log_2 S - \log_2 B \text{ bits}}
 \;\Big|\;
 \underbrace{\text{index}}_{\log_2 S \text{ bits}}
 \;\Big|\;
 \underbrace{\text{offset}}_{\log_2 B \text{ bits}}
-$$
+```
 
 The offset picks the byte inside the block, the index picks the set, and the tag is stored in the line
 to tell which of the many blocks that share the set is there. Each line also keeps a **valid bit** (it

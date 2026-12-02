@@ -25,7 +25,7 @@ so the score is the **log-odds** of the positive class, and the boundary $P = 1/
 
 ### The loss
 
-The likelihood of $n$ independent labels $y_i \in \{0, 1\}$ is $\prod_i p_i^{y_i}(1 - p_i)^{1 - y_i}$ with
+The likelihood of $n$ independent labels $`y_i \in \{0, 1\}`$ is $\prod_i p_i^{y_i}(1 - p_i)^{1 - y_i}$ with
 $p_i = \sigma(z_i)$. Its negative logarithm, averaged, is the **cross-entropy**. With
 $\log \sigma(z) = z - \log(1 + e^{z})$ and $\log(1 - \sigma(z)) = -\log(1 + e^{z})$ each term simplifies:
 
@@ -54,7 +54,7 @@ $$
 $$
 
 The second derivative of $\ell_i$ in $z_i$ is $p_i(1 - p_i) \le 1/4$, so the Hessian of $J$ is positive
-semidefinite (plus $I/(Cn)$): $J$ is convex and has one minimum.
+semidefinite (plus $`I/(Cn)`$): $J$ is convex and has one minimum.
 
 ### The softmax, for more classes
 
@@ -99,7 +99,7 @@ $$
 \frac{\partial J}{\partial w} = \tfrac14\big(0 + \tfrac12 - 1 - \tfrac32\big) = -\tfrac12, \qquad \frac{\partial J}{\partial b} = 0 .
 $$
 
-Here $\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3.5 & 1.5 \\ 1.5 & 1 \end{pmatrix}$ has
+Here $`\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3.5 & 1.5 \\ 1.5 & 1 \end{pmatrix}`$ has
 $\lambda_{\max} \approx 4.203$, so $L \approx 1.051$ and any step up to $1/L \approx 0.952$ is safe. A step
 $\eta = 1/2$ gives $w = 1/4$, $b = 0$, and $J$ falls to $0.5950$.
 
@@ -124,8 +124,8 @@ breast cancer data, 760 steps with momentum against 17754 without.
 
 ## Naive Bayes
 
-Bayes' rule gives $P(c \mid x) = P(c)\,P(x \mid c) / P(x)$. The denominator is the same for every class, so
-the class with the largest posterior is the one with the largest $P(c)\,P(x \mid c)$. Modelling
+Bayes' rule gives $`P(c \mid x) = P(c)\,P(x \mid c) / P(x)`$. The denominator is the same for every class, so
+the class with the largest posterior is the one with the largest $`P(c)\,P(x \mid c)`$. Modelling
 $P(x \mid c)$ for all $d$ features together is hard; the **naive** assumption is that the features are
 independent given the class, $P(x \mid c) = \prod_j P(x_j \mid c)$. In logarithms, the **decision rule** is
 
@@ -193,10 +193,10 @@ probabilities too close to 0 and 1, the reason for calibration below.
 The **confusion matrix** $C_{ij}$ counts the samples of true class $i$ predicted as $j$. For one class,
 $TP$ is its diagonal cell, $FP$ the rest of its column and $FN$ the rest of its row:
 
-$$
+```math
 \text{precision} = \frac{TP}{TP + FP}, \qquad \text{recall} = \frac{TP}{TP + FN}, \qquad
 F_1 = \frac{2\,\text{precision}\cdot\text{recall}}{\text{precision} + \text{recall}} = \frac{2TP}{2TP + FP + FN}.
-$$
+```
 
 The **macro** average gives each class the same weight, the **weighted** average weights by the number of
 samples, and the **micro** average pools all decisions, which for one label per sample equals the accuracy.
@@ -229,7 +229,7 @@ A model is **calibrated** when, among the samples to which it gives probability 
 positive. The **reliability diagram** cuts $[0, 1]$ into bins, and for each bin plots the observed frequency
 of positives against the mean predicted probability; a calibrated model stays on the diagonal. The
 **expected calibration error** sums the gaps, weighted by the share of samples in each bin:
-$\mathrm{ECE} = \sum_b \frac{n_b}{n}\,\lvert \bar y_b - \bar p_b \rvert$. The **Brier score**
+$`\mathrm{ECE} = \sum_b \frac{n_b}{n}\,\lvert \bar y_b - \bar p_b \rvert`$. The **Brier score**
 $\frac1n\sum_i (p_i - y_i)^2$ and the log loss measure calibration and sharpness together.
 
 A calibrator is fitted on data that the model did not see in training, a **calibration part**, and maps the

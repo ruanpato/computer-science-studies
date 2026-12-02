@@ -72,9 +72,9 @@ centrados em 128), 16, 24 e 32 bits e floats de 32 ou 64 bits num só vetor, e `
 A **transformada discreta de Fourier** (DFT) de $N$ amostras mede quanto de cada frequência $k f_s / N$ elas
 contêm:
 
-$$
+```math
 X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-2\pi i k n / N}, \qquad k = 0, 1, \ldots, N - 1.
-$$
+```
 
 $|X[k]|$ é a amplitude no **bin** $k$ e $\arg X[k]$ a sua fase. Para um sinal real,
 $X[N - k] = \overline{X[k]}$, então os bins de $0$ a $N/2$ dizem tudo.
@@ -94,27 +94,27 @@ A energia está no bin 1, um ciclo por quadro, e no seu espelho, o bin 3.
 Calculada pela definição, a DFT custa $N^2$ produtos. Quando $N$ é potência de dois, divida a soma entre os
 $n$ pares e ímpares:
 
-$$
+```math
 X[k] = \underbrace{\sum_{m} x[2m]\, e^{-2\pi i k m / (N/2)}}_{E[k]}
      + e^{-2\pi i k / N} \underbrace{\sum_{m} x[2m+1]\, e^{-2\pi i k m / (N/2)}}_{O[k]}.
-$$
+```
 
 $E$ e $O$ são DFTs de metade do tamanho e, como se repetem a cada $N/2$,
 $X[k + N/2] = E[k] - e^{-2\pi i k / N} O[k]$. Essa **borboleta** monta duas saídas a partir de duas entradas.
 A versão iterativa põe a entrada na ordem de bits invertidos e junta blocos de tamanho 1, 2, 4, ... até $N$.
 
-$$
+```math
 T(N) = 2\,T(N/2) + \Theta(N) \;\Rightarrow\; T(N) = \Theta(N \log N).
-$$
+```
 
 ### O algoritmo de Bluestein para os outros tamanhos
 
 Quadros de 400 amostras (25 ms a 16 kHz) são comuns em fala, e 400 não é potência de dois. Bluestein
 reescreve $kn = \tfrac12\big(k^2 + n^2 - (k - n)^2\big)$, de modo que, com $c[m] = e^{-\pi i m^2 / N}$,
 
-$$
+```math
 X[k] = c[k] \sum_{n} \big(x[n]\, c[n]\big)\, \overline{c[k - n]},
-$$
+```
 
 uma convolução, que FFTs de potência de dois de tamanho $M \ge 2N - 1$ calculam em $O(N \log N)$.
 
@@ -137,9 +137,9 @@ $$
 
 A **transformada de Fourier de tempo curto** (STFT) do quadro $t$ é
 
-$$
+```math
 X[k, t] = \sum_{n=0}^{N-1} w[n]\, x[tH + n]\, e^{-2\pi i k n / N},
-$$
+```
 
 e o **espectrograma** é $|X[k, t]|^2$, desenhado em decibéis, $10 \log_{10} |X|^2$, com o tempo na horizontal
 e a frequência na vertical. Com `center=True` o sinal ganha $N/2$ zeros em cada ponta, para que o quadro $t$
@@ -160,9 +160,9 @@ deslocadas de $N/4 = 2$ somam $2$ em toda amostra: a propriedade de **sobreposi�
 Cada quadro volta para o tempo, é multiplicado de novo pela janela e somado no seu lugar; a soma é dividida
 pela soma das janelas ao quadrado,
 
-$$
+```math
 y[n] = \frac{\sum_t w[n - tH]\, x_t[n - tH]}{\sum_t w^2[n - tH]},
-$$
+```
 
 o que devolve o sinal exatamente quando a STFT não foi mudada, e o sinal mais próximo por mínimos quadrados
 quando foi (Griffin e Lim).
@@ -176,24 +176,24 @@ quando foi (Griffin e Lim).
 
 Um filtro linear calcula cada saída a partir das entradas e das saídas anteriores:
 
-$$
+```math
 a_0\, y[n] = \sum_{k} b_k\, x[n - k] - \sum_{k \ge 1} a_k\, y[n - k], \qquad
 H(e^{i\omega}) = \frac{\sum_k b_k e^{-i\omega k}}{\sum_k a_k e^{-i\omega k}},
-$$
+```
 
 onde $\omega = 2\pi f / f_s$ vai de 0 a $\pi$ (a frequência de Nyquist) e $|H|$ é o ganho.
 
-- **Pré-ênfase**, $y[n] = x[n] - 0{,}97\,x[n-1]$, tem $|H| = |1 - 0{,}97\,e^{-i\omega}|$: $0{,}03$ ($-30{,}5$
+- **Pré-ênfase**, $`y[n] = x[n] - 0{,}97\,x[n-1]`$, tem $`|H| = |1 - 0{,}97\,e^{-i\omega}|`$: $0{,}03$ ($-30{,}5$
   dB) em 0 Hz e $1{,}97$ ($+5{,}9$ dB) na frequência de Nyquist. A fala vozeada perde cerca de 6 dB por oitava;
   a pré-ênfase devolve isso antes da análise.
-- **Passa-baixa RC**, $y[n] = y[n-1] + \alpha\,(x[n] - y[n-1])$ com $\alpha = \Delta t / (RC + \Delta t)$ e
+- **Passa-baixa RC**, $`y[n] = y[n-1] + \alpha\,(x[n] - y[n-1])`$ com $\alpha = \Delta t / (RC + \Delta t)$ e
   $RC = 1 / (2\pi f_c)$. Com $f_c = 1000$ Hz e $f_s = 16000$ Hz, $\alpha = 0{,}282$; o ganho em 1000 Hz é
   $-3{,}76$ dB, perto dos $-3$ dB do circuito analógico. O **passa-alta RC** é
-  $y[n] = \beta\,(y[n-1] + x[n] - x[n-1])$, $\beta = RC / (RC + \Delta t)$.
+  $`y[n] = \beta\,(y[n-1] + x[n] - x[n-1])`$, $\beta = RC / (RC + \Delta t)$.
 - **Sinc janelado.** O passa-baixa ideal tem a resposta ao impulso infinita
-  $h[m] = 2f\,\mathrm{sinc}(2fm)$, $f = f_c / f_s$. Corte-a em $L$ coeficientes em volta de $m = 0$,
+  $`h[m] = 2f\,\mathrm{sinc}(2fm)`$, $f = f_c / f_s$. Corte-a em $L$ coeficientes em volta de $m = 0$,
   multiplique por uma janela e escale para ganho 1 em 0 Hz; o passa-alta é
-  $\mathrm{sinc}(m) - 2f\,\mathrm{sinc}(2fm)$, escalado para ganho 1 na frequência de Nyquist. Mais
+  $`\mathrm{sinc}(m) - 2f\,\mathrm{sinc}(2fm)`$, escalado para ganho 1 na frequência de Nyquist. Mais
   coeficientes dão uma borda mais íngreme.
 
 ### Exemplo resolvido
@@ -213,16 +213,16 @@ A audição distingue bem as frequências baixas e mal as altas: 100 Hz e 200 Hz
 7000 Hz e 7100 Hz quase iguais. A **escala mel** espaça as frequências como elas são ouvidas. Duas formas
 estão em uso:
 
-$$
+```math
 m_\text{HTK}(f) = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right), \qquad
 m_\text{Slaney}(f) = \begin{cases} 3f / 200 & f < 1000 \\ 15 + 27\,\dfrac{\ln(f / 1000)}{\ln 6{,}4} & f \ge 1000. \end{cases}
-$$
+```
 
 O **banco de filtros** tem $M$ filtros triangulares com $M + 2$ bordas $f_0 < f_1 < \cdots < f_{M+1}$
 igualmente espaçadas em mels. O filtro $m$ sobe de 0 em $f_{m-1}$ até 1 em $f_m$ e desce de volta a 0 em
 $f_{m+1}$; com a normalização de Slaney ele é dividido por $(f_{m+1} - f_{m-1}) / 2$, para que todo filtro
 tenha área 1 e os filtros largos das frequências altas não juntem mais energia. As energias mel são
-$E_m[t] = \sum_k H_m[k]\, |X[k, t]|^2$.
+$`E_m[t] = \sum_k H_m[k]\, |X[k, t]|^2`$.
 
 ### Exemplo resolvido
 
@@ -243,11 +243,11 @@ O log das energias mel, $L_m = 10 \log_{10} E_m$, transforma um ganho numa soma:
 alta soma 6 dB em todas as bandas. Bandas vizinhas são muito correlacionadas, então o último passo é a
 **DCT-II** ortonormal, que descreve a forma do espectro em log com poucos números:
 
-$$
+```math
 c_k = s_k \sum_{m=0}^{M-1} L_m \cos\frac{\pi k (2m + 1)}{2M}, \qquad s_0 = \sqrt{1/M},\; s_k = \sqrt{2/M}.
-$$
+```
 
-$c_0 = \sqrt{M}\,\overline{L}$ é o nível geral; $c_1$ é a inclinação das bandas baixas para as altas; os
+$`c_0 = \sqrt{M}\,\overline{L}`$ é o nível geral; $c_1$ é a inclinação das bandas baixas para as altas; os
 coeficientes mais altos descrevem ondulações mais finas, como os formantes. Guardar 13 de 40 mantém o
 envelope e joga fora o detalhe fino dos harmônicos. As linhas da DCT ortonormal são ortonormais, então a sua
 transposta leva os 40 coeficientes de volta às 40 energias em log.
@@ -269,12 +269,12 @@ normalizam.
 Como os coeficientes mudam também carrega informação, como o movimento entre duas vogais. O delta do quadro
 $t$ é a inclinação por mínimos quadrados em $2N + 1$ quadros,
 
-$$
+```math
 d_t = \frac{\sum_{n=1}^{N} n\,(c_{t+n} - c_{t-n})}{2 \sum_{n=1}^{N} n^2},
-$$
+```
 
 com o primeiro e o último quadros repetidos além das pontas. Com $N = 2$ o denominador é $2(1 + 4) = 10$.
-Para uma reta $c_t = 2{,}5\,t$: $d_t = \big(1 \cdot 5 + 2 \cdot 10\big) / 10 = 2{,}5$, a inclinação. Os deltas
+Para uma reta $`c_t = 2{,}5\,t`$: $d_t = \big(1 \cdot 5 + 2 \cdot 10\big) / 10 = 2{,}5$, a inclinação. Os deltas
 dos deltas são os **delta-deltas**, a aceleração. `features.delta` calcula os dois; a inclinação é a
 primeira derivada de um filtro de Savitzky-Golay de grau 1, que os testes usam como referência.
 
@@ -282,9 +282,9 @@ primeira derivada de um filtro de Savitzky-Golay de grau 1, que os testes usam c
 
 Um som vozeado se repete a cada $T_0 = 1 / f_0$ segundos. A **autocorrelação**
 
-$$
+```math
 r[\tau] = \sum_n x[n]\, x[n + \tau]
-$$
+```
 
 é máxima em $\tau = 0$ e tem picos de novo em $\tau = T_0 f_s$ e nos seus múltiplos. O estimador procura o
 primeiro pico, entre os atrasos de 400 Hz e de 60 Hz, que chega a 90% do mais alto, refina-o com uma parábola
@@ -320,7 +320,7 @@ alto em vez do primeiro daria 60 Hz, um **erro de oitava**.
 3. Mostre que uma constante somada a todos os $L_m$ muda só o $c_0$. O que acontece com o $c_0$ quando o sinal
    cai pela metade?
 4. Rode `./run self-study/speech/signal-processing run pitch synth:robot-question` e leia quando o pitch
-   passa de 150 Hz; compare com $110 + 70\,t / 1{,}2$.
+   passa de 150 Hz; compare com $`110 + 70\,t / 1{,}2`$.
 5. Rode `./run self-study/speech/signal-processing run spectrogram synth:slide-whistle --window rectangular`
    e depois com `--window hann`: para onde vai o vazamento? Por que a chaleira em 2000 Hz, rodada do mesmo
    jeito, quase não vaza?

@@ -107,8 +107,8 @@ The full explanation, with a worked example of each step, is in [RSA](../../note
   checked against: both programs give the same message, or the same error, for the same case. The cases
   are listed in [rsa](../README.md#tests);
 - one check per file of `tests/cases/`, the cases of this work alone, compared with `tests/expected/`.
-  `large-exponent` is $n = 9\,999\,999\,967$, a prime, $e = 65537$ and $c = 12345$: $n$ does not fit in the
-  `int` of `rsa.c`, and $d = 5\,251\,079\,525$ is above $2^{31}$. The message is $3\,206\,150\,494$.
+  `large-exponent` is $`n = 9\,999\,999\,967`$, a prime, $e = 65537$ and $c = 12345$: $n$ does not fit in the
+  `int` of `rsa.c`, and $`d = 5\,251\,079\,525`$ is above $2^{31}$. The message is $`3\,206\,150\,494`$.
 
 ```sh
 ./run security/rsa/javascript test

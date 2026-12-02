@@ -39,7 +39,7 @@ deixa só aquele bit.
 
 ### Exemplo resolvido
 
-As letras de "Gato" formam o conjunto $\{A, G, O, T\}$, então $n = 4$ e há $2^4 = 16$ subconjuntos. O
+As letras de "Gato" formam o conjunto $`\{A, G, O, T\}`$, então $n = 4$ e há $2^4 = 16$ subconjuntos. O
 elemento 0 é o A e o elemento 3 é o T; os bits estão escritos com o bit 3 à esquerda.
 
 | number | bits (T O G A) | subconjunto |
@@ -60,7 +60,7 @@ O programa imprime os dezesseis subconjuntos nesta ordem, de `{ }` a `{AGOT}`.
 
 Uma linha pode repetir letras e misturar maiúsculas e minúsculas, e um conjunto não. Antes de contar, o
 programa guarda uma marca por letra do alfabeto, marca cada letra que lê, maiúscula ou minúscula, e depois
-escreve as letras marcadas em ordem alfabética. "Ana Banana" vira $\{A, B, N\}$: somem as repetições, a
+escreve as letras marcadas em ordem alfabética. "Ana Banana" vira $`\{A, B, N\}`$: somem as repetições, a
 diferença entre maiúsculas e minúsculas e o espaço. O que estiver fora de A a Z, letras acentuadas
 inclusive, é pulado.
 
@@ -218,7 +218,7 @@ O laço sob `# Splitting` do [troops.py](../troop-splitter/troops.py) acrescenta
 ## Confira
 
 1. Quantas linhas de subconjuntos o programa imprime para "Ana Banana", e por que a primeira linha diz 10?
-2. Que número representa o subconjunto $\{A, T\}$ no exemplo de "Gato", e qual representa $\{G, O\}$?
+2. Que número representa o subconjunto $`\{A, T\}`$ no exemplo de "Gato", e qual representa $`\{G, O\}`$?
 3. Mude o `iterative_fibonacci.py` para guardar só os dois últimos números. Quanta memória ele passa a usar?
 4. Escreva uma divisão que dê os $r$ itens que sobram um a cada um dos $r$ primeiros comandantes, e confira
    com o `troops.in` que duas partes de uma tropa nunca diferem em mais de 1.

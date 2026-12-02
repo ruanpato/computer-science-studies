@@ -122,7 +122,7 @@ The samplers only receive the logarithm of prior times likelihood, up to a const
 ## Concepts
 
 - **Metropolis-Hastings.** Propose $y$ near $x$ and accept it with probability
-  $\min\big(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\big)$. The constant of $p$ cancels, and $p(x) P(x, y)$ is the same in
+  $`\min\big(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\big)`$. The constant of $p$ cancels, and $p(x) P(x, y)$ is the same in
   both directions: detailed balance, which makes $p$ stationary.
 - **Gibbs sampling.** Draw each block of parameters given the others. Each update is a Metropolis-Hastings step that is
   always accepted.

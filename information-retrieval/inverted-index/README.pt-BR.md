@@ -246,7 +246,7 @@ NLTK lê as mesmas regras em arquivos que o programa grava para ele.
 enunciados, metade delas frases, dão os mesmos documentos e posições que ler tudo.
 
 **Lei de Zipf** (`run describe`): a frequência da palavra na posição $r$ fica perto de
-$2\,533\,888 / r^{1{,}19}$. Metade dos termos (22.526) está em um único documento.
+$`2\,533\,888 / r^{1{,}19}`$. Metade dos termos (22.526) está em um único documento.
 
 ## Testes
 

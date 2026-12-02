@@ -150,9 +150,9 @@ when read_operand =>
 A circuit that multiplies 16 bits in one cycle is large. The method of pencil and paper needs only an adder and two shifts:
 for each 1 in the bits of $b$, add $a$, doubled as many times as the place of that bit.
 
-$$
+```math
 a \cdot b = \sum_{i} b_i \, (a \cdot 2^i)
-$$
+```
 
 | Step | $a$ | $b$ | last bit of $b$ | total |
 |---|---|---|---|---|

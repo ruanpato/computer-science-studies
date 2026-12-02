@@ -26,7 +26,7 @@ $$
 \hat\delta(q, \varepsilon) = q, \qquad \hat\delta(q, wa) = \delta(\hat\delta(q, w), a)
 $$
 
-e a linguagem de $M$ é $L(M) = \{\, w \in \Sigma^* \mid \hat\delta(q_0, w) \in F \,\}$.
+e a linguagem de $M$ é $`L(M) = \{\, w \in \Sigma^* \mid \hat\delta(q_0, w) \in F \,\}`$.
 
 Quando $\delta$ é parcial, um movimento que falta vale por um movimento para um *estado morto*, que fica
 nele mesmo com qualquer símbolo e nunca aceita. Acrescentar esse estado torna o AFD *completo*; ele aceita
@@ -81,9 +81,9 @@ estado de aceitação. Adivinhar torna muitos autômatos bem menores de escrever
 A única mudança na definição é a função de transição, que agora devolve um conjunto de estados:
 $\delta : Q \times \Sigma \to 2^Q$. Em palavras,
 
-$$
+```math
 \hat\delta(q, \varepsilon) = \{q\}, \qquad \hat\delta(q, wa) = \bigcup_{p \in \hat\delta(q, w)} \delta(p, a)
-$$
+```
 
 e $w \in L(M)$ quando $\hat\delta(q_0, w) \cap F \neq \emptyset$.
 
@@ -115,8 +115,8 @@ flowchart LR
     meow -- "m, e, o, w" --> meow
 ```
 
-Em $mmeow$ os conjuntos são $\{idle\} \xrightarrow{m} \{idle, m\} \xrightarrow{m} \{idle, m\}
-\xrightarrow{e} \{idle, me\} \xrightarrow{o} \{idle, meo\} \xrightarrow{w} \{idle, meow\}$, que contém
+Em $mmeow$ os conjuntos são $`\{idle\} \xrightarrow{m} \{idle, m\} \xrightarrow{m} \{idle, m\}
+\xrightarrow{e} \{idle, me\} \xrightarrow{o} \{idle, meo\} \xrightarrow{w} \{idle, meow\}`$, que contém
 meow: aceita. `fa run --trace examples/cat-on-keyboard.fa mmeow` imprime esses conjuntos.
 
 ### Custo
@@ -133,9 +133,9 @@ para dois autômatos.
 O *fecho-ε* $E(S)$ de um conjunto de estados é o menor conjunto que contém $S$ e, com cada estado $p$,
 todos os estados de $\delta(p, \varepsilon)$. Um passo de um AFN-ε lê um símbolo e depois fecha:
 
-$$
+```math
 \hat\delta(S, a) = E\Big(\bigcup_{p \in S} \delta(p, a)\Big), \qquad \text{a partir de } E(\{q_0\})
-$$
+```
 
 ### Como funciona
 
@@ -167,9 +167,9 @@ flowchart LR
     frac -- "0, 1" --> frac
 ```
 
-$E(\{begin\}) = \{begin, sign\}$, então a execução de $1.$ vai de $\{begin, sign\} \xrightarrow{1}
-\{int\} \xrightarrow{.} \{point\}$ e para ali: point não aceita, e $1.$ é rejeitada. A execução de
-$-10.1$ termina em $\{frac\}$ e é aceita.
+$`E(\{begin\}) = \{begin, sign\}`$, então a execução de $1.$ vai de $`\{begin, sign\} \xrightarrow{1}
+\{int\} \xrightarrow{.} \{point\}`$ e para ali: point não aceita, e $1.$ é rejeitada. A execução de
+$-10.1$ termina em $`\{frac\}`$ e é aceita.
 
 ### No código
 
@@ -181,11 +181,11 @@ ficam na chave `Epsilon`, que vale $-1$ e por isso nunca é um símbolo.
 Todo AFN-ε tem um AFD que aceita a mesma linguagem. Os estados dele são os conjuntos de estados do AFN em
 que a execução das seções anteriores pode estar.
 
-$$
+```math
 Q_D \subseteq 2^{Q_N}, \quad q_D = E(\{q_0\}), \quad
 \delta_D(S, a) = E\Big(\bigcup_{p \in S} \delta_N(p, a)\Big), \quad
 F_D = \{\, S \mid S \cap F_N \neq \emptyset \,\}
-$$
+```
 
 ### Como funciona
 
@@ -207,12 +207,12 @@ for each set S in states, in order:
 
 | estado do AFD | símbolo | movimento | fecho-ε | |
 |---|---|---|---|---|
-| $\{idle\}$ | $e$ | $\{idle\}$ | $\{idle\}$ | |
-| $\{idle\}$ | $m$ | $\{idle, m\}$ | $\{idle, m\}$ | novo |
-| $\{idle, m\}$ | $e$ | $\{idle, me\}$ | $\{idle, me\}$ | novo |
-| $\{idle, me\}$ | $o$ | $\{idle, meo\}$ | $\{idle, meo\}$ | novo |
-| $\{idle, meo\}$ | $w$ | $\{idle, meow\}$ | $\{idle, meow\}$ | novo |
-| $\{idle, meow\}$ | $m$ | $\{idle, meow, m\}$ | $\{idle, meow, m\}$ | novo |
+| $`\{idle\}`$ | $e$ | $`\{idle\}`$ | $`\{idle\}`$ | |
+| $`\{idle\}`$ | $m$ | $`\{idle, m\}`$ | $`\{idle, m\}`$ | novo |
+| $`\{idle, m\}`$ | $e$ | $`\{idle, me\}`$ | $`\{idle, me\}`$ | novo |
+| $`\{idle, me\}`$ | $o$ | $`\{idle, meo\}`$ | $`\{idle, meo\}`$ | novo |
+| $`\{idle, meo\}`$ | $w$ | $`\{idle, meow\}`$ | $`\{idle, meow\}`$ | novo |
+| $`\{idle, meow\}`$ | $m$ | $`\{idle, meow, m\}`$ | $`\{idle, meow, m\}`$ | novo |
 
 A construção termina com 8 estados no AFD, dos $2^5 = 32$ conjuntos possíveis: quatro antes de o meow
 aparecer, e quatro depois, que ainda acompanham um meow em andamento, embora isso já não importe. A
@@ -237,9 +237,9 @@ seu conjunto, como `{idle,m}`.
 
 Dois estados são *equivalentes* quando nenhuma palavra os distingue:
 
-$$
+```math
 p \equiv q \iff \forall w \in \Sigma^* : \big(\hat\delta(p, w) \in F \iff \hat\delta(q, w) \in F\big)
-$$
+```
 
 Juntar os estados equivalentes, depois de remover os que o início não alcança, dá o menor AFD completo
 para a linguagem. Ele é único a menos dos nomes dos estados (o teorema de Myhill–Nerode), então dois
@@ -251,10 +251,10 @@ renomeação.
 O refinamento de partições de Moore calcula $\equiv$ como o limite de $\equiv_k$, "nenhuma palavra de
 comprimento $k$ ou menos os distingue":
 
-$$
+```math
 p \equiv_0 q \iff (p \in F \iff q \in F), \qquad
 p \equiv_{k+1} q \iff p \equiv_k q \;\wedge\; \forall a \in \Sigma : \delta(p, a) \equiv_k \delta(q, a)
-$$
+```
 
 ```text
 complete the DFA and keep the reachable states
@@ -270,19 +270,19 @@ Cada rodada divide pelo menos um bloco, então há no máximo $|Q|$ rodadas.
 
 ### Exemplo resolvido
 
-O AFD de 8 estados do gato, com $A = \{idle\}$, $B = \{idle, m\}$, $C = \{idle, me\}$,
-$D = \{idle, meo\}$ e $E$ a $H$ os quatro conjuntos de aceitação (`fa minimize --trace`):
+O AFD de 8 estados do gato, com $`A = \{idle\}`$, $`B = \{idle, m\}`$, $`C = \{idle, me\}`$,
+$`D = \{idle, meo\}`$ e $E$ a $H$ os quatro conjuntos de aceitação (`fa minimize --trace`):
 
 | rodada | partição | por quê |
 |---|---|---|
-| 0 | $\{A, B, C, D\}\ \{E, F, G, H\}$ | aceita ou não |
-| 1 | $\{A, B, C\}\ \{D\}\ \{E, F, G, H\}$ | com $w$, $D$ vai para o bloco de aceitação e os outros não |
-| 2 | $\{A, B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}$ | com $o$, $C$ vai para o bloco de $D$ |
-| 3 | $\{A\}\ \{B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}$ | com $e$, $B$ vai para o bloco de $C$ |
+| 0 | $`\{A, B, C, D\}\ \{E, F, G, H\}`$ | aceita ou não |
+| 1 | $`\{A, B, C\}\ \{D\}\ \{E, F, G, H\}`$ | com $w$, $D$ vai para o bloco de aceitação e os outros não |
+| 2 | $`\{A, B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}`$ | com $o$, $C$ vai para o bloco de $D$ |
+| 3 | $`\{A\}\ \{B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}`$ | com $e$, $B$ vai para o bloco de $C$ |
 
 A rodada 4 não divide nada, então o AFD mínimo tem 5 estados: um para "nenhuma parte de meow ainda", um
 para cada $m$, $me$ e $meo$, e um para "meow visto". A catraca de `turnstile.fa` para depois da rodada 0:
-os seus quatro estados formam dois blocos, $\{locked, relocked\}$ e $\{open, tipped\}$.
+os seus quatro estados formam dois blocos, $`\{locked, relocked\}`$ e $`\{open, tipped\}`$.
 
 ```mermaid
 flowchart LR
@@ -310,13 +310,13 @@ linguagens iguais dão tabelas iguais. Estados com tags diferentes começam em b
 Uma expressão regular descreve uma linguagem com três operadores sobre símbolos, $\varepsilon$ e
 $\emptyset$:
 
-$$
+```math
 L(r \mid s) = L(r) \cup L(s), \qquad L(rs) = \{\, xy \mid x \in L(r),\ y \in L(s) \,\}, \qquad
 L(r^*) = \bigcup_{i \ge 0} L(r)^i
-$$
+```
 
-com $r^+ = rr^*$ e $r? = r \mid \varepsilon$. A estrela liga mais forte, depois a concatenação, depois a
-união: $ab^* \mid c$ é $(a(b^*)) \mid c$.
+com $`r^+ = rr^*`$ e $r? = r \mid \varepsilon$. A estrela liga mais forte, depois a concatenação, depois a
+união: $`ab^* \mid c`$ é $`(a(b^*)) \mid c`$.
 
 ### Como funciona
 
@@ -328,13 +328,13 @@ saída $f$, e nenhum movimento sai de $f$:
 - $r \mid s$: $i \xrightarrow{\varepsilon}$ as entradas de $r$ e de $s$, as saídas delas
   $\xrightarrow{\varepsilon} f$;
 - $rs$: a saída de $r$ $\xrightarrow{\varepsilon}$ a entrada de $s$;
-- $r^*$: $i \xrightarrow{\varepsilon}$ a entrada de $r$ e $i \xrightarrow{\varepsilon} f$; a saída de $r$
+- $`r^*`$: $i \xrightarrow{\varepsilon}$ a entrada de $r$ e $i \xrightarrow{\varepsilon} f$; a saída de $r$
   $\xrightarrow{\varepsilon}$ a entrada de $r$ e $\xrightarrow{\varepsilon} f$. $r^+$ deixa de fora
   $i \to f$, e $r?$ deixa de fora o caminho de volta.
 
 ### Exemplo resolvido
 
-$(a \mid b)^*$ dá oito estados (`fa regex --table '(a|b)*'`): $q_0, q_7$ para a estrela, $q_1, q_6$ para
+$`(a \mid b)^*`$ dá oito estados (`fa regex --table '(a|b)*'`): $q_0, q_7$ para a estrela, $q_1, q_6$ para
 a união, e $q_2 q_3$, $q_4 q_5$ para os símbolos.
 
 ```mermaid
@@ -352,7 +352,7 @@ flowchart LR
     q6 -- ε --> q7
 ```
 
-Para $(a \mid b)^*abb$ a construção dá 14 estados, a construção de subconjuntos 5 e a minimização 4:
+Para $`(a \mid b)^*abb`$ a construção dá 14 estados, a construção de subconjuntos 5 e a minimização 4:
 `fa regex --to min '(a|b)*abb'`.
 
 ### Custo
@@ -405,23 +405,23 @@ de símbolos, acrescente um novo início $s$ com $s \xrightarrow{\varepsilon} q_
 $f$ com $p \xrightarrow{\varepsilon} f$ para todo $p \in F$. Depois remova os estados antigos um por vez;
 remover $k$ substitui todo caminho $p \to k \to q$:
 
-$$
+```math
 R'_{pq} = R_{pq} \;\big|\; R_{pk} \, R_{kk}^* \, R_{kq}
-$$
+```
 
 Quando só sobram $s$ e $f$, $R_{sf}$ é a expressão.
 
 ### Exemplo resolvido
 
-`even-quarters.fa` tem os estados even (inicial, de aceitação) e odd, com $\text{even} \xrightarrow{q}
-\text{odd}$, $\text{even} \xrightarrow{h} \text{even}$, $\text{odd} \xrightarrow{h} \text{odd}$ e
-$\text{odd} \xrightarrow{q} \text{even}$. Remover odd transforma o caminho even → odd → even em $qh^*q$,
-então $R_{\text{even},\text{even}} = h \mid qh^*q$. Remover even transforma $s \to \text{even} \to f$ em
-$\varepsilon\,(h \mid qh^*q)^*\,\varepsilon$:
+`even-quarters.fa` tem os estados even (inicial, de aceitação) e odd, com $`\text{even} \xrightarrow{q}
+\text{odd}`$, $\text{even} \xrightarrow{h} \text{even}$, $\text{odd} \xrightarrow{h} \text{odd}$ e
+$\text{odd} \xrightarrow{q} \text{even}$. Remover odd transforma o caminho even → odd → even em $`qh^*q`$,
+então $`R_{\text{even},\text{even}} = h \mid qh^*q`$. Remover even transforma $s \to \text{even} \to f$ em
+$`\varepsilon\,(h \mid qh^*q)^*\,\varepsilon`$:
 
-$$
+```math
 (h \mid qh^*q)^*
-$$
+```
 
 que é o que `fa toregex examples/even-quarters.fa` imprime. A ordem de remoção muda a expressão mas não a
 linguagem; o kit remove primeiro o estado com menos caminhos passando por ele.
@@ -430,7 +430,7 @@ linguagem; o kit remove primeiro o estado com menos caminhos passando por ele.
 
 Dois AFD aceitam a mesma linguagem quando nenhum par alcançável do seu produto tem um estado de aceitação
 e um de rejeição. Uma busca em largura pelos pares encontra esse par, se houver, por uma palavra mais
-curta. Para $a^*b^*$ e $(ab)^*$ o par depois de $\varepsilon$ aceita dos dois lados, e depois de $a$ o
+curta. Para $`a^*b^*`$ e $`(ab)^*`$ o par depois de $\varepsilon$ aceita dos dois lados, e depois de $a$ o
 primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(ab)*'`).
 
 ## Erros comuns
@@ -438,12 +438,12 @@ primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(
 - **Complementar um autômato incompleto ou não determinístico.** Trocar $F$ num AFD com movimentos
   faltando esquece o estado morto, que deveria virar de aceitação; num AFN nem chega a complementar.
   Complete e determinize antes.
-- **Esquecer o fecho-ε do início.** O conjunto inicial de um AFN-ε é $E(\{q_0\})$, não $\{q_0\}$; com
+- **Esquecer o fecho-ε do início.** O conjunto inicial de um AFN-ε é $`E(\{q_0\})`$, não $`\{q_0\}`$; com
   `zorg-numbers.fa` a palavra $1$ seria rejeitada.
 - **Fechar antes do movimento em vez de depois.** Um passo é $E(\text{move}(S, a))$. Fechar só o conjunto
   antigo perde os estados alcançados por ε logo depois de ler $a$.
 - **Minimizar sem remover os estados inalcançáveis.** Eles podem sobrar como blocos a mais.
-- **Ler $ab^*$ como $(ab)^*$.** A estrela vale para o átomo antes dela.
+- **Ler $`ab^*`$ como $`(ab)^*`$.** A estrela vale para o átomo antes dela.
 
 ## Teste-se
 
@@ -453,7 +453,7 @@ primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(
    `fa regex --table 'ab|c'`.
 3. Escreva um AFN para "o segundo símbolo a partir do fim é 1" e preveja o tamanho do seu AFD mínimo.
    Confira com `fa minimize --table`.
-4. Mostre com `fa equiv` que o complemento de $L(a^*)$ sobre $\{a, b\}$ é $L((a \mid b)^* b (a \mid b)^*)$,
+4. Mostre com `fa equiv` que o complemento de $`L(a^*)`$ sobre $`\{a, b\}`$ é $`L((a \mid b)^* b (a \mid b)^*)`$,
    usando `fa complement --alphabet ab 're:a*'` salvo num arquivo.
 5. Remova à mão os estados de `turnstile.fa` na ordem contrária à que `fa toregex` usa. A expressão é a
    mesma? E a linguagem?

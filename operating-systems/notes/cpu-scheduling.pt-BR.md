@@ -62,11 +62,11 @@ uma política que é a melhor numa delas é a melhor nas duas.
 Outra forma de ver o tempo de espera é contar quem está na fila. Se $n$ processos terminam num tempo $T$ e esperam
 $W$ em média, a fila de prontos tem em média
 
-$$
+```math
 L = \frac{n}{T} \, W
-$$
+```
 
-processos, porque tanto $L\,T$ quanto $n\,W$ somam cada unidade de tempo que cada processo esperou. Essa é a lei de
+processos, porque tanto $`L\,T`$ quanto $`n\,W`$ somam cada unidade de tempo que cada processo esperou. Essa é a lei de
 Little, e é por ela que um escalonador e a fila de um banco acabam sendo um assunto só.
 
 ### A carga deste texto
@@ -165,7 +165,7 @@ as outras políticas em 500 cargas aleatórias.
   chegando, um longo pode nunca rodar.
 - **Conhecer o futuro.** Ninguém diz ao escalonador quanto vai durar a próxima rajada. Uma estimativa comum é uma
   média que esquece o passado aos poucos: depois de uma rajada que levou $t_n$, o palpite para a próxima é
-  $\tau_{n+1} = \alpha\,t_n + (1 - \alpha)\,\tau_n$, com $0 \le \alpha \le 1$. O simulador lê as rajadas do arquivo,
+  $`\tau_{n+1} = \alpha\,t_n + (1 - \alpha)\,\tau_n`$, com $0 \le \alpha \le 1$. O simulador lê as rajadas do arquivo,
   então mostra o que essas políticas fariam com palpites perfeitos.
 
 ## Prioridades
@@ -242,7 +242,7 @@ exercício de round-robin só tem uma resposta quando diz essa regra.
 
 ### Escolher o quantum
 
-Com $n$ processos prontos e um quantum $q$, ninguém espera mais do que $(n-1)\,q$ pela próxima vez. Um quantum pequeno
+Com $n$ processos prontos e um quantum $q$, ninguém espera mais do que $`(n-1)\,q`$ pela próxima vez. Um quantum pequeno
 responde rápido mas troca o tempo todo, e cada troca custa um pouco; um quantum maior do que todas as rajadas nunca
 acaba, e o round-robin vira a FCFS. `schedule quanta` mostra o caminho de um ao outro, para um processo longo seguido
 de quatro curtos:

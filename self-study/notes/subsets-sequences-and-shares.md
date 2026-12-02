@@ -38,7 +38,7 @@ that bit.
 
 ### Worked example
 
-The letters of "Gato" form the set $\{A, G, O, T\}$, so $n = 4$ and there are $2^4 = 16$ subsets. Element 0
+The letters of "Gato" form the set $`\{A, G, O, T\}`$, so $n = 4$ and there are $2^4 = 16$ subsets. Element 0
 is A and element 3 is T; the bits are written with bit 3 on the left.
 
 | number | bits (T O G A) | subset |
@@ -59,7 +59,7 @@ The program prints the sixteen subsets in this order, from `{ }` to `{AGOT}`.
 
 A line may repeat letters and mix cases, and a set may not. Before it counts, the program keeps one flag per
 letter of the alphabet, sets the flag of each letter it reads in either case and then writes the flagged
-letters in alphabetical order. "Ana Banana" becomes $\{A, B, N\}$: the repeats, the case and the space are
+letters in alphabetical order. "Ana Banana" becomes $`\{A, B, N\}`$: the repeats, the case and the space are
 gone. Anything outside A to Z, accented letters included, is skipped.
 
 ### Cost
@@ -213,7 +213,7 @@ The loop under `# Splitting` in [troops.py](../troop-splitter/troops.py) appends
 ## Check yourself
 
 1. How many subset lines does the program print for "Ana Banana", and why does its first line say 10?
-2. Which number stands for the subset $\{A, T\}$ in the "Gato" example, and which for $\{G, O\}$?
+2. Which number stands for the subset $`\{A, T\}`$ in the "Gato" example, and which for $`\{G, O\}`$?
 3. Change `iterative_fibonacci.py` so that it keeps only the last two numbers. How much memory does it
    need then?
 4. Write a split that gives the $r$ leftover items one each to the first $r$ commanders, and check against

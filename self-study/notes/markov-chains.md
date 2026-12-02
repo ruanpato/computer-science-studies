@@ -109,12 +109,12 @@ $(\frac16, \frac13, \frac13, \frac16)$.
 
 ### Worked example
 
-For the weather, the flow from sunny to rainy must equal the flow back: $0.2\,\pi_s = 0.4\,\pi_r$, so
+For the weather, the flow from sunny to rainy must equal the flow back: $`0.2\,\pi_s = 0.4\,\pi_r`$, so
 $\pi = (\frac23, \frac13)$. The eigenvalues are 1 and 0.4, and from a sunny day
 
-$$
+```math
 P(\text{sunny after } t \text{ days}) = \tfrac23 + \tfrac13\, 0.4^t,
-$$
+```
 
 which gives back $1, 0.8, 0.72, 0.688$. After ten days the difference is 0.000035: the weather forgot today.
 
@@ -124,11 +124,11 @@ A chain followed for $n$ steps spends a share $\hat\pi_i$ of them in state $i$. 
 standard error $\sqrt{\pi_i(1 - \pi_i)/n}$ of independent draws is wrong. Let $f$ be a function of the state and
 $g = f - \pi f$ the same function with mean zero. Adding the covariances of every pair of steps,
 
-$$
+```math
 n \mathrm{Var}(\bar f) \to \sum_i \pi_i g_i^2 + 2 \sum_{k \ge 1} \sum_i \pi_i\, g_i\, (P^k g)_i
 = 2 \sum_i \pi_i\, g_i\, (Z g)_i - \sum_i \pi_i\, g_i^2,
 \qquad Z = (I - P + \mathbf{1}\pi)^{-1},
-$$
+```
 
 because $Z g = g + Pg + P^2 g + \dots$ when $\pi g = 0$. For the share of one state, $f$ is 1 there and 0 elsewhere.
 
@@ -165,9 +165,9 @@ without links has no next step, and a group of pages that only link to each othe
 probability $d$, the **damping factor**, the surfer follows a link, and with probability $1 - d$ opens any of the $N$
 pages. From a page without links, the surfer always opens any page:
 
-$$
+```math
 x_j = \frac{1 - d}{N} + d \left( \sum_{i \to j} \frac{x_i}{L_i} + \frac1N \sum_{i:\, L_i = 0} x_i \right).
-$$
+```
 
 With $d < 1$ every page reaches every other one in one step, so there is one closed class with period 1, and the power
 iteration always settles. It shrinks the distance by at least $d$ per round: with $d = 0.85$, a distance of $10^{-12}$
@@ -254,7 +254,7 @@ $$
 From it, with $\mathbf 1$ a column of ones:
 
 - $t = N \mathbf{1}$, the expected steps before the end, because the steps are the visits to all states;
-- $(2N - I)\,t - t^2$, the variance of those steps, with the square taken entry by entry;
+- $`(2N - I)\,t - t^2`$, the variance of those steps, with the square taken entry by entry;
 - $B = N R$, the probability of each end.
 
 ### Worked example: the gambler's ruin
@@ -276,14 +276,14 @@ flowchart LR
 
 For a goal of 4 coins and a fair game, the states 1, 2 and 3 give
 
-$$
+```math
 Q = \begin{bmatrix} 0 & \frac12 & 0 \\ \frac12 & 0 & \frac12 \\ 0 & \frac12 & 0 \end{bmatrix}, \qquad
 N = \begin{bmatrix} \frac32 & 1 & \frac12 \\ 1 & 2 & 1 \\ \frac12 & 1 & \frac32 \end{bmatrix}, \qquad
 t = \begin{bmatrix} 3 \\ 4 \\ 3 \end{bmatrix},
-$$
+```
 
 and the probabilities of ruin are $\frac34, \frac12, \frac14$. In general the probability of ruin $h_i$ satisfies
-$h_i = p\,h_{i+1} + q\,h_{i-1}$ with $h_0 = 1$ and $h_N = 0$. Trying $h_i = r^i$ gives $r = 1$ and $r = q/p$, and the
+$`h_i = p\,h_{i+1} + q\,h_{i-1}`$ with $h_0 = 1$ and $h_N = 0$. Trying $h_i = r^i$ gives $r = 1$ and $r = q/p$, and the
 ends fix the combination:
 
 $$
@@ -332,9 +332,9 @@ the square of the one above, about $\frac{1}{\pi k}$. In three dimensions $u_k$ 
 Let $f_k$ be the probability that the **first** return happens at step $2k$. Whoever is at the origin at step $2k$ came
 back first at some step $2j$, and was there again $2(k - j)$ steps later:
 
-$$
+```math
 u_k = \sum_{j=1}^{k} f_j\, u_{k-j} \quad\Rightarrow\quad f_k = u_k - \sum_{j=1}^{k-1} f_j\, u_{k-j}.
-$$
+```
 
 Adding over all $k$ gives $\sum u = 1 + \sum f \cdot \sum u$, so the probability of ever coming back is
 $1 - 1/\sum_k u_k$. If the sum is infinite, the return is certain. The sums of $\frac{1}{\sqrt k}$ and of
@@ -400,7 +400,7 @@ average, and the gap they fell in lasts 30.
 
 - **The gaps**: the Kolmogorov-Smirnov distance $D$ is the largest vertical gap between the share of gaps up to $x$
   and $1 - e^{-\lambda x}$. For $n$ gaps from the right distribution,
-  $P(\sqrt n\, D > x) \to 2 \sum_{k \ge 1} (-1)^{k-1} e^{-2 k^2 x^2}$.
+  $`P(\sqrt n\, D > x) \to 2 \sum_{k \ge 1} (-1)^{k-1} e^{-2 k^2 x^2}`$.
 - **The counts**: with $O_k$ windows that had $k$ arrivals and $E_k$ expected, $\sum_k (O_k - E_k)^2 / E_k$ follows
   nearly a chi-square distribution with one degree of freedom less than the groups, if every group expects at least 5.
 
@@ -435,14 +435,14 @@ standard errors must average 1.
 ## Check yourself
 
 1. What share of the days is rainy if a rainy day is followed by another with probability 0.9, and a sunny day by a
-   rainy one with probability 0.2? (Answer: $0.2\,\pi_s = 0.1\,\pi_r$, so $\frac23$.)
+   rainy one with probability 0.2? (Answer: $`0.2\,\pi_s = 0.1\,\pi_r`$, so $\frac23$.)
 2. A gambler with 1 coin wants 3 in a fair game. What is the probability of ruin and how many bets are expected?
    (Answer: $\frac23$ and 2.)
 3. Run `./run self-study/bayesian-and-stochastic/markov-chains run pagerank trap` with `--damping 0.5` and `0.99`.
    Where does the importance of `home` go, and why?
 4. Run `run stationary elevator --steps 1000` and then with 4,000 and 16,000 steps. What happens to the standard errors?
 5. How many runs of sunny days do you expect in 100,000 days of weather? (Answer: a run ends at each move from
-   sunny to rainy, $100{,}000 \cdot rac23 \cdot 0.2 pprox 13{,}333$.)
+   sunny to rainy, $100{,}000 \cdot \frac23 \cdot 0.2 \approx 13{,}333$.)
 
 ## References
 

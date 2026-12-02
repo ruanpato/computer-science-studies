@@ -93,7 +93,7 @@ $ printf '7\n0\n' | ./run object-oriented-programming/inheritance/publications r
 
 - **Overriding.** `WeeklyPublication` overrides `calculateAnnualFee` and `printData`; the menu calls them
   on each object, and the class of the object decides which version runs. With an issue price $p$, the
-  monthly fee is $12\,p$ and the weekly one $52\,(p + 0.05\,p)$.
+  monthly fee is $`12\,p`$ and the weekly one $`52\,(p + 0.05\,p)`$.
 - **Encapsulation.** The fields are private, with getters and setters; the weekly publication reaches the
   price of its superclass through `getIssuePrice`.
 

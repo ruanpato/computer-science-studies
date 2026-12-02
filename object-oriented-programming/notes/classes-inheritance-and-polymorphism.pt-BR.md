@@ -148,9 +148,9 @@ Em `inheritance/publications`, uma `Publication` mensal com preço de exemplar $
 ano, e uma `WeeklyPublication` sobrescreve `calculateAnnualFee` para cobrar 52 exemplares mais uma taxa de
 entrega de 5% de cada exemplar:
 
-$$
+```math
 F_{\text{mensal}} = 12\,p \qquad F_{\text{semanal}} = 52\,(p + 0.05\,p) = 54.6\,p
-$$
+```
 
 | Publicação | Tipo | $p$ | Taxa por entrega | Anuidade |
 |---|---|---|---|---|

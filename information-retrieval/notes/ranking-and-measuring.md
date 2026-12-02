@@ -88,9 +88,9 @@ and $w_{t,d} = 0$ when the term is not there. The weights of a document form a v
 term of the vocabulary, and so do the weights of the query. The score is the **cosine** of the angle between
 both vectors:
 
-$$
+```math
 \mathrm{score}(q, d) = \frac{\sum_t w_{t,q} \, w_{t,d}}{\sqrt{\sum_t w_{t,q}^2} \; \sqrt{\sum_t w_{t,d}^2}}
-$$
+```
 
 Dividing by the lengths of the vectors is what keeps a long document from winning just by having more words.
 
@@ -122,10 +122,10 @@ one pass over the index.
 
 BM25 comes from a probabilistic view of relevance. It keeps both ideas and makes them adjustable:
 
-$$
+```math
 \mathrm{score}(q, d) = \sum_{t \in q} \ln\left(1 + \frac{N - \mathrm{df}_t + 0.5}{\mathrm{df}_t + 0.5}\right)
 \cdot \frac{\mathrm{tf}_{t,d} \, (k_1 + 1)}{\mathrm{tf}_{t,d} + k_1 \left(1 - b + b \, \frac{|d|}{\overline{|d|}}\right)}
-$$
+```
 
 where $|d|$ is the number of indexed tokens of the document and $\overline{|d|}$ its average.
 
@@ -139,7 +139,7 @@ where $|d|$ is the number of indexed tokens of the document and $\overline{|d|}$
 The same query, with the usual $k_1 = 1.2$ and $b = 0.75$. The idf of both words is
 $\ln(1 + 2.5 / 2.5) = \ln 2 = 0.693$.
 
-| Document | $k_1(1 - b + b\,\lvert d\rvert / 3)$ | pastel | feira | Score |
+| Document | $`k_1(1 - b + b\,\lvert d\rvert / 3)`$ | pastel | feira | Score |
 |---|---:|---:|---:|---:|
 | A | 1.2 | $0.693 \cdot 4.4 / 3.2 = 0.953$ | $0.693 \cdot 2.2 / 2.2 = 0.693$ | **1.646** |
 | B | 0.9 | $0.693 \cdot 2.2 / 1.9 = 0.803$ | 0 | **0.803** |
@@ -233,9 +233,9 @@ all of those are relevant. Whether the other 5.5 are good, nobody knows. Three t
 2. **Ignore what was not judged.** *bpref* only asks how often a document judged irrelevant comes before a
    relevant one. With $R$ relevant and $I$ irrelevant documents judged,
 
-$$
+```math
 \mathrm{bpref} = \frac{1}{R} \sum_{r} \left( 1 - \frac{\min(\text{irrelevant before } r,\; \min(R, I))}{\min(R, I)} \right)
-$$
+```
 
    over the relevant documents $r$ that were retrieved.
 3. **Compare only on the same collection, with the same judgements**, and never across collections.

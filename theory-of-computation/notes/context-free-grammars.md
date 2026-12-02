@@ -18,24 +18,24 @@ time.
 
 A *context-free grammar* is $G = (N, \Sigma, P, S)$: a set $N$ of non-terminals, a set $\Sigma$ of
 terminals, a start symbol $S \in N$, and a set $P$ of productions $A \to \alpha$, where $A \in N$ and
-$\alpha \in (N \cup \Sigma)^*$. A production replaces $A$ wherever it stands, whatever is around it, which
+$`\alpha \in (N \cup \Sigma)^*`$. A production replaces $A$ wherever it stands, whatever is around it, which
 is what *context-free* means.
 
 One step, $\beta A \gamma \Rightarrow \beta \alpha \gamma$, uses a production $A \to \alpha$;
-$\Rightarrow^*$ is any number of steps. The strings of symbols on the way are *sentential forms*, and the
+$`\Rightarrow^*`$ is any number of steps. The strings of symbols on the way are *sentential forms*, and the
 language of the grammar is
 
-$$
+```math
 L(G) = \{\, w \in \Sigma^* \mid S \Rightarrow^* w \,\}
-$$
+```
 
 ### Worked example
 
 In `examples/balanced.grammar`, `(` digs a tunnel and `)` fills it in:
 
-$$
+```math
 S \to ( \; S \; ) \; S \mid \varepsilon
-$$
+```
 
 The *leftmost* derivation of `()()` always replaces the leftmost non-terminal:
 
@@ -73,7 +73,7 @@ changes is its structure, and a compiler gives meaning to the structure.
 
 ### Worked example
 
-`examples/arithmetic-ambiguous.grammar` has one rule, $E \to E + E \mid E * E \mid (E) \mid x$, and two
+`examples/arithmetic-ambiguous.grammar` has one rule, $`E \to E + E \mid E * E \mid (E) \mid x`$, and two
 trees for `x+x*x`: one adds last, the other multiplies last.
 
 ```mermaid
@@ -106,12 +106,12 @@ The cure is a grammar that says which operator comes first. `examples/arithmetic
 precedence: an expression $E$ is a sum of terms, a term $T$ a product of factors, a factor $F$ an $x$ or an
 expression in parentheses.
 
-$$
+```math
 E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to ( E ) \mid x
-$$
+```
 
 It has the same words and one tree for each. A grammar can also have infinitely many trees for one word,
-when some $A \Rightarrow^+ A$: with $S \to S\,S \mid \varepsilon$, an $S$ can always become two and one of
+when some $A \Rightarrow^+ A$: with $`S \to S\,S \mid \varepsilon`$, an $S$ can always become two and one of
 them vanish.
 
 No algorithm decides whether a grammar is ambiguous. `cfg ambiguous` tries the words up to a length, so it
@@ -133,7 +133,7 @@ anything. The recursion can be
 - **direct**: a production $A \to A\alpha$;
 - **indirect**: through others, as in $A \to B\alpha$ and $B \to A\beta$;
 - **hidden**: behind a symbol that derives $\varepsilon$, as in $A \to B A \alpha$ with
-  $B \Rightarrow^* \varepsilon$.
+  $`B \Rightarrow^* \varepsilon`$.
 
 ### How it works
 
@@ -280,10 +280,10 @@ word are shorter words, so a table of them answers.
 
 Let $T[i, \ell]$ be the set of non-terminals that derive the $\ell$ terminals from position $i$ on:
 
-$$
+```math
 T[i, 1] = \{ A \mid A \to w_i \} \qquad
 T[i, \ell] = \{ A \mid A \to BC,\; B \in T[i, s],\; C \in T[i+s, \ell-s],\; 1 \leq s < \ell \}
-$$
+```
 
 ```text
 for ℓ := 1 to n:
@@ -349,10 +349,10 @@ $$
 
 There are two ways to accept, both after the whole word:
 
-$$
+```math
 L(M) = \{ w \mid (q_0, w, Z) \vdash^* (f, \varepsilon, \gamma),\; f \in F \} \qquad
 N(M) = \{ w \mid (q_0, w, Z) \vdash^* (q, \varepsilon, \varepsilon) \}
-$$
+```
 
 by *final state* and by *empty stack*. One automaton has a language of each kind, and they can differ, but
 the two ways describe the same languages. To go from final state to empty stack, put a new symbol under the
@@ -405,9 +405,9 @@ share their tails, so a configuration takes constant space. `cfg run --trace` pr
 the start; a non-terminal on the top gives way to one of its alternatives, without reading, and a terminal
 on the top is read:
 
-$$
+```math
 \delta(q, \varepsilon, A) = \{ (q, \alpha) \mid A \to \alpha \} \qquad \delta(q, a, a) = \{ (q, \varepsilon) \}
-$$
+```
 
 The computations that empty the stack are the leftmost derivations. This is the skeleton of a top-down
 parser, with the choice of the alternative still to be made, and it shows what left recursion does:
@@ -420,9 +420,9 @@ words that take the automaton from state $p$ to state $q$ while it removes $X$ f
 $p$ to $r$ that reads $a$ and puts $Y_1 \cdots Y_k$ in the place of $X$ has to remove each $Y_i$ after that,
 passing through some states:
 
-$$
+```math
 [p, X, r_k] \to a\,[r, Y_1, r_1]\,[r_1, Y_2, r_2] \cdots [r_{k-1}, Y_k, r_k] \quad\text{for all } r_1, \dots, r_k \in Q
-$$
+```
 
 and the start symbol derives $[q_0, Z, q]$ for every $q$. This is the *triple construction*. There can be
 $|Q|^k$ productions for one move, so the toolkit writes only the triples that derive some word and that the
@@ -461,7 +461,7 @@ $$
 u v^i w x^i y \in L \quad\text{for every } i \geq 0
 $$
 
-**Example.** $L = \{ a^n b^n c^n \mid n \geq 0 \}$ is not context-free. Take $z = a^p b^p c^p$. The part
+**Example.** $`L = \{ a^n b^n c^n \mid n \geq 0 \}`$ is not context-free. Take $z = a^p b^p c^p$. The part
 $vwx$ has at most $p$ symbols, so it cannot have both an $a$ and a $c$. Then $uv^2wx^2y$ has more of one or
 two letters and no more of a third: it is not in $L$, for any split.
 
@@ -472,7 +472,7 @@ machine that can go back and read what it wrote: a [Turing machine](decidability
 |---|---|
 | is $w \in L(G)$? | decidable: CYK |
 | is $L(G)$ empty? finite? | decidable: is the start symbol productive; is there a loop in the normal form |
-| is $L(G_1) = L(G_2)$? is $L(G) = \Sigma^*$? is $G$ ambiguous? | undecidable |
+| is $L(G_1) = L(G_2)$? is $`L(G) = \Sigma^*`$? is $G$ ambiguous? | undecidable |
 
 ## Common mistakes
 
@@ -496,9 +496,9 @@ machine that can go back and read what it wrote: a [Turing machine](decidability
 3. In the table of `x+x*x`, why is T in the cell of `x*x` and not in the cell of `x+x`?
 4. Convert $S \to a S b S \mid \varepsilon$ to Chomsky normal form. How many productions does DEL add to a
    right side of two nullable symbols?
-5. Write an automaton for $\{ a^n b^{2n} \}$ and run it with `cfg run --trace`. Then make it accept in the
+5. Write an automaton for $`\{ a^n b^{2n} \}`$ and run it with `cfg run --trace`. Then make it accept in the
    other way with `cfg toempty` or `cfg tofinal`.
-6. Use the pumping lemma on $\{ ww \mid w \in \{a, b\}^* \}$, with $z = a^p b^p a^p b^p$.
+6. Use the pumping lemma on $`\{ ww \mid w \in \{a, b\}^* \}`$, with $z = a^p b^p a^p b^p$.
 
 ## References
 

@@ -119,7 +119,7 @@ Os resultados depois do segundo não aparecem aqui.
 
 ## Os modelos
 
-Com $N$ documentos, $\mathrm{df}_t$ deles com o termo $t$, $\mathrm{tf}_{t,d}$ ocorrências dele no documento $d$ e $|d|$
+Com $N$ documentos, $`\mathrm{df}_t`$ deles com o termo $`t`$, $`\mathrm{tf}_{t,d}`$ ocorrências dele no documento $d$ e $|d|$
 tokens indexados em $d$:
 
 - **Booleano**: um documento satisfaz a expressão ou não. NOT liga mais forte que AND, e AND, mais forte que OR; duas
@@ -128,16 +128,16 @@ tokens indexados em $d$:
 - **TF-IDF e cosseno**: o peso de um termo é $w = (1 + \ln \mathrm{tf}_{t,d}) \cdot \ln(N / \mathrm{df}_t)$, no documento
   e na consulta, e a pontuação é
 
-$$
+```math
 \mathrm{score}(q, d) = \frac{\sum_t w_{t,q} \, w_{t,d}}{\lVert w_q \rVert \, \lVert w_d \rVert}
-$$
+```
 
 - **BM25**, com $k_1 = 1{,}2$ e $b = 0{,}75$, a não ser que a varredura diga outra coisa:
 
-$$
+```math
 \mathrm{score}(q, d) = \sum_{t \in q} \ln\left(1 + \frac{N - \mathrm{df}_t + 0.5}{\mathrm{df}_t + 0.5}\right)
 \cdot \frac{\mathrm{tf}_{t,d} \, (k_1 + 1)}{\mathrm{tf}_{t,d} + k_1 \left(1 - b + b \, |d| / \overline{|d|}\right)}
-$$
+```
 
 Pontuações iguais mantêm a ordem da coleção, e assim uma consulta sempre dá a mesma lista.
 

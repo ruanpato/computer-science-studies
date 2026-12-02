@@ -25,16 +25,16 @@ the `Scene`, and that tree is the scene graph.
 Each object turns its three properties into one local matrix, and `Object3D.updateMatrix` composes it as
 translation times rotation times scale:
 
-$$
+```math
 M_\text{local} = T(\mathbf{p})\,R(\mathbf{q})\,S(\mathbf{s})
-$$
+```
 
 The matrix that places the object in the world multiplies the matrices of its ancestors, from the root
 down:
 
-$$
+```math
 M_\text{world} = M_\text{world}^\text{parent}\,M_\text{local}
-$$
+```
 
 So moving a group moves everything in it, and an object's own `position` is measured in the frame of its
 parent. `rotateX(angle)` turns an object about its own x axis, in local space: it multiplies the current
@@ -45,14 +45,14 @@ rotation on the right, so successive calls add up.
 The ground of the scene is a `PlaneGeometry`, which lies in the xy plane with its normal along $+z$.
 The scene sets `ground.rotation.x = -Math.PI / 2`. A rotation of $\theta$ about x is
 
-$$
+```math
 R_x(\theta) =
 \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix},
 \qquad
 R_x\!\left(-\tfrac{\pi}{2}\right) \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-$$
+```
 
 and the normal now points up, $+y$: the plane has become a floor.
 
@@ -80,11 +80,11 @@ The arm waves when its group turns, and its four meshes go with it. The cactus h
 too. Where is the shoulder of the right arm in the world? Its position, $(0.3,\ 1.2,\ 0)$, is turned by the $18^\circ$ of
 the cactus and then moved to where the cactus is:
 
-$$
+```math
 \begin{pmatrix} -1.7 \\ 0 \\ 1.1 \end{pmatrix} +
 \begin{pmatrix} 0.3\cos 18^\circ \\ 1.2 \\ -0.3\sin 18^\circ \end{pmatrix}
 = \begin{pmatrix} -1.415 \\ 1.2 \\ 1.007 \end{pmatrix}
-$$
+```
 
 ### Cost
 
@@ -156,9 +156,9 @@ window has to set `camera.aspect` and call `camera.updateProjectionMatrix()`, as
 
 At a distance $d$ from the camera, the picture shows a slice of the world of height
 
-$$
+```math
 h = 2\,d\,\tan(\text{fov}/2)
-$$
+```
 
 ### Worked example
 
@@ -190,9 +190,9 @@ A surface looks bright where light falls on it straight and dark where it falls 
 Lambert model writes this as the cosine of the angle between the normal $\mathbf{n}$ and the direction
 $\mathbf{l}$ towards the light, never below zero:
 
-$$
+```math
 L_\text{diffuse} = k_d \, c_\text{light} \, \max(0,\ \mathbf{n} \cdot \mathbf{l})
-$$
+```
 
 where $c_\text{light}$ is the colour of the light times its strength, and $k_d$ says how much of each colour the surface
 gives back: its colour $c$ divided by $\pi$, because the light that arrives leaves in every direction of a half sphere.
@@ -203,8 +203,8 @@ The scene has two lights:
 - a `DirectionalLight`, the sun, whose direction goes from its position to its target, the origin by default; all
   its rays are parallel;
 - a `HemisphereLight`, which has a sky colour and a ground colour. three.js mixes them by how far the normal
-  points towards the light's direction, up here: the weight is $w = \tfrac12(\mathbf{n} \cdot \mathbf{u}) +
-  \tfrac12$, so a normal pointing up gets the sky colour, one pointing down the ground colour.
+  points towards the light's direction, up here: the weight is $`w = \tfrac12(\mathbf{n} \cdot \mathbf{u}) +
+  \tfrac12`$, so a normal pointing up gets the sky colour, one pointing down the ground colour.
 
 ### Worked example
 
@@ -280,9 +280,9 @@ repetition has no jump.
 `OrbitControls` move the camera on a sphere around a `target`. In spherical coordinates, with radius $r$,
 polar angle $\varphi$ measured from $+y$ and azimuth $\theta$, the camera stands at
 
-$$
+```math
 \mathbf{c} = \mathbf{t} + r\,(\sin\varphi \sin\theta,\ \cos\varphi,\ \sin\varphi \cos\theta)
-$$
+```
 
 The scene starts with the camera $(6.4, 2.9, 10.5)$ away from the target: $r = 12.63$,
 $\varphi = \arccos(2.9/12.63) = 76.73^\circ$ and $\theta = \arctan(6.4/10.5) = 31.36^\circ$. `maxPolarAngle = Math.PI * 0.5`

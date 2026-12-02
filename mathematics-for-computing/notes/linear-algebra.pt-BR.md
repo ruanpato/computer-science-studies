@@ -51,22 +51,22 @@ $$
 Madame Grizelda prepara $x$ poções do sono, $y$ do riso e $z$ de levitação; três ervas dão três equações
 (`examples/potion-shop.txt`):
 
-$$
+```math
 \left[\begin{array}{ccc|c} 0 & 1 & 4 & 13 \\ 2 & 1 & 3 & 19 \\ 1 & 3 & 1 & 21 \end{array}\right]
 \xrightarrow{R_1 \leftrightarrow R_2}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 1 & 4 & 13 \\ 1 & 3 & 1 & 21 \end{array}\right]
 \xrightarrow{R_3 - \frac12 R_1}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 1 & 4 & 13 \\ 0 & 2.5 & -0.5 & 11.5 \end{array}\right]
-$$
+```
 
 Na coluna 2 o maior valor é $2.5$, na linha 3, então as linhas trocam de novo, e o multiplicador é
 $1 / 2.5 = 0.4$:
 
-$$
+```math
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 2.5 & -0.5 & 11.5 \\ 0 & 1 & 4 & 13 \end{array}\right]
 \xrightarrow{R_3 - 0.4 R_2}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 2.5 & -0.5 & 11.5 \\ 0 & 0 & 4.2 & 8.4 \end{array}\right]
-$$
+```
 
 Substituição regressiva: $z = 8.4 / 4.2 = 2$, depois $y = (11.5 + 0.5 \cdot 2) / 2.5 = 5$, depois
 $x = (19 - 5 - 3 \cdot 2) / 2 = 4$. O programa imprime essas etapas com `solve --steps`.
@@ -74,7 +74,7 @@ $x = (19 - 5 - 3 \cdot 2) / 2 = 4$. O programa imprime essas etapas com `solve -
 ### Por que pivotear
 
 Sem a primeira troca, a eliminação dividiria por $0$. Um pivô minúsculo em vez de zero é pior, porque nada o
-detém. Tome $A = \begin{bmatrix} 10^{-20} & 1 \\ 1 & 1 \end{bmatrix}$ e $b = (1, 2)$, cuja solução está muito
+detém. Tome $`A = \begin{bmatrix} 10^{-20} & 1 \\ 1 & 1 \end{bmatrix}`$ e $b = (1, 2)$, cuja solução está muito
 perto de $(1, 1)$. O multiplicador é $10^{20}$, e a segunda linha vira $1 - 10^{20}$, que arredonda para
 $-10^{20}$: a informação do $1$ se perdeu, e a substituição regressiva devolve $x_1 = 0$. Com a troca o
 multiplicador é $10^{-20}$ e as duas incógnitas saem certas. O pivoteamento parcial mantém todo
@@ -114,13 +114,13 @@ A matriz das poções trocou as linhas 1 e 2, depois as linhas 2 e 3, então as 
 3 e 1 de $A$. Os multiplicadores $\tfrac12$ e $0.4$ vão para $L$, mudando de lugar com as suas linhas quando
 as linhas trocam:
 
-$$
+```math
 \underbrace{\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{bmatrix}}_{P}
 \underbrace{\begin{bmatrix} 0 & 1 & 4 \\ 2 & 1 & 3 \\ 1 & 3 & 1 \end{bmatrix}}_{A}
 =
 \underbrace{\begin{bmatrix} 1 & 0 & 0 \\ 0.5 & 1 & 0 \\ 0 & 0.4 & 1 \end{bmatrix}}_{L}
 \underbrace{\begin{bmatrix} 2 & 1 & 3 \\ 0 & 2.5 & -0.5 \\ 0 & 0 & 4.2 \end{bmatrix}}_{U}.
-$$
+```
 
 A linha 2 de $LU$ é $0.5 \cdot (2, 1, 3) + (0, 2.5, -0.5) = (1, 3, 1)$, a linha 3 de $A$, como deve ser.
 
@@ -146,20 +146,20 @@ de modo que `A[perm] == L @ U`. `LU.solve`, `LU.determinant` e `LU.inverse` segu
 
 Alguns sistemas ampliam pequenas mudanças nos seus dados. O **número de condição**
 
-$$
+```math
 \kappa(A) = \lVert A \rVert \, \lVert A^{-1} \rVert \ge 1
-$$
+```
 
 limita a ampliação: se $b$ muda de $\delta b$, a solução muda de $\delta x$ com
 
-$$
+```math
 \frac{\lVert \delta x \rVert}{\lVert x \rVert} \le \kappa(A) \, \frac{\lVert \delta b \rVert}{\lVert b \rVert}.
-$$
+```
 
 Ele é do problema, não do algoritmo. Um bom algoritmo é *regressivamente estável* (*backward stable*): devolve
 a solução exata de um problema vizinho, $(A + \delta A)\hat{x} = b$ com $\lVert \delta A \rVert / \lVert A \rVert$
 um múltiplo pequeno de $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$. A eliminação com pivoteamento
-parcial é regressivamente estável na prática, então o seu erro relativo é cerca de $\kappa(A)\,\varepsilon$, e
+parcial é regressivamente estável na prática, então o seu erro relativo é cerca de $`\kappa(A)\,\varepsilon`$, e
 $\log_{10} \kappa(A)$ é mais ou menos o número de dígitos perdidos. O código usa a norma 1, a maior soma de
 $|a_{ij}|$ numa coluna.
 
@@ -167,11 +167,11 @@ $|a_{ij}|$ numa coluna.
 
 Dois agrimensores dão duas retas quase paralelas (`examples/wobbly-bridge.txt`):
 
-$$
+```math
 A = \begin{bmatrix} 1 & 1 \\ 1 & 1.0001 \end{bmatrix},\quad
 A^{-1} = \begin{bmatrix} 10001 & -10000 \\ -10000 & 10000 \end{bmatrix},\quad
 \kappa_1(A) = 2.0001 \cdot 20001 \approx 40004.
-$$
+```
 
 Com $b = (2, 2.0001)$ a solução é $(1, 1)$. Mude $b_2$ de $0.0001$ e $\delta x = A^{-1} \delta b = (-1, 1)$:
 a solução vai para $(0, 2)$. Uma mudança de $5 \times 10^{-5}$ em $b$, relativa ao seu tamanho, virou uma
@@ -224,14 +224,14 @@ $\le 0$ quer dizer que a matriz não é positiva definida, ao menos não em pont
 
 Ajuste $y = c_0 + c_1 t$ a $(0, 1)$, $(1, 2)$, $(2, 4)$:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix},\;
 A^\top A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix},\;
 A^\top y = \begin{bmatrix} 7 \\ 10 \end{bmatrix}
 \;\Rightarrow\;
 \begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}
 \begin{bmatrix} 7 \\ 10 \end{bmatrix} = \begin{bmatrix} 5/6 \\ 3/2 \end{bmatrix}.
-$$
+```
 
 Os valores ajustados são $(0.833, 2.333, 3.833)$, o resíduo é $r = (1/6, -1/3, 1/6)$, e de fato
 $A^\top r = (0, 0)$. Para as onze leituras de Sir Slimesalot, `run fit examples/snail-race.txt` dá
@@ -242,10 +242,10 @@ $c_1 \approx 3.12$ cm por minuto.
 $\kappa(A^\top A) = \kappa(A)^2$ na norma 2: formar $A^\top A$ eleva o número de condição ao quadrado antes de
 qualquer resolução. A **matriz de Läuchli** mostra o caso extremo:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 1 \\ \epsilon & 0 \\ 0 & \epsilon \end{bmatrix},\qquad
 A^\top A = \begin{bmatrix} 1 + \epsilon^2 & 1 \\ 1 & 1 + \epsilon^2 \end{bmatrix}.
-$$
+```
 
 Para $\epsilon = 10^{-8}$, $\epsilon^2 = 10^{-16}$ fica abaixo de $\varepsilon/2$, então $1 + \epsilon^2$
 arredonda para $1$ e a $A^\top A$ calculada é singular, embora $A$ tenha colunas independentes e
@@ -259,13 +259,13 @@ $$
 $$
 
 e só o primeiro termo depende de $x$: resolva $Rx = Q^\top b$ por substituição regressiva. $R$ tem o número de
-condição de $A$, não o seu quadrado. Para a matriz de Läuchli com $b = A\,(1, 1)$, o QR devolveu $(1, 1)$ com
+condição de $A$, não o seu quadrado. Para a matriz de Läuchli com $`b = A\,(1, 1)`$, o QR devolveu $(1, 1)$ com
 um erro abaixo de $10^{-15}$ no contêiner.
 
 Para os três pontos acima, Gram-Schmidt nas colunas dá $q_1 = (1, 1, 1)/\sqrt{3}$, $r_{11} = \sqrt{3}$,
-$r_{12} = q_1 \cdot (0, 1, 2) = \sqrt{3}$, depois $(0, 1, 2) - \sqrt{3}\, q_1 = (-1, 0, 1)$, então
-$r_{22} = \sqrt{2}$ e $q_2 = (-1, 0, 1)/\sqrt{2}$. Aí $Q^\top y = (7/\sqrt{3},\, 3/\sqrt{2})$, e
-$\sqrt{2}\, c_1 = 3/\sqrt{2}$ dá $c_1 = 3/2$, e $\sqrt{3}\, c_0 + \sqrt{3} \cdot 3/2 = 7/\sqrt{3}$ dá
+$r_{12} = q_1 \cdot (0, 1, 2) = \sqrt{3}$, depois $`(0, 1, 2) - \sqrt{3}\, q_1 = (-1, 0, 1)`$, então
+$r_{22} = \sqrt{2}$ e $q_2 = (-1, 0, 1)/\sqrt{2}$. Aí $`Q^\top y = (7/\sqrt{3},\, 3/\sqrt{2})`$, e
+$`\sqrt{2}\, c_1 = 3/\sqrt{2}`$ dá $c_1 = 3/2$, e $`\sqrt{3}\, c_0 + \sqrt{3} \cdot 3/2 = 7/\sqrt{3}`$ dá
 $c_0 = 5/6$, como antes.
 
 ### Reflexões de Householder
@@ -294,7 +294,7 @@ $v \propto (8, 4, 0)$ e $Hx = (-5, 0, 0)$.
 `linear_algebra/cholesky.py` tem `cholesky`; `linear_algebra/qr.py` tem `householder_vector` e
 `qr_decompose`; `linear_algebra/least_squares.py` tem `lstsq_normal`, que é
 `cholesky_solve(cholesky(A.T @ A), A.T @ b)`, e `lstsq_qr`, que recusa uma entrada da diagonal de $R$ abaixo
-de $\max(m, n)\,\varepsilon \max_j |r_{jj}|$, como colunas dependentes.
+de $`\max(m, n)\,\varepsilon \max_j |r_{jj}|`$, como colunas dependentes.
 
 ## Autovalores por iteração
 
@@ -330,7 +330,7 @@ $-2$, ele nunca se acomoda.
 
 ### Exemplo resolvido
 
-$A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ tem autovalores $3$ e $1$. A partir de $x_0 = (1, 0)$:
+$`A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$ tem autovalores $3$ e $1$. A partir de $x_0 = (1, 0)$:
 
 | $k$ | $x_k$ (a menos do comprimento) | $\lambda_k = x_k^\top A x_k / x_k^\top x_k$ | erro | razão dos erros |
 |---|---|---|---|---|
@@ -363,7 +363,7 @@ $$
 e o método da potência em $B$ acha $\lambda_2$. Para uma matriz de covariância, esses são as *componentes
 principais*: as direções em que os dados mais se espalham. Os três autopares da covariância dos dragões são
 $5.66$, $1.44$ e $0.40$, e o primeiro, quase só envergadura e comprimento da chama, explica
-$5.66 / 7.5 \approx 75$% da variância total $\mathrm{tr}\,A = 7.5$.
+$5.66 / 7.5 \approx 75$% da variância total $`\mathrm{tr}\,A = 7.5`$.
 
 ### Custo
 

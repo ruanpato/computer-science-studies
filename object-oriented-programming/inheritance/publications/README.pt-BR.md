@@ -93,7 +93,7 @@ $ printf '7\n0\n' | ./run object-oriented-programming/inheritance/publications r
 
 - **Sobrescrita.** `WeeklyPublication` sobrescreve `calculateAnnualFee` e `printData`; o menu os chama em
   cada objeto, e a classe do objeto decide qual versão roda. Com um preço de exemplar $p$, a anuidade mensal
-  é $12\,p$ e a semanal $52\,(p + 0.05\,p)$.
+  é $`12\,p`$ e a semanal $`52\,(p + 0.05\,p)`$.
 - **Encapsulamento.** Os atributos são privados, com getters e setters; a publicação semanal acessa o preço
   da sua superclasse por `getIssuePrice`.
 

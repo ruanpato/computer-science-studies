@@ -40,7 +40,7 @@ segue um caminho pelo código, cujo comprimento pode ser contado numa listagem.
 
 ### Exemplo resolvido
 
-$S(n, k) = k\,S(n-1, k) + S(n-1, k-1)$, com 1 quando $k = n$ e 0 quando $k = 0$. A rotina à mão tem três caminhos:
+$`S(n, k) = k\,S(n-1, k) + S(n-1, k-1)`$, com 1 quando $k = n$ e 0 quando $k = 0$. A rotina à mão tem três caminhos:
 
 | Tipo de chamada | O caminho à mão | Comprimento |
 |---|---|---:|

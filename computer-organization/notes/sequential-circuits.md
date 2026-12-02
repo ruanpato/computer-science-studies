@@ -109,9 +109,9 @@ number that was never counted.
 
 With $n$ bits the last one settles $n t$ after the edge, so the clock period cannot be shorter than that:
 
-$$
+```math
 T_{\text{ripple}} \ge n \, t
-$$
+```
 
 In a synchronous counter all the bits change $t$ after the edge, together, at the price of a combinational
 circuit that computes the next count. That is the rule of most designs: one clock for everything, and
@@ -204,9 +204,9 @@ a latch.
 The same question, the longest beginning of the pattern that the last bits end with, answers every entry
 of the table for any pattern $p$ of $m$ bits. With state $k$ meaning that the first $k$ bits match:
 
-$$
+```math
 \delta(k, x) = \max \{\, j \le m : p_1 \dots p_j \text{ is the end of } p_1 \dots p_k x \,\}
-$$
+```
 
 The table has $m + 1$ rows and two columns. It does not depend on the input that comes later, so it can be
 computed before the circuit exists: in VHDL, a function that gives a constant runs when the design is

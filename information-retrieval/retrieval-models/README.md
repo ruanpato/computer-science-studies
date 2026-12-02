@@ -119,7 +119,7 @@ The results after the second one are not shown here.
 
 ## The models
 
-With $N$ documents, $\mathrm{df}_t$ of them with the term $t$, $\mathrm{tf}_{t,d}$ occurrences of it in the document
+With $N$ documents, $`\mathrm{df}_t`$ of them with the term $`t`$, $`\mathrm{tf}_{t,d}`$ occurrences of it in the document
 $d$, and $|d|$ the indexed tokens of $d$:
 
 - **Boolean**: a document matches the expression or not. NOT binds tighter than AND, and AND tighter than OR; two
@@ -128,16 +128,16 @@ $d$, and $|d|$ the indexed tokens of $d$:
 - **TF-IDF and cosine**: the weight of a term is
   $w = (1 + \ln \mathrm{tf}_{t,d}) \cdot \ln(N / \mathrm{df}_t)$, in the document and in the query, and the score is
 
-$$
+```math
 \mathrm{score}(q, d) = \frac{\sum_t w_{t,q} \, w_{t,d}}{\lVert w_q \rVert \, \lVert w_d \rVert}
-$$
+```
 
 - **BM25**, with $k_1 = 1.2$ and $b = 0.75$ unless the sweep says otherwise:
 
-$$
+```math
 \mathrm{score}(q, d) = \sum_{t \in q} \ln\left(1 + \frac{N - \mathrm{df}_t + 0.5}{\mathrm{df}_t + 0.5}\right)
 \cdot \frac{\mathrm{tf}_{t,d} \, (k_1 + 1)}{\mathrm{tf}_{t,d} + k_1 \left(1 - b + b \, |d| / \overline{|d|}\right)}
-$$
+```
 
 Equal scores keep the order of the collection, so a query always gives the same list.
 

@@ -40,7 +40,7 @@ path through the code, whose length can be counted in a listing.
 
 ### Worked example
 
-$S(n, k) = k\,S(n-1, k) + S(n-1, k-1)$, with 1 when $k = n$ and 0 when $k = 0$. The routine by hand has three paths:
+$`S(n, k) = k\,S(n-1, k) + S(n-1, k-1)`$, with 1 when $k = n$ and 0 when $k = 0$. The routine by hand has three paths:
 
 | Kind of call | The path by hand | Length |
 |---|---|---:|

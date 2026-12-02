@@ -22,9 +22,9 @@ Let a collection have $N$ tokens, with the word $a$ occurring $n_a$ times, $b$ o
 $ab$ occurring $n_{ab}$ times. The **pointwise mutual information** compares the pair with what two independent
 words would give:
 
-$$
+```math
 \mathrm{PMI}(a, b) = \log \frac{P(a, b)}{P(a)\,P(b)} = \log \frac{n_{ab}\,N}{n_a\,n_b}
-$$
+```
 
 It is 0 at chance. It has no fixed top, and it is largest for rare words: two words that occur once each, side by
 side, get the highest score of all. Dividing by its own largest value for that count gives the **normalised** PMI,
@@ -92,9 +92,9 @@ $\theta$ and $\phi$ can be integrated out of the equations, which leaves only th
 **Gibbs sampling** then visits the tokens one by one. It forgets the topic of the token, and draws it again given
 the topics of all the others:
 
-$$
+```math
 P(z_i = k \mid z_{-i}, w) \;\propto\; (n_{dk} + \alpha)\;\frac{n_{kw} + \beta}{n_k + V\beta}
-$$
+```
 
 where, without counting the token itself, $n_{dk}$ is the number of tokens of the document in topic $k$, $n_{kw}$
 the number of times the word is in topic $k$ over the whole collection, $n_k$ the number of tokens in topic $k$, and
@@ -197,9 +197,9 @@ each other, or that another seed would find the same ones.
 **Non-negative matrix factorisation** (NMF) has no story. It looks for two matrices without negative numbers whose
 product is close to $X$:
 
-$$
+```math
 X \approx W H, \qquad W \ge 0,\; H \ge 0
-$$
+```
 
 The $K$ rows of $H$ are the topics, over the words, and the rows of $W$ are the documents, over the topics. Since
 nothing can be negative, parts can only be added, and each part tends to be a recognisable group of words. It is

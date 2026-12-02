@@ -124,7 +124,7 @@ nobody declared, a number that is not a probability. Arrows that go round in a c
   chain or a fork by an observed variable, a collider by not being observed, and nothing below it either (d-separation).
 - **Enumeration.** Add the product of the tables over every combination of the hidden variables: $O(d^h)$.
 - **Variable elimination.** For each hidden variable, multiply the factors that mention it and add over its states:
-  $O(n\, d^{w+1})$, where $w$ depends on the order.
+  $`O(n\, d^{w+1})`$, where $w$ depends on the order.
 - **Rejection sampling.** Draw worlds, and keep the ones that agree with the evidence, a share $P(\mathbf{e})$ of them.
 - **Likelihood weighting.** Fix the evidence, draw the rest, and weigh each world by the probability of the evidence given its
   parents.

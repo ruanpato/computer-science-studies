@@ -112,9 +112,9 @@ nunca foi contado.
 Com $n$ bits, o último se estabiliza $n t$ depois da borda, então o período do clock não pode ser menor do
 que isso:
 
-$$
+```math
 T_{\text{ripple}} \ge n \, t
-$$
+```
 
 Num contador síncrono todos os bits mudam $t$ depois da borda, juntos, ao preço de um circuito combinacional
 que calcula a próxima contagem. Essa é a regra da maioria dos projetos: um clock para tudo, e portas só entre
@@ -207,9 +207,9 @@ latch.
 A mesma pergunta, o maior começo do padrão com que os últimos bits terminam, responde cada casa da tabela
 para qualquer padrão $p$ de $m$ bits. Com o estado $k$ significando que os primeiros $k$ bits casam:
 
-$$
+```math
 \delta(k, x) = \max \{\, j \le m : p_1 \dots p_j \text{ é o fim de } p_1 \dots p_k x \,\}
-$$
+```
 
 A tabela tem $m + 1$ linhas e duas colunas. Ela não depende da entrada que vem depois, então pode ser
 calculada antes de o circuito existir: em VHDL, uma função que dá uma constante roda quando o projeto é

@@ -142,9 +142,9 @@ bit is still the full-adder sum: `sum(1) <= x(1) xor y(1) xor carry(1);` in
 
 In **two's complement** with $n$ bits, the top bit has a negative weight:
 
-$$
+```math
 x = -x_{n-1} \, 2^{n-1} + \sum_{i=0}^{n-2} x_i \, 2^i
-$$
+```
 
 Six bits go from $-32$ (`100000`) to $31$ (`011111`). To change the sign of a number, invert every bit and
 add 1: $7$ is `000111`, its bits inverted are `111000`, and one more is `111001`, which is

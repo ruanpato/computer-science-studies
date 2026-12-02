@@ -44,9 +44,9 @@ chave errada produz muitos pares que a língua não tem, e eles a denunciam.
 
 Em um corpus, conte quantas vezes cada letra $b$ vem depois de cada $a$, e estime
 
-$$
+```math
 P(b \mid a) = \frac{c(ab) + k}{c(a) + k\,|A|},
-$$
+```
 
 em que $|A|$ é o número de símbolos, 27 com o separador de palavras, e $k = 0{,}5$ evita uma probabilidade
 zero para um par que o corpus nunca teve. Esse é um modelo de bigramas cujas unidades são letras, o caso mais
@@ -156,9 +156,9 @@ A mesma pontuação com $P(c \mid ab)$, a probabilidade de uma letra dadas as **
 *nha* e *que* são pedaços inteiros de português. Há $27^3 = 19.683$ trios, muitos deles raros, então a
 estimativa se apoia nos pares onde o corpus tem pouco a dizer:
 
-$$
+```math
 P(c \mid ab) = \frac{c(abc) + \mu\, P(c \mid b)}{c(ab) + \mu}, \qquad \mu = 4 .
-$$
+```
 
 Cada passo custa agora uma soma sobre os trios diferentes do texto cifrado para cada uma das 325 vizinhas. Por
 isso o trabalho sobe nos pares a partir de muitas chaves, e só os cinco melhores fins sobem de novo nos trios.

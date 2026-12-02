@@ -37,9 +37,9 @@ flowchart LR
 So the probability of a path $q = q_1 \dots q_T$ together with the symbols $o = o_1 \dots o_T$ is a plain
 product:
 
-$$
+```math
 P(o, q) = \pi_{q_1}\, b_{q_1}(o_1) \prod_{t=2}^{T} a_{q_{t-1} q_t}\, b_{q_t}(o_t).
-$$
+```
 
 ### Worked example
 
@@ -72,23 +72,23 @@ $P(o) = \sum_q P(o, q) = 0.0244$.
 ### How it works
 
 Many paths share their beginning, and the **forward** algorithm adds those beginnings once. Let
-$\alpha_t(i) = P(o_1 \dots o_t,\; q_t = i)$: the probability of what was seen up to $t$ and of being in state
+$`\alpha_t(i) = P(o_1 \dots o_t,\; q_t = i)`$: the probability of what was seen up to $t$ and of being in state
 $i$ now. To be in $j$ at $t$, the process was in some $i$ at $t - 1$, moved to $j$, and emitted $o_t$ there:
 
-$$
+```math
 \alpha_1(i) = \pi_i\, b_i(o_1), \qquad
 \alpha_t(j) = \Big[\sum_{i=1}^{N} \alpha_{t-1}(i)\, a_{ij}\Big]\, b_j(o_t), \qquad
 P(o) = \sum_{i=1}^{N} \alpha_T(i).
-$$
+```
 
 The **backward** algorithm does the same from the end. With
 $\beta_t(i) = P(o_{t+1} \dots o_T \mid q_t = i)$, what is still to come given the current state:
 
-$$
+```math
 \beta_T(i) = 1, \qquad
 \beta_t(i) = \sum_{j=1}^{N} a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j), \qquad
 P(o) = \sum_{i=1}^{N} \pi_i\, b_i(o_1)\, \beta_1(i).
-$$
+```
 
 ### Worked example
 
@@ -156,9 +156,9 @@ Which weather explains the cat? The question has two answers, and they can diffe
 Forward and backward together give the **posterior** of each state at each position, given the whole
 sequence:
 
-$$
+```math
 \gamma_t(i) = P(q_t = i \mid o) = \frac{\alpha_t(i)\, \beta_t(i)}{P(o)}.
-$$
+```
 
 For Sir Pounce, $\gamma_1(S) = 0.35 \cdot 0.056 / 0.0244 = 0.8033$, $\gamma_2(S) = 0.4426$ and
 $\gamma_3(S) = 0.2623$. **Posterior decoding** takes the best state at each position, here S, R, R. It makes
@@ -170,11 +170,11 @@ the expected number of right states as large as possible.
 in place of the sum, and a note of where each maximum came from. Let $\delta_t(j)$ be the probability of the
 best path that ends in $j$ at $t$:
 
-$$
+```math
 \delta_1(i) = \pi_i\, b_i(o_1), \qquad
 \delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big]\, b_j(o_t), \qquad
 \psi_t(j) = \arg\max_i \big[\delta_{t-1}(i)\, a_{ij}\big].
-$$
+```
 
 The best path ends at $q_T = \arg\max_i \delta_T(i)$ and is read backwards: $q_{t-1} = \psi_t(q_t)$. It is
 right to forget the losers because of the Markov assumption: what comes after $j$ does not depend on how $j$
@@ -242,16 +242,11 @@ followed by $j$. They were not seen, but a model gives each path a posterior pro
 
 1. **Expectation.** With the current tables, run forward and backward and compute $\gamma_t(i)$ and the
    posterior of each move,
-   $$
-   \xi_t(i, j) = P(q_t = i, q_{t+1} = j \mid o)
-   = \frac{\alpha_t(i)\, a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)}{P(o)}.
-   $$
+
+   $`\displaystyle \xi_t(i, j) = P(q_t = i, q_{t+1} = j \mid o) = \frac{\alpha_t(i)\, a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)}{P(o)}.`$
 2. **Maximisation.** Replace each table by the shares of the expected counts:
-   $$
-   \pi_i' = \gamma_1(i), \qquad
-   a_{ij}' = \frac{\sum_{t=1}^{T-1} \xi_t(i, j)}{\sum_{t=1}^{T-1} \gamma_t(i)}, \qquad
-   b_i'(k) = \frac{\sum_{t:\, o_t = k} \gamma_t(i)}{\sum_{t=1}^{T} \gamma_t(i)}.
-   $$
+
+   $`\displaystyle \pi_i' = \gamma_1(i), \qquad a_{ij}' = \frac{\sum_{t=1}^{T-1} \xi_t(i, j)}{\sum_{t=1}^{T-1} \gamma_t(i)}, \qquad b_i'(k) = \frac{\sum_{t:\, o_t = k} \gamma_t(i)}{\sum_{t=1}^{T} \gamma_t(i)}.`$
 
 With several sequences, the counts of all of them are added before dividing.
 
@@ -260,11 +255,11 @@ With several sequences, the counts of all of them are added before dividing.
 This is the argument of expectation-maximisation. Write $\theta$ for the current tables and $\theta'$ for any
 others. The logarithm is concave, so Jensen's inequality gives
 
-$$
+```math
 \ln \frac{P(o \mid \theta')}{P(o \mid \theta)}
 = \ln \sum_q P(q \mid o, \theta)\, \frac{P(o, q \mid \theta')}{P(o, q \mid \theta)}
 \;\ge\; \sum_q P(q \mid o, \theta)\, \ln \frac{P(o, q \mid \theta')}{P(o, q \mid \theta)}.
-$$
+```
 
 The right side is zero for $\theta' = \theta$, so the $\theta'$ that makes it largest makes it at least zero.
 And that $\theta'$ is easy to find: $\ln P(o, q \mid \theta')$ is a sum of logarithms of entries of the

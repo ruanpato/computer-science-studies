@@ -47,21 +47,21 @@ flowchart LR
 
 Three paths have exactly two successes: SSF, SFS and FSS. Each one has probability $p^2 q$, because the
 order of the factors does not change the product, and the three are disjoint, so their probabilities add:
-$P(X = 2) = 3\,p^2 q$.
+$`P(X = 2) = 3\,p^2 q`$.
 
 In general, every sequence with $x$ successes and $n - x$ failures has probability $p^x q^{n-x}$, and there
 are as many such sequences as ways of choosing which $x$ of the $n$ trials succeed. That number is the
 binomial coefficient:
 
-$$
+```math
 \binom{n}{x} = \frac{n!}{x!\,(n - x)!}
-$$
+```
 
 so the **probability mass function** is
 
-$$
+```math
 P(X = x) = \binom{n}{x}\, p^x\, (1 - p)^{n - x}, \qquad x = 0, 1, \ldots, n.
-$$
+```
 
 The probabilities add up to 1, because they are the terms of the binomial theorem:
 $\sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$.
@@ -70,9 +70,9 @@ $\sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$.
 
 The test case `exactly-2-of-5` of the calculator asks for $n = 5$, $x = 2$ and $p = 0.1$, so $q = 0.9$:
 
-$$
+```math
 \binom{5}{2} = \frac{5!}{2!\,3!} = \frac{120}{2 \cdot 6} = 10
-$$
+```
 
 $$
 P(X = 2) = 10 \cdot 0.1^2 \cdot 0.9^3 = 10 \cdot 0.01 \cdot 0.729 = 0.0729
@@ -176,17 +176,17 @@ $O(n^2)$ multiplications; with $n \le 20$ that is a few hundred.
 
 Write $X$ as a sum of indicators: $I_k = 1$ when trial $k$ succeeds and $0$ when it fails, so
 $X = I_1 + I_2 + \cdots + I_n$. Each indicator has mean $E[I_k] = 1 \cdot p + 0 \cdot q = p$, and, since
-$I_k^2 = I_k$, variance $\mathrm{Var}(I_k) = E[I_k^2] - E[I_k]^2 = p - p^2 = p\,q$. The mean of a sum is the
+$I_k^2 = I_k$, variance $`\mathrm{Var}(I_k) = E[I_k^2] - E[I_k]^2 = p - p^2 = p\,q`$. The mean of a sum is the
 sum of the means, and the variance of a sum of independent variables is the sum of their variances, so
 
-$$
+```math
 E[X] = n\,p, \qquad \mathrm{Var}(X) = n\,p\,(1 - p), \qquad \sigma = \sqrt{n\,p\,(1 - p)}.
-$$
+```
 
 ### Worked example
 
 For $n = 5$ and $p = 0.1$, $E[X] = 0.5$ and $\mathrm{Var}(X) = 5 \cdot 0.1 \cdot 0.9 = 0.45$. The table above
-agrees: $\sum x\,P(X = x) = 0.32805 + 2 \cdot 0.0729 + 3 \cdot 0.0081 + 4 \cdot 0.00045 + 5 \cdot 0.00001 = 0.5$.
+agrees: $`\sum x\,P(X = x) = 0.32805 + 2 \cdot 0.0729 + 3 \cdot 0.0081 + 4 \cdot 0.00045 + 5 \cdot 0.00001 = 0.5`$.
 
 For the case `every-condition-13-of-20`, $E[X] = 20 \cdot 0.42 = 8.4$ and
 $\sigma = \sqrt{20 \cdot 0.42 \cdot 0.58} = \sqrt{4.872} \approx 2.21$. Thirteen successes lie about two
@@ -196,7 +196,7 @@ standard deviations above the mean, which is why $P(X \ge 13)$ is only about 3%.
 
 The programs in C and Fortran do not print the mean or the variance; the formulas above give them from $n$
 and $p$. The web version shows both, with $\sigma$, under the table of probabilities, and its tests check
-that $\sum k\,P(X = k)$ and $\sum k^2 P(X = k) - (np)^2$ give $np$ and $np(1-p)$ for $n$ up to 1000.
+that $`\sum k\,P(X = k)`$ and $\sum k^2 P(X = k) - (np)^2$ give $np$ and $np(1-p)$ for $n$ up to 1000.
 
 ## Large n: logarithms
 
@@ -286,8 +286,8 @@ return Array.from({ length: n + 1 }, (_, k) =>
   largest value is about $9.22 \times 10^{18}$, but $21! \approx 5.11 \times 10^{19}$ does not. That is why the
   programs in C and Fortran stop at $n = 20$. Computing $\binom{n}{x}$ as a product of $x$ fractions, or
   adding logarithms, as the web version does, goes much further.
-- **Subtracting from 1 for a small tail.** For $n = 1000$ and $p = 0.5$, $P(X \ge 600) \approx 1.364232 \times
-  10^{-10}$. Computed as $1 - P(X < 600)$, with $P(X < 600) \approx 0.99999999986$, the subtraction keeps
+- **Subtracting from 1 for a small tail.** For $n = 1000$ and $p = 0.5$, $`P(X \ge 600) \approx 1.364232 \times
+  10^{-10}`$. Computed as $1 - P(X < 600)$, with $P(X < 600) \approx 0.99999999986$, the subtraction keeps
   only the last few digits of a double and gives $1.3611 \times 10^{-10}$, 0.2% off. Adding the terms from
   600 to 1000, as the calculator does, gives $1.364232078037 \times 10^{-10}$, within a relative
   $3 \times 10^{-12}$ of the exact value.

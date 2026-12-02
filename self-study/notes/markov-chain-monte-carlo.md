@@ -13,12 +13,12 @@ explains why that works, three ways of doing it, and how to tell when it went wr
 
 ## Draws instead of integrals
 
-Let $p(x)$ be a density known up to a constant, such as $p(\theta \mid y) \propto p(y \mid \theta)\, p(\theta)$. What one
+Let $p(x)$ be a density known up to a constant, such as $`p(\theta \mid y) \propto p(y \mid \theta)\, p(\theta)`$. What one
 wants from it are averages: a mean, a variance, the probability of an interval. With draws $x_1, \dots, x_n$ from $p$,
 
-$$
+```math
 \mathrm{E}\, f(x) \approx \frac1n \sum_{t=1}^{n} f(x_t),
-$$
+```
 
 and this also works when the draws come from a Markov chain with stationary distribution $p$. They are not independent,
 so more of them are needed, and the first ones depend on where the chain started, so they are thrown away (the
@@ -35,7 +35,7 @@ The sampler is given the prior times the likelihood and has to find them.
 From the current state $x$:
 
 1. **propose** a state $y$ from some distribution $q(x, y)$, such as a normal around $x$;
-2. compute the ratio $r = \dfrac{p(y)\, q(y, x)}{p(x)\, q(x, y)}$;
+2. compute the ratio $`r = \dfrac{p(y)\, q(y, x)}{p(x)\, q(x, y)}`$;
 3. **accept** $y$ with probability $\min(1, r)$. Otherwise stay in $x$, and count $x$ once more.
 
 The constant of $p$ appears above and below, and cancels. A step uphill is always accepted and a step downhill sometimes.
@@ -45,17 +45,17 @@ When $q$ is symmetric it cancels too, and the rule is the one of Metropolis, $r 
 
 The chain moves from $x$ to another state $y$ with probability $P(x, y) = q(x, y) \min(1, r)$. Multiply by $p(x)$:
 
-$$
+```math
 p(x)\, P(x, y) = p(x)\, q(x, y) \min\left(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\right)
 = \min\big(p(x)\, q(x, y),\ p(y)\, q(y, x)\big).
-$$
+```
 
 The right side does not change when $x$ and $y$ trade places, so $p(x) P(x, y) = p(y) P(y, x)$. This is
 [**detailed balance**](markov-chains.md#detailed-balance): as much flows from $x$ to $y$ as back. Adding over $x$,
 
-$$
+```math
 \sum_x p(x)\, P(x, y) = p(y) \sum_x P(y, x) = p(y),
-$$
+```
 
 so one more step does not change $p$, which is what stationary means. If the proposals can reach every place where
 $p > 0$, the stationary distribution is the only one. With continuous states the sums become integrals, and the argument is
@@ -150,9 +150,9 @@ over every block is a **sweep**. It needs a model whose conditional distribution
 
 An update of the block $a$ given the rest $b$ goes from $(a, b)$ to $(a', b)$ with probability $p(a' \mid b)$. Then
 
-$$
+```math
 p(a, b)\, p(a' \mid b) = p(b)\, p(a \mid b)\, p(a' \mid b),
-$$
+```
 
 which is the same when $a$ and $a'$ trade places. Each update satisfies detailed balance, so each one leaves $p$ as it
 is, and so does one after the other. It is also Metropolis-Hastings with the conditional as the proposal: the ratio is
@@ -172,7 +172,7 @@ Multiplying the prior by the likelihood and keeping what depends on each paramet
 
 $$
 \mu \mid \sigma^2, y \sim N\left(m', \frac{\sigma^2}{k'}\right), \qquad
-\sigma^2 \mid \mu, y \sim \text{Inverse-Gamma}\left(a + \frac{n + 1}{2},\
+\sigma^2 \mid \mu, y \sim \text{Inverse-Gamma}\left(a + \frac{n + 1}{2},
 b + \frac12 \Big[\sum_i (y_i - \mu)^2 + k(\mu - m)^2\Big]\right),
 $$
 
@@ -266,9 +266,9 @@ grass. A slow wave is a chain that moves too little, and parallel bands are chai
 
 With autocorrelations $\rho_k$, the average of $n$ draws has variance
 
-$$
+```math
 \frac{\sigma^2}{n}\, \tau, \qquad \tau = 1 + 2 \sum_{k \ge 1} \rho_k,
-$$
+```
 
 as if there were only $n/\tau$ independent draws, the **effective sample size**. For Gibbs on the ridge
 $\tau = \frac{1 + \rho^2}{1 - \rho^2} = 19.5$, and 20,000 draws are worth 1,025.

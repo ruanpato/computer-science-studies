@@ -83,9 +83,9 @@ pronouns, prepositions, auxiliary verbs. They are the most frequent words of any
 them shrinks the number of tokens a lot and the number of types very little. With $N_\text{words}$ the tokens
 before the list is applied and $N_\text{content}$ after it, the share removed is
 
-$$
+```math
 s = 1 - \frac{N_\text{content}}{N_\text{words}} = 1 - \frac{2\,143\,647}{4\,102\,297} \approx 0.477
-$$
+```
 
 on the CBC collection: almost half of the words go, while the vocabulary loses 265 of its 53,526 types.
 
@@ -134,13 +134,13 @@ suffix and what replaces it:
 
 the candidates are
 
-$$
+```math
 C_p(w) =
 \begin{cases}
-\{w\} \cup E_p(w) & \text{if } w \text{ is in } E_p,\\
+\{w\} \cup E_p(w) & \text{if } w \text{ is in } E_p,\cr
 \{w\} \cup \{\, u r : w = u s,\ (s \to r) \in R_p \,\} & \text{otherwise,}
 \end{cases}
-$$
+```
 
 and the lemmas are the candidates that WordNet lists for that part of speech, $C_p(w) \cap L_p$, in the
 order they were made. The rules are applied once: "knives" gives "knif" by ves → f, which is not a noun, and

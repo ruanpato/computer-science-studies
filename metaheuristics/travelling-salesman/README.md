@@ -203,7 +203,7 @@ with probability $e^{-\Delta / T}$. The temperature $T$ falls by the same factor
 - `neighbours` (20), `start` (1).
 
 **`ants`** is the MAX-MIN ant system. Each ant builds a tour road by road, and prefers roads that are short and roads
-with pheromone: road $ab$ has weight $\tau_{ab}^{\alpha} \, (1/d_{ab})^{\beta}$. After each iteration the pheromone
+with pheromone: road $ab$ has weight $`\tau_{ab}^{\alpha} \, (1/d_{ab})^{\beta}`$. After each iteration the pheromone
 evaporates, and the best tour of the iteration, or every fifth time the best of all, leaves some. It is kept between
 two limits.
 

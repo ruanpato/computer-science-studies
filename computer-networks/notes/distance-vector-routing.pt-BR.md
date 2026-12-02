@@ -52,11 +52,11 @@ Seja $d_x(y)$ o custo do caminho mais barato do roteador $x$ ao roteador $y$, e 
 Todo caminho de $x$ a $y$ começa com um enlace até algum vizinho $v$ e segue a partir de $v$; o mais barato
 segue pelo caminho mais barato a partir de $v$. Daí vem a **equação de Bellman-Ford**:
 
-$$
+```math
 d_x(y) = \min_{v \in N(x)} \bigl\{\, c(x, v) + d_v(y) \,\bigr\}, \qquad d_x(x) = 0.
-$$
+```
 
-O **vetor de distâncias** de $x$ é a lista $D_x = [\, D_x(y) : y \text{ um roteador} \,]$ dos custos que
+O **vetor de distâncias** de $x$ é a lista $`D_x = [\, D_x(y) : y \text{ um roteador} \,]`$ dos custos que
 $x$ conhece hoje. O vizinho $v$ que dá o mínimo é o próximo salto até $y$.
 
 ### Como funciona
@@ -80,9 +80,9 @@ quando chega um vetor D_v do vizinho v, ou o custo de um enlace muda:
 Nenhum roteador espera pelos outros: os vetores chegam em qualquer ordem e cada um pode mudar a tabela. Se
 todos os roteadores mandam o seu vetor ao mesmo tempo, em **rodadas**, então depois da rodada $k$
 
-$$
+```math
 D_x^{(k)}(y) = \min_{v \in N(x)} \bigl\{\, c(x, v) + D_v^{(k-1)}(y) \,\bigr\}
-$$
+```
 
 é o custo do caminho mais barato de $x$ a $y$ que usa no máximo $k$ enlaces. Com $n$ roteadores, um caminho
 mais barato tem no máximo $n - 1$ enlaces, então os vetores param de mudar em no máximo $n - 1$ rodadas.
@@ -102,9 +102,9 @@ roteador 1 lista os custos até os roteadores 1 a 6:
 A rodada 3 é onde o vetor aprende algo que os enlaces não mostram. Para chegar ao roteador 3, o roteador 1
 compara
 
-$$
+```math
 D_1(3) = \min \bigl\{\, c(1, 2) + D_2(3),\; c(1, 3) + D_3(3) \,\bigr\} = \min \{\, 10 + 4,\; 15 + 0 \,\} = 14,
-$$
+```
 
 e o enlace direto, de custo 15, perde para o caminho 1, 2, 4, 3. O caminho mais barato mais longo, de 1 a 6
 ou de 3 a 5, tem 3 enlaces, e por isso os vetores estão estáveis depois da rodada 3.

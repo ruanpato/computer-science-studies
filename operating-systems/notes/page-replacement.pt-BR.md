@@ -62,12 +62,12 @@ substituição**.
 Se um acesso à memória leva $t_m$, uma falta leva $t_f$, e uma fração $p$ das referências são faltas, uma
 referência leva em média
 
-$$
+```math
 t = (1 - p)\,t_m + p\,t_f
-$$
+```
 
 Com $t_m = 100$ ns e $t_f = 8$ ms, uma falta em mil referências dá
-$t = 0{,}999 \cdot 100 + 0{,}001 \cdot 8\,000\,000 = 8099{,}9$ ns: a memória parece 81 vezes mais lenta. Como
+$`t = 0{,}999 \cdot 100 + 0{,}001 \cdot 8\,000\,000 = 8099{,}9`$ ns: a memória parece 81 vezes mais lenta. Como
 um disco é tão mais lento do que a memória, uma política que evita algumas faltas paga por muito raciocínio.
 
 ## Qual página sai

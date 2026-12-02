@@ -268,9 +268,9 @@ word. `cfg cnf examples/palindromes.grammar` shows it: the new start symbol `P0`
 In the normal form a symbol derives a word of two terminals or more only through some $A \to BC$, so a table
 of the parts of the word, from the shortest to the whole, decides membership:
 
-$$
+```math
 T[i, \ell] = \{ A \mid A \to BC,\; B \in T[i, s],\; C \in T[i+s, \ell-s],\; 1 \leq s < \ell \}
-$$
+```
 
 It takes $O(n^3 \cdot |G|)$ time for a word of $n$ terminals. Each cell remembers the first production and
 split found for each symbol, from which the tree is read. In the example above, `x+x` is an `E` and not a

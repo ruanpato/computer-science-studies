@@ -211,9 +211,9 @@ Seja uma folha com de $m$ a $M$ chaves e uma página interna com de $c$ a $C$ fi
 $2 c^{h-2} m$ chaves, quando $h \geq 2$, e no máximo $C^{h-1} M$. Com páginas de 4096 bytes e chaves de 14 bytes, $m = 145$,
 $M = 291$, $c = 114$ e $C = 227$, então uma árvore com três níveis tem
 
-$$
+```math
 \text{de } 2 \times 114 \times 145 = 33\,060 \text{ a } 227^2 \times 291 = 14\,994\,939 \text{ chaves.}
-$$
+```
 
 | Operação | Páginas lidas |
 |---|---|

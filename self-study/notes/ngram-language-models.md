@@ -53,16 +53,16 @@ showed. The vocabulary is then the kept words, `</s>` and `<unk>`, and its size 
 The estimate that makes the training text most likely is the relative frequency, with $h$ the history of
 $n - 1$ words and $c(\cdot)$ a count in the padded training text:
 
-$$
+```math
 P_{\mathrm{MLE}}(w \mid h) = \frac{c(h\,w)}{c(h)}, \qquad c(h) = \sum_{w} c(h\,w).
-$$
+```
 
 ### Worked example
 
 The corpus has three sentences: *o gato come*, *o pato come*, *o gato dorme*. With bigrams, the vocabulary
 is closed (every word is known) and has $|V| = 6$ targets: come, dorme, gato, o, pato and `</s>`.
 
-| Context $h$ | Followers and counts $c(h\,w)$ | $c(h)$ |
+| Context $h$ | Followers and counts $`c(h\,w)`$ | $c(h)$ |
 |---|---|---|
 | `<s>` | o 3 | 3 |
 | o | gato 2, pato 1 | 3 |
@@ -83,13 +83,13 @@ because the cat sleeps but the duck was never seen sleeping. One unseen bigram m
 impossible. In a real corpus most bigrams of new text were never seen, so maximum likelihood is useless on
 it: the probability has to be **smoothed**, moved from what was seen to what was not.
 
-## Laplace and add-$k$ smoothing
+## Laplace and add-$`k`$ smoothing
 
-Pretend every possible n-gram was seen $k$ more times than it was:
+Pretend every possible n-gram was seen $`k`$ more times than it was:
 
-$$
+```math
 P_{\mathrm{add}\text{-}k}(w \mid h) = \frac{c(h\,w) + k}{c(h) + k\,|V|}.
-$$
+```
 
 $k = 1$ is **Laplace smoothing**. In the example, $P(\text{dorme} \mid \text{pato}) = (0 + 1)/(1 + 6) = 1/7$,
 and *o pato dorme* gets
@@ -98,10 +98,10 @@ $$
 P = \frac{4}{9}\cdot\frac{2}{9}\cdot\frac{1}{7}\cdot\frac{2}{7} = \frac{16}{3969}.
 $$
 
-The share of a context that goes to unseen words is $k\,(|V| - N_{1+}(h\,\cdot))/(c(h) + k|V|)$, where
-$N_{1+}(h\,\cdot)$ is the number of different words seen after $h$. With $|V| = 8000$ and a context seen 5
+The share of a context that goes to unseen words is $`k\,(|V| - N_{1+}(h\,\cdot))/(c(h) + k|V|)`$, where
+$`N_{1+}(h\,\cdot)`$ is the number of different words seen after $h$. With $|V| = 8000$ and a context seen 5
 times, Laplace gives more than 99.8% of the probability to words that never followed it. That is why, in
-the comparison of the work, Laplace gets *worse* as the order grows; a smaller $k$, chosen on validation
+the comparison of the work, Laplace gets *worse* as the order grows; a smaller $`k`$, chosen on validation
 text, softens the damage but does not remove it.
 
 ## Kneser-Ney smoothing
@@ -110,15 +110,15 @@ text, softens the damage but does not remove it.
 
 Counts seen once or twice are inflated by luck; counts of thousands are not. **Absolute discounting**
 subtracts the same small number $d$, between 0 and 1, from every count that is not zero, and hands the
-total taken, $d\,N_{1+}(h\,\cdot)$, to a lower-order distribution $P(w \mid h')$, where $h'$ is $h$ without
+total taken, $`d\,N_{1+}(h\,\cdot)`$, to a lower-order distribution $P(w \mid h')$, where $h'$ is $h$ without
 its first word:
 
-$$
+```math
 P(w \mid h) = \frac{\max(c(h\,w) - d,\ 0)}{c(h)} + \frac{d\,N_{1+}(h\,\cdot)}{c(h)}\;P(w \mid h').
-$$
+```
 
-It sums to one: the first terms add to $(c(h) - d\,N_{1+}(h\,\cdot))/c(h)$, and the second to
-$d\,N_{1+}(h\,\cdot)/c(h)$ times a distribution that sums to one.
+It sums to one: the first terms add to $`(c(h) - d\,N_{1+}(h\,\cdot))/c(h)`$, and the second to
+$`d\,N_{1+}(h\,\cdot)/c(h)`$ times a distribution that sums to one.
 
 ### Continuation counts
 
@@ -127,23 +127,23 @@ often a word occurs, but **in how many different contexts** it occurs. "Paulo" i
 newspapers, but nearly always after "São"; as a guess after a context never seen, it is poor. Kneser-Ney
 replaces the counts of every order below the highest by **continuation counts**:
 
-$$
+```math
 N_{1+}(\cdot\,h\,w) = \bigl|\{x : c(x\,h\,w) > 0\}\bigr|,
 \qquad
 P_{\mathrm{cont}}(w \mid h) \text{ uses } N_{1+}(\cdot\,h\,w) \text{ in place of } c(h\,w).
-$$
+```
 
-For unigrams, $P_{\mathrm{cont}}(w) \propto N_{1+}(\cdot\,w)$, the number of different words seen before $w$.
+For unigrams, $`P_{\mathrm{cont}}(w) \propto N_{1+}(\cdot\,w)`$, the number of different words seen before $w$.
 
 ### Interpolated Kneser-Ney
 
 Putting the two ideas together, with $c_{\mathrm{KN}}$ the count at the highest order and the continuation
 count below it:
 
-$$
+```math
 P_{\mathrm{KN}}(w \mid h) = \frac{\max(c_{\mathrm{KN}}(h\,w) - d,\ 0)}{\sum_v c_{\mathrm{KN}}(h\,v)}
 + \frac{d\,\bigl|\{v : c_{\mathrm{KN}}(h\,v) > 0\}\bigr|}{\sum_v c_{\mathrm{KN}}(h\,v)}\;P_{\mathrm{KN}}(w \mid h').
-$$
+```
 
 The recursion ends in the uniform distribution $1/|V|$, so that a word never seen at all still gets a share.
 A context never seen at an order passes everything to the next order down.
@@ -157,14 +157,14 @@ flowchart LR
 
 ### Worked example
 
-Bigrams of the three sentences, $d = 1/2$. The continuation counts are $N_{1+}(\cdot\,w) = 1$ for o, gato,
+Bigrams of the three sentences, $d = 1/2$. The continuation counts are $`N_{1+}(\cdot\,w) = 1`$ for o, gato,
 pato and dorme, and 2 for come (after gato and after pato) and `</s>` (after come and after dorme): 8 in all,
 over 6 different words. The unigram level is
 
-$$
+```math
 P_1(w) = \frac{\max(N_{1+}(\cdot\,w) - \tfrac12,\ 0)}{8} + \frac{\tfrac12 \cdot 6}{8}\cdot\frac{1}{6},
 \qquad P_1(\text{pato}) = \tfrac{1}{16} + \tfrac{1}{16} = \tfrac18,\quad P_1(\text{come}) = \tfrac{3}{16} + \tfrac{1}{16} = \tfrac14.
-$$
+```
 
 Then, for *o pato dorme*:
 
@@ -189,7 +189,7 @@ The **backoff** form, the one Kneser and Ney published, keeps the discounted est
 seen and uses the lower order *only* where it was not, scaled by a weight $\alpha(h)$ chosen so that the
 whole sums to one:
 
-$$
+```math
 P_{\mathrm{BO}}(w \mid h) =
 \begin{cases}
 \dfrac{c(h\,w) - d}{c(h)} & \text{if } c(h\,w) > 0,\\[2ex]
@@ -197,7 +197,7 @@ P_{\mathrm{BO}}(w \mid h) =
 \end{cases}
 \qquad
 \alpha(h) = \frac{d\,N_{1+}(h\,\cdot)/c(h)}{1 - \sum_{w : c(h\,w) > 0} P_{\mathrm{BO}}(w \mid h')}.
-$$
+```
 
 After *pato* only *come* was seen: $P(\text{come} \mid \text{pato}) = 1/2$, and
 $\alpha = \frac{1/2}{1 - 1/4} = \frac23$, so $P(\text{dorme} \mid \text{pato}) = \frac23\cdot\frac18 = \frac{1}{12}$.
@@ -208,7 +208,7 @@ every order.
 
 Counting reads each of the $N$ tokens once per order: $O(nN)$ time, and memory for every distinct n-gram of
 every order. One probability walks down the $n$ levels, $O(n)$ dictionary look-ups. A full distribution over
-the vocabulary, needed to draw or rank words, is $O(n\,|V|)$.
+the vocabulary, needed to draw or rank words, is $`O(n\,|V|)`$.
 
 ### In the code
 
@@ -221,12 +221,12 @@ and `KneserNey`, whose `_level_prob` is the recursion above and whose `_alpha_of
 A model is judged by how much probability it gives to text it has not seen. **Perplexity** is that
 probability, inverted and normalised by the number $N$ of predicted tokens (every word and every `</s>`):
 
-$$
+```math
 \mathrm{PP} = P(w_1 \dots w_N)^{-1/N} = \exp\!\Bigl(-\frac{1}{N}\sum_{i=1}^{N} \ln P(w_i \mid h_i)\Bigr) = 2^{H},
-$$
+```
 
-where $H$ is the cross-entropy in bits per token. A model that spreads its guess evenly over $k$ words at
-every step has perplexity $k$; lower is better, and a single zero makes it infinite.
+where $H$ is the cross-entropy in bits per token. A model that spreads its guess evenly over $`k`$ words at
+every step has perplexity $`k`$; lower is better, and a single zero makes it infinite.
 
 ### Worked example
 
@@ -234,10 +234,10 @@ every step has perplexity $k$; lower is better, and a single zero makes it infin
 about 1.99 bits per token; Kneser-Ney gives $(147456/1025)^{1/4} \approx 3.463$, about 1.79 bits; maximum
 likelihood gives infinity.
 
-### Choosing $k$ and $d$ fairly
+### Choosing $`k`$ and $d$ fairly
 
 The corpus is shuffled with a fixed seed and cut into **training** (80%), **validation** (10%) and **test**
-(10%). Counts come from training; $k$ and $d$ are the values of a small grid with the lowest perplexity on
+(10%). Counts come from training; $`k`$ and $d$ are the values of a small grid with the lowest perplexity on
 validation; the perplexity reported is the one on test, which took no part in any choice.
 
 ## Generating text
@@ -270,7 +270,7 @@ a substitution cipher, which a letter trigram model scores even better. The work
 - Forgetting `</s>`: the model then gives probability to every prefix, and sentences of all lengths no
   longer add up to one.
 - Counting `<s>` as a target, or in $N$: the start is given, not predicted.
-- Choosing $k$ or $d$ on the test part: the reported perplexity then flatters the model.
+- Choosing $`k`$ or $d$ on the test part: the reported perplexity then flatters the model.
 - Comparing perplexities computed with different vocabularies: a model with a tiny vocabulary and many
   `<unk>` scores better without being better.
 - Using raw counts at the lower orders of Kneser-Ney: that is absolute discounting, not Kneser-Ney.

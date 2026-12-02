@@ -33,9 +33,9 @@ flowchart LR
 There are $n$ samples, each a row $x_i^\top$ of $d$ features in the matrix $X$, and a target $y_i$. The model
 predicts $\hat y_i = x_i^\top w + b$ and pays the squared residual $r_i = \hat y_i - y_i$:
 
-$$
+```math
 \min_{w, b} \; \lVert X w + b\mathbf 1 - y \rVert^2 = \sum_{i=1}^{n} (x_i^\top w + b - y_i)^2 .
-$$
+```
 
 ### The intercept by centring
 
@@ -50,9 +50,9 @@ alone.
 The objective $\lVert X_c w - y_c \rVert^2 = w^\top X_c^\top X_c w - 2 w^\top X_c^\top y_c + y_c^\top y_c$ is a
 quadratic in $w$. Its gradient $2X_c^\top X_c w - 2X_c^\top y_c$ is zero at
 
-$$
+```math
 X_c^\top X_c \, w = X_c^\top y_c ,
-$$
+```
 
 the **normal equations**: the residual is orthogonal (normal) to every column of $X$. When the columns are
 independent, $A = X_c^\top X_c$ is symmetric positive definite, so it factors as $A = LL^\top$ (Cholesky), and
@@ -102,24 +102,24 @@ first choice when $d$ is small.
 When features are correlated or many, least squares lets coefficients grow large with opposite signs to
 fit noise. **Ridge** charges for size:
 
-$$
+```math
 \min_{w, b} \; \lVert X w + b\mathbf 1 - y \rVert^2 + \alpha \lVert w \rVert^2 ,
-$$
+```
 
 the objective of scikit-learn's `Ridge`. Setting the gradient $2X_c^\top(X_c w - y_c) + 2\alpha w$ to zero,
 
-$$
+```math
 (X_c^\top X_c + \alpha I)\, w = X_c^\top y_c .
-$$
+```
 
 The matrix is positive definite for every $\alpha > 0$, even when $X_c^\top X_c$ is singular, so Cholesky
 always succeeds. The same $w$ is the least-squares solution of a taller system, because its residual is
 exactly the Ridge objective:
 
-$$
+```math
 \begin{pmatrix} X_c \\ \sqrt{\alpha}\, I \end{pmatrix} w \approx \begin{pmatrix} y_c \\ 0 \end{pmatrix},
 \qquad \left\lVert \begin{pmatrix} X_c w - y_c \\ \sqrt{\alpha}\, w \end{pmatrix} \right\rVert^2 = \lVert X_c w - y_c \rVert^2 + \alpha\lVert w \rVert^2 ,
-$$
+```
 
 which QR solves without squaring the condition number.
 
@@ -127,9 +127,9 @@ which QR solves without squaring the condition number.
 
 With the singular value decomposition $X_c = U D V^\top$, the solution is
 
-$$
+```math
 w_{\text{ridge}} = \sum_{j} \frac{d_j}{d_j^2 + \alpha}\, (u_j^\top y_c)\, v_j ,
-$$
+```
 
 while least squares has $1/d_j$ in place of $d_j/(d_j^2 + \alpha)$. Each direction is shrunk by
 $d_j^2/(d_j^2 + \alpha)$: directions where the data varies little (small $d_j$), the ones that amplify noise,
@@ -164,7 +164,7 @@ repeat until ||gradient|| <= tol:
 ### The step size and the condition number
 
 $J$ is a quadratic whose Hessian is $H = \tilde X^\top \tilde X / n$ (plus $\alpha/n$ on $w$), with
-$\tilde X = [X \; \mathbf 1]$. With $L$ its largest eigenvalue and $\mu$ its smallest, a step $\eta = 1/L$
+$`\tilde X = [X \; \mathbf 1]`$. With $L$ its largest eigenvalue and $\mu$ its smallest, a step $\eta = 1/L$
 never raises $J$, and the error shrinks at each step by at least the factor
 
 $$
@@ -179,7 +179,7 @@ limit $2/L$ as the stability of Euler's method.
 
 ### Worked example
 
-The four points. $\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3.5 & 1.5 \\ 1.5 & 1 \end{pmatrix}$ has
+The four points. $`\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3.5 & 1.5 \\ 1.5 & 1 \end{pmatrix}`$ has
 eigenvalues $4.2026$ and $0.2974$, so $\eta = 1/L = 0.2380$ and $\kappa = 14.1$. At $w = b = 0$, $r = -y$ and
 
 $$
@@ -219,7 +219,7 @@ wandering around $w^\ast$. Two remedies:
 - **Averaging.** Polyak and Juditsky showed that the mean of the iterates converges at the best rate even
   when each iterate wanders. The work averages the iterates of the last half of the epochs.
 
-The first rate is $1/L$ for the whole batch and $\min(1/L, \; m/\max_i \lVert(x_i, 1)\rVert^2)$ for $m$ rows,
+The first rate is $1/L$ for the whole batch and $`\min(1/L, \; m/\max_i \lVert(x_i, 1)\rVert^2)`$ for $m$ rows,
 since one row alone can bend $J$ by up to $\lVert(x_i, 1)\rVert^2$.
 
 | batch | updates per epoch | each update | noise |
@@ -265,9 +265,9 @@ Then $P$, as a function of $w_j$ alone, is $\tfrac{z_j}{2} w_j^2 - \rho_j w_j + 
 constant. For $w_j > 0$ the minimum is at $(\rho_j - \alpha)/z_j$, which is valid only if $\rho_j > \alpha$;
 symmetrically for $w_j < 0$; and when $\lvert\rho_j\rvert \le \alpha$ the best is $w_j = 0$. Together:
 
-$$
+```math
 w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \mathrm{sign}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
-$$
+```
 
 **Coordinate descent** sweeps $j = 1, \dots, d$ and repeats, updating $r$ after each change. Each sweep
 costs $O(nd)$, and $P$ never rises.
@@ -287,13 +287,13 @@ since at $w = 0$ every $\lvert\rho_j\rvert \le \alpha$.
 
 The Lasso has a dual problem, $D(\nu) = \frac{1}{n}\nu^\top y_c - \frac{1}{2n}\lVert\nu\rVert^2$ over
 $\lVert X_c^\top \nu \rVert_\infty \le n\alpha$, whose maximum equals the minimum of $P$. The residual scaled
-to be feasible, $\nu = s\,r$ with $s = \min(1, n\alpha/\lVert X_c^\top r\rVert_\infty)$, gives a gap
+to be feasible, $`\nu = s\,r`$ with $s = \min(1, n\alpha/\lVert X_c^\top r\rVert_\infty)$, gives a gap
 $P(w) - D(\nu) \ge P(w) - P(w^\ast) \ge 0$. When the gap is tiny, $w$ is as good as the minimum, whatever the
 steps were. The work stops when the gap is below $10^{-12}$ times $P(0)$.
 
 ### The optimality conditions
 
-At the minimum, $\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sign}(w_j)$ for every $w_j \neq 0$, and
+At the minimum, $`\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sign}(w_j)`$ for every $w_j \neq 0$, and
 $\lvert\frac{1}{n}x_j^\top r\rvert \le \alpha$ for every $w_j = 0$: a feature stays out as long as its
 correlation with the residual is below $\alpha$. With orthonormal columns ($X_c^\top X_c / n = I$) the
 coordinates do not interact, and Lasso is the soft threshold of least squares, $w_j = S(w_j^{\text{ols}}, \alpha)$.

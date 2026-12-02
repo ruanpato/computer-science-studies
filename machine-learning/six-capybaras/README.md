@@ -102,7 +102,7 @@ wheelbarrow of the Lagoa do Cochilo. The numbers were chosen so that the line is
 ## Concepts
 
 - **One skeleton.** Every supervised model minimises a mean loss plus a penalty,
-  $\frac1n\sum_i \ell(y_i, f_\theta(x_i)) + \lambda\,\Omega(\theta)$. The losses come from likelihoods, and the
+  $`\frac1n\sum_i \ell(y_i, f_\theta(x_i)) + \lambda\,\Omega(\theta)`$. The losses come from likelihoods, and the
   penalties from priors.
 - **The training error is not a result.** The polynomial of degree 5 errs by nothing on the six capybaras, and
   predicts $-13$ slices without sun.

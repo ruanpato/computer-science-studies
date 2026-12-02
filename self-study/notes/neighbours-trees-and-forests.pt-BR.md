@@ -100,9 +100,9 @@ As três são 0 para uma classe só e máximas para frações iguais: $\log_2 K$
 Um corte manda as $n$ amostras de um nó para um filho à esquerda, com $n_L$, e um à direita, com $n_R$. O seu valor é
 a diminuição da impureza $I$:
 
-$$
+```math
 \Delta = I(\text{nó}) - \frac{n_L}{n}\, I(\text{esquerda}) - \frac{n_R}{n}\, I(\text{direita}) .
-$$
+```
 
 Com a entropia, $\Delta$ é o **ganho de informação**: o que a resposta à pergunta conta sobre a classe, em média. As
 frações do nó são a média ponderada das frações dos filhos, e $H$, $G$ e $E$ são funções côncavas das frações, então
@@ -205,7 +205,7 @@ dados conhece:
 ### Custo
 
 Ordenar cada variável do nó uma vez e passar pelos cortes da esquerda para a direita, movendo uma amostra por vez das
-contagens da direita para as da esquerda: $O(d\,n \log n)$ por nó em vez de $O(d\,n^2)$. Uma previsão custa uma
+contagens da direita para as da esquerda: $`O(d\,n \log n)`$ por nó em vez de $`O(d\,n^2)`$. Uma previsão custa uma
 comparação por nível.
 
 ### No código
@@ -221,11 +221,11 @@ Uma árvore sem limites tem pouco viés e muita variância: basta trocar algumas
 baixa a variância. Se $B$ estimativas têm a mesma variância $\sigma^2$ e são independentes, a média delas tem
 $\sigma^2 / B$. Mas elas vêm de um dataset só, então se parecem. Com uma correlação $\rho$ entre cada duas,
 
-$$
+```math
 \mathrm{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
 = \frac{1}{B^2}\Bigl(B \sigma^2 + B(B - 1)\,\rho\,\sigma^2\Bigr)
 = \rho\,\sigma^2 + \frac{1 - \rho}{B}\,\sigma^2 .
-$$
+```
 
 Mais árvores removem o segundo termo e nunca o primeiro. Por isso uma floresta trabalha no $\rho$, com dois tipos de
 acaso:

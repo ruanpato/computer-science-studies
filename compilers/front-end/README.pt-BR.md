@@ -348,7 +348,7 @@ inteira de Tatu.
   produções do não terminal depois de um ponto, o goto move o ponto. Os conjuntos de itens são os estados de
   um AFD que reconhece as pilhas que uma análise correta pode ter.
 - **A tabela SLR(1).** Empilha nos gotos sobre terminais, reduz por $A \to \alpha$ nos terminais de
-  $\mathrm{FOLLOW}(A)$, aceita em $\$$. A análise leva tempo linear no número de tokens.
+  $\mathrm{FOLLOW}(A)$, aceita em $`\$`$. A análise leva tempo linear no número de tokens.
 - **Conflitos.** Duas ações numa célula: um conflito empilha/reduz ou reduz/reduz. Alguns vêm de
   ambiguidade (o else pendente), outros de o FOLLOW ser grosso demais, o que os lookaheads do LALR(1) e do
   LR(1) canônico corrigem.
@@ -363,7 +363,7 @@ A explicação completa está em [Análise sintática ascendente: itens LR(0) e 
 - **Conjuntos de itens e tabelas à mão** ([lr/lr_test.go](lr/lr_test.go)): os doze núcleos e dois fechos da
   gramática de expressões, os seus gotos, a sua tabela SLR(1) célula a célula e os seus dois conflitos
   LR(0); o else pendente; a gramática dos ponteiros, SLR(1) contra LALR(1); os 10 estados LR(1) e 7 LALR(1)
-  de $S \to C\,C$, $C \to c\,C \mid d$; um conflito reduz/reduz; a saída para o Graphviz.
+  de $`S \to C\,C`$, $`C \to c\,C \mid d`$; um conflito reduz/reduz; a saída para o Graphviz.
 - **Analisador** ([parser/parser_test.go](parser/parser_test.go)): os movimentos em `id * id + id` como os
   livros os listam, a árvore sintática e a abstrata, os tokens esperados dos erros de sintaxe. Duas
   propriedades: 300 sentenças aleatórias derivadas da gramática voltam aos mesmos tokens, e toda entrada com

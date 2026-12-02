@@ -195,7 +195,7 @@ O que as tabelas mostram:
 - **Reinícios sorteados.** Uma subida pode terminar em um máximo local, então há muitas, a partir de chaves
   sorteadas com uma semente.
 - **Trios.** Os cinco melhores fins sobem de novo com $P(c \mid ab)$, suavizada com os pares.
-- **Distância de unicidade.** $\log_2 26! \,/\, (\log_2 26 - H)$ letras: abaixo disso, várias chaves dão
+- **Distância de unicidade.** $`\log_2 26! \,/\, (\log_2 26 - H)`$ letras: abaixo disso, várias chaves dão
   textos prováveis.
 
 ```mermaid
@@ -219,7 +219,7 @@ e os 42 testes de `tests/` com o unittest, cada um com o nome do que mostra.
 
 - `test_model.py`: como um texto vira números, as contagens comparadas com um contador simples, as
   probabilidades de "aba ab" à mão, toda distribuição somando um, e os pares comparados com os bigramas de
-  letras add-$k$ do [trabalho de n-gramas](../../self-study/nlp/ngram-models/README.pt-BR.md), iguais até a
+  letras add-$`k`$ do [trabalho de n-gramas](../../self-study/nlp/ngram-models/README.pt-BR.md), iguais até a
   12ª casa decimal;
 - `test_attack.py`: o ganho de cada troca comparado com a diferença de duas pontuações, para pares e trios;
   que uma subida nunca desce e termina onde nada melhora; um texto cifrado sem letras, com duas letras e com

@@ -99,9 +99,9 @@ classes.
 A split sends the $n$ samples of a node to a left child with $n_L$ and a right child with $n_R$. Its value is the
 decrease of the impurity $I$:
 
-$$
+```math
 \Delta = I(\text{node}) - \frac{n_L}{n}\, I(\text{left}) - \frac{n_R}{n}\, I(\text{right}) .
-$$
+```
 
 With the entropy, $\Delta$ is the **information gain**: what the answer to the question tells about the class, on
 average. The shares of the node are the weighted mean of the shares of its children, and $H$, $G$ and $E$ are
@@ -204,7 +204,7 @@ author of the data knows:
 ### Cost
 
 Sort each feature of the node once and go through the cuts from left to right, moving one sample at a time from the
-right counts to the left ones: $O(d\,n \log n)$ per node instead of $O(d\,n^2)$. A prediction costs one comparison
+right counts to the left ones: $`O(d\,n \log n)`$ per node instead of $`O(d\,n^2)`$. A prediction costs one comparison
 per level.
 
 ### In the code
@@ -219,11 +219,11 @@ A tree without limits has little bias and much variance: change a few samples an
 lowers variance. If $B$ estimates have the same variance $\sigma^2$ and are independent, their mean has
 $\sigma^2 / B$. But they come from one dataset, so they are alike. With a correlation $\rho$ between each two,
 
-$$
+```math
 \mathrm{Var}\Bigl(\frac1B \sum_{b=1}^{B} T_b\Bigr)
 = \frac{1}{B^2}\Bigl(B \sigma^2 + B(B - 1)\,\rho\,\sigma^2\Bigr)
 = \rho\,\sigma^2 + \frac{1 - \rho}{B}\,\sigma^2 .
-$$
+```
 
 More trees remove the second term and never the first. So a forest works on $\rho$, with two kinds of chance:
 

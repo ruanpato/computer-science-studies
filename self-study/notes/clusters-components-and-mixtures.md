@@ -16,7 +16,7 @@ algorithm.
 
 ## k-means
 
-Choose $k$ centres $\mu_1, \dots, \mu_k$ and give each sample to one of them, $z_i \in \{1, \dots, k\}$, so that the
+Choose $k$ centres $\mu_1, \dots, \mu_k$ and give each sample to one of them, $`z_i \in \{1, \dots, k\}`$, so that the
 **inertia** is small:
 
 $$
@@ -47,8 +47,8 @@ Six snails on a wall, at 1, 2, 3, 10, 11 and 12 cm, and two centres that start a
 
 | Step | Centres | Groups | $J$ |
 |---|---|---|---:|
-| assign | 1 and 2 | $\{1\}$ and $\{2, 3, 10, 11, 12\}$ | 246.00 |
-| update, assign | 1 and 7.6 | $\{1, 2, 3\}$ and $\{10, 11, 12\}$ | 41.68 |
+| assign | 1 and 2 | $`\{1\}`$ and $`\{2, 3, 10, 11, 12\}`$ | 246.00 |
+| update, assign | 1 and 7.6 | $`\{1, 2, 3\}`$ and $`\{10, 11, 12\}`$ | 41.68 |
 | update, assign | 2 and 11 | the same | 4.00 |
 
 ### Where to start
@@ -147,14 +147,14 @@ $10^{-18}$ beside entries of size 1, which have 16 digits, and it is gone: the p
 $3 \cdot 10^{-31}$, and the SVD gives the $10^{-9}$ to six digits.
 
 **The SVD by Jacobi rotations.** Take two columns $a$ and $b$ of a matrix and turn them in their plane by the angle
-$\theta$ that makes them orthogonal, with $\tan 2\theta = 2\, a^\top b / (b^\top b - a^\top a)$. Visit all the pairs,
+$\theta$ that makes them orthogonal, with $`\tan 2\theta = 2\, a^\top b / (b^\top b - a^\top a)`$. Visit all the pairs,
 again and again, until no pair needs a turn. The columns are then $U\Sigma$, their lengths are the singular values, and
 the product of the turns is $V$. A QR factorisation first leaves only a small triangle to work on.
 
 ### Worked example
 
 The points $(0, 0)$, $(1, 2)$, $(2, 4)$. The variances are 1 and 4 and the covariance is 2, so
-$S = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, with the eigenvalues 5 and 0. The first component is
+$`S = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}`$, with the eigenvalues 5 and 0. The first component is
 $(1, 2)/\sqrt 5$, it explains everything, and the coordinates of the points along it are $-\sqrt 5, 0, \sqrt 5$.
 
 The 1,797 digits (`run pca`): one component explains 14.9% of the variance, two 28.5%, ten 73.8% and forty 98.8%. With
@@ -179,10 +179,10 @@ from the [linear algebra](../../mathematics-for-computing/linear-algebra/README.
 A story of how the data was made: for each sample, draw a component $z_i$ with the probabilities $\pi_1, \dots, \pi_k$,
 and then draw $x_i$ from the Gaussian of that component. Only $x_i$ is seen. The density is
 
-$$
+```math
 p(x) = \sum_{k} \pi_k\, \mathcal N(x \mid \mu_k, \Sigma_k), \qquad
 \mathcal N(x \mid \mu, \Sigma) = \frac{\exp\bigl(-\frac12 (x - \mu)^\top \Sigma^{-1} (x - \mu)\bigr)}{(2\pi)^{d/2} |\Sigma|^{1/2}} .
-$$
+```
 
 If the $z_i$ were known, learning would be one mean and one covariance per group. If the parameters were known, Bayes'
 rule would give the probability of each $z_i$. Neither is known, and expectation-maximisation, **EM**, alternates
@@ -195,17 +195,17 @@ $\ell(\theta) = \sum_i \ln \sum_k \pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)$. T
 stops us from solving it. Take any probabilities $r_{ik}$ with $\sum_k r_{ik} = 1$ and use the concavity of the
 logarithm (Jensen's inequality):
 
-$$
+```math
 \ell(\theta) = \sum_i \ln \sum_k r_{ik} \frac{\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)}{r_{ik}}
 \;\ge\; \sum_i \sum_k r_{ik} \ln \frac{\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)}{r_{ik}} = F(r, \theta) .
-$$
+```
 
 **E step: raise $F$ over $r$.** The gap $\ell - F$ is zero when the fraction does not depend on $k$, that is, when
 $r_{ik}$ is proportional to $\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)$:
 
-$$
+```math
 r_{ik} = \frac{\pi_k\, \mathcal N(x_i \mid \mu_k, \Sigma_k)}{\sum_l \pi_l\, \mathcal N(x_i \mid \mu_l, \Sigma_l)} = P(z_i = k \mid x_i, \theta) .
-$$
+```
 
 These are the **responsibilities**, and they are Bayes' rule: $\pi_k$ is the prior, the density is the likelihood, and
 $r_{ik}$ is the posterior.
@@ -219,7 +219,7 @@ $$
 Let $N_k = \sum_i r_{ik}$, the expected number of samples of the component $k$.
 
 - **Means.** $\partial F / \partial \mu_k = \Sigma_k^{-1} \sum_i r_{ik} (x_i - \mu_k) = 0$ gives
-  $\mu_k = \frac{1}{N_k} \sum_i r_{ik}\, x_i$.
+  $`\mu_k = \frac{1}{N_k} \sum_i r_{ik}\, x_i`$.
 - **Covariances.** With $\Lambda = \Sigma_k^{-1}$, use $\partial \ln|\Lambda| / \partial \Lambda = \Lambda^{-1}$ and
   $\partial (u^\top \Lambda u)/\partial \Lambda = u u^\top$. Then
   $\frac12 \sum_i r_{ik} \bigl( \Sigma_k - (x_i - \mu_k)(x_i - \mu_k)^\top \bigr) = 0$ gives
@@ -292,10 +292,10 @@ Each iteration factors $k$ covariances and solves for $n$ samples: $O(k d^3 + n 
 
 Fix equal weights and $\Sigma_k = \varepsilon I$ for all the components. Then
 
-$$
+```math
 r_{ik} = \frac{\exp(-\lVert x_i - \mu_k \rVert^2 / 2\varepsilon)}{\sum_l \exp(-\lVert x_i - \mu_l \rVert^2 / 2\varepsilon)}
 \;\xrightarrow{\;\varepsilon \to 0\;}\; \begin{cases} 1 & \text{if } \mu_k \text{ is the closest centre} \\ 0 & \text{otherwise,} \end{cases}
-$$
+```
 
 and the M step for the means is the mean of each group. Lloyd's algorithm is EM for round groups of the same width,
 with certainty instead of probabilities. That explains both its speed and its blindness to long groups.
@@ -322,7 +322,7 @@ flowchart LR
 
 If every row of $A$ is $\pi$, the past says nothing and the model is the mixture. Then $\gamma_t(k)$ of the
 forward-backward algorithm must be $r_{tk}$, $\ln P(o)$ must be $\ell$, and the expected moves
-$\xi_t(j, k)$ must be $r_{tj}\, r_{t+1,k}$. `run hmm` feeds the mixture of the socks to the code of that work, and the
+$\xi_t(j, k)$ must be $`r_{tj}\, r_{t+1,k}`$. `run hmm` feeds the mixture of the socks to the code of that work, and the
 two agree to rounding. Baum-Welch is EM too: its E step needs the two passes because the states are tied together, and
 its M step is again a share of expected counts.
 

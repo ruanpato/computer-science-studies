@@ -51,9 +51,9 @@ O computador arredonda cada operação, com um erro relativo de até cerca de
 $\varepsilon = 2^{-52} \approx 2{,}2 \times 10^{-16}$ em precisão dupla. O erro do método diminui com $h$; o do
 arredondamento não, e pode até crescer, porque um passo menor quer dizer mais operações:
 
-$$
+```math
 \text{erro} \approx \underbrace{C h^p}_{\text{método}} + \underbrace{c\,\varepsilon / h^q}_{\text{arredondamento}},
-$$
+```
 
 com $q = 0$ quando os arredondamentos não se acumulam, como numa soma de números positivos, e $q = 1$ quando
 cada um dos $1/h$ passos carrega os arredondamentos dos anteriores. Há um passo melhor que os outros, e além
@@ -126,9 +126,9 @@ $$
 Seja $r$ a raiz e $e_k = x_k - r$. O teorema de Taylor em torno de $x_k$ dá
 $0 = f(r) = f(x_k) - e_k f'(x_k) + \tfrac12 e_k^2 f''(\xi)$. Divida por $f'(x_k)$ e use a fórmula de $x_{k+1}$:
 
-$$
+```math
 e_{k+1} = \frac{f''(\xi)}{2 f'(x_k)} \, e_k^2 .
-$$
+```
 
 A ordem é 2, desde que $f'(r) \ne 0$ e que o ponto inicial esteja perto o bastante para $e_0$ diminuir.
 
@@ -191,9 +191,9 @@ uma fórmula digitada no terminal, de modo que `run root "cos(x) - x" --start 1`
 
 Quando $f'$ não é conhecida, use a inclinação da reta pelos dois últimos pontos:
 
-$$
+```math
 x_{k+1} = x_k - f(x_k) \, \frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})} .
-$$
+```
 
 Os erros seguem $|e_{k+1}| \approx C |e_k| |e_{k-1}|$. Ponha $|e_{k+1}| = A |e_k|^p$ nisso, e os expoentes têm
 que satisfazer $p^2 = p + 1$, então
@@ -222,7 +222,7 @@ x_i^{(k+1)} = \frac{1}{a_{ii}} \Bigl( b_i - \sum_{j < i} a_{ij} x_j^{(k+1)} - \s
 $$
 
 Uma passagem pelas linhas é uma *varredura*. Com $A = L + D + U$, a parte estritamente inferior, a diagonal e a
-parte estritamente superior, uma varredura é $(L + D)\, x^{(k+1)} = b - U x^{(k)}$. A solução satisfaz a mesma
+parte estritamente superior, uma varredura é $`(L + D)\, x^{(k+1)} = b - U x^{(k)}`$. A solução satisfaz a mesma
 equação, e a diferença das duas diz o que acontece com o erro:
 
 $$
@@ -241,10 +241,10 @@ resolver o sistema, então na prática se confere uma de duas condições sufici
 $2x + y = 3$ e $x + 2y = 3$, a partir de $(0, 0)$. A primeira varredura dá $x = 3/2$ e, com esse novo $x$,
 $y = (3 - 3/2)/2 = 3/4$; a segunda, $x = (3 - 3/4)/2 = 9/8$ e $y = 15/16$. Aqui
 
-$$
+```math
 T = -\begin{bmatrix} 2 & 0 \\ 1 & 2 \end{bmatrix}^{-1} \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}
 = \begin{bmatrix} 0 & -\tfrac12 \\ 0 & \tfrac14 \end{bmatrix},
-$$
+```
 
 com autovalores $0$ e $\tfrac14$, e os erros de $y$ são $1, \tfrac14, \tfrac1{16}, \dots$
 
@@ -253,7 +253,7 @@ com autovalores $0$ e $\tfrac14$, e os erros de $y$ são $1, \tfrac14, \tfrac1{1
 $n$ lhamas dormem em fila, cada uma tão quente quanto a média das duas vizinhas, com 10 graus do lado de fora de
 uma ponta e um forno a 38 na outra. As equações são $-x_{i-1} + 2x_i - x_{i+1} = 0$, a solução é uma reta, e
 para esta matriz $\rho(T) = \cos^2(\pi/(n + 1))$. Com $n = 8$ ele é $0{,}8830$ e com $n = 16$ é $0{,}9662$:
-quanto mais longa a fila, mais devagar viaja o calor do forno, a cerca de $0{,}23\,(n + 1)^2$ varreduras por
+quanto mais longa a fila, mais devagar viaja o calor do forno, a cerca de $`0{,}23\,(n + 1)^2`$ varreduras por
 algarismo.
 
 ```mermaid
@@ -292,9 +292,9 @@ polinômios desses teria $n$ raízes. As duas formas clássicas escrevem o mesmo
 
 Construa, para cada nó, um polinômio que vale 1 nele e 0 nos outros:
 
-$$
+```math
 \ell_i(t) = \prod_{j \ne i} \frac{t - x_j}{x_i - x_j}, \qquad p(t) = \sum_{i=1}^{n} y_i \, \ell_i(t) .
-$$
+```
 
 Não há nada a preparar, e cada valor custa $O(n^2)$.
 
@@ -320,10 +320,10 @@ outros.
 
 Por $(0, 1)$, $(1, 3)$ e $(3, 13)$. Lagrange, em $t = 2$:
 
-$$
+```math
 \ell = \Bigl( \tfrac{(2-1)(2-3)}{(0-1)(0-3)},\; \tfrac{(2-0)(2-3)}{(1-0)(1-3)},\; \tfrac{(2-0)(2-1)}{(3-0)(3-1)} \Bigr)
 = \bigl( -\tfrac13,\, 1,\, \tfrac13 \bigr), \qquad p(2) = -\tfrac13 + 3 + \tfrac{13}{3} = 7 .
-$$
+```
 
 Newton: as primeiras diferenças são $(3 - 1)/1 = 2$ e $(13 - 3)/2 = 5$, a segunda é $(5 - 2)/3 = 1$, e
 $p(t) = 1 + 2t + t(t - 1) = t^2 + t + 1$, que vale 7 em 2.
@@ -473,12 +473,12 @@ $$
 \text{RK4:}\quad y_{k+1} = y_k + \frac h6 (k_1 + 2k_2 + 2k_3 + k_4),
 $$
 
-$$
+```math
 k_1 = f(t_k, y_k),\;
 k_2 = f\bigl(t_k + \tfrac h2, y_k + \tfrac h2 k_1\bigr),\;
 k_3 = f\bigl(t_k + \tfrac h2, y_k + \tfrac h2 k_2\bigr),\;
 k_4 = f(t_k + h, y_k + h k_3) .
-$$
+```
 
 Euler fica com os dois primeiros termos da série de Taylor $y(t + h) = y + hy' + \tfrac{h^2}{2}y'' + \cdots$,
 então um passo tem um erro de $O(h^2)$, e os $1/h$ passos de um intervalo somam $O(h)$: ordem 1. RK4 concorda
@@ -570,9 +570,9 @@ O método adaptativo calcula duas respostas, de ordens 5 e 4, com as mesmas sete
 de Dormand e Prince. A diferença $E$ entre elas estima o erro do passo. Se $E$ está dentro da tolerância, o
 passo é aceito; em qualquer caso, como $E \propto h^5$, o próximo passo é
 
-$$
+```math
 h_{\text{novo}} = 0{,}9 \, h \, \Bigl( \frac{\text{tolerância}}{E} \Bigr)^{1/5},
-$$
+```
 
 no máximo cinco vezes mais longo ou mais curto. O boato leva 21 passos para uma tolerância relativa de
 $10^{-6}$, de $0{,}005$ a $0{,}3$ de comprimento. No termostato os passos ficam sozinhos perto do limite de

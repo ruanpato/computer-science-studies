@@ -56,11 +56,11 @@ average burst: a policy that is best at one of them is best at both.
 Another way to look at the waiting time is to count who is in the queue. If $n$ processes finish in a time $T$
 and wait $W$ on average, the ready queue holds on average
 
-$$
+```math
 L = \frac{n}{T} \, W
-$$
+```
 
-processes, because both $L\,T$ and $n\,W$ add up every unit of time that every process waited. This is Little's
+processes, because both $`L\,T`$ and $`n\,W`$ add up every unit of time that every process waited. This is Little's
 law, and it is how a scheduler and a queue at a bank turn out to be one subject.
 
 ### The workload of this note
@@ -158,7 +158,7 @@ every other policy on 500 random workloads.
   long one may never run.
 - **Knowing the future.** Nobody tells the scheduler how long the next burst will be. A common estimate is an
   average that forgets the past little by little: after a burst that took $t_n$, the guess for the next one is
-  $\tau_{n+1} = \alpha\,t_n + (1 - \alpha)\,\tau_n$, with $0 \le \alpha \le 1$. The simulator reads the bursts
+  $`\tau_{n+1} = \alpha\,t_n + (1 - \alpha)\,\tau_n`$, with $0 \le \alpha \le 1$. The simulator reads the bursts
   from the file, so it shows what these policies would do with perfect guesses.
 
 ## Priorities
@@ -235,7 +235,7 @@ exercise about round-robin has one answer only when it says this rule.
 
 ### Choosing the quantum
 
-With $n$ ready processes and a quantum $q$, nobody waits for more than $(n-1)\,q$ for the next turn. A small
+With $n$ ready processes and a quantum $q$, nobody waits for more than $`(n-1)\,q`$ for the next turn. A small
 quantum answers fast but switches all the time, and each switch costs a little; a quantum longer than every
 burst never ends, and round-robin becomes FCFS. `schedule quanta` shows the way from one to the other, for a
 long process followed by four short ones:

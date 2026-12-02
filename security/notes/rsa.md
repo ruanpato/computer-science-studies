@@ -74,8 +74,8 @@ $$
 a x + b y = \gcd(a, b).
 $$
 
-With $a = e$ and $b = \varphi(n)$ the gcd is 1, so $e x \equiv 1 \pmod{\varphi(n)}$ and $d = x \bmod
-\varphi(n)$.
+With $a = e$ and $b = \varphi(n)$ the gcd is 1, so $e x \equiv 1 \pmod{\varphi(n)}$ and $`d = x \bmod
+\varphi(n)`$.
 
 ```text
 extended_gcd(a, b):
@@ -140,7 +140,7 @@ too, which is how RSA signatures work.
 
 $81^{103}$ has about 200 digits, and an exponent of 2048 bits gives a number that no computer could write
 down. The trick is to reduce modulo $n$ after every multiplication, and to use the bits of the exponent:
-$m^{d} = \prod_{i \,:\, d_i = 1} m^{2^i}$, where $d_i$ is bit $i$ of $d$, and each $m^{2^{i+1}}$ is the
+$`m^{d} = \prod_{i \,:\, d_i = 1} m^{2^i}`$, where $d_i$ is bit $i$ of $d$, and each $m^{2^{i+1}}$ is the
 square of $m^{2^i}$.
 
 ```text

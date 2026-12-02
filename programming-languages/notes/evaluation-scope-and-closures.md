@@ -77,11 +77,11 @@ $$
 \frac{}{E \vdash (\mathtt{quote}\ d) \Downarrow d}
 $$
 
-$$
+```math
 \frac{E \vdash a \Downarrow v \quad v \neq \mathtt{\#f} \quad E \vdash b \Downarrow w}{E \vdash (\mathtt{if}\ a\ b\ c) \Downarrow w}
 \qquad
 \frac{E \vdash a \Downarrow \mathtt{\#f} \quad E \vdash c \Downarrow w}{E \vdash (\mathtt{if}\ a\ b\ c) \Downarrow w}
-$$
+```
 
 `if` needs a rule of its own because it must not evaluate both arms. If it were a procedure, `(if (= n 0) 1 (f (- n 1)))`
 would call `f` for every `n`, and never end.
@@ -106,11 +106,11 @@ where the procedure is written. The whole next section is about that prime.
 42
 ```
 
-Let $G$ be the global environment, where `scale` is $\langle \mathtt{k},\ \mathtt{(lambda\ (n)\ (*\ k\ n))},\ G \rangle$.
+Let $G$ be the global environment, where `scale` is $`\langle \mathtt{k},\ \mathtt{(lambda\ (n)\ (*\ k\ n))},\ G \rangle`$.
 
 1. The operator of `((scale 3) 14)` is a call itself, so it goes first. `scale` is looked up in $G$, and 3 is 3.
 2. The body of `scale` is evaluated in $G[\mathtt{k} \mapsto 3]$. It is a `lambda`, so its value is the closure
-   $\langle \mathtt{n},\ \mathtt{(*\ k\ n)},\ G[\mathtt{k} \mapsto 3] \rangle$.
+   $`\langle \mathtt{n},\ \mathtt{(*\ k\ n)},\ G[\mathtt{k} \mapsto 3] \rangle`$.
 3. The operand 14 is 14.
 4. `(* k n)` is evaluated in $G[\mathtt{k} \mapsto 3][\mathtt{n} \mapsto 14]$: `n` is in the first frame, `k` in the second
    and `*` in $G$. The value is 42.

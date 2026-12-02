@@ -119,13 +119,13 @@ Largest error: 0.0509 in a transition, 0.0998 in an emission.
 
 - **O modelo.** Estados ocultos seguem uma cadeia de Markov, e cada um emite um símbolo visível:
   $P(o, q) = \pi_{q_1} b_{q_1}(o_1) \prod_{t \ge 2} a_{q_{t-1} q_t} b_{q_t}(o_t)$.
-- **Forward e backward.** $\alpha_t(j) = \big[\sum_i \alpha_{t-1}(i)\, a_{ij}\big] b_j(o_t)$ soma todos os jeitos
-  de chegar a um estado, e $\beta_t(i) = \sum_j a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)$ tudo o que pode vir
+- **Forward e backward.** $`\alpha_t(j) = \big[\sum_i \alpha_{t-1}(i)\, a_{ij}\big] b_j(o_t)`$ soma todos os jeitos
+  de chegar a um estado, e $`\beta_t(i) = \sum_j a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)`$ tudo o que pode vir
   depois dele. Os dois custam $O(N^2 T)$, contra os $N^T$ caminhos da definição.
 - **Escala e logaritmos.** Dois jeitos de impedir que os produtos virem zero: dividir cada linha pela sua soma
   e somar os logaritmos das somas, ou somar logaritmos com $\ln \sum_i e^{x_i}$.
 - **Viterbi.** A mesma recorrência com um máximo no lugar da soma, e o caminho lido de trás para a frente:
-  $\delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big] b_j(o_t)$.
+  $`\delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big] b_j(o_t)`$.
 - **Decodificação pela posteriori.** O melhor estado em cada posição, a partir de
   $\gamma_t(i) = \alpha_t(i)\beta_t(i)/P(o)$. Acerta mais estados em média, e pode dar um caminho impossível; a
   máquina de café mostra um.

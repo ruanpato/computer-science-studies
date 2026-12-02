@@ -242,11 +242,11 @@ C(0) = C(1) = 1, \qquad C(n) = 1 + C(n-1) + C(n-2) .
 $$
 
 Somar 1 dos dois lados dá $C(n) + 1 = (C(n-1) + 1) + (C(n-2) + 1)$, a própria recorrência de Fibonacci,
-com $C(0) + 1 = C(1) + 1 = 2 = 2\,\text{fib}(1) = 2\,\text{fib}(2)$. Então
+com $`C(0) + 1 = C(1) + 1 = 2 = 2\,\text{fib}(1) = 2\,\text{fib}(2)`$. Então
 
-$$
+```math
 C(n) = 2\,\text{fib}(n+1) - 1 ,
-$$
+```
 
 que cresce como $\varphi^n$, com $\varphi = (1 + \sqrt 5)/2 \approx 1{,}618$: fib(10) leva 177 chamadas e
 fib(24) leva 150049. Os testes de unidade conferem essa fórmula para todo $n$ de 0 a 24.
@@ -272,9 +272,9 @@ profundidade é de $n - 1$ quadros, já que uma chamada com $n < 2$ volta sem qu
 O RV32I não tem `mul`, então `multiply` monta o produto com deslocamentos e somas, como a multiplicação
 longa na base 2. Escreva $b$ em binário como $\sum_k b_k 2^k$; então
 
-$$
+```math
 a \times b = \sum_{k \,:\, b_k = 1} a \cdot 2^k = \sum_{k \,:\, b_k = 1} (a \ll k) .
-$$
+```
 
 O laço olha o bit mais baixo de $b$, soma $a$ quando ele é 1, e então desloca $a$ para a esquerda e $b$
 para a direita:

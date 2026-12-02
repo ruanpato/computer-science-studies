@@ -109,7 +109,7 @@ $$
 BF = h_{\text{esquerda}} - h_{\text{direita}},
 $$
 
-com $-1$ como altura de uma subárvore vazia, e todo nó o mantém em $\{-1, 0, 1\}$. Uma inserção ou uma remoção
+com $-1$ como altura de uma subárvore vazia, e todo nó o mantém em $`\{-1, 0, 1\}`$. Uma inserção ou uma remoção
 muda as alturas só ao longo do seu caminho, então depois dela a árvore sobe de volta por esse caminho e
 corrige o primeiro nó cujo fator virou $\pm 2$.
 

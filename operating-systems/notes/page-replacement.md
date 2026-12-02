@@ -60,12 +60,12 @@ left, and their number depends on how many frames there are and on step 2: the *
 If an access to memory takes $t_m$, a fault takes $t_f$, and a fraction $p$ of the references fault, a
 reference takes on average
 
-$$
+```math
 t = (1 - p)\,t_m + p\,t_f
-$$
+```
 
 With $t_m = 100$ ns and $t_f = 8$ ms, one fault in a thousand references gives
-$t = 0.999 \cdot 100 + 0.001 \cdot 8\,000\,000 = 8099.9$ ns: the memory looks 81 times slower. Because a disk
+$`t = 0.999 \cdot 100 + 0.001 \cdot 8\,000\,000 = 8099.9`$ ns: the memory looks 81 times slower. Because a disk
 is that much slower than memory, a policy that avoids a few faults pays for a lot of thinking.
 
 ## Which page leaves

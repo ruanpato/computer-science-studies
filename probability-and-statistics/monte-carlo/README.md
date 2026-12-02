@@ -98,7 +98,7 @@ normal |...............:::--==+**#%%@@@@@@@@%%#**+==--:::...............|
   table for the Poisson. Box and Muller turn two uniforms into two normals.
 - **Central limit theorem.** The mean of $n$ draws has standard deviation $\sigma/\sqrt n$, and its distribution tends to the normal, at a
   pace that depends on how lopsided the source is. Without a variance there is no theorem.
-- **Monte Carlo.** $\frac1n \sum g(X_i)$ estimates $\mathrm{E}\,g(X)$ with standard error $\sigma_g/\sqrt n$, in any number of dimensions.
+- **Monte Carlo.** $\frac1n \sum g(X_i)$ estimates $`\mathrm{E}\,g(X)`$ with standard error $\sigma_g/\sqrt n$, in any number of dimensions.
 - **Confidence interval.** A recipe that holds the truth in 95% of the samples. The t replaces 1.96 when $\sigma$ comes from the sample.
 - **Proportion.** Wald, $\hat p \pm z\sqrt{\hat p(1 - \hat p)/n}$, fails when few successes are expected. Wilson inverts the test, and
   Clopper-Pearson the exact tails.
@@ -116,7 +116,7 @@ the exact value where there is one:
 
 | What was promised | What was measured | Exact |
 |---|---:|---:|
-| 95%: $\bar x \pm 1.96\, s/\sqrt n$, five normal values | 87.92% | 87.84% |
+| 95%: $`\bar x \pm 1.96\, s/\sqrt n`$, five normal values | 87.92% | 87.84% |
 | 95%: the t interval, five normal values | 95.19% | 95.00% |
 | 95%: the t interval, five exponential values | 87.93% | |
 | 95%: the Wald interval, 20 trials, $p = 0.02$ | 33.25% | 33.18% |

@@ -14,13 +14,13 @@ detalhado das [cadeias de Markov](markov-chains.pt-BR.md#o-longo-prazo).
 
 ## Sorteios no lugar de integrais
 
-Seja $p(x)$ uma densidade conhecida a menos de uma constante, como $p(\theta \mid y) \propto p(y \mid \theta)\, p(\theta)$.
+Seja $p(x)$ uma densidade conhecida a menos de uma constante, como $`p(\theta \mid y) \propto p(y \mid \theta)\, p(\theta)`$.
 O que se quer dela são médias: uma média, uma variância, a probabilidade de um intervalo. Com sorteios $x_1, \dots, x_n$ de
 $p$,
 
-$$
+```math
 \mathrm{E}\, f(x) \approx \frac1n \sum_{t=1}^{n} f(x_t),
-$$
+```
 
 e isso também vale quando os sorteios vêm de uma cadeia de Markov com distribuição estacionária $p$. Eles não são
 independentes, então é preciso um número maior deles, e os primeiros dependem de onde a cadeia começou, então são jogados
@@ -37,7 +37,7 @@ padrão 0,0890. O amostrador recebe a priori vezes a verossimilhança e tem de a
 A partir do estado atual $x$:
 
 1. **proponha** um estado $y$ de alguma distribuição $q(x, y)$, como uma normal em volta de $x$;
-2. calcule a razão $r = \dfrac{p(y)\, q(y, x)}{p(x)\, q(x, y)}$;
+2. calcule a razão $`r = \dfrac{p(y)\, q(y, x)}{p(x)\, q(x, y)}`$;
 3. **aceite** $y$ com probabilidade $\min(1, r)$. Se não, fique em $x$, e conte $x$ mais uma vez.
 
 A constante de $p$ aparece em cima e embaixo, e se cancela. Um passo para cima é sempre aceito e um passo para baixo, às
@@ -47,18 +47,18 @@ vezes. Quando $q$ é simétrica ela também se cancela, e a regra é a de Metrop
 
 A cadeia vai de $x$ a outro estado $y$ com probabilidade $P(x, y) = q(x, y) \min(1, r)$. Multiplique por $p(x)$:
 
-$$
+```math
 p(x)\, P(x, y) = p(x)\, q(x, y) \min\left(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\right)
 = \min\big(p(x)\, q(x, y),\ p(y)\, q(y, x)\big).
-$$
+```
 
 O lado direito não muda quando $x$ e $y$ trocam de lugar, então $p(x) P(x, y) = p(y) P(y, x)$. Isso é o
 [**balanço detalhado**](markov-chains.pt-BR.md#balanço-detalhado): flui tanto de $x$ para $y$ quanto de volta. Somando em
 $x$,
 
-$$
+```math
 \sum_x p(x)\, P(x, y) = p(y) \sum_x P(y, x) = p(y),
-$$
+```
 
 então mais um passo não muda $p$, que é o que estacionária quer dizer. Se as propostas conseguem chegar a todo lugar em que
 $p > 0$, a distribuição estacionária é uma só. Com estados contínuos as somas viram integrais, e o argumento é o mesmo.
@@ -152,9 +152,9 @@ todos os blocos é uma **varredura**. Ela precisa de um modelo cujas distribuiç
 
 Uma atualização do bloco $a$ dado o resto $b$ vai de $(a, b)$ a $(a', b)$ com probabilidade $p(a' \mid b)$. Então
 
-$$
+```math
 p(a, b)\, p(a' \mid b) = p(b)\, p(a \mid b)\, p(a' \mid b),
-$$
+```
 
 que é igual quando $a$ e $a'$ trocam de lugar. Cada atualização satisfaz o balanço detalhado, então cada uma deixa $p$ como
 está, e uma depois da outra também. Ela também é um Metropolis-Hastings com a condicional como proposta: a razão é sempre
@@ -174,7 +174,7 @@ Multiplicar a priori pela verossimilhança e guardar o que depende de cada parâ
 
 $$
 \mu \mid \sigma^2, y \sim N\left(m', \frac{\sigma^2}{k'}\right), \qquad
-\sigma^2 \mid \mu, y \sim \text{Gama-Inversa}\left(a + \frac{n + 1}{2},\
+\sigma^2 \mid \mu, y \sim \text{Gama-Inversa}\left(a + \frac{n + 1}{2},
 b + \frac12 \Big[\sum_i (y_i - \mu)^2 + k(\mu - m)^2\Big]\right),
 $$
 
@@ -268,9 +268,9 @@ encontraram.
 
 Com autocorrelações $\rho_k$, a média de $n$ sorteios tem variância
 
-$$
+```math
 \frac{\sigma^2}{n}\, \tau, \qquad \tau = 1 + 2 \sum_{k \ge 1} \rho_k,
-$$
+```
 
 como se houvesse só $n/\tau$ sorteios independentes, o **tamanho efetivo da amostra**. Para o Gibbs no cume,
 $\tau = \frac{1 + \rho^2}{1 - \rho^2} = 19{,}5$, e 20.000 sorteios valem 1.025.

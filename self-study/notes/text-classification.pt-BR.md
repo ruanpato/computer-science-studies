@@ -137,11 +137,11 @@ de perto os textos de treino.
 
 Para duas classes, o log-odds do Naive Bayes é
 
-$$
+```math
 \log \frac{P(+ \mid x)}{P(- \mid x)}
 = \underbrace{\log \frac{P(+)}{P(-)}}_{b}
 + \sum_t x_t \underbrace{\log \frac{P(t \mid +)}{P(t \mid -)}}_{w_t},
-$$
+```
 
 a mesma forma linear $w \cdot x + b$ da regressão logística. Os dois diferem no jeito de escolher $w$: o
 Naive Bayes conta cada termo sozinho, como se os outros não existissem (um modelo **gerativo**, de como os

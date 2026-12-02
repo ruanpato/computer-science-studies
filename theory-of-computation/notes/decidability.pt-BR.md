@@ -18,23 +18,23 @@ Uma *máquina de Turing* é $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accep
 estados $Q$, um alfabeto de entrada $\Sigma$, um alfabeto da fita $\Gamma \supset \Sigma$ com um símbolo
 branco $\sqcup \in \Gamma \setminus \Sigma$, um estado inicial e dois estados que param a máquina, e
 
-$$
+```math
 \delta : Q \times \Gamma \to Q \times \Gamma \times \{ L, S, R \}
-$$
+```
 
 A fita não tem fim. No início, ela tem a palavra, com brancos em todo o resto, e a cabeça está no primeiro
 símbolo. $\delta(q, a) = (p, b, d)$ diz: no estado $q$ com $a$ sob a cabeça, escreva $b$, mova a cabeça para
 a esquerda, para a direita ou não a mova, e vá para o estado $p$.
 
-Uma *configuração* é o estado, a fita e o lugar da cabeça. Escreva $u\,q\,v$ para a fita $uv$ no estado $q$
+Uma *configuração* é o estado, a fita e o lugar da cabeça. Escreva $`u\,q\,v`$ para a fita $uv$ no estado $q$
 com a cabeça no primeiro símbolo de $v$. Um passo é uma relação entre configurações:
-$u\,q\,a\,v \vdash u\,b\,p\,v$ quando $\delta(q, a) = (p, b, R)$, e assim por diante. A máquina aceita uma
+$`u\,q\,a\,v \vdash u\,b\,p\,v`$ quando $\delta(q, a) = (p, b, R)$, e assim por diante. A máquina aceita uma
 palavra quando chega a $q_{\text{accept}}$, rejeita quando chega a $q_{\text{reject}}$, e há um terceiro
 desfecho, que os autômatos finitos não têm: **ela nunca para**.
 
 ### Exemplo resolvido
 
-`examples/anbncn.tm` aceita $\{ a^n b^n c^n \mid n \geq 0 \}$, que nenhuma gramática livre de contexto gera.
+`examples/anbncn.tm` aceita $`\{ a^n b^n c^n \mid n \geq 0 \}`$, que nenhuma gramática livre de contexto gera.
 Cada rodada risca uma letra de cada tipo:
 
 ```text
@@ -47,10 +47,10 @@ next:    em Y não sobrou nenhum a: confira que só vêm Y e Z, e aceite
 
 Um estado e um símbolo sem regra param a máquina, e ela rejeita. Em `aabbcc`:
 
-$$
+```math
 \text{next}\,aabbcc \vdash X\,\text{find-b}\,abbcc \vdash Xa\,\text{find-b}\,bbcc \vdash XaY\,\text{find-c}\,bcc \vdash \cdots
 \vdash X\,\text{next}\,aYbZc \vdash \cdots \vdash XXYYZZ\,\text{dry}\,\sqcup
-$$
+```
 
 `tm run --trace examples/anbncn.tm aabbcc` imprime as 24 configurações.
 
@@ -67,7 +67,7 @@ O [machine.go](../turing-machines/machine.go) tem `Machine` e o formato de texto
 ## Mais fitas, o mesmo poder
 
 Uma máquina com $k$ fitas tem uma cabeça em cada uma, e
-$\delta : Q \times \Gamma^k \to Q \times \Gamma^k \times \{L, S, R\}^k$. Ela é mais fácil de programar, às
+$`\delta : Q \times \Gamma^k \to Q \times \Gamma^k \times \{L, S, R\}^k`$. Ela é mais fácil de programar, às
 vezes é mais rápida, e não reconhece nada de novo.
 
 **Por quê.** Uma fita pode guardar $k$ delas, uma depois da outra, com uma marca entre elas e com o símbolo
@@ -82,7 +82,7 @@ $$
 
 ### Exemplo resolvido
 
-Duas máquinas transformam $w$ em $w\#w$. `examples/copy.tm` tem uma fita e leva as letras uma a uma, com uma
+Duas máquinas transformam $w$ em $`w\#w`$. `examples/copy.tm` tem uma fita e leva as letras uma a uma, com uma
 ida até o fim e uma volta para cada. `examples/copy-two-tapes.tm` escreve a palavra na segunda fita enquanto
 a lê, volta, e a escreve na primeira. `tm steps` conta:
 
@@ -106,9 +106,9 @@ basta para dizer que uma máquina existe.
 Uma máquina é um texto finito, e um texto pode ser escrito em uma fita. `tm encode` numera os estados, os
 símbolos e os movimentos, e escreve cada regra como cinco números:
 
-$$
+```math
 \delta(q_i, a_j) = (q_k, a_l, d_m) \qquad\leadsto\qquad 0^i\, 1\, 0^j\, 1\, 0^k\, 1\, 0^l\, 1\, 0^m
-$$
+```
 
 com $11$ entre duas regras e $111$ no fim. Escreva $\langle M \rangle$ para o código de $M$, e
 $\langle M, w \rangle$ para esse código seguido do código de uma palavra.
@@ -185,10 +185,10 @@ Rodar uma até o fim e depois a outra não serviria: a primeira pode nunca parar
 
 | Linguagem | |
 |---|---|
-| $\{ \langle A, w \rangle \mid A \text{ é um AFD que aceita } w \}$ | decidível: rode-o |
-| $\{ \langle A, B \rangle \mid A, B \text{ são AFD com as mesmas palavras} \}$ | decidível: minimize os dois |
-| $\{ \langle G, w \rangle \mid G \text{ é uma gramática que gera } w \}$ | decidível: CYK |
-| $A_{TM} = \{ \langle M, w \rangle \mid M \text{ aceita } w \}$ | reconhecível, não decidível |
+| $`\{ \langle A, w \rangle \mid A \text{ é um AFD que aceita } w \}`$ | decidível: rode-o |
+| $`\{ \langle A, B \rangle \mid A, B \text{ são AFD com as mesmas palavras} \}`$ | decidível: minimize os dois |
+| $`\{ \langle G, w \rangle \mid G \text{ é uma gramática que gera } w \}`$ | decidível: CYK |
+| $`A_{TM} = \{ \langle M, w \rangle \mid M \text{ aceita } w \}`$ | reconhecível, não decidível |
 | $\overline{A_{TM}}$ | nem reconhecível |
 
 $A_{TM}$ é reconhecida pela máquina universal. A próxima seção demonstra que nada a decide.
@@ -260,9 +260,9 @@ seria um programa que acerta todo `?` de toda máquina, e o teorema diz que não
 
 ## O problema da parada
 
-$$
+```math
 HALT = \{ \langle M, w \rangle \mid M \text{ para em } w \}
-$$
+```
 
 **Teorema.** $HALT$ é reconhecível e não é decidível.
 
@@ -314,7 +314,7 @@ castores ocupados.
 ## Perguntas sobre o que os programas fazem
 
 **Teorema de Rice.** Seja $P$ uma propriedade das linguagens reconhecíveis que algumas têm e outras não.
-Então $\{ \langle M \rangle \mid L(M) \text{ tem } P \}$ não é decidível.
+Então $`\{ \langle M \rangle \mid L(M) \text{ tem } P \}`$ não é decidível.
 
 **Demonstração.** Suponha que a linguagem vazia não tem $P$; se tiver, use a propriedade contrária. Seja $T$
 uma máquina cuja linguagem a tem. Dado $\langle M, w \rangle$, escreva o código desta máquina:
@@ -381,13 +381,13 @@ linguagens. Quase toda linguagem está na caixa de fora.
 
 1. Siga `examples/unary-addition.tm` em `1+1` à mão, e depois confira com `tm run --trace`. Por que ela
    apaga um 1 no fim?
-2. Crie uma máquina que aceita $\{ ww \mid w \in \{a, b\}^* \}$, com uma fita ou duas. Como os passos
+2. Crie uma máquina que aceita $`\{ ww \mid w \in \{a, b\}^* \}`$, com uma fita ou duas. Como os passos
    crescem com o tamanho?
 3. Mude `examples/coffee.tm` para que ela decida a sua linguagem. O que ela precisa perceber?
 4. Rode `tm encode --table examples/diagonal/nothing.tm` e leia as regras de volta a partir do código.
 5. Demonstre que, se $A$ e $B$ são reconhecíveis, $A \cup B$ também é. Por que não basta rodar uma máquina e
    depois a outra?
-6. $\{ \langle M \rangle \mid M \text{ aceita alguma palavra em até 100 passos} \}$ é decidível? O teorema
+6. $`\{ \langle M \rangle \mid M \text{ aceita alguma palavra em até 100 passos} \}`$ é decidível? O teorema
    de Rice se aplica?
 7. Na demonstração sobre $A_{TM}$, onde importa que $H$ sempre pare? Repita a construção com a máquina
    universal no lugar de $H$, e diga o que $D$ faz no próprio código.

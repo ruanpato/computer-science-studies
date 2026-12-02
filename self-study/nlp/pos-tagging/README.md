@@ -141,9 +141,9 @@ ADJ    VERB       72  feito, previsto, rápidas, abertos
 
 ## Concepts
 
-- **The model.** $P(w, t) = \prod_i P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \cdot P(\text{end} \mid t_n)$: the tags
+- **The model.** $`P(w, t) = \prod_i P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \cdot P(\text{end} \mid t_n)`$: the tags
   are the states and the words the symbols. The training sentences have their tags, so learning is counting.
-- **One smoothing for everything.** $\hat p_k = (n_k + s\,p_k)/(n + s)$, counts plus a prior worth $s$ imagined
+- **One smoothing for everything.** $`\hat p_k = (n_k + s\,p_k)/(n + s)`$, counts plus a prior worth $s$ imagined
   observations. The prior of a trigram is the bigram, that of a bigram the share of each tag, and that of a
   word its form.
 - **Words by Bayes' rule.** $P(w \mid t) \propto P(t \mid w)/P(t)$, so that a word never seen only needs

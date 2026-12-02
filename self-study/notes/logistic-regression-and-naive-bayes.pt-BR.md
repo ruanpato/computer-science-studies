@@ -26,7 +26,7 @@ $z = 0$.
 
 ### A perda
 
-A verossimilhança de $n$ rótulos independentes $y_i \in \{0, 1\}$ é $\prod_i p_i^{y_i}(1 - p_i)^{1 - y_i}$
+A verossimilhança de $n$ rótulos independentes $`y_i \in \{0, 1\}`$ é $\prod_i p_i^{y_i}(1 - p_i)^{1 - y_i}$
 com $p_i = \sigma(z_i)$. O seu logaritmo negativo, em média, é a **entropia cruzada**. Com
 $\log \sigma(z) = z - \log(1 + e^{z})$ e $\log(1 - \sigma(z)) = -\log(1 + e^{z})$, cada termo simplifica:
 
@@ -55,7 +55,7 @@ $$
 $$
 
 A segunda derivada de $\ell_i$ em $z_i$ é $p_i(1 - p_i) \le 1/4$, então a hessiana de $J$ é semidefinida
-positiva (mais $I/(Cn)$): $J$ é convexa e tem um único mínimo.
+positiva (mais $`I/(Cn)`$): $J$ é convexa e tem um único mínimo.
 
 ### A softmax, para mais classes
 
@@ -101,7 +101,7 @@ $$
 \frac{\partial J}{\partial w} = \tfrac14\big(0 + \tfrac12 - 1 - \tfrac32\big) = -\tfrac12, \qquad \frac{\partial J}{\partial b} = 0 .
 $$
 
-Aqui $\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3{,}5 & 1{,}5 \\ 1{,}5 & 1 \end{pmatrix}$ tem
+Aqui $`\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3{,}5 & 1{,}5 \\ 1{,}5 & 1 \end{pmatrix}`$ tem
 $\lambda_{\max} \approx 4{,}203$, então $L \approx 1{,}051$ e qualquer passo até $1/L \approx 0{,}952$ é
 seguro. Um passo $\eta = 1/2$ dá $w = 1/4$, $b = 0$, e $J$ cai para $0{,}5950$.
 
@@ -126,8 +126,8 @@ Nos dados de câncer de mama, 760 passos com momento contra 17754 sem.
 
 ## Naive Bayes
 
-A regra de Bayes dá $P(c \mid x) = P(c)\,P(x \mid c) / P(x)$. O denominador é o mesmo para toda classe,
-então a classe com a maior posteriori é a que tem o maior $P(c)\,P(x \mid c)$. Modelar $P(x \mid c)$ para as
+A regra de Bayes dá $`P(c \mid x) = P(c)\,P(x \mid c) / P(x)`$. O denominador é o mesmo para toda classe,
+então a classe com a maior posteriori é a que tem o maior $`P(c)\,P(x \mid c)`$. Modelar $P(x \mid c)$ para as
 $d$ variáveis juntas é difícil; a hipótese **ingênua** é que as variáveis são independentes dada a classe,
 $P(x \mid c) = \prod_j P(x_j \mid c)$. Em logaritmos, a **regra de decisão** é
 
@@ -196,10 +196,10 @@ o que deixa as suas probabilidades perto demais de 0 e 1, a razão da calibraç�
 A **matriz de confusão** $C_{ij}$ conta as amostras da classe verdadeira $i$ previstas como $j$. Para uma
 classe, $TP$ é a sua célula da diagonal, $FP$ o resto da sua coluna e $FN$ o resto da sua linha:
 
-$$
+```math
 \text{precisão} = \frac{TP}{TP + FP}, \qquad \text{revocação} = \frac{TP}{TP + FN}, \qquad
 F_1 = \frac{2\,\text{precisão}\cdot\text{revocação}}{\text{precisão} + \text{revocação}} = \frac{2TP}{2TP + FP + FN}.
-$$
+```
 
 A média **macro** dá o mesmo peso a cada classe, a média **ponderada** pesa pelo número de amostras, e a
 média **micro** junta todas as decisões, o que, com um rótulo por amostra, é igual à acurácia.
@@ -233,7 +233,7 @@ Um modelo é **calibrado** quando, entre as amostras a que dá probabilidade $0{
 positivas. O **diagrama de confiabilidade** corta $[0, 1]$ em faixas e, para cada faixa, marca a frequência
 observada de positivos contra a probabilidade prevista média; um modelo calibrado fica na diagonal. O **erro
 de calibração esperado** soma as distâncias, pesadas pela fração de amostras em cada faixa:
-$\mathrm{ECE} = \sum_b \frac{n_b}{n}\,\lvert \bar y_b - \bar p_b \rvert$. O **escore de Brier**
+$`\mathrm{ECE} = \sum_b \frac{n_b}{n}\,\lvert \bar y_b - \bar p_b \rvert`$. O **escore de Brier**
 $\frac1n\sum_i (p_i - y_i)^2$ e o log loss medem calibração e nitidez juntos.
 
 Um calibrador é ajustado em dados que o modelo não viu no treino, uma **parte de calibração**, e leva o escore

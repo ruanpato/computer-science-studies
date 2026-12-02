@@ -204,7 +204,7 @@ longo, com probabilidade $e^{-\Delta / T}$. A temperatura $T$ cai pelo mesmo fat
 - `neighbours` (20), `start` (1).
 
 **`ants`** é o sistema de formigas MAX-MIN. Cada formiga constrói um percurso estrada por estrada, e prefere estradas curtas
-e estradas com feromônio: a estrada $ab$ tem peso $\tau_{ab}^{\alpha} \, (1/d_{ab})^{\beta}$. Depois de cada iteração, o
+e estradas com feromônio: a estrada $ab$ tem peso $`\tau_{ab}^{\alpha} \, (1/d_{ab})^{\beta}`$. Depois de cada iteração, o
 feromônio evapora, e o melhor percurso da iteração, ou a cada cinco vezes o melhor de todos, deixa um pouco. Ele é mantido
 entre dois limites.
 

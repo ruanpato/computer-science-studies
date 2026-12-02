@@ -42,9 +42,9 @@ flowchart LR
 
 {{Time and space, and where they come from.}}
 
-$$
+```math
 {{T(n) = 2\,T(n/2) + \Theta(n)}}
-$$
+```
 
 ### In the code
 

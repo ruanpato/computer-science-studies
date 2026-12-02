@@ -64,7 +64,7 @@ Post order sequence: 1(BF=0)3(BF=0)2(BF=0)5(BF=0)7(BF=0)6(BF=0)4(BF=0)
 ## Conceitos
 
 O fator de balanceamento de um nó é a altura da subárvore esquerda menos a altura da direita,
-$BF = h_E - h_D$, e uma árvore AVL o mantém em $\{-1, 0, 1\}$. Depois de uma inserção ou remoção, um nó que
+$BF = h_E - h_D$, e uma árvore AVL o mantém em $`\{-1, 0, 1\}`$. Depois de uma inserção ou remoção, um nó que
 chega a $\pm 2$ é corrigido por uma rotação (esquerda-esquerda ou direita-direita) ou duas (esquerda-direita
 ou direita-esquerda), e cada uma muda um número constante de ponteiros. A altura fica abaixo de
 $1{,}45 \log_2 (n + 2)$, então um caminho a partir da raiz tem $O(\log n)$ nós.

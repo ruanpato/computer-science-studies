@@ -137,11 +137,11 @@ follow the training texts closely.
 
 For two classes, the Naive Bayes log-odds is
 
-$$
+```math
 \log \frac{P(+ \mid x)}{P(- \mid x)}
 = \underbrace{\log \frac{P(+)}{P(-)}}_{b}
 + \sum_t x_t \underbrace{\log \frac{P(t \mid +)}{P(t \mid -)}}_{w_t},
-$$
+```
 
 the same linear form $w \cdot x + b$ as logistic regression. The two differ in how they choose $w$: Naive Bayes
 counts each term on its own, as if the others did not exist (a **generative** model, of how texts are

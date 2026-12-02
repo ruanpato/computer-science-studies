@@ -145,6 +145,16 @@ Every document starts from a template:
 | Concept note, one per topic, in `<area>/notes/` | [templates/concept-note.md](../templates/concept-note.md) |
 | References of an area, in `docs/references/<area>.md` | [templates/references.md](../templates/references.md) |
 
+Formulas are in LaTeX, and GitHub changes some of them before it draws them:
+
+| In a formula | Write it as | Because |
+|---|---|---|
+| a backslash before punctuation (`\,`, `\{`, `\%`) or an asterisk | `` $`\{1,\, 2\}`$ `` in a line, and a `math` block on its own | between dollar signs, Markdown takes the backslash away and reads the asterisks as emphasis |
+| a line break at the end of a line of a `math` block | `\cr` | a `\\` there gets one backslash more; between `$$` it stays as it is |
+| a formula on its own in a list item that has other formulas | `` $`\displaystyle ...`$ `` in a paragraph of its own | neither `$$` nor a `math` block is drawn there |
+| the name of a function | `\mathrm{sinc}` | GitHub refuses `\operatorname` |
+| a vertical bar in a table | `\lvert x \rvert` | a bar ends the cell |
+
 ## Licences
 
 Code is under the MIT License (`LICENSE`) and text under CC BY 4.0 (`LICENSE-docs`). A folder that carries

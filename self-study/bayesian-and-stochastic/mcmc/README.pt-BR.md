@@ -124,7 +124,7 @@ caso do HMC.
 ## Conceitos
 
 - **Metropolis-Hastings.** Proponha $y$ perto de $x$ e aceite com probabilidade
-  $\min\big(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\big)$. A constante de $p$ se cancela, e $p(x) P(x, y)$ é igual nos dois
+  $`\min\big(1, \frac{p(y)\, q(y, x)}{p(x)\, q(x, y)}\big)`$. A constante de $p$ se cancela, e $p(x) P(x, y)$ é igual nos dois
   sentidos: o balanço detalhado, que torna $p$ estacionária.
 - **Amostragem de Gibbs.** Sorteie cada bloco de parâmetros dados os outros. Cada atualização é um passo de
   Metropolis-Hastings que é sempre aceito.

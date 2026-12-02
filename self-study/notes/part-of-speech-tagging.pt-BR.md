@@ -37,10 +37,10 @@ vale o que acrescenta a isso.
 Os estados são as etiquetas $t_1 \dots t_n$ e os símbolos as palavras $w_1 \dots w_n$. Uma frase começa depois
 de um marcador e termina em outro, aonde a última etiqueta tem de poder chegar:
 
-$$
+```math
 P(w, t) = \prod_{i=1}^{n} P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \;\cdot\; P(\text{fim} \mid t_n),
 \qquad t_0 = \text{início}.
-$$
+```
 
 Aqui nada está oculto no treino: o corpus tem as etiquetas, então aprender é contar, e o Baum-Welch não é
 preciso. As etiquetas só estão ocultas nas frases novas, em que o Viterbi acha a sequência de maior produto.
@@ -51,9 +51,9 @@ Um par de etiquetas que nunca veio junto no treino tem contagem zero, e um zero 
 remédio é o do modelo Beta-Binomial, com mais de dois resultados. Comece com uma distribuição a priori $p$ que
 vale $s$ observações imaginadas, e some as contagens $n_k$, cujo total é $n$:
 
-$$
+```math
 \hat p_k = \frac{n_k + s\,p_k}{n + s}.
-$$
+```
 
 É a média de uma posteriori de Dirichlet. Com muitas contagens ela fica perto de $n_k / n$, e sem nenhuma ela
 é a priori. A priori de cada contexto é a estimativa de um contexto mais curto: para uma transição, a parte de
@@ -82,7 +82,7 @@ P(\text{fim} \mid \text{VERB}) = \frac{2 + 3/13}{4} = \frac{29}{52},
 $$
 
 e $P(\text{fim} \mid \text{PRON}) = (1 + 3/13)/2 = 8/13$. Para as palavras, usa-se a regra de Bayes, que vai
-servir também para as desconhecidas: $P(w \mid t) = P(t \mid w)\, P(w) / P(t)$. O fator $P(w)$ é o mesmo para
+servir também para as desconhecidas: $`P(w \mid t) = P(t \mid w)\, P(w) / P(t)`$. O fator $P(w)$ é o mesmo para
 todas as etiquetas da mesma palavra, então a pontuação de uma palavra é $P(t \mid w)/P(t)$. Para *nada*, ela é
 $(2/3)/(3/10) = 20/9$ como verbo e $(1/3)/(1/10) = 10/3$ como pronome: mais raro, mas os pronomes são mais raros
 ainda.

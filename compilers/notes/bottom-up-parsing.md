@@ -35,13 +35,13 @@ This note works on the grammar of sums and products that every book uses, in `ex
 ```
 
 Production 0 gives the grammar a new start symbol, so that the parser knows it is done when it reduces by
-it with the input at its end ($\$$).
+it with the input at its end ($`\$`$).
 
 A *rightmost derivation* always replaces the rightmost non-terminal. For `id * id`:
 
-$$
+```math
 E \Rightarrow T \Rightarrow T * F \Rightarrow T * \mathit{id} \Rightarrow F * \mathit{id} \Rightarrow \mathit{id} * \mathit{id}
-$$
+```
 
 A bottom-up parser finds this derivation backwards: it starts from `id * id` and *reduces* until only $E$
 is left. Each reduction undoes one step: the string it replaces is called the *handle*. The whole difficulty
@@ -54,7 +54,7 @@ Three functions of the grammar tell the parser what tokens may come where.
 - $\mathit{nullable}(X)$ is true when $X$ derives the empty string.
 - $\mathrm{FIRST}(\alpha)$ is the set of terminals that can begin a string derived from $\alpha$.
 - $\mathrm{FOLLOW}(A)$ is the set of terminals that can come right after $A$ in some sentential form,
-  with $\$$ when $A$ can end one.
+  with $`\$`$ when $A$ can end one.
 
 ### How it works
 
@@ -101,9 +101,9 @@ F  → "(" E ")" | id
   F             no        { "(", id }  { "+", "*", ")", $ }
 ```
 
-Take $\mathrm{FOLLOW}(T)$. In $E \to T\,E'$, $T$ is followed by $E'$, so it takes
-$\mathrm{FIRST}(E') = \{+\}$; and since $E'$ is nullable, it also takes $\mathrm{FOLLOW}(E) = \{),\$\}$. The
-same happens in $E' \to + T E'$. Hence $\{+, ), \$\}$. $F$ is followed by $T'$, which gives `*`, and $T'$ is
+Take $\mathrm{FOLLOW}(T)$. In $`E \to T\,E'`$, $T$ is followed by $E'$, so it takes
+$`\mathrm{FIRST}(E') = \{+\}`$; and since $E'$ is nullable, it also takes $`\mathrm{FOLLOW}(E) = \{),\$\}`$. The
+same happens in $E' \to + T E'$. Hence $`\{+, ), \$\}`$. $F$ is followed by $T'$, which gives `*`, and $T'$ is
 nullable, so $F$ also takes all of $\mathrm{FOLLOW}(T)$.
 
 ### Cost
@@ -119,9 +119,9 @@ computes FIRST of a string. The test `TestFirstAndFollowByHand` in
 
 ## LR(0) items and the canonical collection
 
-An *item* is a production with a dot somewhere in its right side, such as $T \to T \cdot * F$. It says
+An *item* is a production with a dot somewhere in its right side, such as $`T \to T \cdot * F`$. It says
 how much of a production the parser has seen: here a $T$, and it hopes for `*` and then an $F$. An item
-with the dot at the end, such as $F \to \mathit{id}\,\cdot$, is *complete*: the handle is on the stack.
+with the dot at the end, such as $`F \to \mathit{id}\,\cdot`$, is *complete*: the handle is on the stack.
 
 ### How it works
 
@@ -135,7 +135,7 @@ goto(I, X):   closure of { A → α X · β  for each A → α · X β in I }
 ```
 
 Closure says: if the parser hopes to see a $B$, it may be at the start of any production of $B$. Goto moves
-the dot over one symbol. The *canonical collection* starts from $I_0 = \mathrm{closure}(\{S' \to \cdot S\})$
+the dot over one symbol. The *canonical collection* starts from $`I_0 = \mathrm{closure}(\{S' \to \cdot S\})`$
 and applies goto on every symbol to every new set until no new set appears. The sets are the states of a
 DFA whose transitions are the gotos, and that DFA recognises the *viable prefixes*: the strings that can
 be on the stack of a parser that has made no mistake.
@@ -241,8 +241,8 @@ only if the next token can follow $A$. SLR uses FOLLOW(A) as that test: the "sim
   11     r5  r5      r5       r5
 ```
 
-Row 2 holds $E \to T\,\cdot$ and $T \to T \cdot * F$. The second gives `s7` under `*`. The first reduces by
-production 2 on $\mathrm{FOLLOW}(E) = \{+, ), \$\}$, and `*` is not there: no clash.
+Row 2 holds $`E \to T\,\cdot`$ and $`T \to T \cdot * F`$. The second gives `s7` under `*`. The first reduces by
+production 2 on $`\mathrm{FOLLOW}(E) = \{+, ), \$\}`$, and `*` is not there: no clash.
 
 ### The parsing loop
 
@@ -310,7 +310,7 @@ of `if`, `else` and `while` are always blocks, and `else` is not in FOLLOW of a 
 ### Reduce/reduce
 
 On planet Zorg, `zib` is a drink and a snack (`examples/zib.grammar`). After `zib`, the state holds
-$\mathit{drink} \to \texttt{zib}\,\cdot$ and $\mathit{snack} \to \texttt{zib}\,\cdot$, and both reductions want
+$`\mathit{drink} \to \texttt{zib}\,\cdot`$ and $`\mathit{snack} \to \texttt{zib}\,\cdot`$, and both reductions want
 `please`. Again the grammar is ambiguous; the front end takes the production written first.
 
 ### When FOLLOW is too coarse
@@ -321,7 +321,7 @@ Not every conflict comes from ambiguity. `examples/pointers.grammar` describes a
 S → L "=" R | R        L → "*" R | id        R → L
 ```
 
-State 2 holds $S \to L \cdot = R$ and $R \to L\,\cdot$. Since `*x = y` puts an $R$ before `=`,
+State 2 holds $S \to L \cdot = R$ and $`R \to L\,\cdot`$. Since `*x = y` puts an $R$ before `=`,
 $= \in \mathrm{FOLLOW}(R)$, and SLR reduces on `=` too:
 
 ```text
@@ -331,7 +331,7 @@ $= \in \mathrm{FOLLOW}(R)$, and SLR reduces on `=` too:
 ```
 
 But in state 2 the parser has just read an $L$ at the start of a statement: an $R$ produced here would be a
-whole statement, which only $\$$ may follow. FOLLOW mixes every place where $R$ appears.
+whole statement, which only $`\$`$ may follow. FOLLOW mixes every place where $R$ appears.
 
 **LR(1) items** fix that by carrying their own lookahead: $[A \to \alpha \cdot \beta,\ a]$ says that $a$ may
 follow this $A$ here. Closure computes it: for $[A \to \alpha \cdot B \beta,\ a]$ it adds

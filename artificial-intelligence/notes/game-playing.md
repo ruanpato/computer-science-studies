@@ -163,7 +163,7 @@ decides how much is pruned.
 
 ### Cost
 
-With the best move always first, alpha-beta visits about $2\,b^{m/2}$ leaves instead of $b^m$ (Knuth and Moore give
+With the best move always first, alpha-beta visits about $`2\,b^{m/2}`$ leaves instead of $b^m$ (Knuth and Moore give
 the exact number), so the same work reaches about twice the depth. With the worst order it skips nothing. Hence the
 two usual additions:
 

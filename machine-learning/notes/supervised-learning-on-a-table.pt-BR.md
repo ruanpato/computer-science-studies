@@ -17,7 +17,7 @@ código vem cada exemplo abaixo.
 ## A tarefa e as suas linhas de base
 
 Cada linha é um passageiro $x$ com colunas como classe, nome, sexo, idade e tarifa, e um resultado
-$y \in \{0, 1\}$. Um classificador $f$ prevê $\hat y = f(x)$; a sua **acurácia** em $n$ passageiros é a fração
+$`y \in \{0, 1\}`$. Um classificador $f$ prevê $\hat y = f(x)$; a sua **acurácia** em $n$ passageiros é a fração
 que ele acerta:
 
 $$
@@ -57,8 +57,8 @@ scikit-learn:
 1. `fit` lê as linhas de treino e aprende a idade mediana de cada título, a tarifa mediana de cada classe e o
    porto mais comum.
 2. `transform` deriva, para qualquer linha, o título (entre a vírgula depois do sobrenome e o ponto seguinte,
-   agrupado em Mr, Mrs, Miss, Master e Rare), o tamanho da família $1 + \text{irmãos e cônjuges} +
-   \text{pais e filhos}$ e o seu tipo (sozinho, 2 a 4, 5 ou mais), o convés (a letra da primeira cabine),
+   agrupado em Mr, Mrs, Miss, Master e Rare), o tamanho da família $`1 + \text{irmãos e cônjuges} +
+   \text{pais e filhos}`$ e o seu tipo (sozinho, 2 a 4, 5 ou mais), o convés (a letra da primeira cabine),
    $\log(1 + \text{tarifa})$ e marcas para idade vazia e cabine conhecida, e preenche os campos vazios com o
    que o `fit` aprendeu, e só com isso.
 3. `make_encoder` escala cada número para $z = (x - \mu)/\sigma$, com $\mu$ e $\sigma$ aprendidos no `fit`,

@@ -162,7 +162,7 @@ $ lexgen tokens --trace examples/tatu.lex --text '/*x'
 ### Custo
 
 Cada passo do laço é uma consulta à tabela, mas os caracteres lidos depois do último estado de aceitação
-são lidos de novo pelo próximo token. Com as regras $a$ e $a^*b$ e a entrada $a^n$, cada token lê até o fim
+são lidos de novo pelo próximo token. Com as regras $a$ e $`a^*b`$ e a entrada $a^n$, cada token lê até o fim
 da entrada esperando um $b$, e volta para um $a$ só:
 
 $$
@@ -280,7 +280,7 @@ do gerador traz as medidas.
 
 1. Por que o estado do AFD alcançado depois de $if$ aceita por `IF` e não por `IDENT`, se as duas regras
    casam? O que mudaria se `IDENT` viesse antes? Confira com `lexgen check`.
-2. Escreva uma especificação com as regras $a$ e $a^*b$ e conte os caracteres que o analisador lê em
+2. Escreva uma especificação com as regras $a$ e $`a^*b`$ e conte os caracteres que o analisador lê em
    $aaaa$ com `lexgen tokens --trace`. Compare com a fórmula do custo.
 3. Acrescente `token ARROW ->` a Tatu. Quantas classes de caracteres a tabela ganha, e por quê? Confira com
    `lexgen stats`.

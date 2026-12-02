@@ -121,8 +121,8 @@ The full explanation, with a worked example of each step, is in [RSA](../notes/r
 | `three-digit-primes` | $11413 = 101 \cdot 113$ | 3533 | 5761 | 6597 | 9726 |
 | `four-digit-primes` | $1022117 = 1009 \cdot 1013$ | 65537 | 517537 | 832193 | 2023 |
 | `five-digit-primes` | $100160063 = 10007 \cdot 10009$ | 65537 | 57043641 | 35910881 | 123456 |
-| `large-totient` | $1\,433\,895\,289 = 37747 \cdot 37987$ | 65537 | $1\,067\,818\,341$ | $714\,229\,721$ | 271828 |
-| `largest-int-prime` | $2^{31} - 1 = 2\,147\,483\,647$, a prime | 65537 | $240\,663\,796$ | $1\,431\,677\,609$ | 31415926 |
+| `large-totient` | $`1\,433\,895\,289 = 37747 \cdot 37987`$ | 65537 | $`1\,067\,818\,341`$ | $`714\,229\,721`$ | 271828 |
+| `largest-int-prime` | $`2^{31} - 1 = 2\,147\,483\,647`$, a prime | 65537 | $`240\,663\,796`$ | $`1\,431\,677\,609`$ | 31415926 |
 
 In `large-totient`, $\varphi(n)$ is above $2^{30}$, so $x + \varphi(n)$ no longer fits in an `int`; in
 `largest-int-prime`, the trial division goes up to 46340, the largest $i$ with $i^2$ below $2^{31}$. The

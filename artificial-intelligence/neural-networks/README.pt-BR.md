@@ -159,12 +159,12 @@ precisa da camada oculta. As características são padronizadas antes do treino.
 **Passo 1, um neurônio.** Uma soma ponderada das entradas e um viés passa pela sigmoide, que transforma
 qualquer número numa probabilidade:
 
-$$
+```math
 z = \mathbf{w} \cdot \mathbf{x} + b, \qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \sigma'(z) = \sigma(z)\,(1 - \sigma(z))
-$$
+```
 
 **Passo 2, descida do gradiente.** A entropia cruzada binária mede quão longe as saídas estão dos rótulos
-$y \in \{0, 1\}$ em $n$ amostras. A sua derivada em relação a $z$ é simplesmente $a - y$, então o gradiente
+$`y \in \{0, 1\}`$ em $n$ amostras. A sua derivada em relação a $z$ é simplesmente $a - y$, então o gradiente
 é curto, e cada época move os pesos um passo $\eta$ contra ele:
 
 $$
@@ -173,50 +173,50 @@ L = -\frac{1}{n} \sum_{i=1}^{n} \left[ y_i \ln a_i + (1 - y_i) \ln (1 - a_i) \ri
 \frac{\partial L}{\partial b} = \frac{1}{n} \sum_{i} (a_i - y_i)
 $$
 
-$$
+```math
 \mathbf{w} \leftarrow \mathbf{w} - \eta \, \frac{\partial L}{\partial \mathbf{w}}, \qquad b \leftarrow b - \eta \, \frac{\partial L}{\partial b}
-$$
+```
 
 **Passo 3, cálculo direto.** Com as amostras como linhas de $A^{[0]} = X$, a camada $l$ multiplica pela sua
 matriz de pesos $W^{[l]}$, de formato (unidades da camada $l-1$) × (unidades da camada $l$), soma o seu viés e
 aplica a sua ativação. Na rede 4-3-2, $W^{[1]}$ é 4×3 e $W^{[2]}$ é 3×2:
 
-$$
+```math
 Z^{[l]} = A^{[l-1]} W^{[l]} + \mathbf{b}^{[l]}, \qquad A^{[l]} = f\!\left(Z^{[l]}\right), \qquad l = 1, 2
-$$
+```
 
 **Passo 4, retropropagação.** A regra da cadeia, aplicada da saída para trás. Para uma amostra, com vetores
 coluna, $\boldsymbol{\delta}^{[l]} = \partial L / \partial \mathbf{z}^{[l]}$; com saída sigmoide e entropia
 cruzada, $\boldsymbol{\delta}^{[2]} = \mathbf{a}^{[2]} - \mathbf{y}$:
 
-$$
+```math
 \boldsymbol{\delta}^{[l]} = \left( W^{[l+1]} \boldsymbol{\delta}^{[l+1]} \right) \odot f'\!\left(\mathbf{z}^{[l]}\right), \qquad
 \frac{\partial L}{\partial W^{[l]}} = \mathbf{a}^{[l-1]} \left(\boldsymbol{\delta}^{[l]}\right)^{\top}, \qquad
 \frac{\partial L}{\partial \mathbf{b}^{[l]}} = \boldsymbol{\delta}^{[l]}
-$$
+```
 
 Para um lote, as linhas de $\Delta^{[l]}$ são os deltas das amostras, divididos por $n$ na saída, e os
 produtos externos viram um produto de matrizes cada. O gradiente do lote é a média dos gradientes das suas
 amostras, o que `backprop` confere:
 
-$$
+```math
 \Delta^{[2]} = \frac{1}{n}\left(A^{[2]} - Y\right), \qquad
 \Delta^{[l]} = \left( \Delta^{[l+1]} W^{[l+1]\top} \right) \odot f'\!\left(Z^{[l]}\right), \qquad
 \frac{\partial L}{\partial W^{[l]}} = A^{[l-1]\top} \Delta^{[l]}
-$$
+```
 
 **Passo 5, conferência do gradiente.** Cada parâmetro é deslocado de $\pm h$ e a perda é recalculada. A
 diferença central tem erro da ordem de $h^2$, e o erro relativo entre ela e o gradiente analítico fica perto
 de $10^{-8}$ quando a retropropagação está certa e perto de 1 quando está errada:
 
-$$
+```math
 \frac{\partial L}{\partial \theta_j} \approx \frac{L(\theta + h\,\mathbf{e}_j) - L(\theta - h\,\mathbf{e}_j)}{2h}, \qquad
 \text{erro} = \frac{|g - \tilde g|}{|g| + |\tilde g|}
-$$
+```
 
 **Passo 6, treino.** Minilotes de 20 amostras, $\eta = 0.5$, 400 épocas: a perda em `mood` cai de 1,45 para
 0,14 e a acurácia sobe de 48 % para 98 %. Os pesos iniciais são sorteados de $U(-r, r)$ com
-$r = \sqrt{2 / (\text{fan}_\text{in} + \text{fan}_\text{out})}$ em redes sigmoides (a regra de Glorot, com o
+$`r = \sqrt{2 / (\text{fan}_\text{in} + \text{fan}_\text{out})}`$ em redes sigmoides (a regra de Glorot, com o
 fator que o scikit-learn usa), para que nenhuma unidade comece saturada.
 
 **Momento.** `--momentum` guarda uma velocidade que acumula os passos anteriores, o que atravessa regiões
@@ -271,7 +271,7 @@ Uma falha imprime a diferença com o arquivo esperado, ou a saída do comando qu
   momento, e imprime a maior diferença entre os pesos depois de cada época (cerca de $10^{-15}$);
   `--problem digits` faz o mesmo com uma rede softmax de 64-32-10 unidades.
 - **Experimentos com taxa de aprendizado e momento**: `python -m neuralnet experiments` treina a mesma rede a
-  partir dos mesmos pesos com $\eta \in \{0.5, 2, 30\}$ e $\mu \in \{0, 0.5, 0.9\}$, e mostra quando cada uma
+  partir dos mesmos pesos com $`\eta \in \{0.5, 2, 30\}`$ e $`\mu \in \{0, 0.5, 0.9\}`$, e mostra quando cada uma
   chega a uma perda de 0,5; com $\eta = 30$ os passos passam do ponto e a perda fica alta.
 - **Erro quadrático contra entropia cruzada**: `python -m neuralnet descent --loss mse` mantém o fator
   $\sigma'(z)$ no gradiente, e o mesmo neurônio aprende mais devagar.

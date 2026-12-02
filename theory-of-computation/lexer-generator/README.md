@@ -274,7 +274,7 @@ A test reads the JSON alone and scans with it.
   among its NFA states, and minimisation never merges states of different rules.
 - **The longest match.** The scanner runs the DFA as far as it can, remembers the last accepting state, and
   goes back to it. Each step is one look-up, but the characters read past the end of a token are read again;
-  in the worst case, rules $a$ and $a^*b$ on $a^n$, that is $\Theta(n^2)$.
+  in the worst case, rules $a$ and $`a^*b`$ on $a^n$, that is $\Theta(n^2)$.
 - **Character classes.** Characters that every state treats alike share a column of the table. For Tatu the
   table falls from $67 \times 99$ cells to $67 \times 38$.
 - **Rules that never win.** A rule whose words the rules before it all match has no state of its own in the

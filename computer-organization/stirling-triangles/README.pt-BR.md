@@ -29,9 +29,9 @@ Os dois tipos contam maneiras de separar $n$ coisas diferentes em $k$ grupos, ne
 
 Cada número vem de dois da linha de cima. Para $n \ge 1$ e $k \ge 1$,
 
-$$
+```math
 S(n, k) = k\,S(n-1, k) + S(n-1, k-1), \qquad c(n, k) = (n-1)\,c(n-1, k) + c(n-1, k-1),
-$$
+```
 
 com $S(0, 0) = c(0, 0) = 1$ e 0 sempre que só um entre $n$ e $k$ é 0. O trabalho pede:
 

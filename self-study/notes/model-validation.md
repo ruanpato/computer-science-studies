@@ -35,9 +35,9 @@ $$
 Square it and take the mean. The new noise is independent of $\hat f$, and the last term has mean 0, so the
 three cross products vanish:
 
-$$
+```math
 \mathbb E\,(y - \hat f)^2 = \underbrace{(\bar f - f)^2}_{\text{bias}^2} + \underbrace{\mathbb E\,(\hat f - \bar f)^2}_{\text{variance}} + \underbrace{\sigma^2}_{\text{noise}} .
-$$
+```
 
 - The **bias** is being wrong in the same way every time: a straight line cannot follow a curve.
 - The **variance** is being wrong in a new way every time: a flexible model follows the noise it was given.

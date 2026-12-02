@@ -49,22 +49,22 @@ $$
 Madame Grizelda brews $x$ sleeping, $y$ giggling and $z$ levitation potions; three herbs give three equations
 (`examples/potion-shop.txt`):
 
-$$
+```math
 \left[\begin{array}{ccc|c} 0 & 1 & 4 & 13 \\ 2 & 1 & 3 & 19 \\ 1 & 3 & 1 & 21 \end{array}\right]
 \xrightarrow{R_1 \leftrightarrow R_2}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 1 & 4 & 13 \\ 1 & 3 & 1 & 21 \end{array}\right]
 \xrightarrow{R_3 - \frac12 R_1}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 1 & 4 & 13 \\ 0 & 2.5 & -0.5 & 11.5 \end{array}\right]
-$$
+```
 
 In column 2 the largest entry is $2.5$, in row 3, so the rows swap again, and the multiplier is
 $1 / 2.5 = 0.4$:
 
-$$
+```math
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 2.5 & -0.5 & 11.5 \\ 0 & 1 & 4 & 13 \end{array}\right]
 \xrightarrow{R_3 - 0.4 R_2}
 \left[\begin{array}{ccc|c} 2 & 1 & 3 & 19 \\ 0 & 2.5 & -0.5 & 11.5 \\ 0 & 0 & 4.2 & 8.4 \end{array}\right]
-$$
+```
 
 Back substitution: $z = 8.4 / 4.2 = 2$, then $y = (11.5 + 0.5 \cdot 2) / 2.5 = 5$, then
 $x = (19 - 5 - 3 \cdot 2) / 2 = 4$. The program prints these stages with `solve --steps`.
@@ -72,7 +72,7 @@ $x = (19 - 5 - 3 \cdot 2) / 2 = 4$. The program prints these stages with `solve 
 ### Why pivot
 
 Without the first swap, elimination would divide by $0$. A pivot that is tiny instead of zero is worse,
-because nothing stops it. Take $A = \begin{bmatrix} 10^{-20} & 1 \\ 1 & 1 \end{bmatrix}$ and $b = (1, 2)$,
+because nothing stops it. Take $`A = \begin{bmatrix} 10^{-20} & 1 \\ 1 & 1 \end{bmatrix}`$ and $b = (1, 2)$,
 whose solution is very close to $(1, 1)$. The multiplier is $10^{20}$, and the second row becomes
 $1 - 10^{20}$, which rounds to $-10^{20}$: the information in the $1$ is gone, and back substitution returns
 $x_1 = 0$. With the swap the multiplier is $10^{-20}$ and both unknowns come out right. Partial pivoting keeps
@@ -111,13 +111,13 @@ $$
 The potion matrix swapped rows 1 and 2, then rows 2 and 3, so the rows of $LU$ are rows 2, 3 and 1 of $A$.
 The multipliers $\tfrac12$ and $0.4$ go into $L$, moving with their rows when the rows swap:
 
-$$
+```math
 \underbrace{\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{bmatrix}}_{P}
 \underbrace{\begin{bmatrix} 0 & 1 & 4 \\ 2 & 1 & 3 \\ 1 & 3 & 1 \end{bmatrix}}_{A}
 =
 \underbrace{\begin{bmatrix} 1 & 0 & 0 \\ 0.5 & 1 & 0 \\ 0 & 0.4 & 1 \end{bmatrix}}_{L}
 \underbrace{\begin{bmatrix} 2 & 1 & 3 \\ 0 & 2.5 & -0.5 \\ 0 & 0 & 4.2 \end{bmatrix}}_{U}.
-$$
+```
 
 Row 2 of $LU$ is $0.5 \cdot (2, 1, 3) + (0, 2.5, -0.5) = (1, 3, 1)$, row 3 of $A$, as it should be.
 
@@ -144,20 +144,20 @@ above.
 
 Some systems amplify small changes in their data. The **condition number**
 
-$$
+```math
 \kappa(A) = \lVert A \rVert \, \lVert A^{-1} \rVert \ge 1
-$$
+```
 
 bounds the amplification: if $b$ changes by $\delta b$, the solution changes by $\delta x$ with
 
-$$
+```math
 \frac{\lVert \delta x \rVert}{\lVert x \rVert} \le \kappa(A) \, \frac{\lVert \delta b \rVert}{\lVert b \rVert}.
-$$
+```
 
 It belongs to the problem, not to the algorithm. A good algorithm is *backward stable*: it returns the exact
 solution of a nearby problem, $(A + \delta A)\hat{x} = b$ with $\lVert \delta A \rVert / \lVert A \rVert$ a
 small multiple of $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$. Elimination with partial pivoting is
-backward stable in practice, so its relative error is about $\kappa(A)\,\varepsilon$, and
+backward stable in practice, so its relative error is about $`\kappa(A)\,\varepsilon`$, and
 $\log_{10} \kappa(A)$ is roughly the number of digits lost. The code uses the 1-norm, the largest column sum
 of $|a_{ij}|$.
 
@@ -165,14 +165,14 @@ of $|a_{ij}|$.
 
 Two surveyors give two almost parallel lines (`examples/wobbly-bridge.txt`):
 
-$$
+```math
 A = \begin{bmatrix} 1 & 1 \\ 1 & 1.0001 \end{bmatrix},\quad
 A^{-1} = \begin{bmatrix} 10001 & -10000 \\ -10000 & 10000 \end{bmatrix},\quad
 \kappa_1(A) = 2.0001 \cdot 20001 \approx 40004.
-$$
+```
 
-With $b = (2, 2.0001)$ the solution is $(1, 1)$. Change $b_2$ by $0.0001$ and $\delta x = A^{-1} \delta b =
-(-1, 1)$: the solution moves to $(0, 2)$. A change of $5 \times 10^{-5}$ in $b$, relative to its size,
+With $b = (2, 2.0001)$ the solution is $(1, 1)$. Change $b_2$ by $0.0001$ and $`\delta x = A^{-1} \delta b =
+(-1, 1)`$: the solution moves to $(0, 2)$. A change of $5 \times 10^{-5}$ in $b$, relative to its size,
 became a change of $1$ in $x$, a factor of $20001$, within the bound of $40004$.
 
 ### Worked example: Hilbert matrices
@@ -222,14 +222,14 @@ matrix is not positive definite, at least not in floating point.
 
 Fit $y = c_0 + c_1 t$ to $(0, 1)$, $(1, 2)$, $(2, 4)$:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix},\;
 A^\top A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix},\;
 A^\top y = \begin{bmatrix} 7 \\ 10 \end{bmatrix}
 \;\Rightarrow\;
 \begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}
 \begin{bmatrix} 7 \\ 10 \end{bmatrix} = \begin{bmatrix} 5/6 \\ 3/2 \end{bmatrix}.
-$$
+```
 
 The fitted values are $(0.833, 2.333, 3.833)$, the residual is $r = (1/6, -1/3, 1/6)$, and indeed
 $A^\top r = (0, 0)$. For Sir Slimesalot's eleven readings, `run fit examples/snail-race.txt` gives
@@ -240,10 +240,10 @@ $c_1 \approx 3.12$ cm per minute.
 $\kappa(A^\top A) = \kappa(A)^2$ in the 2-norm: forming $A^\top A$ squares the condition number before any
 solving begins. The **Läuchli matrix** shows the extreme case:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 1 \\ \epsilon & 0 \\ 0 & \epsilon \end{bmatrix},\qquad
 A^\top A = \begin{bmatrix} 1 + \epsilon^2 & 1 \\ 1 & 1 + \epsilon^2 \end{bmatrix}.
-$$
+```
 
 For $\epsilon = 10^{-8}$, $\epsilon^2 = 10^{-16}$ is below $\varepsilon/2$, so $1 + \epsilon^2$ rounds to $1$
 and the computed $A^\top A$ is singular, while $A$ has independent columns and
@@ -257,13 +257,13 @@ $$
 $$
 
 and only the first term depends on $x$: solve $Rx = Q^\top b$ by back substitution. $R$ has the condition
-number of $A$, not its square. For the Läuchli matrix with $b = A\,(1, 1)$, QR returned $(1, 1)$ with an
+number of $A$, not its square. For the Läuchli matrix with $`b = A\,(1, 1)`$, QR returned $(1, 1)$ with an
 error below $10^{-15}$ in the container.
 
 For the three points above, Gram-Schmidt on the columns gives $q_1 = (1, 1, 1)/\sqrt{3}$, $r_{11} = \sqrt{3}$,
-$r_{12} = q_1 \cdot (0, 1, 2) = \sqrt{3}$, then $(0, 1, 2) - \sqrt{3}\, q_1 = (-1, 0, 1)$, so $r_{22} = \sqrt{2}$
-and $q_2 = (-1, 0, 1)/\sqrt{2}$. Then $Q^\top y = (7/\sqrt{3},\, 3/\sqrt{2})$, and $\sqrt{2}\, c_1 = 3/\sqrt{2}$
-gives $c_1 = 3/2$, and $\sqrt{3}\, c_0 + \sqrt{3} \cdot 3/2 = 7/\sqrt{3}$ gives $c_0 = 5/6$, as before.
+$r_{12} = q_1 \cdot (0, 1, 2) = \sqrt{3}$, then $`(0, 1, 2) - \sqrt{3}\, q_1 = (-1, 0, 1)`$, so $r_{22} = \sqrt{2}$
+and $q_2 = (-1, 0, 1)/\sqrt{2}$. Then $`Q^\top y = (7/\sqrt{3},\, 3/\sqrt{2})`$, and $`\sqrt{2}\, c_1 = 3/\sqrt{2}`$
+gives $c_1 = 3/2$, and $`\sqrt{3}\, c_0 + \sqrt{3} \cdot 3/2 = 7/\sqrt{3}`$ gives $c_0 = 5/6$, as before.
 
 ### Householder reflections
 
@@ -290,7 +290,7 @@ rounding errors do not grow. For $x = (3, 4, 0)$, $\alpha = -5$, $v \propto (8, 
 `linear_algebra/cholesky.py` has `cholesky`; `linear_algebra/qr.py` has `householder_vector` and
 `qr_decompose`; `linear_algebra/least_squares.py` has `lstsq_normal`, which is
 `cholesky_solve(cholesky(A.T @ A), A.T @ b)`, and `lstsq_qr`, which refuses a diagonal entry of $R$ below
-$\max(m, n)\,\varepsilon \max_j |r_{jj}|$, as dependent columns.
+$`\max(m, n)\,\varepsilon \max_j |r_{jj}|`$, as dependent columns.
 
 ## Eigenvalues by iteration
 
@@ -326,7 +326,7 @@ settles.
 
 ### Worked example
 
-$A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has eigenvalues $3$ and $1$. From $x_0 = (1, 0)$:
+$`A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$ has eigenvalues $3$ and $1$. From $x_0 = (1, 0)$:
 
 | $k$ | $x_k$ (up to length) | $\lambda_k = x_k^\top A x_k / x_k^\top x_k$ | error | error ratio |
 |---|---|---|---|---|
@@ -359,7 +359,7 @@ $$
 and the power method on $B$ finds $\lambda_2$. For a covariance matrix these are the *principal components*:
 the directions in which the data spread the most. The three eigenpairs of the dragon covariance are
 $5.66$, $1.44$ and $0.40$, and the first, mostly wingspan and flame length, explains
-$5.66 / 7.5 \approx 75$% of the total variance $\mathrm{tr}\,A = 7.5$.
+$5.66 / 7.5 \approx 75$% of the total variance $`\mathrm{tr}\,A = 7.5`$.
 
 ### Cost
 

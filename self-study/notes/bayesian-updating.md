@@ -20,9 +20,9 @@ successes in $n$ trials, have the binomial **likelihood**
 $L(p) = P(X = x \mid p) = \binom{n}{x} p^x (1 - p)^{n - x}$. Bayes' rule gives the **posterior**, what is
 believed after the data:
 
-$$
+```math
 \pi(p \mid x) = \frac{L(p)\,\pi(p)}{\int_0^1 L(t)\,\pi(t)\,dt} \;\propto\; L(p)\,\pi(p).
-$$
+```
 
 The denominator, the **evidence** $P(x)$, does not depend on $p$: it only makes the posterior integrate to 1.
 
@@ -30,10 +30,10 @@ The denominator, the **evidence** $P(x)$, does not depend on $p$: it only makes 
 
 The **Beta distribution** with parameters $a, b > 0$ has the density
 
-$$
+```math
 \pi(p) = \frac{p^{a - 1} (1 - p)^{b - 1}}{B(a, b)}, \qquad B(a, b) = \int_0^1 t^{a-1} (1 - t)^{b-1}\,dt
 = \frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a + b)},
-$$
+```
 
 with mean $a / (a + b)$, variance $ab / \big((a + b)^2 (a + b + 1)\big)$ and, when $a, b > 1$, mode
 $(a - 1)/(a + b - 2)$. $\mathrm{Beta}(1, 1)$ is the uniform density.
@@ -42,16 +42,16 @@ $(a - 1)/(a + b - 2)$. $\mathrm{Beta}(1, 1)$ is the uniform density.
 
 Multiply the likelihood by a Beta prior and keep only what depends on $p$:
 
-$$
+```math
 \pi(p \mid x) \;\propto\; p^x (1 - p)^{n - x} \cdot p^{a - 1} (1 - p)^{b - 1}
 = p^{(a + x) - 1} (1 - p)^{(b + n - x) - 1}.
-$$
+```
 
 That is the shape of a Beta density again, so the constant must be $1 / B(a + x, b + n - x)$:
 
-$$
+```math
 \boxed{\;p \mid x \sim \mathrm{Beta}(a + x,\; b + n - x)\;}
-$$
+```
 
 A prior whose posterior stays in the same family is **conjugate**. The update only adds the successes to
 $a$ and the failures to $b$, so the prior counts as $a$ imagined successes and $b$ imagined failures, and
@@ -77,10 +77,10 @@ flowchart LR
 The office guessed that Sir Pounce, the office cat, knocks a mug off the desk on about 4 of 10 walks: a
 $\mathrm{Beta}(4, 6)$ prior, with mean $0.4$. He then walks across the desk 20 times and breaks 13 mugs:
 
-$$
+```math
 \mathrm{Beta}(4 + 13,\; 6 + 7) = \mathrm{Beta}(17, 13), \qquad
 E[p \mid x] = \frac{17}{30} \approx 0.566667 = \frac{10}{30} \cdot 0.4 + \frac{20}{30} \cdot 0.65.
-$$
+```
 
 The posterior has mode $16/28 \approx 0.571429$ and standard deviation
 $\sqrt{17 \cdot 13 / (30^2 \cdot 31)} \approx 0.089001$.
@@ -105,7 +105,7 @@ prior, $p$ lies in it with that probability. Two choices are common.
 
 ### How it works
 
-Every interval with mass $1 - \alpha$ is $[F^{-1}(t),\, F^{-1}(t + 1 - \alpha)]$ for some
+Every interval with mass $1 - \alpha$ is $`[F^{-1}(t),\, F^{-1}(t + 1 - \alpha)]`$ for some
 $t \in [0, \alpha]$. For a density with a single peak, or a density that only falls or only rises, its width
 is a function of $t$ with one minimum, so a **golden-section search** finds it: keep two inner points of the
 bracket at the golden ratio, drop the part beyond the wider of the two, and repeat. A U-shaped
@@ -123,7 +123,7 @@ For Sir Pounce's $\mathrm{Beta}(17, 13)$, at 95%:
 
 The posterior leans a little to the left, so the shortest interval moves slightly right of the
 equal-tailed one and saves 0.0002 of width. For $\mathrm{Beta}(1, 6)$, whose density only falls, the
-highest-density interval starts at 0: $[0,\, 1 - 0.05^{1/6}] \approx [0, 0.393038]$, because
+highest-density interval starts at 0: $`[0,\, 1 - 0.05^{1/6}] \approx [0, 0.393038]`$, because
 $F(t) = 1 - (1 - t)^6$.
 
 ### In the code
@@ -141,15 +141,13 @@ probability $1 - \alpha$. With $\hat p = x / n$ and $z = \Phi^{-1}(1 - \alpha/2)
   estimated at $\hat p$. For $x = 0$ or $x = n$ its width is 0.
 - **Wilson:** the $p$ for which $|\hat p - p| \le z \sqrt{p (1 - p) / n}$, the variance taken at $p$
   itself. Squaring gives a quadratic in $p$, whose roots are
-  $$
-  \frac{x + z^2/2}{n + z^2} \;\pm\; \frac{z}{n + z^2} \sqrt{\frac{x (n - x)}{n} + \frac{z^2}{4}}.
-  $$
+
+  $`\displaystyle \frac{x + z^2/2}{n + z^2} \;\pm\; \frac{z}{n + z^2} \sqrt{\frac{x (n - x)}{n} + \frac{z^2}{4}}.`$
 - **Clopper-Pearson:** the $p$ that a test at level $\alpha/2$ in each tail would not reject: the lower end
   solves $P(X \ge x \mid p) = \alpha/2$ and the upper end $P(X \le x \mid p) = \alpha/2$. Because
   $P(X \ge x \mid p) = I_p(x, n - x + 1)$, the ends are Beta quantiles:
-  $$
-  \Big[\,F^{-1}_{\mathrm{Beta}(x,\, n - x + 1)}(\alpha/2),\;\; F^{-1}_{\mathrm{Beta}(x + 1,\, n - x)}(1 - \alpha/2)\,\Big].
-  $$
+
+  $`\displaystyle \Big[\,F^{-1}_{\mathrm{Beta}(x,\, n - x + 1)}(\alpha/2),\;\; F^{-1}_{\mathrm{Beta}(x + 1,\, n - x)}(1 - \alpha/2)\,\Big].`$
 
 ### Worked example
 
@@ -177,9 +175,9 @@ leave $0.025$ in each tail of the binomial, summed term by term.
 The **coverage** of an interval rule at a true $p$ is the probability that it holds $p$. For $n$ trials
 there are only $n + 1$ outcomes, so it is an exact finite sum:
 
-$$
+```math
 C(p) = \sum_{x = 0}^{n} \mathbf{1}\big[p \in I(x)\big]\, \binom{n}{x} p^x (1 - p)^{n - x}.
-$$
+```
 
 As $p$ moves, outcomes enter and leave the sum, so $C(p)$ jumps; a rule at level 95% should keep it near
 0.95. A simulation draws $X \sim \mathrm{B}(n, p)$ many times and counts; with $D$ draws its standard error
@@ -208,14 +206,14 @@ draws per $p$ lands within 2.3 standard errors of every exact value.
 
 What will the next $m$ trials give? Average the binomial over the posterior:
 
-$$
+```math
 P(Y = k \mid x) = \int_0^1 \binom{m}{k} p^k (1 - p)^{m - k}\,
 \frac{p^{a' - 1} (1 - p)^{b' - 1}}{B(a', b')}\,dp
 = \binom{m}{k} \frac{B(a' + k,\, b' + m - k)}{B(a', b')},
-$$
+```
 
 with $a' = a + x$ and $b' = b + n - x$. This is the **Beta-Binomial** distribution, with mean
-$m\,a'/(a' + b')$ and variance $m\,a' b' (a' + b' + m) / \big((a' + b')^2 (a' + b' + 1)\big)$: wider than
+$`m\,a'/(a' + b')`$ and variance $`m\,a' b' (a' + b' + m) / \big((a' + b')^2 (a' + b' + 1)\big)`$: wider than
 a binomial with $p$ fixed at its mean, because it also carries the doubt about $p$.
 
 ### Worked example
@@ -238,18 +236,18 @@ probabilities 0.022239, 0.111193, 0.250183, 0.316899, 0.226356 and 0.073130 for 
 ## Computing the Beta distribution
 
 The cumulative distribution function of a Beta is the **regularized incomplete beta function**
-$I_x(a, b) = \frac{1}{B(a, b)} \int_0^x t^{a-1} (1 - t)^{b-1}\,dt$, which has no elementary closed form. For
+$`I_x(a, b) = \frac{1}{B(a, b)} \int_0^x t^{a-1} (1 - t)^{b-1}\,dt`$, which has no elementary closed form. For
 whole $a$ and $b$ it is a binomial tail, $I_x(a, b) = P(Y \ge a)$ with $Y \sim \mathrm{B}(a + b - 1, x)$,
 which the tests use as an exact check. In general it is computed from a continued fraction, the one of
 DLMF §8.17(v), with the coefficients that the code uses; the tests check the result against exact fractions
 and against SciPy:
 
-$$
+```math
 I_x(a, b) = \frac{x^a (1 - x)^b}{a\,B(a, b)} \cdot \cfrac{1}{1 + \cfrac{d_1}{1 + \cfrac{d_2}{1 + \cdots}}},
 \quad
 d_{2m} = \frac{m (b - m) x}{(a + 2m - 1)(a + 2m)},\;
 d_{2m+1} = -\frac{(a + m)(a + b + m) x}{(a + 2m)(a + 2m + 1)},
-$$
+```
 
 which converges fast for $x < (a + 1)/(a + b + 2)$; above that point, $I_x(a, b) = 1 - I_{1-x}(b, a)$. The
 quantile $F^{-1}(q)$ comes from bisection on $[0, 1]$, halving until the two ends are neighbouring doubles.

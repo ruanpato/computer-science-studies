@@ -33,9 +33,9 @@ flowchart LR
 Há $n$ amostras, cada uma uma linha $x_i^\top$ de $d$ variáveis na matriz $X$, e um alvo $y_i$. O modelo prevê
 $\hat y_i = x_i^\top w + b$ e paga o resíduo ao quadrado $r_i = \hat y_i - y_i$:
 
-$$
+```math
 \min_{w, b} \; \lVert X w + b\mathbf 1 - y \rVert^2 = \sum_{i=1}^{n} (x_i^\top w + b - y_i)^2 .
-$$
+```
 
 ### O intercepto pela centralização
 
@@ -49,9 +49,9 @@ nos dados centralizados e depois calcula $b$; é também assim que uma penalidad
 O objetivo $\lVert X_c w - y_c \rVert^2 = w^\top X_c^\top X_c w - 2 w^\top X_c^\top y_c + y_c^\top y_c$ é uma
 quadrática em $w$. O seu gradiente $2X_c^\top X_c w - 2X_c^\top y_c$ se anula em
 
-$$
+```math
 X_c^\top X_c \, w = X_c^\top y_c ,
-$$
+```
 
 as **equações normais**: o resíduo é ortogonal (normal) a cada coluna de $X$. Quando as colunas são
 independentes, $A = X_c^\top X_c$ é simétrica positiva definida, então se fatora como $A = LL^\top$
@@ -101,24 +101,24 @@ primeira escolha quando $d$ é pequeno.
 Quando as variáveis são correlacionadas ou muitas, os mínimos quadrados deixam os coeficientes crescerem,
 com sinais opostos, para ajustar o ruído. O **Ridge** cobra pelo tamanho:
 
-$$
+```math
 \min_{w, b} \; \lVert X w + b\mathbf 1 - y \rVert^2 + \alpha \lVert w \rVert^2 ,
-$$
+```
 
 o objetivo do `Ridge` do scikit-learn. Igualando a zero o gradiente $2X_c^\top(X_c w - y_c) + 2\alpha w$,
 
-$$
+```math
 (X_c^\top X_c + \alpha I)\, w = X_c^\top y_c .
-$$
+```
 
 A matriz é positiva definida para todo $\alpha > 0$, mesmo quando $X_c^\top X_c$ é singular, então o Cholesky
 sempre funciona. O mesmo $w$ é a solução de mínimos quadrados de um sistema mais alto, porque o seu resíduo é
 exatamente o objetivo do Ridge:
 
-$$
+```math
 \begin{pmatrix} X_c \\ \sqrt{\alpha}\, I \end{pmatrix} w \approx \begin{pmatrix} y_c \\ 0 \end{pmatrix},
 \qquad \left\lVert \begin{pmatrix} X_c w - y_c \\ \sqrt{\alpha}\, w \end{pmatrix} \right\rVert^2 = \lVert X_c w - y_c \rVert^2 + \alpha\lVert w \rVert^2 ,
-$$
+```
 
 que o QR resolve sem elevar ao quadrado o número de condição.
 
@@ -126,9 +126,9 @@ que o QR resolve sem elevar ao quadrado o número de condição.
 
 Com a decomposição em valores singulares $X_c = U D V^\top$, a solução é
 
-$$
+```math
 w_{\text{ridge}} = \sum_{j} \frac{d_j}{d_j^2 + \alpha}\, (u_j^\top y_c)\, v_j ,
-$$
+```
 
 enquanto os mínimos quadrados têm $1/d_j$ no lugar de $d_j/(d_j^2 + \alpha)$. Cada direção é encolhida por
 $d_j^2/(d_j^2 + \alpha)$: as direções em que os dados variam pouco ($d_j$ pequeno), as que amplificam o ruído,
@@ -163,7 +163,7 @@ repita até ||gradiente|| <= tol:
 ### O passo e o número de condição
 
 $J$ é uma quadrática cuja hessiana é $H = \tilde X^\top \tilde X / n$ (mais $\alpha/n$ em $w$), com
-$\tilde X = [X \; \mathbf 1]$. Com $L$ o seu maior autovalor e $\mu$ o menor, um passo $\eta = 1/L$ nunca
+$`\tilde X = [X \; \mathbf 1]`$. Com $L$ o seu maior autovalor e $\mu$ o menor, um passo $\eta = 1/L$ nunca
 aumenta $J$, e o erro encolhe a cada passo por pelo menos o fator
 
 $$
@@ -178,7 +178,7 @@ explica o limite $2/L$ como a estabilidade do método de Euler.
 
 ### Exemplo resolvido
 
-Os quatro pontos. $\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3{,}5 & 1{,}5 \\ 1{,}5 & 1 \end{pmatrix}$ tem
+Os quatro pontos. $`\tilde X^\top \tilde X / 4 = \begin{pmatrix} 3{,}5 & 1{,}5 \\ 1{,}5 & 1 \end{pmatrix}`$ tem
 autovalores $4{,}2026$ e $0{,}2974$, então $\eta = 1/L = 0{,}2380$ e $\kappa = 14{,}1$. Em $w = b = 0$,
 $r = -y$ e
 
@@ -219,7 +219,7 @@ de $w^\ast$. Dois remédios:
 - **A média.** Polyak e Juditsky mostraram que a média dos iterados converge na melhor taxa mesmo quando
   cada iterado vaga. O trabalho tira a média dos iterados da segunda metade das épocas.
 
-A primeira taxa é $1/L$ para o lote inteiro e $\min(1/L, \; m/\max_i \lVert(x_i, 1)\rVert^2)$ para $m$ linhas,
+A primeira taxa é $1/L$ para o lote inteiro e $`\min(1/L, \; m/\max_i \lVert(x_i, 1)\rVert^2)`$ para $m$ linhas,
 já que uma linha sozinha pode curvar $J$ em até $\lVert(x_i, 1)\rVert^2$.
 
 | lote | atualizações por época | cada atualização | ruído |
@@ -265,9 +265,9 @@ Então $P$, como função só de $w_j$, é $\tfrac{z_j}{2} w_j^2 - \rho_j w_j + 
 constante. Para $w_j > 0$ o mínimo está em $(\rho_j - \alpha)/z_j$, que só vale se $\rho_j > \alpha$; do mesmo
 modo para $w_j < 0$; e quando $\lvert\rho_j\rvert \le \alpha$ o melhor é $w_j = 0$. Juntando:
 
-$$
+```math
 w_j = \frac{S(\rho_j, \alpha)}{z_j}, \qquad S(\rho, \alpha) = \mathrm{sinal}(\rho)\,\max(\lvert\rho\rvert - \alpha, 0).
-$$
+```
 
 A **descida por coordenadas** percorre $j = 1, \dots, d$ e repete, atualizando $r$ depois de cada mudança.
 Cada volta custa $O(nd)$, e $P$ nunca sobe.
@@ -288,13 +288,13 @@ já que em $w = 0$ todo $\lvert\rho_j\rvert \le \alpha$.
 
 O Lasso tem um problema dual, $D(\nu) = \frac{1}{n}\nu^\top y_c - \frac{1}{2n}\lVert\nu\rVert^2$ sobre
 $\lVert X_c^\top \nu \rVert_\infty \le n\alpha$, cujo máximo é igual ao mínimo de $P$. O resíduo escalado para
-ser viável, $\nu = s\,r$ com $s = \min(1, n\alpha/\lVert X_c^\top r\rVert_\infty)$, dá um gap
+ser viável, $`\nu = s\,r`$ com $s = \min(1, n\alpha/\lVert X_c^\top r\rVert_\infty)$, dá um gap
 $P(w) - D(\nu) \ge P(w) - P(w^\ast) \ge 0$. Quando o gap é minúsculo, $w$ é tão bom quanto o mínimo, quaisquer
 que tenham sido os passos. O trabalho para quando o gap fica abaixo de $10^{-12}$ vezes $P(0)$.
 
 ### As condições de otimalidade
 
-No mínimo, $\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sinal}(w_j)$ para todo $w_j \neq 0$, e
+No mínimo, $`\frac{1}{n}x_j^\top r = \alpha\,\mathrm{sinal}(w_j)`$ para todo $w_j \neq 0$, e
 $\lvert\frac{1}{n}x_j^\top r\rvert \le \alpha$ para todo $w_j = 0$: uma variável fica de fora enquanto a sua
 correlação com o resíduo está abaixo de $\alpha$. Com colunas ortonormais ($X_c^\top X_c / n = I$) as
 coordenadas não interagem, e o Lasso é o limiar suave dos mínimos quadrados, $w_j = S(w_j^{\text{mq}}, \alpha)$.

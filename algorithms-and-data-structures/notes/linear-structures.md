@@ -61,7 +61,7 @@ then the seven values, without the 0.
 
 ### Cost
 
-Reading or writing a position is $\Theta(1)$. Growth is where the cost hides: when every `realloc` copies,
+Reading or writing a position is $`\Theta(1)`$. Growth is where the cost hides: when every `realloc` copies,
 growing by a fixed 5 copies $5 + 10 + 15 + \dots$ elements, about
 
 $$
@@ -69,8 +69,8 @@ $$
 $$
 
 so reading $n$ values can take $\Theta(n^2)$. Doubling the capacity instead copies
-$1 + 2 + 4 + \dots + n < 2n$ elements in all, so each value costs $\Theta(1)$ on average over the whole run
-(amortised $\Theta(1)$).
+$1 + 2 + 4 + \dots + n < 2n$ elements in all, so each value costs $`\Theta(1)`$ on average over the whole run
+(amortised $`\Theta(1)`$).
 
 ### In the code
 
@@ -113,7 +113,7 @@ The test `reverse-words` types `hello stack world` and the program prints `olleh
 
 ### Cost
 
-Push and pop change the top and one cell: $\Theta(1)$ each. An array stack takes the space of its whole
+Push and pop change the top and one cell: $`\Theta(1)`$ each. An array stack takes the space of its whole
 capacity from the start; a stack in a linked list takes the space of the elements it holds, plus one pointer
 each.
 
@@ -170,7 +170,7 @@ flowchart LR
 
 ### Cost
 
-Inserting or removing at the head is $\Theta(1)$. Anywhere else, the walk to the place is $O(n)$: $\Theta(n)$
+Inserting or removing at the head is $`\Theta(1)`$. Anywhere else, the walk to the place is $O(n)$: $\Theta(n)$
 in the worst case, when the place is at the end or the value is missing. Each node costs the space of one
 value and one pointer.
 
@@ -178,7 +178,7 @@ value and one pointer.
 
 `insert()` in `sorted_integers.c` stops at `cur->value < value`, so equal values go before the ones already
 there. `erase()` handles the head apart: it returns the second node as the new head and frees the first.
-`product_list.c` always inserts at the head, in $\Theta(1)$.
+`product_list.c` always inserts at the head, in $`\Theta(1)`$.
 
 ## Doubly linked lists
 
@@ -218,7 +218,7 @@ The list then holds Rubber duck and Tea; removing code 1, the first node, leaves
 
 ### Cost
 
-Linking a node at the end and unlinking a node that was found are $\Theta(1)$. Finding it is still a walk,
+Linking a node at the end and unlinking a node that was found are $`\Theta(1)`$. Finding it is still a walk,
 $O(n)$. Each node holds two pointers.
 
 ### In the code
@@ -250,7 +250,7 @@ each insertion it swaps neighbouring values once, from the head, so the order it
 
 With only the head, inserting at the end walks the whole circle: $\Theta(n)$. A pointer to the last node
 instead of the head reaches both ends, since the head is `last.next`, and makes that insertion
-$\Theta(1)$.
+$`\Theta(1)`$.
 
 ### In the code
 
@@ -261,10 +261,10 @@ comes back to it, so it never removes the head of a list with more than one node
 
 | Operation | Array | Singly linked list | Doubly linked list |
 |---|---|---|---|
-| Reach position $i$ | $\Theta(1)$ | $\Theta(i)$ | $\Theta(i)$ |
-| Insert or remove at the start | $\Theta(n)$, shifting | $\Theta(1)$ | $\Theta(1)$ |
-| Insert at the end | amortised $\Theta(1)$, doubling | $\Theta(n)$, or $\Theta(1)$ with a pointer to the last node | $\Theta(1)$ |
-| Insert or remove after a known node | $\Theta(n)$, shifting | $\Theta(1)$ | $\Theta(1)$ |
+| Reach position $i$ | $`\Theta(1)`$ | $\Theta(i)$ | $\Theta(i)$ |
+| Insert or remove at the start | $\Theta(n)$, shifting | $`\Theta(1)`$ | $`\Theta(1)`$ |
+| Insert at the end | amortised $`\Theta(1)`$, doubling | $\Theta(n)$, or $`\Theta(1)`$ with a pointer to the last node | $`\Theta(1)`$ |
+| Insert or remove after a known node | $\Theta(n)$, shifting | $`\Theta(1)`$ | $`\Theta(1)`$ |
 | Find a value | $\Theta(n)$, or $\Theta(\log n)$ if sorted | $\Theta(n)$ | $\Theta(n)$ |
 | Extra space per element | none | one pointer | two pointers |
 

@@ -170,7 +170,7 @@ passos é o que importa, e o `validation/case_study.py` está escrito nessa orde
   que sobrou, $k$ vezes; tire a média. *Estratificada*: os rótulos, ordenados por classe, são distribuídos aos
   folds como cartas, de modo que as contagens de cada classe diferem em no máximo um entre os folds.
 - **Viés e variância.** Num $x$ fixo, sobre conjuntos de treino que diferem no ruído,
-  $\mathbb E\,(y - \hat f)^2 = (\mathbb E \hat f - f)^2 + \mathrm{Var}\,\hat f + \sigma^2$. Para um modelo
+  $`\mathbb E\,(y - \hat f)^2 = (\mathbb E \hat f - f)^2 + \mathrm{Var}\,\hat f + \sigma^2`$. Para um modelo
   linear em $y$, $\hat f = Hy$, as duas partes são exatas: o viés é $(H - I)f$, e a variância, na média dos
   $n$ pontos, é $\sigma^2 \lVert H \rVert_F^2 / n$, que para os mínimos quadrados com $p$ coeficientes é
   $\sigma^2 p / n$.

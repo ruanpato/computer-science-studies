@@ -104,7 +104,7 @@ do Cochilo. Os números foram escolhidos para a reta ser exatamente $y = x + 1$.
 ## Conceitos
 
 - **Um só esqueleto.** Todo modelo supervisionado minimiza uma perda média mais uma penalidade,
-  $\frac1n\sum_i \ell(y_i, f_\theta(x_i)) + \lambda\,\Omega(\theta)$. As perdas vêm de verossimilhanças, e as
+  $`\frac1n\sum_i \ell(y_i, f_\theta(x_i)) + \lambda\,\Omega(\theta)`$. As perdas vêm de verossimilhanças, e as
   penalidades de prioris.
 - **O erro de treino não é um resultado.** O polinômio de grau 5 não erra nada nas seis capivaras, e prevê $-13$
   fatias sem sol.

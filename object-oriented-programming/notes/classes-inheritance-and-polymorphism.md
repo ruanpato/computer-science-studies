@@ -147,9 +147,9 @@ In `inheritance/publications`, a monthly `Publication` with an issue price $p$ c
 and a `WeeklyPublication` overrides `calculateAnnualFee` to charge 52 issues plus a delivery fee of 5% of
 each issue:
 
-$$
+```math
 F_{\text{monthly}} = 12\,p \qquad F_{\text{weekly}} = 52\,(p + 0.05\,p) = 54.6\,p
-$$
+```
 
 | Publication | Kind | $p$ | Fee per delivery | Annual fee |
 |---|---|---|---|---|

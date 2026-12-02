@@ -30,11 +30,11 @@ and ask for a tour of length $n$.
 A path that starts at a fixed city, visits the set $S$ and ends at $c \in S$ has some length. Only the shortest one
 matters, however it orders the cities between. Call its length $D(S, c)$:
 
-$$
+```math
 D(\{c\}, c) = d(\text{start}, c)
 \qquad
 D(S, c) = \min_{b \in S \setminus \{c\}} D(S \setminus \{c\}, b) + d(b, c)
-$$
+```
 
 The shortest tour closes the best of the full paths. This is the dynamic programming of Held and Karp, with
 $O(n^2 2^n)$ steps and $O(n 2^n)$ numbers to keep: far fewer than $(n-1)!/2$, and still twice as many for each city
@@ -194,24 +194,24 @@ Short ways are walked more often, and smell more.
 An artificial ant builds a tour road by road. In city $a$, it goes to $b$, among the cities that are left, with
 probability
 
-$$
+```math
 p_{ab} = \frac{\tau_{ab}^{\alpha} \, \eta_{ab}^{\beta}}{\sum_{c} \tau_{ac}^{\alpha} \, \eta_{ac}^{\beta}}
 \qquad \eta_{ab} = \frac{1}{d(a, b)}
-$$
+```
 
 where $\tau$ is the pheromone, what the colony learned, and $\eta$ is what one ant can see. With $\alpha = 0$ the ants
 learn nothing, and with $\beta = 0$ they are blind. After each iteration,
 
-$$
+```math
 \tau_{ab} \leftarrow (1 - \rho) \, \tau_{ab} + \begin{cases} 1 / L & \text{if } ab \text{ is in the chosen tour, of length } L \\ 0 & \text{otherwise} \end{cases}
-$$
+```
 
 The evaporation $\rho$ forgets. In the *MAX-MIN ant system*, by Stützle and Hoos, only one tour leaves pheromone, and
 $\tau$ stays between two limits, here
 
-$$
+```math
 \tau_{\max} = \frac{1}{\rho \, L_{\text{best}}} \qquad \tau_{\min} = \frac{\tau_{\max}}{2n}
-$$
+```
 
 so that no road is ever impossible and none is certain. All the pheromone begins at the maximum.
 
@@ -264,18 +264,18 @@ much is left to win at most.
 
 Take away one city. What is left of a tour is a path through all the others, which is a tree. So
 
-$$
+```math
 \text{shortest tour} \;\geq\; \text{smallest spanning tree of the others} + \text{two shortest roads of the city taken away}
-$$
+```
 
 The right side is a *1-tree*, and takes $O(n^2)$ steps. It is a weak bound, since a tree may have cities with one road and
 others with five. Held and Karp made it strong. Give each city a price $\pi_a$ and make a road cost
 $d(a, b) + \pi_a + \pi_b$. Every tour gets longer by the same $2 \sum \pi_a$, because it has two roads at each city, so
 the order of the tours stays. The smallest 1-tree changes:
 
-$$
+```math
 \text{shortest tour} \;\geq\; w_\pi(\text{smallest 1-tree}) - 2 \sum_a \pi_a \qquad \text{for any prices } \pi
-$$
+```
 
 Raise the price of the cities with more than two roads, lower that of the ends, and repeat. The tree looks more and more
 like a tour, and if it becomes one, that is the shortest.

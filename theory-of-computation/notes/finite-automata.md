@@ -26,7 +26,7 @@ $$
 \hat\delta(q, \varepsilon) = q, \qquad \hat\delta(q, wa) = \delta(\hat\delta(q, w), a)
 $$
 
-and the language of $M$ is $L(M) = \{\, w \in \Sigma^* \mid \hat\delta(q_0, w) \in F \,\}$.
+and the language of $M$ is $`L(M) = \{\, w \in \Sigma^* \mid \hat\delta(q_0, w) \in F \,\}`$.
 
 When $\delta$ is partial, a missing move stands for a move to a *dead state* that loops on every symbol and
 never accepts. Adding that state makes the DFA *complete*; it accepts the same words.
@@ -80,9 +80,9 @@ makes many automata much smaller to write.
 The only change to the definition is the transition function, which now returns a set of states:
 $\delta : Q \times \Sigma \to 2^Q$. On words,
 
-$$
+```math
 \hat\delta(q, \varepsilon) = \{q\}, \qquad \hat\delta(q, wa) = \bigcup_{p \in \hat\delta(q, w)} \delta(p, a)
-$$
+```
 
 and $w \in L(M)$ when $\hat\delta(q_0, w) \cap F \neq \emptyset$.
 
@@ -113,8 +113,8 @@ flowchart LR
     meow -- "m, e, o, w" --> meow
 ```
 
-On $mmeow$ the sets are $\{idle\} \xrightarrow{m} \{idle, m\} \xrightarrow{m} \{idle, m\}
-\xrightarrow{e} \{idle, me\} \xrightarrow{o} \{idle, meo\} \xrightarrow{w} \{idle, meow\}$, which
+On $mmeow$ the sets are $`\{idle\} \xrightarrow{m} \{idle, m\} \xrightarrow{m} \{idle, m\}
+\xrightarrow{e} \{idle, me\} \xrightarrow{o} \{idle, meo\} \xrightarrow{w} \{idle, meow\}`$, which
 contains meow: accepted. `fa run --trace examples/cat-on-keyboard.fa mmeow` prints these sets.
 
 ### Cost
@@ -129,9 +129,9 @@ optional part is an ε-move around it, a choice is two ε-moves into two automat
 The *ε-closure* $E(S)$ of a set of states is the smallest set that contains $S$ and, with each state $p$,
 every state of $\delta(p, \varepsilon)$. A step of an ε-NFA reads a symbol and then closes:
 
-$$
+```math
 \hat\delta(S, a) = E\Big(\bigcup_{p \in S} \delta(p, a)\Big), \qquad \text{starting from } E(\{q_0\})
-$$
+```
 
 ### How it works
 
@@ -163,9 +163,9 @@ flowchart LR
     frac -- "0, 1" --> frac
 ```
 
-$E(\{begin\}) = \{begin, sign\}$, so the run of $1.$ goes $\{begin, sign\} \xrightarrow{1} \{int\}
-\xrightarrow{.} \{point\}$ and stops there: point does not accept, and $1.$ is rejected. The run of
-$-10.1$ ends in $\{frac\}$ and is accepted.
+$`E(\{begin\}) = \{begin, sign\}`$, so the run of $1.$ goes $`\{begin, sign\} \xrightarrow{1} \{int\}
+\xrightarrow{.} \{point\}`$ and stops there: point does not accept, and $1.$ is rejected. The run of
+$-10.1$ ends in $`\{frac\}`$ and is accepted.
 
 ### In the code
 
@@ -177,11 +177,11 @@ under the key `Epsilon`, which is $-1$ and therefore never a symbol.
 Every ε-NFA has a DFA that accepts the same language. Its states are the sets of NFA states that the run
 of the previous sections can be in.
 
-$$
+```math
 Q_D \subseteq 2^{Q_N}, \quad q_D = E(\{q_0\}), \quad
 \delta_D(S, a) = E\Big(\bigcup_{p \in S} \delta_N(p, a)\Big), \quad
 F_D = \{\, S \mid S \cap F_N \neq \emptyset \,\}
-$$
+```
 
 ### How it works
 
@@ -203,12 +203,12 @@ for each set S in states, in order:
 
 | DFA state | symbol | move | ε-closure | |
 |---|---|---|---|---|
-| $\{idle\}$ | $e$ | $\{idle\}$ | $\{idle\}$ | |
-| $\{idle\}$ | $m$ | $\{idle, m\}$ | $\{idle, m\}$ | new |
-| $\{idle, m\}$ | $e$ | $\{idle, me\}$ | $\{idle, me\}$ | new |
-| $\{idle, me\}$ | $o$ | $\{idle, meo\}$ | $\{idle, meo\}$ | new |
-| $\{idle, meo\}$ | $w$ | $\{idle, meow\}$ | $\{idle, meow\}$ | new |
-| $\{idle, meow\}$ | $m$ | $\{idle, meow, m\}$ | $\{idle, meow, m\}$ | new |
+| $`\{idle\}`$ | $e$ | $`\{idle\}`$ | $`\{idle\}`$ | |
+| $`\{idle\}`$ | $m$ | $`\{idle, m\}`$ | $`\{idle, m\}`$ | new |
+| $`\{idle, m\}`$ | $e$ | $`\{idle, me\}`$ | $`\{idle, me\}`$ | new |
+| $`\{idle, me\}`$ | $o$ | $`\{idle, meo\}`$ | $`\{idle, meo\}`$ | new |
+| $`\{idle, meo\}`$ | $w$ | $`\{idle, meow\}`$ | $`\{idle, meow\}`$ | new |
+| $`\{idle, meow\}`$ | $m$ | $`\{idle, meow, m\}`$ | $`\{idle, meow, m\}`$ | new |
 
 The construction ends with 8 DFA states out of the $2^5 = 32$ possible sets: four before the meow is seen,
 and four after it, which still track a meow in progress although it no longer matters. The next section
@@ -233,9 +233,9 @@ set, as in `{idle,m}`.
 
 Two states are *equivalent* when no word tells them apart:
 
-$$
+```math
 p \equiv q \iff \forall w \in \Sigma^* : \big(\hat\delta(p, w) \in F \iff \hat\delta(q, w) \in F\big)
-$$
+```
 
 Merging equivalent states, after removing those the start cannot reach, gives the smallest complete DFA for
 the language. It is unique up to the names of the states (the Myhill–Nerode theorem), so two automata
@@ -246,10 +246,10 @@ accept the same language exactly when their minimal DFAs are the same up to rena
 Moore's partition refinement computes $\equiv$ as the limit of $\equiv_k$, "no word of length $k$ or less
 tells them apart":
 
-$$
+```math
 p \equiv_0 q \iff (p \in F \iff q \in F), \qquad
 p \equiv_{k+1} q \iff p \equiv_k q \;\wedge\; \forall a \in \Sigma : \delta(p, a) \equiv_k \delta(q, a)
-$$
+```
 
 ```text
 complete the DFA and keep the reachable states
@@ -265,19 +265,19 @@ Each round splits at least one block, so there are at most $|Q|$ rounds.
 
 ### Worked example
 
-The 8-state DFA of the cat, with $A = \{idle\}$, $B = \{idle, m\}$, $C = \{idle, me\}$,
-$D = \{idle, meo\}$ and $E$ to $H$ the four accepting sets (`fa minimize --trace`):
+The 8-state DFA of the cat, with $`A = \{idle\}`$, $`B = \{idle, m\}`$, $`C = \{idle, me\}`$,
+$`D = \{idle, meo\}`$ and $E$ to $H$ the four accepting sets (`fa minimize --trace`):
 
 | round | partition | why |
 |---|---|---|
-| 0 | $\{A, B, C, D\}\ \{E, F, G, H\}$ | accepting or not |
-| 1 | $\{A, B, C\}\ \{D\}\ \{E, F, G, H\}$ | on $w$, $D$ goes into the accepting block and the others do not |
-| 2 | $\{A, B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}$ | on $o$, $C$ goes to $D$'s block |
-| 3 | $\{A\}\ \{B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}$ | on $e$, $B$ goes to $C$'s block |
+| 0 | $`\{A, B, C, D\}\ \{E, F, G, H\}`$ | accepting or not |
+| 1 | $`\{A, B, C\}\ \{D\}\ \{E, F, G, H\}`$ | on $w$, $D$ goes into the accepting block and the others do not |
+| 2 | $`\{A, B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}`$ | on $o$, $C$ goes to $D$'s block |
+| 3 | $`\{A\}\ \{B\}\ \{C\}\ \{D\}\ \{E, F, G, H\}`$ | on $e$, $B$ goes to $C$'s block |
 
 Round 4 splits nothing, so the minimal DFA has 5 states: one for "no part of meow yet", one each for $m$,
 $me$ and $meo$, and one for "meow seen". The turnstile of `turnstile.fa` stops after round 0: its four
-states make two blocks, $\{locked, relocked\}$ and $\{open, tipped\}$.
+states make two blocks, $`\{locked, relocked\}`$ and $`\{open, tipped\}`$.
 
 ```mermaid
 flowchart LR
@@ -305,13 +305,13 @@ tables. States with different tags start in different blocks.
 A regular expression describes a language with three operators over symbols, $\varepsilon$ and
 $\emptyset$:
 
-$$
+```math
 L(r \mid s) = L(r) \cup L(s), \qquad L(rs) = \{\, xy \mid x \in L(r),\ y \in L(s) \,\}, \qquad
 L(r^*) = \bigcup_{i \ge 0} L(r)^i
-$$
+```
 
-with $r^+ = rr^*$ and $r? = r \mid \varepsilon$. The star binds tightest, then concatenation, then union:
-$ab^* \mid c$ is $(a(b^*)) \mid c$.
+with $`r^+ = rr^*`$ and $r? = r \mid \varepsilon$. The star binds tightest, then concatenation, then union:
+$`ab^* \mid c`$ is $`(a(b^*)) \mid c`$.
 
 ### How it works
 
@@ -323,13 +323,13 @@ and one exit $f$, and no move leaves $f$:
 - $r \mid s$: $i \xrightarrow{\varepsilon}$ the entries of $r$ and $s$, their exits
   $\xrightarrow{\varepsilon} f$;
 - $rs$: the exit of $r$ $\xrightarrow{\varepsilon}$ the entry of $s$;
-- $r^*$: $i \xrightarrow{\varepsilon}$ the entry of $r$ and $i \xrightarrow{\varepsilon} f$; the exit of $r$
+- $`r^*`$: $i \xrightarrow{\varepsilon}$ the entry of $r$ and $i \xrightarrow{\varepsilon} f$; the exit of $r$
   $\xrightarrow{\varepsilon}$ the entry of $r$ and $\xrightarrow{\varepsilon} f$. $r^+$ leaves out
   $i \to f$, and $r?$ leaves out the way back.
 
 ### Worked example
 
-$(a \mid b)^*$ gives eight states (`fa regex --table '(a|b)*'`): $q_0, q_7$ for the star, $q_1, q_6$ for the
+$`(a \mid b)^*`$ gives eight states (`fa regex --table '(a|b)*'`): $q_0, q_7$ for the star, $q_1, q_6$ for the
 union, and $q_2 q_3$, $q_4 q_5$ for the symbols.
 
 ```mermaid
@@ -347,7 +347,7 @@ flowchart LR
     q6 -- ε --> q7
 ```
 
-For $(a \mid b)^*abb$ the construction gives 14 states, the subset construction 5 and minimisation 4:
+For $`(a \mid b)^*abb`$ the construction gives 14 states, the subset construction 5 and minimisation 4:
 `fa regex --to min '(a|b)*abb'`.
 
 ### Cost
@@ -399,23 +399,23 @@ add a new start $s$ with $s \xrightarrow{\varepsilon} q_0$ and a new final state
 $p \xrightarrow{\varepsilon} f$ for every $p \in F$. Then remove the old states one at a time; removing $k$
 replaces every path $p \to k \to q$:
 
-$$
+```math
 R'_{pq} = R_{pq} \;\big|\; R_{pk} \, R_{kk}^* \, R_{kq}
-$$
+```
 
 When only $s$ and $f$ are left, $R_{sf}$ is the expression.
 
 ### Worked example
 
-`even-quarters.fa` has states even (start, accepting) and odd, with $\text{even} \xrightarrow{q}
-\text{odd}$, $\text{even} \xrightarrow{h} \text{even}$, $\text{odd} \xrightarrow{h} \text{odd}$ and
-$\text{odd} \xrightarrow{q} \text{even}$. Removing odd turns the path even → odd → even into $qh^*q$, so
-$R_{\text{even},\text{even}} = h \mid qh^*q$. Removing even turns $s \to \text{even} \to f$ into
-$\varepsilon\,(h \mid qh^*q)^*\,\varepsilon$:
+`even-quarters.fa` has states even (start, accepting) and odd, with $`\text{even} \xrightarrow{q}
+\text{odd}`$, $\text{even} \xrightarrow{h} \text{even}$, $\text{odd} \xrightarrow{h} \text{odd}$ and
+$\text{odd} \xrightarrow{q} \text{even}$. Removing odd turns the path even → odd → even into $`qh^*q`$, so
+$`R_{\text{even},\text{even}} = h \mid qh^*q`$. Removing even turns $s \to \text{even} \to f$ into
+$`\varepsilon\,(h \mid qh^*q)^*\,\varepsilon`$:
 
-$$
+```math
 (h \mid qh^*q)^*
-$$
+```
 
 which is what `fa toregex examples/even-quarters.fa` prints. The order of removal changes the expression
 but not its language; the toolkit removes first the state with the fewest paths through it.
@@ -424,7 +424,7 @@ but not its language; the toolkit removes first the state with the fewest paths 
 
 Two DFAs accept the same language when no reachable pair of their product has one accepting state and one
 rejecting state. A breadth-first search over the pairs finds such a pair, if there is one, by a shortest
-word. For $a^*b^*$ and $(ab)^*$ the pair after $\varepsilon$ accepts on both sides, and after $a$ the first
+word. For $`a^*b^*`$ and $`(ab)^*`$ the pair after $\varepsilon$ accepts on both sides, and after $a$ the first
 accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab)*'`).
 
 ## Common mistakes
@@ -432,12 +432,12 @@ accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab
 - **Complementing an incomplete or nondeterministic automaton.** Swapping $F$ in a DFA with missing moves
   forgets the dead state, which should become accepting; in an NFA it does not complement at all. Complete
   and determinise first.
-- **Forgetting the ε-closure of the start.** The start set of an ε-NFA is $E(\{q_0\})$, not $\{q_0\}$; with
+- **Forgetting the ε-closure of the start.** The start set of an ε-NFA is $`E(\{q_0\})`$, not $`\{q_0\}`$; with
   `zorg-numbers.fa` the word $1$ would be rejected.
 - **Closing before the move instead of after.** A step is $E(\text{move}(S, a))$. Closing only the old set
   misses the states reached by ε right after reading $a$.
 - **Minimising without removing unreachable states.** They may survive as extra blocks.
-- **Reading $ab^*$ as $(ab)^*$.** The star applies to the atom before it.
+- **Reading $`ab^*`$ as $`(ab)^*`$.** The star applies to the atom before it.
 
 ## Check yourself
 
@@ -447,7 +447,7 @@ accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab
    `fa regex --table 'ab|c'`.
 3. Write an NFA for "the second symbol from the end is 1" and predict the size of its minimal DFA. Check
    with `fa minimize --table`.
-4. Show that the complement of $L(a^*)$ over $\{a, b\}$ is $L((a \mid b)^* b (a \mid b)^*)$ with
+4. Show that the complement of $`L(a^*)`$ over $`\{a, b\}`$ is $`L((a \mid b)^* b (a \mid b)^*)`$ with
    `fa equiv`, using `fa complement --alphabet ab 're:a*'` saved to a file.
 5. Remove the states of `turnstile.fa` by hand in the other order from the one `fa toregex` uses. Is the
    expression the same? Is the language?

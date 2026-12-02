@@ -21,9 +21,9 @@ Uma **colocação** é um par de palavras que aparecem lado a lado muito mais ve
 Seja uma coleção de $N$ tokens, em que a palavra $a$ ocorre $n_a$ vezes, $b$ ocorre $n_b$ vezes e o par $ab$ ocorre
 $n_{ab}$ vezes. A **informação mútua pontual** (PMI) compara o par com o que duas palavras independentes dariam:
 
-$$
+```math
 \mathrm{PMI}(a, b) = \log \frac{P(a, b)}{P(a)\,P(b)} = \log \frac{n_{ab}\,N}{n_a\,n_b}
-$$
+```
 
 Ela é 0 no acaso. Não tem um teto fixo, e é maior para palavras raras: duas palavras que ocorrem uma vez cada, lado a
 lado, têm o maior valor de todos. Dividida pelo maior valor que ela pode ter para aquela contagem, ela vira a PMI
@@ -91,9 +91,9 @@ $\theta$ e $\phi$ podem ser integrados para fora das equações, o que deixa só
 **amostragem de Gibbs** então visita os tokens um a um. Ela esquece o tópico do token e o sorteia de novo, dados os
 tópicos de todos os outros:
 
-$$
+```math
 P(z_i = k \mid z_{-i}, w) \;\propto\; (n_{dk} + \alpha)\;\frac{n_{kw} + \beta}{n_k + V\beta}
-$$
+```
 
 em que, sem contar o próprio token, $n_{dk}$ é o número de tokens do documento no tópico $k$, $n_{kw}$ o número de vezes
 que a palavra está no tópico $k$ na coleção inteira, $n_k$ o número de tokens no tópico $k$ e $V$ o tamanho do
@@ -197,9 +197,9 @@ outra semente acharia os mesmos.
 A **fatoração em matrizes não negativas** (NMF) não tem história. Ela procura duas matrizes sem números negativos cujo
 produto fique perto de $X$:
 
-$$
+```math
 X \approx W H, \qquad W \ge 0,\; H \ge 0
-$$
+```
 
 As $K$ linhas de $H$ são os tópicos, sobre as palavras, e as linhas de $W$ são os documentos, sobre os tópicos. Como nada
 pode ser negativo, as partes só se somam, e cada parte tende a ser um grupo reconhecível de palavras. Ela costuma ser

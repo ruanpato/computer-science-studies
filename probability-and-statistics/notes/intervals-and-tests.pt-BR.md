@@ -16,12 +16,12 @@ significado, o de uma probabilidade sobre o desconhecido, estão em
 
 ### Como funciona
 
-A média $\bar x$ de $n$ valores normais fica a até $1{,}96\,\sigma/\sqrt n$ da média verdadeira $\mu$ em 95 amostras de cada 100. Visto
+A média $\bar x$ de $n$ valores normais fica a até $`1{,}96\,\sigma/\sqrt n`$ da média verdadeira $\mu$ em 95 amostras de cada 100. Visto
 do outro lado, $\mu$ fica a até essa distância de $\bar x$ em 95 amostras de cada 100:
 
-$$
+```math
 \bar x \pm z\, \frac{\sigma}{\sqrt n}, \qquad z = 1{,}960 .
-$$
+```
 
 Só que ninguém conhece $\sigma$. A amostra tem o seu próprio desvio padrão $s$, que é um palpite e também erra, e erra mais quanto menor
 a amostra. A estatística
@@ -31,12 +31,12 @@ T = \frac{\bar x - \mu}{s / \sqrt n}
 $$
 
 é então mais espalhada que uma normal. Ela segue a **t de Student** com $n - 1$ graus de liberdade, e o intervalo precisa de um fator
-maior, $\bar x \pm t\, s/\sqrt n$:
+maior, $`\bar x \pm t\, s/\sqrt n`$:
 
 | $n$ | 2 | 5 | 10 | 30 | 100 |
 |---|---:|---:|---:|---:|---:|
 | $t$ para 95% | 12,706 | 2,776 | 2,262 | 2,045 | 1,984 |
-| fração das amostras em que $\bar x \pm 1{,}96\, s/\sqrt n$ contém $\mu$ | 69,97% | 87,84% | 91,84% | 94,03% | 94,72% |
+| fração das amostras em que $`\bar x \pm 1{,}96\, s/\sqrt n`$ contém $\mu$ | 69,97% | 87,84% | 91,84% | 94,03% | 94,72% |
 
 A segunda linha é o que acontece com quem usa $s$ e mantém o 1,96.
 
@@ -83,9 +83,9 @@ A promessa exata da t precisa de dados normais. Para outros o teorema central do
 Em $n$ tentativas houve $x$ sucessos, e a fração é $\hat p = x/n$. A receita usual (**Wald**) a trata como uma média, com o desvio padrão
 que o próprio $\hat p$ sugere:
 
-$$
+```math
 \hat p \pm z \sqrt{\frac{\hat p\,(1 - \hat p)}{n}} .
-$$
+```
 
 ### Onde ela falha
 
@@ -107,9 +107,9 @@ A linha de baixo é a de Wald. A outra é o intervalo de **Wilson**, que faz out
 **seus próprios** erros padrão de $\hat p$? Isso é $|\hat p - p| \le z \sqrt{p(1 - p)/n}$, uma desigualdade do segundo grau, e a solução
 dela é
 
-$$
+```math
 \frac{x + z^2/2}{n + z^2} \pm \frac{z}{n + z^2} \sqrt{\frac{x\,(n - x)}{n} + \frac{z^2}{4}} .
-$$
+```
 
 Sem nenhuma caneca quebrada ele vai de 0 a $z^2/(n + z^2) = 0{,}161$. O intervalo de **Clopper e Pearson** fica com todo $p$ que as caudas
 exatas da binomial não rejeitam. Ele nunca cobre menos do que promete, e é mais largo.
@@ -137,7 +137,7 @@ E se não houver fórmula nenhuma? Deixe a amostra fazer o papel da população.
 repetição**, calcule a média, e faça isso mil vezes. O espalhamento dessas médias imita o espalhamento de $\bar x$.
 
 - O intervalo de **percentis** são os 95% do meio delas.
-- O **bootstrap t** calcula $(\bar x^* - \bar x)/(s^*/\sqrt n)$ para cada cópia, e usa os quantis desses números no lugar dos de Student.
+- O **bootstrap t** calcula $`(\bar x^* - \bar x)/(s^*/\sqrt n)`$ para cada cópia, e usa os quantis desses números no lugar dos de Student.
   Quando os dados pendem para um lado, o intervalo também pende.
 
 2.000 amostras de 10 valores exponenciais, com 999 cópias de cada uma (`python -m montecarlo bootstrap exponential`):

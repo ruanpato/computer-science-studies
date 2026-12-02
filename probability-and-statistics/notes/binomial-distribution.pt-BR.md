@@ -47,21 +47,21 @@ flowchart LR
 
 Três caminhos têm exatamente dois sucessos: SSF, SFS e FSS. Cada um tem probabilidade $p^2 q$, porque a
 ordem dos fatores não muda o produto, e os três são disjuntos, então as probabilidades se somam:
-$P(X = 2) = 3\,p^2 q$.
+$`P(X = 2) = 3\,p^2 q`$.
 
 Em geral, toda sequência com $x$ sucessos e $n - x$ fracassos tem probabilidade $p^x q^{n-x}$, e há tantas
 sequências assim quantas são as maneiras de escolher quais $x$ das $n$ tentativas dão certo. Esse número é o
 coeficiente binomial:
 
-$$
+```math
 \binom{n}{x} = \frac{n!}{x!\,(n - x)!}
-$$
+```
 
 então a **função de probabilidade** é
 
-$$
+```math
 P(X = x) = \binom{n}{x}\, p^x\, (1 - p)^{n - x}, \qquad x = 0, 1, \ldots, n.
-$$
+```
 
 As probabilidades somam 1, porque são os termos do binômio de Newton:
 $\sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$.
@@ -70,9 +70,9 @@ $\sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$.
 
 O caso de teste `exactly-2-of-5` da calculadora pede $n = 5$, $x = 2$ e $p = 0.1$, então $q = 0.9$:
 
-$$
+```math
 \binom{5}{2} = \frac{5!}{2!\,3!} = \frac{120}{2 \cdot 6} = 10
-$$
+```
 
 $$
 P(X = 2) = 10 \cdot 0.1^2 \cdot 0.9^3 = 10 \cdot 0.01 \cdot 0.729 = 0.0729
@@ -176,17 +176,17 @@ multiplicações; com $n \le 20$, são algumas centenas.
 
 Escreva $X$ como uma soma de indicadores: $I_k = 1$ quando a tentativa $k$ dá certo e $0$ quando falha,
 então $X = I_1 + I_2 + \cdots + I_n$. Cada indicador tem média $E[I_k] = 1 \cdot p + 0 \cdot q = p$ e, como
-$I_k^2 = I_k$, variância $\mathrm{Var}(I_k) = E[I_k^2] - E[I_k]^2 = p - p^2 = p\,q$. A média de uma soma é a
+$I_k^2 = I_k$, variância $`\mathrm{Var}(I_k) = E[I_k^2] - E[I_k]^2 = p - p^2 = p\,q`$. A média de uma soma é a
 soma das médias, e a variância de uma soma de variáveis independentes é a soma das variâncias, então
 
-$$
+```math
 E[X] = n\,p, \qquad \mathrm{Var}(X) = n\,p\,(1 - p), \qquad \sigma = \sqrt{n\,p\,(1 - p)}.
-$$
+```
 
 ### Exemplo resolvido
 
 Para $n = 5$ e $p = 0.1$, $E[X] = 0.5$ e $\mathrm{Var}(X) = 5 \cdot 0.1 \cdot 0.9 = 0.45$. A tabela acima
-concorda: $\sum x\,P(X = x) = 0.32805 + 2 \cdot 0.0729 + 3 \cdot 0.0081 + 4 \cdot 0.00045 + 5 \cdot 0.00001 = 0.5$.
+concorda: $`\sum x\,P(X = x) = 0.32805 + 2 \cdot 0.0729 + 3 \cdot 0.0081 + 4 \cdot 0.00045 + 5 \cdot 0.00001 = 0.5`$.
 
 Para o caso `every-condition-13-of-20`, $E[X] = 20 \cdot 0.42 = 8.4$ e
 $\sigma = \sqrt{20 \cdot 0.42 \cdot 0.58} = \sqrt{4.872} \approx 2.21$. Treze sucessos ficam cerca de dois
@@ -196,7 +196,7 @@ desvios-padrão acima da média, e é por isso que $P(X \ge 13)$ é só uns 3%.
 
 Os programas em C e Fortran não imprimem a média nem a variância; as fórmulas acima dão as duas a partir de
 $n$ e $p$. A versão web mostra as duas, com $\sigma$, embaixo da tabela de probabilidades, e os testes dela
-conferem que $\sum k\,P(X = k)$ e $\sum k^2 P(X = k) - (np)^2$ dão $np$ e $np(1-p)$ para $n$ até 1000.
+conferem que $`\sum k\,P(X = k)`$ e $\sum k^2 P(X = k) - (np)^2$ dão $np$ e $np(1-p)$ para $n$ até 1000.
 
 ## n grande: logaritmos
 
@@ -286,8 +286,8 @@ return Array.from({ length: n + 1 }, (_, k) =>
   valor é cerca de $9.22 \times 10^{18}$, mas $21! \approx 5.11 \times 10^{19}$ não cabe. Por isso os programas
   em C e Fortran param em $n = 20$. Calcular $\binom{n}{x}$ como um produto de $x$ frações, ou somar
   logaritmos, como a versão web faz, vai muito mais longe.
-- **Subtrair de 1 para uma cauda pequena.** Para $n = 1000$ e $p = 0.5$, $P(X \ge 600) \approx 1.364232 \times
-  10^{-10}$. Calculada como $1 - P(X < 600)$, com $P(X < 600) \approx 0.99999999986$, a subtração guarda só os
+- **Subtrair de 1 para uma cauda pequena.** Para $n = 1000$ e $p = 0.5$, $`P(X \ge 600) \approx 1.364232 \times
+  10^{-10}`$. Calculada como $1 - P(X < 600)$, com $P(X < 600) \approx 0.99999999986$, a subtração guarda só os
   últimos dígitos de um double e dá $1.3611 \times 10^{-10}$, 0,2% fora. Somar os termos de 600 a 1000, como a
   calculadora faz, dá $1.364232078037 \times 10^{-10}$, dentro de $3 \times 10^{-12}$ relativo do valor exato.
 - **Ler um 0 arredondado como impossível.** Os programas em C e Fortran imprimem seis casas decimais, então

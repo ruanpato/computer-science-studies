@@ -63,7 +63,7 @@ Post order sequence: 1(BF=0)3(BF=0)2(BF=0)5(BF=0)7(BF=0)6(BF=0)4(BF=0)
 ## Concepts
 
 The balance factor of a node is the height of its left subtree minus the height of its right subtree,
-$BF = h_L - h_R$, and an AVL tree keeps it in $\{-1, 0, 1\}$. After an insertion or a removal, a node that
+$BF = h_L - h_R$, and an AVL tree keeps it in $`\{-1, 0, 1\}`$. After an insertion or a removal, a node that
 reaches $\pm 2$ is fixed by one rotation (left-left or right-right) or two (left-right or right-left), each of
 which changes a constant number of pointers. The height stays below $1.45 \log_2 (n + 2)$, so a path from the
 root has $O(\log n)$ nodes.

@@ -125,7 +125,7 @@ que ninguém declarou, um número que não é uma probabilidade. Setas que andam
   (d-separação).
 - **Enumeração.** Somar o produto das tabelas sobre todas as combinações das variáveis ocultas: $O(d^h)$.
 - **Eliminação de variáveis.** Para cada variável oculta, multiplicar os fatores que a mencionam e somar sobre os seus estados:
-  $O(n\, d^{w+1})$, em que $w$ depende da ordem.
+  $`O(n\, d^{w+1})`$, em que $w$ depende da ordem.
 - **Amostragem por rejeição.** Sortear mundos, e ficar com os que concordam com a evidência, uma fração $P(\mathbf{e})$ deles.
 - **Ponderação por verossimilhança.** Fixar a evidência, sortear o resto, e pesar cada mundo pela probabilidade da evidência dados
   os pais dela.

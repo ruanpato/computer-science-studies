@@ -109,19 +109,19 @@ it is uniform-cost search.
 
 ### When the answer is a cheapest path
 
-Let $h^*(s)$ be the exact cost from $s$ to the nearest goal and $C^*$ the cost of a cheapest solution.
+Let $`h^*(s)`$ be the exact cost from $s$ to the nearest goal and $`C^*`$ the cost of a cheapest solution.
 
-- $h$ is **admissible** when $0 \le h(s) \le h^*(s)$ for every state: it never overestimates.
+- $h$ is **admissible** when $`0 \le h(s) \le h^*(s)`$ for every state: it never overestimates.
 - $h$ is **consistent** when $h(s) \le c(s, t) + h(t)$ for every action from $s$ to $t$, and $h$ is 0 at the
   goals. A consistent heuristic is also admissible: add the inequality along a cheapest path to a goal.
 
-With an admissible $h$, A* returns a path of cost $C^*$. Suppose a goal $t$ with $g(t) > C^*$ were about to
+With an admissible $h$, A* returns a path of cost $`C^*`$. Suppose a goal $t$ with $`g(t) > C^*`$ were about to
 leave the frontier. Some state $s$ of a cheapest path is in the frontier with its best $g$, because the start
 was, and each state of that path enters when the one before it is expanded. Then
 
-$$
+```math
 f(s) = g(s) + h(s) \le g(s) + h^*(s) = C^* < g(t) = f(t)
-$$
+```
 
 so $s$ leaves first, not $t$.
 
@@ -156,9 +156,9 @@ $\max(0, d(x, y) - 2)$ on the edge between $x$ and $y$. A solution visits the bo
 $x_1, x_2, \dots, x_k$, so by fact 2 it has at least $(d(p, x_1) - 1) + \sum_i \max(0, d(x_i, x_{i+1}) - 2)$
 moves. The first term is at least the minimum over the bombs. The sum is the weight of a path through all the
 bombs, which is one of their spanning trees, so it is at least the weight of the minimum one. Adding fact 1 gives
-`tree` $\le h^*$.
+`tree` $`\le h^*`$.
 
-`both` is admissible because the larger of two numbers that are at most $h^*$ is at most $h^*$.
+`both` is admissible because the larger of two numbers that are at most $`h^*`$ is at most $`h^*`$.
 
 All four are consistent too. Moving changes $\lvert L\rvert$ by 0 and each distance from $p$ by at most 1, so $h$ falls
 by at most 1, and the move costs at least 1. Disarming $y$ costs 1, and $\lvert L\rvert$ falls by 1. The rest must not
@@ -166,10 +166,10 @@ fall: for `farthest`, $y$ is at distance 1, so its term was 0 and the maximum ov
 before. For `tree`, the minimum was 0, because of $y$. Joining $y$ to the tree of the other bombs by its
 cheapest edge gives a spanning tree, so
 
-$$
+```math
 \mathrm{MST}(L) \le \mathrm{MST}(L \setminus \{y\}) + \min_{x \ne y} \max(0, d(x, y) - 2)
 \le \mathrm{MST}(L \setminus \{y\}) + \min_{x \ne y} (d(p, x) - 1)
-$$
+```
 
 where the last step uses $d(x, y) \le d(p, x) + 1$ and $d(p, x) \ge 1$. The right side is the same part of $h$
 after the action.
@@ -196,9 +196,9 @@ the diagram and returns a cost of 5.
 
 ### Cost
 
-A* expands every state with $f(s) < C^*$ that it can reach through such states, and some of those with
-$f(s) = C^*$. The closer $h$ is to $h^*$, the fewer they are. If $h_1 \le h_2$ everywhere and both are consistent, A*
-with $h_2$ expands no more states than with $h_1$, except for ties at $f = C^*$. In the worst case the number is
+A* expands every state with $`f(s) < C^*`$ that it can reach through such states, and some of those with
+$`f(s) = C^*`$. The closer $h$ is to $`h^*`$, the fewer they are. If $h_1 \le h_2$ everywhere and both are consistent, A*
+with $h_2$ expands no more states than with $h_1$, except for ties at $`f = C^*`$. In the worst case the number is
 still exponential in the length of the solution, and so is the memory. A better heuristic takes longer to
 compute; the work keeps the spanning tree of each set of bombs, so each is computed once.
 
@@ -217,16 +217,16 @@ On 100 fields of each size, with unit costs (`python -m searchgames compare --bo
 ### In the code
 
 `searchgames/search.py` has `breadth_first` and `a_star`, which know nothing about minefields, and
-`exact_costs`, which computes $h^*$ for every state of a small problem by running Dijkstra's algorithm backwards
+`exact_costs`, which computes $`h^*`$ for every state of a small problem by running Dijkstra's algorithm backwards
 from the goals. `searchgames/minefield.py` has the problem and the heuristics. The tests compare each heuristic
-with $h^*$ on every state of 36 small fields, and check consistency on every action.
+with $`h^*`$ on every state of 36 small fields, and check consistency on every action.
 
 ## Giving up the cheapest path
 
-**Weighted A\*** orders the frontier by $g(s) + w\,h(s)$ with $w > 1$, and so trusts the estimate more than the
-cost already paid. With an admissible $h$ its answer costs at most $w\,C^*$. The argument is the one above: the
+**Weighted A\*** orders the frontier by $`g(s) + w\,h(s)`$ with $w > 1$, and so trusts the estimate more than the
+cost already paid. With an admissible $h$ its answer costs at most $`w\,C^*`$. The argument is the one above: the
 state $s$ of a cheapest path in the frontier has
-$g(s) + w\,h(s) \le w\,(g(s) + h^*(s)) = w\,C^*$, so no goal of a larger cost leaves before it.
+$`g(s) + w\,h(s) \le w\,(g(s) + h^*(s)) = w\,C^*`$, so no goal of a larger cost leaves before it.
 
 `python -m searchgames solve --costs nerves --weight 3` finds a path of cost 27 and expands 96 states.
 

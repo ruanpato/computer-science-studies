@@ -108,9 +108,9 @@ the stored value is $2.67499999999999982\ldots$, a little below the halfway poin
 
 [`1005.py`](../uri-online-judge/python/1005.py) prints a weighted mean with five places:
 
-$$
+```math
 \text{mean} = \frac{3.5\,a + 7.5\,b}{11}
-$$
+```
 
 For $a = 5$ and $b = 7$, the mean is $70/11 = 6.363636\ldots$, printed as `MEDIA = 6.36364`: the fifth place
 is rounded up from the 3 that follows it.
@@ -172,9 +172,9 @@ instead, which takes $O(n / d_i)$ steps for unit $d_i$ and prints the same outpu
 and says whether the number is a multiple of 3 from that sum alone. It works because $10 \equiv 1 \pmod 3$, so
 every power of 10 leaves remainder 1:
 
-$$
+```math
 n = \sum_i a_i\,10^i \equiv \sum_i a_i \pmod 3.
-$$
+```
 
 For 1236, $1 + 2 + 3 + 6 = 12$, a multiple of 3, and $1236 = 3 \times 412$. For 1001 the sum is 2, and
 $1001 = 3 \times 333 + 2$. The same holds for 9, since $10 \equiv 1 \pmod 9$.
@@ -214,7 +214,7 @@ protects the solution against changes, as a characterisation test does.
 - **A missing or extra line break or space.** The output looks right and is refused. Compare with `diff`, as
   the check does, not by eye.
 - **Overflow.** [`1151.c`](../uri-online-judge/c/1151.c) keeps Fibonacci numbers in an `int` and in an array
-  of 47: the 47th number, $F_{46} = 1\,836\,311\,903$, is the last that fits below $2^{31} - 1$, and a 48th
+  of 47: the 47th number, $`F_{46} = 1\,836\,311\,903`$, is the last that fits below $2^{31} - 1$, and a 48th
   would be written past the end of the array.
 - **Comparing floating-point values for equality.** See the section on binary fractions above.
 - **A buffer too small for the longest line.** `fgets(v, 51, stdin)` keeps at most 50 characters; a longer line

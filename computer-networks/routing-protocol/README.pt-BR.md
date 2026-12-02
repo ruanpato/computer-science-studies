@@ -129,7 +129,7 @@ ignorados e contados.
 ## Conceitos
 
 - **Vetor de distâncias.** Cada roteador guarda o último vetor de cada vizinho e calcula
-  $D_x(y) = \min_{v \in N(x)} \{ c(x, v) + D_v(y) \}$, a equação de Bellman-Ford; o vizinho que dá o mínimo é o
+  $`D_x(y) = \min_{v \in N(x)} \{ c(x, v) + D_v(y) \}`$, a equação de Bellman-Ford; o vizinho que dá o mínimo é o
   próximo salto.
 - **Vetores periódicos e provocados.** Um vetor sai a cada intervalo e também quando a tabela muda. Um vizinho em
   silêncio por mais do que o limite de tempo está perdido, e o seu vetor é esquecido.

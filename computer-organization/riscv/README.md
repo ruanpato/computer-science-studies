@@ -105,7 +105,7 @@ The second run ends with exit status 1.
 - **The calling convention.** Arguments in `a0` to `a7`, results in `a0` and `a1`; `s0` to `s11` and `sp`
   are given back unchanged; a routine that calls another saves `ra` in its frame on the stack.
 - **Recursion.** Each call has its own 16-byte frame, so the stack grows by $16n$ bytes for $n!$. The
-  doubly recursive Fibonacci makes $2\,\text{fib}(n+1) - 1$ calls but holds only $n - 1$ frames at a time.
+  doubly recursive Fibonacci makes $`2\,\text{fib}(n+1) - 1`$ calls but holds only $n - 1$ frames at a time.
 - **Multiplication in RV32I.** Without the M extension, $a \times b$ is the sum of $a \ll k$ over the bits
   $k$ of $b$ that are 1, modulo $2^{32}$.
 

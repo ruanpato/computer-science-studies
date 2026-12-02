@@ -50,11 +50,11 @@ Let $d_x(y)$ be the cost of the cheapest path from router $x$ to router $y$, and
 $x$. Any path from $x$ to $y$ starts with a link to some neighbour $v$ and goes on from $v$; the cheapest
 one goes on along the cheapest path from $v$. That gives the **Bellman-Ford equation**:
 
-$$
+```math
 d_x(y) = \min_{v \in N(x)} \bigl\{\, c(x, v) + d_v(y) \,\bigr\}, \qquad d_x(x) = 0.
-$$
+```
 
-The **distance vector** of $x$ is the list $D_x = [\, D_x(y) : y \text{ a router} \,]$ of the costs $x$
+The **distance vector** of $x$ is the list $`D_x = [\, D_x(y) : y \text{ a router} \,]`$ of the costs $x$
 knows today. The neighbour $v$ that gives the minimum is the next hop to $y$.
 
 ### How it works
@@ -78,9 +78,9 @@ when a vector D_v arrives from neighbour v, or the cost of a link changes:
 No router waits for the others: vectors arrive in any order and each one may change the table. If every
 router sends its vector at the same time in **rounds**, then after round $k$
 
-$$
+```math
 D_x^{(k)}(y) = \min_{v \in N(x)} \bigl\{\, c(x, v) + D_v^{(k-1)}(y) \,\bigr\}
-$$
+```
 
 is the cost of the cheapest path from $x$ to $y$ that uses at most $k$ links. With $n$ routers a cheapest
 path has at most $n - 1$ links, so the vectors stop changing after at most $n - 1$ rounds.
@@ -99,9 +99,9 @@ lists the costs to routers 1 to 6:
 
 Round 3 is where the vector learns something the links do not show. To reach router 3, router 1 compares
 
-$$
+```math
 D_1(3) = \min \bigl\{\, c(1, 2) + D_2(3),\; c(1, 3) + D_3(3) \,\bigr\} = \min \{\, 10 + 4,\; 15 + 0 \,\} = 14,
-$$
+```
 
 so the direct link of cost 15 loses to the path 1, 2, 4, 3. The longest cheapest path, from 1 to 6 or from
 3 to 5, has 3 links, which is why the vectors are stable after round 3.

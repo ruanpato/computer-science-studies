@@ -202,7 +202,7 @@ $$
 
 The degree comes from the page. With pages of 4096 bytes, entries of 16 bytes (a key and a value) and page numbers of 8
 bytes, a full node takes $16 (2t - 1) + 8 \cdot 2t = 48t - 16$ bytes, which fits up to $t = 85$. With 10 million keys,
-$h \leq \log_{85} 5\,000\,000.5 \approx 3.47$: at most 4 pages for any search, and usually 3 from the disk, since the
+$`h \leq \log_{85} 5\,000\,000.5 \approx 3.47`$: at most 4 pages for any search, and usually 3 from the disk, since the
 root can stay in memory.
 
 ### Search

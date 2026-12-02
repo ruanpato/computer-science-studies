@@ -25,9 +25,9 @@ Olhe para a última coisa, a de número $n$. No segundo tipo, ou ela está sozin
 $k - 1$ grupos, ou entra em um dos $k$ grupos das outras. No primeiro tipo, ou está sozinha numa mesa, ou está
 à esquerda de um dos $n - 1$ convidados já sentados. Por isso, para $n \ge 1$ e $k \ge 1$,
 
-$$
+```math
 S(n, k) = k\,S(n-1, k) + S(n-1, k-1), \qquad c(n, k) = (n-1)\,c(n-1, k) + c(n-1, k-1),
-$$
+```
 
 com as mesmas bordas para os dois: 1 quando $n = k = 0$, e 0 quando só um dos dois é 0. Delas saem
 $S(n, n) = c(n, n) = 1$ e 0 para $k > n$, que os programas usam como casos base.
@@ -36,7 +36,7 @@ $S(n, n) = c(n, n) = 1$ e 0 para $k > n$, que os programas usam como casos base.
 
 A linha 3 do segundo tipo é $1, 3, 1$, e a linha 3 do primeiro tipo é $2, 3, 1$.
 
-| $k$ | $S(4, k) = k\,S(3, k) + S(3, k-1)$ | $c(4, k) = 3\,c(3, k) + c(3, k-1)$ |
+| $k$ | $`S(4, k) = k\,S(3, k) + S(3, k-1)`$ | $`c(4, k) = 3\,c(3, k) + c(3, k-1)`$ |
 |---|---|---|
 | 1 | $1 \cdot 1 + 0 = 1$ | $3 \cdot 2 + 0 = 6$ |
 | 2 | $2 \cdot 3 + 1 = 7$ | $3 \cdot 3 + 2 = 11$ |
@@ -159,7 +159,7 @@ Com quatro linhas, lembrar quase não compensa: a tabela custa mais ou menos o q
 
 A tabela fica em `triangle`, em [lib/table.s](../stirling-triangles/lib/table.s), com 32 lugares de 8 bytes
 por linha, para que o endereço de $(n, k)$ não precise de multiplicação:
-$\text{triangle} + 256\,n + 8\,k$, dois deslocamentos e duas somas. Os lugares depois do fim de uma linha nunca
+$`\text{triangle} + 256\,n + 8\,k`$, dois deslocamentos e duas somas. Os lugares depois do fim de uma linha nunca
 são usados; o preço é uma tabela de 6912 bytes para no máximo 351 valores.
 
 ## Inteiros de 64 bits em registradores de 32
@@ -173,9 +173,9 @@ com a palavra baixa no registrador de número menor: um argumento em `a0` e `a1`
 As duas recorrências precisam de $x m + y$, com $x$ e $y$ de 64 bits e $m$ pequeno. Escreva
 $x = x_1 2^{32} + x_0$. Então
 
-$$
+```math
 x m = x_0 m + (x_1 m)\,2^{32} .
-$$
+```
 
 O produto $x_0 m$ tem até 64 bits. A extensão M dá a palavra baixa dele com `mul` e a alta com `mulhu`, a
 versão sem sinal. Do produto $x_1 m$ só interessa a palavra baixa, porque o resto passa do bit 64. O RISC-V não
@@ -195,7 +195,7 @@ add     a1, a1, t0
 
 ### Exemplo resolvido: c(14, 2)
 
-$c(14, 2) = 13\,c(13, 2) + c(13, 1)$, com $c(13, 2) = \texttt{0x58995180}$ e
+$`c(14, 2) = 13\,c(13, 2) + c(13, 1)`$, com $c(13, 2) = \texttt{0x58995180}$ e
 $c(13, 1) = 12! = \texttt{0x1c8cfc00}$.
 
 | Passo | Valor |

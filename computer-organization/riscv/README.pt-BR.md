@@ -105,7 +105,7 @@ A segunda execução termina com status de saída 1.
 - **A convenção de chamada.** Argumentos em `a0` a `a7`, resultados em `a0` e `a1`; `s0` a `s11` e `sp`
   voltam sem mudança; uma rotina que chama outra salva `ra` no seu quadro na pilha.
 - **Recursão.** Cada chamada tem o seu quadro de 16 bytes, então a pilha cresce $16n$ bytes para $n!$. O
-  Fibonacci com recursão dupla faz $2\,\text{fib}(n+1) - 1$ chamadas, mas guarda só $n - 1$ quadros por vez.
+  Fibonacci com recursão dupla faz $`2\,\text{fib}(n+1) - 1`$ chamadas, mas guarda só $n - 1$ quadros por vez.
 - **Multiplicação no RV32I.** Sem a extensão M, $a \times b$ é a soma de $a \ll k$ sobre os bits $k$ de $b$
   que valem 1, módulo $2^{32}$.
 

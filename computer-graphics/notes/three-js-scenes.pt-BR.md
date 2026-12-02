@@ -25,15 +25,15 @@ raiz é a `Scene`, e essa árvore é o grafo de cena.
 Cada objeto transforma as três propriedades numa matriz local, e `Object3D.updateMatrix` a compõe como
 translação vezes rotação vezes escala:
 
-$$
+```math
 M_\text{local} = T(\mathbf{p})\,R(\mathbf{q})\,S(\mathbf{s})
-$$
+```
 
 A matriz que coloca o objeto no mundo multiplica as matrizes dos seus ancestrais, da raiz para baixo:
 
-$$
+```math
 M_\text{mundo} = M_\text{mundo}^\text{pai}\,M_\text{local}
-$$
+```
 
 Por isso mover um grupo move tudo o que está nele, e a `position` de um objeto é medida no referencial do
 pai. `rotateX(ângulo)` gira o objeto em torno do seu próprio eixo x, no espaço local: multiplica a rotação
@@ -44,14 +44,14 @@ atual pela direita, e chamadas seguidas se somam.
 O chão da cena é uma `PlaneGeometry`, que fica no plano xy com a normal em $+z$. A cena faz
 `ground.rotation.x = -Math.PI / 2`. Uma rotação de $\theta$ em torno de x é
 
-$$
+```math
 R_x(\theta) =
 \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix},
 \qquad
 R_x\!\left(-\tfrac{\pi}{2}\right) \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-$$
+```
 
 e a normal passa a apontar para cima, $+y$: o plano virou piso.
 
@@ -79,11 +79,11 @@ O braço acena quando o grupo dele gira, e as quatro malhas vão junto. O cacto 
 Onde fica o ombro do braço direito no mundo? A posição dele, $(0{,}3;\ 1{,}2;\ 0)$, é girada pelos $18^\circ$ do cacto e depois
 levada para onde o cacto está:
 
-$$
+```math
 \begin{pmatrix} -1{,}7 \\ 0 \\ 1{,}1 \end{pmatrix} +
 \begin{pmatrix} 0{,}3\cos 18^\circ \\ 1{,}2 \\ -0{,}3\,\mathrm{sen}\, 18^\circ \end{pmatrix}
 = \begin{pmatrix} -1{,}415 \\ 1{,}2 \\ 1{,}007 \end{pmatrix}
-$$
+```
 
 ### Custo
 
@@ -116,7 +116,7 @@ $$
 u = \frac{2\pi x}{128}, \qquad v = \frac{2\pi y}{128},
 $$
 
-as ondas são $\mathrm{sen}(6v + 0{,}9\,\mathrm{sen}\,u + 0{,}5\,\mathrm{sen}\,2u)$. O termo $6v$ faz seis ondas de baixo até em cima, e
+as ondas são $`\mathrm{sen}(6v + 0{,}9\,\mathrm{sen}\,u + 0{,}5\,\mathrm{sen}\,2u)`$. O termo $6v$ faz seis ondas de baixo até em cima, e
 os outros dois as entortam. Todo ângulo é um número inteiro de voltas na borda da imagem, então o valor em $x = 128$ é o de $x = 0$, e não
 há emenda.
 
@@ -154,9 +154,9 @@ precisa definir `camera.aspect` e chamar `camera.updateProjectionMatrix()`, como
 
 A uma distância $d$ da câmera, a imagem mostra uma fatia do mundo de altura
 
-$$
+```math
 h = 2\,d\,\tan(\text{fov}/2)
-$$
+```
 
 ### Exemplo resolvido
 
@@ -187,9 +187,9 @@ Uma superfície parece clara onde a luz cai de frente e escura onde cai de rasp�
 escreve isso como o cosseno do ângulo entre a normal $\mathbf{n}$ e a direção $\mathbf{l}$ que vai para a
 luz, nunca abaixo de zero:
 
-$$
+```math
 L_\text{difusa} = k_d \, c_\text{luz} \, \max(0,\ \mathbf{n} \cdot \mathbf{l})
-$$
+```
 
 em que $c_\text{luz}$ é a cor da luz vezes a sua força, e $k_d$ diz quanto de cada cor a superfície devolve: a cor dela, $c$,
 dividida por $\pi$, porque a luz que chega sai em todas as direções de uma meia esfera. `MeshLambertMaterial` calcula isso em cada
@@ -200,8 +200,8 @@ A cena tem duas luzes:
 - uma `DirectionalLight`, o sol, cuja direção vai da sua posição até o seu alvo, a origem por padrão; todos os
   seus raios são paralelos;
 - uma `HemisphereLight`, que tem uma cor de céu e uma cor de chão. O three.js mistura as duas conforme a
-  normal aponta para a direção da luz, aqui para cima: o peso é $w = \tfrac12(\mathbf{n} \cdot \mathbf{u}) +
-  \tfrac12$, então uma normal para cima recebe a cor do céu, e uma para baixo, a do chão.
+  normal aponta para a direção da luz, aqui para cima: o peso é $`w = \tfrac12(\mathbf{n} \cdot \mathbf{u}) +
+  \tfrac12`$, então uma normal para cima recebe a cor do céu, e uma para baixo, a do chão.
 
 ### Exemplo resolvido
 
@@ -276,9 +276,9 @@ tem um salto.
 `OrbitControls` move a câmera sobre uma esfera em volta de um `target`. Em coordenadas esféricas, com raio
 $r$, ângulo polar $\varphi$ medido a partir de $+y$ e azimute $\theta$, a câmera fica em
 
-$$
+```math
 \mathbf{c} = \mathbf{t} + r\,(\sin\varphi \sin\theta,\ \cos\varphi,\ \sin\varphi \cos\theta)
-$$
+```
 
 A cena começa com a câmera a $(6{,}4;\ 2{,}9;\ 10{,}5)$ do alvo: $r = 12{,}63$,
 $\varphi = \arccos(2{,}9/12{,}63) = 76{,}73^\circ$ e $\theta = \arctan(6{,}4/10{,}5) = 31{,}36^\circ$. `maxPolarAngle = Math.PI * 0.5`

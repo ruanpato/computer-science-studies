@@ -17,29 +17,29 @@ distribuições.
 
 **Quantas numa semana?** Com $\lambda$ em média, o número é **Poisson**:
 
-$$
+```math
 P(X = k) = e^{-\lambda}\, \frac{\lambda^k}{k!}, \qquad k = 0, 1, 2, \dots, \qquad
 \mathrm{E}\,X = \lambda, \quad \mathrm{Var}(X) = \lambda .
-$$
+```
 
 É a [binomial](binomial-distribution.pt-BR.md) com muitas tentativas e uma probabilidade pequena: $n$ instantes, cada um com uma
 caneca em $\lambda/n$ dos casos, para um $n$ enorme.
 
 **Quanto tempo até a próxima?** Com taxa $r$ por minuto, a espera é **exponencial**:
 
-$$
+```math
 f(x) = r\, e^{-r x}, \qquad P(X \le x) = 1 - e^{-r x}, \qquad x \ge 0, \qquad
 \mathrm{E}\,X = \frac1r, \quad \mathrm{Var}(X) = \frac1{r^2} .
-$$
+```
 
 Ela não tem memória: depois de dez minutos quietos a espera é tão longa quanto no começo.
 
 **Quanto pesa um pastel?** Muitas causas pequenas se somam, e o peso é **normal**, com densidade
 
-$$
+```math
 f(x) = \frac{1}{\sigma \sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2 \sigma^2}}, \qquad
 \mathrm{E}\,X = \mu, \quad \mathrm{Var}(X) = \sigma^2 .
-$$
+```
 
 A função de distribuição dela não tem fórmula com as funções usuais. O programa a escreve com a função erro,
 $P(Z \le z) = \frac12 \mathrm{erfc}(-z/\sqrt2)$.
@@ -51,14 +51,14 @@ $P(Z \le z) = \frac12 \mathrm{erfc}(-z/\sqrt2)$.
 Seja $U$ uniforme entre 0 e 1, e seja $F(x) = P(X \le x)$ a função de distribuição que se quer. O menor $x$ com $F(x) > U$ tem essa
 distribuição, porque ele é no máximo $x$ exatamente quando $U < F(x)$, e isso acontece com probabilidade $F(x)$.
 
-- **Exponencial.** Resolva $1 - e^{-rx} = U$: $\;x = -\ln(1 - U)/r$.
+- **Exponencial.** Resolva $1 - e^{-rx} = U$: $`\;x = -\ln(1 - U)/r`$.
 - **Poisson.** Some $P(X = 0) + P(X = 1) + \dots$ até a soma passar de $U$. Com as somas numa tabela, uma busca binária acha o lugar.
 - **Normal.** Não há fórmula para resolver, e Box e Muller usam duas uniformes e um plano. O ponto $(Z_1, Z_2)$ com duas normais
   padrão independentes tem um ângulo uniforme, e o quadrado da sua distância ao centro é exponencial com média 2:
 
-$$
+```math
 R = \sqrt{-2 \ln (1 - U_1)}, \qquad Z_1 = R \cos(2 \pi U_2), \qquad Z_2 = R\, \mathrm{sen}(2 \pi U_2).
-$$
+```
 
 ### Exemplo resolvido
 
@@ -84,7 +84,7 @@ xychart-beta
 ```
 
 Quão perto é perto o bastante? A média de $n$ sorteios tem desvio padrão $\sigma/\sqrt n$, o seu **erro padrão**. Aqui ele é
-$\sqrt{3{,}2/20\,000} = 0{,}0126$, e a média saiu 3,2098, que está a 0,77 deles. Os testes deste trabalho aceitam 4,5 erros padrão,
+$`\sqrt{3{,}2/20\,000} = 0{,}0126`$, e a média saiu 3,2098, que está a 0,77 deles. Os testes deste trabalho aceitam 4,5 erros padrão,
 que um programa certo ultrapassa 7 vezes em um milhão.
 
 ### O mesmo número de duas maneiras
@@ -102,10 +102,10 @@ de $\lambda + 12\sqrt\lambda$ números.
 
 Sorteie $n$ valores independentes com média $\mu$ e desvio padrão $\sigma$, e tome a média deles, $\bar X$. Então
 
-$$
+```math
 \mathrm{E}\,\bar X = \mu, \qquad \mathrm{dp}(\bar X) = \frac{\sigma}{\sqrt n}, \qquad
 P\!\left(\frac{\bar X - \mu}{\sigma / \sqrt n} \le z\right) \to P(Z \le z) \quad \text{quando } n \to \infty .
-$$
+```
 
 As duas primeiras são exatas para todo $n$. A terceira é o **teorema central do limite**: a forma do que foi sorteado desaparece, e a
 normal é o que sobra. É por isso que ela aparece onde muitas causas pequenas e independentes se somam.
@@ -157,7 +157,7 @@ found[inside] = 1 - np.exp(terms).sum(axis=1)
 
 ## Estimativas de Monte Carlo
 
-Um número que pode ser escrito como uma média pode ser calculado fazendo médias. Se $\theta = \mathrm{E}\,g(X)$, então
+Um número que pode ser escrito como uma média pode ser calculado fazendo médias. Se $`\theta = \mathrm{E}\,g(X)`$, então
 
 $$
 \hat\theta = \frac1n \sum_{i=1}^{n} g(X_i), \qquad
@@ -200,14 +200,14 @@ Carlo não depende do número de dimensões, e uma malha com 10 pontos de lado t
 
 ### Gastar melhor os pontos
 
-O $\sqrt n$ fica, e $\sigma$ pode ser diminuído. Para $\int_0^1 e^x\,dx = e - 1$, quatro maneiras de gastar 100 cálculos da função
+O $\sqrt n$ fica, e $\sigma$ pode ser diminuído. Para $`\int_0^1 e^x\,dx = e - 1`$, quatro maneiras de gastar 100 cálculos da função
 (`python -m montecarlo race`):
 
 | Maneira | Ideia | Erro padrão | Pontos simples que valem um |
 |---|---|---:|---:|
 | plain | $e^U$ | 0,049197 | 1 |
 | antithetic | $\frac12(e^U + e^{1 - U})$: quando um é grande demais, o outro é pequeno demais | 0,0088459 | 31 |
-| control | $e^U - 1{,}6903\,(U - \frac12)$: o que passa da conta em $U$, cuja média é conhecida, é tirado de $e^U$ | 0,0062771 | 61 |
+| control | $`e^U - 1{,}6903\,(U - \frac12)`$: o que passa da conta em $U$, cuja média é conhecida, é tirado de $e^U$ | 0,0062771 | 61 |
 | stratified | um ponto em cada um de 100 pedaços iguais | 0,00051595 | 9.092 |
 
 A última vence o próprio $\sqrt n$ para uma função suave de uma variável: o erro dela cai como $n^{-3/2}$.

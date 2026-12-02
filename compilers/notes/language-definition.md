@@ -52,13 +52,13 @@ error with one more rule; Tatu does not have it, and its reference says what hap
 
 ## Precedence and associativity in the grammar
 
-$E \to E + E \mid E * E \mid \mathit{num}$ generates every sum and product, but gives `2 + 3 * 4` two trees, and so two
+$`E \to E + E \mid E * E \mid \mathit{num}`$ generates every sum and product, but gives `2 + 3 * 4` two trees, and so two
 values. One way to settle it is to write the order into the grammar, with one non-terminal for each level:
 
-$$
+```math
 \mathit{sum} \to \mathit{sum} + \mathit{product} \mid \mathit{product} \qquad
 \mathit{product} \to \mathit{product} * \mathit{unary} \mid \mathit{unary}
-$$
+```
 
 - **Precedence** is depth. A `sum` is made of products, so a `*` is always below a `+` in the tree, and what is
   below is computed first.
@@ -92,13 +92,13 @@ operators and compares the tree with the table of the reference.
 The rules on types can be written as inferences: what is above the line must hold for what is below to hold.
 $\Gamma \vdash e : \tau$ reads "with the declarations $\Gamma$, the expression $e$ has type $\tau$":
 
-$$
+```math
 \frac{x : \tau \in \Gamma}{\Gamma \vdash x : \tau}
 \qquad
 \frac{\Gamma \vdash a : \mathtt{int} \quad \Gamma \vdash b : \mathtt{int}}{\Gamma \vdash a < b : \mathtt{bool}}
 \qquad
 \frac{\Gamma \vdash a : \tau \quad \Gamma \vdash b : \tau \quad \tau \in \{\mathtt{int}, \mathtt{bool}\}}{\Gamma \vdash a == b : \mathtt{bool}}
-$$
+```
 
 A program is typed when a tree of such rules can be built for each of its expressions. `1 < 2 == true` has one: both
 sides of `==` are `bool`. `1 < (2 == true)` has none, because `2 == true` would need one $\tau$ for both sides.
@@ -131,13 +131,13 @@ The rules can be written as a step from one state to another. With a state $\sig
 variable, $\langle e, \sigma \rangle \Downarrow (v, \sigma')$ reads "in the state $\sigma$, $e$ gives $v$ and leaves the
 state $\sigma'$":
 
-$$
+```math
 \frac{\langle a, \sigma \rangle \Downarrow (m, \sigma') \quad \langle b, \sigma' \rangle \Downarrow (n, \sigma'')}
      {\langle a + b, \sigma \rangle \Downarrow (m + n \bmod 2^{32}, \sigma'')}
 \qquad
 \frac{\langle a, \sigma \rangle \Downarrow (\mathtt{false}, \sigma')}
      {\langle a \mathbin{\&\&} b, \sigma \rangle \Downarrow (\mathtt{false}, \sigma')}
-$$
+```
 
 The order of evaluation is in the states: $b$ starts in $\sigma'$, where $a$ ended. The short circuit is in what is
 missing: the second rule never looks at $b$. The result of the first is read as a signed number.

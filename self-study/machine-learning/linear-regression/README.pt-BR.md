@@ -133,7 +133,7 @@ coeficientes conhecidos, então os testes podem dizer quais variáveis o Lasso d
   Cholesky, $X_c^\top X_c = LL^\top$, ou pelo QR, $X_c = QR$ e $Rw = Q^\top y_c$, que mantém $\kappa(X)$ em vez
   de $\kappa(X)^2$.
 - **Ridge.** $\min \lVert Xw + b\mathbf 1 - y\rVert^2 + \alpha\lVert w\rVert^2$, resolvido por
-  $(X_c^\top X_c + \alpha I)w = X_c^\top y_c$ ou como os mínimos quadrados de $[X_c; \sqrt\alpha\, I]\,w \approx [y_c; 0]$.
+  $(X_c^\top X_c + \alpha I)w = X_c^\top y_c$ ou como os mínimos quadrados de $`[X_c; \sqrt\alpha\, I]\,w \approx [y_c; 0]`$.
 - **Descida do gradiente.** Sobre $J = \frac{1}{2n}\lVert r\rVert^2 + \frac{\alpha}{2n}\lVert w\rVert^2$, com
   $\nabla_w J = \frac1n X^\top r + \frac{\alpha}{n}w$ e $\partial J/\partial b = \bar r$. O passo $1/L$, com $L$ o
   maior autovalor da hessiana pelo método das potências, nunca aumenta $J$; o erro encolhe cerca de

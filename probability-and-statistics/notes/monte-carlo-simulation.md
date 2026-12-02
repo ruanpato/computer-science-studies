@@ -17,29 +17,29 @@ distributions.
 
 **How many in a week?** With $\lambda$ on average, the number is **Poisson**:
 
-$$
+```math
 P(X = k) = e^{-\lambda}\, \frac{\lambda^k}{k!}, \qquad k = 0, 1, 2, \dots, \qquad
 \mathrm{E}\,X = \lambda, \quad \mathrm{Var}(X) = \lambda .
-$$
+```
 
 It is the [binomial](binomial-distribution.md) with many trials and a small probability: $n$ instants, each with a mug in
 $\lambda/n$ of the cases, for a huge $n$.
 
 **How long until the next one?** With rate $r$ per minute, the wait is **exponential**:
 
-$$
+```math
 f(x) = r\, e^{-r x}, \qquad P(X \le x) = 1 - e^{-r x}, \qquad x \ge 0, \qquad
 \mathrm{E}\,X = \frac1r, \quad \mathrm{Var}(X) = \frac1{r^2} .
-$$
+```
 
 It has no memory: after ten quiet minutes the wait is as long as at the start.
 
 **How heavy is a pastel?** Many small causes add up, and the weight is **normal**, with density
 
-$$
+```math
 f(x) = \frac{1}{\sigma \sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2 \sigma^2}}, \qquad
 \mathrm{E}\,X = \mu, \quad \mathrm{Var}(X) = \sigma^2 .
-$$
+```
 
 Its distribution function has no formula with the usual functions. The program writes it with the error function,
 $P(Z \le z) = \frac12 \mathrm{erfc}(-z/\sqrt2)$.
@@ -52,7 +52,7 @@ Let $U$ be uniform between 0 and 1, and let $F(x) = P(X \le x)$ be the distribut
 with $F(x) > U$ has that distribution, because it is at most $x$ exactly when $U < F(x)$, and that happens with probability
 $F(x)$.
 
-- **Exponential.** Solve $1 - e^{-rx} = U$: $\;x = -\ln(1 - U)/r$.
+- **Exponential.** Solve $1 - e^{-rx} = U$: $`\;x = -\ln(1 - U)/r`$.
 - **Poisson.** Add $P(X = 0) + P(X = 1) + \dots$ until the sum passes $U$. With the sums in a table, a binary search finds the
   place.
 - **Normal.** There is no formula to solve, so Box and Muller use two uniforms and a plane. The point $(Z_1, Z_2)$ with two
@@ -86,7 +86,7 @@ xychart-beta
 ```
 
 How close is close enough? The average of $n$ draws has standard deviation $\sigma/\sqrt n$, its **standard error**. Here it is
-$\sqrt{3.2/20\,000} = 0.0126$, and the average came out 3.2098, which is 0.77 of them away. The tests of this work accept 4.5
+$`\sqrt{3.2/20\,000} = 0.0126`$, and the average came out 3.2098, which is 0.77 of them away. The tests of this work accept 4.5
 standard errors, which a right program passes 7 times in a million.
 
 ### The same number in two ways
@@ -104,10 +104,10 @@ $\lambda + 12\sqrt\lambda$ numbers.
 
 Draw $n$ independent values with mean $\mu$ and standard deviation $\sigma$, and take their mean $\bar X$. Then
 
-$$
+```math
 \mathrm{E}\,\bar X = \mu, \qquad \mathrm{sd}(\bar X) = \frac{\sigma}{\sqrt n}, \qquad
 P\!\left(\frac{\bar X - \mu}{\sigma / \sqrt n} \le z\right) \to P(Z \le z) \quad \text{as } n \to \infty .
-$$
+```
 
 The first two are exact for every $n$. The third is the **central limit theorem**: the shape of what was drawn fades away, and
 the normal is what remains. This is why it appears wherever many small independent causes add up.
@@ -158,7 +158,7 @@ found[inside] = 1 - np.exp(terms).sum(axis=1)
 
 ## Monte Carlo estimates
 
-A number that can be written as an average can be computed by averaging. If $\theta = \mathrm{E}\,g(X)$, then
+A number that can be written as an average can be computed by averaging. If $`\theta = \mathrm{E}\,g(X)`$, then
 
 $$
 \hat\theta = \frac1n \sum_{i=1}^{n} g(X_i), \qquad
@@ -202,14 +202,14 @@ does not depend on the number of dimensions, and a grid with 10 points a side ha
 
 ### Spending the points better
 
-The $\sqrt n$ stays, and $\sigma$ can be made smaller. For $\int_0^1 e^x\,dx = e - 1$, four ways of spending 100 evaluations
+The $\sqrt n$ stays, and $\sigma$ can be made smaller. For $`\int_0^1 e^x\,dx = e - 1`$, four ways of spending 100 evaluations
 (`python -m montecarlo race`):
 
 | Way | Idea | Standard error | Plain points worth one |
 |---|---|---:|---:|
 | plain | $e^U$ | 0.049197 | 1 |
 | antithetic | $\frac12(e^U + e^{1 - U})$: when one is too large, the other is too small | 0.0088459 | 31 |
-| control | $e^U - 1.6903\,(U - \frac12)$: what is too large in $U$, whose mean is known, is taken from $e^U$ | 0.0062771 | 61 |
+| control | $`e^U - 1.6903\,(U - \frac12)`$: what is too large in $U$, whose mean is known, is taken from $e^U$ | 0.0062771 | 61 |
 | stratified | one point in each of 100 equal pieces | 0.00051595 | 9,092 |
 
 The last one breaks the $\sqrt n$ itself for a smooth function of one variable: its error falls as $n^{-3/2}$.

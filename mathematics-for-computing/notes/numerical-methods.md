@@ -51,9 +51,9 @@ A computer rounds every operation, by a relative error of up to about
 $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$ in double precision. The error of the method shrinks with
 $h$, the one of rounding does not, and may even grow, because a smaller step means more operations:
 
-$$
+```math
 \text{error} \approx \underbrace{C h^p}_{\text{method}} + \underbrace{c\,\varepsilon / h^q}_{\text{rounding}},
-$$
+```
 
 with $q = 0$ when the roundings do not pile up, as in a sum of positive numbers, and $q = 1$ when each of the
 $1/h$ steps carries the roundings of the ones before. There is a best step, and past it more work gives a worse
@@ -125,9 +125,9 @@ Let $r$ be the root and $e_k = x_k - r$. Taylor's theorem around $x_k$ gives
 $0 = f(r) = f(x_k) - e_k f'(x_k) + \tfrac12 e_k^2 f''(\xi)$. Divide by $f'(x_k)$ and use the formula for
 $x_{k+1}$:
 
-$$
+```math
 e_{k+1} = \frac{f''(\xi)}{2 f'(x_k)} \, e_k^2 .
-$$
+```
 
 The order is 2, as long as $f'(r) \ne 0$ and the start is close enough for $e_0$ to shrink.
 
@@ -189,9 +189,9 @@ typed at the terminal, so that `run root "cos(x) - x" --start 1` needs no deriva
 
 When $f'$ is not known, use the slope of the line through the last two points:
 
-$$
+```math
 x_{k+1} = x_k - f(x_k) \, \frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})} .
-$$
+```
 
 The errors follow $|e_{k+1}| \approx C |e_k| |e_{k-1}|$. Put $|e_{k+1}| = A |e_k|^p$ in it and the exponents
 must satisfy $p^2 = p + 1$, so
@@ -220,7 +220,7 @@ x_i^{(k+1)} = \frac{1}{a_{ii}} \Bigl( b_i - \sum_{j < i} a_{ij} x_j^{(k+1)} - \s
 $$
 
 One pass over the rows is a *sweep*. With $A = L + D + U$, its strictly lower part, its diagonal and its
-strictly upper part, a sweep is $(L + D)\, x^{(k+1)} = b - U x^{(k)}$. The solution satisfies the same equation,
+strictly upper part, a sweep is $`(L + D)\, x^{(k+1)} = b - U x^{(k)}`$. The solution satisfies the same equation,
 and the difference of the two says what happens to the error:
 
 $$
@@ -239,10 +239,10 @@ so in practice one of two sufficient conditions is checked:
 $2x + y = 3$ and $x + 2y = 3$, from $(0, 0)$. The first sweep gives $x = 3/2$ and, with this new $x$,
 $y = (3 - 3/2)/2 = 3/4$; the second, $x = (3 - 3/4)/2 = 9/8$ and $y = 15/16$. Here
 
-$$
+```math
 T = -\begin{bmatrix} 2 & 0 \\ 1 & 2 \end{bmatrix}^{-1} \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}
 = \begin{bmatrix} 0 & -\tfrac12 \\ 0 & \tfrac14 \end{bmatrix},
-$$
+```
 
 with eigenvalues $0$ and $\tfrac14$, and the errors of $y$ are $1, \tfrac14, \tfrac1{16}, \dots$
 
@@ -251,7 +251,7 @@ with eigenvalues $0$ and $\tfrac14$, and the errors of $y$ are $1, \tfrac14, \tf
 $n$ llamas sleep in a row, each as warm as the mean of its two neighbours, with 10 degrees outside one end and
 an oven at 38 by the other. The equations are $-x_{i-1} + 2x_i - x_{i+1} = 0$, the solution is a straight line,
 and for this matrix $\rho(T) = \cos^2(\pi/(n + 1))$. With $n = 8$ it is $0.8830$ and with $n = 16$ it is
-$0.9662$: the longer the row, the slower the warmth of the oven travels, at about $0.23\,(n + 1)^2$ sweeps per
+$0.9662$: the longer the row, the slower the warmth of the oven travels, at about $`0.23\,(n + 1)^2`$ sweeps per
 digit.
 
 ```mermaid
@@ -290,9 +290,9 @@ of two such polynomials would have $n$ roots. The two classic forms write the sa
 
 Build, for each node, a polynomial that is 1 there and 0 at the others:
 
-$$
+```math
 \ell_i(t) = \prod_{j \ne i} \frac{t - x_j}{x_i - x_j}, \qquad p(t) = \sum_{i=1}^{n} y_i \, \ell_i(t) .
-$$
+```
 
 There is nothing to prepare, and each value costs $O(n^2)$.
 
@@ -318,10 +318,10 @@ alone.
 
 Through $(0, 1)$, $(1, 3)$ and $(3, 13)$. Lagrange, at $t = 2$:
 
-$$
+```math
 \ell = \Bigl( \tfrac{(2-1)(2-3)}{(0-1)(0-3)},\; \tfrac{(2-0)(2-3)}{(1-0)(1-3)},\; \tfrac{(2-0)(2-1)}{(3-0)(3-1)} \Bigr)
 = \bigl( -\tfrac13,\, 1,\, \tfrac13 \bigr), \qquad p(2) = -\tfrac13 + 3 + \tfrac{13}{3} = 7 .
-$$
+```
 
 Newton: the first differences are $(3 - 1)/1 = 2$ and $(13 - 3)/2 = 5$, the second is $(5 - 2)/3 = 1$, and
 $p(t) = 1 + 2t + t(t - 1) = t^2 + t + 1$, which is 7 at 2.
@@ -470,12 +470,12 @@ $$
 \text{RK4:}\quad y_{k+1} = y_k + \frac h6 (k_1 + 2k_2 + 2k_3 + k_4),
 $$
 
-$$
+```math
 k_1 = f(t_k, y_k),\;
 k_2 = f\bigl(t_k + \tfrac h2, y_k + \tfrac h2 k_1\bigr),\;
 k_3 = f\bigl(t_k + \tfrac h2, y_k + \tfrac h2 k_2\bigr),\;
 k_4 = f(t_k + h, y_k + h k_3) .
-$$
+```
 
 Euler keeps the first two terms of the Taylor series $y(t + h) = y + hy' + \tfrac{h^2}{2}y'' + \cdots$, so one
 step has an error of $O(h^2)$, and the $1/h$ steps of an interval add up to $O(h)$: order 1. RK4 agrees with the
@@ -567,9 +567,9 @@ The adaptive method computes two answers of orders 5 and 4 from the same seven s
 Dormand and Prince. Their difference $E$ estimates the error of the step. If $E$ is within the tolerance, the
 step is accepted; either way, as $E \propto h^5$, the next step is
 
-$$
+```math
 h_{\text{new}} = 0.9 \, h \, \Bigl( \frac{\text{tolerance}}{E} \Bigr)^{1/5},
-$$
+```
 
 at most five times longer or shorter. The rumour takes 21 steps for a relative tolerance of $10^{-6}$, from
 $0.005$ to $0.3$ long. On the thermostat the steps stay near the limit of stability by themselves, because a

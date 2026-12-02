@@ -94,22 +94,22 @@ For CBOW only $h$ changes: it is the mean of the input vectors of the context, a
 
 The derivative of the sigmoid is $\sigma'(x) = \sigma(x)(1 - \sigma(x))$, so
 
-$$
+```math
 \frac{\partial \ell}{\partial x_i}
 = -t_i \,(1 - \sigma(x_i)) + (1 - t_i)\,\sigma(x_i)
 = \sigma(x_i) - t_i = e_i .
-$$
+```
 
 The **error** $e_i$ is the predicted probability minus the label. By the chain rule, with $\partial x_i / \partial u_i = h$
 and $\partial x_i / \partial h = u_i$,
 
-$$
+```math
 \frac{\partial \ell}{\partial u_i} = e_i\, h,
 \qquad
 \frac{\partial \ell}{\partial h} = \sum_{i=0}^{k} e_i\, u_i .
-$$
+```
 
-In CBOW, $h = \frac{1}{|C|} \sum_{w \in C} v_w$, so each word of the context receives $\frac{1}{|C|}\,\partial \ell / \partial h$.
+In CBOW, $h = \frac{1}{|C|} \sum_{w \in C} v_w$, so each word of the context receives $`\frac{1}{|C|}\,\partial \ell / \partial h`$.
 A step of descent with rate $\eta$ subtracts $\eta$ times each gradient: it pulls $u_o$ and $h$ together and pushes $h$
 away from the negative words, and the closer a prediction already is, the smaller the step.
 
@@ -123,7 +123,7 @@ negative one.
 3. Loss: $-\ln \tfrac34 - \ln \tfrac12 = 0.2877 + 0.6931 = 0.9808$.
 4. Errors: $e_0 = \tfrac34 - 1 = -0.25$ and $e_1 = \tfrac12 - 0 = 0.5$.
 5. Gradients: $\partial \ell/\partial u_0 = (-0.25, 0)$, $\partial \ell/\partial u_1 = (0.5, 0)$, and
-   $\partial \ell/\partial h = -0.25\,(1.0986, 0) + 0.5\,(0, 1) = (-0.2747, 0.5)$.
+   $`\partial \ell/\partial h = -0.25\,(1.0986, 0) + 0.5\,(0, 1) = (-0.2747, 0.5)`$.
 6. A step with $\eta = 0.4$ gives $h = (1.1099, -0.2)$, $u_0 = (1.1986, 0)$ and $u_1 = (-0.2, 1)$.
 
 The scores are now $1.3303$ and $-0.4220$, and the loss is $0.2346 + 0.5043 = 0.7389$: the true word became more likely and
@@ -158,9 +158,9 @@ does it for both models, with repeated words in the batch, which is where the mi
 In Portuguese, *de*, *a* and *o* are near everything, so being near them says little. Each occurrence of a word with the
 share $f(w)$ of the text is kept with probability
 
-$$
+```math
 P_{\text{keep}}(w) = \min\!\left(1, \sqrt{t / f(w)}\right),
-$$
+```
 
 with a threshold $t$ such as $10^{-4}$. A word that is 4% of the text is kept once in 20 times
 ($\sqrt{0.0001/0.04} = 0.05$), and one with a share of $10^{-4}$ or less is always kept. The words are removed before the
@@ -194,18 +194,18 @@ a slot and then compares one random number with the cut: two steps for any vocab
 ## What the vectors converge to
 
 The same pair occurs many times, and its expected loss depends only on its score $x = u_o \cdot v_c$. Per example, it is
-the true pair $P(c, o)$ times and a negative pair $k\,P(c)\,Q(o)$ times, on average:
+the true pair $P(c, o)$ times and a negative pair $`k\,P(c)\,Q(o)`$ times, on average:
 
-$$
+```math
 \mathbb{E}[\ell](x) = -P(c, o) \ln \sigma(x) - k\,P(c)\,Q(o) \ln \sigma(-x).
-$$
+```
 
-The derivative is $-P(c,o)\,(1 - \sigma(x)) + k\,P(c)\,Q(o)\,\sigma(x)$, and it is zero when
-$\sigma(x)/(1 - \sigma(x)) = e^x = P(c,o) / (k\,P(c)\,Q(o))$, that is,
+The derivative is $`-P(c,o)\,(1 - \sigma(x)) + k\,P(c)\,Q(o)\,\sigma(x)`$, and it is zero when
+$`\sigma(x)/(1 - \sigma(x)) = e^x = P(c,o) / (k\,P(c)\,Q(o))`$, that is,
 
-$$
+```math
 u_o \cdot v_c = \ln \frac{P(c, o)}{P(c)\,Q(o)} - \ln k .
-$$
+```
 
 When $Q$ is the plain distribution of words, the first term is the **pointwise mutual information** (PMI) of the two words:
 how many times more often they meet than they would by chance, in logarithms. If *pato* is the centre of 5% of the pairs,
@@ -222,9 +222,9 @@ squeeze is what makes words with similar rows land close together. With $d = |V|
 
 The **cosine** compares directions and ignores lengths, which depend on how often a word was seen:
 
-$$
+```math
 \cos(a, b) = \frac{v_a \cdot v_b}{\lVert v_a \rVert\,\lVert v_b \rVert} .
-$$
+```
 
 With every vector divided by its length, one product of a matrix by a vector gives the cosines of a word with all others.
 

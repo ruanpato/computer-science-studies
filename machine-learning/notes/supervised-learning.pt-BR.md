@@ -49,9 +49,9 @@ a resposta é uma classe e, melhor ainda, uma probabilidade.
 Um modelo é uma família de funções $f_\theta$. Aprender é escolher os parâmetros $\theta$ que tornam pequena a
 perda média nos $n$ exemplos, mais uma penalidade:
 
-$$
+```math
 \hat\theta = \arg\min_\theta \; \frac1n \sum_{i=1}^{n} \ell\bigl(y_i, f_\theta(x_i)\bigr) + \lambda\, \Omega(\theta) .
-$$
+```
 
 A primeira parte é o **risco empírico**. O que queremos pequeno é a perda média em exemplos que ainda não
 chegaram, o **risco**, e ele não pode ser calculado. Toda a dificuldade do assunto está na distância entre os
@@ -156,10 +156,10 @@ O **Ridge** soma $\alpha w^2$ à soma dos quadrados, e o **Lasso** soma $\alpha 
 dividida por 2, as duas convenções do scikit-learn, que o código deste repositório segue. Com uma variável os
 dois têm fórmula, com $S_{xx} = S_{xy} = 17{,}5$ e $n = 6$:
 
-$$
+```math
 w_{\text{Ridge}} = \frac{S_{xy}}{S_{xx} + \alpha}, \qquad
 w_{\text{Lasso}} = \frac{\max\bigl(S_{xy}/n - \alpha,\; 0\bigr)}{S_{xx}/n} \quad \text{para } S_{xy} \ge 0 .
-$$
+```
 
 | Ridge, $\alpha$ | $w$ | Lasso, $\alpha$ | $w$ |
 |---:|---:|---:|---:|
@@ -197,7 +197,7 @@ comparáveis. E escolha o $\alpha$ por validação cruzada, já que o erro de tr
 
 ## Classificação
 
-Ponha a classe como $y \in \{-1, 1\}$ e deixe o modelo dar um escore $z = f(x)$, cujo sinal é a resposta. A
+Ponha a classe como $`y \in \{-1, 1\}`$ e deixe o modelo dar um escore $z = f(x)$, cujo sinal é a resposta. A
 **margem** $m = yz$ é positiva quando a resposta está certa, e grande quando está certa com folga. O que
 contamos no fim são erros, a perda $[m \le 0]$. Ela é plana em quase toda parte, então nenhum gradiente pode
 melhorá-la, e os classificadores minimizam no lugar dela algo que se curva:
@@ -216,16 +216,16 @@ uma probabilidade.
 
 A **regressão logística** dá $P(y = 1 \mid x) = \sigma(wx + b)$ com $\sigma(z) = 1/(1 + e^{-z})$, e minimiza a
 perda logarítmica por descida do gradiente. Nas capivaras o log das chances de um cochilo é
-$1{,}145\, x - 5{,}243$: cresce 1,145 por hora, e $P = 1/2$ em $x = 4{,}58$ horas.
+$`1{,}145\, x - 5{,}243`$: cresce 1,145 por hora, e $P = 1/2$ em $x = 4{,}58$ horas.
 
 O **Naive Bayes** vai pelo outro lado. Descreve o sol de cada classe, aqui por uma distribuição normal, e a
 inverte com a regra de Bayes. As acordadas têm média 2,75 e variância 2,1875, as que dormiram média 5 e
 variância 1. Para Dalva, com 4 horas,
 
-$$
+```math
 P(\text{cochilo} \mid 4) = \frac{\frac26\, \mathcal N(4 \mid 5, 1)}{\frac26\, \mathcal N(4 \mid 5, 1) + \frac46\, \mathcal N(4 \mid 2{,}75, 2{,}1875)}
 = \frac{0{,}0807}{0{,}0807 + 0{,}1258} = 0{,}391 .
-$$
+```
 
 | | Amora | Bento | Cacau | Dalva | Eusebio | Farofa |
 |---|---:|---:|---:|---:|---:|---:|
@@ -262,7 +262,7 @@ ele dorme. Não dormiu. Distâncias, a escolha de $k$ e o problema das muitas di
 
 ### Árvores
 
-Uma árvore pergunta "$x_j \le t$?", e escolhe a pergunta que deixa os dois grupos mais puros. A impureza de Gini
+Uma árvore pergunta "$`x_j \le t`$?", e escolhe a pergunta que deixa os dois grupos mais puros. A impureza de Gini
 das proporções $p_c$ é $1 - \sum_c p_c^2$, e a entropia é $-\sum_c p_c \log_2 p_c$. O bando tem 4 acordadas e 2
 que dormiram, então o seu Gini é $1 - \frac{16}{36} - \frac{4}{36} = \frac49$. A pergunta "sol $\le 3{,}5$?"
 deixa $[3, 0]$ de um lado, que é puro, e $[1, 2]$ do outro, também com $\frac49$. O ganho é
@@ -298,9 +298,9 @@ segunda árvore deixa 0,800, a terceira 0,539.
 Em geral cada árvore é ajustada ao gradiente negativo da perda na previsão atual, que para $\frac12 (y - F)^2$ é
 o erro $y - F$, e é somada com uma **taxa de aprendizado** $\nu$ pequena:
 
-$$
+```math
 F_m(x) = F_{m-1}(x) + \nu\, h_m(x), \qquad h_m \approx -\frac{\partial \ell(y, F)}{\partial F}\Big|_{F = F_{m-1}} .
-$$
+```
 
 É uma descida do gradiente em que o parâmetro é a própria função. Este repositório não implementa o boosting; a
 [competição do Titanic](supervised-learning-on-a-table.pt-BR.md#os-modelos-comparados) compara o do scikit-learn
@@ -331,7 +331,7 @@ majoritária.
 
 O modelo dá uma probabilidade e o custo de um erro decide o que fazer com ela. Digamos que mover um carrinho com
 uma capivara dormindo custe $c_{FN} = 3$, e conferir uma que está acordada custe $c_{FP} = 1$. Dizer "dormindo"
-custa $(1 - p)\, c_{FP}$ em média, e dizer "acordada" custa $p\, c_{FN}$. O primeiro é mais barato quando
+custa $`(1 - p)\, c_{FP}`$ em média, e dizer "acordada" custa $`p\, c_{FN}`$. O primeiro é mais barato quando
 
 $$
 p \ge \frac{c_{FP}}{c_{FP} + c_{FN}} = \frac14 ,
@@ -350,9 +350,9 @@ a área é $7/8 = 0{,}875$.
 A ROC não vê quão raros são os positivos, e a precisão vê. Um detector com revocação de 0,9 e 5 alarmes falsos
 em 100 tem, para uma proporção $\pi$ de positivos,
 
-$$
+```math
 \text{precisão} = \frac{0{,}9\, \pi}{0{,}9\, \pi + 0{,}05\, (1 - \pi)} ,
-$$
+```
 
 0,947 quando metade é positiva e 0,154 quando uma em cem é: a mesma ROC, e cinco alarmes em seis são falsos. Com
 positivos raros, olhe a precisão e a revocação.

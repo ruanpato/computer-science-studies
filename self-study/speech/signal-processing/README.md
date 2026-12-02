@@ -117,12 +117,12 @@ Geladão, the old fridge, humming at 60 Hz under a radio, and Bip-Bop, the kitch
 
 - **WAV files.** A RIFF container of chunks; the `fmt ` chunk gives the encoding, and the `data` chunk the
   interleaved samples, scaled here to $[-1, 1)$: a 16-bit sample $s$ becomes $s / 32768$.
-- **The FFT.** $X[k] = \sum_n x[n]\, e^{-2\pi i k n / N}$; for a power of two, the radix-2 Cooley-Tukey
+- **The FFT.** $`X[k] = \sum_n x[n]\, e^{-2\pi i k n / N}`$; for a power of two, the radix-2 Cooley-Tukey
   algorithm in $O(N \log N)$; for any other length, Bluestein's algorithm, which turns the DFT into a
   convolution done with power-of-two FFTs.
 - **The STFT.** Frames of $N$ samples every $H$ samples, each multiplied by a periodic Hann window and
   transformed; the spectrogram is $|X[k, t]|^2$, shown in dB. Weighted overlap-add inverts it exactly.
-- **Pre-emphasis and filters.** $y[n] = x[n] - 0.97\,x[n-1]$; first-order RC low-pass and high-pass filters;
+- **Pre-emphasis and filters.** $`y[n] = x[n] - 0.97\,x[n-1]`$; first-order RC low-pass and high-pass filters;
   windowed-sinc FIR filters; the response $H(e^{i\omega}) = B(e^{i\omega}) / A(e^{i\omega})$.
 - **The mel filter bank.** Triangles with edges evenly spaced on the Slaney or the HTK mel scale, each
   divided by half its base on request.

@@ -36,13 +36,13 @@ Este texto trabalha sobre a gramática de somas e produtos que todo livro usa, e
 ```
 
 A produção 0 dá à gramática um novo símbolo inicial, para que o analisador saiba que terminou quando reduz
-por ela com a entrada no fim ($\$$).
+por ela com a entrada no fim ($`\$`$).
 
 Uma *derivação mais à direita* troca sempre o não terminal mais à direita. Para `id * id`:
 
-$$
+```math
 E \Rightarrow T \Rightarrow T * F \Rightarrow T * \mathit{id} \Rightarrow F * \mathit{id} \Rightarrow \mathit{id} * \mathit{id}
-$$
+```
 
 Um analisador ascendente encontra essa derivação de trás para a frente: parte de `id * id` e *reduz* até
 sobrar só $E$. Cada redução desfaz um passo: a cadeia que ela troca se chama *handle*. A dificuldade toda é
@@ -55,7 +55,7 @@ Três funções da gramática dizem ao analisador que tokens podem vir onde.
 - $\mathit{anulável}(X)$ é verdadeiro quando $X$ deriva a cadeia vazia.
 - $\mathrm{FIRST}(\alpha)$ é o conjunto dos terminais que podem começar uma cadeia derivada de $\alpha$.
 - $\mathrm{FOLLOW}(A)$ é o conjunto dos terminais que podem vir logo depois de $A$ em alguma forma
-  sentencial, com $\$$ quando $A$ pode terminar uma.
+  sentencial, com $`\$`$ quando $A$ pode terminar uma.
 
 ### Como funciona
 
@@ -102,9 +102,9 @@ F  → "(" E ")" | id
   F             no        { "(", id }  { "+", "*", ")", $ }
 ```
 
-Tome $\mathrm{FOLLOW}(T)$. Em $E \to T\,E'$, $T$ é seguido de $E'$, então recebe $\mathrm{FIRST}(E') = \{+\}$;
-e, como $E'$ é anulável, recebe também $\mathrm{FOLLOW}(E) = \{),\$\}$. O mesmo acontece em
-$E' \to + T E'$. Daí $\{+, ), \$\}$. $F$ é seguido de $T'$, que dá `*`, e $T'$ é anulável, então $F$ recebe
+Tome $\mathrm{FOLLOW}(T)$. Em $`E \to T\,E'`$, $T$ é seguido de $E'$, então recebe $`\mathrm{FIRST}(E') = \{+\}`$;
+e, como $E'$ é anulável, recebe também $`\mathrm{FOLLOW}(E) = \{),\$\}`$. O mesmo acontece em
+$E' \to + T E'$. Daí $`\{+, ), \$\}`$. $F$ é seguido de $T'$, que dá `*`, e $T'$ é anulável, então $F$ recebe
 também todo o $\mathrm{FOLLOW}(T)$.
 
 ### Custo
@@ -121,9 +121,9 @@ o FIRST de uma cadeia. O teste `TestFirstAndFollowByHand` em
 
 ## Itens LR(0) e a coleção canônica
 
-Um *item* é uma produção com um ponto em algum lugar do lado direito, como $T \to T \cdot * F$. Ele diz quanto
+Um *item* é uma produção com um ponto em algum lugar do lado direito, como $`T \to T \cdot * F`$. Ele diz quanto
 de uma produção o analisador já viu: aqui um $T$, e ele espera `*` e depois um $F$. Um item com o ponto no
-fim, como $F \to \mathit{id}\,\cdot$, está *completo*: o handle está na pilha.
+fim, como $`F \to \mathit{id}\,\cdot`$, está *completo*: o handle está na pilha.
 
 ### Como funciona
 
@@ -138,7 +138,7 @@ goto(I, X):   closure de { A → α X · β  para cada A → α · X β de I }
 
 O fecho (closure) diz: se o analisador espera ver um $B$, ele pode estar no começo de qualquer produção de
 $B$. O goto move o ponto sobre um símbolo. A *coleção canônica* parte de
-$I_0 = \mathrm{closure}(\{S' \to \cdot S\})$ e aplica goto em cada símbolo a cada conjunto novo até não
+$`I_0 = \mathrm{closure}(\{S' \to \cdot S\})`$ e aplica goto em cada símbolo a cada conjunto novo até não
 aparecer conjunto novo. Os conjuntos são os estados de um AFD cujas transições são os gotos, e esse AFD
 reconhece os *prefixos viáveis*: as cadeias que podem estar na pilha de um analisador que não errou.
 
@@ -244,8 +244,8 @@ o próximo token pode vir depois de $A$. O SLR usa FOLLOW(A) como esse teste: o 
   11     r5  r5      r5       r5
 ```
 
-A linha 2 tem $E \to T\,\cdot$ e $T \to T \cdot * F$. O segundo dá `s7` sob `*`. O primeiro reduz pela
-produção 2 em $\mathrm{FOLLOW}(E) = \{+, ), \$\}$, e `*` não está lá: não há choque.
+A linha 2 tem $`E \to T\,\cdot`$ e $`T \to T \cdot * F`$. O segundo dá `s7` sob `*`. O primeiro reduz pela
+produção 2 em $`\mathrm{FOLLOW}(E) = \{+, ), \$\}`$, e `*` não está lá: não há choque.
 
 ### O laço do analisador
 
@@ -313,7 +313,7 @@ dá o `else` ao `if` mais próximo; o front end faz o mesmo e avisa. Tatu evita 
 ### Reduz/reduz
 
 No planeta Zorg, `zib` é bebida e petisco (`examples/zib.grammar`). Depois de `zib`, o estado tem
-$\mathit{drink} \to \texttt{zib}\,\cdot$ e $\mathit{snack} \to \texttt{zib}\,\cdot$, e as duas reduções
+$`\mathit{drink} \to \texttt{zib}\,\cdot`$ e $`\mathit{snack} \to \texttt{zib}\,\cdot`$, e as duas reduções
 querem `please`. De novo a gramática é ambígua; o front end usa a produção escrita primeiro.
 
 ### Quando o FOLLOW é grosso demais
@@ -324,7 +324,7 @@ Nem todo conflito vem de ambiguidade. `examples/pointers.grammar` descreve atrib
 S → L "=" R | R        L → "*" R | id        R → L
 ```
 
-O estado 2 tem $S \to L \cdot = R$ e $R \to L\,\cdot$. Como `*x = y` põe um $R$ antes de `=`,
+O estado 2 tem $S \to L \cdot = R$ e $`R \to L\,\cdot`$. Como `*x = y` põe um $R$ antes de `=`,
 $= \in \mathrm{FOLLOW}(R)$, e o SLR reduz também em `=`:
 
 ```text
@@ -334,7 +334,7 @@ $= \in \mathrm{FOLLOW}(R)$, e o SLR reduz também em `=`:
 ```
 
 Mas no estado 2 o analisador acabou de ler um $L$ no começo de um comando: um $R$ produzido ali seria um
-comando inteiro, que só $\$$ pode seguir. O FOLLOW mistura todos os lugares onde $R$ aparece.
+comando inteiro, que só $`\$`$ pode seguir. O FOLLOW mistura todos os lugares onde $R$ aparece.
 
 Os **itens LR(1)** resolvem isso levando o próprio símbolo de lookahead: $[A \to \alpha \cdot \beta,\ a]$ diz
 que $a$ pode vir depois deste $A$ aqui. O fecho o calcula: para $[A \to \alpha \cdot B \beta,\ a]$ ele

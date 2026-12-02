@@ -25,9 +25,9 @@ Look at the last thing, number $n$. For the second kind, it is either alone in a
 $k - 1$ groups, or it joins one of the $k$ groups of the others. For the first kind, it is either alone at a
 table or at the left of one of the $n - 1$ guests already seated. Hence, for $n \ge 1$ and $k \ge 1$,
 
-$$
+```math
 S(n, k) = k\,S(n-1, k) + S(n-1, k-1), \qquad c(n, k) = (n-1)\,c(n-1, k) + c(n-1, k-1),
-$$
+```
 
 with the same borders for both: 1 when $n = k = 0$, and 0 when only one of the two is 0. From them follow
 $S(n, n) = c(n, n) = 1$ and 0 for $k > n$, which the programs use as base cases.
@@ -36,7 +36,7 @@ $S(n, n) = c(n, n) = 1$ and 0 for $k > n$, which the programs use as base cases.
 
 Row 3 of the second kind is $1, 3, 1$ and row 3 of the first kind is $2, 3, 1$.
 
-| $k$ | $S(4, k) = k\,S(3, k) + S(3, k-1)$ | $c(4, k) = 3\,c(3, k) + c(3, k-1)$ |
+| $k$ | $`S(4, k) = k\,S(3, k) + S(3, k-1)`$ | $`c(4, k) = 3\,c(3, k) + c(3, k-1)`$ |
 |---|---|---|
 | 1 | $1 \cdot 1 + 0 = 1$ | $3 \cdot 2 + 0 = 6$ |
 | 2 | $2 \cdot 3 + 1 = 7$ | $3 \cdot 3 + 2 = 11$ |
@@ -158,7 +158,7 @@ For four rows, remembering hardly pays: the table costs about what it saves.
 
 The table is at `triangle` in [lib/table.s](../stirling-triangles/lib/table.s), with 32 places of 8 bytes per
 row, so that the address of $(n, k)$ needs no multiplication:
-$\text{triangle} + 256\,n + 8\,k$, two shifts and two sums. The places after the end of a row are never used;
+$`\text{triangle} + 256\,n + 8\,k`$, two shifts and two sums. The places after the end of a row are never used;
 the price is a table of 6912 bytes for at most 351 values.
 
 ## 64-bit integers in 32-bit registers
@@ -171,9 +171,9 @@ lower register: an argument in `a0` and `a1`, a result in `a0` and `a1`.
 
 Both recurrences need $x m + y$, with $x$ and $y$ of 64 bits and $m$ small. Write $x = x_1 2^{32} + x_0$. Then
 
-$$
+```math
 x m = x_0 m + (x_1 m)\,2^{32} .
-$$
+```
 
 The product $x_0 m$ has up to 64 bits. The M extension gives its low word with `mul` and its high word with
 `mulhu`, the version without signs. The product $x_1 m$ only matters in its low word, since the rest is past
@@ -193,7 +193,7 @@ add     a1, a1, t0
 
 ### Worked example: c(14, 2)
 
-$c(14, 2) = 13\,c(13, 2) + c(13, 1)$, with $c(13, 2) = \texttt{0x58995180}$ and
+$`c(14, 2) = 13\,c(13, 2) + c(13, 1)`$, with $c(13, 2) = \texttt{0x58995180}$ and
 $c(13, 1) = 12! = \texttt{0x1c8cfc00}$.
 
 | Step | Value |

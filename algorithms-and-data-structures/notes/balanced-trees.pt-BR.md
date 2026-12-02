@@ -201,7 +201,7 @@ $$
 
 O grau vem da página. Com páginas de 4096 bytes, entradas de 16 bytes (uma chave e um valor) e números de página de 8
 bytes, um nó cheio ocupa $16 (2t - 1) + 8 \cdot 2t = 48t - 16$ bytes, o que cabe até $t = 85$. Com 10 milhões de chaves,
-$h \leq \log_{85} 5\,000\,000{,}5 \approx 3{,}47$: no máximo 4 páginas para qualquer busca, e em geral 3 do disco, porque
+$`h \leq \log_{85} 5\,000\,000{,}5 \approx 3{,}47`$: no máximo 4 páginas para qualquer busca, e em geral 3 do disco, porque
 a raiz pode ficar na memória.
 
 ### Busca

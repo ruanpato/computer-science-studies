@@ -109,8 +109,8 @@ isso. A lista tem de estar em dia em todos os nós, a cada mudança. O Chord per
 
 **Conhecer só o sucessor** basta: uma pergunta dá a volta no anel até chegar. Leva $n/2$ passos em média.
 
-**Conhecer $m$ nós** torna a busca rápida. O **dedo** $i$ do nó $x$ é o sucessor de $x + 2^i$, para $i$ de 0 a $m -
-1$. Os dedos são densos perto do nó e esparsos longe dele. Os dedos de `capybara-0`, em 44:
+**Conhecer $m$ nós** torna a busca rápida. O **dedo** $i$ do nó $x$ é o sucessor de $x + 2^i$, para $i$ de 0 a $`m -
+1`$. Os dedos são densos perto do nó e esparsos longe dele. Os dedos de `capybara-0`, em 44:
 
 | Dedo | Primeiro nó a partir de | Que é |
 |---:|---|---|

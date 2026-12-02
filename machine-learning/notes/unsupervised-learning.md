@@ -124,10 +124,10 @@ Find the direction $v$, of length 1, along which the samples vary the most. With
 variance along $v$ is $v^\top S v$, and the best $v$ is the eigenvector of the largest eigenvalue:
 $Sv = \lambda v$. For the capybaras
 
-$$
+```math
 S = \begin{pmatrix} 3.5 & 3.5 \\ 3.5 & 4.3 \end{pmatrix}, \qquad
 \lambda = \frac{7.8 \pm \sqrt{7.8^2 - 4 \cdot 2.8}}{2} = 7.423 \text{ and } 0.377 ,
-$$
+```
 
 with 7.8 the trace and 2.8 the determinant. The first component has $7.423/7.8 = 95.2$% of the variance, and
 its direction is $(0.666, 0.746)$: "a day of sun and watermelon", in one number. Keeping $q$ components is the
@@ -227,9 +227,9 @@ is an EM with a simpler family of distributions, and it is the one of scikit-lea
 made. The **collapsed Gibbs sampler** (Griffiths and Steyvers) integrates $\theta$ and $\phi$ out and draws the
 topic of one word at a time, given the topics of all the others:
 
-$$
+```math
 P(z_i = k \mid \text{the rest}) \;\propto\; (n_{dk} + \alpha) \, \frac{n_{kw} + \beta}{n_k + V\beta} ,
-$$
+```
 
 where $n_{dk}$ counts the other words of the text in topic $k$, $n_{kw}$ the other copies of this word in topic
 $k$, and $n_k$ all the other words in topic $k$. The first factor asks what the text is about, and the second

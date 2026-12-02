@@ -58,7 +58,7 @@ $$
 
 ### Cost
 
-With $n$ variables of $d$ states and at most $k$ parents each, the tables have at most $n\, d^{k+1}$ numbers instead of
+With $n$ variables of $d$ states and at most $k$ parents each, the tables have at most $`n\, d^{k+1}`$ numbers instead of
 $d^n$. The saving comes only from the arrows that are **not** there.
 
 ## Conditional independence
@@ -116,9 +116,9 @@ that sum is 0 the evidence cannot happen, and there is no answer to give.
 
 Both neighbours call. The hidden variables are the earthquake and the alarm:
 
-$$
+```math
 P(b, j, m) = P(b) \sum_{e} P(e) \sum_{a} P(a \mid b, e)\, P(j \mid a)\, P(m \mid a).
-$$
+```
 
 With a burglar this is $0.001 \cdot 0.592243 = 0.000592243$, and without one $0.999 \cdot 0.00149335 = 0.00149186$. They add
 up to $P(j, m) = 0.0020841$, so $P(b \mid j, m) = 0.000592243 / 0.0020841 = 0.2842$. Two calls, and it is still more
@@ -130,7 +130,7 @@ Every combination of the hidden variables is visited: $O(d^{h})$ time for $h$ of
 
 ## Variable elimination
 
-Enumeration computes the same products again and again: $P(j \mid a)\, P(m \mid a)$ does not depend on the earthquake, and it
+Enumeration computes the same products again and again: $`P(j \mid a)\, P(m \mid a)`$ does not depend on the earthquake, and it
 is multiplied once for each of its states. Variable elimination computes each piece once and keeps it.
 
 ### How it works
@@ -149,9 +149,9 @@ variable that is not above the question or the evidence adds up to 1, and it is 
 
 The same question, from `python -m bayesnet steps`. First the earthquake:
 
-$$
+```math
 f_1(B, A) = \sum_{E} P(E)\, P(A \mid B, E), \qquad f_1(b, a) = 0.002 \cdot 0.95 + 0.998 \cdot 0.94 = 0.94002 .
-$$
+```
 
 The other three numbers are $f_1(b, \lnot a) = 0.05998$, $f_1(\lnot b, a) = 0.001578$ and $f_1(\lnot b, \lnot a) = 0.998422$.
 Then the alarm, with the two calls fixed:
@@ -160,7 +160,7 @@ $$
 f_2(b) = 0.90 \cdot 0.70 \cdot 0.94002 + 0.05 \cdot 0.01 \cdot 0.05998 = 0.592243,
 $$
 
-and $f_2(\lnot b) = 0.00149335$. What is left is $P(B)\, f_2(B)$, the two products of the previous section. It took 18
+and $f_2(\lnot b) = 0.00149335$. What is left is $`P(B)\, f_2(B)`$, the two products of the previous section. It took 18
 multiplications, and enumeration takes 30. On a network with 13 variables they are 170 and 19,566.
 
 ### The order
@@ -195,7 +195,7 @@ the names of the variables in each factor.
 
 ### Cost
 
-$O(n\, d^{w+1})$, where $w$ is the number of variables in the largest factor that the order creates. In a network where
+$`O(n\, d^{w+1})`$, where $w$ is the number of variables in the largest factor that the order creates. In a network where
 at most one trail joins any two variables, a good order keeps $w$ as small as the largest number of parents. In general,
 exact inference is NP-hard, whatever the algorithm is, and some networks need a huge factor in every order. The next
 sections are for them.
@@ -212,9 +212,9 @@ Draw worlds as if nothing was known, throw away the ones that disagree with the 
 worlds have exactly the distribution $P(\cdot \mid \mathbf{e})$. With $n$ draws, $n P(\mathbf{e})$ are kept on average, so the
 standard error of an estimate of $p$ is
 
-$$
+```math
 \sqrt{\frac{p\,(1 - p)}{n\, P(\mathbf{e})}} .
-$$
+```
 
 Both neighbours call in 2 worlds out of 1,000. Of 20,000 worlds about 42 are kept, and the error is 0.0699.
 

@@ -147,9 +147,9 @@ when read_operand =>
 Um circuito que multiplica 16 bits num ciclo só é grande. O método de lápis e papel precisa só de um somador e de dois
 deslocamentos: para cada 1 nos bits de $b$, some $a$, dobrado tantas vezes quanto a posição desse bit.
 
-$$
+```math
 a \cdot b = \sum_{i} b_i \, (a \cdot 2^i)
-$$
+```
 
 | Passo | $a$ | $b$ | último bit de $b$ | total |
 |---|---|---|---|---|

@@ -141,10 +141,10 @@ ADJ    VERB       72  feito, previsto, rápidas, abertos
 
 ## Conceitos
 
-- **O modelo.** $P(w, t) = \prod_i P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \cdot P(\text{fim} \mid t_n)$: as
+- **O modelo.** $`P(w, t) = \prod_i P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \cdot P(\text{fim} \mid t_n)`$: as
   etiquetas são os estados e as palavras os símbolos. As frases de treino têm as etiquetas, então aprender é
   contar.
-- **Uma suavização para tudo.** $\hat p_k = (n_k + s\,p_k)/(n + s)$, contagens mais uma priori que vale $s$
+- **Uma suavização para tudo.** $`\hat p_k = (n_k + s\,p_k)/(n + s)`$, contagens mais uma priori que vale $s$
   observações imaginadas. A priori de um trigrama é o bigrama, a de um bigrama a parte de cada etiqueta, e a de
   uma palavra a forma dela.
 - **Palavras pela regra de Bayes.** $P(w \mid t) \propto P(t \mid w)/P(t)$, então uma palavra nunca vista só

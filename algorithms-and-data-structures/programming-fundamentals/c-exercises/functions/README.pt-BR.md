@@ -160,7 +160,7 @@ Moves: 3, and the fewest possible is 3
 - **Mais de uma resposta.** O `return` devolve um valor. `share()` devolve o que cada pirata paga e escreve em
   `*missing` as moedas que ainda faltam.
 - **Recursão.** O algoritmo de Euclides usa $\gcd(a, b) = \gcd(b, a \bmod b)$ e $\gcd(a, 0) = a$. A torre
-  precisa de $T(n) = 2\,T(n-1) + 1 = 2^n - 1$ movimentos, já que a pilha acima de cada panqueca se move duas
+  precisa de $`T(n) = 2\,T(n-1) + 1 = 2^n - 1`$ movimentos, já que a pilha acima de cada panqueca se move duas
   vezes.
 
 A explicação completa está em [Funções e registros](../../../notes/functions-and-records.pt-BR.md).

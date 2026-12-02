@@ -3,7 +3,7 @@
 # N-gram language models
 
 Language models that give the probability of the next word from the $n - 1$ words before it, counted in a
-Portuguese corpus with sentence boundary markers, smoothed by Laplace (add-one), add-$k$ and Kneser-Ney,
+Portuguese corpus with sentence boundary markers, smoothed by Laplace (add-one), add-$`k`$ and Kneser-Ney,
 measured by their perplexity on held-out text, and used to write sentences from a seed and to suggest the
 next word. The same models also run on letters instead of words.
 
@@ -66,7 +66,7 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. Every command ta
 sample text, `--corpus FILE` for another `.conllu` or plain text file (the variable `NGRAM_CORPUS` does the
 same), `--unit letters` for letter models, `--seed` for the split and `--min-count` for the rarest word kept
 (2 by default). `generate` and `suggest` take `--order`, `--method` (`mle`, `laplace`, `add-k`, `kn`,
-`kn-backoff`) and `--parameter` ($k$ or $d$). `--no-color` (before the command) or the `NO_COLOR` variable
+`kn-backoff`) and `--parameter` ($`k`$ or $d$). `--no-color` (before the command) or the `NO_COLOR` variable
 turns the colours off, and `python -m ngram --help` lists the options.
 
 ### Natively
@@ -117,7 +117,7 @@ What the table shows:
 - Without smoothing, one bigram of the test part never seen in training gives the whole text probability
   zero, and the perplexity is infinite.
 - Laplace gets worse as the order grows: adding one to each of the $|V| = 8{,}000$ followers of a context
-  that was seen a few times hands almost all the probability to words that never followed it. A small $k$,
+  that was seen a few times hands almost all the probability to words that never followed it. A small $`k`$,
   chosen on the validation part, helps, but not enough.
 - Kneser-Ney gets better from bigrams to trigrams (146.5 to 136.4), and interpolation beats backoff at
   every order. With `--orders 1 2 3 4` the 4-gram model gives 137.2: on 133 thousand tokens, three words of
@@ -141,12 +141,12 @@ $ printf 'O pato\nA pata Gertrudes\n\n' | ./run self-study/nlp/ngram-models run 
 - **Vocabulary.** Words seen at least `--min-count` times, plus `</s>` and `<unk>`, which stands for every
   other word, so that held-out text never meets a word the model cannot score. The
   [byte-pair encoding tokenizer](../bpe-tokenizer/README.md) cuts rare words into parts instead, and needs no `<unk>`.
-- **Maximum likelihood.** $P(w \mid h) = c(h\,w)/c(h)$: every unseen n-gram gets zero.
-- **Laplace and add-$k$.** $P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)$; Laplace is $k = 1$.
+- **Maximum likelihood.** $`P(w \mid h) = c(h\,w)/c(h)`$: every unseen n-gram gets zero.
+- **Laplace and add-$`k`$.** $`P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)`$; Laplace is $k = 1$.
 - **Kneser-Ney.** Subtracts a discount $d$ from every count and gives the mass taken to a lower order,
   whose counts are *continuation counts*: in how many different contexts a word appears, not how often.
   The interpolated form always mixes the lower order in; the backoff form uses it only for unseen n-grams.
-- **Perplexity.** $\mathrm{PP} = \exp\!\big(-\frac{1}{N}\sum_i \ln P(w_i \mid h_i)\big)$ over the $N$ tokens of the
+- **Perplexity.** $`\mathrm{PP} = \exp\!\big(-\frac{1}{N}\sum_i \ln P(w_i \mid h_i)\big)`$ over the $N$ tokens of the
   held-out text: the number of equally likely words the model is choosing among, on average.
 - **Generation.** Each word is drawn from $P(\cdot \mid h)$ with `numpy.random.default_rng(seed)`, until `</s>`.
 
@@ -162,11 +162,11 @@ and the 63 tests of `tests/` with unittest, each named after what it shows. None
   CoNLL-U readers, and letters;
 - `test_counts.py`: the vocabulary, the padding, and the raw and continuation counts of the corpus
   'o gato come', 'o pato come', 'o gato dorme', checked by hand;
-- `test_models.py`: on that corpus, the probabilities of MLE, Laplace, add-$k$ and Kneser-Ney (interpolated,
+- `test_models.py`: on that corpus, the probabilities of MLE, Laplace, add-$`k`$ and Kneser-Ney (interpolated,
   backoff, and with the unigram level that NLTK uses) and the perplexity of 'o pato dorme', against
   fractions worked out by hand;
 - `test_properties.py`: on the sample text and on 25 corpora drawn at random, every distribution of every
-  smoothed model of orders 1 to 4 sums to one and has no zero, in seen and unseen contexts; a huge $k$
+  smoothed model of orders 1 to 4 sums to one and has no zero, in seen and unseen contexts; a huge $`k`$
   gives the perplexity $|V|$ of the uniform model; the split and the perplexity are reproducible; the
   same seed gives the same sentences; MLE only writes trigrams it has seen; and sampled frequencies follow
   the distribution;
@@ -178,7 +178,7 @@ and the 63 tests of `tests/` with unittest, each named after what it shows. None
   `tests/expected/`, the prompt with lines piped in, the message for a missing corpus, and the demo.
 
 The comparison with NLTK 3.10.4 sets two definitions to NLTK's: its $|V|$ also counts `<s>` and `<UNK>`,
-and its `KneserNeyInterpolated` ends in the unigram continuation distribution $N_{1+}(\cdot\,w)/N_{1+}(\cdot\,\cdot)$
+and its `KneserNeyInterpolated` ends in the unigram continuation distribution $`N_{1+}(\cdot\,w)/N_{1+}(\cdot\,\cdot)`$
 itself, without a discount and without the uniform distribution beneath, so a word never seen after another
 word gets probability 0. Both are options of the models here (`vocab_size` and `lowest="plain"`).
 
@@ -205,7 +205,7 @@ word gets probability 0. Both are options of the models here (`vocab_size` and `
 
 ## Beyond the assignment
 
-- **A comparison table** of every order and method, with $k$ and $d$ chosen on the validation part:
+- **A comparison table** of every order and method, with $`k`$ and $d$ chosen on the validation part:
   `./run self-study/nlp/ngram-models run compare --orders 1 2 3 4`.
 - **Backoff beside interpolation**: Kneser-Ney in both forms, with the backoff weight $\alpha(h)$ computed so
   that every distribution sums to one.

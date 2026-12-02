@@ -231,7 +231,7 @@ The full explanation, with worked examples, is in [Finite automata](../notes/fin
 ```
 
 - **Unit tests** ([automata_test.go](automata_test.go)): the text format and its errors, acceptance in
-  the three models, the ε-closure, the subset construction of $(a|b)^*abb$ (five DFA states),
+  the three models, the ε-closure, the subset construction of $`(a|b)^*abb`$ (five DFA states),
   minimisation with and without the dead state, the closure operations, the parser of
   expressions and its errors, the size of Thompson's automata, state elimination and the Graphviz output.
 - **Property tests** ([property_test.go](property_test.go)), on hundreds of random automata and
@@ -265,7 +265,7 @@ output; when a change is meant, `go test ./internal/cli -update` writes the gold
 - Minimisation is Moore's refinement, which takes $O(k \cdot n^2)$ time for $n$ states and $k$ symbols in
   the worst case; Hopcroft's algorithm, in $O(k \cdot n \log n)$, is not implemented.
 - `toregex` returns a correct expression, but not a short one: for the third-bit-from-the-end automaton it
-  prints hundreds of characters where $(0|1)^*1(0|1)(0|1)$ would do.
+  prints hundreds of characters where $`(0|1)^*1(0|1)(0|1)`$ would do.
 - The subset construction can take time and memory exponential in the number of NFA states; nothing stops
   it on a large automaton.
 - `fa` reads files only; it has no interactive mode.

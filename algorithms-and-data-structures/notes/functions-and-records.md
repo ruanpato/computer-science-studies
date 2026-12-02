@@ -127,9 +127,9 @@ writes $105 \bmod 6 = 3$ in `missing`. So 3 pirates pay 18 and 3 pay 17, and the
 $3 \cdot 18 + 3 \cdot 17 = 105$. For any total $t$ and $n$ people, with $q = \lfloor t/n \rfloor$ and
 $r = t \bmod n$,
 
-$$
+```math
 r\,(q + 1) + (n - r)\,q = nq + r = t .
-$$
+```
 
 The unit tests check this equality for every total below 200 and every table below 30 people.
 
@@ -145,13 +145,13 @@ Euclid's algorithm finds the greatest common divisor of two numbers. Whatever di
 $a - qb$ for every integer $q$, and so the remainder of $a$ by $b$. Going the other way, whatever divides $b$ and
 that remainder divides $a$. So
 
-$$
+```math
 \gcd(a, b) =
 \begin{cases}
-a & \text{if } b = 0 \\
+a & \text{if } b = 0 \cr
 \gcd(b,\; a \bmod b) & \text{otherwise.}
 \end{cases}
-$$
+```
 
 The remainder is always smaller than $b$, so the second number goes down until it is 0.
 
@@ -186,9 +186,9 @@ flowchart TD
 When $a \ge b$, every two steps of Euclid's algorithm at least halve $a$, so it makes $O(\log \min(a, b))$ calls.
 The pile of $n$ pancakes moves the one of $n - 1$ twice:
 
-$$
+```math
 T(n) = 2\,T(n-1) + 1, \quad T(0) = 0 \quad\Rightarrow\quad T(n) = 2^n - 1 .
-$$
+```
 
 Each pancake more doubles the work: 10 pancakes take 1023 moves, and 30 would take more than a billion. The
 calls that are open at the same time are at most $n + 1$, so the stack stays small.

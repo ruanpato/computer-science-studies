@@ -112,12 +112,12 @@ $(\frac16, \frac13, \frac13, \frac16)$.
 
 ### Exemplo resolvido
 
-No tempo, o fluxo do sol para a chuva tem de ser igual ao de volta: $0{,}2\,\pi_s = 0{,}4\,\pi_c$, então
+No tempo, o fluxo do sol para a chuva tem de ser igual ao de volta: $`0{,}2\,\pi_s = 0{,}4\,\pi_c`$, então
 $\pi = (\frac23, \frac13)$. Os autovalores são 1 e 0,4, e a partir de um dia de sol
 
-$$
+```math
 P(\text{sol depois de } t \text{ dias}) = \tfrac23 + \tfrac13\, 0{,}4^t,
-$$
+```
 
 que devolve $1;\ 0{,}8;\ 0{,}72;\ 0{,}688$. Depois de dez dias a diferença é 0,000035: o tempo esqueceu o dia de hoje.
 
@@ -127,11 +127,11 @@ Uma cadeia seguida por $n$ passos gasta uma parte $\hat\pi_i$ deles no estado $i
 erro padrão $\sqrt{\pi_i(1 - \pi_i)/n}$ dos sorteios independentes está errado. Seja $f$ uma função do estado e
 $g = f - \pi f$ a mesma função com média zero. Somando as covariâncias de todos os pares de passos,
 
-$$
+```math
 n \mathrm{Var}(\bar f) \to \sum_i \pi_i g_i^2 + 2 \sum_{k \ge 1} \sum_i \pi_i\, g_i\, (P^k g)_i
 = 2 \sum_i \pi_i\, g_i\, (Z g)_i - \sum_i \pi_i\, g_i^2,
 \qquad Z = (I - P + \mathbf{1}\pi)^{-1},
-$$
+```
 
 porque $Z g = g + Pg + P^2 g + \dots$ quando $\pi g = 0$. Para a parte de um estado, $f$ vale 1 nele e 0 nos outros.
 
@@ -168,9 +168,9 @@ sem links não tem próximo passo, e um grupo de páginas que só apontam umas p
 Por isso, com probabilidade $d$, o **fator de amortecimento**, o surfista segue um link, e com probabilidade $1 - d$ abre
 qualquer uma das $N$ páginas. De uma página sem links, ele sempre abre qualquer página:
 
-$$
+```math
 x_j = \frac{1 - d}{N} + d \left( \sum_{i \to j} \frac{x_i}{L_i} + \frac1N \sum_{i:\, L_i = 0} x_i \right).
-$$
+```
 
 Com $d < 1$ toda página alcança qualquer outra num passo. Há então uma classe fechada com período 1, e o método da
 potência sempre se acomoda. Ele encolhe a distância em pelo menos $d$ por rodada: com $d = 0{,}85$, uma distância de
@@ -257,7 +257,7 @@ $$
 Dela, com $\mathbf 1$ uma coluna de uns:
 
 - $t = N \mathbf{1}$, os passos esperados até o fim, porque os passos são as visitas a todos os estados;
-- $(2N - I)\,t - t^2$, a variância desses passos, com o quadrado tomado entrada por entrada;
+- $`(2N - I)\,t - t^2`$, a variância desses passos, com o quadrado tomado entrada por entrada;
 - $B = N R$, a probabilidade de cada fim.
 
 ### Exemplo resolvido: a ruína do jogador
@@ -279,14 +279,14 @@ flowchart LR
 
 Para um objetivo de 4 moedas e um jogo justo, os estados 1, 2 e 3 dão
 
-$$
+```math
 Q = \begin{bmatrix} 0 & \frac12 & 0 \\ \frac12 & 0 & \frac12 \\ 0 & \frac12 & 0 \end{bmatrix}, \qquad
 N = \begin{bmatrix} \frac32 & 1 & \frac12 \\ 1 & 2 & 1 \\ \frac12 & 1 & \frac32 \end{bmatrix}, \qquad
 t = \begin{bmatrix} 3 \\ 4 \\ 3 \end{bmatrix},
-$$
+```
 
 e as probabilidades de ruína são $\frac34, \frac12, \frac14$. Em geral, a probabilidade de ruína $h_i$ satisfaz
-$h_i = p\,h_{i+1} + q\,h_{i-1}$ com $h_0 = 1$ e $h_N = 0$. Tentar $h_i = r^i$ dá $r = 1$ e $r = q/p$, e as pontas fixam a
+$`h_i = p\,h_{i+1} + q\,h_{i-1}`$ com $h_0 = 1$ e $h_N = 0$. Tentar $h_i = r^i$ dá $r = 1$ e $r = q/p$, e as pontas fixam a
 combinação:
 
 $$
@@ -336,9 +336,9 @@ do anterior, cerca de $\frac{1}{\pi k}$. Em três dimensões $u_k$ cai como $k^{
 Seja $f_k$ a probabilidade de que a **primeira** volta aconteça no passo $2k$. Quem está na origem no passo $2k$ voltou
 pela primeira vez em algum passo $2j$, e estava lá de novo $2(k - j)$ passos depois:
 
-$$
+```math
 u_k = \sum_{j=1}^{k} f_j\, u_{k-j} \quad\Rightarrow\quad f_k = u_k - \sum_{j=1}^{k-1} f_j\, u_{k-j}.
-$$
+```
 
 Somando em todo $k$ vem $\sum u = 1 + \sum f \cdot \sum u$, então a probabilidade de voltar algum dia é
 $1 - 1/\sum_k u_k$. Se a soma é infinita, a volta é certa. As somas de $\frac{1}{\sqrt k}$ e de $\frac1k$ são infinitas, e
@@ -379,10 +379,10 @@ $$
 com média e variância iguais a $\lambda t$. O intervalo $G$ até a próxima chegada é maior que $g$ quando não há nenhuma
 num tempo $g$, e por isso ele é **exponencial**:
 
-$$
+```math
 P(G > g) = P(N_g = 0) = e^{-\lambda g}, \qquad \mathrm{E}\, G = \frac1\lambda, \qquad
 \mathrm{Var}\, G = \frac1{\lambda^2}.
-$$
+```
 
 Para simulá-lo, sorteie intervalos independentes $-\ln(1 - U)/\lambda$ com $U$ uniforme, e some. Outro jeito dá o mesmo
 processo: sorteie um número de Poisson de chegadas para o tempo todo, e jogue-as uniformemente nele.
@@ -404,7 +404,7 @@ média, e o intervalo em que caiu dura 30.
 
 - **Os intervalos**: a distância de Kolmogorov-Smirnov $D$ é a maior diferença vertical entre a parte dos intervalos até
   $x$ e $1 - e^{-\lambda x}$. Para $n$ intervalos da distribuição certa,
-  $P(\sqrt n\, D > x) \to 2 \sum_{k \ge 1} (-1)^{k-1} e^{-2 k^2 x^2}$.
+  $`P(\sqrt n\, D > x) \to 2 \sum_{k \ge 1} (-1)^{k-1} e^{-2 k^2 x^2}`$.
 - **As contagens**: com $O_k$ janelas que tiveram $k$ chegadas e $E_k$ esperadas, $\sum_k (O_k - E_k)^2 / E_k$ segue quase
   uma distribuição qui-quadrado com um grau de liberdade a menos que os grupos, se todo grupo espera pelo menos 5.
 
@@ -439,7 +439,7 @@ distância em erros padrão tem de dar 1 na média.
 ## Teste-se
 
 1. Que parte dos dias é de chuva se um dia de chuva é seguido por outro com probabilidade 0,9, e um dia de sol por um de
-   chuva com probabilidade 0,2? (Resposta: $0{,}2\,\pi_s = 0{,}1\,\pi_c$, então $\frac23$.)
+   chuva com probabilidade 0,2? (Resposta: $`0{,}2\,\pi_s = 0{,}1\,\pi_c`$, então $\frac23$.)
 2. Um jogador com 1 moeda quer 3 num jogo justo. Qual é a probabilidade de ruína, e quantas apostas se esperam?
    (Resposta: $\frac23$ e 2.)
 3. Rode `./run self-study/bayesian-and-stochastic/markov-chains run pagerank trap` com `--damping 0.5` e `0.99`. Para onde

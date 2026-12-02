@@ -51,13 +51,13 @@ disso um erro léxico com mais uma regra; Tatu não a tem, e a referência diz o
 
 ## Precedência e associatividade na gramática
 
-$E \to E + E \mid E * E \mid \mathit{num}$ gera todas as somas e produtos, mas dá a `2 + 3 * 4` duas árvores e, com elas,
+$`E \to E + E \mid E * E \mid \mathit{num}`$ gera todas as somas e produtos, mas dá a `2 + 3 * 4` duas árvores e, com elas,
 dois valores. Um jeito de resolver é escrever a ordem na gramática, com um não terminal para cada nível:
 
-$$
+```math
 \mathit{sum} \to \mathit{sum} + \mathit{product} \mid \mathit{product} \qquad
 \mathit{product} \to \mathit{product} * \mathit{unary} \mid \mathit{unary}
-$$
+```
 
 - **Precedência** é profundidade. Um `sum` é feito de produtos, então um `*` está sempre abaixo de um `+` na árvore, e o
   que está abaixo é calculado antes.
@@ -91,13 +91,13 @@ operadores e compara a árvore com a tabela da referência.
 As regras de tipos podem ser escritas como inferências: o que está acima da linha tem que valer para o que está abaixo
 valer. $\Gamma \vdash e : \tau$ se lê "com as declarações $\Gamma$, a expressão $e$ tem tipo $\tau$":
 
-$$
+```math
 \frac{x : \tau \in \Gamma}{\Gamma \vdash x : \tau}
 \qquad
 \frac{\Gamma \vdash a : \mathtt{int} \quad \Gamma \vdash b : \mathtt{int}}{\Gamma \vdash a < b : \mathtt{bool}}
 \qquad
 \frac{\Gamma \vdash a : \tau \quad \Gamma \vdash b : \tau \quad \tau \in \{\mathtt{int}, \mathtt{bool}\}}{\Gamma \vdash a == b : \mathtt{bool}}
-$$
+```
 
 Um programa tem tipos certos quando dá para montar uma árvore dessas regras para cada expressão dele. `1 < 2 == true` tem
 uma: os dois lados do `==` são `bool`. `1 < (2 == true)` não tem, porque `2 == true` precisaria de um $\tau$ só para os dois
@@ -130,13 +130,13 @@ programa pode funcionar com um compilador e não com outro. Tatu decide tudo, e 
 As regras podem ser escritas como um passo de um estado a outro. Com um estado $\sigma$ que dá um valor a cada variável,
 $\langle e, \sigma \rangle \Downarrow (v, \sigma')$ se lê "no estado $\sigma$, $e$ dá $v$ e deixa o estado $\sigma'$":
 
-$$
+```math
 \frac{\langle a, \sigma \rangle \Downarrow (m, \sigma') \quad \langle b, \sigma' \rangle \Downarrow (n, \sigma'')}
      {\langle a + b, \sigma \rangle \Downarrow (m + n \bmod 2^{32}, \sigma'')}
 \qquad
 \frac{\langle a, \sigma \rangle \Downarrow (\mathtt{false}, \sigma')}
      {\langle a \mathbin{\&\&} b, \sigma \rangle \Downarrow (\mathtt{false}, \sigma')}
-$$
+```
 
 A ordem de cálculo está nos estados: $b$ começa em $\sigma'$, onde $a$ terminou. O curto-circuito está no que falta: a
 segunda regra nunca olha para $b$. O resultado da primeira é lido como um número com sinal.

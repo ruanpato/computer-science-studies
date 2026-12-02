@@ -160,7 +160,7 @@ Moves: 3, and the fewest possible is 3
 - **More than one answer.** `return` gives back one value. `share()` returns what each pirate pays and writes
   the coins still missing in `*missing`.
 - **Recursion.** Euclid's algorithm uses $\gcd(a, b) = \gcd(b, a \bmod b)$ and $\gcd(a, 0) = a$. The tower needs
-  $T(n) = 2\,T(n-1) + 1 = 2^n - 1$ moves, since the pile above each pancake moves twice.
+  $`T(n) = 2\,T(n-1) + 1 = 2^n - 1`$ moves, since the pile above each pancake moves twice.
 
 The full explanation is in [Functions and records](../../../notes/functions-and-records.md).
 

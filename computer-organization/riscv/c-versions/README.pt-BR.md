@@ -83,7 +83,7 @@ O lado do assembly está explicado em [RISC-V: acesso à memória, recursão e a
 - `format`: os arquivos C seguem o `.clang-format` do repositório;
 - `unit-tests`: `multiply` contra o produto do C em 100 pares de borda e 100000 pseudoaleatórios,
   `digit_count` contra `snprintf`, `factorial` e `fibonacci` contra laços (com a contagem de chamadas
-  $2\,\text{fib}(n+1) - 1$), e `min_index`, `swap` e `selection_sort` em 2000 vetores pseudoaleatórios cada,
+  $`2\,\text{fib}(n+1) - 1`$), e `min_index`, `swap` e `selection_sort` em 2000 vetores pseudoaleatórios cada,
   a ordenação contra `qsort`. Os números vêm de um gerador xorshift fixo, então toda execução é igual;
 - `valgrind`: os testes de unidade de novo, no Valgrind, que não pode achar leitura inválida nem vazamento;
 - uma verificação por caso de [`../tests/cases.txt`](../tests/cases.txt): o programa em C lê

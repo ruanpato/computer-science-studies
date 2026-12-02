@@ -50,9 +50,9 @@ Predicting the slices from the sun is **regression**: the answer is a number. Pr
 A model is a family of functions $f_\theta$. Learning chooses the parameters $\theta$ that make the mean loss on
 the $n$ examples small, plus a penalty:
 
-$$
+```math
 \hat\theta = \arg\min_\theta \; \frac1n \sum_{i=1}^{n} \ell\bigl(y_i, f_\theta(x_i)\bigr) + \lambda\, \Omega(\theta) .
-$$
+```
 
 The first part is the **empirical risk**. What we want to be small is the mean loss on examples that have not
 arrived yet, the **risk**, and it cannot be computed. The whole difficulty of the subject is in the distance
@@ -156,10 +156,10 @@ an average of many models (the forests below).
 divided by 2, the two conventions of scikit-learn, which the code of this repository follows. With one feature
 both have a formula, with $S_{xx} = S_{xy} = 17.5$ and $n = 6$:
 
-$$
+```math
 w_{\text{Ridge}} = \frac{S_{xy}}{S_{xx} + \alpha}, \qquad
 w_{\text{Lasso}} = \frac{\max\bigl(S_{xy}/n - \alpha,\; 0\bigr)}{S_{xx}/n} \quad \text{for } S_{xy} \ge 0 .
-$$
+```
 
 | Ridge, $\alpha$ | $w$ | Lasso, $\alpha$ | $w$ |
 |---:|---:|---:|---:|
@@ -197,7 +197,7 @@ choose $\alpha$ by cross-validation, since the training error always prefers $\a
 
 ## Classification
 
-Write the class as $y \in \{-1, 1\}$ and let the model give a score $z = f(x)$, whose sign is the answer. The
+Write the class as $`y \in \{-1, 1\}`$ and let the model give a score $z = f(x)$, whose sign is the answer. The
 **margin** $m = yz$ is positive when the answer is right, and large when it is right with room to spare. What we
 count in the end is mistakes, the loss $[m \le 0]$. It is flat almost everywhere, so no gradient can improve it,
 and the classifiers minimise something that bends in its place:
@@ -214,17 +214,17 @@ up. The log loss never reaches zero, every example pulls a little, and in exchan
 ### Logistic regression and Naive Bayes
 
 **Logistic regression** gives $P(y = 1 \mid x) = \sigma(wx + b)$ with $\sigma(z) = 1/(1 + e^{-z})$, and
-minimises the log loss by gradient descent. On the capybaras the log-odds of a nap are $1.145\, x - 5.243$: they
+minimises the log loss by gradient descent. On the capybaras the log-odds of a nap are $`1.145\, x - 5.243`$: they
 grow by 1.145 for each hour, and $P = 1/2$ at $x = 4.58$ hours.
 
 **Naive Bayes** goes the other way round. It describes the sun of each class, here by a normal distribution, and
 turns it with Bayes' rule. The awake have mean 2.75 and variance 2.1875, the sleepers mean 5 and variance 1. For
 Dalva, with 4 hours,
 
-$$
+```math
 P(\text{nap} \mid 4) = \frac{\frac26\, \mathcal N(4 \mid 5, 1)}{\frac26\, \mathcal N(4 \mid 5, 1) + \frac46\, \mathcal N(4 \mid 2.75, 2.1875)}
 = \frac{0.0807}{0.0807 + 0.1258} = 0.391 .
-$$
+```
 
 | | Amora | Bento | Cacau | Dalva | Eusebio | Farofa |
 |---|---:|---:|---:|---:|---:|---:|
@@ -296,9 +296,9 @@ the third 0.539.
 In general each tree is fitted to the negative gradient of the loss at the current prediction, which for
 $\frac12 (y - F)^2$ is the error $y - F$, and is added with a small **learning rate** $\nu$:
 
-$$
+```math
 F_m(x) = F_{m-1}(x) + \nu\, h_m(x), \qquad h_m \approx -\frac{\partial \ell(y, F)}{\partial F}\Big|_{F = F_{m-1}} .
-$$
+```
 
 It is gradient descent in which the parameter is the function itself. This repository does not implement
 boosting; the [Titanic competition](supervised-learning-on-a-table.md#the-models-compared) compares the one of
@@ -329,7 +329,7 @@ majority class.
 
 The model gives a probability and the cost of a mistake decides what to do with it. Say that moving a
 wheelbarrow with a sleeping capybara costs $c_{FN} = 3$, and checking one that is awake costs $c_{FP} = 1$.
-Saying "asleep" costs $(1 - p)\, c_{FP}$ on average, and saying "awake" costs $p\, c_{FN}$. The first is cheaper
+Saying "asleep" costs $`(1 - p)\, c_{FP}`$ on average, and saying "awake" costs $`p\, c_{FN}`$. The first is cheaper
 when
 
 $$
@@ -348,9 +348,9 @@ sleeper and an awake one. Only Dalva, below Eusebio, is in the wrong order, so t
 The ROC does not see how rare the positives are, and the precision does. A detector with a recall of 0.9 and 5
 false alarms in 100 has, for a share $\pi$ of positives,
 
-$$
+```math
 \text{precision} = \frac{0.9\, \pi}{0.9\, \pi + 0.05\, (1 - \pi)} ,
-$$
+```
 
 0.947 when half are positive and 0.154 when one in a hundred is: the same ROC, and five alarms in six are false.
 With rare positives look at precision and recall.

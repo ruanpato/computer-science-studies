@@ -95,23 +95,23 @@ No CBOW só o $h$ muda: é a média dos vetores de entrada do contexto, e $o$ é
 
 A derivada da sigmoide é $\sigma'(x) = \sigma(x)(1 - \sigma(x))$, logo
 
-$$
+```math
 \frac{\partial \ell}{\partial x_i}
 = -t_i \,(1 - \sigma(x_i)) + (1 - t_i)\,\sigma(x_i)
 = \sigma(x_i) - t_i = e_i .
-$$
+```
 
 O **erro** $e_i$ é a probabilidade prevista menos o rótulo. Pela regra da cadeia, com $\partial x_i / \partial u_i = h$ e
 $\partial x_i / \partial h = u_i$,
 
-$$
+```math
 \frac{\partial \ell}{\partial u_i} = e_i\, h,
 \qquad
 \frac{\partial \ell}{\partial h} = \sum_{i=0}^{k} e_i\, u_i .
-$$
+```
 
 No CBOW, $h = \frac{1}{|C|} \sum_{w \in C} v_w$, e cada palavra do contexto recebe
-$\frac{1}{|C|}\,\partial \ell / \partial h$. Um passo de descida com taxa $\eta$ subtrai $\eta$ vezes cada gradiente: aproxima
+$`\frac{1}{|C|}\,\partial \ell / \partial h`$. Um passo de descida com taxa $\eta$ subtrai $\eta$ vezes cada gradiente: aproxima
 $u_o$ e $h$ e afasta $h$ das palavras negativas, e quanto mais certa já está uma previsão, menor é o passo.
 
 ### Exemplo resolvido
@@ -124,7 +124,7 @@ para a negativa.
 3. Perda: $-\ln \tfrac34 - \ln \tfrac12 = 0{,}2877 + 0{,}6931 = 0{,}9808$.
 4. Erros: $e_0 = \tfrac34 - 1 = -0{,}25$ e $e_1 = \tfrac12 - 0 = 0{,}5$.
 5. Gradientes: $\partial \ell/\partial u_0 = (-0{,}25;\ 0)$, $\partial \ell/\partial u_1 = (0{,}5;\ 0)$ e
-   $\partial \ell/\partial h = -0{,}25\,(1{,}0986;\ 0) + 0{,}5\,(0;\ 1) = (-0{,}2747;\ 0{,}5)$.
+   $`\partial \ell/\partial h = -0{,}25\,(1{,}0986;\ 0) + 0{,}5\,(0;\ 1) = (-0{,}2747;\ 0{,}5)`$.
 6. Um passo com $\eta = 0{,}4$ dá $h = (1{,}1099;\ -0{,}2)$, $u_0 = (1{,}1986;\ 0)$ e $u_1 = (-0{,}2;\ 1)$.
 
 As pontuações agora são $1{,}3303$ e $-0{,}4220$, e a perda é $0{,}2346 + 0{,}5043 = 0{,}7389$: a palavra verdadeira ficou mais
@@ -159,9 +159,9 @@ isso para os dois modelos, com palavras repetidas no lote, que é onde os erros 
 Em português, *de*, *a* e *o* estão perto de tudo, e estar perto delas diz pouco. Cada ocorrência de uma palavra que é a
 fração $f(w)$ do texto fica com probabilidade
 
-$$
+```math
 P_{\text{fica}}(w) = \min\!\left(1, \sqrt{t / f(w)}\right),
-$$
+```
 
 com um limiar $t$ como $10^{-4}$. Uma palavra que é 4% do texto fica uma vez em 20 ($\sqrt{0{,}0001/0{,}04} = 0{,}05$), e uma
 com fração de $10^{-4}$ ou menos fica sempre. As palavras saem antes de as janelas serem cortadas, e por isso a janela das
@@ -195,18 +195,18 @@ compara um número aleatório com o corte: dois passos para qualquer vocabulári
 ## Para onde os vetores convergem
 
 O mesmo par ocorre muitas vezes, e a perda esperada dele só depende da pontuação $x = u_o \cdot v_c$. Por exemplo de treino,
-ele é em média $P(c, o)$ vezes o par verdadeiro e $k\,P(c)\,Q(o)$ vezes um par negativo:
+ele é em média $P(c, o)$ vezes o par verdadeiro e $`k\,P(c)\,Q(o)`$ vezes um par negativo:
 
-$$
+```math
 \mathbb{E}[\ell](x) = -P(c, o) \ln \sigma(x) - k\,P(c)\,Q(o) \ln \sigma(-x).
-$$
+```
 
-A derivada é $-P(c,o)\,(1 - \sigma(x)) + k\,P(c)\,Q(o)\,\sigma(x)$, e ela é zero quando
-$\sigma(x)/(1 - \sigma(x)) = e^x = P(c,o) / (k\,P(c)\,Q(o))$, isto é,
+A derivada é $`-P(c,o)\,(1 - \sigma(x)) + k\,P(c)\,Q(o)\,\sigma(x)`$, e ela é zero quando
+$`\sigma(x)/(1 - \sigma(x)) = e^x = P(c,o) / (k\,P(c)\,Q(o))`$, isto é,
 
-$$
+```math
 u_o \cdot v_c = \ln \frac{P(c, o)}{P(c)\,Q(o)} - \ln k .
-$$
+```
 
 Quando $Q$ é a própria distribuição das palavras, o primeiro termo é a **informação mútua pontual** (PMI) das duas palavras:
 quantas vezes mais elas se encontram do que se encontrariam ao acaso, em logaritmo. Se *pato* é o centro de 5% dos pares,
@@ -223,9 +223,9 @@ teste `OptimumTest` vê os produtos chegarem à fórmula.
 
 O **cosseno** compara direções e ignora os comprimentos, que dependem de quantas vezes a palavra foi vista:
 
-$$
+```math
 \cos(a, b) = \frac{v_a \cdot v_b}{\lVert v_a \rVert\,\lVert v_b \rVert} .
-$$
+```
 
 Com cada vetor dividido pelo seu comprimento, um produto de matriz por vetor dá os cossenos de uma palavra com todas as
 outras.

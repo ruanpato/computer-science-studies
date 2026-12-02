@@ -144,13 +144,13 @@ $ printf 'O pato\nA pata Gertrudes\n\n' | ./run self-study/nlp/ngram-models run 
   todas as outras, para que o texto de teste nunca encontre uma palavra que o modelo não sabe pontuar.
   O [tokenizador por codificação de pares de bytes](../bpe-tokenizer/README.pt-BR.md) corta as palavras raras em partes e
   dispensa o `<unk>`.
-- **Máxima verossimilhança.** $P(w \mid h) = c(h\,w)/c(h)$: todo n-grama não visto recebe zero.
-- **Laplace e soma $k$.** $P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)$; Laplace é $k = 1$.
+- **Máxima verossimilhança.** $`P(w \mid h) = c(h\,w)/c(h)`$: todo n-grama não visto recebe zero.
+- **Laplace e soma $k$.** $`P(w \mid h) = (c(h\,w) + k)/(c(h) + k|V|)`$; Laplace é $k = 1$.
 - **Kneser-Ney.** Subtrai um desconto $d$ de cada contagem e dá a massa retirada a uma ordem mais baixa,
   cujas contagens são *contagens de continuação*: em quantos contextos diferentes uma palavra aparece, não
   quantas vezes. A forma interpolada sempre mistura a ordem mais baixa; a forma de backoff usa-a só para os
   n-gramas não vistos.
-- **Perplexidade.** $\mathrm{PP} = \exp\!\big(-\frac{1}{N}\sum_i \ln P(w_i \mid h_i)\big)$ sobre os $N$ tokens
+- **Perplexidade.** $`\mathrm{PP} = \exp\!\big(-\frac{1}{N}\sum_i \ln P(w_i \mid h_i)\big)`$ sobre os $N$ tokens
   do texto de teste: o número de palavras igualmente prováveis entre as quais o modelo escolhe, em média.
 - **Geração.** Cada palavra é sorteada de $P(\cdot \mid h)$ com `numpy.random.default_rng(seed)`, até `</s>`.
 
@@ -182,7 +182,7 @@ do corpus.
 
 A comparação com o NLTK 3.10.4 ajusta duas definições às do NLTK: o $|V|$ dele também conta `<s>` e
 `<UNK>`, e o `KneserNeyInterpolated` dele termina na própria distribuição de continuação dos unigramas,
-$N_{1+}(\cdot\,w)/N_{1+}(\cdot\,\cdot)$, sem desconto e sem a distribuição uniforme por baixo, então uma palavra
+$`N_{1+}(\cdot\,w)/N_{1+}(\cdot\,\cdot)`$, sem desconto e sem a distribuição uniforme por baixo, então uma palavra
 nunca vista depois de outra recebe probabilidade 0. As duas são opções dos modelos daqui (`vocab_size` e
 `lowest="plain"`).
 

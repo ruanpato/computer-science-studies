@@ -121,8 +121,8 @@ O `tests/run-tests.sh`, que o `make test` roda, compara com `tests/expected/`:
 | `three-digit-primes` | $11413 = 101 \cdot 113$ | 3533 | 5761 | 6597 | 9726 |
 | `four-digit-primes` | $1022117 = 1009 \cdot 1013$ | 65537 | 517537 | 832193 | 2023 |
 | `five-digit-primes` | $100160063 = 10007 \cdot 10009$ | 65537 | 57043641 | 35910881 | 123456 |
-| `large-totient` | $1\,433\,895\,289 = 37747 \cdot 37987$ | 65537 | $1\,067\,818\,341$ | $714\,229\,721$ | 271828 |
-| `largest-int-prime` | $2^{31} - 1 = 2\,147\,483\,647$, um primo | 65537 | $240\,663\,796$ | $1\,431\,677\,609$ | 31415926 |
+| `large-totient` | $`1\,433\,895\,289 = 37747 \cdot 37987`$ | 65537 | $`1\,067\,818\,341`$ | $`714\,229\,721`$ | 271828 |
+| `largest-int-prime` | $`2^{31} - 1 = 2\,147\,483\,647`$, um primo | 65537 | $`240\,663\,796`$ | $`1\,431\,677\,609`$ | 31415926 |
 
 No `large-totient`, $\varphi(n)$ passa de $2^{30}$, então $x + \varphi(n)$ não cabe mais num `int`; no
 `largest-int-prime`, as divisões sucessivas vão até 46340, o maior $i$ com $i^2$ abaixo de $2^{31}$. Os

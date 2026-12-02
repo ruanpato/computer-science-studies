@@ -5,9 +5,9 @@
 Uma calculadora da distribuição binomial em três versões. Dados o número de tentativas $n$, o número de
 sucessos $x$ e a probabilidade de sucesso $p$, ela dá
 
-$$
+```math
 P(X = x) = \binom{n}{x}\, p^x\, (1 - p)^{n - x} = \frac{n!}{x!\,(n - x)!}\, p^x\, q^{n - x}, \qquad q = 1 - p,
-$$
+```
 
 e as somas dela para no máximo, menos de, no mínimo e mais de $x$ sucessos.
 

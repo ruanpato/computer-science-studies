@@ -110,20 +110,20 @@ ele é a busca de custo uniforme.
 
 ### Quando a resposta é um caminho mais barato
 
-Seja $h^*(s)$ o custo exato de $s$ até o objetivo mais próximo e $C^*$ o custo de uma solução mais barata.
+Seja $`h^*(s)`$ o custo exato de $s$ até o objetivo mais próximo e $`C^*`$ o custo de uma solução mais barata.
 
-- $h$ é **admissível** quando $0 \le h(s) \le h^*(s)$ em todo estado: nunca superestima.
+- $h$ é **admissível** quando $`0 \le h(s) \le h^*(s)`$ em todo estado: nunca superestima.
 - $h$ é **consistente** quando $h(s) \le c(s, t) + h(t)$ em toda ação de $s$ para $t$, e $h$ vale 0 nos objetivos.
   Uma heurística consistente também é admissível: some a desigualdade ao longo de um caminho mais barato até um
   objetivo.
 
-Com $h$ admissível, o A* devolve um caminho de custo $C^*$. Suponha que um objetivo $t$ com $g(t) > C^*$ estivesse
+Com $h$ admissível, o A* devolve um caminho de custo $`C^*`$. Suponha que um objetivo $t$ com $`g(t) > C^*`$ estivesse
 para sair da fronteira. Algum estado $s$ de um caminho mais barato está na fronteira com o seu melhor $g$, porque
 o início esteve, e cada estado desse caminho entra quando o anterior é expandido. Então
 
-$$
+```math
 f(s) = g(s) + h(s) \le g(s) + h^*(s) = C^* < g(t) = f(t)
-$$
+```
 
 e quem sai primeiro é $s$, não $t$.
 
@@ -159,9 +159,9 @@ $\mathrm{MST}(L)$ é o peso de uma árvore geradora mínima sobre as bombas, com
 entre $x$ e $y$. Uma solução visita as bombas em alguma ordem $x_1, x_2, \dots, x_k$, então pelo fato 2 ela tem pelo
 menos $(d(p, x_1) - 1) + \sum_i \max(0, d(x_i, x_{i+1}) - 2)$ movimentos. O primeiro termo é no mínimo o menor deles
 sobre as bombas. A soma é o peso de um caminho que passa por todas as bombas, que é uma das suas árvores
-geradoras, então é no mínimo o peso da árvore mínima. Somando o fato 1, `tree` $\le h^*$.
+geradoras, então é no mínimo o peso da árvore mínima. Somando o fato 1, `tree` $`\le h^*`$.
 
-`both` é admissível porque o maior de dois números que são no máximo $h^*$ também é no máximo $h^*$.
+`both` é admissível porque o maior de dois números que são no máximo $`h^*`$ também é no máximo $`h^*`$.
 
 As quatro também são consistentes. Mover-se não muda $\lvert L\rvert$ e muda cada distância a partir de $p$ em no
 máximo 1, então $h$ cai no máximo 1, e o movimento custa no mínimo 1. Desarmar $y$ custa 1, e $\lvert L\rvert$ cai 1. O
@@ -169,10 +169,10 @@ resto não pode cair: em `farthest`, $y$ está à distância 1, então o seu ter
 mesmo, ou 0 como antes. Em `tree`, o mínimo era 0, por causa de $y$. Ligar $y$ à árvore das outras bombas pela
 aresta mais barata dá uma árvore geradora, então
 
-$$
+```math
 \mathrm{MST}(L) \le \mathrm{MST}(L \setminus \{y\}) + \min_{x \ne y} \max(0, d(x, y) - 2)
 \le \mathrm{MST}(L \setminus \{y\}) + \min_{x \ne y} (d(p, x) - 1)
-$$
+```
 
 em que o último passo usa $d(x, y) \le d(p, x) + 1$ e $d(p, x) \ge 1$. O lado direito é a mesma parte de $h$ depois
 da ação.
@@ -199,9 +199,9 @@ diagrama e devolve um custo de 5.
 
 ### Custo
 
-O A* expande todo estado com $f(s) < C^*$ que consegue alcançar por estados assim, e alguns dos que têm
-$f(s) = C^*$. Quanto mais perto $h$ está de $h^*$, menos eles são. Se $h_1 \le h_2$ em todo lugar e as duas são
-consistentes, o A* com $h_2$ não expande mais estados do que com $h_1$, a não ser por empates em $f = C^*$. No pior
+O A* expande todo estado com $`f(s) < C^*`$ que consegue alcançar por estados assim, e alguns dos que têm
+$`f(s) = C^*`$. Quanto mais perto $h$ está de $`h^*`$, menos eles são. Se $h_1 \le h_2$ em todo lugar e as duas são
+consistentes, o A* com $h_2$ não expande mais estados do que com $h_1$, a não ser por empates em $`f = C^*`$. No pior
 caso o número ainda é exponencial no comprimento da solução, e a memória também. Uma heurística melhor leva mais
 tempo para calcular; o trabalho guarda a árvore geradora de cada conjunto de bombas, e assim cada uma é calculada
 uma vez.
@@ -221,15 +221,15 @@ Em 100 campos de cada tamanho, com custos unitários (`python -m searchgames com
 ### No código
 
 `searchgames/search.py` tem `breadth_first` e `a_star`, que não sabem nada de campos minados, e `exact_costs`, que
-calcula $h^*$ em todos os estados de um problema pequeno rodando o algoritmo de Dijkstra de trás para a frente, a
+calcula $`h^*`$ em todos os estados de um problema pequeno rodando o algoritmo de Dijkstra de trás para a frente, a
 partir dos objetivos. `searchgames/minefield.py` tem o problema e as heurísticas. Os testes comparam cada
-heurística com $h^*$ em todos os estados de 36 campos pequenos e conferem a consistência em todas as ações.
+heurística com $`h^*`$ em todos os estados de 36 campos pequenos e conferem a consistência em todas as ações.
 
 ## Abrir mão do caminho mais barato
 
-O **A\* ponderado** ordena a fronteira por $g(s) + w\,h(s)$ com $w > 1$ e assim confia mais na estimativa do que no
-custo já pago. Com $h$ admissível a resposta custa no máximo $w\,C^*$. O argumento é o de antes: o estado $s$ de um
-caminho mais barato que está na fronteira tem $g(s) + w\,h(s) \le w\,(g(s) + h^*(s)) = w\,C^*$, então nenhum objetivo
+O **A\* ponderado** ordena a fronteira por $`g(s) + w\,h(s)`$ com $w > 1$ e assim confia mais na estimativa do que no
+custo já pago. Com $h$ admissível a resposta custa no máximo $`w\,C^*`$. O argumento é o de antes: o estado $s$ de um
+caminho mais barato que está na fronteira tem $`g(s) + w\,h(s) \le w\,(g(s) + h^*(s)) = w\,C^*`$, então nenhum objetivo
 de custo maior sai antes dele.
 
 `python -m searchgames solve --costs nerves --weight 3` acha um caminho de custo 27 e expande 96 estados.

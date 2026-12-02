@@ -342,7 +342,7 @@ table of Tatu.
   productions of the non-terminal after a dot, goto moves the dot. The sets of items are the states of a DFA
   that recognises the stacks a correct parse can have.
 - **The SLR(1) table.** Shift on the gotos over terminals, reduce by $A \to \alpha$ on the terminals of
-  $\mathrm{FOLLOW}(A)$, accept on $\$$. Parsing takes time linear in the number of tokens.
+  $\mathrm{FOLLOW}(A)$, accept on $`\$`$. Parsing takes time linear in the number of tokens.
 - **Conflicts.** Two actions in one cell: a shift/reduce or a reduce/reduce conflict. Some come from
   ambiguity (the dangling else), others from FOLLOW being too coarse, which LALR(1) and canonical LR(1)
   lookaheads fix.
@@ -357,7 +357,7 @@ The full explanation is in [Bottom-up parsing: LR(0) items and SLR tables](../no
 - **Item sets and tables by hand** ([lr/lr_test.go](lr/lr_test.go)): the twelve kernels and two closures
   of the expression grammar, its gotos, its SLR(1) table cell by cell and its two LR(0) conflicts; the
   dangling else; the pointer grammar, SLR(1) against LALR(1); the 10 LR(1) and 7 LALR(1) states of
-  $S \to C\,C$, $C \to c\,C \mid d$; a reduce/reduce conflict; the Graphviz output.
+  $`S \to C\,C`$, $`C \to c\,C \mid d`$; a reduce/reduce conflict; the Graphviz output.
 - **Parser** ([parser/parser_test.go](parser/parser_test.go)): the moves on `id * id + id` as the books
   list them, the parse tree and the abstract tree, the expected tokens of syntax errors. Two properties: 300
   random sentences derived from the grammar parse back to the same tokens, and every input with one token

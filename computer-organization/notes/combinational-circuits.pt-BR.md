@@ -146,9 +146,9 @@ soma do somador completo: `sum(1) <= x(1) xor y(1) xor carry(1);` em
 
 Em **complemento de dois** com $n$ bits, o bit mais alto tem peso negativo:
 
-$$
+```math
 x = -x_{n-1} \, 2^{n-1} + \sum_{i=0}^{n-2} x_i \, 2^i
-$$
+```
 
 Seis bits vão de $-32$ (`100000`) a $31$ (`011111`). Para trocar o sinal de um número, inverta todos os bits e
 some 1: $7$ é `000111`, os bits dele invertidos são `111000`, e mais um dá `111001`, que é

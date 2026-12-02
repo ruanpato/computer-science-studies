@@ -30,11 +30,11 @@ percurso de comprimento $n$.
 Um caminho que começa em uma cidade fixa, visita o conjunto $S$ e termina em $c \in S$ tem algum comprimento. Só o mais
 curto importa, seja qual for a ordem das cidades no meio. Chame o comprimento dele de $D(S, c)$:
 
-$$
+```math
 D(\{c\}, c) = d(\text{início}, c)
 \qquad
 D(S, c) = \min_{b \in S \setminus \{c\}} D(S \setminus \{c\}, b) + d(b, c)
-$$
+```
 
 O percurso mais curto fecha o melhor dos caminhos completos. Essa é a programação dinâmica de Held e Karp, com
 $O(n^2 2^n)$ passos e $O(n 2^n)$ números para guardar: muito menos do que $(n-1)!/2$, e ainda o dobro a cada cidade a
@@ -196,24 +196,24 @@ que cheiram a ele. Os caminhos curtos são percorridos mais vezes, e cheiram mai
 Uma formiga artificial constrói um percurso estrada por estrada. Na cidade $a$, ela vai para $b$, entre as cidades que
 restam, com probabilidade
 
-$$
+```math
 p_{ab} = \frac{\tau_{ab}^{\alpha} \, \eta_{ab}^{\beta}}{\sum_{c} \tau_{ac}^{\alpha} \, \eta_{ac}^{\beta}}
 \qquad \eta_{ab} = \frac{1}{d(a, b)}
-$$
+```
 
 em que $\tau$ é o feromônio, o que a colônia aprendeu, e $\eta$ é o que uma formiga consegue ver. Com $\alpha = 0$ as
 formigas não aprendem nada, e com $\beta = 0$ são cegas. Depois de cada iteração,
 
-$$
+```math
 \tau_{ab} \leftarrow (1 - \rho) \, \tau_{ab} + \begin{cases} 1 / L & \text{se } ab \text{ está no percurso escolhido, de comprimento } L \\ 0 & \text{senão} \end{cases}
-$$
+```
 
 A evaporação $\rho$ esquece. No *sistema de formigas MAX-MIN*, de Stützle e Hoos, só um percurso deixa feromônio, e $\tau$
 fica entre dois limites, aqui
 
-$$
+```math
 \tau_{\max} = \frac{1}{\rho \, L_{\text{melhor}}} \qquad \tau_{\min} = \frac{\tau_{\max}}{2n}
-$$
+```
 
 de modo que nenhuma estrada é impossível nem certa. Todo o feromônio começa no máximo.
 
@@ -266,18 +266,18 @@ quanto ainda dá para ganhar, no máximo.
 
 Tire uma cidade. O que resta de um percurso é um caminho por todas as outras, que é uma árvore. Então
 
-$$
+```math
 \text{percurso mais curto} \;\geq\; \text{menor árvore geradora das outras} + \text{duas estradas mais curtas da cidade tirada}
-$$
+```
 
 O lado direito é uma *1-árvore*, e leva $O(n^2)$ passos. É um limite fraco, porque uma árvore pode ter cidades com uma
 estrada e outras com cinco. Held e Karp o tornaram forte. Dê a cada cidade um preço $\pi_a$ e faça uma estrada custar
 $d(a, b) + \pi_a + \pi_b$. Todo percurso fica mais longo pelo mesmo $2 \sum \pi_a$, porque tem duas estradas em cada cidade,
 e por isso a ordem dos percursos fica. A menor 1-árvore muda:
 
-$$
+```math
 \text{percurso mais curto} \;\geq\; w_\pi(\text{menor 1-árvore}) - 2 \sum_a \pi_a \qquad \text{para quaisquer preços } \pi
-$$
+```
 
 Aumente o preço das cidades com mais de duas estradas, baixe o das pontas, e repita. A árvore fica cada vez mais parecida
 com um percurso, e, se virar um, ele é o mais curto.

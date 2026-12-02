@@ -165,7 +165,7 @@ podado.
 
 ### Custo
 
-Com a melhor jogada sempre em primeiro lugar, a poda alfa-beta visita cerca de $2\,b^{m/2}$ folhas em vez de $b^m$ (Knuth
+Com a melhor jogada sempre em primeiro lugar, a poda alfa-beta visita cerca de $`2\,b^{m/2}`$ folhas em vez de $b^m$ (Knuth
 e Moore dão o número exato), então o mesmo trabalho alcança cerca do dobro da profundidade. Com a pior ordem ela não
 pula nada. Daí os dois acréscimos de costume:
 

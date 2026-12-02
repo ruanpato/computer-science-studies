@@ -157,7 +157,7 @@ quinze, em 96,2%. Uma árvore sem limites, em 87,1%; uma pequena desenha uma cai
   $G = 1 - \sum p_c^2$. Um corte vale a impureza do nó menos a impureza média dos filhos, ponderada pelos tamanhos; nunca
   é negativo.
 - **Árvore de decisão.** Em cada nó, tente cada limiar de cada variável e fique com o corte que mais vale;
-  $O(d\,n \log n)$ por nó com as colunas ordenadas e contagens acumuladas. As regiões são caixas, e só a ordem dos
+  $`O(d\,n \log n)`$ por nó com as colunas ordenadas e contagens acumuladas. As regiões são caixas, e só a ordem dos
   valores importa.
 - **Bagging e floresta aleatória.** A média de $B$ árvores com variância $\sigma^2$ e correlação $\rho$ tem a variância
   $\rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2$. Amostras bootstrap e subconjuntos aleatórios das variáveis baixam o

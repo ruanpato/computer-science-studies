@@ -122,8 +122,8 @@ flowchart TD
 | B2 | s, i | s, i | i, s | i, s |
 | L2 | s | — | s | — |
 
-A primeira rodada dá $\mathit{in}[L2] = \{s\}$ e $\mathit{in}[B2] = \{s, i\}$; depois
-$\mathit{out}[L1] = \{s, i\}$, e assim por diante até uma rodada não mudar nada. Depois do laço só `s`
+A primeira rodada dá $`\mathit{in}[L2] = \{s\}`$ e $`\mathit{in}[B2] = \{s, i\}`$; depois
+$`\mathit{out}[L1] = \{s, i\}`$, e assim por diante até uma rodada não mudar nada. Depois do laço só `s`
 está viva: `i` pode ficar num registrador que o `print` reaproveita.
 
 ### Custo

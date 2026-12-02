@@ -19,24 +19,24 @@ até um analisador em tempo linear.
 
 Uma *gramática livre de contexto* é $G = (N, \Sigma, P, S)$: um conjunto $N$ de não terminais, um conjunto
 $\Sigma$ de terminais, um símbolo inicial $S \in N$ e um conjunto $P$ de produções $A \to \alpha$, em que
-$A \in N$ e $\alpha \in (N \cup \Sigma)^*$. Uma produção troca $A$ onde quer que ele esteja, seja o que for
+$A \in N$ e $`\alpha \in (N \cup \Sigma)^*`$. Uma produção troca $A$ onde quer que ele esteja, seja o que for
 que o cerque, e é isso que *livre de contexto* quer dizer.
 
-Um passo, $\beta A \gamma \Rightarrow \beta \alpha \gamma$, usa uma produção $A \to \alpha$; $\Rightarrow^*$
+Um passo, $\beta A \gamma \Rightarrow \beta \alpha \gamma$, usa uma produção $A \to \alpha$; $`\Rightarrow^*`$
 é um número qualquer de passos. As cadeias de símbolos do caminho são *formas sentenciais*, e a linguagem da
 gramática é
 
-$$
+```math
 L(G) = \{\, w \in \Sigma^* \mid S \Rightarrow^* w \,\}
-$$
+```
 
 ### Exemplo resolvido
 
 Em `examples/balanced.grammar`, `(` cava um túnel e `)` o fecha:
 
-$$
+```math
 S \to ( \; S \; ) \; S \mid \varepsilon
-$$
+```
 
 A derivação *mais à esquerda* de `()()` troca sempre o não terminal mais à esquerda:
 
@@ -74,7 +74,7 @@ de um jeito ou de outro; o que muda é a sua estrutura, e um compilador dá sign
 
 ### Exemplo resolvido
 
-`examples/arithmetic-ambiguous.grammar` tem uma regra, $E \to E + E \mid E * E \mid (E) \mid x$, e duas
+`examples/arithmetic-ambiguous.grammar` tem uma regra, $`E \to E + E \mid E * E \mid (E) \mid x`$, e duas
 árvores para `x+x*x`: uma soma por último, a outra multiplica por último.
 
 ```mermaid
@@ -107,12 +107,12 @@ A cura é uma gramática que diz qual operador vem primeiro. `examples/arithmeti
 precedência: uma expressão $E$ é uma soma de termos, um termo $T$ é um produto de fatores, e um fator $F$ é
 um $x$ ou uma expressão entre parênteses.
 
-$$
+```math
 E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to ( E ) \mid x
-$$
+```
 
 Ela tem as mesmas palavras e uma árvore para cada uma. Uma gramática também pode ter infinitas árvores para
-uma palavra, quando algum $A \Rightarrow^+ A$: com $S \to S\,S \mid \varepsilon$, um $S$ sempre pode virar
+uma palavra, quando algum $A \Rightarrow^+ A$: com $`S \to S\,S \mid \varepsilon`$, um $S$ sempre pode virar
 dois, e um deles sumir.
 
 Nenhum algoritmo decide se uma gramática é ambígua. `cfg ambiguous` tenta as palavras até um tamanho, de
@@ -134,7 +134,7 @@ $A\alpha\alpha$, e nunca leria nada. A recursão pode ser
 - **direta**: uma produção $A \to A\alpha$;
 - **indireta**: por meio de outros, como em $A \to B\alpha$ e $B \to A\beta$;
 - **escondida**: atrás de um símbolo que deriva $\varepsilon$, como em $A \to B A \alpha$ com
-  $B \Rightarrow^* \varepsilon$.
+  $`B \Rightarrow^* \varepsilon`$.
 
 ### Como funciona
 
@@ -286,10 +286,10 @@ partes da palavra são palavras mais curtas, e uma tabela delas responde.
 
 Seja $T[i, \ell]$ o conjunto dos não terminais que derivam os $\ell$ terminais a partir da posição $i$:
 
-$$
+```math
 T[i, 1] = \{ A \mid A \to w_i \} \qquad
 T[i, \ell] = \{ A \mid A \to BC,\; B \in T[i, s],\; C \in T[i+s, \ell-s],\; 1 \leq s < \ell \}
-$$
+```
 
 ```text
 para ℓ := 1 até n:
@@ -358,10 +358,10 @@ $$
 
 Há dois jeitos de aceitar, os dois depois da palavra inteira:
 
-$$
+```math
 L(M) = \{ w \mid (q_0, w, Z) \vdash^* (f, \varepsilon, \gamma),\; f \in F \} \qquad
 N(M) = \{ w \mid (q_0, w, Z) \vdash^* (q, \varepsilon, \varepsilon) \}
-$$
+```
 
 por *estado final* e por *pilha vazia*. Um autômato tem uma linguagem de cada tipo, e elas podem ser
 diferentes, mas os dois jeitos descrevem as mesmas linguagens. Para ir do estado final à pilha vazia, ponha
@@ -415,9 +415,9 @@ dividem as suas caudas, e uma configuração ocupa espaço constante. `cfg run -
 início; um não terminal no topo dá lugar a uma das suas alternativas, sem leitura, e um terminal no topo é
 lido:
 
-$$
+```math
 \delta(q, \varepsilon, A) = \{ (q, \alpha) \mid A \to \alpha \} \qquad \delta(q, a, a) = \{ (q, \varepsilon) \}
-$$
+```
 
 As computações que esvaziam a pilha são as derivações mais à esquerda. Este é o esqueleto de um analisador
 descendente, com a escolha da alternativa ainda por fazer, e ele mostra o que a recursão à esquerda faz:
@@ -430,9 +430,9 @@ palavras que levam o autômato do estado $p$ ao estado $q$ enquanto ele tira $X$
 $p$ para $r$ que lê $a$ e põe $Y_1 \cdots Y_k$ no lugar de $X$ precisa tirar cada $Y_i$ depois disso,
 passando por alguns estados:
 
-$$
+```math
 [p, X, r_k] \to a\,[r, Y_1, r_1]\,[r_1, Y_2, r_2] \cdots [r_{k-1}, Y_k, r_k] \quad\text{para todos } r_1, \dots, r_k \in Q
-$$
+```
 
 e o símbolo inicial deriva $[q_0, Z, q]$ para cada $q$. É a *construção das triplas*. Pode haver $|Q|^k$
 produções para um movimento, e o kit escreve só as triplas que derivam alguma palavra e que o símbolo
@@ -470,7 +470,7 @@ $$
 u v^i w x^i y \in L \quad\text{para todo } i \geq 0
 $$
 
-**Exemplo.** $L = \{ a^n b^n c^n \mid n \geq 0 \}$ não é livre de contexto. Tome $z = a^p b^p c^p$. A parte
+**Exemplo.** $`L = \{ a^n b^n c^n \mid n \geq 0 \}`$ não é livre de contexto. Tome $z = a^p b^p c^p$. A parte
 $vwx$ tem no máximo $p$ símbolos, e não pode ter um $a$ e um $c$. Então $uv^2wx^2y$ tem mais de uma ou duas
 letras e não tem mais de uma terceira: não está em $L$, seja qual for a divisão.
 
@@ -481,7 +481,7 @@ máquina que pode voltar e ler o que escreveu: uma [máquina de Turing](decidabi
 |---|---|
 | $w \in L(G)$? | decidível: CYK |
 | $L(G)$ é vazia? é finita? | decidível: o símbolo inicial é produtivo; há um laço na forma normal |
-| $L(G_1) = L(G_2)$? $L(G) = \Sigma^*$? $G$ é ambígua? | indecidível |
+| $L(G_1) = L(G_2)$? $`L(G) = \Sigma^*`$? $G$ é ambígua? | indecidível |
 
 ## Erros comuns
 
@@ -505,9 +505,9 @@ máquina que pode voltar e ler o que escreveu: uma [máquina de Turing](decidabi
 3. Na tabela de `x+x*x`, por que T está na célula de `x*x` e não na de `x+x`?
 4. Converta $S \to a S b S \mid \varepsilon$ para a forma normal de Chomsky. Quantas produções DEL
    acrescenta a um lado direito de dois símbolos anuláveis?
-5. Crie um autômato para $\{ a^n b^{2n} \}$ e rode-o com `cfg run --trace`. Depois, faça com que ele aceite
+5. Crie um autômato para $`\{ a^n b^{2n} \}`$ e rode-o com `cfg run --trace`. Depois, faça com que ele aceite
    do outro jeito com `cfg toempty` ou `cfg tofinal`.
-6. Use o lema do bombeamento em $\{ ww \mid w \in \{a, b\}^* \}$, com $z = a^p b^p a^p b^p$.
+6. Use o lema do bombeamento em $`\{ ww \mid w \in \{a, b\}^* \}`$, com $z = a^p b^p a^p b^p$.
 
 ## Referências
 

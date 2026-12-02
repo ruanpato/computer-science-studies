@@ -101,9 +101,9 @@ erDiagram
 O passo 5 encontra uma redundância. O dono de um agendamento decorre do seu animal: a dependência
 funcional
 
-$$
+```math
 \texttt{fk\_animal\_id} \rightarrow \texttt{fk\_owner\_cpf}
-$$
+```
 
 vale por meio de `animal`, então `appointment.fk_user_cpf` repete o que o animal já diz, e nada mantém os
 dois iguais. As páginas leem os dois: a lista do `appointments.php` pega o nome de
@@ -167,11 +167,11 @@ as linhas.
 Um CPF tem nove dígitos e dois **dígitos verificadores**, calculados a partir dos outros, para que um erro
 de digitação seja pego antes de consultar o banco. Com $d_1, \dots, d_9$ os nove primeiros dígitos:
 
-$$
+```math
 v_1 = \left( 10 \sum_{i=1}^{9} (11 - i)\, d_i \bmod 11 \right) \bmod 10
 \qquad
 v_2 = \left( 10 \sum_{i=1}^{10} (12 - i)\, d_i \bmod 11 \right) \bmod 10, \quad d_{10} = v_1
-$$
+```
 
 Como $10 \equiv -1 \pmod{11}$, multiplicar por 10 é o mesmo que a regra usual "onze menos o resto, e 0
 quando isso dá 10 ou 11".

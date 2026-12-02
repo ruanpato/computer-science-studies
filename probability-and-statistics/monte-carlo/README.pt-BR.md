@@ -99,7 +99,7 @@ normal |...............:::--==+**#%%@@@@@@@@%%#**+==--:::...............|
   Poisson. Box e Muller transformam duas uniformes em duas normais.
 - **Teorema central do limite.** A média de $n$ sorteios tem desvio padrão $\sigma/\sqrt n$, e a distribuição dela tende à normal, num
   ritmo que depende de quão torta é a fonte. Sem variância não há teorema.
-- **Monte Carlo.** $\frac1n \sum g(X_i)$ estima $\mathrm{E}\,g(X)$ com erro padrão $\sigma_g/\sqrt n$, em qualquer número de dimensões.
+- **Monte Carlo.** $\frac1n \sum g(X_i)$ estima $`\mathrm{E}\,g(X)`$ com erro padrão $\sigma_g/\sqrt n$, em qualquer número de dimensões.
 - **Intervalo de confiança.** Uma receita que contém a verdade em 95% das amostras. A t substitui o 1,96 quando $\sigma$ vem da amostra.
 - **Proporção.** Wald, $\hat p \pm z\sqrt{\hat p(1 - \hat p)/n}$, falha quando poucos sucessos são esperados. Wilson inverte o teste, e
   Clopper-Pearson as caudas exatas.
@@ -117,7 +117,7 @@ exato onde existe um:
 
 | O que foi prometido | O que foi medido | Exato |
 |---|---:|---:|
-| 95%: $\bar x \pm 1{,}96\, s/\sqrt n$, cinco valores normais | 87,92% | 87,84% |
+| 95%: $`\bar x \pm 1{,}96\, s/\sqrt n`$, cinco valores normais | 87,92% | 87,84% |
 | 95%: o intervalo t, cinco valores normais | 95,19% | 95,00% |
 | 95%: o intervalo t, cinco valores exponenciais | 87,93% | |
 | 95%: o intervalo de Wald, 20 tentativas, $p = 0{,}02$ | 33,25% | 33,18% |

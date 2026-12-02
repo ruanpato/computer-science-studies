@@ -121,9 +121,9 @@ joins them everywhere. That is why a file of merges can name the tokens by their
 Let $P$ be the total length of the different pieces and $M$ the number of merges. Counting again at each step reads all
 the pieces $M$ times:
 
-$$
+```math
 T_{\text{recount}} = O(P\,M).
-$$
+```
 
 Each merge, however, changes only the pieces that have its pair. Keep the count of each pair, the set of pieces where it
 is, and a heap ordered by count. For the piece $w$, of length $|w|$, the work is $O(|w|)$ each time one of its pairs is
@@ -138,7 +138,7 @@ heap may have old entries: when one comes out, its count is compared with the cu
 This is enough because a count never rises after its pair enters the heap; a pair that gains occurrences has the token
 that was just made, and is new. In the work, updating learns 3,839 merges in less time than recounting takes for 50.
 
-Zouhar and others go further: with linked lists, a corpus of $N$ symbols takes $O(N \log M)$ instead of $O(N\,M)$.
+Zouhar and others go further: with linked lists, a corpus of $N$ symbols takes $O(N \log M)$ instead of $`O(N\,M)`$.
 
 ### In the code
 

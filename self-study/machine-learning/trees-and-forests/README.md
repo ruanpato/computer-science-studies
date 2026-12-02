@@ -155,7 +155,7 @@ fifteen, on 96.2%. A tree without limits, on 87.1%; a small one draws a box, 92.
   Gini impurity $G = 1 - \sum p_c^2$. A split is worth the impurity of the node minus the mean impurity of its
   children, weighted by their sizes; it is never negative.
 - **Decision tree.** At each node, try every threshold of every feature and keep the split worth the most;
-  $O(d\,n \log n)$ per node with sorted columns and cumulative counts. Its regions are boxes, and only the order of
+  $`O(d\,n \log n)`$ per node with sorted columns and cumulative counts. Its regions are boxes, and only the order of
   the values matters.
 - **Bagging and random forest.** The mean of $B$ trees with variance $\sigma^2$ and correlation $\rho$ has the
   variance $\rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2$. Bootstrap samples and random subsets of the features lower

@@ -28,9 +28,9 @@ Both kinds count ways of splitting $n$ different things into $k$ groups, none of
 
 Each number comes from two of the row above it. For $n \ge 1$ and $k \ge 1$,
 
-$$
+```math
 S(n, k) = k\,S(n-1, k) + S(n-1, k-1), \qquad c(n, k) = (n-1)\,c(n-1, k) + c(n-1, k-1),
-$$
+```
 
 with $S(0, 0) = c(0, 0) = 1$ and 0 whenever only one of $n$ and $k$ is 0. The work asks for:
 

@@ -118,13 +118,13 @@ Largest error: 0.0509 in a transition, 0.0998 in an emission.
 
 - **The model.** Hidden states follow a Markov chain, and each one emits a visible symbol:
   $P(o, q) = \pi_{q_1} b_{q_1}(o_1) \prod_{t \ge 2} a_{q_{t-1} q_t} b_{q_t}(o_t)$.
-- **Forward and backward.** $\alpha_t(j) = \big[\sum_i \alpha_{t-1}(i)\, a_{ij}\big] b_j(o_t)$ adds every way to
-  arrive in a state, and $\beta_t(i) = \sum_j a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)$ everything that can follow
+- **Forward and backward.** $`\alpha_t(j) = \big[\sum_i \alpha_{t-1}(i)\, a_{ij}\big] b_j(o_t)`$ adds every way to
+  arrive in a state, and $`\beta_t(i) = \sum_j a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)`$ everything that can follow
   it. Both cost $O(N^2 T)$, against the $N^T$ paths of the definition.
 - **Scaling and logarithms.** Two ways to keep the products from becoming zero: divide each row by its sum and
   add the logarithms of the sums, or add logarithms with $\ln \sum_i e^{x_i}$.
 - **Viterbi.** The same recurrence with a maximum in place of the sum, and the path read backwards:
-  $\delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big] b_j(o_t)$.
+  $`\delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big] b_j(o_t)`$.
 - **Posterior decoding.** The best state at each position, from $\gamma_t(i) = \alpha_t(i)\beta_t(i)/P(o)$. It
   gets more states right on average, and may give a path that is impossible; the coffee machine shows one.
 - **Baum-Welch.** Expected counts under the current model become the next model. The likelihood never goes

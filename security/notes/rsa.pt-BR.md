@@ -74,8 +74,8 @@ $$
 a x + b y = \gcd(a, b).
 $$
 
-Com $a = e$ e $b = \varphi(n)$ o mdc é 1, então $e x \equiv 1 \pmod{\varphi(n)}$ e $d = x \bmod
-\varphi(n)$.
+Com $a = e$ e $b = \varphi(n)$ o mdc é 1, então $e x \equiv 1 \pmod{\varphi(n)}$ e $`d = x \bmod
+\varphi(n)`$.
 
 ```text
 extended_gcd(a, b):
@@ -140,7 +140,7 @@ que é como as assinaturas RSA funcionam.
 
 $81^{103}$ tem uns 200 dígitos, e um expoente de 2048 bits dá um número que nenhum computador conseguiria
 escrever. O truque é reduzir módulo $n$ depois de cada multiplicação e usar os bits do expoente:
-$m^{d} = \prod_{i \,:\, d_i = 1} m^{2^i}$, onde $d_i$ é o bit $i$ de $d$, e cada $m^{2^{i+1}}$ é o quadrado
+$`m^{d} = \prod_{i \,:\, d_i = 1} m^{2^i}`$, onde $d_i$ é o bit $i$ de $d$, e cada $m^{2^{i+1}}$ é o quadrado
 de $m^{2^i}$.
 
 ```text

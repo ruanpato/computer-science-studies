@@ -35,9 +35,9 @@ $$
 Eleve ao quadrado e tire a média. O ruído novo é independente de $\hat f$, e o último termo tem média 0, então os
 três produtos cruzados somem:
 
-$$
+```math
 \mathbb E\,(y - \hat f)^2 = \underbrace{(\bar f - f)^2}_{\text{viés}^2} + \underbrace{\mathbb E\,(\hat f - \bar f)^2}_{\text{variância}} + \underbrace{\sigma^2}_{\text{ruído}} .
-$$
+```
 
 - O **viés** é errar do mesmo jeito todas as vezes: uma reta não consegue seguir uma curva.
 - A **variância** é errar de um jeito novo a cada vez: um modelo flexível segue o ruído que recebeu.

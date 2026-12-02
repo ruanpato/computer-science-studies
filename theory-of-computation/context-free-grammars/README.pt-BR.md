@@ -273,9 +273,9 @@ inicial novo, `P0`, tem ε, e `P` não.
 Na forma normal, um símbolo só deriva uma palavra de dois terminais ou mais por algum $A \to BC$, e uma
 tabela das partes da palavra, da mais curta à palavra inteira, decide a pertinência:
 
-$$
+```math
 T[i, \ell] = \{ A \mid A \to BC,\; B \in T[i, s],\; C \in T[i+s, \ell-s],\; 1 \leq s < \ell \}
-$$
+```
 
 Ele leva tempo $O(n^3 \cdot |G|)$ para uma palavra de $n$ terminais. Cada célula lembra a primeira produção
 e o primeiro corte achados para cada símbolo, de onde se lê a árvore. No exemplo acima, `x+x` é um `E` e não

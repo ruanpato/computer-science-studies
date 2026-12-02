@@ -16,7 +16,7 @@ exemplo abaixo, e os [modelos ocultos de Markov](hidden-markov-models.pt-BR.md),
 
 ## k-means
 
-Escolha $k$ centros $\mu_1, \dots, \mu_k$ e entregue cada amostra a um deles, $z_i \in \{1, \dots, k\}$, de modo que a
+Escolha $k$ centros $\mu_1, \dots, \mu_k$ e entregue cada amostra a um deles, $`z_i \in \{1, \dots, k\}`$, de modo que a
 **inércia** seja pequena:
 
 $$
@@ -47,8 +47,8 @@ Seis caracóis num muro, em 1, 2, 3, 10, 11 e 12 cm, e dois centros que começam
 
 | Passo | Centros | Grupos | $J$ |
 |---|---|---|---:|
-| atribuir | 1 e 2 | $\{1\}$ e $\{2, 3, 10, 11, 12\}$ | 246,00 |
-| atualizar, atribuir | 1 e 7,6 | $\{1, 2, 3\}$ e $\{10, 11, 12\}$ | 41,68 |
+| atribuir | 1 e 2 | $`\{1\}`$ e $`\{2, 3, 10, 11, 12\}`$ | 246,00 |
+| atualizar, atribuir | 1 e 7,6 | $`\{1, 2, 3\}`$ e $`\{10, 11, 12\}`$ | 41,68 |
 | atualizar, atribuir | 2 e 11 | os mesmos | 4,00 |
 
 ### Onde começar
@@ -147,14 +147,14 @@ $10^{-18}$ ao lado de entradas de tamanho 1, que têm 16 dígitos, e some: o mé
 de $3 \cdot 10^{-31}$, e a SVD dá o $10^{-9}$ com seis dígitos.
 
 **A SVD por rotações de Jacobi.** Tome duas colunas $a$ e $b$ de uma matriz e gire-as no plano delas pelo ângulo $\theta$
-que as torna ortogonais, com $\tan 2\theta = 2\, a^\top b / (b^\top b - a^\top a)$. Visite todos os pares, de novo e de
+que as torna ortogonais, com $`\tan 2\theta = 2\, a^\top b / (b^\top b - a^\top a)`$. Visite todos os pares, de novo e de
 novo, até nenhum par precisar girar. As colunas são então $U\Sigma$, os comprimentos delas são os valores singulares, e
 o produto das rotações é $V$. Uma fatoração QR antes deixa só um triângulo pequeno para trabalhar.
 
 ### Exemplo resolvido
 
 Os pontos $(0, 0)$, $(1, 2)$, $(2, 4)$. As variâncias são 1 e 4 e a covariância é 2, então
-$S = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, com os autovalores 5 e 0. A primeira componente é
+$`S = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}`$, com os autovalores 5 e 0. A primeira componente é
 $(1, 2)/\sqrt 5$, ela explica tudo, e as coordenadas dos pontos ao longo dela são $-\sqrt 5, 0, \sqrt 5$.
 
 Os 1.797 dígitos (`run pca`): uma componente explica 14,9% da variância, duas 28,5%, dez 73,8% e quarenta 98,8%. Com 10
@@ -178,10 +178,10 @@ números em vez de 64, um 3 ainda é um 3.
 Uma história de como os dados foram feitos: para cada amostra, sorteie uma componente $z_i$ com as probabilidades
 $\pi_1, \dots, \pi_k$, e depois sorteie $x_i$ da gaussiana dessa componente. Só $x_i$ é visto. A densidade é
 
-$$
+```math
 p(x) = \sum_{k} \pi_k\, \mathcal N(x \mid \mu_k, \Sigma_k), \qquad
 \mathcal N(x \mid \mu, \Sigma) = \frac{\exp\bigl(-\frac12 (x - \mu)^\top \Sigma^{-1} (x - \mu)\bigr)}{(2\pi)^{d/2} |\Sigma|^{1/2}} .
-$$
+```
 
 Se os $z_i$ fossem conhecidos, aprender seria uma média e uma covariância por grupo. Se os parâmetros fossem conhecidos,
 a regra de Bayes daria a probabilidade de cada $z_i$. Nenhum dos dois é, e a maximização da expectativa, **EM**, alterna
@@ -194,17 +194,17 @@ $\ell(\theta) = \sum_i \ln \sum_k \pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)$. A
 de resolver isso. Tome quaisquer probabilidades $r_{ik}$ com $\sum_k r_{ik} = 1$ e use a concavidade do logaritmo
 (desigualdade de Jensen):
 
-$$
+```math
 \ell(\theta) = \sum_i \ln \sum_k r_{ik} \frac{\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)}{r_{ik}}
 \;\ge\; \sum_i \sum_k r_{ik} \ln \frac{\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)}{r_{ik}} = F(r, \theta) .
-$$
+```
 
 **Passo E: aumentar $F$ em $r$.** A folga $\ell - F$ é zero quando a fração não depende de $k$, isto é, quando $r_{ik}$ é
 proporcional a $\pi_k \mathcal N(x_i \mid \mu_k, \Sigma_k)$:
 
-$$
+```math
 r_{ik} = \frac{\pi_k\, \mathcal N(x_i \mid \mu_k, \Sigma_k)}{\sum_l \pi_l\, \mathcal N(x_i \mid \mu_l, \Sigma_l)} = P(z_i = k \mid x_i, \theta) .
-$$
+```
 
 São as **responsabilidades**, e são a regra de Bayes: $\pi_k$ é a priori, a densidade é a verossimilhança, e $r_{ik}$ é
 a posteriori.
@@ -218,7 +218,7 @@ $$
 Seja $N_k = \sum_i r_{ik}$, o número esperado de amostras da componente $k$.
 
 - **Médias.** $\partial F / \partial \mu_k = \Sigma_k^{-1} \sum_i r_{ik} (x_i - \mu_k) = 0$ dá
-  $\mu_k = \frac{1}{N_k} \sum_i r_{ik}\, x_i$.
+  $`\mu_k = \frac{1}{N_k} \sum_i r_{ik}\, x_i`$.
 - **Covariâncias.** Com $\Lambda = \Sigma_k^{-1}$, use $\partial \ln|\Lambda| / \partial \Lambda = \Lambda^{-1}$ e
   $\partial (u^\top \Lambda u)/\partial \Lambda = u u^\top$. Então
   $\frac12 \sum_i r_{ik} \bigl( \Sigma_k - (x_i - \mu_k)(x_i - \mu_k)^\top \bigr) = 0$ dá
@@ -293,10 +293,10 @@ Cada iteração fatora $k$ covariâncias e resolve para $n$ amostras: $O(k d^3 +
 
 Fixe pesos iguais e $\Sigma_k = \varepsilon I$ para todas as componentes. Então
 
-$$
+```math
 r_{ik} = \frac{\exp(-\lVert x_i - \mu_k \rVert^2 / 2\varepsilon)}{\sum_l \exp(-\lVert x_i - \mu_l \rVert^2 / 2\varepsilon)}
 \;\xrightarrow{\;\varepsilon \to 0\;}\; \begin{cases} 1 & \text{se } \mu_k \text{ é o centro mais próximo} \\ 0 & \text{caso contrário,} \end{cases}
-$$
+```
 
 e o passo M das médias é a média de cada grupo. O algoritmo de Lloyd é o EM para grupos redondos da mesma largura, com
 certeza no lugar de probabilidades. Isso explica tanto a rapidez dele quanto a cegueira para grupos compridos.
@@ -323,7 +323,7 @@ flowchart LR
 
 Se toda linha de $A$ é $\pi$, o passado não diz nada e o modelo é a mistura. Então $\gamma_t(k)$ do forward-backward tem
 de ser $r_{tk}$, $\ln P(o)$ tem de ser $\ell$, e os movimentos esperados $\xi_t(j, k)$ têm de ser
-$r_{tj}\, r_{t+1,k}$. `run hmm` entrega a mistura das meias ao código daquele trabalho, e os dois concordam até o
+$`r_{tj}\, r_{t+1,k}`$. `run hmm` entrega a mistura das meias ao código daquele trabalho, e os dois concordam até o
 arredondamento. O Baum-Welch também é EM: o passo E dele precisa das duas passadas porque os estados estão amarrados uns
 aos outros, e o passo M é de novo uma fração de contagens esperadas.
 

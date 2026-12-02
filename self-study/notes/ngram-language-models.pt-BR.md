@@ -56,16 +56,16 @@ $|V|$.
 A estimativa que torna o texto de treino o mais provável é a frequência relativa, com $h$ o histórico de
 $n - 1$ palavras e $c(\cdot)$ uma contagem no texto de treino preenchido:
 
-$$
+```math
 P_{\mathrm{MLE}}(w \mid h) = \frac{c(h\,w)}{c(h)}, \qquad c(h) = \sum_{w} c(h\,w).
-$$
+```
 
 ### Exemplo resolvido
 
 O corpus tem três frases: *o gato come*, *o pato come*, *o gato dorme*. Com bigramas, o vocabulário é
 fechado (toda palavra é conhecida) e tem $|V| = 6$ alvos: come, dorme, gato, o, pato e `</s>`.
 
-| Contexto $h$ | Seguidores e contagens $c(h\,w)$ | $c(h)$ |
+| Contexto $h$ | Seguidores e contagens $`c(h\,w)`$ | $c(h)$ |
 |---|---|---|
 | `<s>` | o 3 | 3 |
 | o | gato 2, pato 1 | 3 |
@@ -91,19 +91,19 @@ não foi.
 
 Finja que todo n-grama possível foi visto $k$ vezes a mais do que foi:
 
-$$
+```math
 P_{\mathrm{add}\text{-}k}(w \mid h) = \frac{c(h\,w) + k}{c(h) + k\,|V|}.
-$$
+```
 
-$k = 1$ é a **suavização de Laplace**. No exemplo, $P(\text{dorme} \mid \text{pato}) = (0 + 1)/(1 + 6) =
-1/7$, e *o pato dorme* recebe
+$k = 1$ é a **suavização de Laplace**. No exemplo, $`P(\text{dorme} \mid \text{pato}) = (0 + 1)/(1 + 6) =
+1/7`$, e *o pato dorme* recebe
 
 $$
 P = \frac{4}{9}\cdot\frac{2}{9}\cdot\frac{1}{7}\cdot\frac{2}{7} = \frac{16}{3969}.
 $$
 
-A parte de um contexto que vai para palavras não vistas é $k\,(|V| - N_{1+}(h\,\cdot))/(c(h) + k|V|)$, em que
-$N_{1+}(h\,\cdot)$ é o número de palavras diferentes vistas depois de $h$. Com $|V| = 8000$ e um contexto visto
+A parte de um contexto que vai para palavras não vistas é $`k\,(|V| - N_{1+}(h\,\cdot))/(c(h) + k|V|)`$, em que
+$`N_{1+}(h\,\cdot)`$ é o número de palavras diferentes vistas depois de $h$. Com $|V| = 8000$ e um contexto visto
 5 vezes, Laplace dá mais de 99,8% da probabilidade a palavras que nunca vieram depois dele. Por isso, na
 comparação do trabalho, Laplace *piora* quando a ordem cresce; um $k$ menor, escolhido no texto de
 validação, diminui o estrago, mas não o tira.
@@ -114,15 +114,15 @@ validação, diminui o estrago, mas não o tira.
 
 Contagens vistas uma ou duas vezes são infladas pela sorte; contagens de milhares, não. O **desconto
 absoluto** subtrai o mesmo número pequeno $d$, entre 0 e 1, de toda contagem que não é zero, e entrega o total
-retirado, $d\,N_{1+}(h\,\cdot)$, a uma distribuição de ordem mais baixa $P(w \mid h')$, em que $h'$ é $h$ sem a
+retirado, $`d\,N_{1+}(h\,\cdot)`$, a uma distribuição de ordem mais baixa $P(w \mid h')$, em que $h'$ é $h$ sem a
 primeira palavra:
 
-$$
+```math
 P(w \mid h) = \frac{\max(c(h\,w) - d,\ 0)}{c(h)} + \frac{d\,N_{1+}(h\,\cdot)}{c(h)}\;P(w \mid h').
-$$
+```
 
-A soma dá um: os primeiros termos somam $(c(h) - d\,N_{1+}(h\,\cdot))/c(h)$, e o segundo vale
-$d\,N_{1+}(h\,\cdot)/c(h)$ vezes uma distribuição que soma um.
+A soma dá um: os primeiros termos somam $`(c(h) - d\,N_{1+}(h\,\cdot))/c(h)`$, e o segundo vale
+$`d\,N_{1+}(h\,\cdot)/c(h)`$ vezes uma distribuição que soma um.
 
 ### Contagens de continuação
 
@@ -131,13 +131,13 @@ uma palavra aparece, mas **em quantos contextos diferentes** ela aparece. "Paulo
 brasileiros, mas quase sempre depois de "São"; como palpite depois de um contexto nunca visto, é fraco. O
 Kneser-Ney troca as contagens de toda ordem abaixo da mais alta por **contagens de continuação**:
 
-$$
+```math
 N_{1+}(\cdot\,h\,w) = \bigl|\{x : c(x\,h\,w) > 0\}\bigr|,
 \qquad
 P_{\mathrm{cont}}(w \mid h) \text{ usa } N_{1+}(\cdot\,h\,w) \text{ no lugar de } c(h\,w).
-$$
+```
 
-Para unigramas, $P_{\mathrm{cont}}(w) \propto N_{1+}(\cdot\,w)$, o número de palavras diferentes vistas antes de
+Para unigramas, $`P_{\mathrm{cont}}(w) \propto N_{1+}(\cdot\,w)`$, o número de palavras diferentes vistas antes de
 $w$.
 
 ### Kneser-Ney interpolado
@@ -145,10 +145,10 @@ $w$.
 Juntando as duas ideias, com $c_{\mathrm{KN}}$ a contagem na ordem mais alta e a contagem de continuação
 abaixo dela:
 
-$$
+```math
 P_{\mathrm{KN}}(w \mid h) = \frac{\max(c_{\mathrm{KN}}(h\,w) - d,\ 0)}{\sum_v c_{\mathrm{KN}}(h\,v)}
 + \frac{d\,\bigl|\{v : c_{\mathrm{KN}}(h\,v) > 0\}\bigr|}{\sum_v c_{\mathrm{KN}}(h\,v)}\;P_{\mathrm{KN}}(w \mid h').
-$$
+```
 
 A recursão termina na distribuição uniforme $1/|V|$, para que uma palavra nunca vista ainda receba uma parte.
 Um contexto nunca visto numa ordem passa tudo para a ordem de baixo.
@@ -162,14 +162,14 @@ flowchart LR
 
 ### Exemplo resolvido
 
-Bigramas das três frases, $d = 1/2$. As contagens de continuação são $N_{1+}(\cdot\,w) = 1$ para o, gato,
+Bigramas das três frases, $d = 1/2$. As contagens de continuação são $`N_{1+}(\cdot\,w) = 1`$ para o, gato,
 pato e dorme, e 2 para come (depois de gato e depois de pato) e `</s>` (depois de come e depois de dorme): 8
 no total, sobre 6 palavras diferentes. O nível de unigramas é
 
-$$
+```math
 P_1(w) = \frac{\max(N_{1+}(\cdot\,w) - \tfrac12,\ 0)}{8} + \frac{\tfrac12 \cdot 6}{8}\cdot\frac{1}{6},
 \qquad P_1(\text{pato}) = \tfrac{1}{16} + \tfrac{1}{16} = \tfrac18,\quad P_1(\text{come}) = \tfrac{3}{16} + \tfrac{1}{16} = \tfrac14.
-$$
+```
 
 Então, para *o pato dorme*:
 
@@ -194,7 +194,7 @@ A forma de **backoff**, a que Kneser e Ney publicaram, mantém a estimativa desc
 e usa a ordem mais baixa *só* onde não foi, multiplicada por um peso $\alpha(h)$ escolhido para que o todo
 some um:
 
-$$
+```math
 P_{\mathrm{BO}}(w \mid h) =
 \begin{cases}
 \dfrac{c(h\,w) - d}{c(h)} & \text{se } c(h\,w) > 0,\\[2ex]
@@ -202,7 +202,7 @@ P_{\mathrm{BO}}(w \mid h) =
 \end{cases}
 \qquad
 \alpha(h) = \frac{d\,N_{1+}(h\,\cdot)/c(h)}{1 - \sum_{w : c(h\,w) > 0} P_{\mathrm{BO}}(w \mid h')}.
-$$
+```
 
 Depois de *pato* só *come* foi visto: $P(\text{come} \mid \text{pato}) = 1/2$, e
 $\alpha = \frac{1/2}{1 - 1/4} = \frac23$, então $P(\text{dorme} \mid \text{pato}) = \frac23\cdot\frac18 = \frac{1}{12}$.
@@ -213,7 +213,7 @@ ordens.
 
 Contar lê cada um dos $N$ tokens uma vez por ordem: tempo $O(nN)$, e memória para cada n-grama distinto de
 cada ordem. Uma probabilidade desce os $n$ níveis, $O(n)$ consultas a dicionário. Uma distribuição inteira
-sobre o vocabulário, necessária para sortear ou ordenar palavras, custa $O(n\,|V|)$.
+sobre o vocabulário, necessária para sortear ou ordenar palavras, custa $`O(n\,|V|)`$.
 
 ### No código
 
@@ -226,9 +226,9 @@ a tabela de contagens de continuação (`NgramCounts.continuation`). `models.py`
 Um modelo é medido pela probabilidade que dá a um texto que não viu. A **perplexidade** é essa probabilidade,
 invertida e normalizada pelo número $N$ de tokens previstos (toda palavra e todo `</s>`):
 
-$$
+```math
 \mathrm{PP} = P(w_1 \dots w_N)^{-1/N} = \exp\!\Bigl(-\frac{1}{N}\sum_{i=1}^{N} \ln P(w_i \mid h_i)\Bigr) = 2^{H},
-$$
+```
 
 em que $H$ é a entropia cruzada em bits por token. Um modelo que espalha o palpite igualmente entre $k$
 palavras a cada passo tem perplexidade $k$; menor é melhor, e um único zero a torna infinita.

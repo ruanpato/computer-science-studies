@@ -37,10 +37,10 @@ adds to that.
 The states are the tags $t_1 \dots t_n$ and the symbols the words $w_1 \dots w_n$. A sentence starts after a
 marker and ends in another one, which the last tag must be able to reach:
 
-$$
+```math
 P(w, t) = \prod_{i=1}^{n} P(t_i \mid t_{i-1})\, P(w_i \mid t_i) \;\cdot\; P(\text{end} \mid t_n),
 \qquad t_0 = \text{start}.
-$$
+```
 
 Here nothing is hidden in training: the corpus has the tags, so learning is counting, and Baum-Welch is not
 needed. The tags are hidden only for new sentences, where Viterbi finds the sequence with the largest product.
@@ -51,9 +51,9 @@ A pair of tags that never came together in training has count zero, and one zero
 cure is the one of the Beta-Binomial model, with more than two outcomes. Start from a prior distribution $p$
 worth $s$ imagined observations, and add the counts $n_k$, whose total is $n$:
 
-$$
+```math
 \hat p_k = \frac{n_k + s\,p_k}{n + s}.
-$$
+```
 
 This is the mean of a Dirichlet posterior. With many counts it is close to $n_k / n$, and with none it is the
 prior. The prior of each context is the estimate of a shorter context: for a transition, the share of each tag
@@ -82,7 +82,7 @@ P(\text{end} \mid \text{VERB}) = \frac{2 + 3/13}{4} = \frac{29}{52},
 $$
 
 and $P(\text{end} \mid \text{PRON}) = (1 + 3/13)/2 = 8/13$. For the words, use Bayes' rule, which will also serve
-for unknown words: $P(w \mid t) = P(t \mid w)\, P(w) / P(t)$. The factor $P(w)$ is the same for every tag of
+for unknown words: $`P(w \mid t) = P(t \mid w)\, P(w) / P(t)`$. The factor $P(w)$ is the same for every tag of
 the same word, so the score of a word is $P(t \mid w)/P(t)$. For *nada* it is $(2/3)/(3/10) = 20/9$ as a verb and
 $(1/3)/(1/10) = 10/3$ as a pronoun: rarer, but pronouns are rarer still.
 

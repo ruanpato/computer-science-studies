@@ -121,8 +121,8 @@ flowchart TD
 | B2 | s, i | s, i | i, s | i, s |
 | L2 | s | — | s | — |
 
-The first round gives $\mathit{in}[L2] = \{s\}$ and $\mathit{in}[B2] = \{s, i\}$; then
-$\mathit{out}[L1] = \{s, i\}$, and so on until a round changes nothing. After the loop only `s` is live:
+The first round gives $`\mathit{in}[L2] = \{s\}`$ and $`\mathit{in}[B2] = \{s, i\}`$; then
+$`\mathit{out}[L1] = \{s, i\}`$, and so on until a round changes nothing. After the loop only `s` is live:
 `i` may live in a register that `print` reuses.
 
 ### Cost

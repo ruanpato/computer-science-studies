@@ -119,13 +119,13 @@ depois perguntando "aah?" com o pitch subindo.
 
 - **Arquivos WAV.** Um contêiner RIFF de blocos (chunks); o bloco `fmt ` dá a codificação, e o bloco `data`
   as amostras intercaladas, escaladas aqui para $[-1, 1)$: uma amostra $s$ de 16 bits vira $s / 32768$.
-- **A FFT.** $X[k] = \sum_n x[n]\, e^{-2\pi i k n / N}$; para uma potência de dois, o algoritmo radix-2 de
+- **A FFT.** $`X[k] = \sum_n x[n]\, e^{-2\pi i k n / N}`$; para uma potência de dois, o algoritmo radix-2 de
   Cooley-Tukey em $O(N \log N)$; para qualquer outro tamanho, o algoritmo de Bluestein, que transforma a DFT
   numa convolução feita com FFTs de potência de dois.
 - **A STFT.** Quadros de $N$ amostras a cada $H$ amostras, cada um multiplicado por uma janela de Hann
   periódica e transformado; o espectrograma é $|X[k, t]|^2$, mostrado em dB. A sobreposição e soma ponderada
   inverte a STFT exatamente.
-- **Pré-ênfase e filtros.** $y[n] = x[n] - 0{,}97\,x[n-1]$; filtros RC passa-baixa e passa-alta de primeira
+- **Pré-ênfase e filtros.** $`y[n] = x[n] - 0{,}97\,x[n-1]`$; filtros RC passa-baixa e passa-alta de primeira
   ordem; filtros FIR de sinc janelado; a resposta $H(e^{i\omega}) = B(e^{i\omega}) / A(e^{i\omega})$.
 - **O banco de filtros mel.** Triângulos com bordas igualmente espaçadas na escala mel de Slaney ou do HTK,
   cada um dividido pela metade da sua base, se pedido.

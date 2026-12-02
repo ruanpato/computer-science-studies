@@ -208,9 +208,9 @@ Let a leaf have from $m$ to $M$ keys and an inner page from $c$ to $C$ children.
 $2 c^{h-2} m$ keys, when $h \geq 2$, and at most $C^{h-1} M$. With pages of 4096 bytes and keys of 14 bytes, $m = 145$,
 $M = 291$, $c = 114$ and $C = 227$, so a tree with three levels has
 
-$$
+```math
 \text{from } 2 \times 114 \times 145 = 33\,060 \text{ to } 227^2 \times 291 = 14\,994\,939 \text{ keys.}
-$$
+```
 
 | Operation | Pages read |
 |---|---|

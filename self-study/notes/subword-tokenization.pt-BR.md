@@ -120,9 +120,9 @@ une os une em toda parte. É por isso que um arquivo de fusões pode dar nome ao
 Seja $P$ o comprimento total dos pedaços diferentes e $M$ o número de fusões. Contar de novo a cada passo lê todos os pedaços $M$
 vezes:
 
-$$
+```math
 T_{\text{recontar}} = O(P\,M).
-$$
+```
 
 Cada fusão, porém, muda só os pedaços que têm o par dela. Guarde a contagem de cada par, o conjunto dos pedaços em que ele está, e
 um heap ordenado pela contagem. Para o pedaço $w$, de comprimento $|w|$, o trabalho é $O(|w|)$ cada vez que um par dele é juntado, o
@@ -137,7 +137,7 @@ entradas velhas: quando uma sai, a contagem dela é comparada com a atual, e ela
 contagem nunca sobe depois que o par entra no heap; um par que ganha ocorrências tem o token que acabou de ser feito, e é novo. No
 trabalho, atualizar aprende 3.839 fusões em menos tempo do que recontar leva para 50.
 
-Zouhar e outros vão além: com listas encadeadas, um corpus de $N$ símbolos leva $O(N \log M)$ em vez de $O(N\,M)$.
+Zouhar e outros vão além: com listas encadeadas, um corpus de $N$ símbolos leva $O(N \log M)$ em vez de $`O(N\,M)`$.
 
 ### No código
 

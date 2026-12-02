@@ -159,12 +159,12 @@ that, so the 4-3-2 network needs its hidden layer. The features are standardised
 **Step 1, one neuron.** A weighted sum of the inputs and a bias goes through the sigmoid, which turns any
 number into a probability:
 
-$$
+```math
 z = \mathbf{w} \cdot \mathbf{x} + b, \qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \sigma'(z) = \sigma(z)\,(1 - \sigma(z))
-$$
+```
 
 **Step 2, gradient descent.** The binary cross-entropy measures how far the outputs are from the labels
-$y \in \{0, 1\}$ over $n$ samples. Its derivative with respect to $z$ is simply $a - y$, so the gradient
+$`y \in \{0, 1\}`$ over $n$ samples. Its derivative with respect to $z$ is simply $a - y$, so the gradient
 is short, and each epoch moves the weights a step $\eta$ against it:
 
 $$
@@ -173,50 +173,50 @@ L = -\frac{1}{n} \sum_{i=1}^{n} \left[ y_i \ln a_i + (1 - y_i) \ln (1 - a_i) \ri
 \frac{\partial L}{\partial b} = \frac{1}{n} \sum_{i} (a_i - y_i)
 $$
 
-$$
+```math
 \mathbf{w} \leftarrow \mathbf{w} - \eta \, \frac{\partial L}{\partial \mathbf{w}}, \qquad b \leftarrow b - \eta \, \frac{\partial L}{\partial b}
-$$
+```
 
 **Step 3, forward computation.** With the samples as the rows of $A^{[0]} = X$, layer $l$ multiplies by
 its weight matrix $W^{[l]}$, of shape (units of layer $l-1$) × (units of layer $l$), adds its bias and
 applies its activation. For the 4-3-2 network, $W^{[1]}$ is 4×3 and $W^{[2]}$ is 3×2:
 
-$$
+```math
 Z^{[l]} = A^{[l-1]} W^{[l]} + \mathbf{b}^{[l]}, \qquad A^{[l]} = f\!\left(Z^{[l]}\right), \qquad l = 1, 2
-$$
+```
 
 **Step 4, backpropagation.** The chain rule, applied from the output back. For one sample with column
 vectors, $\boldsymbol{\delta}^{[l]} = \partial L / \partial \mathbf{z}^{[l]}$; with a sigmoid output and the
 cross-entropy, $\boldsymbol{\delta}^{[2]} = \mathbf{a}^{[2]} - \mathbf{y}$:
 
-$$
+```math
 \boldsymbol{\delta}^{[l]} = \left( W^{[l+1]} \boldsymbol{\delta}^{[l+1]} \right) \odot f'\!\left(\mathbf{z}^{[l]}\right), \qquad
 \frac{\partial L}{\partial W^{[l]}} = \mathbf{a}^{[l-1]} \left(\boldsymbol{\delta}^{[l]}\right)^{\top}, \qquad
 \frac{\partial L}{\partial \mathbf{b}^{[l]}} = \boldsymbol{\delta}^{[l]}
-$$
+```
 
 For a batch, the rows of $\Delta^{[l]}$ are the deltas of the samples, divided by $n$ at the output, and
 the outer products become one matrix product each. The batch gradient is the mean of the gradients of its
 samples, which `backprop` checks:
 
-$$
+```math
 \Delta^{[2]} = \frac{1}{n}\left(A^{[2]} - Y\right), \qquad
 \Delta^{[l]} = \left( \Delta^{[l+1]} W^{[l+1]\top} \right) \odot f'\!\left(Z^{[l]}\right), \qquad
 \frac{\partial L}{\partial W^{[l]}} = A^{[l-1]\top} \Delta^{[l]}
-$$
+```
 
 **Step 5, gradient checking.** Each parameter is moved by $\pm h$ and the loss recomputed. The central
 difference has an error of order $h^2$, and the relative error between it and the analytic gradient is
 about $10^{-8}$ when backpropagation is right and near 1 when it is wrong:
 
-$$
+```math
 \frac{\partial L}{\partial \theta_j} \approx \frac{L(\theta + h\,\mathbf{e}_j) - L(\theta - h\,\mathbf{e}_j)}{2h}, \qquad
 \text{error} = \frac{|g - \tilde g|}{|g| + |\tilde g|}
-$$
+```
 
 **Step 6, training.** Mini-batches of 20 samples, $\eta = 0.5$, 400 epochs: the loss on `mood` falls from
 1.45 to 0.14 and the accuracy rises from 48 % to 98 %. The initial weights are drawn from
-$U(-r, r)$ with $r = \sqrt{2 / (\text{fan}_\text{in} + \text{fan}_\text{out})}$ for sigmoid networks (Glorot's
+$U(-r, r)$ with $`r = \sqrt{2 / (\text{fan}_\text{in} + \text{fan}_\text{out})}`$ for sigmoid networks (Glorot's
 rule, with the factor scikit-learn uses), so that no unit starts saturated.
 
 **Momentum.** `--momentum` keeps a velocity that accumulates the past steps, which crosses flat regions
@@ -270,7 +270,7 @@ A failure prints the difference with the expected file, or the output of the com
   largest difference between the weights after each epoch (about $10^{-15}$); `--problem digits` does the
   same with a softmax network of 64-32-10 units.
 - **Learning rate and momentum experiments**: `python -m neuralnet experiments` trains the same network
-  from the same weights with $\eta \in \{0.5, 2, 30\}$ and $\mu \in \{0, 0.5, 0.9\}$, and shows when each
+  from the same weights with $`\eta \in \{0.5, 2, 30\}`$ and $`\mu \in \{0, 0.5, 0.9\}`$, and shows when each
   reaches a loss of 0.5; with $\eta = 30$ the steps overshoot and the loss stays high.
 - **Squared error against cross-entropy**: `python -m neuralnet descent --loss mse` keeps the factor
   $\sigma'(z)$ in the gradient, and the same neuron learns more slowly.

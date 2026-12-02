@@ -139,8 +139,8 @@ cada um custa, só se mede com consultas e julgamentos.
 
 Numere os documentos a partir de 0. Para cada termo $t$, o índice tem uma **lista de postagens**: os
 documentos que o contêm, em ordem, cada um com o número de ocorrências e as posições delas. O comprimento da
-lista é a **frequência de documentos** $\mathrm{df}_t$, e o número de ocorrências no documento $d$ é a
-**frequência do termo** $\mathrm{tf}_{t,d}$.
+lista é a **frequência de documentos** $`\mathrm{df}_t`$, e o número de ocorrências no documento $`d`$ é a
+**frequência do termo** $`\mathrm{tf}_{t,d}`$.
 
 ### Como funciona
 
@@ -170,7 +170,7 @@ depois do último do campo anterior, para que nenhuma frase passe de um para o o
 ### Custo
 
 Construir leva tempo proporcional ao número de tokens $N$. Uma consulta de uma palavra lê uma lista e leva
-tempo proporcional a $\mathrm{df}_t$, e não a $N$: essa é a razão de ser do índice. Ele tem uma postagem por
+tempo proporcional a $`\mathrm{df}_t`$, e não a $N$: essa é a razão de ser do índice. Ele tem uma postagem por
 par de termo e documento e uma posição por token indexado.
 
 ### No código

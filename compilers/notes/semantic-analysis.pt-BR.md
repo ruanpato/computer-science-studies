@@ -31,16 +31,16 @@ Terminais só têm atributos sintetizados, que vêm do analisador léxico: `IDEN
 
 As regras de uma soma em Tatu, com `sum₁` para a ocorrência de `sum` no corpo:
 
-$$
+```math
 \mathit{sum} \to \mathit{sum}_1 \;\texttt{+}\; \mathit{product}
 \qquad
 \begin{aligned}
 \mathit{sum}_1.\mathit{env} &= \mathit{sum}.\mathit{env} \qquad
-\mathit{product}.\mathit{env} = \mathit{sum}.\mathit{env}\\
-\mathit{sum}.\mathit{type} &= \mathtt{int} \quad\text{(depois de checar que os dois operandos são int)}\\
+\mathit{product}.\mathit{env} = \mathit{sum}.\mathit{env}\cr
+\mathit{sum}.\mathit{type} &= \mathtt{int} \quad\text{(depois de checar que os dois operandos são int)}\cr
 \mathit{sum}.\mathit{val} &= \mathit{fold}(+,\ \mathit{sum}_1.\mathit{val},\ \mathit{product}.\mathit{val})
 \end{aligned}
-$$
+```
 
 Para `int main() { return 2 + 3 * 4; }`, a parte da árvore de derivação da expressão, depois do cálculo dos atributos,
 com cada cadeia de filhos únicos escrita numa linha (`sema tree --cst` imprime a árvore inteira):
@@ -270,10 +270,10 @@ Um atributo sintetizado $\mathit{val}$ guarda o valor de uma expressão quando e
 programa rodar, e $\bot$ caso contrário. O cálculo precisa dar o que a máquina calcularia: para ints de
 32 bits,
 
-$$
+```math
 a \oplus b = \big((a \oplus_{\mathbb{Z}} b + 2^{31}) \bmod 2^{32}\big) - 2^{31}
 \qquad \oplus \in \{+, -, \times\}
-$$
+```
 
 então $2147483647 + 1 = -2147483648$, e a divisão trunca em direção a zero: $-7 / 2 = -3$,
 $-7 \bmod 2 = -1$. Tatu usa $\mathit{val}$ para exigir valores iniciais constantes nas globais, para

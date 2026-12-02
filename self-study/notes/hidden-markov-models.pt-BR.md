@@ -39,9 +39,9 @@ flowchart LR
 Assim, a probabilidade de um caminho $q = q_1 \dots q_T$ junto com os símbolos $o = o_1 \dots o_T$ é um
 simples produto:
 
-$$
+```math
 P(o, q) = \pi_{q_1}\, b_{q_1}(o_1) \prod_{t=2}^{T} a_{q_{t-1} q_t}\, b_{q_t}(o_t).
-$$
+```
 
 ### Exemplo resolvido
 
@@ -75,24 +75,24 @@ $P(o) = \sum_q P(o, q) = 0{,}0244$.
 ### Como funciona
 
 Muitos caminhos têm o mesmo começo, e o algoritmo **forward** soma esses começos uma vez só. Seja
-$\alpha_t(i) = P(o_1 \dots o_t,\; q_t = i)$: a probabilidade do que foi visto até $t$ e de estar agora no
+$`\alpha_t(i) = P(o_1 \dots o_t,\; q_t = i)`$: a probabilidade do que foi visto até $t$ e de estar agora no
 estado $i$. Para estar em $j$ em $t$, o processo estava em algum $i$ em $t - 1$, passou para $j$ e lá emitiu
 $o_t$:
 
-$$
+```math
 \alpha_1(i) = \pi_i\, b_i(o_1), \qquad
 \alpha_t(j) = \Big[\sum_{i=1}^{N} \alpha_{t-1}(i)\, a_{ij}\Big]\, b_j(o_t), \qquad
 P(o) = \sum_{i=1}^{N} \alpha_T(i).
-$$
+```
 
 O algoritmo **backward** faz o mesmo a partir do fim. Com
 $\beta_t(i) = P(o_{t+1} \dots o_T \mid q_t = i)$, o que ainda falta ver dado o estado atual:
 
-$$
+```math
 \beta_T(i) = 1, \qquad
 \beta_t(i) = \sum_{j=1}^{N} a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j), \qquad
 P(o) = \sum_{i=1}^{N} \pi_i\, b_i(o_1)\, \beta_1(i).
-$$
+```
 
 ### Exemplo resolvido
 
@@ -159,9 +159,9 @@ Que tempo explica o gato? A pergunta tem duas respostas, e elas podem ser difere
 
 Forward e backward juntos dão a **posteriori** de cada estado em cada posição, dada a sequência inteira:
 
-$$
+```math
 \gamma_t(i) = P(q_t = i \mid o) = \frac{\alpha_t(i)\, \beta_t(i)}{P(o)}.
-$$
+```
 
 Para Sir Pounce, $\gamma_1(S) = 0{,}35 \cdot 0{,}056 / 0{,}0244 = 0{,}8033$, $\gamma_2(S) = 0{,}4426$ e
 $\gamma_3(S) = 0{,}2623$. A **decodificação pela posteriori** pega o melhor estado em cada posição, aqui S, R,
@@ -173,11 +173,11 @@ O **Viterbi** procura o caminho único com o maior $P(o, q)$. É o algoritmo for
 soma, e com a lembrança de onde veio cada máximo. Seja $\delta_t(j)$ a probabilidade do melhor caminho que
 termina em $j$ em $t$:
 
-$$
+```math
 \delta_1(i) = \pi_i\, b_i(o_1), \qquad
 \delta_t(j) = \max_i \big[\delta_{t-1}(i)\, a_{ij}\big]\, b_j(o_t), \qquad
 \psi_t(j) = \arg\max_i \big[\delta_{t-1}(i)\, a_{ij}\big].
-$$
+```
 
 O melhor caminho termina em $q_T = \arg\max_i \delta_T(i)$ e é lido de trás para a frente:
 $q_{t-1} = \psi_t(q_t)$. Pode-se esquecer os perdedores por causa da hipótese de Markov: o que vem depois de
@@ -248,16 +248,11 @@ dá **contagens esperadas**. O **Baum-Welch** repete dois passos a partir de tab
 
 1. **Esperança.** Com as tabelas atuais, rodar o forward e o backward e calcular $\gamma_t(i)$ e a posteriori
    de cada passagem,
-   $$
-   \xi_t(i, j) = P(q_t = i, q_{t+1} = j \mid o)
-   = \frac{\alpha_t(i)\, a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)}{P(o)}.
-   $$
+
+   $`\displaystyle \xi_t(i, j) = P(q_t = i, q_{t+1} = j \mid o) = \frac{\alpha_t(i)\, a_{ij}\, b_j(o_{t+1})\, \beta_{t+1}(j)}{P(o)}.`$
 2. **Maximização.** Trocar cada tabela pelas proporções das contagens esperadas:
-   $$
-   \pi_i' = \gamma_1(i), \qquad
-   a_{ij}' = \frac{\sum_{t=1}^{T-1} \xi_t(i, j)}{\sum_{t=1}^{T-1} \gamma_t(i)}, \qquad
-   b_i'(k) = \frac{\sum_{t:\, o_t = k} \gamma_t(i)}{\sum_{t=1}^{T} \gamma_t(i)}.
-   $$
+
+   $`\displaystyle \pi_i' = \gamma_1(i), \qquad a_{ij}' = \frac{\sum_{t=1}^{T-1} \xi_t(i, j)}{\sum_{t=1}^{T-1} \gamma_t(i)}, \qquad b_i'(k) = \frac{\sum_{t:\, o_t = k} \gamma_t(i)}{\sum_{t=1}^{T} \gamma_t(i)}.`$
 
 Com várias sequências, as contagens de todas são somadas antes de dividir.
 
@@ -266,11 +261,11 @@ Com várias sequências, as contagens de todas são somadas antes de dividir.
 É o argumento da esperança-maximização. Seja $\theta$ o conjunto das tabelas atuais e $\theta'$ outro
 qualquer. O logaritmo é côncavo, então a desigualdade de Jensen dá
 
-$$
+```math
 \ln \frac{P(o \mid \theta')}{P(o \mid \theta)}
 = \ln \sum_q P(q \mid o, \theta)\, \frac{P(o, q \mid \theta')}{P(o, q \mid \theta)}
 \;\ge\; \sum_q P(q \mid o, \theta)\, \ln \frac{P(o, q \mid \theta')}{P(o, q \mid \theta)}.
-$$
+```
 
 O lado direito é zero para $\theta' = \theta$, então o $\theta'$ que o torna máximo o torna no mínimo zero. E
 esse $\theta'$ é fácil de achar: $\ln P(o, q \mid \theta')$ é uma soma de logaritmos de entradas das tabelas,

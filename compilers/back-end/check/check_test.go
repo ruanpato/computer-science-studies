@@ -81,6 +81,47 @@ func TestSamplesInRARS(t *testing.T) {
 	}
 }
 
+// agree runs a program in RARS compiled in every mode and compares each run with the interpreter.
+func agree(t *testing.T, src string) {
+	t.Helper()
+	needRARS(t)
+	want, err := check.Reference(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range check.Modes() {
+		t.Run(m.Name, func(t *testing.T) {
+			t.Parallel()
+			got, _, err := check.Simulate(src, m.Options)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if d := check.Difference(want, got); d != "" {
+				t.Error(d)
+			}
+		})
+	}
+}
+
+// A parameter that gets a value before it is read may share the register of another, and its argument must
+// not be copied there: total starts after hours has ended, and both get t0.
+func TestParameterAssignedBeforeRead(t *testing.T) {
+	agree(t, `int nap(int hours, int total) {
+    print(hours);
+    total = 0;
+    int i = 1;
+    while (i < 5) {
+        total = total + i;
+        i = i + 1;
+    }
+    return total;
+}
+void main() {
+    print(nap(8, 500));
+}
+`)
+}
+
 // End to end on random programs, with the optimiser on and off and with two registers: what RARS runs
 // prints what the interpreter prints.
 func TestRandomProgramsInRARS(t *testing.T) {

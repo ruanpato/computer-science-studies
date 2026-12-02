@@ -205,7 +205,7 @@ func (g *funcGen) generate() ([]Line, []Line, error) {
 	}
 	for i, p := range f.Params {
 		iv, ok := g.alloc.ByVar[p]
-		if !ok {
+		if !ok || iv.Start >= 0 { // never read, or written before it is read: its argument is not needed
 			continue
 		}
 		switch {

@@ -211,6 +211,9 @@ O [etiquetador morfossintático](../../nlp/pos-tagging/README.pt-BR.md) decodifi
 etiquetas como estados, a sua própria pontuação para palavras nunca vistas, e pares de etiquetas como os estados
 de um modelo de trigramas.
 
+A parte oculta sozinha, uma cadeia que se pode ver, é o assunto das
+[cadeias de Markov](../markov-chains/README.pt-BR.md): a cadeia `weather` de lá é a do modelo `weather` daqui.
+
 As características do [processamento de sinais de fala](../../speech/signal-processing/README.pt-BR.md) são o
 tipo de observação que um reconhecedor com modelos ocultos de Markov pontuaria deste jeito.
 

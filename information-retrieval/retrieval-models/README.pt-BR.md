@@ -304,6 +304,9 @@ Uma falha mostra a saída da verificação que falhou; `build/unit.txt` guarda a
 - Uma consulta é um saco de palavras: o BM25 e o TF-IDF ignoram a ordem e a distância das palavras, e frases só existem no
   modelo booleano.
 - Palavras de mesmo significado e radicais diferentes não se encontram.
+- Os modelos leem as palavras e mais nada. O trabalho sobre [cadeias de
+  Markov](../../self-study/bayesian-and-stochastic/markov-chains/README.pt-BR.md) soma um sinal dos links, o PageRank, ao
+  BM25 deste.
 - O teste de aleatorização toma as 150 consultas como uma amostra de todas as consultas, o que as sintéticas não são.
 - Os gráficos são desenhados para no máximo três sistemas.
 

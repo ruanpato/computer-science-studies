@@ -304,6 +304,9 @@ A failure prints the output of the check that failed; `build/unit.txt` keeps the
 - A query is a bag of words: BM25 and TF-IDF ignore the order and the distance of the words, and phrases exist only in
   the Boolean model.
 - Words with the same meaning and different stems do not meet.
+- The models read the words and nothing else. The work on [Markov
+  chains](../../self-study/bayesian-and-stochastic/markov-chains/README.md) adds a signal from links, PageRank, to the
+  BM25 of this one.
 - The randomisation test takes the 150 queries as a sample of all queries, which the synthetic ones are not.
 - The charts are drawn for at most three systems.
 

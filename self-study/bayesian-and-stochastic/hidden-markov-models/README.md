@@ -205,6 +205,9 @@ best.path, best.log_probability
 The [part-of-speech tagger](../../nlp/pos-tagging/README.md) decodes sentences this way, with the tags as states, its
 own scores for words never seen, and pairs of tags as the states of a trigram model.
 
+The hidden part alone, a chain that can be seen, is the subject of [Markov chains](../markov-chains/README.md): its
+`weather` chain is the one of the `weather` model here.
+
 The features of [speech signal processing](../../speech/signal-processing/README.md) are the kind of
 observation that a recogniser with hidden Markov models would score this way.
 

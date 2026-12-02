@@ -8,8 +8,9 @@ o seu `work.toml` e os seus testes.
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [beta-binomial](beta-binomial/README.pt-BR.md) | uma priori Beta atualizada por dados binomiais, os intervalos de credibilidade dela ao lado dos intervalos de confiança de Wald, Wilson e Clopper-Pearson, a cobertura deles para amostras pequenas, e a preditiva a posteriori | `python` |
+| [markov-chains](markov-chains/README.pt-BR.md) | cadeias de Markov finitas com a distribuição estacionária por sistema linear, pelo método da potência e por uma execução longa, o PageRank sozinho e somado ao BM25, a ruína do jogador e as cadeias absorventes, as voltas de passeios aleatórios à origem, e processos de Poisson, cada simulação dentro de uma tolerância do seu resultado exato; comparados com o SciPy | `python` |
 | [hidden-markov-models](hidden-markov-models/README.pt-BR.md) | forward e backward com escala e com logaritmos, o Viterbi com a treliça desenhada passo a passo, a decodificação pela posteriori e o Baum-Welch com recomeços, no tempo adivinhado por um gato, num dado viciado e numa máquina de café; comparados com a enumeração de todos os caminhos e com o NLTK | `python` |
 
-As ideias estão explicadas em [atualização bayesiana de uma proporção](../notes/bayesian-updating.pt-BR.md) e
-em [modelos ocultos de Markov](../notes/hidden-markov-models.pt-BR.md), e as referências estão nas
+As ideias estão explicadas em [atualização bayesiana de uma proporção](../notes/bayesian-updating.pt-BR.md), em
+[cadeias de Markov e passeios aleatórios](../notes/markov-chains.pt-BR.md) e em [modelos ocultos de Markov](../notes/hidden-markov-models.pt-BR.md), e as referências estão nas
 [referências de estudo por conta própria](../../docs/references/self-study.md).

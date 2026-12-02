@@ -1,0 +1,5 @@
+x         010100  20
+y         111001  -7
+sum       001101  13
+carry out 1
+overflow  0

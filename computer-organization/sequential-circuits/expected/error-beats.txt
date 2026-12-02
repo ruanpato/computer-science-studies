@@ -1,0 +1,3 @@
+The beats may have only the characters 01^, and not '11x1'.
+Run it without arguments to see what it accepts.
+(exit status 2)

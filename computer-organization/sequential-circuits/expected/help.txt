@@ -1,0 +1,9 @@
+Usage: ./run computer-organization/sequential-circuits run <circuit> [input]
+
+  knock [beats]   plays beats to the Moore and to the Mealy machine that know the secret knock 1101:
+                  1 is a knock, 0 a rest, ^ a knock that stops before the clock edge (default 1101101)
+  shift [bits]    sends bits into the 4-bit shift register (default 10110000)
+  counter         runs the 3-bit asynchronous counter, with 2 ns per flip-flop
+  add <a> <b>     adds two numbers from -32 to 31 in six bits
+
+The waveforms are drawn with two nanoseconds per column: _ is 0, ~ is 1, / and \ are the edges.

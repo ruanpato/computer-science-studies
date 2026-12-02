@@ -1,0 +1,3 @@
+99 does not fit in six bits: use a number from -32 to 31.
+Run it without arguments to see what it accepts.
+(exit status 2)

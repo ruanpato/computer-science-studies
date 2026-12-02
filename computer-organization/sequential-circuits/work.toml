@@ -1,4 +1,7 @@
-# The 6-bit adder, the registers and the state machines in VHDL, simulated by GHDL.
+# The 6-bit adder, the registers and the state machines in VHDL, simulated by GHDL. test.sh analyses and
+# synthesises them, runs the testbenches and compares the waveforms of the players with expected/.
 toolchain = "vhdl"
 test = "sh test.sh"
+run = "sh show.sh"
+demo = "sh demo.sh"
 clean = "rm -rf build"

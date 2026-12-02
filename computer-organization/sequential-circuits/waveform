@@ -1,0 +1,29 @@
+#!/usr/bin/awk -f
+# Draws the one-bit signals of a table printed by vcd-table as a timing diagram, two nanoseconds per column:
+# _ is 0, ~ is 1, / and \ are the edges and x is an unknown value.
+#
+#   vcd-table wave.vcd | awk -f waveform
+
+NR == 1 {
+    for (i = 2; i <= NF; i++) { name[i] = $i; if (length($i) > wide) wide = length($i) }
+    signals = NF
+    next
+}
+{
+    # Until this row, every signal keeps the value of the row before.
+    for (; column * 2 < $1; column++) draw()
+    for (i = 2; i <= signals; i++) value[i] = $i
+}
+END {
+    draw()
+    for (i = 2; i <= signals; i++) printf "%-" wide "s  %s\n", name[i], line[i]
+}
+
+function draw(    i, mark) {
+    for (i = 2; i <= signals; i++) {
+        mark = value[i] == "1" ? "~" : value[i] == "0" ? "_" : "x"
+        if (column > 0 && mark != last[i]) line[i] = line[i] (mark == "~" ? "/" : mark == "_" ? "\\" : "x")
+        else line[i] = line[i] mark
+        last[i] = mark
+    }
+}

@@ -1,0 +1,16 @@
+beat  knock  Mealy state  opens now  Moore state after the edge  open
+   1  1      nothing      no         one_knock                   no
+   2  1      one_knock    no         two_knocks                  no
+   3  0      two_knocks   no         rest                        no
+   4  ^      rest         yes        nothing                     no
+   5  0      nothing      no         nothing                     no
+   6  1      nothing      no         one_knock                   no
+   7  1      one_knock    no         two_knocks                  no
+   8  0      two_knocks   no         rest                        no
+   9  1      rest         yes        whole_knock                 yes
+
+clock       ___/~~\__/~~\__/~~\__/~~\__/~~\__/~~\__/~~\__/~~\__/~~\
+clear       ~\_____________________________________________________
+knock       ~~~~~~~~~~~~\_____/~\_________/~~~~~~~~~~~\_____/~~~~~~
+mealy_open  __________________/~\___________________________/~~\___
+moore_open  ___________________________________________________/~~~

@@ -1,0 +1,6 @@
+x         011111  31
+y         000001  1
+sum       100000  -32
+carry out 0
+overflow  1
+32 does not fit in six bits, which go from -32 to 31

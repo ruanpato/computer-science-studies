@@ -1,0 +1,59 @@
+dbms> -- What is wrong gets a sentence that says what to do, and changes nothing.
+dbms> -- fails
+dbms> SELEC * FROM pets;
+error: line 1: expected CREATE, INSERT, SELECT or DELETE, and found SELEC
+dbms> SELECT * FROM pets;
+error: there is no table pets
+dbms> CREATE TABLE pets (id INTEGER, name TEXT);
+Table pets created, with pages of 4096 bytes.
+dbms> CREATE TABLE pets (id INTEGER);
+error: there is already a table pets
+dbms> CREATE TABLE more (id INTEGER, id TEXT);
+error: there are two columns id
+dbms> CREATE TABLE more (price REAL);
+error: line 1: expected INTEGER or TEXT, and found REAL
+dbms> INSERT INTO pets VALUES (1);
+error: the table pets has 2 columns, and the number of values in a row is 1
+dbms> INSERT INTO pets VALUES ('Duck', 1);
+error: row 1: the column id is an INTEGER, and the value is not
+dbms> INSERT INTO pets VALUES (1, 'Duck'), (2, 3);
+error: row 2: the column name is a TEXT, and the value is not
+dbms> INSERT INTO pets VALUES (99999999999999999999, 'Duck');
+error: line 1: expected a whole number that fits in 64 bits, and found 99999999999999999999
+dbms> SELECT age FROM pets;
+error: the table pets has no column age
+dbms> SELECT * FROM pets WHERE id = 'one';
+error: the column id is an INTEGER, and is compared with another type
+dbms> SELECT * FROM pets WHERE id LIKE 1;
+error: line 1: expected =, <>, <, <=, >, >= or BETWEEN, and found LIKE
+dbms> CREATE INDEX ON pets (name);
+error: only a column of type INTEGER can have an index, and name is a TEXT
+dbms> CREATE INDEX ON pets (id);
+0 rows in the index.
+pages read: 0, found in the cache: 0, written: 3 (2 index, 1 table, 0 values)
+dbms> CREATE INDEX ON pets (id);
+error: the table pets already has an index, on id
+dbms> .page pets 1
+error: pets.table has no pages yet, besides its header
+dbms> .page pets one
+error: use .page table 1, .page table.values 1 or .page table.index 1
+dbms> .tree dragons
+error: there is no table dragons
+dbms> .cache 0
+error: the cache can have from 1 to 1024 pages
+dbms> .cache a lot
+error: use .cache with a number of pages, as in .cache 16
+dbms> .index maybe
+error: use .index on or .index off
+dbms> .compare DELETE FROM pets;
+error: only a SELECT can be compared
+dbms> .dance
+error: there is no command .dance. Try .help.
+dbms> SELECT COUNT(*) FROM pets;
+count
+    0
+0 rows found.
+pages read: 0, found in the cache: 0
+dbms> SELECT * FROM pets WHERE name = 'never ends;
+  ... 
+error: the last statement has no semicolon, or a text without its last apostrophe

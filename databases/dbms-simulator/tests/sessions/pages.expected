@@ -1,0 +1,67 @@
+dbms> -- options: --page-size 256
+dbms> -- A page of rows, a long value in pages of its own, and what a deletion leaves, drawn byte by byte.
+dbms> -- fails
+dbms> CREATE TABLE pets (id INTEGER, name TEXT, biography TEXT);
+Table pets created, with pages of 256 bytes.
+dbms> INSERT INTO pets VALUES (1, 'Capivara', 'calm'), (2, 'Duck', REPEAT('quack ', 100)), (3, 'Yeti', 'shy');
+3 rows inserted.
+pages read: 0, found in the cache: 2, written: 6 (0 index, 2 table, 4 values)
+dbms> .page pets 1
+page 1 of pets.table, 256 bytes, rows: 3 slots, 155 bytes free
+  [HHHHSSSS......................................ccccccbbbbbbaaaaaa]  4 bytes each
+  H header, S slots, . free, a to z the records of the slots 0 to 25 and again
+slot  offset  bytes  row
+   0     230     26  1, Capivara, calm
+   1     206     24  2, Duck, <600 bytes from page 1 of pets.values>
+   2     185     21  3, Yeti, shy
+dbms> .page pets.values 1
+page 1 of pets.values, 256 bytes, part of a long value: 240 bytes, which go on in page 2
+  [HHHHvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv]  4 bytes each
+  H header, v value, . free
+  quack quack quack quack quack quack quack quack quack quack ... (240 bytes)
+dbms> .page pets.values 3
+page 3 of pets.values, 256 bytes, part of a long value: 120 bytes, the last ones
+  [HHHHvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..............................]  4 bytes each
+  H header, v value, . free
+  quack quack quack quack quack quack quack quack quack quack ... (120 bytes)
+dbms> SELECT id, name FROM pets WHERE id = 2;
+id  name
+ 2  Duck
+1 row found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> SELECT id, biography FROM pets WHERE id = 2;
+id  biography
+ 2  quack quack quack quack quack quack quac... (600 bytes)
+1 row found.
+pages read: 4 (0 index, 1 table, 3 values), found in the cache: 0
+dbms> DELETE FROM pets WHERE name = 'Duck';
+1 row deleted.
+pages read: 4 (0 index, 1 table, 3 values), found in the cache: 1, written: 6 (0 index, 2 table, 4 values)
+dbms> .page pets 1
+page 1 of pets.table, 256 bytes, rows: 3 slots, 179 bytes free
+  [HHHHSSSS......................................cccccc.....aaaaaaa]  4 bytes each
+  H header, S slots, . free, a to z the records of the slots 0 to 25 and again
+slot  offset  bytes  row
+   0     230     26  1, Capivara, calm
+   1       -      -  empty
+   2     185     21  3, Yeti, shy
+dbms> .page pets.values 1
+page 1 of pets.values, 256 bytes, free. It is the last one of the list.
+dbms> INSERT INTO pets VALUES (4, 'Boto', REPEAT('ha', 20));
+1 row inserted.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0, written: 2 (0 index, 2 table, 0 values)
+dbms> .page pets 1
+page 1 of pets.table, 256 bytes, rows: 3 slots, 121 bytes free
+  [HHHHSSSS.......................bbbbbbbbbbbbbbbcccccc.....aaaaaaa]  4 bytes each
+  H header, S slots, . free, a to z the records of the slots 0 to 25 and again
+slot  offset  bytes  row
+   0     230     26  1, Capivara, calm
+   1     127     58  4, Boto, hahahahahahahahahahahaha... (40 bytes)
+   2     185     21  3, Yeti, shy
+dbms> .page pets 2
+error: pets.table has pages from 1 to 1, besides its header
+dbms> .page pets.index 1
+error: the table pets has no index
+dbms> .page pets.nothing 1
+error: use .page table 1, .page table.values 1 or .page table.index 1
+dbms> 

@@ -1,0 +1,68 @@
+dbms> -- The lost and found office of a bus station: create, insert, select and delete, and the pages that each one reads.
+dbms> CREATE TABLE lost_items (id INTEGER, item TEXT, shelf INTEGER, story TEXT);
+Table lost_items created, with pages of 4096 bytes.
+dbms> INSERT INTO lost_items VALUES
+  ...   (1, 'black umbrella', 3, 'the owner left it here to come back for it, and did not'),
+  ...   (2, 'another black umbrella', 3, 'nobody believes that it is another one'),
+  ...   (3, 'single flip-flop', 1, 'the other one is in the lake'),
+  ...   (4, 'tuba', 9, 'it plays by itself at night'),
+  ...   (5, 'jar of pequi', 9, REPEAT('the smell is in the next town by now. ', 12));
+5 rows inserted.
+pages read: 0, found in the cache: 4, written: 2 (0 index, 2 table, 0 values)
+dbms> SELECT * FROM lost_items;
+id  item                    shelf  story
+ 1  black umbrella              3  the owner left it here to come back for ... (55 bytes)
+ 2  another black umbrella      3  nobody believes that it is another one
+ 3  single flip-flop            1  the other one is in the lake
+ 4  tuba                        9  it plays by itself at night
+ 5  jar of pequi                9  the smell is in the next town by now. th... (456 bytes)
+5 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> SELECT item, shelf FROM lost_items WHERE shelf = 3 AND id <> 1;
+item                    shelf
+another black umbrella      3
+1 row found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> SELECT id, item FROM lost_items WHERE id BETWEEN 2 AND 4;
+id  item
+ 2  another black umbrella
+ 3  single flip-flop
+ 4  tuba
+3 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> select count(*) from LOST_ITEMS where item < 'm';
+count
+    3
+3 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> SELECT item FROM lost_items WHERE id > 100;
+item
+0 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> DELETE FROM lost_items WHERE shelf = 3;
+2 rows deleted.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 2, written: 2 (0 index, 2 table, 0 values)
+dbms> SELECT id, item FROM lost_items;
+id  item
+ 3  single flip-flop
+ 4  tuba
+ 5  jar of pequi
+3 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> INSERT INTO lost_items VALUES (6, 'false teeth', 2, 'they smile at who passes');
+1 row inserted.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0, written: 2 (0 index, 2 table, 0 values)
+dbms> SELECT id, item FROM lost_items; -- the new row took an empty slot
+id  item
+ 6  false teeth
+ 3  single flip-flop
+ 4  tuba
+ 5  jar of pequi
+4 rows found.
+pages read: 1 (0 index, 1 table, 0 values), found in the cache: 0
+dbms> .tables
+lost_items (id INTEGER, item TEXT, shelf INTEGER, story TEXT)
+  rows: 4, in pages: 1; long values: 0, in pages: 0; bytes in a page: 4096
+dbms> .check
+lost_items is right. Rows: 4, pages read: 1.
+dbms> .quit

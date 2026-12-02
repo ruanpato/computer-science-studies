@@ -7,8 +7,9 @@ números de Fibonacci, tropas divididas entre comandantes, um raspador de notíc
 PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo Beta-Binomial; cadeias de Markov,
 PageRank, passeios aleatórios e processos de Poisson, simulados e exatos; Monte Carlo via cadeias de Markov
 feito do zero; modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
-do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas, um etiquetador morfossintático e um
-tokenizador em subpalavras de texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes escritos do zero, a
+do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas, um etiquetador morfossintático, um
+tokenizador em subpalavras e vetores de palavras de texto em português; regressão linear de três maneiras, regressão
+logística e Naive Bayes escritos do zero, a
 validação desses modelos, vizinhos mais próximos, árvores e florestas, grupos, componentes principais e
 misturas sem rótulos, e classificadores de sentimento feitos com os modelos lineares. Cada pasta abaixo é um
 trabalho, com o seu README, o seu `work.toml` e os seus testes.
@@ -31,6 +32,7 @@ trabalho, com o seu README, o seu `work.toml` e os seus testes.
 | [nlp/text-classification](nlp/text-classification/README.pt-BR.md) | classificadores de sentimento em features de saco de palavras e TF-IDF de unigramas e bigramas, com o Naive Bayes e a regressão logística do trabalho abaixo; resultados numa parte separada e em validação cruzada contra a linha de base majoritária, os termos que mais pesam, uma análise de erros e um prompt que explica cada decisão; comparado com o scikit-learn | `python`, com um dataset baixado por `tools/fetch_dataset.py` |
 | [nlp/pos-tagging](nlp/pos-tagging/README.pt-BR.md) | um etiquetador morfossintático do português como modelo oculto de Markov de uma ou duas etiquetas de contexto, decodificado pelo Viterbi dos [modelos ocultos de Markov](bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md), com sufixos e formas para as palavras desconhecidas, a acurácia nas conhecidas e nas desconhecidas com a matriz de confusão, e um prompt que colore as etiquetas; comparado com a etiqueta mais frequente e com dois etiquetadores do NLTK | `python`, com um corpus baixado pelo `tools/fetch_dataset.py` |
 | [nlp/bpe-tokenizer](nlp/bpe-tokenizer/README.pt-BR.md) | um tokenizador por codificação de pares de bytes só com a biblioteca padrão: as fusões aprendidas num corpus em português, qualquer texto em UTF-8 codificado e devolvido exatamente, um arquivo documentado, os tokens por palavra por tamanho do vocabulário e uma visão que colore os tokens; comparado com a biblioteca tokenizers, cujos resultados estão gravados | `python`, com um corpus baixado pelo `tools/fetch_dataset.py` |
+| [nlp/word-embeddings](nlp/word-embeddings/README.pt-BR.md) | vetores de palavras aprendidos da Wikipédia em português por skip-gram e CBOW com amostragem negativa, escritos do zero, com os gradientes conferidos por diferenças finitas; um prompt de vizinhas e analogias, a fração de analogias resolvidas ao lado de uma linha de base que ignora a relação, e mapas nas componentes principais de [grupos e misturas](machine-learning/clustering-and-mixtures/README.pt-BR.md); comparados com o gensim, cujas medidas estão guardadas | `python`, com um texto baixado pelo `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, precisão, revocação, F1, curvas ROC e calibração; comparado com o scikit-learn | `python` |
 | [machine-learning/model-validation](machine-learning/model-validation/README.pt-BR.md) | validação cruzada em k folds e estratificada, a decomposição em viés e variância por simulação e exata, curvas de aprendizado e de validação, o vazamento e a correção por um pipeline, validação cruzada aninhada, intervalos bootstrap, busca em malha e aleatória, e um estudo de caso com uma parte reservada; comparado com o scikit-learn | `python` |
 | [machine-learning/trees-and-forests](machine-learning/trees-and-forests/README.pt-BR.md) | os k vizinhos mais próximos, árvores de decisão por entropia e Gini, e florestas aleatórias com o erro out-of-bag e duas importâncias para cada variável; fronteiras de decisão, árvores desenhadas como texto, DOT e Mermaid, e validação cruzada aninhada; comparados com o scikit-learn, as árvores corte a corte | `python` |
@@ -55,6 +57,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/nlp/text-classification demo                # features, dois classificadores e os seus erros
 ./run self-study/nlp/pos-tagging demo                        # etiqueta frases sobre patos, cena a cena
 ./run self-study/nlp/bpe-tokenizer demo                      # papa, pata, pato e as fusões que os juntam
+./run self-study/nlp/word-embeddings demo                    # aprende quem é patinho, só pela fofoca
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # dois classificadores, cena a cena
 ./run self-study/machine-learning/model-validation demo           # folds, curvas, vazamentos e um estudo de caso
 ./run self-study/machine-learning/trees-and-forests demo          # uma cabra, os chapéus dela e três classificadores
@@ -86,5 +89,6 @@ páginas gravadas no seu `tests/pages/`.
 | [Classificação de texto](notes/text-classification.pt-BR.md) | tokens e n-gramas, o saco de palavras e o TF-IDF, Naive Bayes e regressão logística em palavras como um peso por termo, marcação de negação, a linha de base majoritária, F1 macro e validação cruzada sem vazamentos |
 | [Etiquetagem morfossintática](notes/part-of-speech-tagging.pt-BR.md) | o conjunto de etiquetas e a linha de base, o modelo oculto de Markov de palavras e etiquetas, contagens com uma priori, as palavras desconhecidas pela terminação e pela forma, trigramas como pares de etiquetas, e como medir um etiquetador |
 | [Tokenização em subpalavras](notes/subword-tokenization.pt-BR.md) | palavras, caracteres e as unidades entre eles, os bytes do UTF-8, a codificação de pares de bytes com os empates e as duas maneiras de contar, por que nenhuma cadeia é aprendida duas vezes, a codificação na ordem das fusões, os tokens especiais e o tamanho de um vocabulário |
+| [Vetores de palavras](notes/word-embeddings.pt-BR.md) | as palavras pela companhia, skip-gram e CBOW, a amostragem negativa com os seus gradientes, a subamostragem e a tabela do alias, os vetores como fatoração da informação mútua, vizinhas, analogias e a linha de base delas, e os vieses do texto |
 
 Os livros, os artigos e os manuais estão nas [referências de estudo por conta própria](../docs/references/self-study.md).

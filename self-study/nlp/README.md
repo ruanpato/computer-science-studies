@@ -2,7 +2,7 @@
 
 # Natural language processing
 
-Studies of how a program can model, tag and classify text, on corpora in Portuguese. Each folder below is a work
+Studies of how a program can model, tag and classify text and give its words a place, on corpora in Portuguese. Each folder below is a work
 of its own, with its README, its `work.toml` and its tests.
 
 | Work | What it shows | Runs in |
@@ -11,13 +11,16 @@ of its own, with its README, its `work.toml` and its tests.
 | [text-classification](text-classification/README.md) | sentiment classifiers on bag-of-words and TF-IDF features of unigrams and bigrams, with the multinomial Naive Bayes and the logistic regression of [machine learning](../machine-learning/README.md); held-out and cross-validated scores against the majority baseline, the terms that weigh most, an error analysis, training on one site and testing on another, and a prompt that explains each decision; compared with scikit-learn | `python` |
 | [pos-tagging](pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](../bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python` |
 | [bpe-tokenizer](bpe-tokenizer/README.md) | a byte-pair encoding tokenizer with the standard library only: the merges learned from a corpus, any UTF-8 text encoded and given back exactly, a text format for the vocabulary, tokens per word by size of the vocabulary beside bytes, characters and words, and a view that colours the tokens and explains the training step by step; compared with the library tokenizers, whose results are saved | `python` |
+| [word-embeddings](word-embeddings/README.md) | word vectors learned from the Portuguese Wikipedia by skip-gram and CBOW with negative sampling, written from scratch, with gradients checked against finite differences; a prompt for neighbours and analogies, the share of analogies solved beside a baseline that ignores the relation, and maps on the principal components of [clustering and mixtures](../machine-learning/clustering-and-mixtures/README.md); compared with gensim, whose measures are saved | `python` |
 
-The corpus of the n-gram models, of the tagger and of the tokenizer, the Portuguese Bosque treebank of Universal Dependencies, and
-the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, are fetched by a script
-and listed in [datasets](../../docs/datasets.md). The ideas are explained in
+The corpus of the n-gram models, of the tagger and of the tokenizer, the Portuguese Bosque treebank of Universal
+Dependencies, the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, and the text of
+the word vectors, a part of the Portuguese Wikipedia, are fetched by a script and listed in
+[datasets](../../docs/datasets.md). The ideas are explained in
 [N-gram language models](../notes/ngram-language-models.md), [Text classification](../notes/text-classification.md),
-[Part-of-speech tagging](../notes/part-of-speech-tagging.md) and
-[Subword tokenization](../notes/subword-tokenization.md), and the references are in the
+[Part-of-speech tagging](../notes/part-of-speech-tagging.md),
+[Subword tokenization](../notes/subword-tokenization.md) and [Word embeddings](../notes/word-embeddings.md), and the
+references are in the
 [self-study references](../../docs/references/self-study.md).
 
 The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),

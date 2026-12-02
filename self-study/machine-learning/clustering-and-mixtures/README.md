@@ -229,7 +229,8 @@ mixture.predict_proba(Z), mixture.bic_
 `PCA` has `fit` and `transform`, so it can be a step of the `Pipeline` of
 [model validation](../model-validation/README.md), which fits it inside each fold. The posteriors of
 [hidden Markov models](../../bayesian-and-stochastic/hidden-markov-models/README.md) accept any densities, and
-`clusters/markov.py` shows how to give them the ones of a Gaussian.
+`clusters/markov.py` shows how to give them the ones of a Gaussian. The
+[word embeddings](../../nlp/word-embeddings/README.md) draw their maps of words with `PCA`.
 
 ## References
 

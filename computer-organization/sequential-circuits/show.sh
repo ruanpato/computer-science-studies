@@ -6,7 +6,7 @@
 #   sh show.sh counter           the 3-bit asynchronous counter
 #   sh show.sh add <a> <b>       the 6-bit adder, on numbers from -32 to 31
 #
-# The waveform of the last three is also written to build/<name>.vcd and build/<name>.ghw, for GTKWave.
+# The waveform of the first three is also written to build/<name>.vcd and build/<name>.ghw, for GTKWave.
 set -eu
 cd "$(dirname "$0")"
 work=build/players

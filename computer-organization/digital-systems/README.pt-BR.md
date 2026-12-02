@@ -84,7 +84,8 @@ Os comandos foram conferidos dentro do container, e não de forma nativa em nenh
   antecipação usaria.
 
 A explicação completa está em [circuitos combinacionais](../notes/combinational-circuits.pt-BR.md) e
-[antecipação de vai-um](../notes/carry-lookahead.pt-BR.md).
+[antecipação de vai-um](../notes/carry-lookahead.pt-BR.md). Circuitos com memória estão em
+[circuitos sequenciais](../sequential-circuits/README.pt-BR.md), ao lado de um somador cujo vai-um se propaga.
 
 ## Testes
 

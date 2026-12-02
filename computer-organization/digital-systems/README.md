@@ -84,7 +84,8 @@ The commands were checked inside the container, and not natively on any system.
   `lookahead_adder` gives the group signals $G$ and $P$ that a second level of lookahead would use.
 
 The full explanation is in [combinational circuits](../notes/combinational-circuits.md) and
-[carry lookahead](../notes/carry-lookahead.md).
+[carry lookahead](../notes/carry-lookahead.md). Circuits with memory are in
+[sequential circuits](../sequential-circuits/README.md), next to an adder whose carry ripples.
 
 ## Tests
 

@@ -2,8 +2,8 @@
 
 # Organização de computadores
 
-Circuitos combinacionais em VHDL, programas em assembly MIPS e RISC-V, e um simulador de cache: conversores
-de código entre binário e código Gray e somadores que calculam os seus vai-uns antecipadamente, simulados com
+Circuitos combinacionais e sequenciais em VHDL, programas em assembly MIPS e RISC-V, e um simulador de cache:
+conversores de código entre binário e código Gray, somadores, registradores e máquinas de estados, simulados com
 o GHDL; um laço sobre dois vetores, um menu, um som MIDI e um jogo de campo minado, rodados no simulador
 MARS, com versões em C de dois deles; exercícios sobre vetores, recursão e laços em RV32I, rodados no RARS
 com os seus traços de memória, cada um com uma versão em C; e uma cache cujo mapeamento e cujas políticas são
@@ -13,6 +13,7 @@ trabalho, com o seu README e os seus testes.
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [digital-systems](digital-systems/README.pt-BR.md) | conversores de código Gray, um somador de quatro bits com antecipação de vai-um (carry lookahead) e um somador de oito bits feito de dois blocos com antecipação de vai-um, com testbenches que se conferem | `vhdl` |
+| [sequential-circuits](sequential-circuits/README.pt-BR.md) | um somador de 6 bits em complemento de dois, um registrador de deslocamento e um contador assíncrono feitos de flip-flops D, e um detector de sequência como máquina de Moore e como máquina de Mealy, com testbenches exaustivos e formas de onda desenhadas no terminal | `vhdl` |
 | [mips](mips/README.pt-BR.md) | programas MIPS rodados no MARS sem a janela dele: os exercícios e o jogo de campo minado, com partidas gravadas e o código de máquina de cada tipo de instrução | `mips` |
 | [mips/c-versions](mips/c-versions/README.pt-BR.md) | o exercício de vetor e o jogo de campo minado em C, compilados com os avisos como verificações e rodados no Valgrind | `c-cpp` |
 | [riscv](riscv/README.pt-BR.md) | programas RV32I rodados no RARS: o mínimo, uma troca e uma ordenação por seleção de um vetor, fatorial e Fibonacci recursivos, multiplicação por deslocamentos e somas, uma tabuada e o triângulo de Floyd, com testes de unidade que conferem a convenção de chamada e o traço de memória de cada execução | `riscv` |
@@ -24,6 +25,8 @@ Na raiz do repositório:
 
 ```sh
 ./run computer-organization/digital-systems test    # simula cada testbench e compara as formas de onda
+./run computer-organization/sequential-circuits test  # sintetiza os registradores e as máquinas de estados e roda os testbenches
+./run computer-organization/sequential-circuits demo  # uma sessão roteirizada, com as formas de onda no terminal
 ./run computer-organization/mips test               # roda cada programa no MARS e compara a saída dele
 ./run computer-organization/mips shell              # abre um shell onde mars minesweeper/main.s joga o jogo
 ./run computer-organization/riscv test              # roda cada programa RISC-V no RARS e compara a saída dele
@@ -39,7 +42,8 @@ nativos.
 
 | Texto | O que explica |
 |---|---|
-| [Circuitos combinacionais](notes/combinational-circuits.pt-BR.md) | funções booleanas e XOR, o código Gray e a conversão nos dois sentidos, o meio somador e o somador completo, e por que um somador com propagação de vai-um (ripple-carry) é lento |
+| [Circuitos combinacionais](notes/combinational-circuits.pt-BR.md) | funções booleanas e XOR, o código Gray e a conversão nos dois sentidos, o meio somador e o somador completo, por que um somador com propagação de vai-um (ripple-carry) é lento, e o complemento de dois com o seu overflow |
+| [Circuitos sequenciais e máquinas de estados](notes/sequential-circuits.pt-BR.md) | o flip-flop D, o registrador de deslocamento e o contador assíncrono, as máquinas de Moore e de Mealy e o que muda nas saídas delas, e o detector de qualquer padrão |
 | [Antecipação de vai-um](notes/carry-lookahead.pt-BR.md) | os sinais gera e propaga, as equações do vai-um de um bloco de 4 bits, os sinais de grupo, e os dois jeitos de juntar blocos |
 | [Memória cache](notes/cache-memory.pt-BR.md) | localidade, a divisão de um endereço em tag, índice e deslocamento, os três mapeamentos, as políticas de substituição e de escrita, os três tipos de falta e o tempo médio de acesso, com traços resolvidos à mão |
 | [Assembly MIPS e a convenção de chamada](notes/mips-calling-convention.pt-BR.md) | os formatos de instrução e o código de máquina deles, os registradores, `jal` e `jr`, o quadro (frame) da pilha e as chamadas de sistema do MARS, com os pontos em que o jogo foge da convenção |

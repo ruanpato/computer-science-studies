@@ -214,7 +214,7 @@ func (g *funcGen) generate() ([]Line, []Line, error) {
 		case i < 8:
 			g.emit(fmt.Sprintf("mv %s, a%d", iv.Reg, i), "parameter "+p.Name)
 		case !iv.Spilled():
-			g.emit(fmt.Sprintf("lw %s, %d(s0)", iv.Reg, iv.Offset), "parameter "+p.Name+", from the stack")
+			g.emit(fmt.Sprintf("lw %s, %d(s0)", iv.Reg, 4*(i-8)), "parameter "+p.Name+", from the stack")
 		}
 	}
 	for i, in := range f.Code {

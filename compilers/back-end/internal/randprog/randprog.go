@@ -101,7 +101,7 @@ func (g *gen) function(name string) {
 	f := fn{name: name, boolean: g.r.IntN(5) == 0}
 	var params []string
 	g.scopes = append(g.scopes, nil)
-	for range g.r.IntN(4) + g.r.IntN(2)*g.r.IntN(8) {
+	for range g.r.IntN(4) + g.r.IntN(2)*g.r.IntN(12) { // up to 14, past the eight of the registers
 		p := g.fresh("p")
 		isBool := g.r.IntN(5) == 0
 		f.params = append(f.params, isBool)

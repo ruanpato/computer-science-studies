@@ -122,6 +122,25 @@ void main() {
 `)
 }
 
+// Each parameter past the eighth has a place of its own on the stack. Here there are thirteen, read in
+// another order than they were given, and two of them live across a call.
+func TestManyParameters(t *testing.T) {
+	agree(t, `int rest(int n) {
+    return n * 2;
+}
+int parade(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, bool k, int l, int m) {
+    print(m, l, j, i);
+    if (k) {
+        print(a, h);
+    }
+    return rest(i) + l * 10 + m * 100;
+}
+void main() {
+    print(parade(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, true, 12, 13));
+}
+`)
+}
+
 // End to end on random programs, with the optimiser on and off and with two registers: what RARS runs
 // prints what the interpreter prints.
 func TestRandomProgramsInRARS(t *testing.T) {

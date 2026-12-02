@@ -1,6 +1,6 @@
-# The stub of the simulator builds with GCC and is checked against the .clang-format of the repository.
+# The DBMS simulator and its tests with AddressSanitizer and UBSan.
 toolchain = "c-cpp"
-build = "mkdir -p build && gcc -std=c11 -Wall -Wextra -Wpedantic -o build/dbms dbms.c"
-test = "clang-format --dry-run --Werror dbms.c && echo 'ok      dbms.c follows .clang-format' && build/dbms && echo 'ok      build/dbms ran and exited with 0'"
+build = "make -s"
+test = "make -s test"
 run = "build/dbms"
-clean = "rm -rf build"
+clean = "make clean"

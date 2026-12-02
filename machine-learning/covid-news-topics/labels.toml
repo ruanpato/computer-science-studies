@@ -1,0 +1,59 @@
+# The labels of the ten topics with most documents, written by hand. The program reads them and never makes one.
+#
+# How each label was chosen: the ten words with the highest weight, the 20 most relevant words (relevance 0.6) and
+# the titles of the ten documents with the largest share of the topic were read together. The label is the
+# shortest name that covers the three, and it names what the articles are about, not only the first words. When the
+# words and the documents did not agree, the documents decided, and "why" says so.
+#
+# "words" are the ten words the label was written for: a topic with any other ten words has no label.
+# To see them: run topics, run topic N and, for the titles, covid-news-preprocessing: run show ID --field title.
+
+[[topic]]
+label = "Confirmed cases and their contacts"
+words = ["travel", "symptom", "virus", "confirm", "test", "public_health", "contact", "return", "test_positive", "patient"]
+why = "The words of a case report (confirm, test positive, contact, return from travel), and ten articles that each announce or list the first cases of a province or a city."
+
+[[topic]]
+label = "Everyday life in people's own words"
+words = ["just", "like", "think", "really", "thing", "want", "make", "good", "lot", "try"]
+why = "The words are those of speech, not of a subject. The documents decided: first-person accounts and tips about staying at home, gardening, pets, music and neighbours."
+
+[[topic]]
+label = "The outbreak in China"
+words = ["china", "chinese", "wuhan", "outbreak", "virus", "city", "report", "sars", "spread", "travel"]
+why = "Places (Wuhan, Hubei, Hong Kong) and the comparison with SARS; the ten articles are from January 2020 and follow the first weeks of the outbreak."
+
+[[topic]]
+label = "Schools and universities"
+words = ["school", "student", "university", "teacher", "class", "learn", "education", "parent", "online", "close"]
+why = "Words and documents agree: closed schools, classes at a distance and postponed ceremonies, from primary school to university."
+
+[[topic]]
+label = "Workplaces and unions"
+words = ["worker", "employee", "union", "staff", "company", "safety", "statement", "member", "president", "measure"]
+why = "Safety at work seen by employers and unions: factories that stop and restart, a mine, a meat plant, a warehouse. Money and lost jobs are in other topics."
+
+[[topic]]
+label = "Emergency orders and their enforcement"
+words = ["order", "public_health", "close", "measure", "emergency", "state_emergency", "social_distance", "rule", "public", "business"]
+why = "Order, rule and state of emergency come first, and fine, enforce and ban are among the relevant words; the articles are about declarations of emergency and fines for breaking the rules."
+
+[[topic]]
+label = "City streets, parks and transit"
+words = ["city", "park", "close", "transit", "bus", "mayor", "driver", "public", "street", "service"]
+why = "What a city runs outdoors: closed parks, lanes given to walkers and cyclists, and how to board a bus."
+
+[[topic]]
+label = "The pandemic around the world"
+words = ["country", "italy", "lockdown", "government", "report", "world", "read_happen", "infection", "monday", "death"]
+why = "Italy is the only country in the ten words, but Spain, France, Germany, India and South Korea follow, with the names of news agencies; the articles go from Europe to Brazil, Australia and Syria. The bigram read_happen comes from a link repeated in the pages."
+
+[[topic]]
+label = "Shops, restaurants and groceries"
+words = ["store", "customer", "shop", "restaurant", "food", "business", "order", "grocery_store", "delivery", "sell"]
+why = "How people buy food and drink: supermarkets, coffee chains, deliveries and breweries. The revenue of small businesses is in another topic."
+
+[[topic]]
+label = "Indigenous and northern communities"
+words = ["community", "nation", "territory", "nwt", "chief", "yukon", "northern", "indigenous", "nunavut", "north"]
+why = "First Nations and the three territories of the north share the topic; the articles are about closed borders, curfews and the preparation of remote communities."

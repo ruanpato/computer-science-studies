@@ -4,4 +4,6 @@
 # through covid-news-preprocessing; the tests and the demo do not need it.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m newstopics"
+demo = "python -m newstopics demo"
 clean = "rm -rf build"

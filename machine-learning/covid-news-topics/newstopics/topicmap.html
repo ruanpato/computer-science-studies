@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic map</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f5f4f1; --surface: #fcfcfb; --ink: #0b0b0b; --soft: #52514e; --line: #dddcd7;
+  --topic: #2a78d6; --chosen: #eb6834;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111110; --surface: #1a1a19; --ink: #f0efec; --soft: #c3c2b7; --line: #383835;
+    --topic: #3987e5; --chosen: #d95926;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 2px; }
+p { margin: 0 0 12px; color: var(--soft); max-width: 75ch; }
+.panels { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 16px; min-width: 0; }
+svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink); font: 12px system-ui, sans-serif; }
+svg text.soft { fill: var(--soft); }
+.topic { fill: var(--topic); fill-opacity: .55; stroke: var(--surface); stroke-width: 2; cursor: pointer; }
+.topic:hover { fill-opacity: .8; }
+.topic:focus-visible { outline: none; stroke: var(--ink); }
+.topic.chosen { fill: var(--chosen); fill-opacity: .9; }
+.number { pointer-events: none; text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.axis { stroke: var(--line); }
+.all { fill: var(--topic); fill-opacity: .3; }
+.mine { fill: var(--chosen); }
+.weekline { fill: none; stroke: var(--chosen); stroke-width: 2; }
+.dot { fill: var(--chosen); stroke: var(--surface); stroke-width: 2; }
+.hit { fill: transparent; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; }
+label { display: flex; gap: 10px; align-items: center; color: var(--soft); margin: 8px 0; }
+input[type=range] { flex: 1; accent-color: var(--chosen); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.chosen td { box-shadow: inset 0 -2px var(--chosen); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-align: left; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); padding: 5px 8px; border-radius: 5px; font-size: 13px; max-width: 280px; }
+@media (max-width: 800px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>Topic map</h1>
+<p id="about"></p>
+<div class="panels">
+<section>
+<h2>Topics</h2>
+<p>The area of a circle is its number of documents, and close circles use similar words. Choose one with the mouse, or with Tab and Enter.</p>
+<svg id="map" viewBox="0 0 560 520" role="group" aria-label="Map of the topics"></svg>
+</section>
+<section>
+<h2 id="name"></h2>
+<p id="facts"></p>
+<label for="weight">distinctive <input id="weight" type="range" min="0" max="10" value="10" aria-label="Weight of the frequency in the topic"> frequent <output id="value"></output></label>
+<p><span class="key" style="background: var(--chosen); margin-left: 0"></span>share of the topic<span class="key" style="background: var(--topic); opacity: .4"></span>share of the collection</p>
+<svg id="words" viewBox="0 0 460 440" role="img" aria-label="Words of the topic"></svg>
+</section>
+</div>
+<section>
+<h2>Over time</h2>
+<p id="timenote"></p>
+<svg id="weeks" viewBox="0 0 1120 220" role="img" aria-label="Share of the topic per week"></svg>
+</section>
+<section>
+<h2>All the topics</h2>
+<div class="scroll"><table><thead><tr><th class="n">Topic</th><th>Label</th><th class="n">Documents</th><th class="n">Coherence</th><th>Ten words</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<div id="tip" hidden></div>
+<script>
+"use strict";
+const DATA = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const percent = (value, digits = 1) => (100 * value).toFixed(digits) + "%";
+const named = (t) => "Topic " + t.number + (t.label ? ": " + t.label : "");
+let chosen = 0;
+
+function draw(parent, tag, attributes, text) {
+  const node = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function tip(node, text) {
+  node.addEventListener("pointermove", (event) => {
+    const box = $("tip");
+    box.textContent = text;
+    box.hidden = false;
+    box.style.left = Math.min(event.clientX + 12, innerWidth - box.offsetWidth - 8) + "px";
+    box.style.top = event.clientY + 16 + "px";
+  });
+  node.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+}
+
+function relevance(topic, weight) {
+  return topic.words
+    .map(([word, p]) => ({ word, p, all: DATA.share[word], score: weight * Math.log(p) + (1 - weight) * Math.log(p / DATA.share[word]) }))
+    .sort((a, b) => b.score - a.score || (a.word < b.word ? -1 : 1));
+}
+
+function drawMap() {
+  const svg = $("map"), width = 560, height = 520, margin = 64;
+  svg.replaceChildren();
+  const xs = DATA.topics.map((t) => t.x), ys = DATA.topics.map((t) => t.y);
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1;
+  const unit = (height - 2 * margin) / span;
+  const middleX = (Math.max(...xs) + Math.min(...xs)) / 2, middleY = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const largest = Math.max(...DATA.topics.map((t) => t.documents), 1);
+  const biggest = Math.min(46, 190 / Math.sqrt(DATA.topics.length));
+  const placed = DATA.topics.map((t, i) => ({
+    t, i, x: width / 2 + (t.x - middleX) * unit, y: height / 2 - (t.y - middleY) * unit,
+    r: Math.max(biggest * Math.sqrt(t.documents / largest), 4),
+  }));
+  for (const { t, i, x, y, r } of placed) {
+    const circle = draw(svg, "circle", {
+      cx: x, cy: y, r, class: "topic" + (i === chosen ? " chosen" : ""), tabindex: 0, role: "button",
+      "aria-label": named(t) + ", " + t.documents + " documents", "aria-pressed": i === chosen, "data-topic": i,
+    });
+    circle.addEventListener("click", () => choose(i));
+    circle.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); choose(i, true); }
+    });
+    tip(circle, named(t) + ", " + t.documents.toLocaleString("en") + " documents");
+  }
+  for (const { t, x, y } of placed) draw(svg, "text", { x, y, class: "number" }, t.number);
+}
+
+function drawWords() {
+  const topic = DATA.topics[chosen], weight = $("weight").value / 10;
+  $("value").textContent = weight.toFixed(1);
+  const rows = relevance(topic, weight).slice(0, DATA.shown);
+  const svg = $("words"), left = 150, room = 250, step = 22;
+  svg.replaceChildren();
+  const largest = Math.max(...rows.map((r) => Math.max(r.p, r.all)));
+  rows.forEach((row, i) => {
+    const y = i * step, group = draw(svg, "g", {});
+    draw(group, "rect", { x: 0, y, width: 460, height: step, class: "hit" });
+    draw(group, "text", { x: left - 8, y: y + 12, "text-anchor": "end" }, row.word);
+    draw(group, "rect", { x: left, y: y + 3, width: Math.max(room * row.p / largest, 1), height: 8, rx: 2, class: "mine" });
+    draw(group, "rect", { x: left, y: y + 13, width: Math.max(room * row.all / largest, 1), height: 5, rx: 2, class: "all" });
+    draw(group, "text", { x: left + room * row.p / largest + 6, y: y + 12, class: "soft" }, percent(row.p, 2));
+    tip(group, row.word + ": " + percent(row.p, 2) + " of the topic, " + percent(row.all, 2) + " of the collection");
+  });
+}
+
+function drawWeeks() {
+  const svg = $("weeks"), left = 48, right = 1100, top = 12, bottom = 180;
+  svg.replaceChildren();
+  const values = DATA.weeks.map((w) => w[2][chosen]);
+  const ceiling = Math.max(...values);
+  const x = (i) => left + (right - left) * (DATA.weeks.length > 1 ? i / (DATA.weeks.length - 1) : 0.5);
+  const y = (v) => bottom - (bottom - top) * v / ceiling;
+  for (const part of [0, 0.5, 1]) {
+    draw(svg, "line", { x1: left, x2: right, y1: y(part * ceiling), y2: y(part * ceiling), class: "axis" });
+    draw(svg, "text", { x: left - 6, y: y(part * ceiling) + 4, "text-anchor": "end", class: "soft" }, percent(part * ceiling));
+  }
+  draw(svg, "polyline", { points: values.map((v, i) => x(i) + "," + y(v)).join(" "), class: "weekline" });
+  const every = Math.ceil(DATA.weeks.length / 12), half = (right - left) / Math.max(DATA.weeks.length - 1, 1) / 2;
+  DATA.weeks.forEach(([monday, count], i) => {
+    draw(svg, "circle", { cx: x(i), cy: y(values[i]), r: 4, class: "dot" });
+    if (i % every === 0) draw(svg, "text", { x: x(i), y: bottom + 20, "text-anchor": "middle", class: "soft" }, monday.slice(5));
+    const hit = draw(svg, "rect", { x: x(i) - half, y: top, width: 2 * half, height: bottom - top, class: "hit" });
+    tip(hit, "Week of " + monday + ": " + percent(values[i]) + " of " + count + " documents");
+  });
+}
+
+function drawRows() {
+  $("rows").replaceChildren(...DATA.topics.map((t, i) => {
+    const row = document.createElement("tr");
+    if (i === chosen) row.className = "chosen";
+    const cells = [t.number, "", t.documents.toLocaleString("en"), t.npmi.toFixed(3), relevance(t, 1).slice(0, 10).map((r) => r.word).join(", ")];
+    cells.forEach((text, c) => {
+      const cell = document.createElement("td");
+      if (c === 0 || c === 2 || c === 3) cell.className = "n";
+      cell.textContent = text;
+      if (c === 1) {
+        const button = document.createElement("button");
+        button.textContent = t.label || "no label";
+        button.addEventListener("click", () => choose(i));
+        cell.append(button);
+      }
+      row.append(cell);
+    });
+    return row;
+  }));
+}
+
+function choose(topic, focus = false) {
+  chosen = topic;
+  const t = DATA.topics[chosen];
+  $("name").textContent = named(t);
+  $("facts").textContent = t.documents.toLocaleString("en") + " documents (" + percent(t.documents / DATA.documents) + "), coherence " + t.npmi.toFixed(3);
+  drawMap();
+  drawWords();
+  drawWeeks();
+  drawRows();
+  if (focus) document.querySelector("[data-topic='" + topic + "']").focus();
+}
+
+$("about").textContent = DATA.topics.length + " topics in " + DATA.documents.toLocaleString("en") + " documents of " + DATA.collection
+  + ". The two directions of the map keep " + percent(DATA.kept, 0) + " of the spread of the distances, so near and far are only a hint.";
+$("timenote").textContent = "Mean share of the topic in the documents of each week, from " + DATA.weeks[0][0] + " on. The scale changes with the topic, and a week with few documents swings more.";
+$("weight").addEventListener("input", drawWords);
+choose(0);
+</script>
+</body>
+</html>

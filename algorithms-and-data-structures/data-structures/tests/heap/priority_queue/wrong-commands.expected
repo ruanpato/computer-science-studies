@@ -1,0 +1,26 @@
+A to-do list on a min-heap. Type help for the commands.
+> hurry
+There is no command hurry. Type help to see them.
+> insert
+Type a whole number and the task, as in: insert 2 feed the dragon
+> insert urgent feed the dragon
+Type a whole number and the task, as in: insert 2 feed the dragon
+> insert 3
+Type a whole number and the task, as in: insert 2 feed the dragon
+> insert 99999999999 feed the dragon
+Type a whole number and the task, as in: insert 2 feed the dragon
+> insert 2 write a task name that is much longer than forty characters
+That task is too long: it can have at most 40 characters.
+> build
+Type from 1 to 64 whole numbers, as in: build 5 3 8 1
+> build 1 2 three
+Type from 1 to 64 whole numbers, as in: build 5 3 8 1
+> sort 1 2x
+Type from 1 to 64 whole numbers, as in: sort 5 3 8 1
+> list
+There is nothing to do.
+> peek
+There is nothing to do.
+> show
+The heap is empty.
+> quit

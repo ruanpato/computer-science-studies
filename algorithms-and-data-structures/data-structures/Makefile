@@ -3,6 +3,7 @@
 #   make          build all
 #   make test     build all, then run each program on its inputs in tests/ and compare (run-tests.sh), and run
 #                 the unit tests and the demo
+#   make times    time the heap sort and the other sorts of the folder, for a minute or so
 #   make clean    remove build/
 CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic
 LDLIBS ?= -lm
@@ -18,9 +19,9 @@ PROGRAMS := $(patsubst %.c,build/%,$(SINGLE)) build/domino-game/domino
 # The structures with an interface in a header, their programs and their unit tests.
 QUEUE := queue-and-deque/circular_array.c queue-and-deque/queue.c
 DEQUE := queue-and-deque/circular_array.c queue-and-deque/deque.c
-HEADERS := $(wildcard common/*.h queue-and-deque/*.h tests/*.h)
-PROGRAMS += build/queue-and-deque/queues
-UNIT_TESTS := build/queue-and-deque/tests/queue_and_deque_test
+HEADERS := $(wildcard common/*.h queue-and-deque/*.h heap/*.h tests/*.h)
+PROGRAMS += build/queue-and-deque/queues build/heap/priority_queue build/heap/heap_costs build/heap/sorting_times
+UNIT_TESTS := build/queue-and-deque/tests/queue_and_deque_test build/heap/tests/heap_test
 MEMCHECK := $(shell command -v valgrind > /dev/null 2>&1 && echo valgrind --quiet --leak-check=full --error-exitcode=99)
 build_sources = $(CC) $(CFLAGS) -Werror $(1) -o $@ $(filter %.c %.o,$^) $(LDLIBS)
 
@@ -38,12 +39,25 @@ build/queue-and-deque/queues: queue-and-deque/queues.c common/console.c $(sort $
 	@mkdir -p $(dir $@)
 	$(call build_sources)
 
+build/heap/priority_queue: heap/priority_queue.c heap/heap.c common/console.c common/tree_drawing.c $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(call build_sources)
+
+build/heap/heap_costs: heap/heap_costs.c heap/heap.c $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(call build_sources)
+
+build/heap/sorting_times: heap/sorting_times.c heap/heap.c $(HEADERS) | sorting/product_sorting.c
+	@mkdir -p $(dir $@)
+	$(call build_sources,-O2)
+
 # The unit tests and the structures they test take their memory from tests/check_malloc.c, which can run out of it.
 build/tests/check_malloc.o: tests/check_malloc.c tests/check_malloc.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -Werror -c -o $@ $<
 
 build/queue-and-deque/tests/queue_and_deque_test: $(sort $(QUEUE) $(DEQUE))
+build/heap/tests/heap_test: heap/heap.c
 $(UNIT_TESTS): build/%: %.c build/tests/check_malloc.o $(HEADERS)
 	@mkdir -p $(dir $@)
 	$(call build_sources,-Dmalloc=check_malloc -Drealloc=check_realloc)
@@ -55,9 +69,13 @@ build/tests/fixed-time.so: tests/fixed-time.c
 test: all $(UNIT_TESTS)
 	sh run-tests.sh
 	@for unit in $(UNIT_TESTS); do $(MEMCHECK) $$unit || exit 1; done
+	@build/heap/sorting_times 1 2 500 > /dev/null && echo "sorting times: every sort gives the codes in order."
 	@sh demo.sh > /dev/null && echo "demo: every step prints what it should."
+
+times: build/heap/sorting_times
+	build/heap/sorting_times
 
 clean:
 	rm -rf build
 
-.PHONY: all test clean
+.PHONY: all test times clean

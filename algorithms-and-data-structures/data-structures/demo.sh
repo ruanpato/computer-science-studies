@@ -27,6 +27,28 @@ queue_and_deque() {
         'push-back Duck Gnome\npush-front Kraken\npop-back\n' '  order  Kraken, Duck'
 }
 
+heap() {
+    show heap/priority_queue \
+        "A to-do list that always knows the most urgent task. A new task goes in at the end of the array and climbs
+   while it goes before its parent: 2 comparisons take the fire to the top." \
+        "insert 5 water the plastic plants\ninsert 3 feed the dragon\ninsert 8 alphabetise the spice rack
+insert 1 put out the dragon's fire\n" 'Added with 2 comparisons.'
+    show heap/priority_queue \
+        "Taking the first task out puts the last one at the top, and it goes down to its place." \
+        "insert 1 put out the dragon's fire\ninsert 3 feed the dragon\ninsert 8 alphabetise the spice rack
+insert 5 water the plastic plants\nnext\n" "Next: put out the dragon's fire (priority 1), taken out with 2 comparisons."
+    show heap/priority_queue \
+        "A heap from 15 numbers at once, in the worst order, takes fewer than 2 comparisons for each." \
+        'build 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1\n' \
+        'Built from 15 numbers with 22 comparisons, less than 2 per number.'
+    show heap/priority_queue "The heap sort: the same heap, over the array to sort." \
+        'sort 5 3 8 1 9 2\n' 'Sorted with 15 comparisons: 1 2 3 5 8 9'
+    step=$((step + 1))
+    printf '\n== %d. What each operation of the heap costs, as the number of keys grows.\n\n' "$step"
+    build/heap/heap_costs
+}
+
 queue_and_deque
+heap
 
 echo "The demo is over. The README of each folder shows how to type the commands by hand."

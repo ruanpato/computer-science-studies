@@ -1,0 +1,20 @@
+Comparisons per key, for n keys in random order
+
+                     insert             extract-min         build  heap sort
+       n  log2 n   average  largest   average  largest   average   average
+      10     3.3      1.20        3      2.50        5      1.00      3.90
+     100     6.6      1.92        6      8.76       12      1.67     10.11
+    1000    10.0      2.24        9     14.95       18      1.86     16.87
+   10000    13.3      2.25       12     21.65       26      1.87     23.55
+  100000    16.6      2.29       16     28.31       32      1.88     30.19
+
+Comparisons per key, for n keys in descending order
+
+                     insert             extract-min         build  heap sort
+       n  log2 n   average  largest   average  largest   average   average
+      10     3.3      1.90        3      2.40        5      1.40      3.50
+     100     6.6      4.80        6      8.11       11      1.90      9.44
+    1000    10.0      7.99        9     14.47       17      1.98     15.96
+   10000    13.3     11.36       13     21.23       25      2.00     22.67
+  100000    16.6     14.69       16     27.88       31      2.00     29.27
+

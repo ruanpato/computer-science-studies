@@ -1,0 +1,7 @@
+# The simulation of a Chord-style distributed hash table in Go: the chord package and the chord command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/chord ./cmd/chord"
+test = "sh test.sh"
+run = "build/chord"
+demo = "build/chord demo"
+clean = "rm -rf build"

@@ -1,0 +1,57 @@
+An index on a B-tree, with up to 3 keys in a node. Type help for the commands.
+> help
+  insert KEY...   add keys, each one with the next row of the table
+  remove KEY...   take keys out
+  find KEY        the row of a key, and how many nodes were read to find it
+  range FROM TO   the keys from FROM to TO, with their rows
+  order           every key in ascending order
+  show            the nodes, level by level
+  stats           the size of the tree and what happened to its nodes
+  dot             the tree as a Graphviz graph
+  degree T        start again with minimum degree T: from T - 1 to 2T - 1 keys in a node
+  help            this text
+  quit            leave
+> insert 10 20 30
+Inserted 10.
+Inserted 20.
+Inserted 30.
+  level 0: [10 20 30]
+> insert 40
+Inserted 40, 1 split, now with 2 levels.
+  level 0: [20]
+  level 1: [10] [30 40]
+> insert 50 60 70 80
+Inserted 50.
+Inserted 60, 1 split.
+Inserted 70.
+Inserted 80, 1 split.
+  level 0: [20 40 60]
+  level 1: [10] [30] [50] [70 80]
+> insert 90 100
+Inserted 90, 1 split, now with 3 levels.
+Inserted 100, 1 split.
+  level 0: [40]
+  level 1: [20] [60 80]
+  level 2: [10] [30]  /  [50] [70] [90 100]
+> find 70
+70 is in row 7: 3 nodes read.
+> find 75
+75 is not there: 3 nodes read.
+> range 35 75
+           40  row 4
+           50  row 5
+           60  row 6
+           70  row 7
+4 keys: 6 nodes read.
+> order
+10 20 30 40 50 60 70 80 90 100
+> stats
+Minimum degree 2: from 1 to 3 keys in each node but the root.
+10 keys in 8 nodes on 3 levels.
+5 splits, 0 keys from siblings and 0 merges until now.
+> insert 40
+40 is already there.
+  level 0: [40]
+  level 1: [20] [60 80]
+  level 2: [10] [30]  /  [50] [70] [90 100]
+> 

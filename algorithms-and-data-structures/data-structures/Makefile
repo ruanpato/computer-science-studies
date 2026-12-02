@@ -20,11 +20,12 @@ PROGRAMS := $(patsubst %.c,build/%,$(SINGLE)) build/domino-game/domino
 QUEUE := queue-and-deque/circular_array.c queue-and-deque/queue.c
 DEQUE := queue-and-deque/circular_array.c queue-and-deque/deque.c
 RED_BLACK := red-black-tree/red_black_tree.c $(QUEUE)
-HEADERS := $(wildcard common/*.h queue-and-deque/*.h heap/*.h red-black-tree/*.h tests/*.h)
+B_TREE := b-tree/b_tree.c $(QUEUE)
+HEADERS := $(wildcard common/*.h queue-and-deque/*.h heap/*.h red-black-tree/*.h b-tree/*.h tests/*.h)
 PROGRAMS += build/queue-and-deque/queues build/heap/priority_queue build/heap/heap_costs build/heap/sorting_times
-PROGRAMS += build/red-black-tree/red_black_set
+PROGRAMS += build/red-black-tree/red_black_set build/red-black-tree/tree_comparison build/b-tree/b_tree_index
 UNIT_TESTS := build/queue-and-deque/tests/queue_and_deque_test build/heap/tests/heap_test \
-              build/red-black-tree/tests/red_black_tree_test
+              build/red-black-tree/tests/red_black_tree_test build/b-tree/tests/b_tree_test
 MEMCHECK := $(shell command -v valgrind > /dev/null 2>&1 && echo valgrind --quiet --leak-check=full --error-exitcode=99)
 # INCLUDED names the sources that another one brings in with #include, and that are not compiled apart.
 build_sources = $(CC) $(CFLAGS) -Werror $(1) -o $@ $(filter-out $(INCLUDED),$(filter %.c %.o,$^)) $(LDLIBS)
@@ -61,6 +62,17 @@ build/red-black-tree/red_black_set: red-black-tree/red_black_set.c $(RED_BLACK) 
 	@mkdir -p $(dir $@)
 	$(call build_sources)
 
+# -finstrument-functions lets the program count the rotations of the AVL tree, which it includes.
+build/red-black-tree/tree_comparison: INCLUDED := avl-tree/avl_tree.c
+build/red-black-tree/tree_comparison: red-black-tree/tree_comparison.c $(sort $(RED_BLACK) $(B_TREE)) \
+                                      avl-tree/avl_tree.c $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(call build_sources,-O2 -finstrument-functions)
+
+build/b-tree/b_tree_index: b-tree/b_tree_index.c $(B_TREE) common/console.c $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(call build_sources)
+
 # The unit tests and the structures they test take their memory from tests/check_malloc.c, which can run out of it.
 build/tests/check_malloc.o: tests/check_malloc.c tests/check_malloc.h
 	@mkdir -p $(dir $@)
@@ -70,6 +82,8 @@ build/queue-and-deque/tests/queue_and_deque_test: $(sort $(QUEUE) $(DEQUE))
 build/heap/tests/heap_test: heap/heap.c
 build/red-black-tree/tests/red_black_tree_test: INCLUDED := red-black-tree/red_black_tree.c
 build/red-black-tree/tests/red_black_tree_test: $(RED_BLACK)
+build/b-tree/tests/b_tree_test: INCLUDED := b-tree/b_tree.c
+build/b-tree/tests/b_tree_test: $(B_TREE)
 $(UNIT_TESTS): build/%: %.c build/tests/check_malloc.o $(HEADERS)
 	@mkdir -p $(dir $@)
 	$(call build_sources,-Dmalloc=check_malloc -Drealloc=check_realloc)

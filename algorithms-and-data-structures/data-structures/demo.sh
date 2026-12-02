@@ -58,8 +58,31 @@ red_black_tree() {
         'insert 1 2 3 4 5\nremove 1\norder\n' '2 3 4 5'
 }
 
+b_tree() {
+    show b-tree/b_tree_index \
+        "The index of a library in a haunted castle, by the year of the book. A node holds up to 3 years. A full one is
+   cut in two before another year goes into it, and the tree grows at the root." \
+        'insert 1764 1818 1847\ninsert 1886 1897\ninsert 1898 1911 1922 1931\nfind 1897\n' \
+        '1897 is in row 5: 3 nodes read.'
+    show b-tree/b_tree_index \
+        "The ghosts borrow some books forever. A node left with too few years gets one from a sibling, or joins it." \
+        'insert 1764 1818 1847 1886 1897\nremove 1764\nremove 1818 1847\norder\n' '1886 1897'
+    show b-tree/b_tree_index \
+        "With up to 5 years in a node, the same index has one level less, and a range reads only the nodes it needs." \
+        'degree 3\ninsert 1764 1818 1847 1886 1897 1898 1911 1922 1931\nrange 1890 1915\n' \
+        '3 keys: 3 nodes read.'
+}
+
+comparison() {
+    step=$((step + 1))
+    printf '\n== %d. The same keys in the AVL tree, in the red-black tree and in two B-trees.\n\n' "$step"
+    build/red-black-tree/tree_comparison
+}
+
 queue_and_deque
 heap
 red_black_tree
+b_tree
+comparison
 
 echo "The demo is over. The README of each folder shows how to type the commands by hand."

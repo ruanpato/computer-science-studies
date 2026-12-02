@@ -1,0 +1,27 @@
+After inserting n keys
+
+                           height, in edges                      rotations per insertion
+order            n  log2 n     AVL red-black  B, t = 2 B, t = 64       AVL red-black
+ascending     1000    10.0       9        16         8         1     0.990     0.983
+ascending     8000    13.0      12        22        11         1     0.998     0.997
+ascending    64000    16.0      15        28        14         2     1.000     1.000
+zigzag        1000    10.0      11        16         8         1     1.605     1.477
+zigzag        8000    13.0      15        22        11         1     1.621     1.496
+zigzag       64000    16.0      19        28        14         2     1.624     1.499
+random        1000    10.0      11        11         7         1     0.677     0.588
+random        8000    13.0      14        15         9         1     0.696     0.577
+random       64000    16.0      18        19        12         2     0.698     0.587
+
+After removing half of the keys
+
+                           height, in edges                      rotations per removal
+order            n  log2 n     AVL red-black  B, t = 2 B, t = 64       AVL red-black
+ascending      500     9.0       9        14         7         1     0.496     0.498
+ascending     4000    12.0      12        20        10         1     0.499     0.500
+ascending    32000    15.0      15        26        13         2     0.500     0.500
+zigzag         500     9.0      10        14         7         1     0.828     0.500
+zigzag        4000    12.0      14        20        10         1     0.845     0.500
+zigzag       32000    15.0      18        26        13         2     0.847     0.500
+random         500     9.0      10        11         5         1     0.304     0.312
+random        4000    12.0      13        14         7         1     0.376     0.368
+random       32000    15.0      17        18         9         2     0.373     0.362

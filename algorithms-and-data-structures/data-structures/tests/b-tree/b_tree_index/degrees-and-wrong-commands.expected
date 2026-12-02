@@ -1,0 +1,64 @@
+An index on a B-tree, with up to 3 keys in a node. Type help for the commands.
+> degree 3
+An empty tree with minimum degree 3: up to 5 keys in a node.
+> insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+Inserted 1.
+Inserted 2.
+Inserted 3.
+Inserted 4.
+Inserted 5.
+Inserted 6, 1 split, now with 2 levels.
+Inserted 7.
+Inserted 8.
+Inserted 9, 1 split.
+Inserted 10.
+Inserted 11.
+Inserted 12, 1 split.
+Inserted 13.
+Inserted 14.
+Inserted 15, 1 split.
+Inserted 16.
+Inserted 17.
+Inserted 18, 1 split.
+  level 0: [3 6 9 12 15]
+  level 1: [1 2] [4 5] [7 8] [10 11] [13 14] [16 17 18]
+> stats
+Minimum degree 3: from 2 to 5 keys in each node but the root.
+18 keys in 7 nodes on 2 levels.
+5 splits, 0 keys from siblings and 0 merges until now.
+> degree 1
+Type a minimum degree from 2 to 1000, as in: degree 3
+> degree two
+Type a minimum degree from 2 to 1000, as in: degree 3
+> degree 2000
+Type a minimum degree from 2 to 1000, as in: degree 3
+> water
+There is no command water. Type help to see them.
+> insert
+Type one or more whole numbers, as in: insert 5 3 8
+> insert 7 seven 99999999999
+7 is already there.
+seven is not a whole number that fits in the tree.
+99999999999 is not a whole number that fits in the tree.
+  level 0: [9]
+  level 1: [3 6] [12 15]
+  level 2: [1 2] [4 5] [7 8]  /  [10 11] [13 14] [16 17 18]
+> remove
+Type one or more whole numbers, as in: remove 5 3 8
+> find
+Type one whole number, as in: find 42
+> range 5
+Type two whole numbers, as in: range 10 20
+> range 5 x
+Type two whole numbers, as in: range 10 20
+> range 20 10
+0 keys: 0 nodes read.
+> degree 2
+An empty tree with minimum degree 2: up to 3 keys in a node.
+> order
+The tree is empty.
+> show
+  level 0: []
+> range 1 9
+0 keys: 1 node read.
+> quit

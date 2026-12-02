@@ -1,0 +1,62 @@
+A queue and a deque of names, each on a circular array of 4 slots. Type help for the commands.
+> help
+The queue, first in, first out:
+  enqueue NAME...     put names at the back
+  dequeue             take the name at the front
+  peek                say who is at the front
+The deque, which works at both ends:
+  push-front NAME...  push-back NAME...
+  pop-front           pop-back
+  peek-front          peek-back
+Both:
+  show                draw both arrays
+  help                this text
+  quit                leave
+> peek
+The queue is empty.
+> enqueue Duck Moose Yeti
+queue: 3 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       | Duck  | Moose | Yeti  |       |
+       +-------+-------+-------+-------+
+         front           back
+  order  Duck, Moose, Yeti
+> peek
+Duck is at the front.
+> dequeue
+Duck left.
+queue: 2 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       | Moose | Yeti  |       |
+       +-------+-------+-------+-------+
+                 front   back
+  order  Moose, Yeti
+> enqueue Gnome Kraken
+queue: 4 of 4 slots in use
+  slot   0        1        2        3
+       +--------+--------+--------+--------+
+       | Kraken | Moose  | Yeti   | Gnome  |
+       +--------+--------+--------+--------+
+         back     front
+  order  Moose, Yeti, Gnome, Kraken
+> enqueue Bigfoot
+The array was full: Bigfoot made it grow from 4 to 8 slots, and 4 names were copied.
+queue: 5 of 8 slots in use
+  slot   0         1         2         3         4         5         6         7
+       +---------+---------+---------+---------+---------+---------+---------+---------+
+       | Moose   | Yeti    | Gnome   | Kraken  | Bigfoot |         |         |         |
+       +---------+---------+---------+---------+---------+---------+---------+---------+
+         front                                   back
+  order  Moose, Yeti, Gnome, Kraken, Bigfoot
+> dequeue
+Moose left.
+queue: 4 of 8 slots in use
+  slot   0         1         2         3         4         5         6         7
+       +---------+---------+---------+---------+---------+---------+---------+---------+
+       |         | Yeti    | Gnome   | Kraken  | Bigfoot |         |         |         |
+       +---------+---------+---------+---------+---------+---------+---------+---------+
+                   front                         back
+  order  Yeti, Gnome, Kraken, Bigfoot
+> quit

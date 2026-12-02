@@ -1,0 +1,9 @@
+help
+peek
+enqueue Duck Moose Yeti
+peek
+dequeue
+enqueue Gnome Kraken
+enqueue Bigfoot
+dequeue
+quit

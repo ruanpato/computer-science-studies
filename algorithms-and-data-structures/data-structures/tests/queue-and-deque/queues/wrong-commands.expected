@@ -1,0 +1,40 @@
+A queue and a deque of names, each on a circular array of 4 slots. Type help for the commands.
+> 
+> jump Duck
+There is no command jump. Type help to see them.
+> enqueue
+Who? Type one or more names after the command, as in: enqueue Duck Moose
+> enqueue Rumpelstiltskin Duck
+Rumpelstiltskin is too long: a name has at most 12 characters.
+queue: 1 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       | Duck  |       |       |       |
+       +-------+-------+-------+-------+
+         both
+  order  Duck
+> dequeue extra
+Duck left.
+queue: 0 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       |       |       |       |
+       +-------+-------+-------+-------+
+> dequeue
+The queue is empty: there is nobody to take out.
+> peek
+The queue is empty.
+> enqueue aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+That line is too long: a command has at most 198 characters.
+> show
+queue: 0 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       |       |       |       |
+       +-------+-------+-------+-------+
+deque: 0 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       |       |       |       |
+       +-------+-------+-------+-------+
+> quit

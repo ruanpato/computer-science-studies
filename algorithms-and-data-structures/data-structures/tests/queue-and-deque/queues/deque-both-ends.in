@@ -1,0 +1,11 @@
+pop-front
+pop-back
+push-front Duck
+peek-front
+peek-back
+push-back Moose
+push-front Yeti Gnome Kraken
+pop-back
+pop-front
+peek-back
+show

@@ -1,0 +1,68 @@
+A queue and a deque of names, each on a circular array of 4 slots. Type help for the commands.
+> pop-front
+The deque is empty: there is nobody to take out.
+> pop-back
+The deque is empty: there is nobody to take out.
+> push-front Duck
+deque: 1 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       |       |       | Duck  |
+       +-------+-------+-------+-------+
+                                 both
+  order  Duck
+> peek-front
+Duck is at the front.
+> peek-back
+Duck is at the back.
+> push-back Moose
+deque: 2 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       | Moose |       |       | Duck  |
+       +-------+-------+-------+-------+
+         back                    front
+  order  Duck, Moose
+> push-front Yeti Gnome Kraken
+The array was full: Kraken made it grow from 4 to 8 slots, and 4 names were copied.
+deque: 5 of 8 slots in use
+  slot   0        1        2        3        4        5        6        7
+       +--------+--------+--------+--------+--------+--------+--------+--------+
+       | Gnome  | Yeti   | Duck   | Moose  |        |        |        | Kraken |
+       +--------+--------+--------+--------+--------+--------+--------+--------+
+                                    back                                front
+  order  Kraken, Gnome, Yeti, Duck, Moose
+> pop-back
+Moose left.
+deque: 4 of 8 slots in use
+  slot   0        1        2        3        4        5        6        7
+       +--------+--------+--------+--------+--------+--------+--------+--------+
+       | Gnome  | Yeti   | Duck   |        |        |        |        | Kraken |
+       +--------+--------+--------+--------+--------+--------+--------+--------+
+                           back                                         front
+  order  Kraken, Gnome, Yeti, Duck
+> pop-front
+Kraken left.
+deque: 3 of 8 slots in use
+  slot   0       1       2       3       4       5       6       7
+       +-------+-------+-------+-------+-------+-------+-------+-------+
+       | Gnome | Yeti  | Duck  |       |       |       |       |       |
+       +-------+-------+-------+-------+-------+-------+-------+-------+
+         front           back
+  order  Gnome, Yeti, Duck
+> peek-back
+Duck is at the back.
+> show
+queue: 0 of 4 slots in use
+  slot   0       1       2       3
+       +-------+-------+-------+-------+
+       |       |       |       |       |
+       +-------+-------+-------+-------+
+deque: 3 of 8 slots in use
+  slot   0       1       2       3       4       5       6       7
+       +-------+-------+-------+-------+-------+-------+-------+-------+
+       | Gnome | Yeti  | Duck  |       |       |       |       |       |
+       +-------+-------+-------+-------+-------+-------+-------+-------+
+         front           back
+  order  Gnome, Yeti, Duck
+> 

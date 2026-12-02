@@ -1,0 +1,4 @@
+# The blocks of a multi-cycle processor with an accumulator, in VHDL, simulated by GHDL.
+toolchain = "vhdl"
+test = "sh test.sh"
+clean = "rm -rf build"

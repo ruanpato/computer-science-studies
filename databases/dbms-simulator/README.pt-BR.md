@@ -320,7 +320,8 @@ arquivo, a linha e a condição que era falsa.
 ## Limitações
 
 - Nada protege uma mudança que para no meio, por falta de luz ou de espaço em disco. Os arquivos podem então discordar: a tabela
-  deixa de ser usada até o banco abrir de novo, e o `.check` diz o que está errado. Não há transações nem log.
+  deixa de ser usada até o banco abrir de novo, e o `.check` diz o que está errado. Não há transações nem log;
+  o trabalho [transactions](../transactions/README.pt-BR.md) mostra como eles consertariam isso.
 - Um programa por vez: nada impede que dois abram a mesma pasta, e eles a estragariam.
 - O SQL é pequeno: sem `UPDATE`, `DROP`, `NULL`, `OR`, `ORDER BY`, junções ou expressões, e só com os tipos `INTEGER` e `TEXT`.
   As linhas vêm na ordem das páginas, ou do índice.

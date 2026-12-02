@@ -321,7 +321,8 @@ and the condition that was false.
 ## Limitations
 
 - Nothing protects a change that stops in the middle, by a power cut or a full disk. The files may then disagree: the table
-  is not used any more until the database opens again, and `.check` says what is wrong. There are no transactions and no log.
+  is not used any more until the database opens again, and `.check` says what is wrong. There are no transactions and no log;
+  the work [transactions](../transactions/README.md) shows how they would repair it.
 - One program at a time: nothing stops two of them from opening the same folder, and they would damage it.
 - The SQL is small: no `UPDATE`, `DROP`, `NULL`, `OR`, `ORDER BY`, joins or expressions, and only the types `INTEGER` and
   `TEXT`. The rows come in the order of their pages, or of the index.

@@ -6,8 +6,8 @@ Arrays, stacks and linked lists all keep elements in a row, one after the other.
 is stored in memory, and that decides which operations are cheap: reaching the element at a position,
 adding or removing at an end, or adding or removing in the middle.
 
-**Before reading:** C pointers, `struct`, and `malloc` and `free`, from the
-[programming fundamentals](../programming-fundamentals/README.md) area.
+**Before reading:** C pointers and `struct`, from [functions and records](functions-and-records.md), and the
+[programming fundamentals](../programming-fundamentals/README.md) lists.
 **In this repository:** [pointers and dynamic allocation](../data-structures/pointers-and-dynamic-allocation/README.md),
 [stack](../data-structures/stack/README.md), [singly linked list](../data-structures/singly-linked-list/README.md),
 [doubly linked list](../data-structures/doubly-linked-list/README.md),

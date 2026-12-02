@@ -6,8 +6,8 @@ Vetores, pilhas e listas encadeadas guardam elementos em fila, um depois do outr
 essa fila fica na memória, e é isso que decide quais operações são baratas: chegar ao elemento de uma posição,
 pôr ou tirar numa ponta, ou pôr ou tirar no meio.
 
-**Antes de ler:** ponteiros em C, `struct`, e `malloc` e `free`, da área de
-[fundamentos de programação](../programming-fundamentals/README.pt-BR.md).
+**Antes de ler:** ponteiros em C e `struct`, de [funções e registros](functions-and-records.pt-BR.md), e as
+listas de [fundamentos de programação](../programming-fundamentals/README.pt-BR.md).
 **Neste repositório:** [ponteiros e alocação dinâmica](../data-structures/pointers-and-dynamic-allocation/README.pt-BR.md),
 [pilha](../data-structures/stack/README.pt-BR.md), [lista simplesmente encadeada](../data-structures/singly-linked-list/README.pt-BR.md),
 [lista duplamente encadeada](../data-structures/doubly-linked-list/README.pt-BR.md),

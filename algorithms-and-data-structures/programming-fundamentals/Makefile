@@ -26,9 +26,9 @@ build/%: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(call werror,$<) -o $@ $< $(LDLIBS)
 
-# The unit tests include the programs, which share a header.
-$(patsubst %.c,build/%,$(wildcard c-exercises/functions/*.c)): c-exercises/input.h
-$(patsubst %.c,build/%,$(wildcard tests/unit/*.c)): tests/check.h $(wildcard c-exercises/*.h c-exercises/functions/*.c)
+# These two lists share a header, and their unit tests include their programs.
+$(patsubst %.c,build/%,$(wildcard c-exercises/functions/*.c c-exercises/structs/*.c)): c-exercises/input.h
+$(patsubst %.c,build/%,$(wildcard tests/unit/*.c)): tests/check.h $(wildcard c-exercises/*.h c-exercises/functions/*.c c-exercises/structs/*.c)
 
 test: all $(UNIT_TESTS)
 	sh run-tests.sh

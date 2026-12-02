@@ -1,0 +1,9 @@
+Name of the recipe:
+Servings:
+Flour, in grams:
+Sugar, in grams:
+Eggs:
+How many guests are coming?
+What scaled() returned: Cake of questionable taste for 20, with 1000.0 g of flour, 625.0 g of sugar and 7.5 eggs
+The recipe after scaled(): Cake of questionable taste for 8, with 400.0 g of flour, 250.0 g of sugar and 3.0 eggs
+The recipe after scale(): Cake of questionable taste for 20, with 1000.0 g of flour, 625.0 g of sugar and 7.5 eggs

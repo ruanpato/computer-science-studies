@@ -1,0 +1,13 @@
+# The old backup has the least urgent priority, and somebody more urgent always arrives in time. Only ageing
+# gives it the CPU before the selfies end.
+#
+# name      arrival  burst  priority
+old-backup        0      5         5
+selfie-1          0      4         1
+selfie-2          3      4         1
+selfie-3          7      4         1
+selfie-4         11      4         1
+selfie-5         15      4         1
+selfie-6         19      4         1
+selfie-7         23      4         1
+selfie-8         27      4         1

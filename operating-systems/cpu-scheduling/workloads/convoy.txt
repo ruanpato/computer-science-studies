@@ -1,0 +1,9 @@
+# A video export that starts one instant before four tiny jobs: under first come, first served they all wait
+# for it, as cars do behind a tractor.
+#
+# name        arrival  burst  priority
+video-export        0     40         2
+clock-tick          1      1         1
+cat-picture         1      2         2
+spell-check         2      1         2
+to-do-list          3      2         2

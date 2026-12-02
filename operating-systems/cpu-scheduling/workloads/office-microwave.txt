@@ -1,0 +1,10 @@
+# One microwave, five lunches. The bursts are minutes of heating, and the priority follows the rules on the
+# fridge door: 1 for whoever has a meeting, 4 for whoever heats up fish.
+# The tests solve this workload by hand for every policy.
+#
+# name     arrival  burst  priority
+lasagna          0      7         3
+noodles          2      4         2
+coffee           4      1         1
+popcorn          5      4         2
+fish             6      3         4

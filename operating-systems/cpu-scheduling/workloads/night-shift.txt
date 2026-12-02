@@ -1,0 +1,8 @@
+# A quiet night at the vending machine: the CPU is idle between customers, and the lines are not sorted by
+# arrival. No line has a priority, so every process has priority 0.
+#
+# name   arrival  burst
+owl           12      4
+raccoon        3      5
+vampire       13      2
+moth          30      1

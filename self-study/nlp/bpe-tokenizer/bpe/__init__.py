@@ -6,6 +6,7 @@
 - storage: the text format of the merges;
 - corpus: the Bosque treebank, the sample text and plain text files;
 - evaluate: tokens per word for each vocabulary size, the baselines and the timings;
+- reference: the comparison with the saved results of the library tokenizers;
 - render: coloured tokens, the steps of the training and the tables;
 - cli, demo: the terminal interface.
 """

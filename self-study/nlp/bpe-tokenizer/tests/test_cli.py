@@ -128,6 +128,14 @@ class Terminal(unittest.TestCase):
         self.assertIn("tools/fetch_dataset.py ud-portuguese-bosque", err)
         self.assertIn("--sample", err)
 
+    def test_reference_reports_the_comparison(self) -> None:
+        """The table beside the library tokenizers says that every merge is equal, and how many are shared."""
+        with mock.patch("bpe.reference.available", return_value=False):
+            status, text, _ = run("reference")
+        self.assertEqual(status, 0)
+        self.assertIn("tokenizers 0.23.3", text)
+        self.assertRegex(text, r"313 +all equal +275 +217 / 216")
+
     def test_time_prints_a_row_for_each_size_of_the_corpus(self) -> None:
         status, text, _ = run("time", "--sample", "--size", "300", "--few", "10")
         self.assertEqual((status, len(text.splitlines())), (0, 6))

@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 from bpe.evaluate import SizeRow, TimeRow, UnitRow
 from bpe.pieces import count_pieces
+from bpe.reference import Row
 from bpe.storage import escape
 from bpe.tokenizer import Tokenizer
 from bpe.train import count_pairs, train
@@ -132,6 +133,26 @@ def unit_table(rows: Sequence[UnitRow], style: Style) -> list[str]:
             for row in rows
         ),
     ]
+
+
+def reference_table(rows: Sequence[Row], style: Style) -> list[str]:
+    lines = [
+        style.bold(
+            f"{'':<38}{'':>7}{'ties in the order of the library':>34}{'ties in the own order':>34}"
+        ),
+        style.bold(
+            f"{'learned from':<38}{'merges':>7}{'merges and test tokens':>34}{'merges shared':>16}{'test tokens':>18}"
+        ),
+    ]
+    for row in rows:
+        same = f"{'all equal' if row.same_order else 'DIFFERENT':>34}"
+        tokens = f"{row.own_tokens:,} / {row.library_tokens:,}"
+        lines.append(
+            f"{row.text:<38}{row.merges:>7,}"
+            + (style.green(same) if row.same_order else style.red(same))
+            + f"{row.shared:>16,}{tokens:>18}"
+        )
+    return lines
 
 
 def time_table(rows: Sequence[TimeRow], size: int, few: int, style: Style) -> list[str]:

@@ -1,4 +1,5 @@
-"""The terminal interface: python -m bpe show | explain | sizes | units | time | train | encode | decode | demo."""
+"""The terminal interface: python -m bpe show | explain | sizes | units | reference | time | train | encode |
+decode | demo."""
 
 import argparse
 import os
@@ -20,6 +21,7 @@ from bpe.pieces import count_pieces
 from bpe.render import (
     Style,
     explain_lines,
+    reference_table,
     show_lines,
     size_table,
     time_table,
@@ -127,6 +129,18 @@ def cmd_units(args: argparse.Namespace, out: TextIO, style: Style) -> int:
     return 0
 
 
+def cmd_reference(args: argparse.Namespace, out: TextIO, style: Style) -> int:
+    from bpe.reference import compare_all, load_reference
+
+    library = load_reference()["library"]
+    rows = compare_all()
+    print(f"{library['name']} {library['version']}, results saved once", file=out)
+    print("\n".join(reference_table(rows, style)), file=out)
+    if len(rows) == 1:
+        print(style.dim(f"The treebank is not fetched: {FETCH}"), file=out)
+    return 0 if all(row.same_order for row in rows) else 1
+
+
 def cmd_time(args: argparse.Namespace, out: TextIO, style: Style) -> int:
     parts = corpus(args)
     rows = timings(parts.train, args.size, args.few)
@@ -179,6 +193,7 @@ COMMANDS = {
     "explain": cmd_explain,
     "sizes": cmd_sizes,
     "units": cmd_units,
+    "reference": cmd_reference,
     "time": cmd_time,
     "train": cmd_train,
     "encode": cmd_encode,
@@ -223,6 +238,10 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     command.add_argument("--sizes", type=int, nargs="+")
 
     add("units", "the tokens beside bytes, characters and words", size=True)
+
+    commands.add_parser(
+        "reference", help="the merges beside those of the library tokenizers"
+    )
 
     command, _ = add("time", "training and encoding as the corpus grows", size=True)
     command.add_argument(

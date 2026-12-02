@@ -1,0 +1,4 @@
+# The library that reference/run_tokenizers.py compares with, installed with --no-deps: what it needs to download
+# models is not used here. One wheel, for Linux on x86-64, 3,396,193 bytes. Nothing else installs it.
+tokenizers==0.23.3 \
+    --hash=sha256:376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87

@@ -3,8 +3,8 @@
 # Databases
 
 SQL and PL/pgSQL from 2017 and 2018: the schema of an online store, and functions and triggers that audit
-changes to a table, raise salaries and take the seats of a flight booking. A C file from 2019 starts a DBMS
-simulator. The names of tables, columns, functions and triggers are in English; the sample rows are as
+changes to a table, raise salaries and take the seats of a flight booking. A DBMS simulator in C, which keeps
+its tables in pages, finds rows with a B+ tree and counts the pages that each query reads. The names of tables, columns, functions and triggers are in English; the sample rows are as
 written, in Portuguese. Each folder below is a work of its own, with its README, its tests and a command
 that loads it.
 
@@ -12,7 +12,7 @@ that loads it.
 |---|---|---|
 | [store-schema](store-schema/README.md) | the tables of an online store, with primary and foreign keys | `c-cpp`, with the `postgres` service |
 | [triggers](triggers/README.md) | functions and triggers in PL/pgSQL: an audit log, salary raises and flight bookings | `c-cpp`, with the `postgres` service |
-| [dbms-simulator](dbms-simulator/README.md) | the start of a DBMS simulator in C, with an empty `main` | `c-cpp` |
+| [dbms-simulator](dbms-simulator/README.md) | a storage engine in C: tables in files of pages with slots, long values in pages of their own, a B+ tree index, a small SQL and the pages read by each query | `c-cpp` |
 
 From the root of the repository:
 
@@ -28,12 +28,18 @@ While the service runs, the database that `run` loads stays, and psql opens it:
 docker compose --profile postgres exec postgres psql -U study triggers
 ```
 
+The simulator needs no service: `./run databases/dbms-simulator demo` shows what it does.
+
 On Windows PowerShell, use `.\run.ps1` with the same arguments.
 
-The full explanation is in [DDL, triggers and PL/pgSQL](notes/ddl-triggers-and-plpgsql.md): tables and
-keys, functions, and what a trigger can do with the row it receives.
+The full explanation is in two notes:
 
-The books and manuals are in the [databases references](../docs/references/databases.md).
+- [DDL, triggers and PL/pgSQL](notes/ddl-triggers-and-plpgsql.md): tables and keys, functions, and what a
+  trigger can do with the row it receives;
+- [pages and indexes](notes/pages-and-indexes.md): what is inside a page, long values, the B+ tree, and when
+  an index costs less than reading the whole table.
+
+The books, papers and manuals are in the [databases references](../docs/references/databases.md).
 
 ## Shared tests
 

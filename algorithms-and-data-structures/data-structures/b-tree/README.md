@@ -104,7 +104,8 @@ b_tree_destroy(index);
 In an index kept in a file, a node would be a page, and the pointers to the children would be page numbers. The
 functions of `b_tree.c` that make, read and free a node would change; splitting, borrowing and merging would stay the
 same. A B+ tree, the usual form of a database index, keeps all the values in the leaves and only copies of the keys
-above them.
+above them. The [DBMS simulator](../../../databases/dbms-simulator/README.md) has one, in the pages of a file, and its tests
+compare it with this tree.
 
 ## Concepts
 

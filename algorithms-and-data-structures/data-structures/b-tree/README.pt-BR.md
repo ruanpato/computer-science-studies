@@ -105,7 +105,8 @@ b_tree_destroy(index);
 Num índice guardado em arquivo, um nó seria uma página, e os ponteiros para os filhos seriam números de página. As
 funções de `b_tree.c` que criam, leem e liberam um nó mudariam; a divisão, o empréstimo e a junção ficariam iguais. Uma
 árvore B+, a forma mais comum de um índice de banco de dados, guarda todos os valores nas folhas e só cópias das chaves
-acima delas.
+acima delas. O [simulador de SGBD](../../../databases/dbms-simulator/README.pt-BR.md) tem uma, nas páginas de um arquivo, e os
+testes dele a comparam com esta árvore.
 
 ## Conceitos
 

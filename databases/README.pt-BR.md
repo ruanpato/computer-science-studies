@@ -3,8 +3,8 @@
 # Bancos de dados
 
 SQL e PL/pgSQL de 2017 e 2018: o esquema de uma loja virtual, e funções e triggers que auditam as mudanças
-numa tabela, aumentam salários e descontam os assentos de uma reserva de voo. Um arquivo em C de 2019
-começa um simulador de SGBD. Os nomes de tabelas, colunas, funções e triggers estão em inglês; as linhas
+numa tabela, aumentam salários e descontam os assentos de uma reserva de voo. Um simulador de SGBD em C, que
+guarda as tabelas em páginas, acha as linhas com uma árvore B+ e conta as páginas que cada consulta lê. Os nomes de tabelas, colunas, funções e triggers estão em inglês; as linhas
 de exemplo estão como foram escritas, em português. Cada pasta abaixo é um trabalho, com o seu README, os
 seus testes e um comando que o carrega.
 
@@ -12,7 +12,7 @@ seus testes e um comando que o carrega.
 |---|---|---|
 | [store-schema](store-schema/README.pt-BR.md) | as tabelas de uma loja virtual, com chaves primárias e estrangeiras | `c-cpp`, com o serviço `postgres` |
 | [triggers](triggers/README.pt-BR.md) | funções e triggers em PL/pgSQL: um registro de auditoria, aumentos de salário e reservas de voo | `c-cpp`, com o serviço `postgres` |
-| [dbms-simulator](dbms-simulator/README.pt-BR.md) | o começo de um simulador de SGBD em C, com um `main` vazio | `c-cpp` |
+| [dbms-simulator](dbms-simulator/README.pt-BR.md) | um motor de armazenamento em C: tabelas em arquivos de páginas com slots, valores longos em páginas próprias, um índice em árvore B+, um SQL pequeno e as páginas lidas por cada consulta | `c-cpp` |
 
 Na raiz do repositório:
 
@@ -28,12 +28,18 @@ Enquanto o serviço roda, o banco que o `run` carrega continua lá, e o psql o a
 docker compose --profile postgres exec postgres psql -U study triggers
 ```
 
+O simulador não precisa de serviço: `./run databases/dbms-simulator demo` mostra o que ele faz.
+
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 
-A explicação completa está em [DDL, triggers e PL/pgSQL](notes/ddl-triggers-and-plpgsql.pt-BR.md): tabelas
-e chaves, funções, e o que uma trigger pode fazer com a linha que recebe.
+A explicação completa está em dois textos:
 
-Os livros e manuais estão nas [referências de bancos de dados](../docs/references/databases.md).
+- [DDL, triggers e PL/pgSQL](notes/ddl-triggers-and-plpgsql.pt-BR.md): tabelas e chaves, funções, e o que uma
+  trigger pode fazer com a linha que recebe;
+- [páginas e índices](notes/pages-and-indexes.pt-BR.md): o que há dentro de uma página, valores longos, a árvore
+  B+, e quando um índice custa menos que ler a tabela inteira.
+
+Os livros, artigos e manuais estão nas [referências de bancos de dados](../docs/references/databases.md).
 
 ## Testes compartilhados
 

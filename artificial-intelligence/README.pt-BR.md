@@ -7,13 +7,15 @@ gradiente, um perceptron multicamadas, a retropropagação e a conferência do g
 que imprime as suas fórmulas ao lado dos seus números. Redes bayesianas, com respostas exatas por enumeração e
 por eliminação de variáveis e respostas aproximadas por amostragem. Busca e jogos com os dois jogos deste
 repositório: o A* com heurísticas admissíveis no tabuleiro do campo minado, e o minimax com poda alfa-beta no
-dominó. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
+dominó. Um shell de sistema especialista com regras em texto simples, encadeamento para frente e para trás, e
+explicações do seu raciocínio. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [neural-networks](neural-networks/README.pt-BR.md) | o pacote `neuralnet` em Python e NumPy: um neurônio sigmoide e a descida do gradiente, o cálculo direto de uma rede 4-3-2, a retropropagação para uma amostra e para um lote, a conferência de cada gradiente por diferenças centrais, o treino com dados inventados, a fronteira de decisão ao longo do treino, experimentos com taxa de aprendizado e momento, uma comparação peso por peso com o scikit-learn e uma rede para os dígitos 8x8 | `python` |
 | [bayesian-networks](bayesian-networks/README.pt-BR.md) | o pacote `bayesnet` em Python e NumPy: redes lidas de arquivos de texto, inferência por enumeração e por eliminação de variáveis com escolha da ordem, amostragem por rejeição, ponderação por verossimilhança e amostragem de Gibbs com os seus erros contra os exatos, d-separação, e um prompt em que cada observação atualiza todas as crenças, num alarme contra ladrões, no gato do escritório, numa impressora e numa lâmpada | `python` |
 | [search-and-games](search-and-games/README.pt-BR.md) | o pacote `searchgames` em Python: busca em largura, busca de custo uniforme e A* com seis heurísticas para um sapador que desarma o tabuleiro do campo minado, cada heurística comparada com o custo exato de todos os estados; minimax, alfa-beta com ordenação das jogadas e aprofundamento iterativo para o dominó; um jogador que não vê as peças escondidas, o jogador do jogo em C, um torneio e uma partida para jogar no terminal | `python` |
+| [expert-system](expert-system/README.pt-BR.md) | o pacote `expert` em Python: um formato de texto para fatos e regras se-então, com todos os erros apontados pela linha; encadeamento para frente; encadeamento para trás que pergunta os fatos desconhecidos e resiste a regras em círculo; respostas a how, why e why not; uma conferência de regras que nunca disparam, desenhos do raciocínio, e três bases de conhecimento inventadas com os seus casos | `python` |
 
 Na raiz do repositório:
 
@@ -26,6 +28,7 @@ Na raiz do repositório:
 ./run artificial-intelligence/bayesian-networks run query   # há um ladrão? cinco métodos respondem
 ./run artificial-intelligence/search-and-games run solve    # desarma um campo minado com o A*
 ./run artificial-intelligence/search-and-games run play     # joga dominó contra o computador
+./run artificial-intelligence/expert-system run consult knowledge/pamonha-car.rules   # descobre por que um carro está mudo
 ```
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos. O README de cada trabalho traz os comandos
@@ -39,5 +42,6 @@ nativos.
 | [Redes bayesianas](notes/bayesian-networks.pt-BR.md) | a distribuição conjunta em pedaços, a independência condicional e a d-separação, a enumeração, a eliminação de variáveis e a sua ordem, a amostragem por rejeição, a ponderação por verossimilhança, a amostragem de Gibbs e onde ela fica presa, resolvidas à mão no alarme contra ladrões |
 | [Busca heurística](notes/heuristic-search.pt-BR.md) | espaços de estados, busca em largura e de custo uniforme, o A* e por que uma heurística admissível dá um caminho mais barato, heurísticas a partir de problemas relaxados com a demonstração de cada uma das do campo minado, e o A* ponderado |
 | [Jogos](notes/game-playing.pt-BR.md) | o minimax, funções de estimativa e limites de profundidade, o alfa-beta com uma árvore resolvida à mão, a ordenação das jogadas e o aprofundamento iterativo, e o que fazer com peças escondidas |
+| [Sistemas baseados em regras](notes/rule-based-systems.pt-BR.md) | o conhecimento separado do programa, fatos, regras, redes semânticas e frames, encadeamento para frente e para trás com um caso seguido pelos dois, regras em círculo, how e why, como escolher a estratégia, e o caminho daqui ao Prolog |
 
 Os livros e artigos estão nas [referências de inteligência artificial](../docs/references/artificial-intelligence.md).

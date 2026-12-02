@@ -218,6 +218,8 @@ swapped in a comparison.
 
 The [text classification](../../nlp/text-classification/README.md) work imports both models this way and trains
 them on bag-of-words and TF-IDF features of sentences, beside scikit-learn on the same sparse matrices.
+[Model validation](../model-validation/README.md) cross-validates the logistic regression and the Gaussian model,
+and takes them through a complete case study on `breast-cancer`.
 
 ## References
 

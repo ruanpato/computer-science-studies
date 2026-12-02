@@ -221,6 +221,9 @@ model = normal_equation(X, y, "qr")  # ou ridge(X, y, alpha), lasso(X, y, alpha)
 model.coef_, model.intercept_, model.predict(X_new)
 ```
 
+A [validação de modelos](../model-validation/README.pt-BR.md) ajusta os seus polinômios assim, e mostra o viés e a
+variância dos mínimos quadrados e da Ridge.
+
 ## Referências
 
 - HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. The Elements of Statistical Learning. 2. ed. Springer, 2009.

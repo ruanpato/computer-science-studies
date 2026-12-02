@@ -222,7 +222,8 @@ ser trocados numa comparação.
 
 O trabalho de [classificação de texto](../../nlp/text-classification/README.pt-BR.md) importa os dois modelos
 assim e os treina em features de saco de palavras e TF-IDF de frases, ao lado do scikit-learn nas mesmas
-matrizes esparsas.
+matrizes esparsas. A [validação de modelos](../model-validation/README.pt-BR.md) faz a validação cruzada da
+regressão logística e do modelo gaussiano, e os leva por um estudo de caso completo no `breast-cancer`.
 
 ## Referências
 

@@ -34,7 +34,7 @@ Os trabalhos desta área são escritos em Python, ao lado dos modelos clássicos
 [processamento de linguagem natural](../self-study/nlp/README.pt-BR.md), cujos tokenizadores e
 classificadores leem texto do mesmo jeito. A coleção processada é a entrada da extração de tópicos que vem
 depois. A competição Titanic aplica a prática de validação do
-[estudo de validação de modelos](https://github.com/ruanpato/computer-science-studies/issues/113): folds
+[estudo de validação de modelos](../self-study/machine-learning/model-validation/README.pt-BR.md): folds
 estratificados, cada passo que aprende ajustado dentro deles, e uma estimativa aninhada para um modelo
 ajustado por busca.
 

@@ -34,7 +34,7 @@ The works of this area are written in Python, next to the classical models of th
 [natural language processing](../self-study/nlp/README.md) works, whose tokenizers and classifiers read
 text in the same way. The processed collection is the input of the topic extraction that comes next. The
 Titanic competition applies the validation practice of the
-[study of model validation](https://github.com/ruanpato/computer-science-studies/issues/113): stratified
+[study of model validation](../self-study/machine-learning/model-validation/README.md): stratified
 folds, every step that learns fitted inside them, and a nested estimate for a tuned model.
 
 ## Concepts

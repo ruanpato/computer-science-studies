@@ -17,7 +17,7 @@ the format before it is sent. Each submission is recorded in [submissions.md](su
 Python and scikit-learn keep the work next to the classical models of the
 [machine-learning self-study](../../self-study/machine-learning/README.md), and the same package runs inside
 the notebook that the competition rules ask for on Kaggle. It applies the validation practice that the
-[study of model validation](https://github.com/ruanpato/computer-science-studies/issues/113) covers:
+[study of model validation](../../self-study/machine-learning/model-validation/README.md) covers:
 stratified folds, every step fitted inside the folds, and a nested estimate for a tuned model.
 
 ## What it asks

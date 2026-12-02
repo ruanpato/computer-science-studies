@@ -17,7 +17,7 @@ conferido contra o formato antes de ser enviado. Cada envio fica registrado em [
 O Python e o scikit-learn deixam o trabalho ao lado dos modelos clássicos do
 [estudo de aprendizado de máquina](../../self-study/machine-learning/README.pt-BR.md), e o mesmo pacote roda
 dentro do notebook que as regras da competição pedem no Kaggle. Ele aplica a prática de validação que o
-[estudo de validação de modelos](https://github.com/ruanpato/computer-science-studies/issues/113) cobre:
+[estudo de validação de modelos](../../self-study/machine-learning/model-validation/README.pt-BR.md) cobre:
 folds estratificados, cada passo ajustado dentro dos folds, e uma estimativa aninhada para um modelo
 ajustado por busca.
 

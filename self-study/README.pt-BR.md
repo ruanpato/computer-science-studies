@@ -7,9 +7,9 @@ subconjuntos de uma palavra, os números de Fibonacci, tropas divididas entre co
 notícias e uma API em Flask sobre o PostgreSQL; um estudo de atualização bayesiana, da binomial ao modelo
 Beta-Binomial; modelos ocultos de Markov, da verossimilhança ao aprendizado; processamento de sinais de fala
 do zero, de um arquivo WAV até os MFCC; modelos de linguagem de n-gramas e um etiquetador morfossintático de
-texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes escritos do zero; e
-classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho, com o seu README, o seu
-`work.toml` e os seus testes.
+texto em português; regressão linear de três maneiras, regressão logística e Naive Bayes escritos do zero, a
+validação desses modelos, e classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho,
+com o seu README, o seu `work.toml` e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -27,6 +27,7 @@ classificadores de sentimento feitos com eles. Cada pasta abaixo é um trabalho,
 | [nlp/text-classification](nlp/text-classification/README.pt-BR.md) | classificadores de sentimento em features de saco de palavras e TF-IDF de unigramas e bigramas, com o Naive Bayes e a regressão logística do trabalho abaixo; resultados numa parte separada e em validação cruzada contra a linha de base majoritária, os termos que mais pesam, uma análise de erros e um prompt que explica cada decisão; comparado com o scikit-learn | `python`, com um dataset baixado por `tools/fetch_dataset.py` |
 | [nlp/pos-tagging](nlp/pos-tagging/README.pt-BR.md) | um etiquetador morfossintático do português como modelo oculto de Markov de uma ou duas etiquetas de contexto, decodificado pelo Viterbi dos [modelos ocultos de Markov](bayesian-and-stochastic/hidden-markov-models/README.pt-BR.md), com sufixos e formas para as palavras desconhecidas, a acurácia nas conhecidas e nas desconhecidas com a matriz de confusão, e um prompt que colore as etiquetas; comparado com a etiqueta mais frequente e com dois etiquetadores do NLTK | `python`, com um corpus baixado pelo `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | regressão logística binária e softmax por descida do gradiente, Naive Bayes gaussiano e multinomial, precisão, revocação, F1, curvas ROC e calibração; comparado com o scikit-learn | `python` |
+| [machine-learning/model-validation](machine-learning/model-validation/README.pt-BR.md) | validação cruzada em k folds e estratificada, a decomposição em viés e variância por simulação e exata, curvas de aprendizado e de validação, o vazamento e a correção por um pipeline, validação cruzada aninhada, intervalos bootstrap, busca em malha e aleatória, e um estudo de caso com uma parte reservada; comparado com o scikit-learn | `python` |
 
 A [algorithms-basics](algorithms-basics/README.pt-BR.md) é a pasta onde estes programas começaram: guarda as
 regras de nomes daquela época.
@@ -45,6 +46,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # roda um programa com uma 
 ./run self-study/nlp/text-classification demo                # features, dois classificadores e os seus erros
 ./run self-study/nlp/pos-tagging demo                        # etiqueta frases sobre patos, cena a cena
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # dois classificadores, cena a cena
+./run self-study/machine-learning/model-validation demo           # folds, curvas, vazamentos e um estudo de caso
 ./run --all test                                     # testa todos os trabalhos do repositório
 ```
 
@@ -64,6 +66,7 @@ páginas gravadas no seu `tests/pages/`.
 | [Modelos de linguagem de n-gramas](notes/ngram-language-models.pt-BR.md) | a regra da cadeia e a hipótese de Markov, marcadores de frase, contagens e máxima verossimilhança, Laplace e soma $k$, desconto absoluto e Kneser-Ney com contagens de continuação, interpolação e backoff, perplexidade e sorteio |
 | [Regressão linear de três maneiras](notes/linear-regression.pt-BR.md) | os mínimos quadrados e as equações normais por Cholesky e QR, o Ridge e o encolhimento, a descida do gradiente com o passo 1/L e o número de condição, a escala das variáveis, mini-lotes, cronogramas da taxa de aprendizado e a média, o Lasso pela descida por coordenadas com o gap de dualidade, e os caminhos de regularização |
 | [Regressão logística e Naive Bayes](notes/logistic-regression-and-naive-bayes.pt-BR.md) | a entropia cruzada e o seu gradiente, a softmax, a descida do gradiente e a checagem do gradiente, a regra de decisão do Naive Bayes com suavização, precisão, revocação, F1, a curva ROC e a calibração |
+| [Validação de modelos e o compromisso entre viés e variância](notes/model-validation.pt-BR.md) | o erro em dados novos como viés, variância e ruído, a validação cruzada em k folds e a estratificada e o que a dispersão delas diz, como ler curvas de aprendizado e de validação, o vazamento, o otimismo da vencedora de uma busca e a validação cruzada aninhada, e um estudo em ordem |
 | [Classificação de texto](notes/text-classification.pt-BR.md) | tokens e n-gramas, o saco de palavras e o TF-IDF, Naive Bayes e regressão logística em palavras como um peso por termo, marcação de negação, a linha de base majoritária, F1 macro e validação cruzada sem vazamentos |
 | [Etiquetagem morfossintática](notes/part-of-speech-tagging.pt-BR.md) | o conjunto de etiquetas e a linha de base, o modelo oculto de Markov de palavras e etiquetas, contagens com uma priori, as palavras desconhecidas pela terminação e pela forma, trigramas como pares de etiquetas, e como medir um etiquetador |
 

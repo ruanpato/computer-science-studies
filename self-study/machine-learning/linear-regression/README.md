@@ -213,6 +213,9 @@ model = normal_equation(X, y, "qr")  # or ridge(X, y, alpha), lasso(X, y, alpha)
 model.coef_, model.intercept_, model.predict(X_new)
 ```
 
+[Model validation](../model-validation/README.md) fits its polynomials this way, and shows the bias and the variance
+of least squares and Ridge.
+
 ## References
 
 - HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. The Elements of Statistical Learning. 2. ed. Springer, 2009.

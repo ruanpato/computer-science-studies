@@ -3,4 +3,6 @@
 # and the forward-backward algorithm come from the neighbouring works, put on the path by clusters/siblings.py.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m clusters"
+demo = "python -m clusters demo"
 clean = "rm -rf build"

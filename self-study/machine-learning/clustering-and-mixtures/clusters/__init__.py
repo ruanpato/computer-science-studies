@@ -9,7 +9,8 @@
 - data: lost socks, bees and fog, made from seeds, and the digits of the classifiers work;
 - reference: the comparison with scikit-learn;
 - experiments: the starts of k-means, the number of groups, and the digits without their labels;
-- siblings: the path to the neighbouring works.
+- siblings: the path to the neighbouring works;
+- draw, cli, demo and plots: the pictures made of letters, the terminal interface and the charts.
 
 Other works import the models from here, for example `from clusters import GaussianMixture`.
 """

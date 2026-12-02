@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks the clustering and mixtures work: the format and the lint of ruff, then the unit tests of tests/ with
-# unittest, among them the comparison with scikit-learn. Each check
+# unittest, among them the comparison with scikit-learn and the terminal interface from end to end. Each check
 # passes when its command exits with 0, and shows what the command printed when it fails.
 set -u
 cd "$(dirname "$0")/.."
@@ -18,7 +18,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: k-means, the number of groups, SVD, PCA, EM and scikit-learn" \
+check unit "the tests of tests/: k-means, the number of groups, SVD, PCA, EM, scikit-learn and the interface" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

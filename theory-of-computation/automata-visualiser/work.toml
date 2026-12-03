@@ -1,0 +1,8 @@
+# The web visualiser of finite automata, in TypeScript without a framework: tsc compiles src/ into build/js, and
+# tests/run-tests.sh checks the sources and compares them with the recorded answers of the toolkit in ../automata, all
+# without the network.
+toolchain = "node"
+uses = ["theory-of-computation/automata"]
+build = "tsc -p tsconfig.json"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

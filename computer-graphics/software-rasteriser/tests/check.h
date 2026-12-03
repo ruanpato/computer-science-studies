@@ -36,5 +36,7 @@ const char *write_file(int slot, const char *name, const char *text);
 
 void test_maths(void);
 void test_files(void);
+void test_coverage(void);
+void test_pipeline(void);
 
 #endif

@@ -63,5 +63,7 @@ int main(void) {
     setvbuf(stdout, NULL, _IOLBF, BUFSIZ); // so that nothing is lost when a sanitizer stops the program
     test_maths();
     test_files();
+    test_coverage();
+    test_pipeline();
     return failures > 0;
 }

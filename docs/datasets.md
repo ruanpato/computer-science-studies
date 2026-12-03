@@ -81,6 +81,10 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `whisper-base` | MIT | [card of the whisper.cpp models at the revision fetched](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the `base` model, converted in the same way, 59,707,625 bytes |
 | `fleurs-pt-br-dev-audio` | CC BY 4.0 | [card of FLEURS at the revision fetched](https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the recordings of the development part of FLEURS in Brazilian Portuguese, 386 WAV files in a `.tar.gz` of 247,399,617 bytes |
 | `fleurs-pt-br-dev-text` | CC BY 4.0 | [card of FLEURS at the revision fetched](https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the table with the sentence read in each recording, 225,324 bytes |
+| `piper-cadu-voice` | CC0-1.0 | [model card of the voice at the revision fetched](https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD) | [speech synthesis](../self-study/speech/synthesis/README.md): the Brazilian voice `pt_BR-cadu-medium` of Piper, a VITS model in ONNX, 63,221,984 bytes |
+| `piper-cadu-config` | CC0-1.0 | [model card of the voice at the revision fetched](https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD) | [speech synthesis](../self-study/speech/synthesis/README.md): the configuration of that voice, with its table of phones, 6,256 bytes |
+| `coqui-pt-voice` | BSD-3-Clause for the original model; none stated for the conversion | [catalogue of models of Coqui TTS](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json) | [speech synthesis](../self-study/speech/synthesis/README.md): the Portuguese model `tts_models/pt/cv/vits` of Coqui TTS converted to ONNX, 71,024,123 bytes |
+| `coqui-pt-tokens` | BSD-3-Clause for the original model; none stated for the conversion | [catalogue of models of Coqui TTS](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json) | [speech synthesis](../self-study/speech/synthesis/README.md): the table of the characters that the model reads, 1,410 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -209,6 +213,17 @@ transcript is committed: the work reports counts and rates. The work writes the 
 into its `build/` folder. The citation that the card asks for: Conneau, A.; Ma, M.; Khanuja, S.; Zhang, Y.; Axelrod,
 V.; Dalmia, S.; Riesa, J.; Rivera, C.; Bapna, A. FLEURS: Few-shot Learning Evaluation of Universal Representations
 of Speech. arXiv:2205.12446, 2022. https://arxiv.org/abs/2205.12446.
+
+The two `piper-cadu-*` entries are one voice of `rhasspy/piper-voices` on Hugging Face, at the revision
+`670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05`. Its model card, read on 2026-12-02, says that the recordings come from the
+`voice-datasets` of OHF-Voice and are CC0, as is the voice it was tuned from; the repository of the voices has the MIT
+licence. The work runs the voice as it is published.
+
+The two `coqui-pt-*` entries are the files `model.onnx` and `tokens.txt` of `csukuangfj/vits-coqui-pt-cv` on Hugging Face,
+at the revision `9092b0c5e3717b6c61ae563cfd98dc86cc536b3a`: a conversion to ONNX of the model `tts_models/pt/cv/vits` of
+Coqui TTS, trained on the Portuguese part of Common Voice. The catalogue of Coqui, read on 2026-12-02, gives the
+BSD-3-Clause licence to the original model; the page of the conversion states none, so the files are fetched and never
+committed. No sound made by a voice is committed either.
 
 ## Datasets that come with a library
 

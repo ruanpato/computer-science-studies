@@ -199,6 +199,8 @@ From this folder, or with it in the path of Python:
 - `recognition.evaluate.run` and `score` do the whole comparison;
 - `recognition.data.recordings()` and `data.load` give the recordings with what was read.
 
+[Speech synthesis](../synthesis/README.md) uses the first four to measure how well its voices are understood.
+
 ## Tests
 
 `tests/run-tests.sh` runs three checks: `ruff format --check`, `ruff check` with the rules of `ruff.toml`, and the 58

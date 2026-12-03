@@ -202,6 +202,9 @@ Desta pasta, ou com ela no caminho do Python:
 - `recognition.evaluate.run` e `score` fazem a comparação inteira;
 - `recognition.data.recordings()` e `data.load` dão as gravações com o que foi lido.
 
+A [síntese de fala](../synthesis/README.pt-BR.md) usa os quatro primeiros para medir o quanto as suas vozes são
+entendidas.
+
 ## Testes
 
 `tests/run-tests.sh` roda três checagens: `ruff format --check`, `ruff check` com as regras do `ruff.toml`, e os 58 testes

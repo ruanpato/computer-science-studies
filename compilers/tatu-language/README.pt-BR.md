@@ -887,6 +887,8 @@ falharem em vez de serem pulados.
   pode ser impresso sem um `print` para cada comprimento.
 - A comparação é entre um compilador e um jeito de escrever cada rotina à mão, nos exemplos deste trabalho. Ela conta
   instruções e faltas na cache, e não ciclos: não há pipeline, e toda instrução conta o mesmo, `mul` também.
+  O [simulador de pipeline](../../computer-organization/pipeline-simulator/README.pt-BR.md) conta os ciclos de
+  `factorial`, `gcd` e `stirling-second`.
 - As versões escritas à mão leem o tamanho da entrada padrão e os exemplos o têm no código, então os programas inteiros
   diferem em algumas instruções além da rotina; a tabela da rotina não tem essa diferença.
 - `tatu compare` conhece três exemplos. `gcd` não tem versão à mão neste repositório, e o `fibonacci` dos exercícios de

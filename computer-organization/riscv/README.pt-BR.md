@@ -146,6 +146,8 @@ mudança intencional. Uma falha imprime o diff abaixo do nome da verificação.
 - **Traços de memória para o simulador de cache.** `./run computer-organization/riscv build` escreve
   `build/traces/<programa>.trace`, cada busca de instrução, leitura e escrita da execução de exemplo, no
   formato do `rars-trace` que o [simulador de cache](../cache-simulator/README.pt-BR.md) repete.
+- **Ciclos num pipeline.** O [simulador de pipeline](../pipeline-simulator/README.pt-BR.md) roda os oito programas e diz
+  para onde vão os ciclos deles: `./run computer-organization/pipeline-simulator run run sort`.
 - **Contagem de instruções por programa**, tirada dos traços, com a profundidade da pilha:
 
   | Programa | Entrada de exemplo | Instruções | Leituras de dados | Escritas de dados | Bytes de pilha |

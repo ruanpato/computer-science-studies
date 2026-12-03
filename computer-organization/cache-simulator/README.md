@@ -15,8 +15,8 @@ counter.
 | Language and tools | Python 3.10 or newer, standard library only; ruff |
 | Runs in | `python` |
 
-Python was chosen because the five-stage pipeline model planned for this area is to be written in
-Python and can then send its memory accesses to this cache by importing the `cachesim` package.
+It is in Python, like the [five-stage pipeline](../pipeline-simulator/README.md) of this area, which imports the
+`cachesim` package and sends its memory accesses to two of these caches, one for instructions and one for data.
 
 ## What it asks
 
@@ -145,7 +145,7 @@ With `--mapping direct` the same trace misses all 16 times: the two books are ex
 
 ### Using it from Python
 
-The pipeline model, or any other program, can drive the cache directly:
+The [pipeline simulator](../pipeline-simulator/README.md), or any other program, can drive the cache directly:
 
 ```python
 from cachesim import Cache, CacheConfig

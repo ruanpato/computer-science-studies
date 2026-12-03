@@ -893,7 +893,8 @@ tests instead of skipping them.
   printed without a `print` for each length.
 - The comparison is between one compiler and one way of writing each routine by hand, on the samples of this work.
   It counts instructions and cache misses, and not cycles: there is no pipeline, and every instruction counts the
-  same, `mul` too.
+  same, `mul` too. The [pipeline simulator](../../computer-organization/pipeline-simulator/README.md) counts the cycles
+  of `factorial`, `gcd` and `stirling-second`.
 - The versions written by hand read their size from standard input and the samples have it in the source, so the
   whole programs differ by a few instructions besides the routine; the table of the routine does not have that
   difference.

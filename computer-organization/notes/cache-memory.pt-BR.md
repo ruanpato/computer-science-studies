@@ -11,7 +11,8 @@ traços pequenos, resolvidos à mão.
 **Antes de ler:** números binários e hexadecimais, e como um programa lê e escreve na memória, como em
 [assembly MIPS e a convenção de chamada](mips-calling-convention.pt-BR.md).
 **Neste repositório:** o [simulador de cache](../cache-simulator/README.pt-BR.md) e os
-[traços](../cache-simulator/traces/README.pt-BR.md) de programas RISC-V que ele reproduz.
+[traços](../cache-simulator/traces/README.pt-BR.md) de programas RISC-V que ele reproduz. O que uma falta faz com as
+instruções em volta está em [o pipeline de cinco estágios](pipelining.pt-BR.md).
 
 ## Localidade e a hierarquia de memória
 

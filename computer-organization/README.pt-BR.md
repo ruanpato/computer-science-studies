@@ -2,14 +2,16 @@
 
 # Organização de computadores
 
-Circuitos combinacionais e sequenciais em VHDL, programas em assembly MIPS e RISC-V, e um simulador de cache:
+Circuitos combinacionais e sequenciais em VHDL, programas em assembly MIPS e RISC-V, e simuladores de uma
+cache e de um pipeline:
 conversores de código entre binário e código Gray, somadores, registradores, máquinas de estados e um
 processador com acumulador que roda um jogo, simulados com o GHDL; um laço sobre dois vetores, um menu, um som
 MIDI e um jogo de campo minado, rodados no simulador MARS, com versões em C de dois deles; exercícios sobre
 vetores, recursão e laços em RV32I, rodados no RARS com os seus traços de memória, cada um com uma versão em
-C; os triângulos dos números de Stirling em RV32IM e em C, comparados linha a linha; e uma cache cujo
+C; os triângulos dos números de Stirling em RV32IM e em C, comparados linha a linha; uma cache cujo
 mapeamento e cujas políticas são parâmetros, que reproduz os acessos à memória de programas RISC-V gravados no
-RARS. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
+RARS; e um pipeline de cinco estágios que roda esses programas, escritos à mão e compilados, e diz para onde vão os
+ciclos deles. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
@@ -24,6 +26,8 @@ RARS. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
 | [stirling-triangles/c-version](stirling-triangles/c-version/README.pt-BR.md) | os mesmos programas em C, que imprimem os mesmos bytes, com testes de unidade que listam as permutações e as partições que os números contam | `c-cpp` |
 | [cache-simulator](cache-simulator/README.pt-BR.md) | uma cache com mapeamento direto, associativo por conjunto e totalmente associativo, cinco políticas de substituição e duas de escrita, que reproduz traços de memória e mostra acertos, faltas, as causas delas e as linhas de cada conjunto | `python` |
 | [cache-simulator/traces](cache-simulator/traces/README.pt-BR.md) | o formato dos traços, e dois programas RISC-V que percorrem uma matriz por linhas e por colunas, gravados pelo RARS como traços | `riscv` |
+| [pipeline-simulator](pipeline-simulator/README.pt-BR.md) | um pipeline RISC-V de cinco estágios com e sem adiantamento, cinco preditores de desvio, um buffer de destinos de desvio e as caches do simulador de cache, com diagramas dos estágios por ciclo, um modo passo a passo e a causa de cada ciclo perdido | `python` |
+| [pipeline-simulator/programs](pipeline-simulator/programs/README.pt-BR.md) | o código de máquina dos 29 programas do simulador de pipeline, montado pelo RARS, e como cada um rodou lá | `riscv` |
 
 Na raiz do repositório:
 
@@ -41,6 +45,8 @@ Na raiz do repositório:
 ./run computer-organization/stirling-triangles demo   # uma sessão roteirizada dos triângulos de Stirling
 ./run computer-organization/cache-simulator test    # testes de unidade, de comparação e de ponta a ponta do simulador
 ./run computer-organization/cache-simulator demo    # uma sessão roteirizada do simulador
+./run computer-organization/pipeline-simulator test   # estado contra o RARS, ciclos à mão e por fórmulas, e testes de ponta a ponta
+./run computer-organization/pipeline-simulator demo   # uma sessão roteirizada do simulador de pipeline
 ```
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos. O README de cada trabalho dá os comandos
@@ -55,6 +61,7 @@ nativos.
 | [Um processador em vários ciclos](notes/multicycle-processor.pt-BR.md) | o acumulador e os modos de endereçamento, o caminho de dados, a unidade de controle com os seus estados, os ciclos por instrução, a multiplicação e a divisão em passos, as rotinas sem pilha, e os dispositivos mapeados em memória |
 | [Antecipação de vai-um](notes/carry-lookahead.pt-BR.md) | os sinais gera e propaga, as equações do vai-um de um bloco de 4 bits, os sinais de grupo, e os dois jeitos de juntar blocos |
 | [Memória cache](notes/cache-memory.pt-BR.md) | localidade, a divisão de um endereço em tag, índice e deslocamento, os três mapeamentos, as políticas de substituição e de escrita, os três tipos de falta e o tempo médio de acesso, com traços resolvidos à mão |
+| [O pipeline de cinco estágios](notes/pipelining.pt-BR.md) | os estágios e os registradores entre eles, o ganho ideal, conflitos de dados, espera e adiantamento, a leitura e o seu uso, os desvios e os descartes, preditores de um e de dois bits, o buffer de destinos de desvio, e o que custa uma falta na cache, com os ciclos desenhados pelo simulador |
 | [Assembly MIPS e a convenção de chamada](notes/mips-calling-convention.pt-BR.md) | os formatos de instrução e o código de máquina deles, os registradores, `jal` e `jr`, o quadro (frame) da pilha e as chamadas de sistema do MARS, com os pontos em que o jogo foge da convenção |
 | [RISC-V: acesso à memória, recursão e a pilha](notes/riscv-memory-and-recursion.pt-BR.md) | os registradores e formatos do RV32I, o endereço de um elemento de vetor, a ordenação por seleção, a convenção de chamada, os quadros de uma recursão, as chamadas de Fibonacci, a multiplicação por deslocamentos e somas, e como ler um traço de memória |
 | [Números de Stirling: recursão e inteiros de 64 bits](notes/stirling-recursion-and-wide-integers.pt-BR.md) | as duas recorrências e o que elas contam, uma rotina que chama a si mesma duas vezes e o seu número de chamadas, memoização, produtos, somas e texto decimal de 64 bits no RV32IM, com cada passo resolvido à mão |

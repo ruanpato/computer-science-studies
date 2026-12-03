@@ -10,7 +10,8 @@ note follows those three choices on small traces, worked out by hand.
 **Before reading:** binary and hexadecimal numbers, and how a program reads and writes memory, as in
 [MIPS assembly and the calling convention](mips-calling-convention.md).
 **In this repository:** the [cache simulator](../cache-simulator/README.md), and the
-[traces](../cache-simulator/traces/README.md) of RISC-V programs that it replays.
+[traces](../cache-simulator/traces/README.md) of RISC-V programs that it replays. What a miss does to the instructions
+around it is in [the five-stage pipeline](pipelining.md).
 
 ## Locality and the memory hierarchy
 

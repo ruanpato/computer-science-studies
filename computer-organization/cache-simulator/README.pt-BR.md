@@ -14,9 +14,8 @@ conjunto com o bit de validade, o bit de sujeira, a tag e o contador da polític
 | Linguagem e ferramentas | Python 3.10 ou mais novo, só a biblioteca padrão; ruff |
 | Roda em | `python` |
 
-O Python foi escolhido porque o modelo de pipeline de cinco estágios previsto para esta área vai ser
-escrito em Python e então pode mandar os seus acessos à memória para esta cache importando o pacote
-`cachesim`.
+Ele é em Python, como o [pipeline de cinco estágios](../pipeline-simulator/README.pt-BR.md) desta área, que importa
+o pacote `cachesim` e manda os seus acessos à memória para duas destas caches, uma de instruções e uma de dados.
 
 ## O que pede
 
@@ -146,7 +145,8 @@ distância.
 
 ### Usando a partir do Python
 
-O modelo de pipeline, ou qualquer outro programa, pode comandar a cache diretamente:
+O [simulador de pipeline](../pipeline-simulator/README.pt-BR.md), ou qualquer outro programa, pode comandar a cache
+diretamente:
 
 ```python
 from cachesim import Cache, CacheConfig

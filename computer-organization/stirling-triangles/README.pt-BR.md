@@ -215,6 +215,8 @@ mudança intencional. Uma falha imprime o diff abaixo do nome da verificação.
 - **Traços de memória para o simulador de cache.** Os traços ficam em `build/traces/`, no formato que o
   [simulador de cache](../cache-simulator/README.pt-BR.md) repete:
   `./run computer-organization/cache-simulator run run ../stirling-triangles/build/traces/words-second-8.trace`.
+- **Ciclos num pipeline.** O [simulador de pipeline](../pipeline-simulator/README.pt-BR.md) roda `words` e `triangle`, e
+  ao lado deles os mesmos números compilados de Tatu: `./run computer-organization/pipeline-simulator run forwarding stirling-words tatu-stirling-second`.
 - **Uma forma para comparar com um compilador.** `words` tem só a recursão: inteiros de 32 bits, 27 instruções
   por rotina, sem contagem de chamadas, e um valor por linha. Um programa em qualquer linguagem que imprima um
   número por linha pode ser comparado com ele: a saída, com `tests/expected/words.first.txt` e

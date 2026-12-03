@@ -215,6 +215,8 @@ that is meant. A failure prints the diff under the name of the check.
 - **Memory traces for the cache simulator.** The traces stay in `build/traces/`, in the format that the
   [cache simulator](../cache-simulator/README.md) replays:
   `./run computer-organization/cache-simulator run run ../stirling-triangles/build/traces/words-second-8.trace`.
+- **Cycles in a pipeline.** The [pipeline simulator](../pipeline-simulator/README.md) runs `words` and `triangle`, and
+  next to them the same numbers compiled from Tatu: `./run computer-organization/pipeline-simulator run forwarding stirling-words tatu-stirling-second`.
 - **A form to compare with a compiler.** `words` has the recursion alone: 32-bit integers, 27 instructions per
   routine, no count of calls, and one value per line. A program in any language that prints one number per line
   can be compared with it: its output with `tests/expected/words.first.txt` and `words.second.txt` (8 rows), and

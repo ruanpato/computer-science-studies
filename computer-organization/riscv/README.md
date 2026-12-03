@@ -146,6 +146,8 @@ that is meant. A failure prints the diff under the name of the check.
 - **Memory traces for the cache simulator.** `./run computer-organization/riscv build` writes
   `build/traces/<program>.trace`, every instruction fetch, read and write of the example run, in the format
   of `rars-trace` that the [cache simulator](../cache-simulator/README.md) replays.
+- **Cycles in a pipeline.** The [pipeline simulator](../pipeline-simulator/README.md) runs the eight programs and says
+  where their cycles go: `./run computer-organization/pipeline-simulator run run sort`.
 - **Instruction counts per program**, taken from the traces, with the depth of the stack:
 
   | Program | Example input | Instructions | Data reads | Data writes | Stack bytes |

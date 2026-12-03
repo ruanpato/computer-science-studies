@@ -2,13 +2,15 @@
 
 # Computer organization
 
-Combinational and sequential circuits in VHDL, programs in MIPS and RISC-V assembly, and a cache simulator:
+Combinational and sequential circuits in VHDL, programs in MIPS and RISC-V assembly, and simulators of a cache and
+of a pipeline:
 code converters between binary and Gray code, adders, registers, state machines and a processor with an
 accumulator that runs a game, simulated with GHDL; a loop over two vectors, a menu, a MIDI note and a
 minesweeper game, run in the MARS simulator, with C versions of two of them; exercises on arrays, recursion
 and loops in RV32I, run in RARS with their memory traces, each with a C version; the triangles of the Stirling
-numbers in RV32IM and in C, compared line by line; and a cache whose mapping and policies are parameters,
-which replays the memory accesses of RISC-V programs recorded in RARS. Each folder below is a work of its own,
+numbers in RV32IM and in C, compared line by line; a cache whose mapping and policies are parameters,
+which replays the memory accesses of RISC-V programs recorded in RARS; and a five-stage pipeline that runs those
+programs, by hand and compiled, and says where their cycles go. Each folder below is a work of its own,
 with its README and its tests.
 
 | Work | What it shows | Runs in |
@@ -24,6 +26,8 @@ with its README and its tests.
 | [stirling-triangles/c-version](stirling-triangles/c-version/README.md) | the same programs in C, which print the same bytes, with unit tests that list the permutations and the partitions the numbers count | `c-cpp` |
 | [cache-simulator](cache-simulator/README.md) | a cache with direct, set-associative and fully associative mapping, five replacement policies and two write policies, which replays memory traces and shows hits, misses, their causes and the lines of each set | `python` |
 | [cache-simulator/traces](cache-simulator/traces/README.md) | the trace format, and two RISC-V programs that walk a matrix by rows and by columns, recorded by RARS as traces | `riscv` |
+| [pipeline-simulator](pipeline-simulator/README.md) | a five-stage RISC-V pipeline with and without forwarding, five branch predictors, a branch target buffer and the caches of the cache simulator, with diagrams of the stages by cycle, a step mode and the cause of every lost cycle | `python` |
+| [pipeline-simulator/programs](pipeline-simulator/programs/README.md) | the machine code of the 29 programs of the pipeline simulator, assembled by RARS, and how each ran there | `riscv` |
 
 From the root of the repository:
 
@@ -41,6 +45,8 @@ From the root of the repository:
 ./run computer-organization/stirling-triangles demo   # a scripted session of the Stirling triangles
 ./run computer-organization/cache-simulator test    # unit, comparison and end-to-end tests of the simulator
 ./run computer-organization/cache-simulator demo    # a scripted session of the simulator
+./run computer-organization/pipeline-simulator test   # state against RARS, cycles by hand and by formulas, and end-to-end tests
+./run computer-organization/pipeline-simulator demo   # a scripted session of the pipeline simulator
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of each work gives the native
@@ -55,6 +61,7 @@ commands.
 | [A processor in several cycles](notes/multicycle-processor.md) | the accumulator and the addressing modes, the datapath, the control unit with its states, cycles per instruction, multiplication and division in steps, routines without a stack, and memory-mapped devices |
 | [Carry lookahead](notes/carry-lookahead.md) | the generate and propagate signals, the carry equations of a 4-bit block, the group signals, and the two ways of joining blocks |
 | [Cache memory](notes/cache-memory.md) | locality, the split of an address into tag, index and offset, the three mappings, the replacement and write policies, the three kinds of misses and the average access time, with traces worked out by hand |
+| [The five-stage pipeline](notes/pipelining.md) | the stages and the registers between them, the ideal gain, data hazards, waiting and forwarding, the load and its use, branches and their flushes, predictors with one and two bits, the branch target buffer, and what a cache miss costs, with the cycles drawn by the simulator |
 | [MIPS assembly and the calling convention](notes/mips-calling-convention.md) | the instruction formats and their machine code, the registers, `jal` and `jr`, the stack frame and the system calls of MARS, with the departures of the game from the convention |
 | [RISC-V: memory access, recursion and the stack](notes/riscv-memory-and-recursion.md) | the registers and formats of RV32I, the address of an array element, selection sort, the calling convention, the frames of a recursion, the calls of Fibonacci, multiplication by shifts and adds, and how to read a memory trace |
 | [Stirling numbers: recursion and 64-bit integers](notes/stirling-recursion-and-wide-integers.md) | the two recurrences and what they count, a routine that calls itself twice and its number of calls, memoisation, 64-bit products, sums and decimal text on RV32IM, with each step worked out by hand |

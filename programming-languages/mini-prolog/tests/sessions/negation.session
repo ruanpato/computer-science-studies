@@ -1,0 +1,37 @@
+%% \+ succeeds when its goal has no proof. With every value known, that reads as "not".
+?- ,add swims(ana). swims(bento). dances(ana). duck(ana). duck(bento). duck(caju).
+?- duck(X), \+ swims(X).
+X = caju.
+?- swims(X), \+ dances(X).
+X = bento.
+?- duck(X), \+ (swims(X), dances(X)).
+X = bento ;
+X = caju.
+
+%% A variable that gets its value only later asks another question: "is there nobody who swims?", and there is somebody.
+?- \+ swims(X), duck(X).
+false.
+
+%% Two negations give no values, only the answer to whether there is one.
+?- \+ \+ swims(X).
+true.
+?- \+ \+ swims(X), duck(X).
+X = ana ;
+X = bento ;
+X = caju.
+
+%% What is not in the program counts as false, and not as unknown. :- dynamic says that a predicate may have no clauses.
+?- \+ flies(ana).
+error: flies/1 is not defined
+?- ,add :- dynamic flies/1.
+?- \+ flies(ana).
+true.
+?- flies(X).
+false.
+
+%% \= is the negation of =, and needs the values first too.
+?- X \= Y, duck(X), duck(Y).
+false.
+?- duck(X), duck(Y), X \= Y, \+ swims(Y).
+X = ana, Y = caju ;
+X = bento, Y = caju .

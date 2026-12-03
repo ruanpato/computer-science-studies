@@ -2,6 +2,8 @@
 toolchain = "haskell"
 build = "sh container.sh build"
 test = "sh container.sh test"
+run = "build/prolog"
+demo = "build/prolog --play demo/tour.session"
 clean = "rm -rf build"
 # The tests compare two samples with the rules and the cases of the expert system.
 uses = ["artificial-intelligence/expert-system/knowledge", "artificial-intelligence/expert-system/cases"]

@@ -1,0 +1,45 @@
+%% Without a cut, the second rule gives a wrong answer to anybody who asks for more.
+?- ,add fee(Weight, none) :- Weight < 30. fee(_, one_watermelon).
+?- fee(10, Fee).
+Fee = none ;
+Fee = one_watermelon.
+
+%% The cut drops the other clauses once the test has passed.
+?- ,add toll(Weight, Fee) :- Weight < 30, !, Fee = none. toll(_, one_watermelon).
+?- toll(10, Fee).
+Fee = none.
+?- toll(60, Fee).
+Fee = one_watermelon.
+?- toll(10, one_watermelon).
+false.
+
+%% The choices before the cut go, and the ones after it stay. The ones of whoever called stay too.
+?- ,add boat(swan). boat(duck). boat(raft).
+?- ,add pair(X, Y) :- boat(X), !, boat(Y).
+?- pair(X, Y).
+X = swan, Y = swan ;
+X = swan, Y = duck ;
+X = swan, Y = raft.
+?- ,add some(X) :- boat(X), !.
+?- boat(X), some(Y).
+X = swan, Y = swan ;
+X = duck, Y = swan ;
+X = raft, Y = swan.
+
+%% A cut in a predicate that a negation calls stays in that predicate: taken(raft) fails by itself, and boat goes on.
+?- ,add full(swan). full(duck).
+?- ,add taken(X) :- full(Y), X = Y, !.
+?- ,add free(X) :- boat(X), \+ taken(X).
+?- free(X).
+X = raft.
+
+%% once, a condition and call keep their cuts inside.
+?- once(boat(X)).
+X = swan.
+?- boat(X), ( X = duck, ! -> Y = quack ; Y = splash ).
+X = swan, Y = splash ;
+X = duck, Y = quack ;
+X = raft, Y = splash.
+?- call((boat(X), !)) ; X = none.
+X = swan ;
+X = none.

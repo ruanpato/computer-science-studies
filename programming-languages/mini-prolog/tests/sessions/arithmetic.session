@@ -1,0 +1,56 @@
+%% is computes its right side and unifies the result with the left one.
+?- X is 2 + 3 * 4.
+X = 14.
+?- 14 is 2 + 3 * 4.
+true.
+?- 2 + 3 * 4 is 2 + 3 * 4.
+false.
+?- X is 2 ^ 100.
+X = 1267650600228229401496703205376.
+?- X is max(3, 2 ^ 3) - abs(-5) * sign(-2), Y is min(X, 4).
+X = 13, Y = 4.
+
+%% // drops the fraction. mod has the sign of the divisor, and rem the one of the dividend.
+?- A is 7 // 2, B is -7 // 2, C is -7 mod 2, D is -7 rem 2.
+A = 3, B = -3, C = 1, D = -1.
+
+%% The comparisons of numbers compute both sides. = and == do not compute.
+?- 1 + 2 =:= 4 - 1, 1 + 2 =\= 4, 2 =< 2, 3 > 2.
+true.
+?- 1 + 2 = 4 - 1.
+false.
+?- 1 + 2 == 1 + 2.
+true.
+
+%% A value that is missing is an error and not a failure: there may be a number that fits, and is does not look for it.
+?- 5 is X + 3.
+error: X has no value, and a number is needed there
+  in the goal 5 is X+3
+?- X = 2, 5 is X + 3.
+X = 2.
+?- X > 3 ; X = 4.
+error: X has no value, and a number is needed there
+  in the goal X > 3
+?- between(1, 10, X), 5 is X + 3.
+X = 2 ;
+false.
+
+%% So are a name in the place of a number and a division by zero.
+?- X is watermelon + 1.
+error: expected a number or an operation on numbers, and got watermelon
+  in the goal X is watermelon+1
+?- X is 1 // 0.
+error: nothing can be divided by zero
+  in the goal X is 1//0
+
+%% Counting down needs the value first, and recursion on numbers needs a test that stops it.
+?- ,add factorial(0, 1) :- !.
+?- ,add factorial(N, F) :- N > 0, Less is N - 1, factorial(Less, G), F is N * G.
+?- factorial(20, F).
+F = 2432902008176640000.
+?- factorial(-1, F).
+false.
+?- factorial(N, 6).
+error: N has no value, and a number is needed there
+  in the goal N > 0
+  of the clause at input 17, line 1

@@ -1,0 +1,110 @@
+%% The commands of the session start with a comma.
+?- ,help
+Type a query that ends with a full stop. After a solution, ; looks for the next one and Enter stops.
+  ,help          show this list
+  ,load FILE     read a program; a file that was read before is replaced
+  ,add CLAUSES   add clauses to the program
+  ,list          show the program
+  ,list NAME     show the clauses of a predicate, also of the library
+  ,trace QUERY   run a query and show each call, exit, redo and failure
+  ,tree QUERY    draw the resolution tree of a query, with all its solutions
+  ,limit         show how many steps a query can take without an answer
+  ,limit NUMBER  change it
+  ,quit          leave (Ctrl-D and halt. do the same)
+?- ,list
+the program is empty; ,load FILE reads one and ,add puts a clause in it
+
+%% ,add puts clauses in the program, also from several lines, and ,list shows them.
+?- ,add likes(farofa, biscuits). likes(farofa, naps).
+?- ,add happy(Dog) :-
+|    likes(Dog, What),
+|    ( near(Dog, What) -> true ; \+ bath(Dog) ).
+?- happy(farofa).
+error: near/2 is not defined
+  at input 4, line 1, column 6
+         happy(Dog) :-
+         ^
+?- ,add :- dynamic near/2, bath/1.
+?- happy(farofa).
+true .
+?- ,list
+:- dynamic bath/1.
+
+happy(Dog) :-
+    likes(Dog, What),
+    (near(Dog, What) -> true ; \+ bath(Dog)).
+
+likes(farofa, biscuits).
+likes(farofa, naps).
+
+:- dynamic near/2.
+?- ,list likes/2
+likes(farofa, biscuits).
+likes(farofa, naps).
+?- ,list near
+:- dynamic near/2.
+?- ,list permutation
+permutation([], []).
+permutation([First|Rest], [Item|Others]) :-
+    '$select'(Item, [First|Rest], Left),
+    permutation(Left, Others).
+?- ,list nobody
+error: the program has no predicate nobody
+
+%% A clause that is wrong changes nothing, and a variable that is there only once is told.
+?- ,add naps(X) :- write(X), 3.
+error: a body has goals, and a number is not one
+  at input 13, line 1, column 6
+         naps(X) :- write(X), 3.
+         ^
+?- ,add write(X) :- likes(X, _).
+error: write/1 belongs to the language, and a program cannot define it
+  at input 14, line 1, column 6
+         write(X) :- likes(X, _).
+         ^
+?- ,add wags(Dog) :- happy(Dgo).
+warning: Dog is only once in the clause at input 15, line 1; a _ before the name says that this is on purpose
+warning: Dgo is only once in the clause at input 15, line 1; a _ before the name says that this is on purpose
+?- ,list wags
+wags(Dog) :-
+    happy(Dgo).
+
+%% ,load reads a file. Reading it again replaces what it gave before.
+?- ,load tests/greeting.pl
+2 clauses from tests/greeting.pl
+?- ,load tests/greeting.pl
+2 clauses from tests/greeting.pl
+?- greeting(W).
+W = hello ;
+W = good_day.
+?- ,load tests/broken.pl
+error: expected a comma or ), and found :-
+  at tests/broken.pl, line 3, column 12
+    wrong(1, 2 :- fine(1).
+               ^
+?- ,load no-such-file.pl
+error: cannot read no-such-file.pl: does not exist
+
+%% ,limit changes how many steps a query can take without an answer.
+?- ,limit
+1,000,000 steps
+?- ,limit 100
+?- between(1, 1000, X), X > 500.
+error: stopped after 100 steps without an answer; the rules may go round in a circle
+  the next goals were Next_67 is 32+1, '$count_up'(Next_67, 1000, X), X > 500
+?- ,limit 1,000,000
+?- between(1, 1000, X), X > 500.
+X = 501 .
+?- ,limit soon
+error: this command is written ,limit or ,limit NUMBER
+
+%% Other lines that start with a comma are mistakes, and so is an input that ends too early.
+?- ,dance
+error: there is no command ,dance; ,help lists them
+?- ,tree
+error: this command is written ,tree QUERY
+?- ,tree likes(farofa, X)
+error: this does not end with a full stop
+  at input 30, line 1, column 7
+          likes(farofa, X)
+          ^

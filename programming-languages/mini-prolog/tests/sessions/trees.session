@@ -1,0 +1,61 @@
+%% Each node of the tree has the goals that are left, and each branch the clause that it takes and the values that it gives.
+?- ,add soup(X) :- pot(X), hot(X). pot(beans). pot(corn). pot(stones). hot(corn). hot(stones).
+?- ,tree soup(X).
+soup(X)
+└── [clause 1]  pot(X), hot(X)
+    ├── [clause 1, X = beans]  hot(beans)  fails
+    ├── [clause 2, X = corn]  hot(corn)
+    │   └── [clause 1]  solution: X = corn
+    └── [clause 3, X = stones]  hot(stones)
+        └── [clause 2]  solution: X = stones
+
+%% A cut takes the branches to its right away, so the tree does not have them.
+?- ,add first(X) :- pot(X), !. first(none).
+?- ,tree first(X).
+first(X)
+└── [clause 1]  pot(X), !
+    └── [clause 1, X = beans]  !
+        └── [cut]  solution: X = beans
+
+%% Negation is a search of its own. When that one finds nothing, the query goes on.
+?- ,tree pot(X), \+ hot(X).
+pot(X), \+ hot(X)
+├── [clause 1, X = beans]  \+ hot(beans)
+│   ├── [not]  hot(beans), fail  fails
+│   └── [it has no solution]  solution: X = beans
+├── [clause 2, X = corn]  \+ hot(corn)
+│   └── [not]  hot(corn), fail
+│       └── [clause 1]  fail  fails
+└── [clause 3, X = stones]  \+ hot(stones)
+    └── [not]  hot(stones), fail
+        └── [clause 2]  fail  fails
+
+%% findall is one too, and the query goes on with the list of what it found.
+?- ,tree findall(X, hot(X), L).
+findall(X, hot(X), L)
+├── [findall]  hot(X)
+│   ├── [clause 1, X = corn]  solution of the search inside
+│   └── [clause 2, X = stones]  solution of the search inside
+└── [findall has ended]  solution: L = [corn, stones]
+
+%% An error is a leaf too, and what comes after it is not there.
+?- ,tree (pot(X), X > 1 ; true).
+pot(X), X > 1 ; true
+└── [either]  pot(X), X > 1
+    └── [clause 1, X = beans]  beans > 1  error: expected a number or an operation on numbers, and got beans
+
+%% A condition takes its first solution and forgets the others.
+?- ,tree (true ; true), write(hi), ( pot(X) -> true ; X = none ).
+(true ; true), write(hi), (pot(X) -> true ; X = none)
+├── [either]  true, write(hi), (pot(X) -> true ; X = none)
+│   └── [true/0]  write(hi), (pot(X) -> true ; X = none)
+│       └── [write]  pot(X) -> true ; X = none
+│           └── [if]  pot(X), true
+│               └── [clause 1, X = beans]  true
+│                   └── [true/0]  solution: X = beans
+└── [or]  true, write(hi), (pot(X) -> true ; X = none)
+    └── [true/0]  write(hi), (pot(X) -> true ; X = none)
+        └── [write]  pot(X) -> true ; X = none
+            └── [if]  pot(X), true
+                └── [clause 1, X = beans]  true
+                    └── [true/0]  solution: X = beans

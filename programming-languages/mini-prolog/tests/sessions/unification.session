@@ -1,0 +1,55 @@
+%% Unification makes two terms equal, and gives each variable no more of a value than that takes.
+?- f(X, b) = f(a, Y).
+X = a, Y = b.
+?- f(X, Y) = f(Y, Z).
+Y = X, Z = X.
+?- tree(tree(A, B), B) = tree(C, leaf(D)).
+B = leaf(D), C = tree(A, leaf(D)).
+
+%% Two terms with different names, or with the same name and another number of arguments, are never equal.
+?- f(a) = g(a).
+false.
+?- f(a) = f(a, b).
+false.
+?- 'Capybara' = capybara.
+false.
+
+%% A variable that is there twice has one value.
+?- f(X, X) = f(a, b).
+false.
+?- f(X, X) = f(a, Y).
+X = a, Y = a.
+
+%% An operator is a name between its arguments, so 1 + 2 is a term and not 3.
+?- 1 + 2 = 3.
+false.
+?- X + Y = 1 + 2 * 3.
+X = 1, Y = 2*3.
+?- a - b - c = X - Y.
+X = a-b, Y = c.
+
+%% Lists are terms with a head and a tail.
+?- [a, b, c] = [Head|Tail].
+Head = a, Tail = [b, c].
+?- [a, b] = [A, B|C].
+A = a, B = b, C = [].
+?- [a] = [A, B|C].
+false.
+?- [X] = '[|]'(a, T).
+false.
+
+%% The occurs check: no value makes X the same as a term that has X inside.
+?- X = f(X).
+false.
+?- f(X, Y) = f(g(Y), g(X)).
+false.
+?- X = X.
+true.
+?- [A, B, C] = [f(B), f(C), f(A)].
+false.
+
+%% \= says that two terms cannot be equal. It gives no values, and changes with the values that are there already.
+?- X \= a, X = b.
+false.
+?- X = b, X \= a.
+X = b.

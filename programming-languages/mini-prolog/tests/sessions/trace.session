@@ -1,0 +1,64 @@
+%% The trace shows the ports of each goal: call, exit with a solution, redo to look for another one, and failure.
+?- ,add soup(X) :- pot(X), hot(X). pot(beans). pot(corn). pot(stones). hot(corn). hot(stones).
+?- ,trace soup(X).
+Call  1  soup(X)
+Call  2    pot(X)
+Exit  2    pot(beans)
+Call  2    hot(beans)
+Fail  2    hot(beans)
+Redo  2    pot(X)
+Exit  2    pot(corn)
+Call  2    hot(corn)
+Exit  2    hot(corn)
+Exit  1  soup(corn)
+X = corn ;
+Redo  2    pot(X)
+Exit  2    pot(stones)
+Call  2    hot(stones)
+Exit  2    hot(stones)
+Exit  1  soup(stones)
+X = stones.
+
+%% A goal that was solved and left no choice is not tried again.
+?- ,trace pot(corn), hot(beans).
+Call  1  pot(corn)
+Exit  1  pot(corn)
+Call  1  hot(beans)
+Fail  1  hot(beans)
+false.
+
+%% A cut takes the other clauses and the choices before it away, and the goal of its clause fails as a whole.
+?- ,add first(X) :- pot(X), !, hot(X). first(none).
+?- ,trace first(X).
+Call  1  first(X)
+Call  2    pot(X)
+Exit  2    pot(beans)
+Call  2    hot(beans)
+Fail  2    hot(beans)
+Fail  1  first(X)
+false.
+
+%% The variables of a clause have the number of the step that renamed them.
+?- ,add double([], []). double([X|Xs], [X, X|Ys]) :- double(Xs, Ys).
+?- ,trace double([a, b], L).
+Call  1  double([a, b], L)
+Call  2    double([b], Ys_1)
+Call  3      double([], Ys_2)
+Exit  3      double([], [])
+Exit  2    double([b], [b, b])
+Exit  1  double([a, b], [a, a, b, b])
+L = [a, a, b, b].
+
+%% Negation runs its goal like any other.
+?- ,trace \+ hot(corn).
+Call  1  \+ hot(corn)
+Call  2    hot(corn)
+Exit  2    hot(corn)
+Fail  1  \+ hot(corn)
+false.
+?- ,trace X is 1 + 1, X > 2.
+Call  1  X is 1+1
+Exit  1  2 is 1+1
+Call  1  2 > 2
+Fail  1  2 > 2
+false.

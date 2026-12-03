@@ -1,0 +1,73 @@
+%% An error is not a failure: it ends the query, and shows the goal and the clause that it is from.
+?- ,add half(N, H) :- H is N / 2.
+?- half(10, H).
+error: there are only integers here, so / has no value; // divides and drops the fraction
+  in the goal H is 10/2
+  of the clause at input 1, line 1
+?- \+ X > 1.
+error: X has no value, and a number is needed there
+  in the goal X > 1
+?- ,add total([], 0). total([X|Xs], T) :- total(Xs, S), T is X + S.
+?- total([1, two, 3], T).
+error: expected a number or an operation on numbers, and got two
+  in the goal S_1 is two+3
+  of the clause at input 4, line 1
+?- total([1, Two, 3], T).
+error: Two has no value, and a number is needed there
+  in the goal S_1 is Two+3
+  of the clause at input 4, line 1
+
+%% A predicate that nobody defined is an error too, because it is often a name with a mistake.
+?- totl([1], T).
+error: totl/2 is not defined; did you mean total/2?
+?- total([1]).
+error: total/1 is not defined; did you mean total/2?
+?- ,add sum(L) :- totall(L, _).
+?- sum([1]).
+error: totall/2 is not defined; did you mean total/2?
+  at input 9, line 1, column 6
+         sum(L) :- totall(L, _).
+         ^
+
+%% A mistake in the text has a mark under its place.
+?- total([1, 2, T).
+error: expected a comma, | or ], and found )
+  at input 11, line 1, column 15
+    total([1, 2, T).
+                  ^
+?- X = 1.5.
+error: there are only integers here, and this number has a fraction
+  at input 12, line 1, column 5
+    X = 1.5.
+        ^
+?- X = "text".
+error: there are no strings here; write a name between single quotes instead, as in 'two words'
+  at input 13, line 1, column 5
+    X = "text".
+        ^
+?- total ([1], T).
+error: expected an operator or the full stop, and found (; there is no space between a name and the ( of its arguments
+  at input 14, line 1, column 7
+    total ([1], T).
+          ^
+?- X = a b.
+error: expected an operator or the full stop, and found b
+  at input 15, line 1, column 7
+    X = a b.
+          ^
+?- true. true.
+error: one at a time: there is something after the full stop
+  at input 16, line 1, column 7
+    true. true.
+          ^
+
+%% A query that takes too many steps shows where it was.
+?- ,add loop(X, Y) :- loop(Y, f(X)).
+?- ,limit 10
+?- loop(a, b).
+error: stopped after 10 steps without an answer; the rules may go round in a circle
+  the next goals were loop(f(f(f(f(f(a))))), f(f(f(f(f(b))))))
+?- ,limit 1000
+?- loop(a, b).
+error: stopped after 1,000 steps without an answer; the rules may go round in a circle
+  the next goals were loop(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f...

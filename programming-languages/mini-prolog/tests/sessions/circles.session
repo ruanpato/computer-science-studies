@@ -1,0 +1,38 @@
+%% Neide knows what Clodoaldo knows and Clodoaldo knows what Neide knows, so the search for the first one never gets to the window of the bakery.
+?- ,load examples/gossip.pl
+20 clauses from examples/gossip.pl
+?- ,limit 1000
+?- informed(cake, clodoaldo).
+error: stopped after 1,000 steps without an answer; the rules may go round in a circle
+  the next goals were informed(cake, clodoaldo)
+
+%% With the rule from outside the circle first there is an answer, and then the same one again and again.
+?- eager(cake, clodoaldo).
+true ;
+true ;
+true .
+?- eager(cake, zuleide).
+true .
+?- eager(bread, zuleide).
+error: stopped after 1,000 steps without an answer; the rules may go round in a circle
+  the next goals were eager(bread, clodoaldo), eager(bread, neide)
+
+%% A list of the goals that wait finds the circle, and every search ends.
+?- knows(cake, Person).
+Person = clodoaldo ;
+Person = neide ;
+Person = zuleide ;
+false.
+?- knows(bread, zuleide).
+false.
+?- party(cake, How).
+How = 'no surprise' ;
+false.
+
+%% A search that is only long needs a higher limit.
+?- between(1, 10000, X), X = 5000.
+error: stopped after 1,000 steps without an answer; the rules may go round in a circle
+  the next goals were Next_667 is 332+1, '$count_up'(Next_667, 10000, X), X = 5000
+?- ,limit 100,000
+?- between(1, 10000, X), X = 5000.
+X = 5000 .

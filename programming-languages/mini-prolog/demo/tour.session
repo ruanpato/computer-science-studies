@@ -1,0 +1,122 @@
+%% 1. A program is a set of facts and rules. This one has four generations of capybaras.
+?- ,load examples/family.pl
+55 clauses from examples/family.pl
+?- ,list ancestor
+ancestor(Older, Younger) :-
+    parent(Older, Younger).
+ancestor(Older, Younger) :-
+    parent(Older, Child),
+    ancestor(Child, Younger).
+
+%% 2. A query asks whether something follows from them, and for which values. The ; after an answer asks for another one.
+?- father(tonico, Child).
+Child = amora ;
+Child = bento ;
+Child = caju.
+
+%% 3. A rule has no direction: the same one finds who comes before and who comes after.
+?- ancestor(Who, jilo).
+Who = hortensia ;
+Who = limoeiro ;
+Who = jaci ;
+Who = tonico ;
+Who = bento ;
+Who = goiaba ;
+false.
+?- line(jaci, melissa, Line).
+Line = [jaci, bento, hortensia, melissa] .
+
+%% 4. Values come from unification, which makes two terms equal in the most general way.
+?- date(Day, may, 2026) = date(1, Month, Year).
+Day = 1, Month = may, Year = 2026.
+?- [First, Second|Others] = [corn, carrots, watermelon, the, whole, garden].
+First = corn, Second = carrots, Others = [watermelon, the, whole, garden].
+?- f(X, g(X)) = f(Y, Y).
+false.
+
+%% 5. The tree of a query has a branch for each clause that matches. The search takes the branches from left to right.
+?- ,tree ancestor(hortensia, Who).
+ancestor(hortensia, Who)
+├── [clause 1]  parent(hortensia, Who)
+│   ├── [clause 13, Who = jilo]  solution: Who = jilo
+│   └── [clause 14, Who = melissa]  solution: Who = melissa
+└── [clause 2]  parent(hortensia, Child_1), ancestor(Child_1, Who)
+    ├── [clause 13, Child_1 = jilo]  ancestor(jilo, Who)
+    │   ├── [clause 1]  parent(jilo, Who)  fails
+    │   └── [clause 2]  parent(jilo, Child_3), ancestor(Child_3, Who)  fails
+    └── [clause 14, Child_1 = melissa]  ancestor(melissa, Who)
+        ├── [clause 1]  parent(melissa, Who)  fails
+        └── [clause 2]  parent(melissa, Child_3), ancestor(Child_3, Who)  fails
+
+%% 6. The trace is the same walk, one goal at a time: each call, exit, redo and failure.
+?- ,trace mother(Mother, dadinho).
+Call  1  mother(Mother, dadinho)
+Call  2    parent(Mother, dadinho)
+Exit  2    parent(amora, dadinho)
+Call  2    female(amora)
+Exit  2    female(amora)
+Exit  1  mother(amora, dadinho)
+Mother = amora ;
+Redo  2    parent(Mother, dadinho)
+Exit  2    parent(farinha, dadinho)
+Call  2    female(farinha)
+Fail  2    female(farinha)
+Fail  1  mother(Mother, dadinho)
+false.
+
+%% 7. What cannot be proved counts as false. That is negation as failure, and it needs the values first.
+?- capybara(X), \+ parent(X, _), \+ habit(X, _).
+X = melissa ;
+X = dadinho .
+?- \+ habit(X, _), capybara(X).
+false.
+
+%% 8. The cut drops the choices of its clause: the first greeting that fits is the only one.
+?- greeting(jaci, Words).
+Words = 'Your Majesty'.
+?- greeting(caju, Words).
+Words = 'Hey, you'.
+
+%% 9. Arithmetic goes one way: the right side of is needs its values, and without them it is an error and not a failure.
+?- generations(jaci, jilo, N), Candles is N * 4.
+N = 3, Candles = 12 .
+?- Candles is Cakes * 4.
+error: Cakes has no value, and a number is needed there
+  in the goal Candles is Cakes*4
+
+%% 10. The rules of an expert system, with the case as an argument: ask for the fault, or for the cases with a fault.
+?- ,load examples/silent-car.pl
+75 clauses from examples/silent-car.pl
+?- fault(farofa, Fault), remedy(farofa, Remedy).
+Fault = 'an unplugged cable', Remedy = 'a biscuit at the other end of the car' .
+?- fault(Case, 'a blown fuse').
+Case = two_faults .
+?- how(remedy(farofa, Remedy)).
+remedy(farofa, 'a biscuit at the other end of the car')
+  fault(farofa, 'an unplugged cable')
+    amplifier(farofa, 'without power')
+      battery(farofa, charged)
+        said(farofa, dashboard, bright)
+      said(farofa, amplifier_light, off)
+    said(farofa, dog, 'on the cables')
+Remedy = 'a biscuit at the other end of the car' .
+
+%% 11. Rules in a circle go on for ever, also when the answer follows from them, so a query has a limit of steps.
+?- ,load examples/gossip.pl
+20 clauses from examples/gossip.pl
+?- ,limit 5000
+?- informed(cake, zuleide).
+error: stopped after 5,000 steps without an answer; the rules may go round in a circle
+  the next goals were informed(cake, neide), informed(cake, neide)
+?- knows(cake, zuleide).
+true .
+
+%% 12. An error shows the place, and a name that is nearly right gets a suggestion.
+?- ancestro(jaci, X).
+error: ancestro/2 is not defined; did you mean ancestor/2?
+?- parent(jaci, X
+|  Y).
+error: expected a comma or ), and found Y
+  at input 26, line 2, column 1
+    Y).
+    ^

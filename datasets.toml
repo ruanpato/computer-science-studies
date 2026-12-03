@@ -179,3 +179,37 @@ url = "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/ALL_tsp.tar.gz
 sha256 = "0b0b9a2958ea0ac7c854bf2589b37b76b38b27bca04815d86489e4d76fa3ac61"
 licence = "none stated"
 source = "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/"
+
+# The models of self-study/speech/recognition: the small Portuguese model of Vosk, and two sizes of Whisper in
+# the format of whisper.cpp, with weights of 5 bits.
+[datasets.vosk-small-pt]
+url = "https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip"
+sha256 = "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7"
+licence = "Apache-2.0"
+source = "https://alphacephei.com/vosk/models"
+
+[datasets.whisper-tiny]
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin"
+sha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+licence = "MIT"
+source = "https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/README.md"
+
+[datasets.whisper-base]
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin"
+sha256 = "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+licence = "MIT"
+source = "https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/README.md"
+
+# FLEURS, the development part in Brazilian Portuguese: the recordings and the table with what was read. Used by
+# self-study/speech/recognition.
+[datasets.fleurs-pt-br-dev-audio]
+url = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pt_br/audio/dev.tar.gz"
+sha256 = "15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838"
+licence = "CC BY 4.0"
+source = "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md"
+
+[datasets.fleurs-pt-br-dev-text]
+url = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pt_br/dev.tsv"
+sha256 = "69a60f2ef2964da22ac38c3fe223a5ff5d59b9d7fb8ccfcc7003737fc7a1f69c"
+licence = "CC BY 4.0"
+source = "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md"

@@ -1,0 +1,15 @@
+# The materials of bus.obj.txt. Kd and Ks are in sRGB, from 0 to 1.
+newmtl bus_red
+Kd 0.78 0.2 0.18
+Ks 0.35 0.35 0.35
+Ns 60
+newmtl bus_glass
+Kd 0.2 0.28 0.34
+Ks 0.7 0.7 0.7
+Ns 200
+newmtl bus_yellow
+Kd 0.95 0.77 0.2
+newmtl bus_lamp
+Kd 1 0.97 0.82
+Ks 0.6 0.6 0.6
+Ns 40

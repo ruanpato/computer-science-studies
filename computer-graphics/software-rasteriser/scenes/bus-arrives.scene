@@ -1,0 +1,59 @@
+# The bus came. It is on the other side of the stop, it is not stopping, and its sign says so.
+camera 9.5 3.4 6  0.6 1.2 -3.4  50
+background #87ceeb
+ambient #ffffff #b08d57 0.5093
+sun 10 17.32051 9 #fff4dd 0.8276
+
+plane 200 200 color #e2c186
+
+# A road of 200 metres: one texture, 4 metres long and 5 metres wide, repeated 50 times.
+texture road
+pixel a #55565a
+pixel b #5c5d62
+pixel . #d9d6c8
+row ................
+row abababababababab
+row babababababababa
+row abababababababab
+row babababababababa
+row abababababababab
+row ....baba....baba
+row ....abab....abab
+row babababababababa
+row abababababababab
+row babababababababa
+row abababababababab
+row babababababababa
+row ................
+material road #ffffff texture road
+group at 0 0.02 -6.5
+  mesh parts/road.obj.txt
+end
+
+texture sign
+pixel . #1d1f2b
+pixel x #ffb43a
+row .......................................
+row ........xxx..xx..xxx..xxx..x...x.......
+row .......x....x..x.x..x.x..x..x.x........
+row ........xx..x..x.xxx..xxx....x.........
+row ..........x.x..x.x.x..x.x....x.........
+row .......xxx...xx..x..x.x..x...x.........
+row .......................................
+material sign #ffffff texture sign shine #202020 60
+
+# The bus is an OBJ file, and its wheels are not.
+group at 2.2 0.02 -6.5
+  mesh parts/bus.obj.txt
+  shine #404040 24
+  cylinder 0.48 0.48 0.3 at 2.6 0.48 1.15 turn 90 0 0 color #23232b
+  cylinder 0.48 0.48 0.3 at -2.8 0.48 1.15 turn 90 0 0 color #23232b
+  cylinder 0.48 0.48 0.3 at 2.6 0.48 -1.15 turn 90 0 0 color #23232b
+  cylinder 0.48 0.48 0.3 at -2.8 0.48 -1.15 turn 90 0 0 color #23232b
+  cylinder 0.22 0.22 0.34 at 2.6 0.48 1.15 turn 90 0 0 color #c9ccd2
+  cylinder 0.22 0.22 0.34 at -2.8 0.48 1.15 turn 90 0 0 color #c9ccd2
+  cylinder 0.22 0.22 0.34 at 2.6 0.48 -1.15 turn 90 0 0 color #c9ccd2
+  cylinder 0.22 0.22 0.34 at -2.8 0.48 -1.15 turn 90 0 0 color #c9ccd2
+end
+
+include parts/bus-stop-objects.scene

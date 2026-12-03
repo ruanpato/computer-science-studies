@@ -1,0 +1,25 @@
+# Four marbles on a board, with a lamp that is too close. There are only spheres and planes here, so a ray tracer can draw
+# the same scene without triangles.
+camera 0 3.2 7.6  0 0.75 0  36
+background #20242e
+ambient #ffffff #8a8f99 0.16
+sun -4 7 5 #fff1dc 0.62
+lamp 2.6 3.4 2.2 #9fc4ff 2.4
+
+texture board
+pixel x #2b3440
+pixel . #e9e2d0
+row .x
+row x.
+material board #ffffff texture board shine #303030 40
+
+material red #c8372d shine #ffffff 90
+material green #2f8f5b shine #b0b0b0 30
+material blue #2d5fc8 shine #ffffff 250
+material chalk #e8e6df
+
+plane 12 12 repeat 6 material board
+sphere 1 at -1.1 1 -0.6 material red
+sphere 0.7 at 1.1 0.7 0.3 material blue
+sphere 0.45 at 0 0.45 1.4 material green
+sphere 0.3 at -1.5 0.3 1.5 material chalk

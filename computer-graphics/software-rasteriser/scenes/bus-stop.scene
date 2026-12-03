@@ -1,0 +1,14 @@
+# The bus stop of computer-graphics/threejs-scene at ten in the morning: the same objects, camera and lights, without the
+# shadows, the fog and the ripples of the sand. three.js divides the light by pi, so its 1.6 and 2.6 are 0.5093 and 0.8276.
+camera 7.3 4 10.5  0.9 1.1 0  45
+clip 0.1 200
+background #87ceeb
+ambient #ffffff #b08d57 0.5093
+sun 10 17.32051 9 #fff4dd 0.8276
+
+# The ground goes under the camera and behind it, so the near plane cuts it.
+plane 200 200 color #e2c186
+
+# In the browser nothing here shines. A little varnish shows the highlights.
+shine #404040 24
+include parts/bus-stop-objects.scene

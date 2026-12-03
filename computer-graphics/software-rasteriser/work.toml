@@ -1,5 +1,7 @@
-# The software rasteriser and its tests with AddressSanitizer.
+# The software rasteriser: the program, its sample scenes, its tests with AddressSanitizer and Valgrind, and a session.
 toolchain = "c-cpp"
 build = "make -s"
 test = "make -s test"
+run = "sh render.sh"
+demo = "sh demo.sh"
 clean = "make clean"

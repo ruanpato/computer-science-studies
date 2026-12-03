@@ -1,0 +1,55 @@
+{
+  "machine": {
+    "processor": "an abacus with a parrot on top",
+    "logical_processors": 2,
+    "system": "Vila Marreca",
+    "python": "none"
+  },
+  "references": [
+    "Dona Zuleica comprou 2 galinhas e 1 rádio no dia 15.",
+    "O papagaio do seu Juca late mais alto que o cachorro!",
+    "A capivara atrasou o ônibus das 7.",
+    "Geladão, a geladeira, pesa 112 kg.",
+    "O guarda-chuva sumiu; a chuva, não.",
+    "Bip-Bop fez 3.000 panquecas e queimou 20%.",
+    "Quem foi que pôs a avó na foto do avô?",
+    "Silêncio na biblioteca."
+  ],
+  "audio_seconds": [4.1, 3.6, 2.9, 3.0, 2.8, 3.9, 3.2, 1.5],
+  "runs": [
+    {
+      "recogniser": "parrot",
+      "threads": 1,
+      "load_seconds": 0.5,
+      "repeat": 1,
+      "transcripts": [
+        "dona zuleica comprou duas galinhas e um rádio no dia quinze",
+        "o papagaio do seu juca late mais alto que cachorro",
+        "a capivara atrasou os ônibus das sete",
+        "gelado a geladeira pesa cento e doze quilos",
+        "o guarda chuva sumiu a chuva não",
+        "bip pop fez três mil panquecas e queimou vinte por cento",
+        "quem foi que pôs a avó na foto da avó",
+        ""
+      ],
+      "seconds": [0.8, 0.7, 0.6, 0.6, 0.5, 0.8, 0.6, 0.3]
+    },
+    {
+      "recogniser": "scribe",
+      "threads": 2,
+      "load_seconds": 1.5,
+      "repeat": 1,
+      "transcripts": [
+        "Dona Zuleica comprou 2 galinhas e 1 rádio no dia 15.",
+        "O papagaio do Seu Juca late mais alto que o cachorro.",
+        "A capivara atrasou o ônibus das 7.",
+        "Geladão, a geladeira, pesa 112 quilos.",
+        "O guarda-chuva sumiu, a chuva não.",
+        "Bip-Bop fez 3 mil panquecas e queimou 20%.",
+        "Quem foi que pôs a avó na foto do avô?",
+        "Silêncio na biblioteca. Inscreva-se no canal e ative o sininho."
+      ],
+      "seconds": [2.0, 1.9, 1.8, 1.8, 1.7, 2.0, 1.8, 1.5]
+    }
+  ]
+}

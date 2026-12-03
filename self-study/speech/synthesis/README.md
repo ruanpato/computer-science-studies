@@ -5,7 +5,7 @@
 Voices that say Portuguese text, and a way to compare them. Bip-Bop is a formant synthesiser written from scratch, with
 rules from spelling to sounds and a few resonators. Piper and a model of Coqui TTS are neural voices that run on the
 processor, without a network. pyttsx3 uses the voice of the system, and gTTS a service of Google. All of them say the
-same twenty sentences, and two recognisers write down what they understood.
+same twenty sentences, and three recognisers write down what they understood.
 
 | | |
 |---|---|
@@ -91,9 +91,10 @@ one WAV file for each and a `run.json` with the times. Git ignores the folder.
   the container, and `compare` turns the MP3 files that it saves into WAV. gTTS is not affiliated with Google, and the
   service may change or refuse.
 
-**pyttsx3 and gTTS were not run for this README.** The `python` image has pyttsx3 and not eSpeak NG, so its script says what
-is missing and stops. The script of gTTS was run without `--send`, and against a package made by the tests that refuses to
-speak. There is no result of either below.
+**pyttsx3 was not run for this README.** The `python` image has pyttsx3 and not eSpeak NG, so its script says what is missing
+and stops, and there is no result of it below. The script of gTTS sent the twenty sentences **once**, on 2026-12-03, from
+Windows. The tests never send anything: they run it without `--send`, and against a package of their own that refuses to
+speak.
 
 ### Natively
 
@@ -140,6 +141,8 @@ for s in bip_bop piper_voice coqui_onnx; do python scripts/$s.py --repeat 5; don
 python -m synthesis compare
 ```
 
+`compare` takes every voice that has files. To include gTTS, run its script on the host before it.
+
 ### Speed
 
 Real-time factor, the time of synthesis divided by the duration of the sound, over the twenty sentences. Each time is the
@@ -156,7 +159,11 @@ running. On one thread, both neural voices speak about 16 times faster than a pe
 network, and their factors are equal; Coqui speaks faster, so its sentences take less time to make. The time of Piper
 includes turning the text into phones, which eSpeak NG does, and Coqui reads the letters.
 
-Every file of the three voices passed the check: at least 40% of it above −45 dB, no clipping, and between 30 and
+gTTS is not in the table, because its time is that of the network and of a computer of Google. The twenty requests, one
+round of them, took 8.6 s for 85.5 s of sound: 0.32 to 0.65 s each, with the MP3 saved, and without the pause of 1 s that the
+script makes between them. That is a factor of 0.100, on one connection and one day.
+
+Every file of the four voices passed the check: at least 40% of it above −45 dB, no clipping, and between 30 and
 250 ms for each letter of the sentence. A file of silence does not pass.
 
 ### How well they are understood
@@ -166,28 +173,35 @@ bootstrap over the sentences:
 
 | Voice | `vosk-small` | `whisper-tiny` | `whisper-base` |
 |---|---|---|---|
-| Piper | **21.5%** (13.3 to 29.5) | **38.7%** (26.1 to 51.6) | **28.2%** (15.2 to 43.8) |
+| gTTS, by the network | **11.7%** (5.8 to 18.5) | **22.7%** (14.8 to 31.6) | **9.2%** (2.6 to 17.4) |
+| Piper | 21.5% (13.3 to 29.5) | 38.7% (26.1 to 51.6) | 28.2% (15.2 to 43.8) |
 | Coqui, in ONNX | 40.5% (31.7 to 49.0) | 71.8% (55.4 to 89.2) | 55.2% (45.3 to 65.6) |
 | Bip-Bop | 88.3% (83.7 to 92.9) | 105.5% (87.9 to 126.8) | 96.3% (81.7 to 111.7) |
 
-- The three recognisers give the same order. Piper has fewer errors than Coqui by 19.0 points for Vosk (12.5 to 26.1), 33.1
-  for `whisper-tiny` (21.1 to 46.3) and 27.0 for `whisper-base` (14.1 to 39.1).
+- The three recognisers give the same order. gTTS has fewer errors than Piper by 9.8 points for Vosk (3.6 to 17.1), 16.0 for
+  `whisper-tiny` (3.7 to 28.0) and 19.0 for `whisper-base` (8.3 to 31.7). `whisper-base` wrote 13 of its 20 sentences without
+  an error, and 6 of those of Piper.
+- Among the voices that work without a network, Piper is the best understood. It has fewer errors than Coqui by 19.0 points
+  for Vosk (12.5 to 26.1), 33.1 for `whisper-tiny` (21.1 to 46.3) and 27.0 for `whisper-base` (14.1 to 39.1).
 - **Bip-Bop is barely understood.** Vosk got 20 of the 163 words and no whole sentence. It has no data and
   round values for its formants, and it shows how much of a voice is in the details that nobody wrote down.
 - Part of the errors belongs to the recognisers and to the sentences, where a capybara delays a bus and a llama is blue.
   Vosk wrote "ler mais um na praça" for "lhama azul na praça". No person read these sentences, so how many errors a
   human voice would have is not known here. On other sentences, read by people, the same recognisers have
   [23.9%, 27.3% and 14.8%](../recognition/README.md#errors), and those numbers cannot be subtracted from these.
-- Whisper, which was the best on those recordings, loses to Vosk on these voices. The sentences last 2 or 3 seconds, and
-  Whisper reads windows of 30. Whether this is the reason was not tested.
+- `whisper-base`, which was the best on those recordings, loses to Vosk on the three offline voices and not on that of
+  Google. The sentences last a few seconds, and Whisper reads windows of 30. Whether this is the reason was not tested.
+- The voice of Google is also the slowest: the same sentences last 85.5 s, and 57.9 s with Piper. How much of the difference in
+  errors comes from that was not tested.
 - Intelligibility is not naturalness. These numbers say nothing about how pleasant a voice is.
 
 ### Who reads the numbers
 
-"Cachorro-quente sem salsicha custa R$ 4,50." shows the three front ends. Bip-Bop and the model of Coqui receive "quatro
-reais e cinquenta centavos" from the normaliser of [recognition](../recognition/README.md). Piper receives the sentence as it
-is, and eSpeak NG reads "real quatro vírgula cinquenta". The three recognisers wrote "custa real" after hearing Piper: they
-understood the voice, and the voice was wrong. The word error rate counts that against Piper, and it should.
+"Cachorro-quente sem salsicha custa R$ 4,50." shows the front ends. Bip-Bop and the model of Coqui receive "quatro reais e
+cinquenta centavos" from the normaliser of [recognition](../recognition/README.md). Piper receives the sentence as it is,
+and eSpeak NG reads "real quatro vírgula cinquenta". The three recognisers wrote "custa real" after hearing Piper: they
+understood the voice, and the voice was wrong. The word error rate counts that against Piper, and it should. gTTS also sends
+the sentence as it is, and the service reads it right: the three wrote four reais and fifty centavos, in words or in digits.
 
 ### The rules and eSpeak NG
 
@@ -275,7 +289,8 @@ A failed check prints what its command wrote, and each test says in one sentence
   end written here.
 - The noise that the neural voices draw has a fixed seed, so a run repeats itself. Another seed would change the words that
   the recognisers miss, and this was not measured.
-- pyttsx3 and gTTS were not run, and nobody has listened to the voices.
+- pyttsx3 was not run, and nobody has listened to the voices.
+- gTTS ran once. The service has no version and may change its voice, so its numbers are those of 2026-12-03 and may not repeat.
 - The speed was measured on one machine, through a container.
 - `speak` writes a WAV file and does not play it: a container has no loudspeaker.
 - No voice here is cloned from anybody, and nothing records a microphone. No sound made by a voice is in the repository.

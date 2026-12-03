@@ -4,6 +4,7 @@ version: 1.0.0
 synopsis: A small Prolog interpreter
 license: MIT
 build-type: Simple
+extra-source-files: library/lists.pl
 
 -- Every dependency comes with GHC, so the package builds without a network.
 common settings
@@ -29,15 +30,27 @@ common limits
 library
   import: settings
   hs-source-dirs: src
+  build-depends:
+    bytestring,
+    template-haskell,
+
   exposed-modules:
+    Prolog.Answer
+    Prolog.Builtins
+    Prolog.Interpreter
+    Prolog.Library
+    Prolog.Machine
     Prolog.Operators
     Prolog.Printer
     Prolog.Problem
     Prolog.Program
     Prolog.Reader
     Prolog.Resolve
+    Prolog.Source
+    Prolog.Suggest
     Prolog.Term
     Prolog.Token
+    Prolog.Tree
     Prolog.Unify
 
 test-suite tests
@@ -48,7 +61,10 @@ test-suite tests
   other-modules:
     Check
     Generator
+    MachineTests
     ReaderTests
+    Reference
+    Run
     Terms
     UnifyTests
 

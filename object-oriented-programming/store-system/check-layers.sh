@@ -11,7 +11,8 @@
 set -u
 cd "$(dirname "$0")"
 out=../build/layers
-domain="Money Require Table Priced Printable Product Drink ReturnableDrink Snack Catalog Customer Employee
+domain="Money Require Table Priced Printable StockChange StockObserver StockObservers LowStockAlert
+    StockLog Product Drink ReturnableDrink Snack Catalog Customer Employee
     Company PricingPolicy RegularPrices PercentOff NoCoins Sale ProductTotal SalesReport Store StoreException UnknownProductException DuplicateProductException
     InsufficientStockException InvalidValueException InvalidNameException InvalidPriceException
     InvalidQuantityException"

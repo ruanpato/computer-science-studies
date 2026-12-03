@@ -47,6 +47,8 @@ play "Selling three of the Pastel de Vento charges two of them." \
 
 play "The prices of the day change while the store is open: at happy hour the same three bottles cost 20% less, and their deposits stay whole."     "Total: 25.86 (20% off, plus 1.5 deposit a bottle)"     1 2 "Litrão Estupidamente Gelado" 3 8 2 2 "Litrão Estupidamente Gelado" 3 0 5 1 0 0
 
+play "Someone watches the stock: a warning comes up when a sale takes a product to its last units and when it sells out, and the log has the restock that no sale shows."     "|   Coxinha de Ontem       0     +20     20|"     1 2 "Coxinha de Ontem" 8 2 "Coxinha de Ontem" 4 3 "Coxinha de Ontem" 20 9 0 0
+
 play "A snack registered through the menu is a Product like the others: its data card shows the \
 lines of a snack, and the list of everything has a row for it." \
     "filled with nothing at all, 10 in stock" \

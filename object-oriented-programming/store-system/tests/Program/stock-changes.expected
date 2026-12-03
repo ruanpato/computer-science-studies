@@ -1,0 +1,378 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   No stock change yet. Options 2 and 3 change the stock.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 12|
+What quantity is requested: 
+
+|   Total: 14 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 6|
+What quantity is requested: 
+
+|   Low stock: 4 of Coxinha de Ontem.|
+
+|   Total: 7 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 4|
+What quantity is requested: 
+
+|   Sold out: Coxinha de Ontem.|
+
+|   Total: 10.5 (3 for the price of 2)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 0|
+What quantity is requested: 
+
+|   Stock updated|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 15|
+What quantity is requested: 
+
+|   Less in stock than requested.|
+|   Quantity in stock: 15|
+|   Quantity requested: 16|
+|   Sale not made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Stock changes|
+|   Product           Before  Change  After|
+|   Coxinha de Ontem      12      -6      6|
+|   Coxinha de Ontem       6      -2      4|
+|   Coxinha de Ontem       4      -4      0|
+|   Coxinha de Ontem       0     +20     20|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Store with 3 products, 2 customers, 1 employee and 3 sales loaded from store-system/tests/files/festa.txt.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   No stock change yet. Options 2 and 3 change the stock.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 20|
+What quantity is requested: 
+
+|   Low stock: 4 of Guaraná Jurássico.|
+
+|   Total: 72 (plus 0.5 deposit a bottle)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Stock changes|
+|   Product            Before  Change  After|
+|   Guaraná Jurássico      20     -16      4|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

@@ -21,6 +21,7 @@
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -48,6 +49,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -114,6 +116,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -141,6 +144,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -168,6 +172,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -234,6 +239,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -261,6 +267,7 @@ What quantity is requested:
 |   6) Price every product for a quantity.|
 |   7) Save the price table to a file.|
 |   8) Choose the prices of the day.|
+|   9) See the stock changes.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 

@@ -10,6 +10,7 @@ abstract class Product implements Priced, Printable {
     private final String name;
     private final Money price;
     private int stock;
+    private StockObservers observers = new StockObservers();
 
     /**
      * @throws InvalidNameException if the name is blank
@@ -46,8 +47,10 @@ abstract class Product implements Priced, Printable {
      *
      * @throws InvalidQuantityException if the amount is below 1
      * @throws InsufficientStockException if the stock holds fewer units than the amount
+     * @throws IllegalStateException if an observer of the stock asks for it
      */
     public void checkSale(int amount) throws InsufficientStockException {
+        observers.checkNotTelling();
         Require.atLeast("quantity to sell", 1, amount);
         if (!checkStock(amount)) {
             throw new InsufficientStockException(name, stock, amount);
@@ -62,8 +65,8 @@ abstract class Product implements Priced, Printable {
     }
 
     /**
-     * Takes {@code amount} units out of the stock and returns what they cost together with the
-     * prices given. When it throws, the stock stays as it was.
+     * Takes {@code amount} units out of the stock, tells who watches it and returns what the units
+     * cost together with the prices given. When it throws, the stock stays as it was.
      *
      * @throws InvalidQuantityException if the amount is below 1
      * @throws InsufficientStockException if the stock holds fewer units than the amount
@@ -72,23 +75,37 @@ abstract class Product implements Priced, Printable {
     public Money sell(int amount, PricingPolicy prices) throws InsufficientStockException {
         checkSale(amount);
         Money total = Require.notNegative("total of a sale", prices.priceFor(this, amount));
-        stock -= amount;
+        changeStock(-amount);
         return total;
     }
 
+    /** The only place where the stock changes. */
+    private void changeStock(int units) {
+        int before = stock;
+        stock += units;
+        observers.tell(new StockChange(name, before, stock));
+    }
+
+    /** From now on, the changes of the stock are told to the observers given, and to no other. */
+    void tellChangesTo(StockObservers observers) {
+        this.observers = observers;
+    }
+
     /**
-     * Puts {@code amount} units back in the stock.
+     * Puts {@code amount} units back in the stock and tells who watches it.
      *
      * @throws InvalidQuantityException if the amount is below 1, or would take the stock past the
      *     largest {@code int}
+     * @throws IllegalStateException if an observer of the stock asks for it
      */
     public void restock(int amount) {
+        observers.checkNotTelling();
         Require.atLeast("quantity to restock", 1, amount);
         if (amount > Integer.MAX_VALUE - stock) {
             throw new InvalidQuantityException(
                     "quantity to restock", "at most " + (Integer.MAX_VALUE - stock), amount);
         }
-        stock += amount;
+        changeStock(amount);
     }
 
     /** The kind of product, as the menus name it. */

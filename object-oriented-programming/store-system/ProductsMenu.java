@@ -16,11 +16,13 @@ class ProductsMenu {
 
     private final Store store;
     private final Catalog catalog;
+    private final StockLog stockLog;
     private final Scanner in;
 
-    public ProductsMenu(Store store, Scanner in) {
+    public ProductsMenu(Store store, StockLog stockLog, Scanner in) {
         this.store = store;
         this.catalog = store.catalog();
+        this.stockLog = stockLog;
         this.in = in;
     }
 
@@ -30,7 +32,7 @@ class ProductsMenu {
             System.out.print(
                     "\n\n"
                             + Line.title("Products menu")
-                            + "\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   8) Choose the prices of the day.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                            + "\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   8) Choose the prices of the day.|\n|   9) See the stock changes.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -56,6 +58,9 @@ class ProductsMenu {
                     break;
                 case 8:
                     choosePrices();
+                    break;
+                case 9:
+                    showStockChanges();
                     break;
                 case 0:
                     break;
@@ -220,6 +225,20 @@ class ProductsMenu {
                 in,
                 "Price table",
                 file -> PriceList.save(file, catalog.products(), quantity, store.prices()));
+    }
+
+    /**
+     * Prints the sales and the restocks made since the store was opened, or says there are none.
+     */
+    public void showStockChanges() {
+        if (stockLog.changes().isEmpty()) {
+            System.out.print(
+                    "\n\n"
+                            + Line.problem("No stock change yet. Options 2 and 3 change the stock.")
+                            + "\n\n\n");
+            return;
+        }
+        System.out.print("\n\n" + Line.title("Stock changes") + "\n" + stockLog.table() + "\n\n");
     }
 
     /** Puts the prices typed in the place of the ones the store has, from the next sale on. */

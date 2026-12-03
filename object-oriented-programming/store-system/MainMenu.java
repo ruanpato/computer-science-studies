@@ -2,12 +2,28 @@ import java.util.Scanner;
 
 /** The main menu: it leads to the other menus and lists everything in the store. */
 class MainMenu {
+    /** The number of units of a product that the store warns about. */
+    private static final int LOW_STOCK = 5;
+
     private Store store;
+    private StockLog stockLog;
     private final Scanner in;
 
     public MainMenu(Store store, Scanner in) {
-        this.store = store;
         this.in = in;
+        open(store);
+    }
+
+    /** Goes on with the store given, and watches its stock: a warning on the screen, and a log. */
+    private void open(Store store) {
+        this.store = store;
+        stockLog = new StockLog();
+        store.catalog().addStockObserver(stockLog);
+        store.catalog()
+                .addStockObserver(
+                        new LowStockAlert(
+                                LOW_STOCK,
+                                message -> System.out.print("\n\n" + Line.problem(message))));
     }
 
     public void show() {
@@ -20,7 +36,7 @@ class MainMenu {
             choice = Input.nextInt(in);
             switch (choice) {
                 case 1:
-                    new ProductsMenu(store, in).show();
+                    new ProductsMenu(store, stockLog, in).show();
                     break;
                 case 2:
                     new CustomersMenu(store, in).show();
@@ -40,7 +56,10 @@ class MainMenu {
                     new SalesMenu(store, in).show();
                     break;
                 case 6:
-                    store = new FilesMenu(store, in).show();
+                    Store chosen = new FilesMenu(store, in).show();
+                    if (chosen != store) {
+                        open(chosen);
+                    }
                     break;
                 case 0:
                     exit();

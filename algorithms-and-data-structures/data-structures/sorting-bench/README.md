@@ -87,6 +87,9 @@ The two `times` columns say by how much the last doubling of the size multiplied
 
 ### From other works
 
+[Algorithm analysis](../../algorithm-analysis/README.md) reads the measurements and sets them next to what the theory
+predicts.
+
 [sorts.h](sorts.h) has the functions, with the arguments of `qsort()`. The recorded [measurements.csv](measurements.csv)
 has one line for each algorithm, input and size:
 

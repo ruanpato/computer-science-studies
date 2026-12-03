@@ -2,15 +2,17 @@
 
 # Algoritmos e estruturas de dados
 
-Programas em C e C++ dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
+Programas em C, C++ e Python dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
 linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos,
-árvores geradoras mínimas e caminhos mínimos, e problemas de juízes online sobre algoritmos gulosos, fluxos e teoria dos números. Cada
-pasta abaixo é um trabalho, com o seu README e os seus testes.
+árvores geradoras mínimas e caminhos mínimos, a análise de algoritmos ao lado de medidas, e problemas de juízes
+online sobre algoritmos gulosos, fluxos e teoria dos números. Cada pasta abaixo é um trabalho, com o seu README e
+os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, duas listas sobre funções e structs, uma lista que refaz alguns deles com tabelas formatadas, e um inventário com menu | `c-cpp` |
 | [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps, árvores de busca, árvores balanceadas e árvores B, a maior parte com um menu ou comandos no terminal, e uma [bancada](data-structures/sorting-bench/README.pt-BR.md) que mede nove ordenações | `c-cpp` |
+| [algorithm-analysis](algorithm-analysis/README.pt-BR.md) | as recorrências do merge sort, do quick sort e da busca binária, o teorema mestre e o custo amortizado de um vetor dinâmico, calculados e postos ao lado das medidas da bancada de ordenação | `python` |
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.pt-BR.md) | os caminhos mínimos de Dijkstra, de Bellman-Ford e de Floyd-Warshall e duas ordenações topológicas, com os passos de cada algoritmo | `c-cpp` |
@@ -22,6 +24,7 @@ Da raiz do repositório:
 ./run algorithms-and-data-structures/data-structures test           # compila, confere e roda os programas de um trabalho
 ./run algorithms-and-data-structures/data-structures demo           # toca as sessões da fila, do heap, das ordenações e das árvores
 ./run algorithms-and-data-structures/data-structures run            # mede nove ordenações e desenha os gráficos
+./run algorithms-and-data-structures/algorithm-analysis run         # põe as previsões ao lado das medidas
 ./run algorithms-and-data-structures/graphs/graph-search run        # roda um programa, lendo o teclado
 ./run --all test                                                    # testa todos os trabalhos do repositório
 ```
@@ -37,6 +40,7 @@ nativos.
 | [Estruturas lineares](notes/linear-structures.pt-BR.md) | vetores, pilhas e listas encadeadas: como cada uma guarda os seus elementos na memória, e quais operações isso deixa baratas |
 | [Filas e heaps](notes/queues-and-heaps.pt-BR.md) | filas e deques num vetor circular, heaps binários como filas de prioridades, a construção de um em tempo linear, e o heapsort |
 | [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | a ordenação por inserção e por seleção, o merge sort e o quick sort, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |
+| [Análise de algoritmos](notes/algorithm-analysis.pt-BR.md) | O, Ômega e Theta, recorrências por substituição, pela árvore de recursão e pelo teorema mestre, e análise amortizada, com cada previsão ao lado de uma medida |
 | [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |
 | [Árvores balanceadas](notes/balanced-trees.pt-BR.md) | árvores rubro-negras e árvores B: as regras delas, cada caso das inserções e remoções, e como elas se comparam com as árvores AVL |
 | [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |

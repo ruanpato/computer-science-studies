@@ -88,6 +88,8 @@ As duas colunas `times` dizem por quanto a última duplicação do tamanho multi
 
 ### De outros trabalhos
 
+A [análise de algoritmos](../../algorithm-analysis/README.pt-BR.md) lê as medidas e as põe ao lado do que a teoria prevê.
+
 [sorts.h](sorts.h) tem as funções, com os argumentos do `qsort()`. O [measurements.csv](measurements.csv) gravado tem uma
 linha para cada algoritmo, entrada e tamanho:
 

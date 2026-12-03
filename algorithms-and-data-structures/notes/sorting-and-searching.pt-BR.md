@@ -212,8 +212,9 @@ Lados de um valor já estão ordenados, então ele termina com 210, 329, 403, 62
 ### Custo
 
 Dividir $n$ valores leva $n - 1$ comparações. Quando os dois lados são quase iguais, a recorrência é a do merge sort,
-$\Theta(n \log n)$, e para valores em ordem aleatória a média também é $\Theta(n \log n)$. Quando o pivô é o menor ou o
-maior valor, um lado fica vazio e o outro tem todo o resto:
+$\Theta(n \log n)$, e para valores em ordem aleatória a média também é $\Theta(n \log n)$, como mostra a
+[Análise de algoritmos](algorithm-analysis.pt-BR.md#a-média-exata-do-quick-sort). Quando o pivô é o menor ou o maior
+valor, um lado fica vazio e o outro tem todo o resto:
 
 $$
 C(n) = C(n - 1) + n - 1 = \frac{n(n-1)}{2} = \Theta(n^2).

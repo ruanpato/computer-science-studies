@@ -211,7 +211,8 @@ Sides of one value are already sorted, so it ends with 210, 329, 403, 625, 889 a
 ### Cost
 
 Splitting $n$ values takes $n - 1$ comparisons. When the two sides are about equal, the recurrence is the one of the merge
-sort, $\Theta(n \log n)$, and for values in random order the average is $\Theta(n \log n)$ too. When the pivot is the
+sort, $\Theta(n \log n)$, and for values in random order the average is $\Theta(n \log n)$ too, as
+[Analysis of algorithms](algorithm-analysis.md#the-exact-average-of-the-quick-sort) shows. When the pivot is the
 smallest or the largest value, one side is empty and the other has all the rest:
 
 $$

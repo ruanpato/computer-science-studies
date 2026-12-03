@@ -87,7 +87,8 @@ $$
 $$
 
 em que $2^k$ é a última capacidade que encheu, então $2^k < n$. Distribuído pelas $n$ inserções, isso dá menos de 2
-cópias para cada uma: a inserção é $\Theta(1)$ **amortizado**.
+cópias para cada uma: a inserção é $\Theta(1)$ **amortizado**. A
+[Análise de algoritmos](algorithm-analysis.pt-BR.md#análise-amortizada) tem mais duas maneiras de chegar a isso.
 
 ### No código
 

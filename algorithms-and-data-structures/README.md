@@ -2,15 +2,16 @@
 
 # Algorithms and data structures
 
-Programs in C and C++ from first loops and arrays to graphs: exercise lists on the basics of the language,
+Programs in C, C++ and Python from first loops and arrays to graphs: exercise lists on the basics of the language,
 stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches, minimum spanning
-trees and shortest paths, and judge problems on greedy algorithms, flows and number theory. Each folder below is a work of its own, with
-its README and its tests.
+trees and shortest paths, the analysis of algorithms next to measurements, and judge problems on greedy
+algorithms, flows and number theory. Each folder below is a work of its own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
 | [programming-fundamentals](programming-fundamentals/README.md) | first programs in C: sequential code, conditionals, loops and arrays in five exercise lists, two lists on functions and structs, a list that redoes some of them with formatted tables, and an inventory with a menu | `c-cpp` |
 | [data-structures](data-structures/README.md) | pointers and dynamic allocation, stacks, queues, linked lists, sorting, searching, hashing, heaps, search trees, balanced trees and B-trees, most of them with a menu or commands in the terminal, and a [bench](data-structures/sorting-bench/README.md) that measures nine sorts | `c-cpp` |
+| [algorithm-analysis](algorithm-analysis/README.md) | the recurrences of merge sort, quick sort and binary search, the master theorem and the amortised cost of a dynamic array, computed and set next to the measurements of the sorting bench | `python` |
 | [graphs/graph-search](graphs/graph-search/README.md) | depth-first and breadth-first search between two vertices of a graph read as a matrix | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths and two topological sorts, with the steps of each algorithm | `c-cpp` |
@@ -22,6 +23,7 @@ From the root of the repository:
 ./run algorithms-and-data-structures/data-structures test           # build, check and run the programs of one work
 ./run algorithms-and-data-structures/data-structures demo           # play the queue, heap, sorting and tree sessions
 ./run algorithms-and-data-structures/data-structures run            # measure nine sorts and draw the charts
+./run algorithms-and-data-structures/algorithm-analysis run         # set the predictions next to the measurements
 ./run algorithms-and-data-structures/graphs/graph-search run        # run a program, reading the keyboard
 ./run --all test                                                    # test every work of the repository
 ```
@@ -37,6 +39,7 @@ commands.
 | [Linear structures](notes/linear-structures.md) | arrays, stacks and linked lists: how each one lays out its elements in memory, and which operations that makes cheap |
 | [Queues and heaps](notes/queues-and-heaps.md) | queues and deques on a circular array, binary heaps as priority queues, building one in linear time, and heapsort |
 | [Sorting and searching](notes/sorting-and-searching.md) | insertion, selection, merge and quick sort, binary search and a hash table with chaining, as the programs of this area do them |
+| [Analysis of algorithms](notes/algorithm-analysis.md) | O, Omega and Theta, recurrences by substitution, by the recursion tree and by the master theorem, and amortised analysis, each prediction next to a measurement |
 | [Search trees](notes/search-trees.md) | binary search trees and AVL trees, their height and the rotations that keep it near $\log_2 n$ |
 | [Balanced trees](notes/balanced-trees.md) | red-black trees and B-trees: their rules, each case of their insertions and removals, and how they compare with AVL trees |
 | [Graphs](notes/graphs.md) | depth-first and breadth-first search, and Prim's and Kruskal's minimum spanning trees |

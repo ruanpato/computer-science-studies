@@ -88,6 +88,7 @@ $$
 
 where $2^k$ is the last capacity that filled up, so $2^k < n$. Spread over the $n$ insertions, that is less than 2
 copies for each: insertion is **amortised** $\Theta(1)$.
+[Analysis of algorithms](algorithm-analysis.md#amortised-analysis) has two more ways to arrive at it.
 
 ### In the code
 

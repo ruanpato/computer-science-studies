@@ -1,7 +1,8 @@
-# The recurrences, the master theorem and the dynamic array of the analysis of algorithms, computed and set against the
-# measurements of the sorting bench; tests/run-tests.sh runs ruff and the tests.
+# The recurrences, the master theorem and the dynamic array of the concept note on algorithm analysis, computed and
+# set against the measurements of the sorting bench; tests/run-tests.sh runs ruff and the tests, which check every
+# number of the note in both languages.
 toolchain = "python"
-uses = ["algorithms-and-data-structures/data-structures/sorting-bench/measurements.csv"]
+uses = ["algorithms-and-data-structures/data-structures/sorting-bench/measurements.csv", "algorithms-and-data-structures/notes/algorithm-analysis.md", "algorithms-and-data-structures/notes/algorithm-analysis.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m algorithm_analysis"
 demo = "python -m algorithm_analysis demo"

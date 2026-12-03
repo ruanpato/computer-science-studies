@@ -1,0 +1,6 @@
+# Portuguese speech synthesis offline in Python: a formant synthesiser from scratch, Piper, the model of Coqui and
+# pyttsx3; tests/run-tests.sh runs ruff and the tests of tests/. The voices and the recognisers come from data/
+# (tools/fetch_dataset.py): without them, the tests and the scenes that need them are skipped.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

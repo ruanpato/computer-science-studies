@@ -213,3 +213,29 @@ url = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960a
 sha256 = "69a60f2ef2964da22ac38c3fe223a5ff5d59b9d7fb8ccfcc7003737fc7a1f69c"
 licence = "CC BY 4.0"
 source = "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md"
+
+# The voices of self-study/speech/synthesis: a Brazilian voice of Piper with its configuration, and the Portuguese
+# model of Coqui TTS converted to ONNX with its table of characters.
+[datasets.piper-cadu-voice]
+url = "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx"
+sha256 = "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de"
+licence = "CC0-1.0"
+source = "https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD"
+
+[datasets.piper-cadu-config]
+url = "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json"
+sha256 = "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741"
+licence = "CC0-1.0"
+source = "https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD"
+
+[datasets.coqui-pt-voice]
+url = "https://huggingface.co/csukuangfj/vits-coqui-pt-cv/resolve/9092b0c5e3717b6c61ae563cfd98dc86cc536b3a/model.onnx"
+sha256 = "fcc22bb219ccda42df47546d0e9ea7b078b9c5a2ebf90ef7ec589c995ecbc736"
+licence = "BSD-3-Clause for the original model; none stated for the conversion"
+source = "https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json"
+
+[datasets.coqui-pt-tokens]
+url = "https://huggingface.co/csukuangfj/vits-coqui-pt-cv/resolve/9092b0c5e3717b6c61ae563cfd98dc86cc536b3a/tokens.txt"
+sha256 = "4b4ba3385bf661b87735835de24365e25623d250be0621bc184dff050df4c2fb"
+licence = "BSD-3-Clause for the original model; none stated for the conversion"
+source = "https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json"

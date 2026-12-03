@@ -1,0 +1,7 @@
+# Logical clocks and leader election in Go, on a simulated network that other works can use: the clocks command.
+toolchain = "go"
+build = "go build -buildvcs=false -o build/clocks ./cmd/clocks"
+test = "sh test.sh"
+run = "build/clocks"
+demo = "build/clocks demo"
+clean = "rm -rf build"

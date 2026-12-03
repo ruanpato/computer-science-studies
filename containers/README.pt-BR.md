@@ -8,7 +8,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | Imagem | Para | Containerfile |
 |---|---|---|
 | `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
-| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK e librosa, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
+| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK e librosa, reconhecedores e sintetizadores de fala, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória; Go e Python 3, para o compilador que escreve o assembly e o simulador de cache que reproduz os traces | [riscv/Containerfile](riscv/Containerfile) |
@@ -62,6 +62,8 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `python` | NumPy, SciPy, matplotlib e scikit-learn, do PyPI, fixados no mesmo arquivo | 2.5.5, 1.18.1, 3.11.2 e 1.9.1 |
 | `python` | NLTK, do PyPI, fixado no mesmo arquivo, sem nenhum dado do `nltk_data` | 3.10.4 |
 | `python` | librosa, do PyPI, fixado no mesmo arquivo com numba, llvmlite, soundfile e soxr | 1.0.1 (numba 0.68.1, llvmlite 0.50.0, soundfile 0.14.0, soxr 1.1.0) |
+| `python` | Vosk, pywhispercpp (whisper.cpp) e JiWER, do PyPI, fixados no mesmo arquivo, sem nenhum modelo | 0.3.45, 1.5.1 e 4.0.0 |
+| `python` | Piper (`piper-tts`, GPL-3.0) com o ONNX Runtime, e pyttsx3, do PyPI, fixados no mesmo arquivo, sem nenhuma voz | 1.8.0 (ONNX Runtime 1.32.0) e 2.99 |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |

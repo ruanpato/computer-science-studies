@@ -1,15 +1,20 @@
 # The packages of the Python works that cannot download at run time, installed in the python image.
-# Locked in requirements.txt by: uv pip compile --no-header --python-version 3.14 --exclude-newer 2026-11-16 requirements.in -o requirements.txt
+# Locked in requirements.txt by: uv pip compile --no-header --python-version 3.14 --exclude-newer 2026-12-02 requirements.in -o requirements.txt
 beautifulsoup4
 flask
 flask-restful
 flask-sqlalchemy
+jiwer
 librosa
 matplotlib
 nltk
 numpy
+piper-tts
 psycopg2-binary
+pyttsx3
+pywhispercpp
 requests
 scikit-learn
 scipy
 sqlalchemy
+vosk

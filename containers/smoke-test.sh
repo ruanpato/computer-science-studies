@@ -97,7 +97,7 @@ ruff --version
 uv --version
 uv venv --quiet /tmp/venv
 /tmp/venv/bin/python -c "print(\"uv venv: ok\")"
-python -c "import bs4, flask, flask_restful, flask_sqlalchemy, librosa, matplotlib, nltk, numpy, psycopg2, requests, scipy, sklearn, sqlalchemy" && echo "packages of packages/requirements.txt: they import"
+python -c "import bs4, flask, flask_restful, flask_sqlalchemy, jiwer, librosa, matplotlib, nltk, numpy, piper, psycopg2, pyttsx3, pywhispercpp.model, requests, scipy, sklearn, sqlalchemy, vosk" && echo "packages of packages/requirements.txt: they import"
 echo "-- coursework: iterative Fibonacci"
 printf "10\n" | python /work/self-study/iterative-fibonacci/iterative_fibonacci.py
 echo

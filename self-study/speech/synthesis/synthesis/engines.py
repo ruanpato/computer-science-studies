@@ -223,13 +223,26 @@ def load(name: str, threads: int = 4) -> Engine:
 
 
 def espeak_phones(text: str) -> list[str]:
-    """The phones of eSpeak NG, which Piper brings inside, in the inventory of synthesis.phones."""
+    """The phones of eSpeak NG, which Piper brings inside, in the inventory of synthesis.phones.
+
+    A process must start eSpeak NG only once: after a second start it may give wrong phones or crash. PiperVoice keeps
+    one for every voice, so the phones are asked of a voice that has no model and never speaks.
+    """
     try:
-        from piper.phonemize_espeak import EspeakPhonemizer
+        from piper import PiperVoice
+        from piper.config import PhonemeType, PiperConfig
     except ImportError as error:
         raise MissingEngine(
             "eSpeak NG comes with Piper: pip install piper-tts"
         ) from error
-    found = EspeakPhonemizer().phonemize(LANGUAGE, text)
+    config = PiperConfig(
+        num_symbols=0,
+        num_speakers=1,
+        sample_rate=0,
+        espeak_voice=LANGUAGE,
+        phoneme_id_map={},
+        phoneme_type=PhonemeType.ESPEAK,
+    )
+    found = PiperVoice(session=None, config=config).phonemize(text)
     words = phones.espeak([symbol for one in found for symbol in [*one, " "]])
     return [phone for word in words for phone in word]

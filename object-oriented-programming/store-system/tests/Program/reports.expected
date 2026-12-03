@@ -1,0 +1,419 @@
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   No sale yet. Option 2 of the products menu sells a product.|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   How many sales: |
+
+|   No sale yet. Option 2 of the products menu sells a product.|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Products that nobody bought|
+|   Kind              Product                                      Unit price  In stock   Worth|
+|   Drink             Whisky                                            300.5        15  4507.5|
+|   Drink             Mixtus Artis Cabernet Sauvignon Merlot 2017       21.99        41  901.59|
+|   Returnable drink  Litrão Estupidamente Gelado                         8.9        48   427.2|
+|   Drink             Corote                                              1.5       150     225|
+|   Snack             Pastel de Vento                                       2        30      60|
+|   Snack             Coxinha de Ontem                                    3.5        12      42|
+|   Snack             Ovo Colorido                                       1.25        24      30|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Enter the name of the file: |
+
+|   Store with 3 products, 2 customers, 1 employee and 3 sales loaded from store-system/tests/files/festa.txt.|
+
+
+
+
+|   Files menu|
+|   1) Save the store to a file.|
+|   2) Load a store from a file.|
+|   3) Export the sales to a CSV file.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Every sale|
+|   When              Kind   Product               Rule                  Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé       unit price               12     78|
+|   2026-06-23 19:40  Snack  Pé de Moleque Adulto  3 for the price of 2      9    7.5|
+|   2026-06-24 00:15  Drink  Quentão do Pajé       unit price                2     13|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Totals per kind|
+|   Kind   Sales  Units  Total|
+|   Drink      2     14     91|
+|   Snack      1      9    7.5|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Totals per day|
+|   Day         Sales  Units  Total|
+|   2026-06-23      2     21   85.5|
+|   2026-06-24      1      2     13|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   How many sales: |
+
+|   Largest sales|
+|   When              Kind   Product          Rule        Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé  unit price     12     78|
+|   2026-06-24 00:15  Drink  Quentão do Pajé  unit price      2     13|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   How many sales: |
+
+|   The number of sales must be 1 or more, not 0.|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   How many sales: |
+
+|   Largest sales|
+|   When              Kind   Product               Rule                  Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé       unit price               12     78|
+|   2026-06-24 00:15  Drink  Quentão do Pajé       unit price                2     13|
+|   2026-06-23 19:40  Snack  Pé de Moleque Adulto  3 for the price of 2      9    7.5|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Products that nobody bought|
+|   Kind              Product            Unit price  In stock  Worth|
+|   Returnable drink  Guaraná Jurássico           4        20     80|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+|   Enter the name of the product: |
+
+
+
+|   Product found, quantity in stock: 20|
+What quantity is requested: 
+
+|   Total: 4.5 (plus 0.5 deposit a bottle)|
+|   Sale made.|
+
+
+
+
+|   Products menu|
+|   1) Register a new product.|
+|   2) Sell a product.|
+|   3) Restock a product.|
+|   4) See the data of every registered product.|
+|   5) See the data of one product.|
+|   6) Price every product for a quantity.|
+|   7) Save the price table to a file.|
+|   8) Choose the prices of the day.|
+|   9) See the stock changes.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Every product in stock was sold at least once.|
+
+
+
+|   Sales menu|
+|   1) See every sale.|
+|   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
+|   0) Back to the main menu.|
+|   1938) Close Program|
+
+
+
+
+|   Main menu|
+|   1) Products menu.|
+|   2) Customers menu.|
+|   3) Employees menu.|
+|   4) See everything in the store.|
+|   5) Sales menu.|
+|   6) Files menu.|
+|   0) Exit|
+
+
+
+
+|   Exiting...|
+
+

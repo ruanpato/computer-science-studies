@@ -15,6 +15,10 @@
 |   Sales menu|
 |   1) See every sale.|
 |   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -29,6 +33,10 @@
 |   Sales menu|
 |   1) See every sale.|
 |   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -43,6 +51,10 @@
 |   Sales menu|
 |   1) See every sale.|
 |   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -234,6 +246,10 @@ What quantity is requested:
 |   Sales menu|
 |   1) See every sale.|
 |   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 
@@ -253,6 +269,10 @@ What quantity is requested:
 |   Sales menu|
 |   1) See every sale.|
 |   2) Report the totals per product.|
+|   3) Report the totals per kind.|
+|   4) Report the totals per day.|
+|   5) See the largest sales.|
+|   6) See the products that nobody bought.|
 |   0) Back to the main menu.|
 |   1938) Close Program|
 

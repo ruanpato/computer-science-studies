@@ -13,8 +13,8 @@ cd "$(dirname "$0")"
 out=../build/layers
 domain="Money Require Table Priced Printable StockChange StockObserver StockObservers LowStockAlert
     StockLog Product Drink ReturnableDrink Snack ProductData ProductFactory Catalog Customer Employee
-    Company PricingPolicy RegularPrices PercentOff NoCoins Sale ProductTotal SalesReport Store StoreException UnknownProductException DuplicateProductException
-    InsufficientStockException InvalidValueException InvalidNameException InvalidPriceException
+    Company PricingPolicy RegularPrices PercentOff NoCoins Sale Totals ProductTotal SalesReport Store
+    StoreException UnknownProductException DuplicateProductException InsufficientStockException InvalidValueException InvalidNameException InvalidPriceException
     InvalidQuantityException"
 files="PriceList Fields SalesCsv StoreFile StoreFileException TextFile"
 

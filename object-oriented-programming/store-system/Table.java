@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * Rows of text laid out in columns, each as wide as its widest cell, inside the frame of the menus.
@@ -20,6 +21,12 @@ final class Table {
                     "a row needs " + rows.get(0).length + " cells, not " + cells.length);
         }
         rows.add(cells);
+        return this;
+    }
+
+    /** Adds the rows of a stream, in its order. */
+    Table addAll(Stream<String[]> newRows) {
+        newRows.forEachOrdered(this::add);
         return this;
     }
 

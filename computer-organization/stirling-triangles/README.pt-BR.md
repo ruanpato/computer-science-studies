@@ -175,7 +175,8 @@ mudança intencional. Uma falha imprime o diff abaixo do nome da verificação.
 ## Limitações
 
 - Os triângulos param em 21 linhas do primeiro tipo e 26 do segundo, as últimas que cabem em 64 bits sem sinal.
-  A recursão simples para em 16 linhas, que levam 261972 chamadas.
+  A recursão simples para em 16 linhas, que levam 261972 chamadas. As linhas seguintes estão em
+  [matemática discreta](../../mathematics-for-computing/discrete-mathematics/README.pt-BR.md), em Python, com as formas fechadas.
 - `words` para em 13 e 15 linhas, as últimas que cabem numa palavra com sinal.
 - Um número é lido com a chamada de sistema ReadInt, que quer um inteiro por linha; qualquer outra coisa faz o
   RARS parar com um erro de execução, e o programa não imprime mensagem própria.

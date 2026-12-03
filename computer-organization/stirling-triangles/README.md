@@ -175,7 +175,8 @@ that is meant. A failure prints the diff under the name of the check.
 ## Limitations
 
 - The triangles stop at 21 rows of the first kind and 26 of the second, the last that fit in 64 bits without a
-  sign. The plain recursion stops at 16 rows, which take 261972 calls.
+  sign. The plain recursion stops at 16 rows, which take 261972 calls. The rows after them are in
+  [discrete mathematics](../../mathematics-for-computing/discrete-mathematics/README.md), in Python, with the closed forms.
 - `words` stops at 13 and 15 rows, the last that fit in a signed word.
 - A number is read with the system call ReadInt, which wants one integer per line; anything else stops RARS
   with a runtime error, and the program prints no message of its own.

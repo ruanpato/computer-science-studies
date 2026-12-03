@@ -304,7 +304,7 @@ lidera, e por quanto tempo houve dois.
 ## Erros comuns
 
 - **Ler "concorrentes" como "ao mesmo tempo".** Dois eventos concorrentes podem estar a horas um do outro.
-- **Ler $L(a) < L(b)$ como "$a$ aconteceu antes de $b$".** Isso só exclui o contrário.
+- **Ler $L(a) < L(b)$ como "$`a`$ aconteceu antes de $b$".** Isso só exclui o contrário.
 - **Somar um antes de tirar o máximo.** $\max(L + 1, S)$ dá a uma recepção o mesmo número do seu envio quando $S > L$.
 - **Esquecer que a recepção é um evento.** Um vetor que só tira o máximo não a conta, e uma recepção sem novidade fica igual
   ao evento anterior.

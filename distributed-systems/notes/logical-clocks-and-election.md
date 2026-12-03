@@ -304,7 +304,7 @@ does, and for how long there were two.
 ## Common mistakes
 
 - **Reading "concurrent" as "at the same time".** Two concurrent events may be hours apart.
-- **Reading $L(a) < L(b)$ as "$a$ happened before $b$".** It only excludes the opposite.
+- **Reading $L(a) < L(b)$ as "$`a`$ happened before $b$".** It only excludes the opposite.
 - **Adding one before taking the maximum.** $\max(L + 1, S)$ gives a receipt the same number as its sending when $S > L$.
 - **Forgetting that the receipt is an event.** A vector that only takes the maximum does not count it, and a receipt with
   nothing new looks like the event before it.

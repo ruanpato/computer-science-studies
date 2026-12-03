@@ -33,9 +33,12 @@ library
     Prolog.Operators
     Prolog.Printer
     Prolog.Problem
+    Prolog.Program
     Prolog.Reader
+    Prolog.Resolve
     Prolog.Term
     Prolog.Token
+    Prolog.Unify
 
 test-suite tests
   import: settings, limits
@@ -47,6 +50,7 @@ test-suite tests
     Generator
     ReaderTests
     Terms
+    UnifyTests
 
   build-depends:
     mini-prolog,

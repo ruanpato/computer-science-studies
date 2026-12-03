@@ -23,33 +23,32 @@ exception and its stack trace.
 The Corote has 150 bottles in stock, and someone asks for 151 in the products menu.
 
 1. `ProductsMenu.sellProduct` calls `store.sell("Corote", 151)` inside a `try`. `Store.sell` finds the Corote
-   and calls `product.sell(151)`, without a `try`.
-2. `Product.sell` checks the amount, which is at least 1, then the stock, which is smaller than the amount,
+   and calls `product.checkSale(151)`, without a `try`.
+2. `Product.checkSale` checks the amount, which is at least 1, then the stock, which is smaller than the amount,
    and throws:
 
    ```java
-   public Money sell(int amount) throws InsufficientStockException {
+   public void checkSale(int amount) throws InsufficientStockException {
+       ...
        Require.atLeast("quantity to sell", 1, amount);
        if (!checkStock(amount)) {
            throw new InsufficientStockException(name, stock, amount);
        }
-       Money total = priceFor(amount);
-       stock -= amount; // never reached for 151
-       return total;
    }
    ```
 
-3. The lines after `throw` do not run, so the stock is still 150.
-4. `Store.sell` has no `catch`, so it stops too, before it records a sale.
+3. `Store.sell` stops at that call. The next one, `product.sell`, would take the bottles out, and it does not run, so
+   the stock is still 150.
+4. `Store.sell` has no `catch`, so the exception goes on, before a sale is recorded.
 5. The exception reaches `sellProduct`, whose `catch` prints the message, and the menu shows itself again.
 
 ```mermaid
 sequenceDiagram
     participant M as ProductsMenu.sellProduct
     participant S as Store.sell
-    participant P as Product.sell
+    participant P as Product.checkSale
     M->>S: sell("Corote", 151)
-    S->>P: sell(151)
+    S->>P: checkSale(151)
     Note over P: amount ≥ 1: passes
     Note over P: 151 > stock 150
     P--)S: throws InsufficientStockException(available 150, requested 151)

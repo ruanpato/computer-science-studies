@@ -10,7 +10,7 @@ is a work of its own, with its README, its tests and its commands.
 |---|---|---|---|
 | [exercises](exercises/README.md) | console input, a bank account, arrays, students and courses, getters and setters | several, one per exercise | `java` |
 | [classes-and-objects](classes-and-objects/README.md) | composition: a medicine with a laboratory and an expiry date; does not build | none | `java` |
-| [store-system](store-system/README.md) | a store of drinks, snacks, customers and employees, with a menu for each: an abstract product, the interfaces `Priced` and `Printable`, a price that each kind of product computes its own way, exceptions of its own for invalid values and failed operations, sales with a report per product, and a text file that keeps it all | `Program`, `Product`, `Store` | `java` |
+| [store-system](store-system/README.md) | a store of drinks, snacks, customers and employees, with a menu for each: an abstract product, the interfaces `Priced` and `Printable`, a price that each kind of product computes its own way, exceptions of its own for invalid values and failed operations, sales with a report per product, a text file that keeps it all, and the patterns Strategy, Observer and Factory Method | `Program`, `Product`, `Store` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.md) | `Mammal` and `Fish` extend `Animal`, managed through menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.md) | a weekly publication overrides how the annual fee is computed | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.md) | a user that is a person, a polymorphic payroll, an interface for shapes, two animal hierarchies | several | `java` |
@@ -31,6 +31,8 @@ store: throwing and catching, checked and unchecked exceptions, validating befor
 not a number and try-with-resources.
 [Saving objects to files](notes/saving-objects-to-files.md) follows the same store to a text file and back:
 layers, a text format, reading what someone else edited, replacing a file in one step and money in decimal.
+[Design patterns](notes/design-patterns.md) explains Strategy, Observer and Factory Method with the prices of the
+day, the warnings about the stock and the creation of products in that store.
 
 The books and manuals are in the
 [object-oriented programming references](../docs/references/object-oriented-programming.md).

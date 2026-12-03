@@ -281,7 +281,7 @@ que sobrescreve, e `Snack` dá de graça um salgado a cada três:
 class ReturnableDrink extends Drink {
     @Override
     public Money priceFor(int quantity) {
-        return super.priceFor(quantity).plus(deposit.times(quantity));
+        return super.priceFor(quantity).plus(depositFor(quantity));
     }
 }
 
@@ -293,7 +293,7 @@ class Snack extends Product {
 }
 ```
 
-Quando alguém compra três unidades, `Store` chama `sell` numa variável do tipo `Product`. `sell` é
+Quando alguém compra três unidades num dia de preços normais, `Store` chama `sell` numa variável do tipo `Product`. `sell` é
 escrito uma vez, em `Product`, mas a sua chamada a `priceFor` é resolvida em tempo de execução pela classe
 do objeto, um mecanismo chamado *despacho dinâmico*:
 
@@ -340,8 +340,10 @@ if (product instanceof ReturnableDrink) {
 A ordem dos testes importa (`ReturnableDrink` também é um `Drink`), a cadeia se repete onde quer que um
 preço seja preciso, e um tipo novo de produto obriga a achar todas as cadeias. Com
 `product.priceFor(quantity)`, a regra mora na classe do produto, e um tipo novo é uma classe nova. A loja
-ainda escolhe pelo tipo em dois lugares, o menu de cadastro e a leitura de um arquivo, onde o tipo digitado
-ou lido escolhe o construtor: um objeto precisa existir antes de responder a uma chamada.
+ainda escolhe pelo tipo num lugar, `ProductFactory`, onde o tipo digitado no menu ou lido de um arquivo escolhe o
+construtor: um objeto precisa existir antes de responder a uma chamada. O texto
+[Padrões de projeto](design-patterns.pt-BR.md#factory-method) acompanha essa escolha, e os
+[preços do dia](design-patterns.pt-BR.md#strategy), que nenhuma classe de produto poderia mudar.
 
 ### Interfaces ou uma classe abstrata
 
@@ -413,7 +415,7 @@ testes; o último está descrito nas limitações dos trabalhos que o têm.
    corpos de `priceFor` rodam para calcular isso? Confira cadastrando uma no menu de produtos da loja e
    dando o preço de quatro de cada produto com a opção 6.
 7. Acrescente de cabeça à loja um tipo de produto vendido por peso. Que classe você escreve, que métodos
-   ela precisa ter, e que linhas de `ProductsMenu` e de `StoreFile` mudam?
+   ela precisa ter, e que linhas de `ProductFactory` mudam?
 
 ## Referências
 

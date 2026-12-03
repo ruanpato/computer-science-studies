@@ -3,7 +3,8 @@
 # Sistema de loja
 
 Uma pequena loja em Java que vende bebidas, bebidas retornáveis e salgados, guarda os seus clientes e
-funcionários, soma as suas vendas e salva tudo num arquivo de texto, com um menu para cada coisa. Todo produto
+funcionários, soma as suas vendas e salva tudo num arquivo de texto, com um menu para cada coisa. Os preços
+do dia, os avisos sobre o estoque e a criação de produtos seguem cada um um padrão de projeto. Todo produto
 estende a classe abstrata `Product` e implementa as interfaces `Priced` e `Printable`, então os menus tratam
 todos eles pelas mesmas chamadas, e cada classe responde a essas chamadas do seu jeito. As classes se dividem
 em três camadas, o que a loja é, os seus arquivos e os seus menus, e as regras de cada uma têm os seus testes.
@@ -57,23 +58,36 @@ O sistema completo:
 - Um comando que compila, testa e inicia o sistema num container.
 - A arquitetura num diagrama de classes, e um guia curto para quem usa.
 
+Os seus [padrões de projeto](#padrões-de-projeto):
+
+- Strategy para o cálculo dos preços, com políticas que se escolhem enquanto o programa roda.
+- Observer para as mudanças do estoque, para que quem tem interesse fique sabendo delas, como um aviso de estoque
+  baixo.
+- Factory para criar os tipos de produto, a partir do que se digita e de um arquivo.
+- Um commit por padrão, e para cada um o problema que havia no código, a estrutura e o que se ganha e se perde.
+- Testes JUnit para cada política de preço, cada aviso e cada produto da fábrica.
+
 ## Conteúdo
 
 O domínio, que não conhece console nem arquivo:
 
 | Arquivo | O que tem |
 |---|---|
-| [Priced.java](Priced.java) | interface: o preço unitário, e o preço de uma quantidade e a sua regra como métodos default |
+| [Priced.java](Priced.java) | interface: o preço unitário, e o preço de uma quantidade, o seu depósito e a sua regra como métodos default |
 | [Printable.java](Printable.java) | interface: tipo, nome e resumo, e uma tabela de itens de qualquer classe |
 | [Product.java](Product.java) | classe abstrata: nome, preço unitário e estoque, venda, reposição e a ficha; `kind`, `details` e `ownValues` são abstratos |
 | [Drink.java](Drink.java) | uma bebida: teor alcoólico e volume, pelo preço unitário |
 | [ReturnableDrink.java](ReturnableDrink.java) | uma bebida em garrafa retornável, com um depósito em cada garrafa |
 | [Snack.java](Snack.java) | um salgado com recheio, três pelo preço de dois |
-| [Catalog.java](Catalog.java) | os produtos da loja, cada um com um nome só seu: acrescentar, achar e listar |
+| [ProductFactory.java](ProductFactory.java) e [ProductData.java](ProductData.java) | uma fábrica por tipo de produto, e de onde ela tira os valores |
+| [PricingPolicy.java](PricingPolicy.java), [RegularPrices.java](RegularPrices.java), [PercentOff.java](PercentOff.java) e [NoCoins.java](NoCoins.java) | os preços do dia: a interface e três políticas |
+| [StockObserver.java](StockObserver.java), [StockChange.java](StockChange.java) e [StockObservers.java](StockObservers.java) | quem observa o estoque, o que cada um ouve, e a lista que os avisa |
+| [LowStockAlert.java](LowStockAlert.java) e [StockLog.java](StockLog.java) | dois observadores: um aviso das últimas unidades, e cada mudança do estoque |
+| [Catalog.java](Catalog.java) | os produtos da loja, cada um com um nome só seu: acrescentar, achar, listar e deixar alguém observar o estoque |
 | [Customer.java](Customer.java), [Employee.java](Employee.java) e [Company.java](Company.java) | quem compra, quem trabalha, com um id de um contador estático, e quem toca a loja |
 | [Sale.java](Sale.java) | uma venda feita: data, produto, unidades, regra e total; ela nunca muda |
 | [SalesReport.java](SalesReport.java) e [ProductTotal.java](ProductTotal.java) | a lista de vendas e os totais por produto, somados em laços |
-| [Store.java](Store.java) | tudo isso num objeto só; `sell` tira do estoque e registra a venda |
+| [Store.java](Store.java) | tudo isso num objeto só, e os preços do dia; `sell` tira do estoque e registra a venda |
 | [Money.java](Money.java) | uma quantia de dinheiro em decimal, com somas exatas |
 | [Table.java](Table.java) | linhas dispostas em colunas da largura da sua célula mais larga, dentro da moldura dos menus |
 | [Require.java](Require.java) | as regras dos valores: um nome que não está em branco, uma quantia de dinheiro de 0 ou mais, uma quantidade de pelo menos um mínimo, uma medida acima de 0 |
@@ -98,6 +112,7 @@ Os menus, que conhecem o resto:
 | [MainMenu.java](MainMenu.java) | o menu principal e a lista de tudo o que há na loja |
 | [ProductsMenu.java](ProductsMenu.java), [CustomersMenu.java](CustomersMenu.java), [EmployeesMenu.java](EmployeesMenu.java), [SalesMenu.java](SalesMenu.java) e [FilesMenu.java](FilesMenu.java) | um menu cada um |
 | [Input.java](Input.java) | lê números e quantias do console e pede de novo quando uma linha não é isso |
+| [ProductQuestions.java](ProductQuestions.java) | os valores de um produto novo, perguntados no console |
 | [FileQuestion.java](FileQuestion.java) | pergunta o nome de um arquivo, o escreve e avisa o que deu errado |
 | [Line.java](Line.java) | um título, algo feito ou um problema, com uma cor num terminal |
 
@@ -105,7 +120,7 @@ E os scripts:
 
 | Arquivo | O que tem |
 |---|---|
-| [demo.sh](demo.sh) | uma sessão roteirizada em doze passos |
+| [demo.sh](demo.sh) | uma sessão roteirizada em catorze passos |
 | [check-layers.sh](check-layers.sh) | compila cada camada só com as camadas abaixo dela |
 | [check-colours.sh](check-colours.sh) | toca uma sessão num pseudoterminal e procura as cores |
 
@@ -153,6 +168,8 @@ o `0`.
 | cadastrar, vender ou repor um produto, ou ver os seus dados | 1) Products menu, opções 1, 2, 3 e 5 |
 | listar todos os produtos | 1) Products menu, opção 4 |
 | ver o preço de uma quantidade de cada produto, na tela ou num arquivo | 1) Products menu, opções 6 e 7 |
+| mudar os preços do dia | 1) Products menu, opção 8 |
+| ver as vendas e as reposições desde que a loja foi aberta | 1) Products menu, opção 9 |
 | cadastrar e listar clientes, ou mudar quem compra fiado | 2) Customers menu |
 | contratar e listar funcionários | 3) Employees menu |
 | ver tudo numa tabela só | 4) See everything in the store |
@@ -165,6 +182,8 @@ o `0`.
 - **Nada é salvo sozinho.** Salve a loja antes de encerrar o programa, com a opção 1 do menu de arquivos, e
   carregue o arquivo com a opção 2 da próxima vez. Carregar substitui a loja aberta, então salve essa antes se
   quiser ficar com ela.
+- Os preços do dia são os normais até que a opção 8 os mude, e de novo depois que uma loja é carregada.
+- Um aviso aparece quando uma venda deixa um produto com cinco unidades ou menos, e outro quando ele acaba.
 - Os nomes de arquivo são relativos à pasta em que o programa roda, que para o `./run` é
   `object-oriented-programming`. `build/store.txt` é um bom nome: o Git ignora essa pasta. Mas o comando
   `clean` e outras compilações podem mexer nela, então guarde em outro lugar o que quiser manter.
@@ -197,6 +216,18 @@ $ printf '1\n6\n3\n0\n0\n' | ./run object-oriented-programming/store-system run 
 |   Main menu|
 
 |   Exiting...|
+```
+
+Quatro unidades de um salgado que tem doze, no happy hour, depois de uma venda de cinco:
+
+```text
+$ printf '1\n8\n2\n2\nCoxinha de Ontem\n5\n2\nCoxinha de Ontem\n4\n0\n0\n' | ./run object-oriented-programming/store-system run | grep -E 'changed|found|Low|Total'
+|   Prices changed: Happy hour, 20% off.|
+|   Product found, quantity in stock: 12|
+|   Total: 11.2 (20% off, 3 for the price of 2)|
+|   Product found, quantity in stock: 7|
+|   Low stock: 3 of Coxinha de Ontem.|
+|   Total: 8.4 (20% off, 3 for the price of 2)|
 ```
 
 As vendas de uma loja carregada de [tests/files/festa.txt](tests/files/festa.txt):
@@ -267,6 +298,8 @@ classDiagram
         +replace(Path file, List~String~ lines)$
     }
     class Store {
+        -PricingPolicy prices
+        +changePrices(PricingPolicy prices)
         +sell(String name, int quantity) Sale
         +sales() List~Sale~
         +everything() List~Printable~
@@ -316,6 +349,7 @@ classDiagram
         <<interface>>
         +unitPrice() Money
         +priceFor(int quantity) Money
+        +depositFor(int quantity) Money
         +pricingRule() String
     }
     class Printable {
@@ -345,6 +379,7 @@ classDiagram
     class ReturnableDrink {
         -Money deposit
         +priceFor(int quantity) Money
+        +depositFor(int quantity) Money
         +pricingRule() String
     }
     class Snack {
@@ -366,11 +401,12 @@ classDiagram
   a conferência de estoque, a venda e a reposição. Ela não pode ser instanciada: `kind`, `details` e
   `ownValues` não têm corpo, e cada classe concreta dá um. O seu `toString` é `final` e monta a ficha em
   volta de `details`, então toda ficha tem as mesmas linhas compartilhadas e, no meio, as linhas do seu tipo.
-- **Interfaces com métodos default.** `Priced` declara `unitPrice` e dá corpo a `priceFor` e a
-  `pricingRule`: o preço unitário vezes a quantidade. `Drink` fica com os defaults; `ReturnableDrink` e
-  `Snack` os sobrescrevem.
+- **Interfaces com métodos default.** `Priced` declara `unitPrice` e dá corpo a `priceFor`, `depositFor` e
+  `pricingRule`: o preço unitário vezes a quantidade, sem depósito. `Drink` fica com os defaults;
+  `ReturnableDrink` sobrescreve os três, e `Snack` o primeiro e o último.
 - **Polimorfismo.** `Store` só conhece um `Catalog` de `Product`. Uma venda chama
-  `product.sell(quantity)`, que chama `priceFor`, e a classe do objeto escolhe o corpo em tempo de execução.
+  `product.sell`, que chega a `priceFor` pelos preços do dia, e a classe do objeto escolhe o corpo em tempo de
+  execução.
   Para três unidades, com um preço unitário $p$ e um depósito $d$:
 
   | Classe | `priceFor(q)` | Produto | `priceFor(3)` |
@@ -381,8 +417,8 @@ classDiagram
 
 - **Uma chamada para toda classe.** `Printable.table` recebe uma lista de `Printable` e pede a cada item o
   seu tipo, nome e resumo. A opção 4 do menu principal põe produtos, clientes, funcionários e a empresa
-  numa só `List<Printable>` e a imprime. A loja distingue os tipos em só dois lugares, onde um produto é
-  criado: o tipo digitado no menu de cadastro, ou lido de um arquivo, escolhe o construtor.
+  numa só `List<Printable>` e a imprime. A loja distingue os tipos num lugar só, onde um produto é
+  criado: o tipo digitado no menu de cadastro, ou lido de um arquivo, escolhe a fábrica.
 - **Membros estáticos.** `Employee` numera os seus objetos com um contador estático, lido pelo nome da
   classe.
 - **Exceções da loja.** Um valor que quebra uma regra de uma classe lança uma exceção não verificada, uma
@@ -411,7 +447,7 @@ classDiagram
 
   | Exceção | Tipo | Lançada por | Quando |
   |---|---|---|---|
-  | `InvalidPriceException` | não verificada | os construtores dos produtos, de `Employee` e de `Sale`, e `Money.of` | um preço, um depósito, um salário ou um total é negativo, um preço é de um trilhão ou mais, ou uma quantia não é um número com até duas casas decimais |
+  | `InvalidPriceException` | não verificada | os construtores dos produtos, de `Employee` e de `Sale`, `Money.of`, e `sell` quando uma política de preço dá um total negativo | um preço, um depósito, um salário ou um total é negativo, um preço é de um trilhão ou mais, ou uma quantia não é um número com até duas casas decimais |
   | `InvalidQuantityException` | não verificada | os construtores dos produtos, de `Employee` e de `Sale`, `sell`, `restock`, `priceFor` | um estoque ou id negativo, um volume que não é maior que 0, uma venda ou reposição de menos de uma unidade, o preço de uma quantidade negativa |
   | `InvalidNameException` | não verificada | os construtores de todas as classes, `FileQuestion` | um nome, nome fantasia, recheio ou nome de arquivo em branco |
   | `UnknownProductException` | verificada | `Catalog.find` | nenhum produto tem o nome digitado |
@@ -423,6 +459,245 @@ classDiagram
   biblioteca do Java; `FileQuestion` e `FilesMenu` capturam a primeira, e `Input` a segunda.
 - **Dinheiro em decimal.** `Money` guarda uma quantia como um `BigDecimal` com duas casas decimais, então um
   total é exatamente a soma das suas vendas, na tela e num arquivo. Só o volume de uma bebida é um `double`.
+
+### Padrões de projeto
+
+Um padrão de projeto é um jeito conhecido de arrumar classes para um problema que sempre volta. A loja usa três, e
+cada um chegou num commit que diz o nome dele. O que cada um tocou, contando as linhas do código e não as dos
+testes:
+
+| Padrão | Classes novas | Linhas acrescentadas | Linhas tiradas | O que o programa imprime |
+|---|---|---|---|---|
+| Strategy | 4 | 226 | 29 | mais uma opção no menu de produtos |
+| Observer | 5 | 234 | 11 | mais uma opção no mesmo menu, e os avisos sobre o estoque |
+| Factory Method | 3 | 230 | 70 | o mesmo que antes |
+
+Nenhum deles deixou o programa mais curto. Eles levaram uma decisão para um lugar só dela, e o que se ganha e se
+perde, abaixo, diz quando isso compensa. O [texto de conceitos](../notes/design-patterns.pt-BR.md) explica os três
+padrões desde o começo.
+
+#### Strategy: os preços do dia
+
+**O problema que havia.** Um preço dependia da classe do produto e de mais nada. Esta era a venda, em `Product`:
+
+```java
+Money total = priceFor(amount);
+stock -= amount;
+return total;
+```
+
+`priceFor` tem três corpos, em `Priced`, `ReturnableDrink` e `Snack`, e `pricingRule` tem outros três. A classe de
+um objeto nunca muda, então um happy hour pedia um `if` em cada um dos seis, ou uma segunda classe para cada tipo
+de produto.
+
+**A estrutura.** A loja guarda um objeto que sabe dar preço, e o troca por outro:
+
+```mermaid
+classDiagram
+    direction LR
+    class Store {
+        -PricingPolicy prices
+        +changePrices(PricingPolicy prices)
+        +sell(String name, int quantity) Sale
+    }
+    class PricingPolicy {
+        <<interface>>
+        +title() String
+        +priceFor(Priced item, int quantity) Money
+        +ruleFor(Priced item, int quantity) String
+    }
+    class PercentOff {
+        -int percent
+    }
+    Store o-- "1" PricingPolicy
+    PricingPolicy <|.. RegularPrices
+    PricingPolicy <|.. PercentOff
+    PricingPolicy <|.. NoCoins
+    PricingPolicy ..> Priced : pede a regra do tipo
+```
+
+Agora a venda pergunta à política, e a política pergunta ao produto:
+
+```java
+Money total = Require.notNegative("total of a sale", prices.priceFor(this, amount));
+```
+
+| Política | O que cobra | 3 Corotes | 3 Litrões, com 4.5 de depósito | 3 Pastéis |
+|---|---|---|---|---|
+| `RegularPrices` | a regra de cada tipo | 4.5 | 31.2 | 4 |
+| `PercentOff` | 20% a menos, exceto no depósito, que volta para o cliente | 3.6 | 25.86 | 3.2 |
+| `NoCoins` | um total de 1 ou mais, sem os centavos | 4 | 31 | 4 |
+
+**O que se ganha e se perde.**
+
+- Uma política nova é uma classe e um item na lista de `ProductsMenu`. Nenhum produto muda, e cada política é
+  testada sozinha.
+- Os tipos ficam com a sua regra nas suas classes, então um preço agora tem dois lugares para olhar: a política do
+  dia e a classe do produto. Levar as regras dos tipos para políticas também pediria uma lista de qual tipo usa
+  qual, e elas nunca mudam enquanto o programa roda.
+- Só uma política vale por vez. Um happy hour sem moedas pediria uma política que embrulha outra, o padrão
+  Decorator; nada na loja pede isso ainda.
+- Para duas políticas que nunca crescessem, um `if` em `Store.sell` daria menos o que ler.
+
+#### Observer: quem observa o estoque
+
+**O problema que havia.** Uma mudança do estoque era uma linha dentro de `Product`, e ninguém ficava sabendo dela:
+
+```java
+stock += amount;
+```
+
+Quem quisesse saber que um produto estava acabando tinha que abrir a ficha dele. O domínio não pode imprimir um
+aviso, porque não conhece console; e uma conferência depois de cada venda em `ProductsMenu` teria que ser repetida
+onde quer que o estoque mudasse, e não pegaria o lugar em que alguém a esquecesse.
+
+**A estrutura.** Quem tem interesse pede ao catálogo para ser avisado, e `Product` avisa a todos sem saber quem são:
+
+```mermaid
+classDiagram
+    direction LR
+    class Catalog {
+        +addStockObserver(StockObserver observer)
+        +removeStockObserver(StockObserver observer)
+    }
+    class StockObservers {
+        -List~StockObserver~ observers
+        +tell(StockChange change)
+    }
+    class StockObserver {
+        <<interface>>
+        +stockChanged(StockChange change)
+    }
+    class StockChange {
+        -String product
+        -int before
+        -int after
+    }
+    Catalog *-- "1" StockObservers
+    Product --> "1" StockObservers : conta cada mudança
+    StockObservers o-- "*" StockObserver
+    StockObserver <|.. LowStockAlert
+    StockObserver <|.. StockLog
+    StockObserver ..> StockChange
+```
+
+`LowStockAlert` fala quando um produto cruza o limite e quando ele acaba, e não a cada venda abaixo dele. Ele recebe
+de `MainMenu` a função que imprime, então é do domínio e é testado sem console. `StockLog` guarda as mudanças, e é o
+único lugar onde uma reposição deixa rastro.
+
+Um observador é código que a venda não conhece, então `StockObservers` limita o que ele pode fazer:
+
+| O que um observador faz | O que acontece |
+|---|---|
+| lança uma exceção | a venda segue e os outros são avisados; a exceção vai para o tratador de exceções não capturadas da thread, que a imprime |
+| tira a si mesmo, ou a outro, durante o aviso | a lista é copiada antes do laço, então todos os que estavam nela são avisados, e a mudança vale a partir do próximo aviso |
+| vende ou repõe durante o aviso | recebe uma `IllegalStateException`, e o estoque não muda |
+
+A cópia está lá por um motivo que não se mostra sozinho. Num laço sobre a própria lista, um observador que é o
+penúltimo e se tira dela faz o laço acabar um passo antes: o último não é avisado, e não há erro nenhum.
+`StockObserverTest` tem exatamente esse caso.
+
+**O que se ganha e se perde.**
+
+- O estoque tem um lugar só que avisa, e o menu, os testes e qualquer código que venha depois passam por ele.
+- Ler `Product.sell` já não diz tudo o que uma venda faz: o que vem depois depende de quem foi acrescentado, em
+  `MainMenu.open`. Uma loja carregada de um arquivo não tem observadores até que `open` os acrescente, e nada
+  reclamaria se ele não fizesse isso.
+- Os observadores rodam dentro da venda. O aviso é impresso antes do total, e um observador lento deixaria a venda
+  lenta.
+- Só para este menu, duas linhas depois de cada venda e de cada reposição fariam o mesmo. O padrão compensou pelas
+  camadas, e `StockObservers`, com o cuidado com observadores que se comportam mal, é um quarto das linhas novas.
+
+#### Factory Method: um jeito só de criar um produto
+
+**O problema que havia.** O menu e o arquivo conheciam, cada um, todos os tipos, com os seus valores e a ordem
+deles. Em `ProductsMenu`:
+
+```java
+if (kind == 1) {
+    return new Drink(name, content, volume, stock, price);
+}
+System.out.print("|\n|   Bottle deposit: $");
+Money deposit = Input.nextMoney(in);
+return new ReturnableDrink(name, content, volume, stock, price, deposit);
+```
+
+e em `StoreFile`:
+
+```java
+case "Returnable drink":
+    need(fields, 8);
+    return new ReturnableDrink(
+            name,
+            fields.get(5),
+            volume(fields.get(6)),
+            stock,
+            price,
+            Money.of(fields.get(7)));
+```
+
+Um tipo novo pedia uma classe, um ramo em cada um dos dois, o limite em `kind < 1 || kind > 3`, e os nomes dos tipos
+no texto do menu e na mensagem de um tipo que não existe.
+
+**A estrutura.** `ProductFactory` tem uma constante por tipo, e cada uma preenche o método fábrica `create`. Ele pede
+cada valor a um `ProductData`, sem saber de onde vem:
+
+```mermaid
+classDiagram
+    direction LR
+    class ProductFactory {
+        <<enumeration>>
+        DRINK
+        RETURNABLE_DRINK
+        SNACK
+        +create(String name, ProductData data)* Product
+        +kind() String
+        +ofKind(String kind)$ ProductFactory
+    }
+    class ProductData {
+        <<interface>>
+        +text(String question) String
+        +measure(String question, String name) double
+        +money(String question) Money
+        +stock() int
+        +price() Money
+    }
+    ProductsMenu ..> ProductFactory : pelo número
+    StoreFile ..> ProductFactory : pelo nome
+    ProductFactory ..> Product : cria
+    ProductFactory ..> ProductData : pergunta
+    ProductData <|.. ProductQuestions : digitado
+    ProductData <|.. ProductFields : lido de um registro
+```
+
+```java
+SNACK("Snack", 1) {
+    @Override
+    Product create(String name, ProductData data) {
+        return new Snack(name, data.text("Filling"), data.stock(), data.price());
+    }
+};
+```
+
+**O que se ganha e se perde.**
+
+- Um tipo novo é uma classe e uma constante. Isso foi experimentado com um queijo que tem uma idade em meses: o menu
+  o cadastrou, e o arquivo o guardou e devolveu, sem nenhuma outra mudança.
+- O menu e o arquivo não têm como discordar sobre um tipo, porque o código que o monta é o mesmo.
+- As perguntas do menu agora são textos numa classe do domínio, que o arquivo ignora.
+- A ordem das perguntas é a ordem dos argumentos do construtor, que o Java calcula da esquerda para a direita. Quem
+  puser um argumento numa variável para arrumar a linha pode mudar a ordem das perguntas; as sessões gravadas
+  perceberiam.
+- O número de valores de um tipo é escrito à mão na constante, para o arquivo poder recusar um registro com um a
+  mais; um teste o compara com o produto.
+- Eram três tipos em dois lugares, e o código que os substituiu é mais longo. Com um lugar só criando produtos, o
+  `switch` seria o código melhor: `SampleStore`, que sabe o tipo de cada produto quando é escrito, continua
+  chamando os construtores.
+
+#### Um padrão que já estava aqui
+
+`Product.toString` é um Template Method: é `final`, escreve as linhas compartilhadas da ficha na sua ordem e chama
+`details`, que cada tipo preenche. Ele veio com a hierarquia, e nada precisou mudar por ele.
 
 ### O arquivo da loja
 
@@ -472,14 +747,16 @@ os campos separados por ponto e vírgula:
 
 | Para mudar | Olhe |
 |---|---|
-| como um produto tem o seu preço calculado | `priceFor` e `pricingRule` da classe dele; nada mais calcula preço |
-| o que acontece quando o estoque muda | `Product.sell` e `Product.restock`; nada mais o muda |
-| os tipos de produto | uma classe, e os dois lugares que criam produtos: `ProductsMenu.readProduct` e `StoreFile.product` |
+| como um tipo de produto tem o seu preço calculado | `priceFor` e `pricingRule` da classe dele |
+| os preços de um dia | uma classe que implementa `PricingPolicy`, e a lista `PRICES` de `ProductsMenu` |
+| o que acontece quando o estoque muda | uma classe que implementa `StockObserver`, e `MainMenu.open`, que a acrescenta; só `Product.changeStock` muda o estoque |
+| os tipos de produto | uma classe, e uma constante em `ProductFactory` |
 | o que se relata sobre as vendas | `SalesReport`, que recebe uma `List<Sale>` e devolve uma lista ou uma `Table` |
 | o que um arquivo da loja guarda | `StoreFile`, com uma versão nova na primeira linha |
 
 A explicação completa, com uma comparação entre interfaces e classes abstratas nesta loja, está em
 [Classes, herança e polimorfismo](../notes/classes-inheritance-and-polymorphism.pt-BR.md#classes-abstratas-e-interfaces);
+os padrões estão em [Padrões de projeto](../notes/design-patterns.pt-BR.md),
 as exceções estão em [Exceções e validação de entrada](../notes/exceptions-and-input-validation.pt-BR.md), e as
 camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-objects-to-files.pt-BR.md).
 
@@ -489,7 +766,7 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
 ./run object-oriented-programming/store-system test
 ```
 
-- Dezesseis casos gravados, em [tests/Program](tests/Program/), cada um uma sessão digitada nos menus; os
+- Dezoito casos gravados, em [tests/Program](tests/Program/), cada um uma sessão digitada nos menus; os
   [scripts compartilhados](../README.pt-BR.md#scripts-compartilhados) explicam como eles rodam.
   - `drinks`: listar, mostrar, vender, repor e cadastrar bebidas funciona para bebidas que existem e avisa
     quando uma não existe.
@@ -513,11 +790,27 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
     branco são avisados, e a loja aberta fica como estava.
   - `export-sales`: as vendas vão para um arquivo CSV, e uma pasta que não existe é avisada.
   - `end-of-input`: o programa encerra sozinho quando a entrada acaba no meio de uma venda.
+  - `prices-of-the-day`: as mesmas três unidades de cada produto com os preços normais e no happy hour, três vendas
+    com três políticas, e uma política que não existe.
+  - `stock-changes`: os avisos de estoque baixo e de um produto que acabou, a lista de mudanças com uma reposição, e
+    uma loja carregada que começa com a lista vazia e continua avisando.
   - `customers`: cadastrar um cliente, listá-los e mudar o fiado de um.
   - `employees`: contratar um funcionário e listá-los.
   - `invalid-option`: uma opção que não existe mostra o menu de novo.
   - `exit-from-submenu`: a opção `1938` encerra o programa a partir de um menu.
+
+  Os padrões mudaram os casos mais antigos de dois jeitos só. As duas opções novas do menu de produtos aparecem em
+  todo caso que o abre. E `drinks` digitava 9 como uma opção que não existe; agora que a 9 existe, ele digita 99, e a
+  loja dá a mesma resposta.
 - Testes unitários, em [tests](tests/):
+  - [PricingPolicyTest.java](tests/PricingPolicyTest.java) confere à mão o preço de cada tipo com cada política, e
+    confere para até 200 unidades que nenhuma política cobra menos por mais, nem mais do que os preços normais. Uma
+    política que dá um total negativo ou nenhuma regra não vende nada.
+  - [StockObserverTest.java](tests/StockObserverTest.java): o que cada observador ouve e em que ordem, e que uma venda
+    recusada não avisa ninguém. Um observador que falha, um que sai durante o aviso e um que tenta vender não mudam
+    nem a venda nem o que os outros ouvem.
+  - [ProductFactoryTest.java](tests/ProductFactoryTest.java) monta cada tipo com linhas digitadas e com um registro de
+    um arquivo e compara os dois produtos.
   - [PricingTest.java](tests/PricingTest.java) dá o preço de cada tipo por `Priced`, compara a regra dos
     salgados com a contagem dos salgados um a um para toda quantidade até 100, e confere para cada tipo
     que zero unidades custam 0 e que mais unidades nunca custam menos.
@@ -581,6 +874,12 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
   nome inteiro, inclusive maiúsculas e minúsculas.
 - A empresa não tem menu: ela vem com a loja de exemplo ou com um arquivo.
 - A opção do menu de clientes que muda o fiado não fecha a linha com `|`.
+- Os preços do dia não são salvos no arquivo da loja, e uma loja carregada começa com os normais. As vendas ficam com
+  a regra com que foram feitas.
+- O limite do estoque baixo é de cinco unidades para todos os produtos, e a lista de mudanças do estoque começa vazia
+  cada vez que uma loja é aberta e não é salva.
+- Um observador do estoque que falha com um `Error`, como falta de memória, para sim a venda, depois que as unidades
+  saíram do estoque.
 - O código compila para o Java 8 e só foi rodado no Java 25.
 
 ## Além do enunciado
@@ -589,7 +888,11 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
 - Uma tabela de preços de todos os produtos para uma quantidade: a opção 6 do menu de produtos, como no
   exemplo acima.
 - A regra de cada tipo ao lado do total de uma venda, por exemplo `Total: 4 (3 for the price of 2)`.
-- Uma demonstração roteirizada em doze passos, em que o programa é encerrado e aberto de novo entre salvar e
+- Para cada padrão, o código que havia antes, as linhas que ele acrescentou e tirou, e quando ele não teria
+  compensado, em [Padrões de projeto](#padrões-de-projeto).
+- Observadores que não conseguem quebrar uma venda, com testes que falham quando a proteção é tirada.
+- Uma lista das vendas e reposições: a opção 9 do menu de produtos.
+- Uma demonstração roteirizada em catorze passos, em que o programa é encerrado e aberto de novo entre salvar e
   carregar:
   `./run object-oriented-programming/store-system demo`.
 - A tabela de preços salva num arquivo: a opção 7 do menu de produtos.
@@ -613,8 +916,11 @@ Os ISBNs e onde cada entrada foi conferida estão nas
 
 - DEITEL, P. J.; DEITEL, H. M. Java: como programar. 8. ed. Pearson Prentice Hall, 2010.
 - HORSTMANN, C. S.; CORNELL, G. Core Java, volume 1: fundamentos. 8. ed. Pearson Education do Brasil, 2010.
+- GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. Design patterns: elements of reusable object-oriented software.
+  Addison-Wesley, 1995.
 - WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009.
-- ORACLE. The Java Language Specification, Java SE 25, capítulos 8, 9 e 11, e seção 14.20.
+- ORACLE. The Java Language Specification, Java SE 25, capítulos 8, 9 e 11, e seções 14.20 e
+  15.7.4.
 - ORACLE. Java SE 25 & JDK 25 API Specification: `InputMismatchException`, `Files`, `StandardCopyOption`,
-  `FileChannel` e `BigDecimal`.
+  `FileChannel`, `BigDecimal`, `Thread.UncaughtExceptionHandler` e `ConcurrentModificationException`.
 - SHAFRANOVICH, Y. Common Format and MIME Type for Comma-Separated Values (CSV) Files. RFC 4180, 2005.

@@ -279,7 +279,7 @@ overrides through `super`, and `Snack` gives every third snack away:
 class ReturnableDrink extends Drink {
     @Override
     public Money priceFor(int quantity) {
-        return super.priceFor(quantity).plus(deposit.times(quantity));
+        return super.priceFor(quantity).plus(depositFor(quantity));
     }
 }
 
@@ -291,7 +291,7 @@ class Snack extends Product {
 }
 ```
 
-When someone buys three units, `Store` calls `sell` on a variable of type `Product`. `sell` is
+When someone buys three units on a day with regular prices, `Store` calls `sell` on a variable of type `Product`. `sell` is
 written once, in `Product`, but its call to `priceFor` is resolved at run time by the class of the object,
 a mechanism called *dynamic dispatch*:
 
@@ -338,8 +338,9 @@ if (product instanceof ReturnableDrink) {
 The order of the tests matters (`ReturnableDrink` is also a `Drink`), the chain is repeated wherever a
 price is needed, and a new kind of product means finding every chain. With `product.priceFor(quantity)`,
 the rule lives in the class of the product, and a new kind is a new class. The store still chooses by kind
-in two places, the registration menu and the loading of a file, where the kind typed or read picks the
-constructor: an object has to exist before it can answer a call.
+in one place, `ProductFactory`, where the kind typed in the menu or read from a file picks the constructor: an
+object has to exist before it can answer a call. [Design patterns](design-patterns.md#factory-method) follows that
+choice, and the [prices of the day](design-patterns.md#strategy), which no class of product could change.
 
 ### Interfaces or an abstract class
 
@@ -410,7 +411,7 @@ last one is described in the limitations of the works that have it.
    which bodies of `priceFor` run to compute it? Check it by registering one in the products menu of the
    store and pricing four of each product with option 6.
 7. Add a kind of product sold by weight to the store in your head. Which class do you write, which methods
-   must it have, and which lines of `ProductsMenu` and `StoreFile` change?
+   must it have, and which lines of `ProductFactory` change?
 
 ## References
 

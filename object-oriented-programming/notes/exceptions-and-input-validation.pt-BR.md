@@ -23,33 +23,32 @@ sua pilha de chamadas.
 O Corote tem 150 garrafas em estoque, e alguém pede 151 no menu de produtos.
 
 1. `ProductsMenu.sellProduct` chama `store.sell("Corote", 151)` dentro de um `try`. `Store.sell` acha o
-   Corote e chama `product.sell(151)`, sem `try`.
-2. `Product.sell` confere a quantidade, que é pelo menos 1, depois o estoque, que é menor que a quantidade,
+   Corote e chama `product.checkSale(151)`, sem `try`.
+2. `Product.checkSale` confere a quantidade, que é pelo menos 1, depois o estoque, que é menor que a quantidade,
    e lança:
 
    ```java
-   public Money sell(int amount) throws InsufficientStockException {
+   public void checkSale(int amount) throws InsufficientStockException {
+       ...
        Require.atLeast("quantity to sell", 1, amount);
        if (!checkStock(amount)) {
            throw new InsufficientStockException(name, stock, amount);
        }
-       Money total = priceFor(amount);
-       stock -= amount; // never reached for 151
-       return total;
    }
    ```
 
-3. As linhas depois do `throw` não rodam, então o estoque continua 150.
-4. `Store.sell` não tem `catch`, então também para, antes de registrar uma venda.
+3. `Store.sell` para nessa chamada. A seguinte, `product.sell`, tiraria as garrafas, e ela não roda, então o estoque
+   continua 150.
+4. `Store.sell` não tem `catch`, então a exceção segue, antes de uma venda ser registrada.
 5. A exceção chega a `sellProduct`, cujo `catch` imprime a mensagem, e o menu se mostra de novo.
 
 ```mermaid
 sequenceDiagram
     participant M as ProductsMenu.sellProduct
     participant S as Store.sell
-    participant P as Product.sell
+    participant P as Product.checkSale
     M->>S: sell("Corote", 151)
-    S->>P: sell(151)
+    S->>P: checkSale(151)
     Note over P: quantidade ≥ 1: passa
     Note over P: 151 > estoque 150
     P--)S: lança InsufficientStockException(disponível 150, pedido 151)

@@ -10,7 +10,7 @@ Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e os
 |---|---|---|---|
 | [exercises](exercises/README.pt-BR.md) | entrada pelo console, uma conta bancária, vetores, alunos e disciplinas, getters e setters | várias, uma por exercício | `java` |
 | [classes-and-objects](classes-and-objects/README.pt-BR.md) | composição: um medicamento com um laboratório e uma data de validade; não compila | nenhuma | `java` |
-| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, salgados, clientes e funcionários, com um menu para cada: um produto abstrato, as interfaces `Priced` e `Printable`, um preço que cada tipo de produto calcula do seu jeito, exceções próprias para valores inválidos e operações que falham, vendas com um relatório por produto, e um arquivo de texto que guarda tudo | `Program`, `Product`, `Store` | `java` |
+| [store-system](store-system/README.pt-BR.md) | uma loja de bebidas, salgados, clientes e funcionários, com um menu para cada: um produto abstrato, as interfaces `Priced` e `Printable`, um preço que cada tipo de produto calcula do seu jeito, exceções próprias para valores inválidos e operações que falham, vendas com um relatório por produto, um arquivo de texto que guarda tudo, e os padrões Strategy, Observer e Factory Method | `Program`, `Product`, `Store` | `java` |
 | [inheritance/zoo](inheritance/zoo/README.pt-BR.md) | `Mammal` e `Fish` estendem `Animal`, gerenciados por menus | `TestAnimals` | `java` |
 | [inheritance/publications](inheritance/publications/README.pt-BR.md) | uma publicação semanal sobrescreve o cálculo da anuidade | `Test` | `java` |
 | [inheritance/payroll](inheritance/payroll/README.pt-BR.md) | um usuário que é uma pessoa, uma folha de pagamento polimórfica, uma interface para figuras, duas hierarquias de animais | várias | `java` |
@@ -32,6 +32,8 @@ número e try-with-resources.
 [Salvar objetos em arquivos](notes/saving-objects-to-files.pt-BR.md) acompanha a mesma loja até um arquivo de
 texto e de volta: camadas, um formato de texto, ler o que outra pessoa editou, substituir um arquivo num
 passo só e dinheiro em decimal.
+[Padrões de projeto](notes/design-patterns.pt-BR.md) explica Strategy, Observer e Factory Method com os preços do dia,
+os avisos sobre o estoque e a criação de produtos nessa loja.
 
 Os livros e manuais estão nas
 [referências de programação orientada a objetos](../docs/references/object-oriented-programming.md).

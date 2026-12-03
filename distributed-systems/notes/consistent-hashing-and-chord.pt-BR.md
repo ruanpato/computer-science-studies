@@ -268,8 +268,8 @@ rodada, a maioria para procurar os seus dedos.
   original podia até chegar a estados errados de que não saía, com entradas e falhas numa ordem infeliz; um modelo
   formal os achou anos depois dos artigos, junto com condições em que o protocolo está certo.
 - **Cópias não são consistência.** Se um valor muda enquanto um detentor está fora de alcance, a cópia antiga continua
-  lá. Quem pode ler o quê, e depois de qual escrita, é o assunto da issue
-  [#152](https://github.com/ruanpato/computer-science-studies/issues/152).
+  lá. Quem pode ler o quê, e depois de qual escrita, é o assunto de
+  [Replicação e consistência](replication-and-consistency.pt-BR.md).
 - **Tempo.** A simulação tem rodadas, em que cada nó tem a sua vez, e uma resposta vem na hora. Entre nós de verdade
   as mensagens levam qualquer tempo, e ninguém vê uma rodada. Processos com atrasos e os relógios deles estão em
   [Relógios lógicos e a eleição de um líder](logical-clocks-and-election.pt-BR.md).

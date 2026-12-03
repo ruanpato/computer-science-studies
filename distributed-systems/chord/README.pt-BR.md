@@ -215,7 +215,8 @@ cada nó nos últimos estados.
   simulada](../logical-clocks/README.pt-BR.md) da área tem mensagens que levam tempo.
 - Um anel pode se quebrar quando um nó perde a lista inteira de sucessores entre duas rodadas, quatro nós por padrão. Num
   anel de dois ou três nós, basta uma falha junto de uma entrada. Dois anéis não se encontram de novo.
-- Um valor que muda pode voltar antigo: as cópias não têm versões. As chaves nunca são apagadas.
+- Um valor que muda pode voltar antigo: as cópias não têm versões. O [armazenamento
+  replicado](../replicated-store/README.pt-BR.md) as tem. As chaves nunca são apagadas.
 - Uma chave cujos detentores somem todos entre duas rodadas está perdida, e o `simulate` diz quantas.
 - O `load` mede nós virtuais na lista de todos os nós. Nos outros comandos, cada nó tem um lugar.
 - No `simulate`, a manutenção procura todos os dedos em todas as rodadas, o que é mais do que um sistema de verdade

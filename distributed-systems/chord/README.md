@@ -215,7 +215,8 @@ every node in the last states.
   of the area has messages that take time.
 - A ring may break when a node loses its whole list of successors between two rounds, four nodes by default. In a ring of
   two or three nodes, one failure next to a join is enough. Two rings do not find each other again.
-- A value that changes may come back old: the copies have no versions. The keys are never deleted.
+- A value that changes may come back old: the copies have no versions. The [replicated
+  store](../replicated-store/README.md) has them. The keys are never deleted.
 - A key with all its holders gone between two rounds is lost, and `simulate` says how many.
 - `load` measures virtual nodes on the list of all the nodes. In the other commands each node has one place.
 - In `simulate`, the maintenance looks up every finger in every round, which is more than a real system would do.

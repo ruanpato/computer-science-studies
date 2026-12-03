@@ -267,8 +267,8 @@ round, most of them to look its fingers up.
   protocol could even reach wrong states from which it did not recover, with joins and failures in an unlucky order; a
   formal model of it found them years after the articles, together with conditions under which it is right.
 - **Copies are not consistency.** If a value changes while a holder is out of reach, the old copy is still there. Who
-  may read what, and after which write, is the subject of issue
-  [#152](https://github.com/ruanpato/computer-science-studies/issues/152).
+  may read what, and after which write, is the subject of
+  [Replication and consistency](replication-and-consistency.md).
 - **Time.** The simulation has rounds, in which each node has its turn, and an answer comes at once. Between real
   nodes messages take any time, and nobody sees a round. Processes with delays and their clocks are in
   [Logical clocks and the election of a leader](logical-clocks-and-election.md).

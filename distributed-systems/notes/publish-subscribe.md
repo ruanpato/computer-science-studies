@@ -242,8 +242,8 @@ times the **keep-alive** that it announced. A device that loses its power sends 
 of a slow network. A short limit notices a failure soon and takes slow clients for dead ones; a long one is wrong less often
 and later. No limit is always right while a message may take any time, which is why systems that choose a leader or replicate
 data have to work also when a suspicion is wrong
-([Logical clocks and the election of a leader](logical-clocks-and-election.md), and issue
-[#152](https://github.com/ruanpato/computer-science-studies/issues/152)).
+([Logical clocks and the election of a leader](logical-clocks-and-election.md),
+[Replication and consistency](replication-and-consistency.md)).
 
 ## A slow subscriber
 

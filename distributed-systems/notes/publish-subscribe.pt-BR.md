@@ -242,8 +242,8 @@ O broker descobre que um cliente se foi quando a conexão se rompe, ou quando o 
 Um limite curto percebe logo uma falha e toma clientes lentos por mortos; um longo erra menos e mais tarde. Nenhum limite
 acerta sempre enquanto uma mensagem puder demorar qualquer tempo, e por isso os sistemas que escolhem um líder ou replicam
 dados têm de funcionar também quando uma suspeita está errada
-([Relógios lógicos e a eleição de um líder](logical-clocks-and-election.pt-BR.md), e a issue
-[#152](https://github.com/ruanpato/computer-science-studies/issues/152)).
+([Relógios lógicos e a eleição de um líder](logical-clocks-and-election.pt-BR.md),
+[Replicação e consistência](replication-and-consistency.pt-BR.md)).
 
 ## Um assinante lento
 

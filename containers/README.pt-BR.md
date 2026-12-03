@@ -7,7 +7,7 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 
 | Imagem | Para | Containerfile |
 |---|---|---|
-| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL | [c-cpp/Containerfile](c-cpp/Containerfile) |
+| `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL, o Graphviz | [c-cpp/Containerfile](c-cpp/Containerfile) |
 | `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK e librosa, reconhecedores e sintetizadores de fala, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
 | `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
@@ -55,6 +55,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `c-cpp` | Python, para o fprettify | 3.13.5 (Debian 3.13.5-1) |
 | `c-cpp` | clang-format | 19.1.7 |
 | `c-cpp` | Cliente do PostgreSQL (`psql`) | 17.12 (Debian 17.12-0+deb13u1) |
+| `c-cpp` | Graphviz (`dot`), EPL-1.0 | 2.42.4 (Debian 2.42.4-3) |
 | `python` | Python | 3.14.10 |
 | `python` | uv | 0.13.10 |
 | `python` | ruff | 0.17.6 |

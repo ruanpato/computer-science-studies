@@ -1,5 +1,5 @@
-# C and C++ toolchain, with Free Pascal and its formatter ptop, GNU Fortran and its formatter fprettify, and
-# the PostgreSQL client.
+# C and C++ toolchain, with Free Pascal and its formatter ptop, GNU Fortran and its formatter fprettify, the
+# PostgreSQL client and Graphviz.
 # Versions are recorded in containers/README.md.
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
@@ -29,6 +29,11 @@ RUN echo "${FPRETTIFY_SHA256}  /tmp/fprettify.whl" | sha256sum -c - \
  && python3 -W ignore -m compileall -q /opt/fprettify \
  && chmod -R a+rX /opt/fprettify \
  && chmod 0755 /usr/local/bin/fprettify
+
+# Graphviz, for the works that draw graphs: dot turns a DOT file into an SVG.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends graphviz \
+ && rm -rf /var/lib/apt/lists/*
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
 ARG USER_UID=1000

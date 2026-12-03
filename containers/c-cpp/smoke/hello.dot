@@ -1,0 +1,4 @@
+// The smoke test draws this graph as SVG and looks for its two vertices and its edge.
+digraph hello {
+    hello -> graphviz;
+}

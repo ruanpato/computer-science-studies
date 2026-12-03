@@ -75,6 +75,10 @@ gdb --batch --quiet -ex run ./hello_c > gdb.out 2>&1
 grep -q "hello from C" gdb.out
 echo "gdb: ran the program"
 psql --version
+dot -V 2>&1
+dot -Tsvg hello.dot > hello.svg
+[ "$(grep -c "class=.node." hello.svg)" = 2 ] && [ "$(grep -c "class=.edge." hello.svg)" = 1 ]
+echo "graphviz: drew the graph"
 echo "-- coursework: URI 1024 in C"
 cp /work/competitive-programming/uri-online-judge/c/1024.c /work/competitive-programming/uri-online-judge/c/in/1024in0 .
 gcc 1024.c -o uri1024

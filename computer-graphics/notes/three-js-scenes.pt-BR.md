@@ -6,7 +6,7 @@ Uma imagem 3D em tempo real é feita de poucas peças, que todo motor gráfico t
 árvore de objetos posicionados por transformações, uma câmera que os projeta na tela, luzes que dão cor às
 superfícies e um laço que desenha um quadro novo muitas vezes por segundo. O three.js chama essas peças de
 `Scene`, `PerspectiveCamera`, as luzes e `WebGLRenderer`, e este texto as acompanha nos dois trabalhos da
-área.
+área que o usam. O que acontece com um triângulo depois disso está em [O pipeline gráfico](graphics-pipeline.pt-BR.md).
 
 **Antes de ler:** vetores, produto escalar e multiplicação de matrizes; ângulos em radianos.
 **Neste repositório:** [threejs-scene](../threejs-scene/README.pt-BR.md), uma parada de ônibus no deserto feita de

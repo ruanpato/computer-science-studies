@@ -6,7 +6,7 @@ A real-time 3D picture is built from a few pieces that every engine has in some 
 placed by transformations, a camera that projects them onto the screen, lights that give their surfaces a
 colour, and a loop that draws a new frame many times a second. three.js names these pieces `Scene`,
 `PerspectiveCamera`, the lights and `WebGLRenderer`, and this note follows them through the two works of
-the area.
+the area that use it. What happens to a triangle after that is in [The graphics pipeline](graphics-pipeline.md).
 
 **Before reading:** vectors, the dot product and matrix multiplication; angles in radians.
 **In this repository:** [threejs-scene](../threejs-scene/README.md), a bus stop in the desert made of spheres,

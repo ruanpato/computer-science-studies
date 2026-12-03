@@ -3,12 +3,14 @@
 # Computer graphics
 
 Real-time 3D in the browser with three.js: a bus stop in the desert made of simple shapes, with lights, a panel and keys that
-move the camera, and two study pages from 2019, a spinning cube and a group of meshes. Each folder below is a
-work of its own, with its README, its tests and a command that serves it.
+move the camera, and two study pages from 2019, a spinning cube and a group of meshes. Then the same bus stop without a graphics
+library: a rasteriser in C that does what the graphics card does. Each folder below is a work of its own, with its README, its tests
+and a command that runs it.
 
 | Work | What it shows | Runs in |
 |---|---|---|
 | [threejs-scene](threejs-scene/README.md) | a scene of spheres, cylinders and boxes, with a computed texture, shadows, a panel that plays the moves of a cactus and rolls a barrel, and keys that walk; tests that look at what a browser draws | `node`, with the `web` service |
+| [software-rasteriser](software-rasteriser/README.md) | triangles drawn in C without a graphics library: matrices, clipping, a z-buffer, textures with the perspective corrected, Phong lighting and an OBJ reader, with a picture of what each stage knows; pictures compared by checksum | `c-cpp` |
 | [threejs-basics](threejs-basics/README.md) | a cube that turns a little every frame, and a group that gets two meshes, hides one and removes it | `node`, with the `web` service |
 
 The scene uses a fixed version of three.js, which the build copies from the image, so it opens without internet access. The study pages
@@ -20,20 +22,24 @@ From the root of the repository:
 ./run computer-graphics/threejs-scene test    # start the web service and check the scene
 ./run computer-graphics/threejs-scene run     # check that its page loads and print its address
 ./run --stop-services                         # stop the service when done
+./run computer-graphics/software-rasteriser run     # draw the sample scenes as PPM files
+./run computer-graphics/software-rasteriser demo    # play a scripted session, with the pictures as text
 ```
 
 While the `web` service runs, the pages are at <http://127.0.0.1:8080/computer-graphics/>. It serves the
 whole repository read-only, and only on this machine. On Windows PowerShell, use `.\run.ps1` with the same
 arguments.
 
-The full explanation is in [Scenes in three.js](notes/three-js-scenes.md): the scene graph and its
+The full explanation is in two notes. [Scenes in three.js](notes/three-js-scenes.md) has the scene graph and its
 matrices, shapes and textures, the perspective camera, Lambert shading with the two lights of the scene, the render loop,
-animations and orbit controls. The books and the documentation it cites are in the
+animations and orbit controls. [The graphics pipeline](notes/graphics-pipeline.md) follows one triangle by hand from its vertices to
+its pixels: projection, clipping, coverage, the z-buffer, perspective-correct interpolation and Phong lighting. The books, the papers and the documentation they
+cite are in the
 [computer graphics references](../docs/references/computer-graphics.md).
 
 ## Shared tests
 
-The works share the scripts in [tests](tests/); the `work.toml` of each work calls
+The works in three.js share the scripts in [tests](tests/); the `work.toml` of each work calls
 [tests/run-tests.sh](tests/run-tests.sh) with its folder, and [tests/open.sh](tests/open.sh) to open it.
 
 | Script | What it does |

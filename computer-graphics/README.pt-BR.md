@@ -3,12 +3,14 @@
 # Computação gráfica
 
 3D em tempo real no navegador com three.js: uma parada de ônibus no deserto feita de formas simples, com luzes, um painel e teclas que
-movem a câmera, e duas páginas de estudo de 2019, um cubo girando e um grupo de malhas. Cada pasta abaixo é um trabalho próprio, com o seu
-README, os seus testes e um comando que o serve.
+movem a câmera, e duas páginas de estudo de 2019, um cubo girando e um grupo de malhas. Depois, a mesma parada de ônibus sem biblioteca
+gráfica: um rasterizador em C que faz o que a placa de vídeo faz. Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e um
+comando que o roda.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [threejs-scene](threejs-scene/README.pt-BR.md) | uma cena de esferas, cilindros e caixas, com uma textura calculada, sombras, um painel que toca os movimentos de um cacto e rola um barril, e teclas que andam; testes que olham o que um navegador desenha | `node`, com o serviço `web` |
+| [software-rasteriser](software-rasteriser/README.pt-BR.md) | triângulos desenhados em C sem biblioteca gráfica: matrizes, recorte, um z-buffer, texturas com a perspectiva corrigida, iluminação de Phong e um leitor de OBJ, com uma imagem do que cada etapa sabe; imagens comparadas por soma de verificação | `c-cpp` |
 | [threejs-basics](threejs-basics/README.pt-BR.md) | um cubo que gira um pouco a cada quadro, e um grupo que recebe duas malhas, esconde uma e a remove | `node`, com o serviço `web` |
 
 A cena usa uma versão fixa do three.js, que a construção copia da imagem, então ela abre sem internet. As páginas de estudo carregam o
@@ -20,20 +22,24 @@ Da raiz do repositório:
 ./run computer-graphics/threejs-scene test    # sobe o serviço web e confere a cena
 ./run computer-graphics/threejs-scene run     # confere que a página carrega e imprime o endereço
 ./run --stop-services                         # para o serviço no fim
+./run computer-graphics/software-rasteriser run     # desenha as cenas de exemplo em arquivos PPM
+./run computer-graphics/software-rasteriser demo    # toca uma sessão roteirizada, com as imagens em texto
 ```
 
 Enquanto o serviço `web` roda, as páginas ficam em <http://127.0.0.1:8080/computer-graphics/>. Ele serve o
 repositório inteiro, só para leitura e só nesta máquina. No Windows PowerShell, use `.\run.ps1` com os
 mesmos argumentos.
 
-A explicação completa está em [Cenas em three.js](notes/three-js-scenes.pt-BR.md): o grafo de cena e as
+A explicação completa está em dois textos. [Cenas em three.js](notes/three-js-scenes.pt-BR.md) tem o grafo de cena e as
 suas matrizes, as formas e as texturas, a câmera perspectiva, o sombreamento de Lambert com as duas luzes da cena, o laço de
-desenho, as animações e os controles de órbita. Os livros e a documentação que ela cita estão nas
+desenho, as animações e os controles de órbita. [O pipeline gráfico](notes/graphics-pipeline.pt-BR.md) segue um triângulo à mão dos vértices aos
+pixels: projeção, recorte, cobertura, o z-buffer, a interpolação com a perspectiva correta e a iluminação de Phong. Os livros, os artigos e a documentação
+que eles citam estão nas
 [referências de computação gráfica](../docs/references/computer-graphics.md).
 
 ## Testes compartilhados
 
-Os trabalhos usam os scripts de [tests](tests/); o `work.toml` de cada trabalho chama
+Os trabalhos em three.js usam os scripts de [tests](tests/); o `work.toml` de cada trabalho chama
 [tests/run-tests.sh](tests/run-tests.sh) com a sua pasta, e [tests/open.sh](tests/open.sh) para abri-lo.
 
 | Script | O que faz |

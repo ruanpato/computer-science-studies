@@ -11,7 +11,7 @@ then. They are the same question with another ray.
 
 ## A ray, and where it meets a sphere
 
-A ray is a starting point $\mathbf{o}$ and a direction $\mathbf{d}$. Its points are $\mathbf{o} + t\,\mathbf{d}$ with $t > 0$, so "where does it meet the shape" is a question about one
+A ray is a starting point $\mathbf{o}$ and a direction $\mathbf{d}$. Its points are $`\mathbf{o} + t\,\mathbf{d}`$ with $t > 0$, so "where does it meet the shape" is a question about one
 number. The first thing that the ray meets is the one with the smallest positive $t$.
 
 ### How it works
@@ -45,14 +45,14 @@ This is the scene [one-ray.scene](../ray-tracer/scenes/one-ray.scene). A ball of
 $(0, 0, -1)$, so this is the direction of the ray in the middle of the picture.
 
 1. Seen from the middle of the ball, the ray starts at $\mathbf{o} = (0, -0.6, 4.8)$. Then $\mathbf{o} \cdot \mathbf{d} = -4.8$ and $\mathbf{o} \cdot \mathbf{o} - 1 = 0.36 + 23.04 - 1 = 22.4$.
-2. $t^2 - 9.6\, t + 22.4 = 0$ gives $t = 4.8 \pm \sqrt{23.04 - 22.4} = 4.8 \pm 0.8$, so the ray goes in at $t = 4$ and would come out at $t = 5.6$.
+2. $`t^2 - 9.6\, t + 22.4 = 0`$ gives $t = 4.8 \pm \sqrt{23.04 - 22.4} = 4.8 \pm 0.8$, so the ray goes in at $t = 4$ and would come out at $t = 5.6$.
 3. The point is $P = (0, 0.4, 0.8)$, and the normal there is $P$ minus the middle: $\mathbf{n} = (0, -0.6, 0.8)$, which already has length 1.
 
 ### The digits that get lost
 
 The formula of school is $t = (b \pm \sqrt{b^2 - c})$, with $b = -\mathbf{o} \cdot \mathbf{d}$ and $c = \mathbf{o} \cdot \mathbf{o} - R^2$. For a marble of 1 centimetre at 100 kilometres, $b^2$ and
 $\mathbf{o} \cdot \mathbf{o}$ are both $10^{10}$, and their difference is $10^{-4}$. A `double` has about 16 digits, so two are left, and the marble gets steps. The nearest point of the line to the
-middle, $\mathbf{m} = \mathbf{o} + b\,\mathbf{d}$ for a direction of length 1, is small itself, and $R^2 - \mathbf{m} \cdot \mathbf{m}$ is the same number with nearly all of its digits.
+middle, $`\mathbf{m} = \mathbf{o} + b\,\mathbf{d}`$ for a direction of length 1, is small itself, and $R^2 - \mathbf{m} \cdot \mathbf{m}$ is the same number with nearly all of its digits.
 
 ### In the code
 

@@ -10,7 +10,7 @@ primeira superfície, e dessa superfície até as lâmpadas, até o que ela refl
 
 ## Um raio, e onde ele encontra uma esfera
 
-Um raio é um ponto de partida $\mathbf{o}$ e uma direção $\mathbf{d}$. Os seus pontos são $\mathbf{o} + t\,\mathbf{d}$ com $t > 0$, então "onde ele encontra a forma" é uma pergunta sobre um único número. A primeira coisa que o
+Um raio é um ponto de partida $\mathbf{o}$ e uma direção $\mathbf{d}$. Os seus pontos são $`\mathbf{o} + t\,\mathbf{d}`$ com $t > 0$, então "onde ele encontra a forma" é uma pergunta sobre um único número. A primeira coisa que o
 raio encontra é a de menor $t$ positivo.
 
 ### Como funciona
@@ -43,14 +43,14 @@ Esta é a cena [one-ray.scene](../ray-tracer/scenes/one-ray.scene). Uma bola de 
 raio no meio da imagem.
 
 1. Visto do centro da bola, o raio começa em $\mathbf{o} = (0, -0.6, 4.8)$. Então $\mathbf{o} \cdot \mathbf{d} = -4.8$ e $\mathbf{o} \cdot \mathbf{o} - 1 = 0.36 + 23.04 - 1 = 22.4$.
-2. $t^2 - 9.6\, t + 22.4 = 0$ dá $t = 4.8 \pm \sqrt{23.04 - 22.4} = 4.8 \pm 0.8$, então o raio entra em $t = 4$ e sairia em $t = 5.6$.
+2. $`t^2 - 9.6\, t + 22.4 = 0`$ dá $t = 4.8 \pm \sqrt{23.04 - 22.4} = 4.8 \pm 0.8$, então o raio entra em $t = 4$ e sairia em $t = 5.6$.
 3. O ponto é $P = (0, 0.4, 0.8)$, e a normal ali é $P$ menos o centro: $\mathbf{n} = (0, -0.6, 0.8)$, que já tem comprimento 1.
 
 ### Os dígitos que se perdem
 
 A fórmula da escola é $t = (b \pm \sqrt{b^2 - c})$, com $b = -\mathbf{o} \cdot \mathbf{d}$ e $c = \mathbf{o} \cdot \mathbf{o} - R^2$. Para uma bola de gude de 1 centímetro a 100 quilômetros, $b^2$ e
 $\mathbf{o} \cdot \mathbf{o}$ são ambos $10^{10}$, e a diferença entre eles é $10^{-4}$. Um `double` tem cerca de 16 dígitos, então sobram dois, e a bola ganha degraus. O ponto da reta mais próximo do centro,
-$\mathbf{m} = \mathbf{o} + b\,\mathbf{d}$ para uma direção de comprimento 1, já é pequeno, e $R^2 - \mathbf{m} \cdot \mathbf{m}$ é o mesmo número com quase todos os seus dígitos.
+$`\mathbf{m} = \mathbf{o} + b\,\mathbf{d}`$ para uma direção de comprimento 1, já é pequeno, e $R^2 - \mathbf{m} \cdot \mathbf{m}$ é o mesmo número com quase todos os seus dígitos.
 
 ### No código
 

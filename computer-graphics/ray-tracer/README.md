@@ -215,7 +215,7 @@ build/pictures/mirage.ppm: 640 x 400 pixels, 9 samples in each
 
 ## Concepts
 
-- **A ray is a question about one number.** The points of a ray are $\mathbf{o} + t\,\mathbf{d}$. The shape gives an equation in $t$, and the smallest positive answer is what is seen.
+- **A ray is a question about one number.** The points of a ray are $`\mathbf{o} + t\,\mathbf{d}`$. The shape gives an equation in $t$, and the smallest positive answer is what is seen.
 - **Digits.** For a small sphere far away, the formula of school subtracts two large numbers that are nearly equal. The program uses the point of the ray that is nearest to the middle, and a marble 100 kilometres away is round.
 - **Watertight triangles.** Every triangle puts a shared corner at the same place, so the signs on the two sides of an edge are opposite to the last bit.
 - **A tree of boxes.** A ray that misses a box is done with all that is in it. The surfaces of the boxes say where to split. A search costs about $O(\log n)$, and building the tree $O(n \log n)$.

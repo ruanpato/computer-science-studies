@@ -217,7 +217,7 @@ build/pictures/mirage.ppm: 640 x 400 pixels, 9 samples in each
 
 ## Conceitos
 
-- **Um raio é uma pergunta sobre um número.** Os pontos de um raio são $\mathbf{o} + t\,\mathbf{d}$. A forma dá uma equação em $t$, e a menor resposta positiva é o que se vê.
+- **Um raio é uma pergunta sobre um número.** Os pontos de um raio são $`\mathbf{o} + t\,\mathbf{d}`$. A forma dá uma equação em $t$, e a menor resposta positiva é o que se vê.
 - **Dígitos.** Para uma esfera pequena e distante, a fórmula da escola subtrai dois números grandes e quase iguais. O programa usa o ponto do raio mais próximo do centro, e uma bola de gude a 100 quilômetros é redonda.
 - **Triângulos estanques.** Todo triângulo põe um canto comum no mesmo lugar, então os sinais dos dois lados de uma aresta são opostos até o último bit.
 - **Uma árvore de caixas.** Um raio que erra uma caixa acabou com tudo o que há nela. As superfícies das caixas dizem onde dividir. Uma busca custa cerca de $O(\log n)$, e construir a árvore, $O(n \log n)$.

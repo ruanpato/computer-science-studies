@@ -3,8 +3,7 @@
 # Heap binário, fila de prioridades e heapsort
 
 Um heap binário de mínimo num vetor, usado como fila de prioridades, e um heapsort sobre o mesmo heap. Uma lista de
-tarefas desenha o heap como árvore depois de cada operação, um programa conta as comparações de cada operação e outro
-mede o tempo da ordenação.
+tarefas desenha o heap como árvore depois de cada operação, e outro programa conta as comparações de cada operação.
 
 | | |
 |---|---|
@@ -19,7 +18,6 @@ mede o tempo da ordenação.
 | `heap.h`, `heap.c` | O heap de mínimo de itens de qualquer tamanho: inserir, extrair o mínimo, espiar, construir a partir de um vetor em tempo linear e conferir a ordem do heap; e `heap_sort()`, sobre o mesmo heap. |
 | `priority_queue.c` | Uma lista de tarefas em que a menor prioridade sai primeiro, com comandos para pôr, tirar, construir, ordenar e desenhar. |
 | `heap_costs.c` | Conta as comparações de cada operação para até 100.000 chaves. |
-| `sorting_times.c` | Mede o heapsort ao lado do `qsort()` e das duas ordenações de [product_sorting.c](../sorting/README.pt-BR.md). |
 
 O `heap.h` diz o que cada função faz, o que devolve e quanto custa.
 
@@ -41,8 +39,6 @@ Nesse terminal:
 ```sh
 make build/heap/priority_queue && build/heap/priority_queue    # a lista de tarefas; help lista os comandos
 make build/heap/heap_costs && build/heap/heap_costs            # as comparações de cada operação
-make times                                                     # os tempos, em menos de um minuto
-build/heap/sorting_times 500 5000                              # os tempos para os tamanhos dados
 ```
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
@@ -184,8 +180,8 @@ mostra o arquivo, a linha e a condição que era falsa.
 - `heap_sort()` contra `qsort()` em vetores de todos os tamanhos de 0 a 300, ordenados, invertidos, aleatórios e com
   muitos valores iguais, e em registros maiores que o espaço usado na troca. Ele não aloca nada.
 
-O `make test` também roda `sorting_times` em tamanhos pequenos; ele falha quando uma ordenação não dá os códigos em
-ordem. As sessões gravadas em `tests/heap/` rodam os programas e comparam o que eles imprimem, como descreve o
+A [bancada de ordenação](../sorting-bench/README.pt-BR.md#testes) testa o `heap_sort()` ao lado das outras ordenações da
+área. As sessões gravadas em `tests/heap/` rodam os programas e comparam o que eles imprimem, como descreve o
 [README da área](../README.pt-BR.md#testes):
 
 - `priority_queue/tasks`: as tarefas saem por prioridade, e as de mesma prioridade, na ordem em que entraram.
@@ -206,39 +202,27 @@ ordem. As sessões gravadas em `tests/heap/` rodam os programas e comparam o que
   também a ordem de chegada, para contornar isso.
 - O vetor cresce e nunca encolhe; `heap_free` devolve a memória dele.
 - A lista de tarefas desenha até 31 tarefas.
-- As ordenações de `sorting_times` não são quatro jeitos de ordenar a mesma coisa: duas movem registros num vetor e
-  duas religam os nós de uma lista.
 
 ## Além do enunciado
 
 - O heap como árvore: `build/heap/priority_queue` o desenha depois de cada operação, com o número de comparações.
 - As comparações de cada operação para tamanhos crescentes: `build/heap/heap_costs`.
-- O heapsort contra as outras ordenações da área: `make times`.
+- O heapsort contra as outras ordenações da área, na [bancada de ordenação](../sorting-bench/README.pt-BR.md).
 
 ### Os tempos
 
-`sorting_times` ordena quatro vezes os mesmos produtos de 208 bytes, com códigos de uma semente fixa. `heap_sort()` e
-`qsort()`, o da biblioteca do C, ordenam um vetor e movem os registros. A ordenação por inserção e a por seleção são
-as funções de [product_sorting.c](../sorting/README.pt-BR.md), sem mudanças, que ordenam a lista duplamente encadeada
-dele religando nós. Cada tempo é o tempo de processador só da ordenação, sem montar o vetor ou a lista e sem ler nem
-imprimir, e é a mediana de 5 execuções. Os programas são compilados com `-O2`. Uma execução no container, num Intel
-Core i7 de 13ª geração, deu:
+A [bancada de ordenação](../sorting-bench/README.pt-BR.md) roda o `heap_sort()` ao lado de outras oito ordenações, em
+quatro tipos de entrada. Para 1.048.576 itens de 8 bytes em ordem aleatória, na execução gravada dela:
 
-```text
-Milliseconds to sort products of 208 bytes by code, median of 5 runs
+| Ordenação | Comparações | Tempo |
+|---|---|---|
+| `heap_sort()` | 38.706.304 | 220 ms |
+| `merge_sort()` | 19.645.476 | 172 ms |
+| `quick_sort()` | 26.918.405 | 161 ms |
+| `qsort()` da biblioteca do C | 19.645.476 | 122 ms |
 
- products       heap sort           qsort  insertion sort  selection sort
-     1000           0.393           0.047           1.783           1.223
-     2000           0.916           0.182           8.123           5.219
-     4000           1.948           0.308          39.183          25.236
-     8000           4.215           0.766         197.831         126.247
-    16000           9.187           1.362        1341.749        1162.618
-```
-
-O dobro de produtos leva no heapsort pouco mais que o dobro do tempo, como diz $n \log n$, e nas duas ordenações da
-lista, pelo menos quatro vezes mais, como diz $n^2$. O `qsort()` é várias vezes mais rápido que o `heap_sort()`. Outra
-execução, com a máquina ocupada, deu tempos de 1,5 a 2,5 vezes maiores e a mesma ordem entre as ordenações a partir de
-1000 produtos.
+O heapsort faz quase o dobro das comparações do merge sort, já que cada nível do heap leva duas, e não precisa de memória
+além do vetor. Ao contrário do quick sort, ele leva $n \log n$ também na entrada ordenada.
 
 ## Referências
 

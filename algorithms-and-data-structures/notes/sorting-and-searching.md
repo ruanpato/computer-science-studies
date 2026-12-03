@@ -4,11 +4,12 @@
 
 Finding a value among $n$ others takes $n$ comparisons when nothing is known about where it is. Sorting the
 values first lets binary search find it in about $\log_2 n$ comparisons, and a hash table goes further,
-computing from the value itself the place where it is kept. This note follows two simple sorts, binary search
-and a hash table with chaining, as the programs of this repository do them.
+computing from the value itself the place where it is kept. This note follows two simple sorts, two that split
+the values in parts, binary search and a hash table with chaining, as the programs of this repository do them.
 
 **Before reading:** arrays and linked lists, in [Linear structures](linear-structures.md), and recursion.
-**In this repository:** [sorting](../data-structures/sorting/README.md),
+**In this repository:** [sorting](../data-structures/sorting/README.md), the
+[sorting bench](../data-structures/sorting-bench/README.md), which measures the sorts,
 [binary search](../data-structures/binary-search/README.md) and [hashing](../data-structures/hashing/README.md).
 
 $n$ is the number of values. The examples of the sorts use the codes of the five products of the test
@@ -74,8 +75,11 @@ back only past larger ones.
   before are already sorted, so each call costs up to the number of values read so far.
 - `insertion_sort()` in `product_sorting.c` sorts the doubly linked list of products by relinking nodes, so
   each shift is a swap of two neighbouring nodes. Its inner loop goes on back to the head even after the
-  node stops moving, so it walks over every node before the one it takes, about $\frac{n^2}{2}$ steps in
-  all: $\Theta(n^2)$, even on a sorted list.
+  node stops moving, and compares each pair that it has just swapped once more, so it makes
+  $\frac{n(n-1)}{2} + I$ comparisons, 13 for these five codes: $\Theta(n^2)$, even on a sorted list.
+- `insertion_sort()` in `sorts.c`, of the sorting bench, sorts an array of any type of item and stops at the
+  first one that is not larger. `binary_insertion_sort()` finds the place with a binary search: it makes
+  $\Theta(n \log n)$ comparisons, and the same shifts.
 
 ## Selection sort
 
@@ -114,7 +118,115 @@ not stable.
 
 `selection_sort()` in `product_sorting.c` keeps the node with the smallest code or price in `smallest` and
 swaps it with `I` by relinking both, in four cases: `I` first and `smallest` last, `smallest` last, `I` first,
-or neither at an end.
+or neither at an end. When `smallest` is the node just after `I`, the loop goes on from it, at the position that it
+has just filled, and makes the comparisons of that position again. `selection_sort()` in `sorts.c` is the
+pseudocode.
+
+## Merge sort
+
+Split the values in two halves, sort each one the same way, and merge them: the smallest value that is left is always
+at the front of one of the two sorted halves, so one comparison finds it.
+
+### How it works
+
+```text
+merge_sort(v, first, last):                  (the values from first to last - 1)
+    if last - first < 2: return
+    middle = first + (last - first) / 2, rounded down
+    merge_sort(v, first, middle); merge_sort(v, middle, last)
+    while both halves have values:
+        take the front of the right half if it is smaller, and else the front of the left one
+    take what is left in one of the halves
+```
+
+The values that are taken go to a second array and then back.
+
+### Worked example
+
+```mermaid
+flowchart TB
+    a["403, 210, 329, 889, 625"] --> b["403, 210"] & c["329, 889, 625"]
+    b --> d["403"] & e["210"]
+    c --> f["329"] & g["889, 625"]
+    g --> h["889"] & i["625"]
+```
+
+The merges go from the bottom up:
+
+| Merge | Comparisons | Result |
+|---|---|---|
+| 403 with 210 | 1 | 210, 403 |
+| 889 with 625 | 1 | 625, 889 |
+| 329 with 625, 889 | 1: 329 goes first, and the rest needs none | 329, 625, 889 |
+| 210, 403 with 329, 625, 889 | 3: 210, 329 and 403 go, and the rest needs none | 210, 329, 403, 625, 889 |
+
+It made 6 comparisons, where the selection sort makes 10.
+
+### Cost
+
+A merge of $n$ values makes between $\lfloor n/2 \rfloor$ and $n - 1$ comparisons and moves every value, so
+
+$$
+T(n) = 2T\left(\tfrac{n}{2}\right) + \Theta(n), \qquad T(n) = \Theta(n \log n),
+$$
+
+in every case: there are about $\log_2 n$ levels of halves, and the merges of a level take $\Theta(n)$ together. The
+second array takes $\Theta(n)$ of space. It is stable because, between two equal values, the one of the left half goes
+first.
+
+### In the code
+
+`merge_sort()` in `sorts.c` allocates the second array once and passes it down. What is left in the right half is already
+in its place, so it copies only the rest of the left one. Without memory for the array, it sorts by insertion.
+
+## Quick sort
+
+Choose a value, the **pivot**, and split the others in two sides: those that are not larger than it and those that are.
+The pivot goes between the two sides, to the place where it stays, and each side is sorted the same way. All the work
+is in the split, and there is nothing to merge.
+
+### How it works
+
+The pivot is the last value. The marker $m$ is the end of the side of the values that are not larger:
+
+```text
+quick_sort(v, first, last):                  (the values from first to last - 1)
+    if last - first < 2: return
+    pivot = v[last - 1]; m = first
+    for i = first to last - 2:
+        if v[i] <= pivot: swap v[i] and v[m]; m = m + 1
+    swap v[m] and v[last - 1]
+    quick_sort(v, first, m); quick_sort(v, m + 1, last)
+```
+
+### Worked example
+
+| Values to split | Pivot | Comparisons | After | Sides |
+|---|---|---|---|---|
+| 403, 210, 329, 889, 625 | 625 | 4 | 403, 210, 329, **625**, 889 | 403, 210, 329 and 889 |
+| 403, 210, 329 | 329 | 2 | 210, **329**, 403 | 210 and 403 |
+
+Sides of one value are already sorted, so it ends with 210, 329, 403, 625, 889 after 6 comparisons.
+
+### Cost
+
+Splitting $n$ values takes $n - 1$ comparisons. When the two sides are about equal, the recurrence is the one of the merge
+sort, $\Theta(n \log n)$, and for values in random order the average is $\Theta(n \log n)$ too. When the pivot is the
+smallest or the largest value, one side is empty and the other has all the rest:
+
+$$
+C(n) = C(n - 1) + n - 1 = \frac{n(n-1)}{2} = \Theta(n^2).
+$$
+
+With the last value as the pivot, that is what happens on values already sorted, in either direction. Many equal values do
+almost the same: all the values equal to the pivot go to its left side. The calls are then one inside the other, up to
+$n$ of them, and each one takes space on the stack. It moves values in place, and a swap can carry one past an equal one,
+so it is not stable.
+
+### In the code
+
+`quick_sort()` in `sorts.c` is the pseudocode. The [sorting bench](../data-structures/sorting-bench/README.md#the-limits-of-size)
+shows it making $\frac{n(n-1)}{2}$ comparisons on sorted and on reversed items, and running out of stack.
 
 ## Binary search
 
@@ -239,12 +351,14 @@ keeps the search in $\Theta(1)$ on average.
 once to print it and once more to reach its last node, and links the new node there. Linking it at the start
 of the chain would take $\Theta(1)$. `search()` uses the same function and walks one chain.
 
-## The four side by side
+## Side by side
 
 | Algorithm | Best | Average | Worst | Extra space | Stable |
 |---|---|---|---|---|---|
 | Insertion sort, array | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | yes |
 | Selection sort | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | no |
+| Merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | yes |
+| Quick sort, last value as the pivot | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ on average and $\Theta(n)$ in the worst case, recursive | no |
 | Binary search, array | $\Theta(1)$ | $\Theta(\log n)$ | $\Theta(\log n)$ | $\Theta(\log n)$, recursive | |
 | Search in a hash table with chaining | $\Theta(1)$ | $\Theta(1 + \alpha)$ | $\Theta(n)$ | $\Theta(n + m)$ for the table | |
 
@@ -254,6 +368,11 @@ of the chain would take $\Theta(1)$. `search()` uses the same function and walks
   followed the current node before it moved. The insertion sort of `product_sorting.c` went on from the node
   after its new place and walked again over every node it had passed, until a fix in this repository: 4000
   products took 37 s, and now take less than 0.1 s.
+- **A quick sort on values that are already in order.** With the first or the last value as the pivot, the most
+  ordinary input is the worst one: it takes $\Theta(n^2)$ and can run out of stack. Choose the pivot at random, or the
+  middle one of three, and recurse only into the smaller side, with a loop for the other.
+- **A merge that takes the right value on a tie.** It still sorts, but equal values change places, and the sort is no
+  longer stable. A test with a single field in each item does not notice.
 - **A range that does not shrink.** If a half of a binary search still holds the middle, for example
   `search(fir, mid)`, a range of one or two values never empties, and a missing value recurses until the stack
   overflows. Leave the middle out: `mid - 1` and `mid + 1`. The search of `product_sorting.c` had this bug
@@ -273,14 +392,17 @@ of the chain would take $\Theta(1)$. `search()` uses the same function and walks
 3. Follow binary search by hand for 1 and for 11 in the values 1 to 10, and check the first with
    `make build/binary-search/binary_search && build/binary-search/binary_search < tests/binary-search/binary_search/search-and-show.in`,
    in `algorithms-and-data-structures/data-structures`.
-4. Which bucket of `hash_table.c` gets -8, and which gets -9? Insert them with the menu and list the table to
+4. Split 5, 4, 3, 2, 1 with the last value as the pivot, as the quick sort does, until the end. How many comparisons does
+   it make, and how many does the merge sort make on the same values?
+5. Which bucket of `hash_table.c` gets -8, and which gets -9? Insert them with the menu and list the table to
    check.
 
 ## References
 
-- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Insertion sort, why it is correct and what it costs, and hash tables with chaining.
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. Insertion sort, why it is correct and what it costs, merge sort, quick sort with the last value as the pivot, and hash tables with chaining.
 - DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Divide and conquer, of which binary search is the simplest case.
 - ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Sorting, searching and hashing, with code in C.
+- HOARE, C. A. R. Quicksort. The Computer Journal, 5(1), 1962. The quick sort by its author, with another way to split.
 - SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tables organised for searching.
 
-The ISBN of each book is in the [references of the area](../../docs/references/algorithms-and-data-structures.md).
+The ISBN of each book and the DOI of the paper are in the [references of the area](../../docs/references/algorithms-and-data-structures.md).

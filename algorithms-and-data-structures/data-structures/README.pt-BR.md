@@ -8,7 +8,7 @@ hashing, heaps e árvores, a maior parte com um menu ou comandos no terminal.
 | | |
 |---|---|
 | Área | Algoritmos e estruturas de dados |
-| Linguagem e ferramentas | C11; GCC, Make, clang-format e Valgrind |
+| Linguagem e ferramentas | C11, e Python para os gráficos; GCC, Make, clang-format e Valgrind |
 | Roda em | `c-cpp` |
 
 ## Conteúdo
@@ -31,8 +31,8 @@ cada programa rodando com uma entrada gravada e diz o que os testes dela cobrem.
 | [queue-and-deque](queue-and-deque/) | `queues.c` | uma fila e um deque de nomes em vetores circulares, desenhados depois de cada comando; as estruturas estão em `circular_array.c`, `queue.c` e `deque.c` |
 | [heap](heap/) | `priority_queue.c` | uma lista de tarefas sobre um heap binário de mínimo, desenhado como árvore depois de cada comando; o heap e o heapsort estão em `heap.c` |
 | | `heap_costs.c` | conta as comparações de cada operação do heap |
-| | `sorting_times.c` | mede o heapsort ao lado do `qsort()` e das ordenações de `product_sorting.c` |
 | [sorting](sorting/) | `product_sorting.c` | uma lista duplamente encadeada de produtos, digitados ou gerados ao acaso, ordenada por inserção ou seleção pelo código ou pelo preço, e depois buscada por busca binária |
+| [sorting-bench](sorting-bench/) | `sorting_bench.c` | [conta as comparações e mede os tempos](sorting-bench/README.pt-BR.md) de nove ordenações em entradas crescentes de quatro tipos, e o `charts.py` os desenha; a inserção, a seleção, o merge sort e o quick sort estão em `sorts.c` |
 | [binary-search](binary-search/) | `binary_search.c` | lê dez valores, mantém-nos ordenados por inserção e acha a posição de um valor por busca binária |
 | [hashing](hashing/) | `hash_table.c` | uma tabela hash de inteiros com oito posições e encadeamento, com menu para inserir, buscar e listar |
 | [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | uma árvore binária de busca: insere, remove, insere ao acaso e imprime em ordem, pré-ordem e pós-ordem |
@@ -47,8 +47,8 @@ uma árvore.
 
 A explicação completa está em cinco textos: [Estruturas lineares](../notes/linear-structures.pt-BR.md), sobre
 vetores, pilhas e listas encadeadas; [Filas e heaps](../notes/queues-and-heaps.pt-BR.md), sobre vetores circulares,
-heaps e heapsort; [Ordenação e busca](../notes/sorting-and-searching.pt-BR.md), sobre as
-duas ordenações, a busca binária e o hashing; [Árvores de busca](../notes/search-trees.pt-BR.md), sobre
+heaps e heapsort; [Ordenação e busca](../notes/sorting-and-searching.pt-BR.md), sobre
+quatro ordenações, a busca binária e o hashing; [Árvores de busca](../notes/search-trees.pt-BR.md), sobre
 árvores binárias de busca e árvores AVL; e [Árvores balanceadas](../notes/balanced-trees.pt-BR.md), sobre árvores
 rubro-negras e árvores B.
 
@@ -62,16 +62,17 @@ Em container, na raiz do repositório:
 ```sh
 ./run algorithms-and-data-structures/data-structures test     # compila tudo e roda os testes
 ./run algorithms-and-data-structures/data-structures demo     # toca as sessões do demo.sh, sem entrada
+./run algorithms-and-data-structures/data-structures run      # mede as ordenações e desenha os gráficos
 ```
 
-O `demo` toca as estruturas que têm um programa de comandos, diz o que cada passo mostra e para no primeiro passo
-que não imprime o que devia. Um programa à mão, nesta pasta: `make build/hashing/hash_table && build/hashing/hash_table`.
+O `demo` toca as estruturas que têm um programa de comandos e uma execução curta da bancada de ordenação, diz o que
+cada passo mostra e para no primeiro passo que não imprime o que devia. Um programa à mão, nesta pasta: `make build/hashing/hash_table && build/hashing/hash_table`.
 
 Nativo, nesta pasta:
 
 | Sistema | Requisitos | Compilar e rodar |
 |---|---|---|
-| Linux | `gcc`, `make` e `valgrind` do gerenciador de pacotes | `make test` |
+| Linux | `gcc`, `make`, `python3` e `valgrind` do gerenciador de pacotes | `make test` |
 | macOS | Xcode Command Line Tools (`xcode-select --install`) e GNU coreutils, para o `timeout`; o Valgrind não roda nos macOS recentes, e o teste o pula quando ele falta | `make test` |
 | Windows | WSL, com os requisitos do Linux | `make test` |
 
@@ -84,8 +85,9 @@ ele imprime com a saída gravada ao lado: `tests/stack/reverse_words/long-word.i
 `build/stack/reverse_words`, e `long-word.expected` o que ele imprime. São 53 casos. Uma falha mostra o
 caso, o código de saída ou as primeiras linhas da diferença.
 
-A fila, o deque, o heap, a árvore rubro-negra e a árvore B têm também testes de unidade, na pasta `tests` de cada um,
-descritos no README dele. O `make test` os roda depois dos casos, no Valgrind quando ele está instalado, e depois roda o demo.
+A fila, o deque, o heap, a árvore rubro-negra, a árvore B e as ordenações da bancada têm também testes de unidade, na
+pasta `tests` de cada um, descritos no README dele. O `make test` os roda depois dos casos, no Valgrind quando ele está
+instalado, e depois roda os testes de ponta a ponta da bancada de ordenação e o demo.
 
 - Os programas rodam com `TERM=dumb`, em que limpar a tela não imprime nada.
 - O programa de ordenação, a árvore que insere ao acaso e o dominó alimentam o `rand()` com o relógio. O

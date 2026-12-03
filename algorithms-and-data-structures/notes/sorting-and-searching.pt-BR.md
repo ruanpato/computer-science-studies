@@ -4,12 +4,14 @@
 
 Achar um valor entre $n$ outros leva $n$ comparações quando nada se sabe sobre onde ele está. Ordenar os
 valores antes permite à busca binária achá-lo em cerca de $\log_2 n$ comparações, e uma tabela hash vai além,
-calculando a partir do próprio valor o lugar onde ele fica. Este texto acompanha duas ordenações simples, a
-busca binária e uma tabela hash com encadeamento, do jeito que os programas deste repositório as fazem.
+calculando a partir do próprio valor o lugar onde ele fica. Este texto acompanha duas ordenações simples,
+duas que dividem os valores em partes, a busca binária e uma tabela hash com encadeamento, do jeito que os programas
+deste repositório as fazem.
 
 **Antes de ler:** vetores e listas encadeadas, em [Estruturas lineares](linear-structures.pt-BR.md), e
 recursão.
-**Neste repositório:** [ordenação](../data-structures/sorting/README.pt-BR.md),
+**Neste repositório:** [ordenação](../data-structures/sorting/README.pt-BR.md), a
+[bancada de ordenação](../data-structures/sorting-bench/README.pt-BR.md), que mede as ordenações,
 [busca binária](../data-structures/binary-search/README.pt-BR.md) e
 [hashing](../data-structures/hashing/README.pt-BR.md).
 
@@ -76,8 +78,11 @@ passa para trás de valores maiores.
   antes já estão ordenados, então cada chamada custa até o número de valores lidos até ali.
 - `insertion_sort()` em `product_sorting.c` ordena a lista duplamente encadeada de produtos religando nós,
   então cada deslocamento é uma troca de dois nós vizinhos. O laço de dentro continua até a cabeça mesmo
-  depois que o nó para de andar, então passa por todos os nós antes do que pegou, cerca de $\frac{n^2}{2}$
-  passos no total: $\Theta(n^2)$, mesmo numa lista ordenada.
+  depois que o nó para de andar, e compara mais uma vez cada par que acabou de trocar, então faz
+  $\frac{n(n-1)}{2} + I$ comparações, 13 para estes cinco códigos: $\Theta(n^2)$, mesmo numa lista ordenada.
+- `insertion_sort()` em `sorts.c`, da bancada de ordenação, ordena um vetor de qualquer tipo de item e para no
+  primeiro que não é maior. `binary_insertion_sort()` acha o lugar com uma busca binária: faz $\Theta(n \log n)$
+  comparações, e os mesmos deslocamentos.
 
 ## Ordenação por seleção
 
@@ -115,7 +120,114 @@ para além de outro igual, então ela não é estável.
 
 `selection_sort()` em `product_sorting.c` guarda em `smallest` o nó com o menor código ou preço e o troca com
 `I` religando os dois, em quatro casos: `I` primeiro e `smallest` último, `smallest` último, `I` primeiro, ou
-nenhum numa ponta.
+nenhum numa ponta. Quando `smallest` é o nó logo depois de `I`, o laço segue a partir dele, na posição que acabou de
+ser preenchida, e faz de novo as comparações dessa posição. `selection_sort()` em `sorts.c` é o pseudocódigo.
+
+## Merge sort
+
+Divida os valores em duas metades, ordene cada uma do mesmo jeito e as intercale: o menor valor que sobra está sempre na
+frente de uma das duas metades ordenadas, então uma comparação o acha.
+
+### Como funciona
+
+```text
+merge_sort(v, início, fim):                  (os valores de início até fim - 1)
+    se fim - início < 2: devolva
+    meio = início + (fim - início) / 2, arredondado para baixo
+    merge_sort(v, início, meio); merge_sort(v, meio, fim)
+    enquanto as duas metades têm valores:
+        pegue a frente da metade direita se ela for menor, e senão a frente da esquerda
+    pegue o que sobra numa das metades
+```
+
+Os valores pegos vão para um segundo vetor e depois voltam.
+
+### Exemplo resolvido
+
+```mermaid
+flowchart TB
+    a["403, 210, 329, 889, 625"] --> b["403, 210"] & c["329, 889, 625"]
+    b --> d["403"] & e["210"]
+    c --> f["329"] & g["889, 625"]
+    g --> h["889"] & i["625"]
+```
+
+As intercalações vão de baixo para cima:
+
+| Intercalação | Comparações | Resultado |
+|---|---|---|
+| 403 com 210 | 1 | 210, 403 |
+| 889 com 625 | 1 | 625, 889 |
+| 329 com 625, 889 | 1: 329 vai primeiro, e o resto não precisa de nenhuma | 329, 625, 889 |
+| 210, 403 com 329, 625, 889 | 3: vão 210, 329 e 403, e o resto não precisa de nenhuma | 210, 329, 403, 625, 889 |
+
+Foram 6 comparações, onde a ordenação por seleção faz 10.
+
+### Custo
+
+Uma intercalação de $n$ valores faz entre $\lfloor n/2 \rfloor$ e $n - 1$ comparações e move todos os valores, então
+
+$$
+T(n) = 2T\left(\tfrac{n}{2}\right) + \Theta(n), \qquad T(n) = \Theta(n \log n),
+$$
+
+em todos os casos: há cerca de $\log_2 n$ níveis de metades, e as intercalações de um nível levam $\Theta(n)$ juntas. O
+segundo vetor ocupa $\Theta(n)$ de espaço. Ela é estável porque, entre dois valores iguais, o da metade esquerda vai
+primeiro.
+
+### No código
+
+`merge_sort()` em `sorts.c` aloca o segundo vetor uma vez e o passa adiante. O que sobra na metade direita já está no
+lugar, então ela copia só o resto da esquerda. Sem memória para o vetor, ela ordena por inserção.
+
+## Quick sort
+
+Escolha um valor, o **pivô**, e divida os outros em dois lados: os que não são maiores que ele e os que são. O pivô vai
+para o meio dos dois lados, no lugar em que fica, e cada lado é ordenado do mesmo jeito. Todo o trabalho está na divisão,
+e não há nada para intercalar.
+
+### Como funciona
+
+O pivô é o último valor. O marcador $m$ é o fim do lado dos valores que não são maiores:
+
+```text
+quick_sort(v, início, fim):                  (os valores de início até fim - 1)
+    se fim - início < 2: devolva
+    pivô = v[fim - 1]; m = início
+    para i = início até fim - 2:
+        se v[i] <= pivô: troque v[i] e v[m]; m = m + 1
+    troque v[m] e v[fim - 1]
+    quick_sort(v, início, m); quick_sort(v, m + 1, fim)
+```
+
+### Exemplo resolvido
+
+| Valores a dividir | Pivô | Comparações | Depois | Lados |
+|---|---|---|---|---|
+| 403, 210, 329, 889, 625 | 625 | 4 | 403, 210, 329, **625**, 889 | 403, 210, 329 e 889 |
+| 403, 210, 329 | 329 | 2 | 210, **329**, 403 | 210 e 403 |
+
+Lados de um valor já estão ordenados, então ele termina com 210, 329, 403, 625, 889 depois de 6 comparações.
+
+### Custo
+
+Dividir $n$ valores leva $n - 1$ comparações. Quando os dois lados são quase iguais, a recorrência é a do merge sort,
+$\Theta(n \log n)$, e para valores em ordem aleatória a média também é $\Theta(n \log n)$. Quando o pivô é o menor ou o
+maior valor, um lado fica vazio e o outro tem todo o resto:
+
+$$
+C(n) = C(n - 1) + n - 1 = \frac{n(n-1)}{2} = \Theta(n^2).
+$$
+
+Com o último valor como pivô, é o que acontece com valores já ordenados, em qualquer direção. Muitos valores iguais fazem
+quase o mesmo: todos os valores iguais ao pivô vão para o lado esquerdo dele. As chamadas ficam então uma dentro da outra,
+até $n$ delas, e cada uma ocupa espaço na pilha. Ele move os valores no lugar, e uma troca pode levar um deles para além de
+outro igual, então ele não é estável.
+
+### No código
+
+`quick_sort()` em `sorts.c` é o pseudocódigo. A [bancada de ordenação](../data-structures/sorting-bench/README.pt-BR.md#os-limites-de-tamanho)
+o mostra fazendo $\frac{n(n-1)}{2}$ comparações em itens ordenados e invertidos, e ficando sem pilha.
 
 ## Busca binária
 
@@ -239,12 +351,14 @@ um limite mantém a busca em $\Theta(1)$ em média.
 para imprimi-la e outra para chegar ao seu último nó, e liga o nó novo ali. Ligá-lo no começo da lista levaria
 $\Theta(1)$. `search()` usa a mesma função e percorre uma lista.
 
-## Os quatro lado a lado
+## Lado a lado
 
 | Algoritmo | Melhor | Médio | Pior | Espaço extra | Estável |
 |---|---|---|---|---|---|
 | Ordenação por inserção, vetor | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | sim |
 | Ordenação por seleção | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | não |
+| Merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | sim |
+| Quick sort, último valor como pivô | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ em média e $\Theta(n)$ no pior caso, recursivo | não |
 | Busca binária, vetor | $\Theta(1)$ | $\Theta(\log n)$ | $\Theta(\log n)$ | $\Theta(\log n)$, recursiva | |
 | Busca numa tabela hash com encadeamento | $\Theta(1)$ | $\Theta(1 + \alpha)$ | $\Theta(n)$ | $\Theta(n + m)$ para a tabela | |
 
@@ -254,6 +368,11 @@ $\Theta(1)$. `search()` usa a mesma função e percorre uma lista.
   depois do nó atual antes de ele andar. A ordenação por inserção de `product_sorting.c` continuava a partir
   do nó depois do novo lugar e passava de novo por todos os nós que tinha cruzado, até uma correção neste
   repositório: 4000 produtos levavam 37 s, e agora levam menos de 0,1 s.
+- **Um quick sort em valores que já estão em ordem.** Com o primeiro ou o último valor como pivô, a entrada mais comum é a
+  pior: leva $\Theta(n^2)$ e pode esgotar a pilha. Sorteie o pivô, ou use o do meio entre três, e faça a recursão só no
+  lado menor, com um laço para o outro.
+- **Uma intercalação que pega o valor da direita no empate.** Ela ainda ordena, mas valores iguais trocam de lugar, e a
+  ordenação deixa de ser estável. Um teste com um campo só em cada item não percebe.
 - **Um intervalo que não diminui.** Se uma metade da busca binária ainda contém o meio, por exemplo
   `busca(fir, mid)`, um intervalo de um ou dois valores nunca esvazia, e um valor ausente faz a recursão
   seguir até estourar a pilha. Deixe o meio de fora: `mid - 1` e `mid + 1`. A busca de `product_sorting.c`
@@ -274,14 +393,17 @@ $\Theta(1)$. `search()` usa a mesma função e percorre uma lista.
 3. Siga à mão a busca binária do 1 e do 11 nos valores de 1 a 10, e confira a primeira com
    `make build/binary-search/binary_search && build/binary-search/binary_search < tests/binary-search/binary_search/search-and-show.in`,
    em `algorithms-and-data-structures/data-structures`.
-4. Em que balde de `hash_table.c` fica o -8, e em qual fica o -9? Insira-os pelo menu e liste a tabela para
+4. Divida 5, 4, 3, 2, 1 com o último valor como pivô, como faz o quick sort, até o fim. Quantas comparações ele faz, e
+   quantas o merge sort faz nos mesmos valores?
+5. Em que balde de `hash_table.c` fica o -8, e em qual fica o -9? Insira-os pelo menu e liste a tabela para
    conferir.
 
 ## Referências
 
-- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. O insertion sort, por que ele está correto e quanto custa, e tabelas hash com encadeamento.
+- CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C. Algoritmos: teoria e prática. 3. ed. Elsevier, 2012. O insertion sort, por que ele está correto e quanto custa, o merge sort, o quick sort com o último valor como pivô, e tabelas hash com encadeamento.
 - DASGUPTA, S.; PAPADIMITRIOU, C.; VAZIRANI, U. Algoritmos. 1. ed. McGraw-Hill Brasil, 2009. Divisão e conquista, da qual a busca binária é o caso mais simples.
 - ZIVIANI, N. Projeto de algoritmos com implementações em Pascal e C. 2. ed. Thomson, 2004. Ordenação, pesquisa e hashing, com código em C.
+- HOARE, C. A. R. Quicksort. The Computer Journal, 5(1), 1962. O quick sort pelo autor dele, com outro jeito de dividir.
 - SANTOS, C. S.; AZEREDO, P. A. Tabelas: organização e pesquisa. Bookman, 2008. Tabelas organizadas para a pesquisa.
 
-O ISBN de cada livro está nas [referências da área](../../docs/references/algorithms-and-data-structures.md).
+O ISBN de cada livro e o DOI do artigo estão nas [referências da área](../../docs/references/algorithms-and-data-structures.md).

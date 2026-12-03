@@ -3,8 +3,7 @@
 # Binary heap, priority queue and heapsort
 
 A binary min-heap in an array, used as a priority queue, and a heapsort on the same heap. A to-do list draws the
-heap as a tree after each operation, one program counts the comparisons of each operation and another times the
-sort.
+heap as a tree after each operation, and another program counts the comparisons of each operation.
 
 | | |
 |---|---|
@@ -19,7 +18,6 @@ sort.
 | `heap.h`, `heap.c` | The min-heap of items of any size: insert, extract the minimum, peek, build from an array in linear time, and check the heap order; and `heap_sort()`, on the same heap. |
 | `priority_queue.c` | A to-do list where the smallest priority goes first, with commands to add, take out, build, sort and draw. |
 | `heap_costs.c` | Counts the comparisons of each operation for up to 100,000 keys. |
-| `sorting_times.c` | Times the heapsort next to `qsort()` and to the two sorts of [product_sorting.c](../sorting/README.md). |
 
 `heap.h` says what each function does, what it returns and what it costs.
 
@@ -40,8 +38,6 @@ In that shell:
 ```sh
 make build/heap/priority_queue && build/heap/priority_queue    # the to-do list; help lists its commands
 make build/heap/heap_costs && build/heap/heap_costs            # the comparisons of each operation
-make times                                                     # the times, in less than a minute
-build/heap/sorting_times 500 5000                              # the times for the sizes given
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments.
@@ -182,7 +178,7 @@ prints the file, the line and the condition that was false.
 - `heap_sort()` against `qsort()` on arrays of every size from 0 to 300, sorted, reversed, random and with many equal
   values, and on records larger than the buffer of the swap. It allocates nothing.
 
-`make test` also runs `sorting_times` on small sizes; it fails when a sort does not give the codes in order. The
+The [sorting bench](../sorting-bench/README.md#tests) tests `heap_sort()` next to the other sorts of the area. The
 recorded sessions in `tests/heap/` run the programs and compare what they print, as the
 [README of the area](../README.md#tests) describes:
 
@@ -205,38 +201,27 @@ recorded sessions in `tests/heap/` run the programs and compare what they print,
   order of arrival too, to get around it.
 - The array grows and never shrinks; `heap_free` gives its memory back.
 - The to-do list draws up to 31 tasks.
-- The sorts of `sorting_times` are not four ways of sorting the same thing: two move records in an array and two
-  relink the nodes of a list.
 
 ## Beyond the assignment
 
 - The heap as a tree: `build/heap/priority_queue` draws it after each operation, with the number of comparisons.
 - The comparisons of each operation for growing sizes: `build/heap/heap_costs`.
-- The heapsort against the other sorts of the area: `make times`.
+- The heapsort against the other sorts of the area, in the [sorting bench](../sorting-bench/README.md).
 
 ### The times
 
-`sorting_times` sorts the same products of 208 bytes, with codes from a fixed seed, four times. `heap_sort()` and
-`qsort()`, the one of the C library, sort an array and move the records. The insertion and the selection sort are the
-functions of [product_sorting.c](../sorting/README.md), unchanged, which sort its doubly linked list by relinking
-nodes. Each time is the processor time of the sort alone, without making the array or the list and without reading or
-printing, and it is the median of 5 runs. The programs are built with `-O2`. One run in the container, on a
-13th-generation Intel Core i7, gave:
+The [sorting bench](../sorting-bench/README.md) runs `heap_sort()` next to eight other sorts, on four kinds of input. For
+1,048,576 items of 8 bytes in random order, in its recorded run:
 
-```text
-Milliseconds to sort products of 208 bytes by code, median of 5 runs
+| Sort | Comparisons | Time |
+|---|---|---|
+| `heap_sort()` | 38,706,304 | 220 ms |
+| `merge_sort()` | 19,645,476 | 172 ms |
+| `quick_sort()` | 26,918,405 | 161 ms |
+| `qsort()` of the C library | 19,645,476 | 122 ms |
 
- products       heap sort           qsort  insertion sort  selection sort
-     1000           0.393           0.047           1.783           1.223
-     2000           0.916           0.182           8.123           5.219
-     4000           1.948           0.308          39.183          25.236
-     8000           4.215           0.766         197.831         126.247
-    16000           9.187           1.362        1341.749        1162.618
-```
-
-Twice the products take the heapsort a little more than twice the time, as $n \log n$ says, and the two sorts of the
-list at least four times, as $n^2$ says. `qsort()` is several times faster than `heap_sort()`. Another run, with the
-machine busy, gave times 1.5 to 2.5 times larger and the same order between the sorts from 1000 products on.
+The heapsort makes almost twice the comparisons of the merge sort, since each level of the heap takes two, and needs no
+memory besides the array. Unlike the quick sort, it takes $n \log n$ on the sorted input too.
 
 ## References
 

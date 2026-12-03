@@ -8,7 +8,7 @@ heaps and trees, most of them with a menu or commands in the terminal.
 | | |
 |---|---|
 | Area | Algorithms and data structures |
-| Language and tools | C11; GCC, Make, clang-format and Valgrind |
+| Language and tools | C11, and Python for the charts; GCC, Make, clang-format and Valgrind |
 | Runs in | `c-cpp` |
 
 ## Contents
@@ -31,8 +31,8 @@ shows each program run on a recorded input and says what its tests cover.
 | [queue-and-deque](queue-and-deque/) | `queues.c` | a queue and a deque of names on circular arrays, drawn after each command; the structures are in `circular_array.c`, `queue.c` and `deque.c` |
 | [heap](heap/) | `priority_queue.c` | a to-do list on a binary min-heap, drawn as a tree after each command; the heap and the heapsort are in `heap.c` |
 | | `heap_costs.c` | counts the comparisons of each operation of the heap |
-| | `sorting_times.c` | times the heapsort next to `qsort()` and the sorts of `product_sorting.c` |
 | [sorting](sorting/) | `product_sorting.c` | a doubly linked list of products, typed or filled at random, sorted by insertion or selection sort on code or price, then searched by binary search |
+| [sorting-bench](sorting-bench/) | `sorting_bench.c` | [counts the comparisons and takes the times](sorting-bench/README.md) of nine sorts on growing inputs of four kinds, and `charts.py` draws them; insertion, selection, merge and quick sort are in `sorts.c` |
 | [binary-search](binary-search/) | `binary_search.c` | reads ten values, keeps them sorted by insertion, and finds the position of a value by binary search |
 | [hashing](hashing/) | `hash_table.c` | a hash table of integers with eight buckets and chaining, with a menu to insert, search and list |
 | [binary-search-tree](binary-search-tree/) | `binary_search_tree.c` | a binary search tree: insert, remove, insert at random and print in, pre and post order |
@@ -46,7 +46,7 @@ shows each program run on a recorded input and says what its tests cover.
 
 The full explanation is in five texts: [Linear structures](../notes/linear-structures.md), on arrays, stacks
 and linked lists; [Queues and heaps](../notes/queues-and-heaps.md), on circular arrays, heaps and heapsort;
-[Sorting and searching](../notes/sorting-and-searching.md), on the two sorts, binary search and hashing;
+[Sorting and searching](../notes/sorting-and-searching.md), on four sorts, binary search and hashing;
 [Search trees](../notes/search-trees.md), on binary search trees and AVL trees; and
 [Balanced trees](../notes/balanced-trees.md), on red-black trees and B-trees.
 
@@ -60,16 +60,17 @@ In a container, from the root of the repository:
 ```sh
 ./run algorithms-and-data-structures/data-structures test     # build everything and run the tests
 ./run algorithms-and-data-structures/data-structures demo     # play the sessions of demo.sh, without input
+./run algorithms-and-data-structures/data-structures run      # measure the sorts and draw the charts
 ```
 
-`demo` plays the structures with a command program, says what each step shows and stops at the first step that
-does not print what it should. One program by hand, in this folder: `make build/hashing/hash_table && build/hashing/hash_table`.
+`demo` plays the structures with a command program and a short run of the sorting bench, says what each step
+shows and stops at the first step that does not print what it should. One program by hand, in this folder: `make build/hashing/hash_table && build/hashing/hash_table`.
 
 Natively, in this folder:
 
 | System | Requirements | Build and run |
 |---|---|---|
-| Linux | `gcc`, `make` and `valgrind` from the package manager | `make test` |
+| Linux | `gcc`, `make`, `python3` and `valgrind` from the package manager | `make test` |
 | macOS | Xcode Command Line Tools (`xcode-select --install`) and GNU coreutils, for `timeout`; Valgrind does not run on recent macOS, and the test skips it when it is missing | `make test` |
 | Windows | WSL, with the Linux requirements | `make test` |
 
@@ -82,8 +83,9 @@ prints with the recorded output next to it: `tests/stack/reverse_words/long-word
 `build/stack/reverse_words`, and `long-word.expected` what it prints. There are 53 cases. A failure shows
 the case, the exit status or the first lines of the difference.
 
-The queue, the deque, the heap, the red-black tree and the B-tree also have unit tests, in the `tests` folder of
-each one, described in its README. `make test` runs them after the cases, under Valgrind when it is installed, and then runs the demo.
+The queue, the deque, the heap, the red-black tree, the B-tree and the sorts of the bench also have unit tests,
+in the `tests` folder of each one, described in its README. `make test` runs them after the cases, under
+Valgrind when it is installed, and then the end-to-end tests of the sorting bench and the demo.
 
 - The programs run with `TERM=dumb`, where clearing the screen prints nothing.
 - The sorting program, the tree that inserts at random and the domino game seed `rand()` with the clock.

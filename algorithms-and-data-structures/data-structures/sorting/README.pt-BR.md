@@ -108,8 +108,8 @@ primeiro nó que não é maior, e leva $\Theta(n)$ numa lista ordenada. A remoç
 de achar o código. A busca binária é recursiva, então o espaço dela é a profundidade da recursão.
 
 A explicação completa está em [Ordenação e busca](../../notes/sorting-and-searching.pt-BR.md), que acompanha
-as duas ordenações nos cinco códigos do teste `random-fill`. O [heap](../heap/README.pt-BR.md#os-tempos) mede o tempo das
-duas ao lado de um heapsort.
+as duas ordenações nos cinco códigos do teste `random-fill`. A [bancada de ordenação](../sorting-bench/README.pt-BR.md)
+conta as comparações das duas e mede o tempo delas ao lado de outras sete ordenações.
 
 ## Testes
 

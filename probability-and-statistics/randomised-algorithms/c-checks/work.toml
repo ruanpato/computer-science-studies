@@ -1,0 +1,6 @@
+# The randomised algorithms beside C: keys made in Python go through the RSA program of security/rsa, and bloom.c fills the
+# Bloom filter of the README bit by bit. run-checks.sh builds both with gcc and runs them.
+toolchain = "c-cpp"
+uses = ["probability-and-statistics/randomised-algorithms/randomised", "security/rsa/rsa.c"]
+test = "sh run-checks.sh"
+clean = "rm -rf build"

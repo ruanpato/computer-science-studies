@@ -64,6 +64,7 @@ so their versions are the ones below as long as the digest does not change.
 | `python` | librosa, from PyPI, pinned in the same file with numba, llvmlite, soundfile and soxr | 1.0.1 (numba 0.68.1, llvmlite 0.50.0, soundfile 0.14.0, soxr 1.1.0) |
 | `python` | Vosk, pywhispercpp (whisper.cpp) and JiWER, from PyPI, pinned in the same file, without any model | 0.3.45, 1.5.1 and 4.0.0 |
 | `python` | Piper (`piper-tts`, GPL-3.0) with ONNX Runtime, and pyttsx3, from PyPI, pinned in the same file, without any voice | 1.8.0 (ONNX Runtime 1.32.0) and 2.99 |
+| `python` | eSpeak NG (`libespeak-ng1`, GPL-3.0-or-later), the voice of pyttsx3 | 1.52.0 (Debian 1.52.0+dfsg-5) |
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |

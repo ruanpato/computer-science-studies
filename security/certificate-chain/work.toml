@@ -1,7 +1,10 @@
 # A test certificate authority made with OpenSSL, and a verifier of certificate chains in Python, with the standard library.
-# The tests make the keys and the certificates in a temporary folder. The signatures are checked with the power of
-# mathematics-for-computing/discrete-mathematics.
+# build makes the keys and the certificates in build/pki, unless they are there. The signatures are checked with the power of
+# mathematics-for-computing/discrete-mathematics. run takes a command, such as: run cases.
 toolchain = "python"
 uses = ["mathematics-for-computing/discrete-mathematics/discrete"]
+build = "python -m chain make"
 test = "sh tests/run-tests.sh"
+run = "python -m chain"
+demo = "python -m chain demo"
 clean = "rm -rf build"

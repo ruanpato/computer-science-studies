@@ -5,6 +5,7 @@ threejs-scene/objects.js: follows prettier
 threejs-scene/sand.js: follows prettier
 threejs-scene/script.js: follows prettier
 threejs-scene/export-obj.mjs: follows prettier
+threejs-scene/export-scene.mjs: follows prettier
 threejs-scene/three-in-node.mjs: follows prettier
 threejs-scene/tests/browser.mjs: follows prettier
 threejs-scene/tests/demo.mjs: follows prettier

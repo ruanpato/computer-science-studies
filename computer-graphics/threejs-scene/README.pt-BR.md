@@ -34,6 +34,7 @@ O trabalho monta uma cena em que uma pessoa pode andar e mexer, a partir de um c
 | [build-objects.js](build-objects.js) | transforma esses dados em grupos, malhas e clipes de animação do three.js |
 | [sand.js](sand.js) | calcula a textura do chão |
 | [export-obj.mjs](export-obj.mjs) | grava os objetos como triângulos, num arquivo OBJ |
+| [export-scene.mjs](export-scene.mjs) | grava os objetos como o [rasterizador em software](../software-rasteriser/README.pt-BR.md) os lê |
 | [package.json](package.json), [package-lock.json](package-lock.json), [copy-three.sh](copy-three.sh) | a versão e a soma de verificação do three.js, e a cópia dos seus arquivos para `build/three/` |
 | [three-in-node.mjs](three-in-node.mjs), [tests/](tests/) | o three.js para o Node.js, os testes e a demonstração |
 
@@ -96,6 +97,8 @@ No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos. A página não 
 imagem para `build/three/`, e o serviço web o serve.
 
 O arquivo OBJ sai do shell do trabalho: `node export-obj.mjs` grava `bus-stop.obj` e `bus-stop.mtl` em `build/`.
+`node export-scene.mjs` grava os objetos na cena do [rasterizador em software](../software-rasteriser/README.pt-BR.md); rode-o depois de mudar o
+`objects.js`, ou os testes reclamam.
 
 ### Nativo
 
@@ -195,7 +198,7 @@ imprime o teste e o que foi achado.
 - **Um contador de quadros por segundo**, no canto; um clique nele mostra os milissegundos de um quadro, e depois a memória.
 - **Sombras**, que o painel desliga.
 - **A cena como dados e como arquivo OBJ**: o [objects.js](objects.js) não conhece o three.js, e o arquivo OBJ tem os triângulos, as normais e as cores,
-  para um programa que os desenhe sozinho, como o da [#141](https://github.com/ruanpato/computer-science-studies/issues/141).
+  para um programa que os desenhe sozinho, como o [rasterizador em software](../software-rasteriser/README.pt-BR.md).
 - **Uma demonstração em texto**: cada imagem do navegador vira 96 por 27 caracteres, ou blocos de cor num terminal que as tenha.
 
 ## Créditos

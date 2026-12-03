@@ -10,6 +10,7 @@ import { SAND_SIZE, sandPixels } from "../sand.js";
 const THREE = await import("three");
 const { createClips, createObject } = await import("../build-objects.js");
 const { toObj } = await import("../export-obj.mjs");
+const { SCENE_FILE, toScene } = await import("../export-scene.mjs");
 
 const build = (description) =>
     createObject(description, () => new THREE.MeshBasicMaterial());
@@ -197,4 +198,33 @@ test("the OBJ file of the scene has every object, and a material for each colour
     assert.deepEqual(new Set(defined), used);
     assert.equal(defined.length, used.size);
     assert.match(mtl, /newmtl f2c230\nKd 0.94902 0.76078 0.18824\n/);
+});
+
+test("the scene file of the software rasteriser has the objects of this scene", () => {
+    assert.equal(
+        readFileSync(SCENE_FILE, "utf8"),
+        toScene(OBJECTS),
+        "objects.js changed: run node export-scene.mjs, and then the tests of the rasteriser",
+    );
+    assert.equal(
+        toScene([
+            {
+                name: "a hat",
+                at: [0, 1, 0],
+                parts: [
+                    {
+                        shape: "cylinder",
+                        size: [0, 1 / 3, 1],
+                        turn: [90, 0, 0],
+                        detail: [8],
+                        color: "#ff0000",
+                    },
+                ],
+            },
+        ])
+            .split("\n")
+            .slice(1)
+            .join("\n"),
+        "# a hat\ngroup at 0 1 0\n  cylinder 0 0.33333 1 turn 90 0 0 detail 8 color #ff0000\nend\n",
+    );
 });

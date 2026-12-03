@@ -34,6 +34,7 @@ The work builds a scene that a person can move around in and play with, from a c
 | [build-objects.js](build-objects.js) | turns that data into three.js groups, meshes and animation clips |
 | [sand.js](sand.js) | computes the texture of the ground |
 | [export-obj.mjs](export-obj.mjs) | writes the objects as triangles, in an OBJ file |
+| [export-scene.mjs](export-scene.mjs) | writes the objects as the [software rasteriser](../software-rasteriser/README.md) reads them |
 | [package.json](package.json), [package-lock.json](package-lock.json), [copy-three.sh](copy-three.sh) | the version and the checksum of three.js, and the copy of its files to `build/three/` |
 | [three-in-node.mjs](three-in-node.mjs), [tests/](tests/) | three.js for Node.js, the tests and the demo |
 
@@ -96,6 +97,8 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. The page needs n
 the image to `build/three/`, and the web service serves it.
 
 The OBJ file comes from the shell of the work: `node export-obj.mjs` writes `bus-stop.obj` and `bus-stop.mtl` to `build/`.
+`node export-scene.mjs` writes the objects to the scene of the [software rasteriser](../software-rasteriser/README.md); run it after a change to
+`objects.js`, or the tests complain.
 
 ### Natively
 
@@ -195,8 +198,8 @@ A failure prints the test and what was found.
 - **A frame-rate counter**, in the corner; a click on it shows the milliseconds of a frame, and then the memory.
 - **Shadows**, which the panel turns off.
 - **The scene as data and as an OBJ file**: [objects.js](objects.js) does not know three.js, and the OBJ file has the triangles, the normals and the
-  colours, for a program that draws them by itself, such as the one of
-  [#141](https://github.com/ruanpato/computer-science-studies/issues/141).
+  colours, for a program that draws them by itself, such as the
+  [software rasteriser](../software-rasteriser/README.md).
 - **A demo in text**: each picture of the browser becomes 96 by 27 characters, or blocks of colour in a terminal that has them.
 
 ## Credits

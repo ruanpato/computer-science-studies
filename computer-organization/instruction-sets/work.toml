@@ -1,0 +1,6 @@
+# largest.s in RV32I, and the check of the code that two concept notes quote, with RARS.
+# mips/ holds the same routine in MIPS, and is a work of its own, in the image that has MARS.
+toolchain = "riscv"
+uses = ["computer-organization/accumulator-cpu", "computer-organization/digital-systems", "computer-organization/mips/assembly-exercises", "computer-organization/notes/multilevel-machine.md", "computer-organization/notes/multilevel-machine.pt-BR.md", "computer-organization/notes/risc-and-cisc.md", "computer-organization/notes/risc-and-cisc.pt-BR.md", "computer-organization/pipeline-simulator/pipesim", "computer-organization/riscv"]
+test = "perl check_notes.pl riscv"
+run = "rars largest.s"

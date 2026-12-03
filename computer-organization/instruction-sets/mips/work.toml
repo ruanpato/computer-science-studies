@@ -1,0 +1,5 @@
+# largest.s in MIPS, and the check of the code that two concept notes quote, with MARS.
+toolchain = "mips"
+uses = ["computer-organization/accumulator-cpu", "computer-organization/digital-systems", "computer-organization/instruction-sets/check_notes.pl", "computer-organization/instruction-sets/largest.s", "computer-organization/mips/assembly-exercises", "computer-organization/notes/multilevel-machine.md", "computer-organization/notes/multilevel-machine.pt-BR.md", "computer-organization/notes/risc-and-cisc.md", "computer-organization/notes/risc-and-cisc.pt-BR.md", "computer-organization/pipeline-simulator/pipesim", "computer-organization/riscv"]
+test = "perl ../check_notes.pl mips"
+run = "mars largest.s"

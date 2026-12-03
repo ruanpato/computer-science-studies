@@ -142,6 +142,9 @@ mel energies, MFCCs); `features.delta` gives the deltas; `wav.read` reads a file
 any input. `python -m speech_signal mfcc <input> --csv <file>` writes the coefficients for a program in
 another language.
 
+[Offline speech recognition](../recognition/README.md) reads its recordings with `wav` and plays the kettle of
+`synth` to its recognisers.
+
 ## Tests
 
 `tests/run-tests.sh` runs three checks: `ruff format --check`, `ruff check` with the rules of `ruff.toml`,

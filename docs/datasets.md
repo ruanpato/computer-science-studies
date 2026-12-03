@@ -76,6 +76,11 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `rslp-portuguese` | Apache-2.0 | [LICENSE.txt of Apache Lucene 10.5.2](https://github.com/apache/lucene/blob/releases/lucene/10.5.2/LICENSE.txt) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md) and [retrieval models](../information-retrieval/retrieval-models/README.md): `portuguese.rslp`, the 242 rules of the RSLP stemmer, 12,300 bytes |
 | `portuguese-stopwords` | BSD-3-Clause | [licence of the Snowball project](https://snowballstem.org/license.html) | [inverted index for Portuguese](../information-retrieval/inverted-index/README.md) and [retrieval models](../information-retrieval/retrieval-models/README.md): `portuguese_stop.txt`, the 203 Portuguese stopwords of Snowball, 4,589 bytes |
 | `tsplib-symmetric` | none stated | [TSPLIB, with its FAQ and manual](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) | [search heuristics for the travelling salesman problem](../metaheuristics/travelling-salesman/README.md): `ALL_tsp.tar.gz`, 111 symmetric instances of TSPLIB and 32 optimal tours, 2,024,677 bytes |
+| `vosk-small-pt` | Apache-2.0 | [list of Vosk models](https://alphacephei.com/vosk/models) | [offline speech recognition](../self-study/speech/recognition/README.md): the small Portuguese model of Vosk, `vosk-model-small-pt-0.3.zip`, 32,453,112 bytes |
+| `whisper-tiny` | MIT | [card of the whisper.cpp models at the revision fetched](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the multilingual `tiny` model of Whisper for whisper.cpp, with weights of 5 bits, 32,152,673 bytes |
+| `whisper-base` | MIT | [card of the whisper.cpp models at the revision fetched](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the `base` model, converted in the same way, 59,707,625 bytes |
+| `fleurs-pt-br-dev-audio` | CC BY 4.0 | [card of FLEURS at the revision fetched](https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the recordings of the development part of FLEURS in Brazilian Portuguese, 386 WAV files in a `.tar.gz` of 247,399,617 bytes |
+| `fleurs-pt-br-dev-text` | CC BY 4.0 | [card of FLEURS at the revision fetched](https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md) | [offline speech recognition](../self-study/speech/recognition/README.md): the table with the sentence read in each recording, 225,324 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -184,6 +189,26 @@ instances, the FAQ and the manual were read on 2026-12-02, and none of them stat
 file is fetched from the university and not changed, and no instance is committed: the work has their names, their
 numbers of cities and the published optima. The paper about the library: Reinelt, G. TSPLIB—A Traveling Salesman
 Problem Library. ORSA Journal on Computing, 3(4), 376–384, 1991. https://doi.org/10.1287/ijoc.3.4.376.
+
+`vosk-small-pt` is a model for the Vosk library, published by Alpha Cephei. Its licence was read in the list of
+models on 2026-12-02. That page publishes no SHA-256: the one in `datasets.toml` was computed from the file
+downloaded on that day, whose MD5, `458c69371c5a0b9ab6ee8fa417bf89da`, is the one that the publisher gives in
+`model-list.json`. The work unpacks the model into its `build/` folder, which Git ignores.
+
+`whisper-tiny` and `whisper-base` are the files `ggml-tiny-q5_1.bin` and `ggml-base-q5_1.bin` of
+`ggerganov/whisper.cpp` on Hugging Face, at the revision `5359861c739e955e79d9a303bcbc70fb988958b1`: models of
+Whisper, by OpenAI, converted to the format of whisper.cpp with their weights rounded to 5 bits. The card of the
+files and the [README of Whisper](https://github.com/openai/whisper#license), which puts code and weights under the
+MIT licence, were read on 2026-12-02.
+
+The two `fleurs-pt-br-dev-*` entries are the development part of FLEURS in Brazilian Portuguese, by Google, at the
+revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd`: 386 readings of 147 sentences. The card, read on 2026-12-02,
+gives the licence Creative Commons Attribution 4.0 International. It does not say how many people read, and the
+table marks every reading as male. The sentences are about the news and name real people, so no recording and no
+transcript is committed: the work reports counts and rates. The work writes the recordings, converted to 16 bits,
+into its `build/` folder. The citation that the card asks for: Conneau, A.; Ma, M.; Khanuja, S.; Zhang, Y.; Axelrod,
+V.; Dalmia, S.; Riesa, J.; Rivera, C.; Bapna, A. FLEURS: Few-shot Learning Evaluation of Universal Representations
+of Speech. arXiv:2205.12446, 2022. https://arxiv.org/abs/2205.12446.
 
 ## Datasets that come with a library
 

@@ -145,6 +145,9 @@ energias mel em log, MFCC); `features.delta` dá os deltas; `wav.read` lê um ar
 qualquer entrada. `python -m speech_signal mfcc <entrada> --csv <arquivo>` grava os coeficientes para um
 programa em outra linguagem.
 
+O [reconhecimento de fala sem internet](../recognition/README.pt-BR.md) lê as suas gravações com `wav` e toca a
+chaleira de `synth` para os seus reconhecedores.
+
 ## Testes
 
 O `tests/run-tests.sh` roda três verificações: `ruff format --check`, `ruff check` com as regras do

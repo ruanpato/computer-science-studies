@@ -6,7 +6,8 @@ Small programs and a first REST API, written while learning: the subsets of a wo
 the Fibonacci numbers, troops shared among commanders, a news scraper and an API in Flask on PostgreSQL;
 a study of Bayesian updating, from the binomial to the Beta-Binomial model; Markov chains, PageRank, random
 walks and Poisson processes, simulated and exact; Markov chain Monte Carlo from scratch; hidden Markov models,
-from the likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; n-gram language
+from the likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; two offline speech
+recognisers compared by their word error rate; n-gram language
 models, a part-of-speech tagger, a subword tokenizer and word vectors of Portuguese text; linear regression three
 ways, logistic regression and
 Naive Bayes written from scratch, the validation of those models, nearest neighbours, trees and forests,
@@ -26,6 +27,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [bayesian-and-stochastic/mcmc](bayesian-and-stochastic/mcmc/README.md) | random-walk Metropolis-Hastings with a tuned step, Gibbs sampling and Hamiltonian Monte Carlo, with traces, autocorrelation, effective sample size and R-hat, on posteriors with an exact answer; detailed balance checked on a few states; compared with PyMC and ArviZ, whose summaries are saved | `python` |
 | [bayesian-and-stochastic/hidden-markov-models](bayesian-and-stochastic/hidden-markov-models/README.md) | forward and backward with scaling and with logarithms, Viterbi with its trellis drawn step by step, posterior decoding and Baum-Welch with restarts, on the weather guessed from a cat, a loaded die and a coffee machine; compared with the enumeration of every path and with NLTK | `python` |
 | [speech/signal-processing](speech/signal-processing/README.md) | WAV files, the FFT, the spectrogram, pre-emphasis and filters, the mel filter bank and MFCCs, with deltas and pitch, each written with NumPy and compared with SciPy and librosa; synthetic signals and recordings of spoken digits | `python` |
+| [speech/recognition](speech/recognition/README.md) | two offline recognisers of Portuguese, Vosk and Whisper, on the same recordings: a word error rate with its alignment, text normalisation at four levels, bootstrap intervals and real-time factors, a command that transcribes a WAV file, and what each one writes when nobody speaks; the error rate compared with JiWER | `python`, with models and recordings fetched by `tools/fetch_dataset.py` |
 | [nlp/ngram-models](nlp/ngram-models/README.md) | n-gram language models of words and letters of a Portuguese corpus, smoothed by Laplace, add-$`k`$ and Kneser-Ney, their perplexity on held-out text, generated sentences and a next-word prompt; compared with NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [machine-learning/linear-regression](machine-learning/linear-regression/README.md) | least squares by the normal equation, batch, mini-batch and stochastic gradient descent, Ridge and Lasso by coordinate descent, regularisation paths and feature scaling; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
 | [nlp/text-classification](nlp/text-classification/README.md) | sentiment classifiers on bag-of-words and TF-IDF features of unigrams and bigrams, with the Naive Bayes and the logistic regression of the work below; held-out and cross-validated scores against the majority baseline, the terms that weigh most, an error analysis and a prompt that explains each decision; compared with scikit-learn | `python`, with a dataset fetched by `tools/fetch_dataset.py` |
@@ -51,6 +53,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/bayesian-and-stochastic/mcmc demo            # three samplers and how to tell when they fail
 ./run self-study/bayesian-and-stochastic/hidden-markov-models demo   # likelihood, decoding and learning, scene by scene
 ./run self-study/speech/signal-processing demo                # from synthetic sounds to MFCCs, scene by scene
+./run self-study/speech/recognition demo                      # two recognisers, their mistakes and a kettle
 ./run self-study/nlp/ngram-models demo                       # count, smooth, measure and generate text
 ./run self-study/machine-learning/linear-regression demo          # three ways to the same line, scene by scene
 ./run self-study/nlp/text-classification demo                # features, two classifiers and their mistakes
@@ -79,6 +82,7 @@ pages recorded in its `tests/pages/`.
 | [Markov chain Monte Carlo](notes/markov-chain-monte-carlo.md) | draws instead of integrals, Metropolis-Hastings, Gibbs sampling and Hamiltonian Monte Carlo with why detailed balance makes each one work, the size of a step, and traces, autocorrelation, effective sample size and R-hat with what they cannot show |
 | [Hidden Markov models](notes/hidden-markov-models.md) | the model and its two assumptions, forward and backward on a trellis, scaling and logarithms, posteriors, Viterbi, and Baum-Welch with the argument for its growing likelihood |
 | [Speech signal processing](notes/speech-signal-processing.md) | WAV files, the DFT and the FFT, windows and the STFT, pre-emphasis and filters, the mel scale, MFCCs, deltas and pitch by autocorrelation |
+| [Speech recognition and its error rate](notes/speech-recognition.md) | recognition as a search through an acoustic model, a dictionary and a language model, and as writing by an encoder and a decoder, why the second may write what nobody said, the word error rate by alignment, text normalisation, the bootstrap over sentences and the real-time factor |
 | [N-gram language models](notes/ngram-language-models.md) | the chain rule and the Markov assumption, sentence markers, counts and maximum likelihood, Laplace and add-$`k`$, absolute discounting and Kneser-Ney with continuation counts, interpolation and backoff, perplexity and sampling |
 | [Linear regression three ways](notes/linear-regression.md) | least squares and the normal equations by Cholesky and QR, Ridge and shrinkage, gradient descent with the step 1/L and the condition number, feature scaling, mini-batches, learning-rate schedules and averaging, the Lasso by coordinate descent with the duality gap, and regularisation paths |
 | [Logistic regression and Naive Bayes](notes/logistic-regression-and-naive-bayes.md) | the cross-entropy and its gradient, the softmax, gradient descent and the gradient check, the Naive Bayes decision rule with smoothing, precision, recall, F1, the ROC curve, and calibration |

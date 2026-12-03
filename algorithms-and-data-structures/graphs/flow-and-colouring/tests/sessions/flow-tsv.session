@@ -1,0 +1,16 @@
+# Lines for another program: from, to, capacity and flow, in the order of the file.
+$ flow graphs/soup-pipes.graph Kitchen Banquet --tsv
+Kitchen	Dungeon	10	10
+Kitchen	Armoury	8	4
+Dungeon	Library	10	8
+Library	Banquet	9	9
+Armoury	Library	6	1
+Armoury	Dungeon	3	3
+Dungeon	Armoury	2	0
+Dungeon	Tower	5	5
+Tower	Belfry	4	4
+Tower	Belfry	3	1
+Belfry	Banquet	6	5
+Library	Tower	0	0
+Belfry	Belfry	12	0
+exit 0

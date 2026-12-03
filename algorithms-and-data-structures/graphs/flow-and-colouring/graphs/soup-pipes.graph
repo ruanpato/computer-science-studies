@@ -1,0 +1,15 @@
+# The soup pipes of the castle, in litres per minute. An edge is a pipe, and the soup goes one way only.
+directed
+edge Kitchen Dungeon 10
+edge Kitchen Armoury 8
+edge Dungeon Library 10
+edge Library Banquet 9
+edge Armoury Library 6
+edge Armoury Dungeon 3
+edge Dungeon Armoury 2       # whoever built these two pipes was never seen again
+edge Dungeon Tower 5
+edge Tower Belfry 4
+edge Tower Belfry 3          # the spare pipe
+edge Belfry Banquet 6
+edge Library Tower 0         # a frog lives in it
+edge Belfry Belfry 12        # a fountain, very popular in winter

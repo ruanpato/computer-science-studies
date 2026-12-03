@@ -1,0 +1,5 @@
+# A command that does not exist.
+$ flood graphs/soup-pipes.graph
+error: there is no command flood
+Run flow_and_colouring help to see the commands.
+exit 2

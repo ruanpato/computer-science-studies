@@ -1,0 +1,7 @@
+toolchain = "c-cpp"
+uses = ["algorithms-and-data-structures/graphs/shortest-paths"]
+build = "make"
+test = "make test"
+run = "build/flow_and_colouring"
+demo = "sh demo.sh"
+clean = "make clean"

@@ -1,0 +1,29 @@
+# The help lists the commands and the options.
+$ help
+Usage: flow_and_colouring <command> [<file> ...] [options]
+
+  flow <file> <source> <sink>   the maximum flow, what each edge carries, and a minimum cut, by the
+                                Edmonds-Karp algorithm. The weight of an edge is its capacity.
+  match <file>                  the largest set of edges that share no vertex, in a bipartite graph, as a flow
+  colour <file> [<vertex> ...]  a colour for each vertex, such that no edge joins two of the same colour. The
+                                greedy algorithm colours the vertices named here first, in this order.
+  compare [<vertices> ...]      how many colours each algorithm uses on random graphs; without sizes, with
+                                10, 20, 50, 100 and 200 vertices
+  help                          this text
+
+Options
+  --algorithm <name>   colour: greedy, dsatur or exact, which finds the fewest colours in a small graph. Without
+                       it, greedy and dsatur.
+  --order <name>       colour: the order of the greedy algorithm, for the vertices that the command does not
+                       name: file, as in the file, or degree, from the most neighbours to the fewest. Without it,
+                       file.
+  --steps              flow and colour: also what the algorithm does at each step
+  --tsv                flow and colour: lines for other programs to read, separated by tabs: <from> <to>
+                       <capacity> <flow> for each edge, or <vertex> <colour>
+  --seed <number>      compare: the seed of the random graphs, 125 without it
+  --no-color           no colours in the terminal; the NO_COLOR variable does the same
+
+It ends with 0 when there is an answer, with 1 when there is none (the graph of a matching is not bipartite)
+and with 2 when the command, the file or the graph is wrong. The format of the files is in the README of
+../shortest-paths.
+exit 0

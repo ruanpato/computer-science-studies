@@ -1,0 +1,5 @@
+# A name that is not in the graph gets the list of those that are.
+$ flow graphs/soup-pipes.graph Kitchen Throne
+error: graphs/soup-pipes.graph has no vertex Throne; it has Kitchen, Dungeon, Armoury, Library, Banquet, Tower, Belfry
+Run flow_and_colouring help to see the commands.
+exit 2

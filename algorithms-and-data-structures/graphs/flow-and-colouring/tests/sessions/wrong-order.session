@@ -1,0 +1,5 @@
+# DSATUR chooses its own order.
+$ colour graphs/kingdoms.graph Lake --algorithm dsatur
+error: only the greedy algorithm takes an order; dsatur chooses its own
+Run flow_and_colouring help to see the commands.
+exit 2

@@ -1,0 +1,4 @@
+# A file that is not there.
+$ match graphs/lost.graph
+error: graphs/lost.graph: cannot open the file; check its name and the folder you are in
+exit 2

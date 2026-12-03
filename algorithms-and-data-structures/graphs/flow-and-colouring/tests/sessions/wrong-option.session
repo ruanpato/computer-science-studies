@@ -1,0 +1,5 @@
+# An option of another command.
+$ flow graphs/soup-pipes.graph Kitchen Banquet --order degree
+error: the command flow does not take --order
+Run flow_and_colouring help to see the commands.
+exit 2

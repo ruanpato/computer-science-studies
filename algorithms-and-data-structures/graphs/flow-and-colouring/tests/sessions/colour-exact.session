@@ -1,0 +1,9 @@
+# The exact search finds three tents for the same wizards.
+$ colour graphs/wizard-camp.graph --algorithm exact
+The fewest possible: 3 colours
+
+  colour  vertices
+       1  Bramble, Thistle, Yarrow
+       2  Nettle, Clover
+       3  Fennel, Sorrel
+exit 0

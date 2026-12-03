@@ -1,0 +1,23 @@
+# Nothing leaves the banquet, so the flow is 0 and the cut has no edge.
+$ flow graphs/soup-pipes.graph Banquet Kitchen
+The flow from Banquet to Kitchen is 0, with 0 paths.
+
+  edge                carries  of
+  Kitchen -> Dungeon        0  10
+  Kitchen -> Armoury        0   8
+  Dungeon -> Library        0  10
+  Library -> Banquet        0   9
+  Armoury -> Library        0   6
+  Armoury -> Dungeon        0   3
+  Dungeon -> Armoury        0   2
+  Dungeon -> Tower          0   5
+  Tower -> Belfry           0   4
+  Tower -> Belfry           0   3
+  Belfry -> Banquet         0   6
+  Library -> Tower          0   0
+  Belfry -> Belfry          0  12
+
+A minimum cut has 0 edges and capacity 0, the same as the flow.
+  the side of Banquet: Banquet
+  the side of Kitchen: Kitchen, Dungeon, Armoury, Library, Tower, Belfry
+exit 0

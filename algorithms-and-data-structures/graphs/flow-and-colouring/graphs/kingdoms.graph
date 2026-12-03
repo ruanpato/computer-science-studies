@@ -1,0 +1,23 @@
+# The map of the kingdoms around the lake. An edge joins two that share a border, and have to be painted differently. The
+# painter visits them in this order.
+undirected
+vertex Moon                  # claimed by Pyjama, without a border so far
+vertex Gravel
+vertex Far-Marmalade
+vertex Teapot
+vertex Pyjama
+vertex Marmalade
+vertex Turnip
+vertex Lake
+edge Lake Marmalade
+edge Lake Turnip
+edge Lake Pyjama
+edge Lake Gravel
+edge Lake Teapot
+edge Marmalade Turnip
+edge Turnip Pyjama
+edge Pyjama Gravel
+edge Gravel Teapot
+edge Teapot Marmalade
+edge Marmalade Far-Marmalade
+edge Turnip Far-Marmalade

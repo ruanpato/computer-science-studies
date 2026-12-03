@@ -1,0 +1,5 @@
+# A command without all of its words gets its usage.
+$ flow graphs/soup-pipes.graph Kitchen
+error: the command is: flow_and_colouring flow <file> <source> <sink>
+Run flow_and_colouring help to see the commands.
+exit 2

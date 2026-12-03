@@ -1,0 +1,16 @@
+# When the couples come in together the greedy algorithm gives a table to each couple, and two tables are enough.
+$ colour graphs/masked-ball.graph
+Greedy, in the order of the file: 4 colours
+
+  colour  vertices
+       1  Count-Owl, Countess-Owl
+       2  Count-Newt, Countess-Newt
+       3  Count-Moth, Countess-Moth
+       4  Count-Crab, Countess-Crab
+
+DSATUR: 2 colours
+
+  colour  vertices
+       1  Count-Owl, Count-Newt, Count-Moth, Count-Crab
+       2  Countess-Owl, Countess-Newt, Countess-Moth, Countess-Crab
+exit 0

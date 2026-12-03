@@ -1,0 +1,5 @@
+# An algorithm that does not exist.
+$ colour graphs/kingdoms.graph --algorithm crayons
+error: there is no colouring algorithm crayons; use greedy, dsatur or exact
+Run flow_and_colouring help to see the commands.
+exit 2

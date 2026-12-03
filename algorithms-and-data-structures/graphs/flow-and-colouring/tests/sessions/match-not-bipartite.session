@@ -1,0 +1,4 @@
+# A graph with an odd cycle has no two sides, and the program shows the cycle.
+$ match graphs/kingdoms.graph
+The graph is not bipartite. It has a cycle with an odd number of edges, 3: Lake -- Gravel -- Pyjama -- Lake
+exit 1

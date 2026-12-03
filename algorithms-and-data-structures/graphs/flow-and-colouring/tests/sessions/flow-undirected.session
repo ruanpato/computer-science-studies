@@ -1,0 +1,22 @@
+# The roads of the bread round as an undirected graph: each road carries one way or the other.
+$ flow ../shortest-paths/graphs/bread-round.graph Dragon-Cave Bakery
+The flow from Dragon-Cave to Bakery is 6, with 3 paths.
+
+  edge                   carries  of
+  Square -> Bakery             4   4  cut
+  Bridge -> Bakery             2   2  cut
+  Square -> Bridge             1   1
+  Mill -> Bridge               1   8
+  Square -- Square             0   1
+  Square -- Mill               0   6
+  Castle -> Square             5   5
+  Square -- Castle             0   9
+  Swamp -> Mill                1   2
+  Castle -- Swamp              0   2
+  Dragon-Cave -> Castle        5   6
+  Dragon-Cave -> Swamp         1   3
+
+A minimum cut has 2 edges and capacity 6, the same as the flow.
+  the side of Dragon-Cave: Square, Bridge, Mill, Castle, Swamp, Dragon-Cave
+  the side of Bakery: Bakery, Lighthouse
+exit 0

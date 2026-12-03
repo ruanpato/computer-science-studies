@@ -1,0 +1,19 @@
+# DSATUR is not exact: seven wizards get four tents.
+$ colour graphs/wizard-camp.graph --algorithm dsatur --steps
+DSATUR: 4 colours
+
+  step  vertex   colours around it  neighbours without one  gets
+     1  Bramble                  0                       3     1
+     2  Nettle                   1                       2     2
+     3  Fennel                   1                       2     1
+     4  Thistle                  2                       0     3
+     5  Clover                   1                       2     2
+     6  Yarrow                   2                       1     3
+     7  Sorrel                   3                       0     4
+
+  colour  vertices
+       1  Bramble, Fennel
+       2  Nettle, Clover
+       3  Thistle, Yarrow
+       4  Sorrel
+exit 0

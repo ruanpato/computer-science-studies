@@ -1,0 +1,14 @@
+# The largest matching, and the vertices that prove that it is the largest.
+$ match graphs/quest-board.graph
+6 pairs
+  Troll -- guard-the-bridge
+  Other-Troll -- scare-tourists
+  Ghost -- haunt-the-attic
+  Dragon -- heat-the-baths
+  Vampire -- read-to-children
+  Mimic -- hold-the-luggage
+
+Without a pair: Third-Troll, night-shift, water-the-plants
+No more are possible: every edge has an end among guard-the-bridge, scare-tourists, Ghost, Dragon, Vampire, Mimic,
+and each of these can be in one pair only.
+exit 0

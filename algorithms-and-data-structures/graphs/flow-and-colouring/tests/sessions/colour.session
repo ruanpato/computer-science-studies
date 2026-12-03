@@ -1,0 +1,19 @@
+# On the map, the order of the file costs the greedy algorithm a fifth colour, and DSATUR finds the four.
+$ colour graphs/kingdoms.graph
+Greedy, in the order of the file: 5 colours
+
+  colour  vertices
+       1  Moon, Gravel, Far-Marmalade
+       2  Teapot, Pyjama
+       3  Marmalade
+       4  Turnip
+       5  Lake
+
+DSATUR: 4 colours
+
+  colour  vertices
+       1  Moon, Far-Marmalade, Lake
+       2  Gravel, Marmalade
+       3  Teapot, Turnip
+       4  Pyjama
+exit 0

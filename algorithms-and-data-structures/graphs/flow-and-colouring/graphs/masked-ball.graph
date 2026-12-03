@@ -1,0 +1,23 @@
+# The masked ball. An edge joins two guests who cannot share a table. Each count is on good terms with one countess,
+# and the couple came in together, so the couples are in the order of the list.
+undirected
+vertex Count-Owl
+vertex Countess-Owl
+vertex Count-Newt
+vertex Countess-Newt
+vertex Count-Moth
+vertex Countess-Moth
+vertex Count-Crab
+vertex Countess-Crab
+edge Count-Owl Countess-Newt
+edge Count-Owl Countess-Moth
+edge Count-Owl Countess-Crab
+edge Count-Newt Countess-Owl
+edge Count-Newt Countess-Moth
+edge Count-Newt Countess-Crab
+edge Count-Moth Countess-Owl
+edge Count-Moth Countess-Newt
+edge Count-Moth Countess-Crab
+edge Count-Crab Countess-Owl
+edge Count-Crab Countess-Newt
+edge Count-Crab Countess-Moth

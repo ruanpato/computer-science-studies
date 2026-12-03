@@ -1,0 +1,9 @@
+# The directions do not count: an edge of a directed graph joins its vertices all the same.
+$ colour ../shortest-paths/graphs/dragon-tea.graph --algorithm dsatur
+DSATUR: 3 colours
+
+  colour  vertices
+       1  wake-dragon, light-fire, fetch-water, find-teapot, pour-tea, hum-a-tune
+       2  put-on-armour, say-please, boil-water, toast-scones, wash-teapot
+       3  serve
+exit 0

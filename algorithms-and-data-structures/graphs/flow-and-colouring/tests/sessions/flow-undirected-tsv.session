@@ -1,0 +1,15 @@
+# In an undirected graph the flow is negative when an edge carries from its second vertex to the first one.
+$ flow ../shortest-paths/graphs/bread-round.graph Dragon-Cave Bakery --tsv
+Bakery	Square	4	-4
+Bakery	Bridge	2	-2
+Bridge	Square	1	-1
+Bridge	Mill	8	-1
+Square	Square	1	0
+Square	Mill	6	0
+Square	Castle	5	-5
+Square	Castle	9	0
+Mill	Swamp	2	-1
+Castle	Swamp	2	0
+Castle	Dragon-Cave	6	-5
+Swamp	Dragon-Cave	3	-1
+exit 0

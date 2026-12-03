@@ -1,0 +1,4 @@
+# A vertex with a loop would be its own neighbour, so the graph has no colouring.
+$ colour ../shortest-paths/graphs/bread-round.graph
+error: the vertex Square has a loop, so it can have no colour: it would be its own neighbour
+exit 2

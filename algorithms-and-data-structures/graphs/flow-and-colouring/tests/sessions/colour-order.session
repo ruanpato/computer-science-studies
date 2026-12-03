@@ -1,0 +1,14 @@
+# The same greedy algorithm needs two tables when the counts come first.
+$ colour graphs/masked-ball.graph Count-Owl Count-Newt Count-Moth Count-Crab
+Greedy, in the order of the command: 2 colours
+
+  colour  vertices
+       1  Count-Owl, Count-Newt, Count-Moth, Count-Crab
+       2  Countess-Owl, Countess-Newt, Countess-Moth, Countess-Crab
+
+DSATUR: 2 colours
+
+  colour  vertices
+       1  Count-Owl, Count-Newt, Count-Moth, Count-Crab
+       2  Countess-Owl, Countess-Newt, Countess-Moth, Countess-Crab
+exit 0

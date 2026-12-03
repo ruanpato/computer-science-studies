@@ -1,0 +1,17 @@
+# The quest board of the tavern. An edge joins a monster and a quest that it would do.
+undirected
+edge Troll guard-the-bridge
+edge Other-Troll guard-the-bridge
+edge Third-Troll guard-the-bridge
+edge Third-Troll scare-tourists
+edge Other-Troll scare-tourists
+edge Troll scare-tourists
+edge Ghost scare-tourists
+edge Ghost haunt-the-attic
+edge Ghost read-to-children
+edge Dragon heat-the-baths
+edge Dragon read-to-children
+edge Vampire read-to-children
+edge Vampire night-shift
+edge Mimic hold-the-luggage
+vertex water-the-plants      # nobody, ever

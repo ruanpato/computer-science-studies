@@ -1,0 +1,19 @@
+# The camp of the wizards. An edge joins two who would turn each other into a newt if they shared a tent.
+undirected
+vertex Bramble
+vertex Fennel
+vertex Thistle
+vertex Nettle
+vertex Clover
+vertex Yarrow
+vertex Sorrel
+edge Bramble Nettle
+edge Bramble Clover
+edge Bramble Sorrel
+edge Fennel Thistle
+edge Fennel Nettle
+edge Fennel Yarrow
+edge Thistle Nettle
+edge Clover Yarrow
+edge Clover Sorrel
+edge Yarrow Sorrel

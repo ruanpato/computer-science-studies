@@ -1,0 +1,10 @@
+# Lines for another program: the vertex and its colour.
+$ colour graphs/wizard-camp.graph --algorithm exact --tsv
+Bramble	1
+Fennel	3
+Thistle	1
+Nettle	2
+Clover	2
+Yarrow	1
+Sorrel	3
+exit 0

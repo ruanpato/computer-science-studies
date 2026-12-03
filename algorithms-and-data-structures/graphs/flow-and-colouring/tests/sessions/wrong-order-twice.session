@@ -1,0 +1,5 @@
+# A vertex can be in the order once.
+$ colour graphs/kingdoms.graph Lake Moon Lake
+error: the vertex Lake is in the order twice
+Run flow_and_colouring help to see the commands.
+exit 2

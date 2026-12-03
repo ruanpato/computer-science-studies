@@ -1,0 +1,39 @@
+# DSATUR starts with the lake, which has the most neighbours, and then follows the colours around each kingdom.
+$ colour graphs/kingdoms.graph --steps
+Greedy, in the order of the file: 5 colours
+
+  step  vertex         colours around it  neighbours without one  gets
+     1  Moon                           0                       0     1
+     2  Gravel                         0                       3     1
+     3  Far-Marmalade                  0                       2     1
+     4  Teapot                         1                       2     2
+     5  Pyjama                         1                       2     2
+     6  Marmalade                      2                       2     3
+     7  Turnip                         3                       1     4
+     8  Lake                           4                       0     5
+
+  colour  vertices
+       1  Moon, Gravel, Far-Marmalade
+       2  Teapot, Pyjama
+       3  Marmalade
+       4  Turnip
+       5  Lake
+
+DSATUR: 4 colours
+
+  step  vertex         colours around it  neighbours without one  gets
+     1  Lake                           0                       5     1
+     2  Marmalade                      1                       3     2
+     3  Turnip                         2                       2     3
+     4  Teapot                         2                       1     3
+     5  Gravel                         2                       1     2
+     6  Pyjama                         3                       0     4
+     7  Far-Marmalade                  2                       0     1
+     8  Moon                           0                       0     1
+
+  colour  vertices
+       1  Moon, Far-Marmalade, Lake
+       2  Gravel, Marmalade
+       3  Teapot, Turnip
+       4  Pyjama
+exit 0

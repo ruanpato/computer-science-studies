@@ -1,0 +1,4 @@
+# A negative weight is not a capacity.
+$ flow ../shortest-paths/graphs/wizard-errands.graph Farm Inn
+error: the edge from Wizard to Market has capacity -4, and a capacity is zero or more
+exit 2

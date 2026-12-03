@@ -1,0 +1,5 @@
+# A comparison of graphs that are too large.
+$ compare 5000
+error: the number of vertices has to be from 1 to 500, and not 5000
+Run flow_and_colouring help to see the commands.
+exit 2

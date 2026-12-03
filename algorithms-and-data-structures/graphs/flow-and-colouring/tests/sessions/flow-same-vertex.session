@@ -1,0 +1,4 @@
+# A flow needs two different vertices.
+$ flow graphs/soup-pipes.graph Kitchen Kitchen
+error: the source and the sink are both Kitchen, and a flow needs two different vertices
+exit 2

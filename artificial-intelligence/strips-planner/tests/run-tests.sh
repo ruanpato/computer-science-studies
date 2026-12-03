@@ -1,7 +1,7 @@
 #!/bin/sh
 # Checks the planner: format and lint, the unit tests (the actions against the schemas tried one by one, the plans
-# against every sequence of actions, the estimates against the true distances, every mistake of the files), then
-# end-to-end runs of the command line, compared with
+# against every sequence of actions, the estimates against the true distances, every mistake of the files, the
+# sessions and the numbers of the documents), then end-to-end runs of the command line, compared with
 # tests/expected/, and the demo.
 #
 #   sh tests/run-tests.sh            check

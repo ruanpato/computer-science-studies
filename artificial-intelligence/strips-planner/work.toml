@@ -1,7 +1,7 @@
 # A STRIPS planner in Python, on the search algorithms of artificial-intelligence/search-and-games;
-# tests/run-tests.sh runs the unit tests and the end-to-end runs.
+# tests/run-tests.sh runs the unit tests, the numbers of the documents and the end-to-end runs.
 toolchain = "python"
-uses = ["artificial-intelligence/search-and-games/searchgames"]
+uses = ["artificial-intelligence/notes/planning.md", "artificial-intelligence/notes/planning.pt-BR.md", "artificial-intelligence/search-and-games/searchgames"]
 test = "sh tests/run-tests.sh"
 run = "python -m strips"
 demo = "sh demo.sh"

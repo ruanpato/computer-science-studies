@@ -314,6 +314,8 @@ build/course_moves > $reference/course_moves.txt
   heuristic gets: `python -m searchgames admissible`.
 - **An animation** in the terminal: `--animate` in `solve` and `match`, with `--delay` in seconds.
 
+Breadth-first search and A* of this work also find the plans of the [STRIPS planner](../strips-planner/README.md).
+
 ## References
 
 - RUSSELL, S.; NORVIG, P. Artificial intelligence: a modern approach. 3. ed. Prentice Hall, 2010.

@@ -8,8 +8,9 @@ its numbers. Bayesian networks, with exact answers by enumeration and by variabl
 by sampling. Search and game playing on the two games of this repository: A* with admissible heuristics on the
 board of the minesweeper, and minimax with alpha-beta pruning on dominoes. An expert system shell with rules in
 plain text, forward and backward chaining, and explanations of its reasoning. A fuzzy controller with Mamdani
-inference, whose every step can be followed and whose last one is also computed exactly. Each folder below is a
-work of its own, with its README and its tests.
+inference, whose every step can be followed and whose last one is also computed exactly. A STRIPS planner that
+finds the actions to a goal from a description of what each one does. Each folder below is a work of its own, with
+its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -18,6 +19,7 @@ work of its own, with its README and its tests.
 | [search-and-games](search-and-games/README.md) | the `searchgames` package in Python: breadth-first search, uniform-cost search and A* with six heuristics for a sapper who disarms the board of the minesweeper, each heuristic compared with the exact cost of every state; minimax, alpha-beta with move ordering and iterative deepening for dominoes; a player that does not see the hidden pieces, the player of the game in C, a tournament and a game to play in the terminal | `python` |
 | [expert-system](expert-system/README.md) | the `expert` package in Python: a text format for facts and if-then rules, with every mistake reported by line; forward chaining; backward chaining that asks for unknown facts and survives rules in a circle; answers to how, why and why not; a check for rules that never fire, drawings of the reasoning, and three invented knowledge bases with their cases | `python` |
 | [fuzzy-controller](fuzzy-controller/README.md) | the `fuzzy` package in Python and NumPy: controllers in plain text, with triangular and trapezoidal sets and if-then rules; Mamdani inference shown step by step, five methods of defuzzification and an exact centroid to measure the error of sampling; a check for readings without a rule, a measurement of where the output goes against the rules, charts of the sets and of the control surface, and the fan of a brigadeiro stall simulated for an afternoon | `python` |
+| [strips-planner](strips-planner/README.md) | the `strips` package in Python: a text format for what can be true and what can be done, with every mistake reported by line; grounding; breadth-first search and A* with four estimates, on the search of search-and-games, with the states that each one expands and the estimates measured against the true distance of every state; a validator of plans written apart; the blocks world drawn and animated, the Sussman anomaly, deliveries by a kombi and a goat, and a tray that counting goals does not see | `python` |
 
 From the root of the repository:
 
@@ -32,6 +34,7 @@ From the root of the repository:
 ./run artificial-intelligence/search-and-games run play     # play dominoes against the computer
 ./run artificial-intelligence/expert-system run consult knowledge/pamonha-car.rules   # find out why a car is silent
 ./run artificial-intelligence/fuzzy-controller run simulate controllers/brigadeiro-stall.fuzzy   # an afternoon of a fuzzy fan
+./run artificial-intelligence/strips-planner run animate worlds/blocks/fridge.problem   # get the cake from under the lunchboxes
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of each work gives the native
@@ -47,5 +50,6 @@ commands.
 | [Game playing](notes/game-playing.md) | minimax, evaluation functions and depth limits, alpha-beta with a tree worked by hand, move ordering and iterative deepening, and what to do with hidden pieces |
 | [Rule-based systems](notes/rule-based-systems.md) | knowledge apart from the program, facts, rules, semantic networks and frames, forward and backward chaining with one case followed through both, rules in a circle, how and why, choosing a strategy, and the way from here to Prolog |
 | [Fuzzy control](notes/fuzzy-control.md) | sets with degrees and their operations, linguistic variables, Mamdani inference worked by hand, ways to defuzzify, the integral and the error of sampling it, why rules that agree may give an output that does not, and the controller in a loop |
+| [Planning](notes/planning.md) | kinds of agents, STRIPS and the frame problem, grounding, how many states the blocks world has and how hard it is, when counting goals gives a shortest plan, estimates from the problem without deletes worked by hand, goals that undo each other, and why to check a plan apart |
 
 The books and papers are in the [artificial intelligence references](../docs/references/artificial-intelligence.md).

@@ -317,6 +317,8 @@ build/course_moves > $reference/course_moves.txt
   quanto cada heurística se aproxima: `python -m searchgames admissible`.
 - **Uma animação** no terminal: `--animate` em `solve` e em `match`, com `--delay` em segundos.
 
+A busca em largura e o A* deste trabalho também encontram os planos do [planejador STRIPS](../strips-planner/README.pt-BR.md).
+
 ## Referências
 
 - RUSSELL, S.; NORVIG, P. Artificial intelligence: a modern approach. 3. ed. Prentice Hall, 2010.

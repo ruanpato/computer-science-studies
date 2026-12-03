@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -17,6 +18,9 @@ import java.util.Set;
 final class StoreFile {
     private static final String FORMAT = "store-system";
     private static final String VERSION = "1";
+
+    /** The fields that the record of every product has: "product", kind, name, stock and price. */
+    private static final int PRODUCT_FIELDS = 5;
 
     private StoreFile() {}
 
@@ -191,36 +195,52 @@ final class StoreFile {
         }
     }
 
-    /** Builds a product from a record: the kind named there picks the class. */
+    /** Builds a product from a record: the kind named there picks the factory. */
     private static Product product(List<String> fields) {
-        if (fields.size() < 5) {
-            need(fields, 5);
+        if (fields.size() < PRODUCT_FIELDS) {
+            need(fields, PRODUCT_FIELDS);
         }
-        String kind = fields.get(1);
-        String name = fields.get(2);
-        int stock = wholeNumber("stock", fields.get(3));
-        Money price = Money.of(fields.get(4));
-        switch (kind) {
-            case "Drink":
-                need(fields, 7);
-                return new Drink(name, fields.get(5), volume(fields.get(6)), stock, price);
-            case "Returnable drink":
-                need(fields, 8);
-                return new ReturnableDrink(
-                        name,
-                        fields.get(5),
-                        volume(fields.get(6)),
-                        stock,
-                        price,
-                        Money.of(fields.get(7)));
-            case "Snack":
-                need(fields, 6);
-                return new Snack(name, fields.get(5), stock, price);
-            default:
-                throw new InvalidValueException(
-                        "\""
-                                + kind
-                                + "\" is not a kind of product. The kinds are Drink, Returnable drink and Snack.");
+        ProductData data = new ProductFields(fields);
+        ProductFactory factory = ProductFactory.ofKind(fields.get(1));
+        need(fields, PRODUCT_FIELDS + factory.ownValues());
+        return factory.create(fields.get(2), data);
+    }
+
+    /** The values of a product as its record has them: the ones of its kind are at the end. */
+    private static final class ProductFields implements ProductData {
+        private final int stock;
+        private final Money price;
+        private final Iterator<String> ownValues;
+
+        ProductFields(List<String> fields) {
+            stock = wholeNumber("stock", fields.get(3));
+            price = Money.of(fields.get(4));
+            ownValues = fields.subList(PRODUCT_FIELDS, fields.size()).iterator();
+        }
+
+        @Override
+        public String text(String question) {
+            return ownValues.next();
+        }
+
+        @Override
+        public double measure(String question, String name) {
+            return number(name, ownValues.next());
+        }
+
+        @Override
+        public Money money(String question) {
+            return Money.of(ownValues.next());
+        }
+
+        @Override
+        public int stock() {
+            return stock;
+        }
+
+        @Override
+        public Money price() {
+            return price;
         }
     }
 
@@ -276,11 +296,12 @@ final class StoreFile {
         }
     }
 
-    private static double volume(String text) {
+    private static double number(String what, String text) {
         try {
             return Double.parseDouble(text);
         } catch (NumberFormatException e) {
-            throw new InvalidValueException("The volume must be a number, not \"" + text + "\".");
+            throw new InvalidValueException(
+                    "The " + what + " must be a number, not \"" + text + "\".");
         }
     }
 

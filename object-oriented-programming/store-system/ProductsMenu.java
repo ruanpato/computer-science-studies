@@ -78,58 +78,26 @@ class ProductsMenu {
      * not exist, a value the product refuses or a name already taken leave the catalog as it was.
      */
     public void registerProduct() {
-        System.out.print(
-                "\n\n|   Kinds of product: 1) Drink, 2) Returnable drink, 3) Snack|\n|   Kind: ");
+        ProductFactory[] factories = ProductFactory.values();
+        System.out.print("\n\n|   Kinds of product:");
+        for (int i = 0; i < factories.length; i++) {
+            System.out.print((i == 0 ? " " : ", ") + (i + 1) + ") " + factories[i].kind());
+        }
+        System.out.print("|\n|   Kind: ");
         int kind = Input.nextInt(in);
-        if (kind < 1 || kind > 3) {
+        if (kind < 1 || kind > factories.length) {
             System.out.print("|\n" + Line.problem("There is no kind " + kind + ".") + "\n\n\n");
             return;
         }
         System.out.print("|\n|   Enter the data of the product:|\n|   Name: ");
         String name = Input.lineAfterNumber(in);
         try {
-            catalog.add(readProduct(kind, name));
+            catalog.add(factories[kind - 1].create(name, new ProductQuestions(in)));
             System.out.print("|\n\n\n");
         } catch (InvalidValueException | DuplicateProductException e) {
             System.out.print(
                     "|\n" + Line.problem("Product not registered. " + e.getMessage()) + "\n\n\n");
         }
-    }
-
-    /**
-     * Reads the rest of the data of a product of the kind given and builds it. The kind typed is
-     * the only place where the menu tells the kinds apart.
-     */
-    private Product readProduct(int kind, String name) {
-        if (kind == 3) {
-            System.out.print("|\n|   Filling: ");
-            String filling = in.nextLine();
-            int stock = readStock();
-            Money price = readPrice();
-            return new Snack(name, filling, stock, price);
-        }
-        System.out.print("|\n|   Alcohol content: ");
-        String content = in.nextLine();
-        System.out.print("|\n|   Quantity (In ml): ");
-        double volume = Input.nextDouble(in);
-        int stock = readStock();
-        Money price = readPrice();
-        if (kind == 1) {
-            return new Drink(name, content, volume, stock, price);
-        }
-        System.out.print("|\n|   Bottle deposit: $");
-        Money deposit = Input.nextMoney(in);
-        return new ReturnableDrink(name, content, volume, stock, price, deposit);
-    }
-
-    private int readStock() {
-        System.out.print("|\n|   Quantity in stock: ");
-        return Input.nextInt(in);
-    }
-
-    private Money readPrice() {
-        System.out.print("|\n|   Price: $");
-        return Input.nextMoney(in);
     }
 
     public void restockProduct() {

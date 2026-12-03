@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from synthesis import data
 from synthesis.engines import Speech
 from synthesis.siblings import audio, signal_terminal, spectral
 
@@ -30,7 +31,12 @@ def text(voices: dict[str, Speech], width: int = 72, height: int = 10) -> list[s
 
 
 def svg(voices: dict[str, Speech], title: str, path: Path) -> Path:
-    import matplotlib
+    try:
+        import matplotlib
+    except ImportError as error:
+        raise data.DataError(
+            "an SVG file needs matplotlib; without --svg the picture is text"
+        ) from error
 
     matplotlib.use("svg")
     import matplotlib.pyplot as plt

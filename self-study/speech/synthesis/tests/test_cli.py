@@ -1,6 +1,7 @@
 """The terminal interface from end to end, in a temporary folder."""
 
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -81,6 +82,8 @@ class Commands(unittest.TestCase):
         status, text = call("spectrogram", "5")
         self.assertEqual(status, 0)
         self.assertIn("bip-bop, ", text)
+        if importlib.util.find_spec("matplotlib") is None:
+            self.skipTest("matplotlib is not installed")
         path = self.folder / "five.svg"
         self.assertEqual(call("spectrogram", "5", "--svg", str(path))[0], 0)
         self.assertIn("<svg", path.read_text("utf-8"))

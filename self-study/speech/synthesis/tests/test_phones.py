@@ -34,7 +34,7 @@ WORDS = {
     "campo": "k 'ã p u",
     "bem": "b 'ẽ j",
     "sol": "s 'o w",
-    "táxi": "t 'a x i",
+    "xícara": "x 'i k a r a",
     "exame": "e z 'a m i",
     "nascer": "n a s 'e r",
     "homem": "'o m ẽ j",

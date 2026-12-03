@@ -72,7 +72,6 @@ def show_phones(text: str, with_espeak: bool, style: Style) -> list[str]:
             *wer.show(steps),
         ]
         found = wer.count(steps)
-        lines += ["", "eSpeak NG above, the rules of this work below", *wer.show(steps)]
         lines.append(
             style.bold(f"{found.errors} of {found.reference} phones differ: ")
             + percent(found.rate)

@@ -45,32 +45,13 @@ var App = &term.App{Name: "clocks", Usage: usage, Commands: map[string]func(*ter
 
 func init() { App.Scenes = scenes }
 
-// delays reads a flag such as 5-20.
-type delays struct{ least, most simnet.Time }
-
-func (d *delays) String() string { return fmt.Sprintf("%d-%d", d.least, d.most) }
-
-func (d *delays) Set(text string) error {
-	least, most, ok := strings.Cut(text, "-")
-	if !ok {
-		most = least
-	}
-	a, err1 := strconv.ParseInt(least, 10, 32)
-	b, err2 := strconv.ParseInt(most, 10, 32)
-	if err1 != nil || err2 != nil || a < 1 || b < a {
-		return fmt.Errorf("the delays go from a number of 1 or more to another one, as in 5-20")
-	}
-	d.least, d.most = simnet.Time(a), simnet.Time(b)
-	return nil
-}
-
 // chat has the flags of a run with clocks.
 type chat struct {
 	processes, crashes *int
 	until              *int64
 	loss               *float64
 	seed               *uint64
-	delay              delays
+	delay              script.Delay
 }
 
 func chatFlags(f *flag.FlagSet, until int64) *chat {
@@ -80,7 +61,7 @@ func chatFlags(f *flag.FlagSet, until int64) *chat {
 		until:     f.Int64("until", until, "`tick` at which the run ends; with events it goes on until all have arrived"),
 		loss:      f.Float64("loss", 0, "`part` of the messages that get lost"),
 		seed:      f.Uint64("seed", 1, "seed (`number`)"),
-		delay:     delays{2, 20},
+		delay:     script.Delay{Least: 2, Most: 20},
 	}
 	f.Var(&c.delay, "delay", "`least-most` ticks that a message takes")
 	return c
@@ -92,7 +73,7 @@ func (c *chat) run(words []string) (*simnet.Network, *clock.History, error) {
 		return nil, nil, term.Wrong("a part is between 0 and 1")
 	}
 	var fixed simnet.Time // the delay that a script gives to the message that is being sent
-	o := simnet.Options{Seed: *c.seed, MinDelay: c.delay.least, MaxDelay: c.delay.most, Loss: *c.loss,
+	o := simnet.Options{Seed: *c.seed, MinDelay: c.delay.Least, MaxDelay: c.delay.Most, Loss: *c.loss,
 		Route: func(_ simnet.Message, delay simnet.Time) (simnet.Time, bool) { return cmp.Or(fixed, delay), true }}
 	if len(words) == 0 {
 		if *c.processes < 1 || *c.processes > len(scenario.Names) {

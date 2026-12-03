@@ -31,7 +31,7 @@ func elect(r *term.Run, args []string) (int, error) {
 	from := f.Int64("from", -1, "first `tick` to show; without it, the one of the first event")
 	all := f.Bool("all", false, "show the heartbeats and the acknowledgements too")
 	svg := f.String("svg", "", "`file` for a space-time diagram")
-	delay := delays{5, 20}
+	delay := script.Delay{Least: 5, Most: 20}
 	f.Var(&delay, "delay", "`least-most` ticks that a message really takes")
 	words, err := term.Parse(f, args, 0, -1)
 	if err != nil {
@@ -48,7 +48,7 @@ func elect(r *term.Run, args []string) (int, error) {
 	if err != nil {
 		return term.Error, term.Wrong("%w", err)
 	}
-	o := simnet.Options{Seed: *seed, MinDelay: delay.least, MaxDelay: delay.most, Stamp: clock.New(*n).Stamp}
+	o := simnet.Options{Seed: *seed, MinDelay: delay.Least, MaxDelay: delay.Most, Stamp: clock.New(*n).Stamp}
 	w := simnet.New(o)
 	for i := range *n {
 		w.Add(fmt.Sprintf("p%d", i+1), election.Boot(c))
@@ -98,7 +98,7 @@ func elect(r *term.Run, args []string) (int, error) {
 			return status, err
 		}
 	}
-	return judge(r, w, election.Judge(w, max(delay.most, c.Limit))), nil
+	return judge(r, w, election.Judge(w, max(delay.Most, c.Limit))), nil
 }
 
 func config(algorithm string, limit, heartbeat int64) (election.Config, error) {
@@ -154,7 +154,7 @@ func storm(r *term.Run, args []string) (int, error) {
 	limits := f.String("limits", "40,20,10,5", "the `limits` that the processes believe in, in ticks")
 	heartbeat := f.Int64("heartbeat", 100, "`ticks` between two signs of life of the leader")
 	seed := f.Uint64("seed", 1, "seed (`number`)")
-	delay := delays{5, 20}
+	delay := script.Delay{Least: 5, Most: 20}
 	f.Var(&delay, "delay", "`least-most` ticks that a message really takes")
 	if _, err := term.Parse(f, args, 0, 0); err != nil {
 		return term.OK, err
@@ -179,13 +179,13 @@ func storm(r *term.Run, args []string) (int, error) {
 			double := simnet.Time(0)
 			for run := range uint64(*runs) {
 				random := rand.New(rand.NewPCG(*seed, run))
-				w := simnet.New(simnet.Options{Seed: random.Uint64(), MinDelay: delay.least, MaxDelay: delay.most})
+				w := simnet.New(simnet.Options{Seed: random.Uint64(), MinDelay: delay.Least, MaxDelay: delay.Most})
 				for i := range *n {
 					w.Add(fmt.Sprintf("p%d", i+1), election.Boot(c))
 				}
 				scenario.Trouble(w, random.IntN, 10, busy)
 				w.Run(busy + calm)
-				v := election.Judge(w, max(delay.most, c.Limit))
+				v := election.Judge(w, max(delay.Most, c.Limit))
 				if v.Agreed {
 					agreed++
 				}
@@ -194,8 +194,8 @@ func storm(r *term.Run, args []string) (int, error) {
 				elections += v.Elections
 				sent += election.Total(v) - v.Messages[election.KindHeartbeat]
 			}
-			right = right || c.Limit >= delay.most
-			if c.Limit >= delay.most && (agreed < *runs || usurpers > 0 && c.Algorithm == election.Bully) {
+			right = right || c.Limit >= delay.Most
+			if c.Limit >= delay.Most && (agreed < *runs || usurpers > 0 && c.Algorithm == election.Bully) {
 				good = false
 			}
 			mean := func(x int) string { return fmt.Sprintf("%.1f", float64(x)/float64(*runs)) }
@@ -213,7 +213,7 @@ func storm(r *term.Run, args []string) (int, error) {
 	fmt.Fprintf(r.Stdout, "  %d processes, messages of %s ticks, 10 crashes or restarts in %d ticks and then %d calm ones.\n", *n, &delay, busy, calm)
 	fmt.Fprintf(r.Stdout, "  There are %d runs for each line, and the last three numbers are means.\n\n%s\n", *runs, g)
 	if right {
-		r.Verdict(good, "where the limit is %d or more, they always agree in the end, and no Bully process takes the lead below another one", delay.most)
+		r.Verdict(good, "where the limit is %d or more, they always agree in the end, and no Bully process takes the lead below another one", delay.Most)
 	}
 	if !good {
 		return term.No, nil
@@ -225,7 +225,7 @@ func messages(r *term.Run, args []string) (int, error) {
 	f := r.Flags("messages", "", "how many messages an election takes", "")
 	sizes := f.String("processes", "4,8,16,32,64", "`numbers` of processes")
 	seed := f.Uint64("seed", 1, "seed (`number`)")
-	delay := delays{5, 20}
+	delay := script.Delay{Least: 5, Most: 20}
 	f.Var(&delay, "delay", "`least-most` ticks that a message takes")
 	if _, err := term.Parse(f, args, 0, 0); err != nil {
 		return term.OK, err
@@ -240,7 +240,7 @@ func messages(r *term.Run, args []string) (int, error) {
 			name string
 			id   simnet.ID
 		}{{"the lowest", 0}, {"the next leader", simnet.ID(n - 2)}} {
-			o := simnet.Options{Seed: *seed, MinDelay: delay.least, MaxDelay: delay.most}
+			o := simnet.Options{Seed: *seed, MinDelay: delay.Least, MaxDelay: delay.Most}
 			bully := election.Count(o, election.Bully, n, who.id)
 			ring := election.Count(o, election.Ring, n, who.id)
 			g.Add(text, who.name, fmt.Sprintf("%d messages", election.Total(bully)), fmt.Sprintf("%d ticks", bully.Settled),

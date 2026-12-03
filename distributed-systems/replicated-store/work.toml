@@ -1,0 +1,8 @@
+# A replicated key-value store in Go, with primary and backups or with quorums, and a checker of its histories: the replicas command.
+toolchain = "go"
+uses = ["distributed-systems/logical-clocks"]
+build = "go build -buildvcs=false -o build/replicas ./cmd/replicas"
+test = "sh test.sh"
+run = "build/replicas"
+demo = "build/replicas demo"
+clean = "rm -rf build"

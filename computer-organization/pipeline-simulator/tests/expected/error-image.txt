@@ -1,0 +1,2 @@
+stderr: error: broken, line 1: an address or a word is not hexadecimal
+exit 2

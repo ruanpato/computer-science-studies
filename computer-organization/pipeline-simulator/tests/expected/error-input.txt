@@ -1,0 +1,2 @@
+stderr: error: at 0x00400244, ecall: a read of an integer after the end of the input; use --input
+exit 2

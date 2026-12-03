@@ -1,0 +1,46 @@
+Operands: with forwarding; 64 counters; a branch target buffer of 64 entries
+
+Conditional branches guessed right
+  program               branches    taken  not-taken    taken  backward  one-bit  two-bit
+  minimum                     27  29.63 %    70.37 %  29.63 %   70.37 %  81.48 %  77.78 %
+  swap                        24  20.83 %    79.17 %  20.83 %   79.17 %  79.17 %  83.33 %
+  sort                       207  34.30 %    65.70 %  34.30 %   65.70 %  76.33 %  80.19 %
+  factorial                   31  38.71 %    61.29 %  38.71 %   61.29 %  51.61 %  61.29 %
+  fibonacci                  179  49.72 %    50.28 %  49.72 %   50.28 %  62.57 %  51.40 %
+  multiply                     9  22.22 %    77.78 %  22.22 %   77.78 %  66.67 %  77.78 %
+  times_table                205  42.93 %    57.07 %  42.93 %   57.07 %  59.51 %  73.17 %
+  triangle                   135  43.70 %    56.30 %  43.70 %   56.30 %  62.96 %  75.56 %
+  stirling-words            2205  23.17 %    76.83 %  23.17 %   76.83 %  64.72 %  75.01 %
+  stirling-triangle          377  33.42 %    66.58 %  33.42 %   62.86 %  55.97 %  71.62 %
+  matrix-rows                544  93.75 %     6.25 %  93.75 %   93.75 %  87.50 %  93.01 %
+  matrix-columns             544  93.75 %     6.25 %  93.75 %   93.75 %  87.50 %  93.01 %
+  tatu-pantry                 25  36.00 %    64.00 %  36.00 %   64.00 %  60.00 %  72.00 %
+  tatu-tunnels                78  35.90 %    64.10 %  35.90 %   64.10 %  58.97 %  60.26 %
+  tatu-crumbs                  8  12.50 %    87.50 %  12.50 %   87.50 %  87.50 %  87.50 %
+  tatu-factorial              93  72.04 %    27.96 %  72.04 %   27.96 %  75.27 %  83.87 %
+  tatu-gcd                  2486   7.64 %    92.36 %   7.64 %   92.36 %  94.77 %  96.98 %
+  tatu-stirling-second      2200  65.23 %    34.77 %  65.23 %   34.77 %  64.64 %  74.95 %
+  all                       9377             60.32 %  39.68 %   70.32 %  75.14 %  82.36 %
+
+Cycles
+  program               instructions  not-taken  taken  backward  one-bit  two-bit
+  minimum                        191        238    265       238      232      234
+  swap                           206        252    283       252      252      250
+  sort                          1078       1336   1473      1336     1292     1276
+  factorial                      182        225    242       225      231      225
+  fibonacci                     2782       3370   3373      3370     3326     3366
+  multiply                       179        196    208       196      198      196
+  times_table                   1221       1495   1559      1495     1485     1429
+  triangle                       762        925    966       925      907      873
+  stirling-words               12939      14517  16887     14517    15051    14597
+  stirling-triangle             4470       5036   5305      5070     5116     4998
+  matrix-rows                   2676       3956   3008      3008     3072     3012
+  matrix-columns                2738       4018   3070      3070     3134     3074
+  tatu-pantry                    425        479    495       479      481      475
+  tatu-tunnels                  1260       1381   1429      1381     1389     1387
+  tatu-crumbs                    124        136    149       136      136      136
+  tatu-factorial                1624       1815   1735      1815     1727     1711
+  tatu-gcd                     10037      10818  15036     10818    10698    10588
+  tatu-stirling-second         25226      29156  27821     29156    27842    27388
+  all                          68120      79349  83304     77487    76569    75215
+exit 0

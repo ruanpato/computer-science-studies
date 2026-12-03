@@ -1,0 +1,33 @@
+  program               words  written   what it does
+  independent               5  short     five instructions that need nothing from each other
+  chain                     6  short     each instruction uses the result of the one before it
+  load-use                  5  short     a load, and an instruction that needs its value at once
+  load-gap                  6  short     the same, with one instruction in between
+  branch-taken              6  short     one branch, taken
+  branch-not-taken          6  short     one branch, not taken
+  load-branch               8  short     a load, and a branch on its value, taken
+  call                      5  short     a call and a return
+  countdown                 5  short     a loop that goes round four times
+  nested-loops              8  short     a loop of three turns inside a loop of four
+  instructions            171  short     every instruction of RV32IM on edge values
+  minimum                 254  by hand   the smallest of six values
+  swap                    252  by hand   two positions of an array exchanged
+  sort                    243  by hand   twelve values sorted by selection
+  factorial               234  by hand   5! by recursion, multiplying by shifts and adds
+  fibonacci               248  by hand   fib(10) by two recursive calls
+  multiply                291  by hand   13 x 11 by shifts and adds
+  times_table             250  by hand   the times table of 7
+  triangle                249  by hand   Floyd's triangle with five rows
+  stirling-words          522  by hand   8 rows of Stirling numbers, in 32 bits
+  stirling-triangle       570  by hand   5 rows of Stirling numbers, in 64 bits
+  matrix-rows              36  by hand   adds up a 16 x 16 matrix by rows, as in the cache simulator
+  matrix-columns           38  by hand   adds up a 16 x 16 matrix by columns, as in the cache simulator
+  tatu-pantry              66  compiled  an armadillo eats until the pantry is empty
+  tatu-tunnels            189  compiled  the dead ends of forking tunnels, by recursion
+  tatu-crumbs              57  compiled  a division by zero that ends the program with status 1
+  tatu-factorial           51  compiled  the factorials up to 12!
+  tatu-gcd                226  compiled  greatest common divisors by recursion
+  tatu-stirling-second     73  compiled  the numbers of stirling-words, compiled
+
+Run one with: python -m pipesim run sort
+exit 0

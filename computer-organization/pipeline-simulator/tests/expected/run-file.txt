@@ -1,0 +1,25 @@
+tiny
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+Output (exit status 0)
+
+Cycles
+  what                       count  where it comes from
+  instructions                   2  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards           0  decode waits for an operand
+  flushes: branches              0  the fetch followed another path
+  flushes: jumps                 0  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache             0  memory waits for a block
+  cycles                         6  3.000 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches               0  0 taken
+  guessed right                      0  -
+  mispredicted                       0  -
+  jumps (jal, jalr)                  0  always taken
+  times the fetch was sent back      0  0 instructions thrown away
+exit 0

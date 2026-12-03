@@ -1,0 +1,8 @@
+# The five-stage pipeline in Python, with the standard library and the package of the cache simulator.
+# programs/ holds the machine code it runs, and is a work of its own, in the image that has RARS.
+toolchain = "python"
+uses = ["compilers/tatu-language/samples", "computer-organization/cache-simulator", "computer-organization/riscv", "computer-organization/stirling-triangles"]
+test = "sh tests/run-tests.sh"
+run = "python -m pipesim"
+demo = "sh demo.sh"
+clean = "rm -rf build"

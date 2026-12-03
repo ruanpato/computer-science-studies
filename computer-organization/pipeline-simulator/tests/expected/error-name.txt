@@ -1,0 +1,2 @@
+stderr: error: there is no program or image file 'teapot'; `python -m pipesim list` shows the names
+exit 2

@@ -1,0 +1,28 @@
+minimum: the smallest of six values
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+Output (exit status 0)
+  | Minimum of an array. Type how many values (1 to 32), then the values, one per line.
+  | array:   30 10 20
+  | minimum: 10, first found at index 1
+
+Cycles
+  what                       count  where it comes from
+  instructions                 128  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards           6  decode waits for an operand
+  flushes: branches             10  the fetch followed another path
+  flushes: jumps                19  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache             0  memory waits for a block
+  cycles                       167  1.305 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches              15  5 taken
+  guessed right                     10  66.67 %
+  mispredicted                       5  33.33 %
+  jumps (jal, jalr)                 15  always taken
+  times the fetch was sent back     20  29 instructions thrown away
+exit 0

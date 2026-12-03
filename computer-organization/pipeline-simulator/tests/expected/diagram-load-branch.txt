@@ -1,0 +1,20 @@
+load-branch
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+                                1  2  3  4  5  6  7  8  9 10 11 12 13
+   1 addi a7, zero, 10         IF ID EX ME WB
+   2 lui t0, 0x10010              IF ID EX ME WB
+   3 lw t1, 0(t0)                    IF ID EX ME WB
+   4 beq t1, zero, 0x00400018           IF ID id EX ME WB
+   5 addi t2, zero, 1                      IF if ID --
+   6 addi t3, zero, 2                            IF --
+   7 addi t4, zero, 3                               IF ID EX ME WB
+   8 ecall                                             IF ID EX ME WB
+   9 (no instruction)                                     IF ID EX --
+  10 (no instruction)                                        IF ID --
+  11 (no instruction)                                           IF --
+
+A stage in lower case repeats the one before it: the instruction waits there. -- is an instruction thrown away.
+13 cycles = 6 instructions + 4 to fill the pipeline + 1 waiting for operands + 2 lost to branches, jumps and caches
+exit 0

@@ -1,0 +1,33 @@
+matrix-columns: adds up a 16 x 16 matrix by columns, as in the cache simulator
+Operands: with forwarding
+Predictor: backward (taken when it goes back, not taken when it goes forward)
+Data cache: 256 B, 16-byte blocks, direct-mapped: 16 lines
+  Policies: LRU replacement, write-back with write-allocate
+A miss waits 20 cycles for its block
+
+Output (exit status 0)
+  | pancakes = 3840
+
+Cycles
+  what                       count  where it comes from
+  instructions                2738  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards         256  decode waits for an operand
+  flushes: branches            578  the fetch followed another path
+  flushes: jumps                 0  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache         10260  memory waits for a block
+  cycles                     13836  5.053 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches             544  510 taken
+  guessed right                    510  93.75 %
+  mispredicted                      34  6.25 %
+  jumps (jal, jalr)                  0  always taken
+  times the fetch was sent back    578  578 instructions thrown away
+
+Caches
+  cache  accesses  hits  misses  hit rate  blocks read  written back
+  data        524    11     513    2.10 %          513           256
+exit 0

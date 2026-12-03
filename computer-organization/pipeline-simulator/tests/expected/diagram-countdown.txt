@@ -1,0 +1,28 @@
+countdown
+Operands: with forwarding
+Predictor: two-bit (a count from 0 to 3, so one odd outcome does not change a firm guess; 64 counters)
+Branch target buffer: 16 entries
+
+                                1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+   1 addi a7, zero, 10         IF ID EX ME WB
+   2 addi t0, zero, 4             IF ID EX ME WB
+   3 addi t0, t0, -1                 IF ID EX ME WB
+   4 bne t0, zero, 0x00400008           IF ID EX ME WB
+   5 ecall                                 IF ID --
+   6 (no instruction)                         IF --
+   7 addi t0, t0, -1                             IF ID EX ME WB
+   8 bne t0, zero, 0x00400008                       IF ID EX ME WB
+   9 addi t0, t0, -1                                   IF ID EX ME WB
+  10 bne t0, zero, 0x00400008                             IF ID EX ME WB
+  11 addi t0, t0, -1                                         IF ID EX ME WB
+  12 bne t0, zero, 0x00400008                                   IF ID EX ME WB
+  13 addi t0, t0, -1                                               IF ID --
+  14 bne t0, zero, 0x00400008                                         IF --
+  15 ecall                                                               IF ID EX ME WB
+  16 (no instruction)                                                       IF ID EX --
+  17 (no instruction)                                                          IF ID --
+  18 (no instruction)                                                             IF --
+
+A stage in lower case repeats the one before it: the instruction waits there. -- is an instruction thrown away.
+19 cycles = 11 instructions + 4 to fill the pipeline + 0 waiting for operands + 4 lost to branches, jumps and caches
+exit 0

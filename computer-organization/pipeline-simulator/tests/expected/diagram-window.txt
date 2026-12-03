@@ -1,0 +1,21 @@
+matrix-rows
+Operands: with forwarding
+Predictor: not-taken (never taken)
+Data cache: 64 B, 16-byte blocks, fully associative: one set of 4 lines
+  Policies: LRU replacement, write-back with write-allocate
+A miss waits 10 cycles for its block
+
+                             10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+   6 addi t1, zero, 0        WB
+   7 add t3, t0, t1          ME WB
+   8 sw t3, 0(t2)            EX ME me me me me me me me me me me WB
+   9 addi t2, t2, 4          ID EX ex ex ex ex ex ex ex ex ex ex ME WB
+  10 addi t1, t1, 1          IF ID id id id id id id id id id id EX ME WB
+  11 blt t1, s1, 0x00400018     IF if if if if if if if if if if ID EX ME WB
+  12 addi t0, t0, 1                                              IF ID --
+  13 blt t0, s1, 0x00400014                                         IF --
+  14 add t3, t0, t1                                                    IF ID
+  15 sw t3, 0(t2)                                                         IF
+
+A stage in lower case repeats the one before it: the instruction waits there. -- is an instruction thrown away.
+exit 0

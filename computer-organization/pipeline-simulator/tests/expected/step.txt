@@ -1,0 +1,35 @@
+load-branch
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+Cycle 6
+  stage  instruction                  what it does
+  IF     #5 addi t2, zero, 1          0x00400010
+  ID     #4 beq t1, zero, 0x00400018
+  EX     (bubble: data hazards)
+  ME     #3 lw t1, 0(t0)              reads 4 bytes at 0x10010000
+  WB     #2 lui t0, 0x10010           t0 = 0x10010000
+  register  instruction                  what it keeps for the next cycle
+  IF/ID     #5 addi t2, zero, 1          pc 0x00400010, word 00100393
+  ID/EX     #4 beq t1, zero, 0x00400018  t1 = 0x00000000, constant 12
+  EX/MEM    (bubble: data hazards)
+  MEM/WB    #3 lw t1, 0(t0)              t1 = 0x00000000
+
+Cycle 7
+  stage  instruction                  what it does
+  IF     #6 addi t3, zero, 2          0x00400014
+  ID     #5 addi t2, zero, 1
+  EX     #4 beq t1, zero, 0x00400018  compares
+  ME     (bubble: data hazards)
+  WB     #3 lw t1, 0(t0)              t1 = 0x00000000
+  > #4 takes t1 from MEM/WB, the result of #3
+  > #4 is taken, not as guessed
+  > #4 sends the fetch to 0x00400018; thrown away: #5, #6
+  register  instruction                  what it keeps for the next cycle
+  IF/ID     (bubble: branches)
+  ID/EX     (bubble: branches)
+  EX/MEM    #4 beq t1, zero, 0x00400018
+  MEM/WB    (bubble: data hazards)
+
+Stopped after cycle 7; the program goes on.
+exit 0

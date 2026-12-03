@@ -1,0 +1,10 @@
+  address     word      instruction
+  0x00400000  00a00893  addi a7, zero, 10
+  0x00400004  100102b7  lui t0, 0x10010
+  0x00400008  0002a303  lw t1, 0(t0)
+  0x0040000c  00030663  beq t1, zero, 0x00400018
+  0x00400010  00100393  addi t2, zero, 1
+  0x00400014  00200e13  addi t3, zero, 2
+  0x00400018  00300e93  addi t4, zero, 3
+  0x0040001c  00000073  ecall
+exit 0

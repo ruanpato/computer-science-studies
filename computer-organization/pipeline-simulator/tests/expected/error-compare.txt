@@ -1,0 +1,2 @@
+stderr: error: a comparison takes names from `list`, whose input is known
+exit 2

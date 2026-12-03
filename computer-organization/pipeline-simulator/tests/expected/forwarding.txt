@@ -1,0 +1,23 @@
+Predictor: not-taken. Stalls are cycles in which decode waits for an operand.
+
+  program               instructions  stalls without  cycles    CPI  stalls with  cycles    CPI  speed-up
+  minimum                        191             103     342  1.791           12     251  1.314     1.363
+  swap                           206             117     371  1.801            9     263  1.277     1.411
+  sort                          1078             457    1864  1.729           87    1494  1.386     1.248
+  factorial                      182              65     316  1.736            1     252  1.385     1.254
+  fibonacci                     2782            2246    5744  2.065          178    3676  1.321     1.563
+  multiply                       179             128     325  1.816            2     199  1.112     1.633
+  times_table                   1221             568    2192  1.795           33    1657  1.357     1.323
+  triangle                       762             349    1370  1.798           24    1045  1.371     1.311
+  stirling-words               12939            2042   18997  1.468            2   16957  1.311     1.120
+  stirling-triangle             4470            2490    7965  1.782          117    5592  1.251     1.424
+  matrix-rows                   2676            2157    5857  2.189          256    3956  1.478     1.481
+  matrix-columns                2738            2240    6002  2.192          256    4018  1.467     1.494
+  tatu-pantry                    425             384     882  2.075           25     523  1.231     1.686
+  tatu-tunnels                  1260             627    2104  1.670           29    1506  1.195     1.397
+  tatu-crumbs                    124              58     203  1.637            0     145  1.169     1.400
+  tatu-factorial                1624             956    2984  1.837            0    2028  1.249     1.471
+  tatu-gcd                     10037            3430   15666  1.561          189   12425  1.238     1.261
+  tatu-stirling-second         25226           10242   41795  1.657            0   31553  1.251     1.325
+  all                          68120           28659  114979  1.688         1220   87540  1.285     1.313
+exit 0

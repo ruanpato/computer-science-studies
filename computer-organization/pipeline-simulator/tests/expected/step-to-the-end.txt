@@ -1,0 +1,45 @@
+chain
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+Cycle 9
+  stage  instruction          what it does
+  IF     #9 (no instruction)  0x00400020
+  ID     #8 (no instruction)
+  EX     #7 (no instruction)
+  ME     #6 ecall             serves the system call
+  WB     #5 xor t3, t2, t1    t3 = 0x0000000f
+  register  instruction                  what it keeps for the next cycle
+  IF/ID     (bubble: the program ended)
+  ID/EX     (bubble: the program ended)
+  EX/MEM    (bubble: the program ended)
+  MEM/WB    #6 ecall                     a0 = 0x00000000
+
+Cycle 10
+  stage  instruction                  what it does
+  IF     (bubble: the program ended)
+  ID     (bubble: the program ended)
+  EX     (bubble: the program ended)
+  ME     (bubble: the program ended)
+  WB     #6 ecall                     a0 = 0x00000000
+  > the program ends
+
+Cycles
+  what                       count  where it comes from
+  instructions                   6  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards           0  decode waits for an operand
+  flushes: branches              0  the fetch followed another path
+  flushes: jumps                 0  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache             0  memory waits for a block
+  cycles                        10  1.667 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches               0  0 taken
+  guessed right                      0  -
+  mispredicted                       0  -
+  jumps (jal, jalr)                  0  always taken
+  times the fetch was sent back      0  0 instructions thrown away
+exit 0

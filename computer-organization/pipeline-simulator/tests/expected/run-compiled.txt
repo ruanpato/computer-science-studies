@@ -1,0 +1,31 @@
+tatu-crumbs: a division by zero that ends the program with status 1
+Operands: with forwarding
+Predictor: not-taken (never taken)
+
+Output (exit status 1)
+  | 3 4
+  | 2 6
+  | 1 12
+  | 3:19: runtime error: division by zero
+
+Cycles
+  what                       count  where it comes from
+  instructions                 124  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards           0  decode waits for an operand
+  flushes: branches              2  the fetch followed another path
+  flushes: jumps                15  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache             0  memory waits for a block
+  cycles                       145  1.169 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches               8  1 taken
+  guessed right                      7  87.50 %
+  mispredicted                       1  12.50 %
+  jumps (jal, jalr)                 12  always taken
+  times the fetch was sent back     13  17 instructions thrown away
+
+The plain interpreter ends with the same registers, memory and output.
+exit 0

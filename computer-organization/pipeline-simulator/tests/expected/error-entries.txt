@@ -1,0 +1,2 @@
+stderr: error: a table has a power of two of entries, such as 64, not 12
+exit 2

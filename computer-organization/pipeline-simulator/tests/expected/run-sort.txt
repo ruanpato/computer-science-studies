@@ -1,0 +1,30 @@
+sort: twelve values sorted by selection
+Operands: with forwarding
+Predictor: two-bit (a count from 0 to 3, so one odd outcome does not change a firm guess; 64 counters)
+
+Output (exit status 0)
+  | Selection sort. Type how many values (0 to 32), then the values, one per line.
+  | before: 7 3 9 5 3 8 6 0 9 4 2 7
+  | after:  0 2 3 3 4 5 6 7 7 8 9 9
+
+Cycles
+  what                       count  where it comes from
+  instructions                1078  one per cycle when nothing is in the way
+  filling the pipeline           4  before the first write-back
+  stalls: data hazards          87  decode waits for an operand
+  flushes: branches            125  the fetch followed another path
+  flushes: jumps               183  jal and jalr, whose target comes late
+  stalls: instruction cache      0  fetch waits for a block
+  stalls: data cache             0  memory waits for a block
+  cycles                      1477  1.370 per instruction (CPI)
+
+Branches
+  what                           count
+  conditional branches             207  71 taken
+  guessed right                    166  80.19 %
+  mispredicted                      41  19.81 %
+  jumps (jal, jalr)                159  always taken
+  times the fetch was sent back    256  308 instructions thrown away
+
+The plain interpreter ends with the same registers, memory and output.
+exit 0

@@ -188,9 +188,9 @@ flowchart LR
 By Fermat's theorem, the exponents matter only modulo $p - 1$ and $q - 1$: $2753 \bmod 60 = 53$ and $2753 \bmod 52 = 49$. The last
 step is the Chinese remainder theorem, as in the example above, with $q^{-1} \bmod p = 38$ computed once and kept with the key:
 
-$$
+```math
 m_p = c^{\,d \bmod (p-1)} \bmod p, \quad m_q = c^{\,d \bmod (q-1)} \bmod q, \quad h = (m_p - m_q)\, q^{-1} \bmod p, \quad m = m_q + hq .
-$$
+```
 
 **Cost.** With primes of $b$ bits, the direct way makes about $2b$ squares of numbers with $2b$ bits. The halves make twice $b$
 squares of numbers with $b$ bits: as many products, each with half the digits on both sides. When the product of two numbers costs

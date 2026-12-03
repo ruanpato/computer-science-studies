@@ -24,7 +24,7 @@ every $n$, which no program can do by trying.
 |---|---|---|---|
 | matters | allowed | $n^k$ | $n$ options, $k$ times |
 | matters | not allowed | $n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$ | one option less each time |
-| does not matter | not allowed | $\binom nk = \frac{n!}{k!\,(n-k)!}$ | the line above shows each group in its $k!$ orders |
+| does not matter | not allowed | $`\binom nk = \frac{n!}{k!\,(n-k)!}`$ | the line above shows each group in its $k!$ orders |
 | does not matter | allowed | $\binom{n+k-1}{k}$ | stars and bars, below |
 
 **Stars and bars.** Write each choice as the positions of its kinds, from the smallest to the largest, and add
@@ -185,9 +185,9 @@ The long division of $x$ by $1 - x - x^2$ gives $x + x^2 + 2x^3 + 3x^4 + 5x^5 + 
 recurrence. For the closed form, $\varphi + \psi = 1$ and $\varphi\psi = -1$, so $1 - x - x^2 = (1 - \varphi x)(1 - \psi x)$. The
 fraction splits into two, and each one is a geometric series:
 
-$$
+```math
 \frac{x}{1 - x - x^2} = \frac{1}{\sqrt 5}\left(\frac{1}{1 - \varphi x} - \frac{1}{1 - \psi x}\right) = \sum_{n \ge 0} \frac{\varphi^n - \psi^n}{\sqrt 5}\, x^n .
-$$
+```
 
 This is the formula of the table. Since $\left|\psi^n / \sqrt 5\right| < \frac12$, $F_n$ is the whole number nearest to
 $\varphi^n/\sqrt 5$.

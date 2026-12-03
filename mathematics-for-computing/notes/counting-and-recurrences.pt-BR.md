@@ -27,7 +27,7 @@ e a recorrência do quicksort.
 |---|---|---|---|
 | importa | pode | $n^k$ | $n$ opções, $k$ vezes |
 | importa | não pode | $n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$ | uma opção a menos por vez |
-| não importa | não pode | $\binom nk = \frac{n!}{k!\,(n-k)!}$ | a linha de cima mostra cada grupo nas suas $k!$ ordens |
+| não importa | não pode | $`\binom nk = \frac{n!}{k!\,(n-k)!}`$ | a linha de cima mostra cada grupo nas suas $k!$ ordens |
 | não importa | pode | $\binom{n+k-1}{k}$ | estrelas e barras, abaixo |
 
 **Estrelas e barras.** Escreva cada escolha como as posições dos seus tipos, da menor para a maior, e some $0, 1, 2, \dots, k - 1$ a
@@ -188,9 +188,9 @@ A divisão longa de $x$ por $1 - x - x^2$ dá $x + x^2 + 2x^3 + 3x^4 + 5x^5 + \d
 a forma fechada, $\varphi + \psi = 1$ e $\varphi\psi = -1$, então $1 - x - x^2 = (1 - \varphi x)(1 - \psi x)$. A fração se separa em
 duas, e cada uma é uma série geométrica:
 
-$$
+```math
 \frac{x}{1 - x - x^2} = \frac{1}{\sqrt 5}\left(\frac{1}{1 - \varphi x} - \frac{1}{1 - \psi x}\right) = \sum_{n \ge 0} \frac{\varphi^n - \psi^n}{\sqrt 5}\, x^n .
-$$
+```
 
 É a fórmula da tabela. Como $\left|\psi^n / \sqrt 5\right| < \frac12$, $F_n$ é o inteiro mais próximo de $\varphi^n/\sqrt 5$.
 

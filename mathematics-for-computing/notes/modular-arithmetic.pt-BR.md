@@ -186,9 +186,9 @@ flowchart LR
 Pelo teorema de Fermat, os expoentes só importam módulo $p - 1$ e $q - 1$: $2753 \bmod 60 = 53$ e $2753 \bmod 52 = 49$. O último
 passo é o teorema chinês do resto, como no exemplo acima, com $q^{-1} \bmod p = 38$ calculado uma vez e guardado com a chave:
 
-$$
+```math
 m_p = c^{\,d \bmod (p-1)} \bmod p, \quad m_q = c^{\,d \bmod (q-1)} \bmod q, \quad h = (m_p - m_q)\, q^{-1} \bmod p, \quad m = m_q + hq .
-$$
+```
 
 **Custo.** Com primos de $b$ bits, o caminho direto faz cerca de $2b$ quadrados de números com $2b$ bits. As metades fazem duas
 vezes $b$ quadrados de números com $b$ bits: a mesma quantidade de produtos, cada um com metade dos dígitos dos dois lados. Quando o

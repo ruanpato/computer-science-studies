@@ -1,0 +1,5 @@
+problem fridge: the cake is under the lunchboxes
+domain blocks
+objects beans, soup, mystery, cake
+start clear(beans), on(beans, soup), on(soup, mystery), on(mystery, cake), on-table(cake), hand-empty
+goal on(cake, beans), on(beans, soup), on(soup, mystery)

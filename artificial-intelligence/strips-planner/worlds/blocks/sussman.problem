@@ -1,0 +1,6 @@
+problem sussman: the Sussman anomaly
+domain blocks
+objects a, b, c
+start on-table(a), on(c, a), clear(c)
+start on-table(b), clear(b), hand-empty
+goal on(a, b), on(b, c)

@@ -1,0 +1,28 @@
+# The blocks world: a table with room for every block, and one hand.
+domain blocks: blocks on a table, and a hand that holds one at a time
+
+predicate on(x, y): {x} is on {y}
+predicate on-table(x): {x} is on the table
+predicate clear(x): nothing is on {x}
+predicate holding(x): the hand holds {x}
+predicate hand-empty: the hand is empty
+
+action pick-up(x): take {x} from the table
+  needs on-table(x), clear(x), hand-empty
+  adds holding(x)
+  deletes on-table(x), clear(x), hand-empty
+
+action put-down(x): put {x} on the table
+  needs holding(x)
+  adds on-table(x), clear(x), hand-empty
+  deletes holding(x)
+
+action unstack(x, y): take {x} from the top of {y}
+  needs on(x, y), clear(x), hand-empty
+  adds holding(x), clear(y)
+  deletes on(x, y), clear(x), hand-empty
+
+action stack(x, y): put {x} on {y}
+  needs holding(x), clear(y)
+  adds on(x, y), clear(x), hand-empty
+  deletes holding(x), clear(y)

@@ -1,0 +1,11 @@
+# The kombi takes the streets, and the goat takes the stairs.
+problem lookout: lunch and a letter for the lookout, and a piano for the square
+domain delivery
+objects kombi, goat, pamonha, letter, piano, bakery, square, lookout
+start at(kombi, square), at(goat, lookout)
+start at(pamonha, bakery), at(letter, square), at(piano, bakery)
+start fits(pamonha, kombi), fits(letter, kombi), fits(piano, kombi)
+start fits(pamonha, goat), fits(letter, goat)
+start way(kombi, bakery, square), way(kombi, square, bakery)
+start way(goat, square, lookout), way(goat, lookout, square)
+goal at(pamonha, lookout), at(letter, lookout), at(piano, square)

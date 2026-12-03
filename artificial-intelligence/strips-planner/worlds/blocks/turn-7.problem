@@ -1,0 +1,5 @@
+problem turn-7: turn a tower of 7 blocks upside down
+domain blocks
+objects a, b, c, d, e, f, g
+start clear(a), on(a, b), on(b, c), on(c, d), on(d, e), on(e, f), on(f, g), on-table(g), hand-empty
+goal on(b, a), on(c, b), on(d, c), on(e, d), on(f, e), on(g, f)

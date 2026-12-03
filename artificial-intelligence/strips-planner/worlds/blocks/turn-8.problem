@@ -1,0 +1,5 @@
+problem turn-8: turn a tower of 8 blocks upside down
+domain blocks
+objects a, b, c, d, e, f, g, h
+start clear(a), on(a, b), on(b, c), on(c, d), on(d, e), on(e, f), on(f, g), on(g, h), on-table(h), hand-empty
+goal on(b, a), on(c, b), on(d, c), on(e, d), on(f, e), on(g, f), on(h, g)

@@ -1,0 +1,5 @@
+problem turn-6: turn a tower of 6 blocks upside down
+domain blocks
+objects a, b, c, d, e, f
+start clear(a), on(a, b), on(b, c), on(c, d), on(d, e), on(e, f), on-table(f), hand-empty
+goal on(b, a), on(c, b), on(d, c), on(e, d), on(f, e)

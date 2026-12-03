@@ -1,0 +1,5 @@
+problem turn-4: turn a tower of 4 blocks upside down
+domain blocks
+objects a, b, c, d
+start clear(a), on(a, b), on(b, c), on(c, d), on-table(d), hand-empty
+goal on(b, a), on(c, b), on(d, c)

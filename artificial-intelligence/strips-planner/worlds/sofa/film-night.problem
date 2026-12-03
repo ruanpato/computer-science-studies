@@ -1,0 +1,5 @@
+problem film-night: everything on the sofa before the film begins
+domain sofa
+objects popcorn, guarana, blanket
+start on-shelf, in-kitchen(popcorn), in-kitchen(guarana), in-kitchen(blanket)
+goal on-sofa(popcorn), on-sofa(guarana), on-sofa(blanket)

@@ -1,0 +1,14 @@
+# The kombi takes the streets, the goat takes the stairs, and the canoe takes the river.
+problem fair: everything for the fair on the island, and a goose for the lookout
+domain delivery
+objects kombi, goat, canoe, pamonha, guarana, drum, goose, bakery, square, pier, lookout, island
+start at(kombi, square), at(goat, lookout), at(canoe, island)
+start at(pamonha, bakery), at(guarana, square), at(drum, lookout), at(goose, island)
+start fits(pamonha, kombi), fits(guarana, kombi), fits(drum, kombi), fits(goose, kombi)
+start fits(pamonha, goat), fits(drum, goat), fits(goose, goat)
+start fits(pamonha, canoe), fits(guarana, canoe), fits(drum, canoe), fits(goose, canoe)
+start way(kombi, bakery, square), way(kombi, square, bakery)
+start way(kombi, square, pier), way(kombi, pier, square)
+start way(goat, square, lookout), way(goat, lookout, square)
+start way(canoe, pier, island), way(canoe, island, pier)
+goal at(pamonha, island), at(guarana, island), at(drum, island), at(goose, lookout)

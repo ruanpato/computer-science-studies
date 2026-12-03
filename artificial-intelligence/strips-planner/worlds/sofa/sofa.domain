@@ -1,0 +1,22 @@
+# From the kitchen to the sofa before the film begins. A trip takes one thing, or three on the tray.
+domain sofa: things to carry to the sofa, and a tray
+
+predicate in-kitchen(x): {x} is in the kitchen
+predicate on-sofa(x): {x} is on the sofa
+predicate on-shelf: the tray is on its high shelf
+predicate at-hand: the tray is at hand
+
+action carry(x): carry {x} to the sofa
+  needs in-kitchen(x)
+  adds on-sofa(x)
+  deletes in-kitchen(x)
+
+action fetch-tray: climb on a chair and get the tray
+  needs on-shelf
+  adds at-hand
+  deletes on-shelf
+
+action carry-tray(x, y, z): carry {x}, {y} and {z} on the tray
+  needs at-hand, in-kitchen(x), in-kitchen(y), in-kitchen(z), x != y, x != z, y != z
+  adds on-sofa(x), on-sofa(y), on-sofa(z)
+  deletes in-kitchen(x), in-kitchen(y), in-kitchen(z)

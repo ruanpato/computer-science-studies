@@ -1,0 +1,5 @@
+problem knot: each block on top of the other
+domain blocks
+objects a, b, c
+start on-table(a), on-table(b), on-table(c), clear(a), clear(b), clear(c), hand-empty
+goal on(a, b), on(b, a)

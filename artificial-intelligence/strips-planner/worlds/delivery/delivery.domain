@@ -1,0 +1,22 @@
+# Vehicles that carry parcels along their own ways. fits() and way() never change: they say who can do what.
+domain delivery: parcels, vehicles, and the ways that each vehicle can take
+
+predicate at(x, place): {x} is at {place}
+predicate in(parcel, vehicle): {parcel} is in {vehicle}
+predicate fits(parcel, vehicle): {vehicle} can carry {parcel}
+predicate way(vehicle, from, to): {vehicle} can go from {from} to {to}
+
+action load(parcel, vehicle, place): put {parcel} in {vehicle} at {place}
+  needs fits(parcel, vehicle), at(parcel, place), at(vehicle, place)
+  adds in(parcel, vehicle)
+  deletes at(parcel, place)
+
+action unload(parcel, vehicle, place): take {parcel} out of {vehicle} at {place}
+  needs in(parcel, vehicle), at(vehicle, place)
+  adds at(parcel, place)
+  deletes in(parcel, vehicle)
+
+action go(vehicle, from, to): {vehicle} goes from {from} to {to}
+  needs way(vehicle, from, to), at(vehicle, from)
+  adds at(vehicle, to)
+  deletes at(vehicle, from)

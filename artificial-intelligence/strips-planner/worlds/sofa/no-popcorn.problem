@@ -1,0 +1,5 @@
+problem no-popcorn: somebody ate it
+domain sofa
+objects popcorn, guarana, blanket
+start on-shelf, in-kitchen(guarana), in-kitchen(blanket)
+goal on-sofa(popcorn), on-sofa(guarana), on-sofa(blanket)

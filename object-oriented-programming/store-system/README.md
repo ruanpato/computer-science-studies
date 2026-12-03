@@ -2,12 +2,13 @@
 
 # Store system
 
-A small store in Java that sells drinks, returnable drinks and snacks, keeps its customers and employees, adds
-up its sales and saves everything to a text file, with a menu for each. The prices of the day, the warnings
-about the stock and the creation of products each follow a design pattern. Every product extends the abstract
-class `Product` and implements the interfaces `Priced` and `Printable`, so the menus handle all of them
-through the same calls, and each class answers those calls in its own way. The classes are split into three
-layers, what the store is, its files and its menus, and the rules of each one have their tests.
+A small store in Java that sells drinks, returnable drinks and snacks, keeps its customers and employees,
+reports its sales with collections and streams, and saves everything to a text file, with a menu for each. The
+prices of the day, the warnings about the stock and the creation of products each follow a design pattern. Every
+product extends the abstract class `Product` and implements the interfaces `Priced` and `Printable`, so the
+menus handle all of them through the same calls, and each class answers those calls in its own way. The classes
+are split into three layers, what the store is, its files and its menus, and the rules of each one have their
+tests.
 
 | | |
 |---|---|
@@ -68,6 +69,15 @@ Its [design patterns](#design-patterns):
 - One commit per pattern, and for each one the problem in the code before it, the structure and the trade-offs.
 - JUnit tests for each pricing policy, each notification and each product of the factory.
 
+Its [reports](#reports):
+
+- The list of the reports, the collections each one reads, and the type of collection of each use, a list, a set or a
+  map, with the reason.
+- Each report as a stream that filters, maps, sorts, groups and adds up, with lambdas and method references as its
+  conditions and comparators.
+- One report as a loop and as a stream, next to each other.
+- JUnit tests of every report on a fixed set of sales, and of the loop against the stream.
+
 ## Contents
 
 The domain, which knows no console and no file:
@@ -87,7 +97,8 @@ The domain, which knows no console and no file:
 | [Catalog.java](Catalog.java) | the products of the store, each under a name of its own: add, find, list and let someone watch the stock |
 | [Customer.java](Customer.java), [Employee.java](Employee.java) and [Company.java](Company.java) | who buys, who works, with an id from a static counter, and who runs the store |
 | [Sale.java](Sale.java) | a sale that was made: date, product, units, rule and total; it never changes |
-| [SalesReport.java](SalesReport.java) and [ProductTotal.java](ProductTotal.java) | the list of sales and the totals per product, added up in loops |
+| [SalesReport.java](SalesReport.java) | the six [reports](#reports), as lists, maps and tables; the totals per product also as a loop |
+| [Totals.java](Totals.java) and [ProductTotal.java](ProductTotal.java) | what a group of sales adds up to, and the same for one product; neither ever changes |
 | [Store.java](Store.java) | everything above in one object, and the prices of the day; `sell` takes the stock and records the sale |
 | [Money.java](Money.java) | an amount of money in decimal, with exact sums |
 | [Table.java](Table.java) | rows laid out in columns as wide as their widest cell, inside the frame of the menus |
@@ -116,12 +127,13 @@ The menus, which know the rest:
 | [ProductQuestions.java](ProductQuestions.java) | the values of a new product, asked for at the console |
 | [FileQuestion.java](FileQuestion.java) | asks for the name of a file, writes it and reports what went wrong |
 | [Line.java](Line.java) | a title, something done or a problem, with a colour at a terminal |
+| [ReportTimes.java](ReportTimes.java) | a program of its own: the [time](#when-a-parallel-stream-pays) of the loop, the stream and the parallel stream |
 
 And the scripts:
 
 | File | What it holds |
 |---|---|
-| [demo.sh](demo.sh) | a scripted session in fourteen steps |
+| [demo.sh](demo.sh) | a scripted session in sixteen steps |
 | [check-layers.sh](check-layers.sh) | compiles each layer with the layers below it only |
 | [check-colours.sh](check-colours.sh) | plays a session at a pseudo-terminal and looks for the colours |
 
@@ -172,7 +184,9 @@ Enter. Option `0` goes back, and `1938` closes the program from any menu but the
 | register and list customers, or change who buys on credit | 2) Customers menu |
 | hire and list employees | 3) Employees menu |
 | see everything in one table | 4) See everything in the store |
-| see every sale, or the totals per product | 5) Sales menu, options 1 and 2 |
+| see every sale, or the largest ones | 5) Sales menu, options 1 and 5 |
+| see the totals per product, per kind or per day | 5) Sales menu, options 2, 3 and 4 |
+| see the products that nobody bought | 5) Sales menu, option 6 |
 | save the store, or open one that was saved | 6) Files menu, options 1 and 2 |
 | take the sales to a spreadsheet | 6) Files menu, option 3 |
 
@@ -229,10 +243,11 @@ $ printf '1\n8\n2\n2\nCoxinha de Ontem\n5\n2\nCoxinha de Ontem\n4\n0\n0\n' | ./r
 |   Total: 8.4 (20% off, 3 for the price of 2)|
 ```
 
-The sales of a store loaded from [tests/files/festa.txt](tests/files/festa.txt):
+The sales of a store loaded from [tests/files/festa.txt](tests/files/festa.txt), with the totals per product and per
+day and the largest sale:
 
 ```text
-$ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n0\n0\n' | ./run object-oriented-programming/store-system run | grep -v '^|   [0-9]*) ' | cat -s
+$ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n4\n5\n1\n0\n0\n' | ./run object-oriented-programming/store-system run | grep -v '^|   [0-9]*) ' | cat -s
 |   Main menu|
 
 |   Files menu|
@@ -252,6 +267,21 @@ $ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n0\n0\n' | ./run obj
 |   Drink       Quentão do Pajé           2     14     91|
 |   Snack       Pé de Moleque Adulto      1      9    7.5|
 |   Everything                            3     23   98.5|
+
+|   Sales menu|
+
+|   Totals per day|
+|   Day         Sales  Units  Total|
+|   2026-06-23      2     21   85.5|
+|   2026-06-24      1      2     13|
+
+|   Sales menu|
+
+|   How many sales: |
+
+|   Largest sales|
+|   When              Kind   Product          Rule        Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé  unit price     12     78|
 
 |   Sales menu|
 
@@ -316,7 +346,10 @@ classDiagram
     }
     class SalesReport {
         +byProduct(List~Sale~ sales)$ List~ProductTotal~
-        +table(List~Sale~ sales)$ Table
+        +byKind(List~Sale~ sales)$ SortedMap~String, Totals~
+        +byDay(List~Sale~ sales)$ SortedMap~LocalDate, Totals~
+        +largest(List~Sale~ sales, int count)$ List~Sale~
+        +neverSold(List~Sale~ sales, List~Product~ products)$ List~Product~
     }
     MainMenu ..> ProductsMenu
     MainMenu ..> CustomersMenu
@@ -697,6 +730,120 @@ SNACK("Snack", 1) {
 `Product.toString` is a Template Method: it is `final`, writes the shared lines of the data card in their order and
 calls `details`, which each kind fills in. It came with the hierarchy, and nothing had to change for it.
 
+### Reports
+
+The store has six reports, one in each option of the sales menu. A method of `SalesReport` works each one out as a
+list or a map, and another lays it out as a table. They read the lists of the store and change nothing.
+
+| Report | Reads | Gives | Stream operations |
+|---|---|---|---|
+| every sale | the sales | a row per sale, in the order they were made | `map` |
+| totals per product | the sales | `List<ProductTotal>`, the most money first | `collect` with `toMap`, `sorted` |
+| totals per kind | the sales | `SortedMap<String, Totals>` | `collect` with `groupingBy` and `reducing` |
+| totals per day | the sales | `SortedMap<LocalDate, Totals>` | the same |
+| largest sales | the sales | `List<Sale>`, the largest total first | `sorted`, `limit` |
+| products that nobody bought | the sales and the products | `List<Product>`, the most money in stock first | `map` and `collect` with `toSet`; then `filter` twice, `sorted` |
+
+#### The collection for each use
+
+| Collection | Where | Why |
+|---|---|---|
+| `List`, an `ArrayList` | the sales and the products of the store, and the rows of a report | The order says something: when a sale was made, or which row comes first. Two equal sales are two sales. The reports read it from the start to the end, which is what a list is quickest at. |
+| `Map`, hashed | what each product has sold so far, by name | Every sale asks what its product has so far, and the map goes straight to the answer instead of comparing names one by one. Its order does not matter, because the rows are sorted by money afterwards. |
+| `TreeMap` | the totals per kind and per day | The same question, and the keys come out in order: the alphabet for the kinds, the calendar for the days. That is the order of the report, so nothing is left to sort. |
+| `Set` | the names that were sold | The only question is whether a name is there. A product sold forty times is in it once, and with a list, each product in stock would go through the sales again. |
+
+#### The same report twice
+
+The totals per product as a loop, which `SalesReport` keeps as `byProductInALoop`:
+
+```java
+Map<String, ProductTotal> totals = new HashMap<>();
+for (Sale sale : sales) {
+    ProductTotal ofSale = new ProductTotal(sale);
+    ProductTotal before = totals.get(sale.product());
+    totals.put(sale.product(), before == null ? ofSale : before.plus(ofSale));
+}
+List<ProductTotal> rows = new ArrayList<>(totals.values());
+Collections.sort(rows);
+return rows;
+```
+
+And as a stream, which is the one that the menu uses:
+
+```java
+return sales
+        .collect(Collectors.toMap(Sale::product, ProductTotal::new, ProductTotal::plus))
+        .values()
+        .stream()
+        .sorted()
+        .collect(Collectors.toList());
+```
+
+The three arguments of `toMap` are the three decisions inside the loop: the key of a sale, what its product has when
+the sale is the first, and how to add a sale to what was there.
+
+| | Loop | Stream |
+|---|---|---|
+| reads as | what to do with each sale, in order | what the result is made of |
+| the map | created here, and its class is chosen here | created by `toMap`, which promises no class |
+| without the line that adds | `put` replaces the total, and the report is wrong without a word | `toMap` without its third argument throws an exception at the second sale of a product |
+| in a debugger | stops at a sale and shows the map so far | stops inside `plus`, with the calls of the library around it |
+| in parallel | would have to be written again | the same code, from `sales.parallelStream()` |
+
+Neither is better everywhere. The stream wins when the report is a chain of steps with names, as the products that
+nobody bought are. The loop would win if a step needed the sale before it, or had to stop and explain an error.
+
+#### Conditions and comparators
+
+A condition or an order is a value here, with a name when it deserves one:
+
+```java
+private static final Comparator<Product> MOST_MONEY_IN_STOCK_FIRST =
+        Comparator.comparing(SalesReport::moneyInStock).reversed().thenComparing(Product::name);
+```
+
+A method that already exists goes in as a reference, such as `Sale::kind`. A lambda is for what has no method, such as
+`product -> product.stock() > 0`. Products with the same money in stock follow their names, and sales with the same
+total stay in the order they were made, because `sorted` is stable for a stream that comes from a list.
+
+#### Money in a stream
+
+The sums add `Totals` with `Totals::plus`, and `Totals` adds `Money`. `summingDouble` and `mapToDouble(...).sum()`
+would be shorter and wrong: in `double`, `0.1 + 0.2` is `0.30000000000000004`. `Totals` starts at `NONE`, which
+changes nothing it is added to, and its `plus` gives the same result however the sales are grouped. Those are the
+two conditions for a stream to add in pieces, in parallel or not.
+
+#### When a parallel stream pays
+
+`ReportTimes` times the three forms on invented sales of 500 products, always the same ones. In the shell of
+`./run object-oriented-programming/store-system shell`:
+
+```text
+$ cd .. && sh build.sh store-system && sh run-main.sh store-system ReportTimes
+Totals per product, 500 products, median of 31 runs, 16 processors
+    sales          loop        stream      parallel
+      100      135.5 us      113.8 us     1042.8 us
+    10000     2613.3 us     1807.2 us     3973.8 us
+  1000000   160903.3 us   118742.3 us    56001.3 us
+```
+
+This is one of five runs in a row, the one with the middle time for the loop with a million sales, on a notebook with
+an Intel Core i7-13620H, in the container, while other programs kept the processors busy. Your numbers will be
+others. What was the same in the five runs is the shape:
+
+- **With a hundred sales the parallel stream lost, and by a lot:** it took from 5 to 13 times as long as the stream.
+  Splitting a list, handing the pieces to other threads and waiting for them costs more than the sums.
+- **With ten thousand it still lost,** at 1.5 to 3.7 times the time of the stream. In two earlier runs, with the
+  machine quieter, it was 1.1 and 2.6 times.
+- **With a million it won,** in 46% to 73% of the time of the stream. That is far from a sixteenth: each piece
+  builds a map of its own with the 500 products, the maps are merged, and the threads share the memory and, here, the
+  processors with everyone else.
+- **With ten thousand sales or more the plain stream was never slower than the loop.** One likely reason is that this
+  loop asks the map twice for each sale, with `get` and with `put`, and `toMap` asks once.
+
+A store with a counter has hundreds of sales a day. The menu uses the plain stream.
+
 ### The store file
 
 `StoreFile` writes a store as text in UTF-8, one record per line. This is
@@ -749,12 +896,13 @@ with its fields separated by semicolons:
 | the prices of a day | a class that implements `PricingPolicy`, and the list `PRICES` of `ProductsMenu` |
 | what happens when the stock changes | a class that implements `StockObserver`, and `MainMenu.open`, which adds it; only `Product.changeStock` changes the stock |
 | the kinds of product | a class, and a constant in `ProductFactory` |
-| what is reported about the sales | `SalesReport`, which gets a `List<Sale>` and returns a list or a `Table` |
+| what is reported about the sales | `SalesReport`, which gets a `List<Sale>` and returns a list, a map or a `Table`, and an option in `SalesMenu` |
 | what a store file holds | `StoreFile`, with a new version in its first line |
 
 The full explanation, with a comparison of interfaces and abstract classes in this store, is in
 [Classes, inheritance and polymorphism](../notes/classes-inheritance-and-polymorphism.md#abstract-classes-and-interfaces);
 the patterns are in [Design patterns](../notes/design-patterns.md),
+the reports in [Collections, streams and lambdas](../notes/collections-streams-and-lambdas.md),
 the exceptions are in [Exceptions and input validation](../notes/exceptions-and-input-validation.md), and the
 layers, the file and the money in [Saving objects to files](../notes/saving-objects-to-files.md).
 
@@ -764,7 +912,7 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
 ./run object-oriented-programming/store-system test
 ```
 
-- Eighteen recorded cases, in [tests/Program](tests/Program/), each a session typed into the menus; the
+- Nineteen recorded cases, in [tests/Program](tests/Program/), each a session typed into the menus; the
   [shared scripts](../README.md#shared-scripts) explain how they run.
   - `drinks`: listing, showing, selling, restocking and registering drinks works for drinks that exist and
     says when one does not.
@@ -791,6 +939,8 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
     with three policies, and a policy that does not exist.
   - `stock-changes`: the warnings of a low stock and of a product that sold out, the log with a restock, and a
     loaded store that starts with an empty log and still warns.
+  - `reports`: the reports of a store without sales and of the store in `festa.txt`, a request for the 0 largest
+    sales, which is refused, and a sale of the last product that nobody had bought.
   - `customers`: registering a customer, listing them and changing the credit of one.
   - `employees`: hiring an employee and listing them.
   - `invalid-option`: an option that does not exist shows the menu again.
@@ -798,7 +948,8 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
 
   The patterns changed the older cases in two ways only. The two new options of the products menu show in every
   case that opens it. And `drinks` typed 9 as an option that does not exist; now that 9 exists, it types 99, and
-  the store gives the same answer.
+  the store gives the same answer. The reports added their four options to every case that opens the sales menu, and
+  changed no other line.
 - Unit tests, in [tests](tests/):
   - [PricingPolicyTest.java](tests/PricingPolicyTest.java) prices each kind with each policy by hand, and checks
     for up to 200 units that no policy charges less for more nor more than the regular prices. A policy that gives
@@ -828,6 +979,10 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
   - [SalesTest.java](tests/SalesTest.java), with a clock that stands still, checks what a sale keeps, that a
     refused one is not recorded, the report and its order. After 300 random sales and restocks, the stock is
     what the sales say it should be, and the sales in another order give the same report.
+  - [SalesReportTest.java](tests/SalesReportTest.java) has nine sales with the result of every report worked out by
+    hand, among them a sale at midnight, ties, and a product that ran out. The loop, the stream and the parallel
+    stream agree on 200 drawn sets of sales and on one of 20,000. The totals per kind, per day and per product add up
+    to the whole, to the cent.
   - [StoreFileTest.java](tests/StoreFileTest.java) saves stores and reads them back identical: the sample one,
     one with the largest sale possible, and 200 whose names are made of separators, backslashes, line ends,
     accents and emoji. A file cut short at each of its bytes is refused, and 25 bad lines are reported with
@@ -877,6 +1032,12 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
   store is opened and is not saved.
 - An observer of the stock that fails with an `Error`, such as running out of memory, does stop the sale, after the
   units left the stock.
+- The reports read every sale each time, and none of them takes a period: there is no "this week".
+- A day is a day of the calendar, so a sale after midnight goes to the next day even when the store is still open from
+  the night before.
+- A product sold under two kinds, which only a file edited by hand can have, is one row with the kind of the first
+  sale in the totals per product, and counts for both kinds in the totals per kind.
+- `ReportTimes` is a stopwatch with a median, and not a benchmark harness: it tells a factor of two, and not 5%.
 - The sources compile for Java 8 and were run on Java 25 only.
 
 ## Beyond the assignment
@@ -888,7 +1049,9 @@ layers, the file and the money in [Saving objects to files](../notes/saving-obje
   [Design patterns](#design-patterns).
 - Observers that cannot break a sale, with tests that fail when the protection is taken out.
 - A log of the sales and restocks: option 9 of the products menu.
-- A scripted demo in fourteen steps, in which the program is closed and opened again between saving and loading:
+- The time of the loop, the stream and the parallel stream, with the sizes at which the parallel one loses, in
+  [When a parallel stream pays](#when-a-parallel-stream-pays).
+- A scripted demo in sixteen steps, in which the program is closed and opened again between saving and loading:
   `./run object-oriented-programming/store-system demo`.
 - The price table saved to a file: option 7 of the products menu.
 - A note on checked and unchecked exceptions, with the choice made for each exception of the store, in
@@ -914,8 +1077,9 @@ The ISBNs and where each entry was checked are in the
 - GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. Design patterns: elements of reusable object-oriented software.
   Addison-Wesley, 1995.
 - WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009.
-- ORACLE. The Java Language Specification, Java SE 25, chapters 8, 9 and 11, and sections 14.20 and
-  15.7.4.
+- ORACLE. The Java Language Specification, Java SE 25, chapters 8, 9 and 11, and sections 14.20, 15.7.4, 15.13 and
+  15.27.
 - ORACLE. Java SE 25 & JDK 25 API Specification: `InputMismatchException`, `Files`, `StandardCopyOption`,
-  `FileChannel`, `BigDecimal`, `Thread.UncaughtExceptionHandler` and `ConcurrentModificationException`.
+  `FileChannel`, `BigDecimal`, `Thread.UncaughtExceptionHandler`, `ConcurrentModificationException`, `TreeMap`,
+  `Comparator`, and the package `java.util.stream` with `Stream`, `Collectors` and `DoubleStream`.
 - SHAFRANOVICH, Y. Common Format and MIME Type for Comma-Separated Values (CSV) Files. RFC 4180, 2005.

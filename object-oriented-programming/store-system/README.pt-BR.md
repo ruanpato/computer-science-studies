@@ -3,11 +3,12 @@
 # Sistema de loja
 
 Uma pequena loja em Java que vende bebidas, bebidas retornáveis e salgados, guarda os seus clientes e
-funcionários, soma as suas vendas e salva tudo num arquivo de texto, com um menu para cada coisa. Os preços
-do dia, os avisos sobre o estoque e a criação de produtos seguem cada um um padrão de projeto. Todo produto
-estende a classe abstrata `Product` e implementa as interfaces `Priced` e `Printable`, então os menus tratam
-todos eles pelas mesmas chamadas, e cada classe responde a essas chamadas do seu jeito. As classes se dividem
-em três camadas, o que a loja é, os seus arquivos e os seus menus, e as regras de cada uma têm os seus testes.
+funcionários, tira relatórios das suas vendas com coleções e streams e salva tudo num arquivo de texto, com um
+menu para cada coisa. Os preços do dia, os avisos sobre o estoque e a criação de produtos seguem cada um um
+padrão de projeto. Todo produto estende a classe abstrata `Product` e implementa as interfaces `Priced` e
+`Printable`, então os menus tratam todos eles pelas mesmas chamadas, e cada classe responde a essas chamadas do
+seu jeito. As classes se dividem em três camadas, o que a loja é, os seus arquivos e os seus menus, e as regras
+de cada uma têm os seus testes.
 
 | | |
 |---|---|
@@ -67,6 +68,15 @@ Os seus [padrões de projeto](#padrões-de-projeto):
 - Um commit por padrão, e para cada um o problema que havia no código, a estrutura e o que se ganha e se perde.
 - Testes JUnit para cada política de preço, cada aviso e cada produto da fábrica.
 
+Os seus [relatórios](#relatórios):
+
+- A lista dos relatórios, as coleções que cada um lê, e o tipo de coleção de cada uso, uma lista, um conjunto ou um mapa,
+  com a razão.
+- Cada relatório como um stream que filtra, mapeia, ordena, agrupa e soma, com lambdas e referências a métodos como as suas
+  condições e os seus comparadores.
+- Um relatório como laço e como stream, um ao lado do outro.
+- Testes JUnit de cada relatório num conjunto fixo de vendas, e do laço contra o stream.
+
 ## Conteúdo
 
 O domínio, que não conhece console nem arquivo:
@@ -86,7 +96,8 @@ O domínio, que não conhece console nem arquivo:
 | [Catalog.java](Catalog.java) | os produtos da loja, cada um com um nome só seu: acrescentar, achar, listar e deixar alguém observar o estoque |
 | [Customer.java](Customer.java), [Employee.java](Employee.java) e [Company.java](Company.java) | quem compra, quem trabalha, com um id de um contador estático, e quem toca a loja |
 | [Sale.java](Sale.java) | uma venda feita: data, produto, unidades, regra e total; ela nunca muda |
-| [SalesReport.java](SalesReport.java) e [ProductTotal.java](ProductTotal.java) | a lista de vendas e os totais por produto, somados em laços |
+| [SalesReport.java](SalesReport.java) | os seis [relatórios](#relatórios), como listas, mapas e tabelas; os totais por produto também como laço |
+| [Totals.java](Totals.java) e [ProductTotal.java](ProductTotal.java) | quanto um grupo de vendas soma, e o mesmo para um produto; nenhum dos dois muda |
 | [Store.java](Store.java) | tudo isso num objeto só, e os preços do dia; `sell` tira do estoque e registra a venda |
 | [Money.java](Money.java) | uma quantia de dinheiro em decimal, com somas exatas |
 | [Table.java](Table.java) | linhas dispostas em colunas da largura da sua célula mais larga, dentro da moldura dos menus |
@@ -115,12 +126,13 @@ Os menus, que conhecem o resto:
 | [ProductQuestions.java](ProductQuestions.java) | os valores de um produto novo, perguntados no console |
 | [FileQuestion.java](FileQuestion.java) | pergunta o nome de um arquivo, o escreve e avisa o que deu errado |
 | [Line.java](Line.java) | um título, algo feito ou um problema, com uma cor num terminal |
+| [ReportTimes.java](ReportTimes.java) | um programa à parte: o [tempo](#quando-um-stream-paralelo-compensa) do laço, do stream e do stream paralelo |
 
 E os scripts:
 
 | Arquivo | O que tem |
 |---|---|
-| [demo.sh](demo.sh) | uma sessão roteirizada em catorze passos |
+| [demo.sh](demo.sh) | uma sessão roteirizada em dezesseis passos |
 | [check-layers.sh](check-layers.sh) | compila cada camada só com as camadas abaixo dela |
 | [check-colours.sh](check-colours.sh) | toca uma sessão num pseudoterminal e procura as cores |
 
@@ -173,7 +185,9 @@ o `0`.
 | cadastrar e listar clientes, ou mudar quem compra fiado | 2) Customers menu |
 | contratar e listar funcionários | 3) Employees menu |
 | ver tudo numa tabela só | 4) See everything in the store |
-| ver cada venda, ou os totais por produto | 5) Sales menu, opções 1 e 2 |
+| ver cada venda, ou as maiores | 5) Sales menu, opções 1 e 5 |
+| ver os totais por produto, por tipo ou por dia | 5) Sales menu, opções 2, 3 e 4 |
+| ver os produtos que ninguém comprou | 5) Sales menu, opção 6 |
 | salvar a loja, ou abrir uma que foi salva | 6) Files menu, opções 1 e 2 |
 | levar as vendas para uma planilha | 6) Files menu, opção 3 |
 
@@ -233,7 +247,7 @@ $ printf '1\n8\n2\n2\nCoxinha de Ontem\n5\n2\nCoxinha de Ontem\n4\n0\n0\n' | ./r
 As vendas de uma loja carregada de [tests/files/festa.txt](tests/files/festa.txt):
 
 ```text
-$ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n0\n0\n' | ./run object-oriented-programming/store-system run | grep -v '^|   [0-9]*) ' | cat -s
+$ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n4\n5\n1\n0\n0\n' | ./run object-oriented-programming/store-system run | grep -v '^|   [0-9]*) ' | cat -s
 |   Main menu|
 
 |   Files menu|
@@ -253,6 +267,21 @@ $ printf '6\n2\nstore-system/tests/files/festa.txt\n0\n5\n2\n0\n0\n' | ./run obj
 |   Drink       Quentão do Pajé           2     14     91|
 |   Snack       Pé de Moleque Adulto      1      9    7.5|
 |   Everything                            3     23   98.5|
+
+|   Sales menu|
+
+|   Totals per day|
+|   Day         Sales  Units  Total|
+|   2026-06-23      2     21   85.5|
+|   2026-06-24      1      2     13|
+
+|   Sales menu|
+
+|   How many sales: |
+
+|   Largest sales|
+|   When              Kind   Product          Rule        Units  Total|
+|   2026-06-23 19:05  Drink  Quentão do Pajé  unit price     12     78|
 
 |   Sales menu|
 
@@ -317,7 +346,10 @@ classDiagram
     }
     class SalesReport {
         +byProduct(List~Sale~ sales)$ List~ProductTotal~
-        +table(List~Sale~ sales)$ Table
+        +byKind(List~Sale~ sales)$ SortedMap~String, Totals~
+        +byDay(List~Sale~ sales)$ SortedMap~LocalDate, Totals~
+        +largest(List~Sale~ sales, int count)$ List~Sale~
+        +neverSold(List~Sale~ sales, List~Product~ products)$ List~Product~
     }
     MainMenu ..> ProductsMenu
     MainMenu ..> CustomersMenu
@@ -699,6 +731,120 @@ SNACK("Snack", 1) {
 `Product.toString` é um Template Method: é `final`, escreve as linhas compartilhadas da ficha na sua ordem e chama
 `details`, que cada tipo preenche. Ele veio com a hierarquia, e nada precisou mudar por ele.
 
+### Relatórios
+
+A loja tem seis relatórios, um em cada opção do menu de vendas. Um método de `SalesReport` calcula cada um como lista ou
+mapa, e outro o dispõe numa tabela. Eles leem as listas da loja e não mudam nada.
+
+| Relatório | Lê | Dá | Operações do stream |
+|---|---|---|---|
+| cada venda | as vendas | uma linha por venda, na ordem em que foram feitas | `map` |
+| totais por produto | as vendas | `List<ProductTotal>`, o que rendeu mais primeiro | `collect` com `toMap`, `sorted` |
+| totais por tipo | as vendas | `SortedMap<String, Totals>` | `collect` com `groupingBy` e `reducing` |
+| totais por dia | as vendas | `SortedMap<LocalDate, Totals>` | as mesmas |
+| maiores vendas | as vendas | `List<Sale>`, o maior total primeiro | `sorted`, `limit` |
+| produtos que ninguém comprou | as vendas e os produtos | `List<Product>`, o que tem mais dinheiro em estoque primeiro | `map` e `collect` com `toSet`; depois `filter` duas vezes, `sorted` |
+
+#### A coleção de cada uso
+
+| Coleção | Onde | Por quê |
+|---|---|---|
+| `List`, uma `ArrayList` | as vendas e os produtos da loja, e as linhas de um relatório | A ordem diz alguma coisa: quando uma venda foi feita, ou que linha vem primeiro. Duas vendas iguais são duas vendas. Os relatórios a leem do começo ao fim, que é o que uma lista faz mais depressa. |
+| `Map`, com hash | quanto cada produto já vendeu, pelo nome | Toda venda pergunta quanto o seu produto já tem, e o mapa vai direto à resposta em vez de comparar os nomes um a um. A ordem dele não importa, porque as linhas são ordenadas pelo dinheiro depois. |
+| `TreeMap` | os totais por tipo e por dia | A mesma pergunta, e as chaves saem em ordem: o alfabeto para os tipos, o calendário para os dias. Essa é a ordem do relatório, então não sobra nada para ordenar. |
+| `Set` | os nomes que foram vendidos | A única pergunta é se um nome está ali. Um produto vendido quarenta vezes está nele uma vez só, e com uma lista cada produto em estoque percorreria as vendas de novo. |
+
+#### O mesmo relatório duas vezes
+
+Os totais por produto como laço, que `SalesReport` mantém como `byProductInALoop`:
+
+```java
+Map<String, ProductTotal> totals = new HashMap<>();
+for (Sale sale : sales) {
+    ProductTotal ofSale = new ProductTotal(sale);
+    ProductTotal before = totals.get(sale.product());
+    totals.put(sale.product(), before == null ? ofSale : before.plus(ofSale));
+}
+List<ProductTotal> rows = new ArrayList<>(totals.values());
+Collections.sort(rows);
+return rows;
+```
+
+E como stream, que é o que o menu usa:
+
+```java
+return sales
+        .collect(Collectors.toMap(Sale::product, ProductTotal::new, ProductTotal::plus))
+        .values()
+        .stream()
+        .sorted()
+        .collect(Collectors.toList());
+```
+
+Os três argumentos de `toMap` são as três decisões de dentro do laço: a chave de uma venda, o que o seu produto tem quando
+a venda é a primeira, e como somar uma venda ao que já havia.
+
+| | Laço | Stream |
+|---|---|---|
+| lê-se como | o que fazer com cada venda, em ordem | de que o resultado é feito |
+| o mapa | criado aqui, com a classe escolhida aqui | criado por `toMap`, que não promete classe nenhuma |
+| sem a linha que soma | `put` substitui o total, e o relatório fica errado sem dizer nada | `toMap` sem o terceiro argumento lança uma exceção na segunda venda de um produto |
+| num depurador | para numa venda e mostra o mapa até ali | para dentro de `plus`, com as chamadas da biblioteca em volta |
+| em paralelo | teria de ser escrito de novo | o mesmo código, a partir de `sales.parallelStream()` |
+
+Nenhum é melhor em tudo. O stream ganha quando o relatório é uma cadeia de passos com nome, como o dos produtos que ninguém
+comprou. O laço ganharia se um passo precisasse da venda anterior, ou tivesse de parar e explicar um erro.
+
+#### Condições e comparadores
+
+Uma condição ou uma ordem aqui é um valor, com um nome quando merece um:
+
+```java
+private static final Comparator<Product> MOST_MONEY_IN_STOCK_FIRST =
+        Comparator.comparing(SalesReport::moneyInStock).reversed().thenComparing(Product::name);
+```
+
+Um método que já existe entra como referência, como `Sale::kind`. Um lambda é para o que não tem método, como
+`product -> product.stock() > 0`. Produtos com o mesmo dinheiro em estoque seguem os seus nomes, e vendas com o mesmo total
+ficam na ordem em que foram feitas, porque `sorted` é estável para um stream que vem de uma lista.
+
+#### Dinheiro num stream
+
+As somas juntam `Totals` com `Totals::plus`, e `Totals` soma `Money`. `summingDouble` e `mapToDouble(...).sum()` seriam mais
+curtos e errados: em `double`, `0.1 + 0.2` é `0.30000000000000004`. `Totals` começa em `NONE`, que não muda nada a que é
+somado, e o seu `plus` dá o mesmo resultado não importa como as vendas se agrupem. Essas são as duas condições para um stream
+somar por partes, em paralelo ou não.
+
+#### Quando um stream paralelo compensa
+
+`ReportTimes` mede o tempo das três formas com vendas inventadas de 500 produtos, sempre as mesmas. No shell de
+`./run object-oriented-programming/store-system shell`:
+
+```text
+$ cd .. && sh build.sh store-system && sh run-main.sh store-system ReportTimes
+Totals per product, 500 products, median of 31 runs, 16 processors
+    sales          loop        stream      parallel
+      100      135.5 us      113.8 us     1042.8 us
+    10000     2613.3 us     1807.2 us     3973.8 us
+  1000000   160903.3 us   118742.3 us    56001.3 us
+```
+
+Esta é uma de cinco execuções seguidas, a do tempo do meio para o laço com um milhão de vendas, num notebook com um Intel
+Core i7-13620H, no container, enquanto outros programas ocupavam os processadores. Os seus números serão outros. O que foi
+igual nas cinco execuções é o desenho:
+
+- **Com cem vendas o stream paralelo perdeu, e de longe:** levou de 5 a 13 vezes o tempo do stream. Dividir uma lista,
+  entregar as partes a outras threads e esperar por elas custa mais que as somas.
+- **Com dez mil ele ainda perdeu,** com 1,5 a 3,7 vezes o tempo do stream. Em duas execuções anteriores, com a máquina mais
+  tranquila, foram 1,1 e 2,6 vezes.
+- **Com um milhão ele ganhou,** em 46% a 73% do tempo do stream. Isso está longe de um dezesseis avos: cada parte monta um
+  mapa seu com os 500 produtos, os mapas são juntados, e as threads dividem a memória e, aqui, os processadores com todo o
+  resto.
+- **Com dez mil vendas ou mais o stream simples nunca foi mais lento que o laço.** Uma razão provável é que este laço
+  consulta o mapa duas vezes por venda, com `get` e com `put`, e `toMap` consulta uma.
+
+Uma loja com balcão tem centenas de vendas por dia. O menu usa o stream simples.
+
 ### O arquivo da loja
 
 `StoreFile` escreve uma loja como texto em UTF-8, um registro por linha. Este é o
@@ -751,12 +897,13 @@ os campos separados por ponto e vírgula:
 | os preços de um dia | uma classe que implementa `PricingPolicy`, e a lista `PRICES` de `ProductsMenu` |
 | o que acontece quando o estoque muda | uma classe que implementa `StockObserver`, e `MainMenu.open`, que a acrescenta; só `Product.changeStock` muda o estoque |
 | os tipos de produto | uma classe, e uma constante em `ProductFactory` |
-| o que se relata sobre as vendas | `SalesReport`, que recebe uma `List<Sale>` e devolve uma lista ou uma `Table` |
+| o que se relata sobre as vendas | `SalesReport`, que recebe uma `List<Sale>` e devolve uma lista, um mapa ou uma `Table`, e uma opção em `SalesMenu` |
 | o que um arquivo da loja guarda | `StoreFile`, com uma versão nova na primeira linha |
 
 A explicação completa, com uma comparação entre interfaces e classes abstratas nesta loja, está em
 [Classes, herança e polimorfismo](../notes/classes-inheritance-and-polymorphism.pt-BR.md#classes-abstratas-e-interfaces);
 os padrões estão em [Padrões de projeto](../notes/design-patterns.pt-BR.md),
+os relatórios em [Coleções, streams e lambdas](../notes/collections-streams-and-lambdas.pt-BR.md),
 as exceções estão em [Exceções e validação de entrada](../notes/exceptions-and-input-validation.pt-BR.md), e as
 camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-objects-to-files.pt-BR.md).
 
@@ -766,7 +913,7 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
 ./run object-oriented-programming/store-system test
 ```
 
-- Dezoito casos gravados, em [tests/Program](tests/Program/), cada um uma sessão digitada nos menus; os
+- Dezenove casos gravados, em [tests/Program](tests/Program/), cada um uma sessão digitada nos menus; os
   [scripts compartilhados](../README.pt-BR.md#scripts-compartilhados) explicam como eles rodam.
   - `drinks`: listar, mostrar, vender, repor e cadastrar bebidas funciona para bebidas que existem e avisa
     quando uma não existe.
@@ -794,6 +941,8 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
     com três políticas, e uma política que não existe.
   - `stock-changes`: os avisos de estoque baixo e de um produto que acabou, a lista de mudanças com uma reposição, e
     uma loja carregada que começa com a lista vazia e continua avisando.
+  - `reports`: os relatórios de uma loja sem vendas e da loja de `festa.txt`, um pedido das 0 maiores vendas, que é
+    recusado, e uma venda do último produto que ninguém tinha comprado.
   - `customers`: cadastrar um cliente, listá-los e mudar o fiado de um.
   - `employees`: contratar um funcionário e listá-los.
   - `invalid-option`: uma opção que não existe mostra o menu de novo.
@@ -801,7 +950,8 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
 
   Os padrões mudaram os casos mais antigos de dois jeitos só. As duas opções novas do menu de produtos aparecem em
   todo caso que o abre. E `drinks` digitava 9 como uma opção que não existe; agora que a 9 existe, ele digita 99, e a
-  loja dá a mesma resposta.
+  loja dá a mesma resposta. Os relatórios acrescentaram as suas quatro opções a todo caso que abre o menu de vendas, e não
+  mudaram nenhuma outra linha.
 - Testes unitários, em [tests](tests/):
   - [PricingPolicyTest.java](tests/PricingPolicyTest.java) confere à mão o preço de cada tipo com cada política, e
     confere para até 200 unidades que nenhuma política cobra menos por mais, nem mais do que os preços normais. Uma
@@ -831,6 +981,9 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
   - [SalesTest.java](tests/SalesTest.java), com um relógio parado, confere o que uma venda guarda, que uma
     recusada não é registrada, o relatório e a sua ordem. Depois de 300 vendas e reposições aleatórias, o
     estoque é o que as vendas dizem que deveria ser, e as vendas em outra ordem dão o mesmo relatório.
+  - [SalesReportTest.java](tests/SalesReportTest.java) tem nove vendas com o resultado de cada relatório calculado à mão,
+    entre elas uma à meia-noite, empates, e um produto que acabou. O laço, o stream e o stream paralelo concordam em 200
+    conjuntos sorteados de vendas e num de 20.000. Os totais por tipo, por dia e por produto somam o todo, até o centavo.
   - [StoreFileTest.java](tests/StoreFileTest.java) salva lojas e as lê de volta idênticas: a de exemplo, uma
     com a maior venda possível, e 200 cujos nomes são feitos de separadores, barras invertidas, fins de linha,
     acentos e emoji. Um arquivo cortado em cada um dos seus bytes é recusado, e 25 linhas ruins são avisadas
@@ -880,6 +1033,12 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
   cada vez que uma loja é aberta e não é salva.
 - Um observador do estoque que falha com um `Error`, como falta de memória, para sim a venda, depois que as unidades
   saíram do estoque.
+- Os relatórios leem todas as vendas a cada vez, e nenhum recebe um período: não existe "esta semana".
+- Um dia é um dia do calendário, então uma venda depois da meia-noite vai para o dia seguinte mesmo que a loja ainda esteja
+  aberta desde a noite anterior.
+- Um produto vendido com dois tipos, o que só um arquivo editado à mão pode ter, é uma linha só, com o tipo da primeira
+  venda, nos totais por produto, e conta para os dois tipos nos totais por tipo.
+- `ReportTimes` é um cronômetro com uma mediana, e não uma ferramenta de benchmark: ele distingue um fator de dois, e não 5%.
 - O código compila para o Java 8 e só foi rodado no Java 25.
 
 ## Além do enunciado
@@ -892,7 +1051,9 @@ camadas, o arquivo e o dinheiro em [Salvar objetos em arquivos](../notes/saving-
   compensado, em [Padrões de projeto](#padrões-de-projeto).
 - Observadores que não conseguem quebrar uma venda, com testes que falham quando a proteção é tirada.
 - Uma lista das vendas e reposições: a opção 9 do menu de produtos.
-- Uma demonstração roteirizada em catorze passos, em que o programa é encerrado e aberto de novo entre salvar e
+- O tempo do laço, do stream e do stream paralelo, com os tamanhos em que o paralelo perde, em
+  [Quando um stream paralelo compensa](#quando-um-stream-paralelo-compensa).
+- Uma demonstração roteirizada em dezesseis passos, em que o programa é encerrado e aberto de novo entre salvar e
   carregar:
   `./run object-oriented-programming/store-system demo`.
 - A tabela de preços salva num arquivo: a opção 7 do menu de produtos.
@@ -919,8 +1080,9 @@ Os ISBNs e onde cada entrada foi conferida estão nas
 - GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. Design patterns: elements of reusable object-oriented software.
   Addison-Wesley, 1995.
 - WEISFELD, M. A. The object-oriented thought process. 3. ed. Addison-Wesley, 2009.
-- ORACLE. The Java Language Specification, Java SE 25, capítulos 8, 9 e 11, e seções 14.20 e
-  15.7.4.
+- ORACLE. The Java Language Specification, Java SE 25, capítulos 8, 9 e 11, e seções 14.20, 15.7.4,
+  15.13 e 15.27.
 - ORACLE. Java SE 25 & JDK 25 API Specification: `InputMismatchException`, `Files`, `StandardCopyOption`,
-  `FileChannel`, `BigDecimal`, `Thread.UncaughtExceptionHandler` e `ConcurrentModificationException`.
+  `FileChannel`, `BigDecimal`, `Thread.UncaughtExceptionHandler`, `ConcurrentModificationException`, `TreeMap`,
+  `Comparator`, e o pacote `java.util.stream` com `Stream`, `Collectors` e `DoubleStream`.
 - SHAFRANOVICH, Y. Common Format and MIME Type for Comma-Separated Values (CSV) Files. RFC 4180, 2005.

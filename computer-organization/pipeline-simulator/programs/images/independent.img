@@ -1,0 +1,3 @@
+# independent: five instructions that need nothing from each other
+# Sources: computer-organization/pipeline-simulator/programs/short/independent.s
+T 0x00400000 00a00893 00100293 00200313 00300393 00000073

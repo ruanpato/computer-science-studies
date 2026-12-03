@@ -1,0 +1,3 @@
+# nested-loops: a loop of three turns inside a loop of four
+# Sources: computer-organization/pipeline-simulator/programs/short/nested-loops.s
+T 0x00400000 00a00893 00400293 00300313 fff30313 fe031ee3 fff28293 fe0298e3 00000073

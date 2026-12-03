@@ -1,0 +1,3 @@
+# call: a call and a return
+# Sources: computer-organization/pipeline-simulator/programs/short/call.s
+T 0x00400000 00a00893 008000ef 00000073 00100293 00008067

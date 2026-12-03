@@ -1,0 +1,4 @@
+# load-use: a load, and an instruction that needs its value at once
+# Sources: computer-organization/pipeline-simulator/programs/short/load-use.s
+T 0x00400000 00a00893 100102b7 0002a303 006303b3 00000073
+D 0x10010000 00000015 00000000 00000000 00000000 00000000 00000000 00000000 00000000

@@ -1,0 +1,4 @@
+# load-gap: the same, with one instruction in between
+# Sources: computer-organization/pipeline-simulator/programs/short/load-gap.s
+T 0x00400000 00a00893 100102b7 0002a303 00700e13 006303b3 00000073
+D 0x10010000 00000015 00000000 00000000 00000000 00000000 00000000 00000000 00000000

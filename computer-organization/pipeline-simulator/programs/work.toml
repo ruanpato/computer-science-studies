@@ -1,0 +1,7 @@
+# The programs that the pipeline simulator runs, assembled by RARS into images; build_images.py also records
+# how they run in RARS.
+toolchain = "riscv"
+uses = ["compilers/back-end", "compilers/tatu-language/samples", "computer-organization/cache-simulator", "computer-organization/pipeline-simulator/pipesim", "computer-organization/riscv", "computer-organization/stirling-triangles"]
+test = "python3 build_images.py --check"
+run = "python3 build_images.py"
+clean = "rm -rf build"

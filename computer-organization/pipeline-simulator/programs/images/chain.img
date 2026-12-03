@@ -1,0 +1,3 @@
+# chain: each instruction uses the result of the one before it
+# Sources: computer-organization/pipeline-simulator/programs/short/chain.s
+T 0x00400000 00a00893 00500293 00528333 405303b3 0063ce33 00000073

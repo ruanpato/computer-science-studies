@@ -153,7 +153,8 @@ agora.
 - O erro da entrada não diz qual dos três números está errado.
 - É o RSA de livro, sem preenchimento, então a mesma mensagem sempre dá o mesmo texto cifrado; o RSA usado
   de verdade preenche a mensagem antes (OAEP, na cifração).
-- Só decifra; não gera chaves.
+- Só decifra; não gera chaves. [Algoritmos aleatorizados](../../probability-and-statistics/randomised-algorithms/README.pt-BR.md)
+  sorteia primos para chaves deste tamanho, e os testes de lá mandam 306 mensagens por este programa.
 
 ## Referências
 

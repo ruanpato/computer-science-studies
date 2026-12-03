@@ -152,7 +152,8 @@ A failed check prints the difference between the expected file and what the prog
 - The error for the input does not say which of the three numbers is wrong.
 - It is textbook RSA, with no padding, so the same message always gives the same ciphertext; RSA in use
   pads the message first (OAEP for encryption).
-- It decrypts only; it does not generate keys.
+- It decrypts only; it does not generate keys. [Randomised algorithms](../../probability-and-statistics/randomised-algorithms/README.md)
+  draws primes for keys of this size, and its tests send 306 messages through this program.
 
 ## References
 

@@ -211,7 +211,8 @@ cada nó nos últimos estados.
 ## Limitações
 
 - Os nós são valores em um só processo. Uma pergunta tem a resposta na hora, e cada nó faz a manutenção sem ninguém no
-  meio, então as corridas de uma rede de verdade não acontecem aqui.
+  meio, então as corridas de uma rede de verdade não acontecem aqui. A [rede
+  simulada](../logical-clocks/README.pt-BR.md) da área tem mensagens que levam tempo.
 - Um anel pode se quebrar quando um nó perde a lista inteira de sucessores entre duas rodadas, quatro nós por padrão. Num
   anel de dois ou três nós, basta uma falha junto de uma entrada. Dois anéis não se encontram de novo.
 - Um valor que muda pode voltar antigo: as cópias não têm versões. As chaves nunca são apagadas.

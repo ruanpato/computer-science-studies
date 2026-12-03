@@ -162,7 +162,8 @@ flowchart LR
   conta cada uma delas uma vez.
 - **Ordem.** Uma mensagem mandada de novo pode chegar depois de uma mais nova. Por isso, um sensor que sai espera o PUBACK de
   todo o resto antes de dizer `offline`, e o nó de borda publica um resumo por vez de cada tópico; do contrário, uma mensagem
-  velha poderia ficar como a retida.
+  velha poderia ficar como a retida. Entre dois que publicam não há ordem; [relógios
+  lógicos](../logical-clocks/README.pt-BR.md) dariam uma.
 - **Destinatários lentos.** Encaminhar põe uma mensagem na fila de cada sessão e não espera ninguém. Um assinante que não lê
   enche a própria fila, e o broker descarta o que não cabe, conta, e fecha a conexão depois de dez segundos.
 - **Janelas.** Uma leitura pertence a uma janela pela hora em que foi medida. A janela fica aberta por uma tolerância depois do

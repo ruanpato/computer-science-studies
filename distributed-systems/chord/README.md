@@ -211,7 +211,8 @@ every node in the last states.
 ## Limitations
 
 - The nodes are values in one process. A question has its answer at once, and each node does its maintenance without
-  anybody else in between, so the races of a real network do not happen here.
+  anybody else in between, so the races of a real network do not happen here. The [simulated network](../logical-clocks/README.md)
+  of the area has messages that take time.
 - A ring may break when a node loses its whole list of successors between two rounds, four nodes by default. In a ring of
   two or three nodes, one failure next to a join is enough. Two rings do not find each other again.
 - A value that changes may come back old: the copies have no versions. The keys are never deleted.

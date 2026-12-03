@@ -162,7 +162,8 @@ flowchart LR
   and a window counts each of these once.
 - **Order.** A message that is sent again may arrive after a newer one. A sensor that leaves therefore waits for the PUBACK
   of everything else before it says `offline`, and the edge node publishes one summary of a topic at a time; otherwise an
-  old message could stay as the retained one.
+  old message could stay as the retained one. Between two publishers there is no order; [logical
+  clocks](../logical-clocks/README.md) would give one.
 - **Slow receivers.** Routing puts a message in the queue of each session and waits for nobody. A subscriber that does not
   read fills its own queue, and the broker drops what does not fit, counts it, and closes the connection after ten seconds.
 - **Windows.** A reading belongs to a window by the time at which it was measured. A window stays open for a grace after its

@@ -251,10 +251,15 @@ The full explanation, with worked examples, is in [Finite automata](../notes/fin
   on a sample file and its output is compared with a file in
   [internal/cli/testdata](internal/cli/testdata/); the scripted tour plays to the end; errors exit with
   status 2 and say what to do; `--no-color` and `NO_COLOR` turn colours off.
+- **Answers for other languages** ([answers_test.go](answers_test.go)): what the package answers for the
+  sample automata, for files and expressions with mistakes, and for automata, words and expressions drawn
+  from fixed seeds is kept in [testdata/answers.json](testdata/answers.json), so that an implementation in
+  another language can be compared with the package without Go. The test fails when the file is not what
+  the package answers.
 
 A failing property test prints the seed and the input that broke it. A failing golden test prints the
-output; when a change is meant, `go test ./internal/cli -update` writes the golden files again, and
-`git diff` shows what changed.
+output; when a change is meant, `go test ./internal/cli -update` writes the golden files again,
+`go test . -update` writes `testdata/answers.json`, and `git diff` shows what changed.
 
 ## Limitations
 

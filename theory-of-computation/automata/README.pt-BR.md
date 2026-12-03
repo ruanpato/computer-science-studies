@@ -254,10 +254,16 @@ A explicação completa, com exemplos resolvidos, está em [Autômatos finitos](
   roda num arquivo de exemplo e a saída é comparada com um arquivo em
   [internal/cli/testdata](internal/cli/testdata/); o passeio roteirizado roda até o fim; os erros saem com
   status 2 e dizem o que fazer; `--no-color` e `NO_COLOR` desligam as cores.
+- **Respostas para outras linguagens** ([answers_test.go](answers_test.go)): o que o pacote responde para
+  os autômatos de exemplo, para arquivos e expressões com erros, e para autômatos, palavras e expressões
+  sorteados a partir de sementes fixas fica em [testdata/answers.json](testdata/answers.json), para que uma
+  implementação em outra linguagem possa ser comparada com o pacote sem Go. O teste falha quando o arquivo
+  não é o que o pacote responde.
 
 Um teste de propriedade que falha imprime a semente e a entrada que quebraram a propriedade. Um teste
 golden que falha imprime a saída; quando a mudança é intencional, `go test ./internal/cli -update` escreve
-de novo os arquivos golden, e `git diff` mostra o que mudou.
+de novo os arquivos golden, `go test . -update` escreve `testdata/answers.json`, e `git diff` mostra o que
+mudou.
 
 ## Limitações
 

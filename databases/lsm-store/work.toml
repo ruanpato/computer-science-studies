@@ -1,0 +1,7 @@
+# The storage engine of a key-value store on an LSM-tree, and its tests with AddressSanitizer and UBSan. The pages come
+# from the DBMS simulator.
+toolchain = "c-cpp"
+uses = ["databases/dbms-simulator"]
+build = "make -s"
+test = "make -s test"
+clean = "make clean"

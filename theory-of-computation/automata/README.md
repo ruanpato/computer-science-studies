@@ -7,7 +7,8 @@ A Go package and a command-line tool, `fa`, for finite automata: deterministic (
 ε-NFA into a DFA by the subset construction, minimises a DFA, combines automata by union, concatenation,
 star, complement and intersection, and builds an ε-NFA from a regular expression by Thompson's
 construction. Each algorithm can print its steps, so the tool doubles as a way to follow the theory on
-small examples.
+small examples. The [visualiser](../automata-visualiser/README.md) is a page that reads the same text format, draws the
+automaton and shows a run one symbol at a time.
 
 | | |
 |---|---|

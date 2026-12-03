@@ -11,7 +11,8 @@ não determinístico, a um determinístico, ao menor determinístico.
 **Antes de ler:** conjuntos, a união e o produto de conjuntos; grafos e busca em largura; o que é uma
 palavra sobre um alfabeto.
 **Neste repositório:** o [kit de autômatos finitos](../automata/README.pt-BR.md), cujo comando `fa` roda
-todos os exemplos abaixo. Os nomes de arquivo em `examples/` são os do kit.
+todos os exemplos abaixo, e o [visualizador](../automata-visualiser/README.pt-BR.md), uma página que desenha os
+autômatos e mostra as execuções um símbolo por vez. Os nomes de arquivo em `examples/` são os do kit.
 
 ## Autômatos finitos determinísticos
 
@@ -174,7 +175,9 @@ $-10.1$ termina em $`\{frac\}`$ e é aceita.
 ### No código
 
 `(*NFA).EpsilonClosure`, `Move` e `Trace` em [simulate.go](../automata/simulate.go); os movimentos vazios
-ficam na chave `Epsilon`, que vale $-1$ e por isso nunca é um símbolo.
+ficam na chave `Epsilon`, que vale $-1$ e por isso nunca é um símbolo. `trace`, em
+[run.ts](../automata-visualiser/src/run.ts), dá os mesmos conjuntos à página, que marca os estados que só o fecho
+acrescentou de um jeito diferente dos que o símbolo alcançou.
 
 ## A construção de subconjuntos
 
@@ -433,6 +436,81 @@ e um de rejeição. Uma busca em largura pelos pares encontra esse par, se houve
 curta. Para $`a^*b^*`$ e $`(ab)^*`$ o par depois de $\varepsilon$ aceita dos dois lados, e depois de $a$ o
 primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(ab)*'`).
 
+## Desenhar um autômato
+
+O desenho de um autômato é um grafo num plano, e um mesmo autômato tem desenhos bons e ruins. Quem lê segue as setas a
+partir do início, então um desenho ajuda quando as setas vão quase todas para o mesmo lado, poucas se cruzam e nada está
+em cima de nada. O desenho em *camadas* cuida disso uma coisa por vez:
+
+1. põe cada estado numa coluna;
+2. ordena os estados de cada coluna;
+3. escolhe uma curva para cada seta e, depois, um lugar para o rótulo dela.
+
+A coluna de um estado é a distância dele até o início, o número de movimentos de um caminho mais curto de $q_0$ até ele:
+
+```math
+\text{coluna}(q) = \min \{\, |w| : w \text{ é um caminho de movimentos de } q_0 \text{ a } q \,\}
+```
+
+Nenhum movimento pula uma coluna para a frente: um movimento da coluna $i$ vai no máximo até a coluna $i + 1$. Os
+movimentos que voltam, os que ficam dentro de uma coluna e os laços continuam ali, e precisam de curvas.
+
+Só a ordem dentro das colunas decide quais setas entre duas colunas vizinhas se cruzam. Se $\pi(q)$ é o lugar de um
+estado na sua coluna, as setas $p \to q$ e $p' \to q'$ entre as mesmas duas colunas se cruzam quando
+
+```math
+\big(\pi(p) - \pi(p')\big) \cdot \big(\pi(q) - \pi(q')\big) < 0
+```
+
+### Como funciona
+
+Tentar toda ordem de toda coluna leva um tempo que cresce com os fatoriais dos tamanhos delas. A regra do *baricentro*,
+de Sugiyama, Tagawa e Toda, chega depressa a uma ordem boa: um estado vai para o lugar médio dos seus vizinhos na coluna
+ao lado. As colunas são varridas para a frente e para trás, e fica a melhor ordem vista.
+
+```text
+column := distance from the start, by breadth-first search
+best := the columns in the order of the search
+repeat a few times, forwards and back:
+    for each column, beside one that was just ordered:
+        place(q) := mean of π(p) over the neighbours p of q in that column
+        sort the column by place
+    if fewer arrows cross than in best: best := the columns
+```
+
+As curvas são escolhidas por custo. Cada seta tem uma lista curta delas, da linha reta às dobras largas, e paga para se
+dobrar, para passar por cima de um estado e para chegar perto de outra seta. Quando há um movimento em cada sentido entre
+dois estados, cada seta se dobra para a sua própria esquerda, então as duas nunca ficam uma sobre a outra.
+
+### Exemplo resolvido
+
+Na máquina de espresso as distâncias são 0 para broke, 1 para c25 e c50, e 2 para c75 e espresso. Tome as duas últimas
+colunas na ordem c25, c50 e espresso, c75. Três movimentos vão de uma à outra:
+
+| movimento | $\pi$ à esquerda | $\pi$ à direita |
+|---|---|---|
+| c25 → c75 | 1 | 2 |
+| c50 → c75 | 2 | 2 |
+| c50 → espresso | 2 | 1 |
+
+O primeiro e o último se cruzam, porque $(1 - 2) \cdot (2 - 1) < 0$. Agora cada estado da última coluna vai para o lugar
+médio dos seus vizinhos: espresso tem só c50, em 2, e c75 tem c25 e c50, em $(1 + 2) / 2 = 1{,}5$. A ordem passa a ser
+c75, espresso, e nada se cruza. Os outros movimentos com $q$, c25 → c50 e c75 → espresso, ficam dentro das suas colunas,
+como setas verticais.
+
+### Custo
+
+A busca olha cada uma das $m$ setas uma vez, e uma varredura ordena as colunas, em $O(m + |Q| \log |Q|)$. Contar os
+cruzamentos por pares custa $O(m^2)$ em cada varredura. A escolha das curvas compara cada seta com o que está perto
+dela, o que é a parte lenta quando há muitas setas; nessa altura o desenho também ajuda pouco quem lê, e uma tabela diz
+mais.
+
+### No código
+
+`columnsOf`, `order` e `chooseArrows` em [layout.ts](../automata-visualiser/src/layout.ts). Os estados que o início não
+alcança ficam uma coluna antes dos estados para os quais se movem. O `fa dot` entrega o desenho ao Graphviz, que também
+trabalha em camadas.
+
 ## Erros comuns
 
 - **Complementar um autômato incompleto ou não determinístico.** Trocar $F$ num AFD com movimentos
@@ -457,6 +535,8 @@ primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(
    usando `fa complement --alphabet ab 're:a*'` salvo num arquivo.
 5. Remova à mão os estados de `turnstile.fa` na ordem contrária à que `fa toregex` usa. A expressão é a
    mesma? E a linguagem?
+6. Ponha os estados de `turnstile.fa` em colunas. Por que duas setas entre colunas vizinhas não podem se cruzar ali, e
+   quais setas precisam de curva? Compare o seu desenho com o do visualizador.
 
 ## Referências
 
@@ -468,5 +548,8 @@ primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(
   11(6), 1968. DOI 10.1145/363347.363387. A construção de expressões para autômatos.
 - HOPCROFT, J. E. An n log n algorithm for minimizing states in a finite automaton. 1971. DOI
   10.1016/B978-0-12-417750-5.50022-1. A minimização mais rápida citada acima.
+- SUGIYAMA, K.; TAGAWA, S.; TODA, M. Methods for Visual Understanding of Hierarchical System Structures. *IEEE
+  Transactions on Systems, Man, and Cybernetics*, 11(2), 1981. DOI 10.1109/TSMC.1981.4308636. O desenho em camadas, com
+  a regra do baricentro.
 
 A lista completa está nas [referências de teoria da computação](../../docs/references/theory-of-computation.md).

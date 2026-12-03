@@ -7,7 +7,9 @@ não determinísticos (AFN) e com movimentos vazios (AFN-ε). Ela lê um autôma
 roda palavras nele, transforma um AFN-ε em AFD pela construção de subconjuntos, minimiza um AFD, combina
 autômatos por união, concatenação, estrela, complemento e interseção, e constrói um AFN-ε a partir de uma
 expressão regular pela construção de Thompson. Cada algoritmo pode imprimir os seus passos, então a
-ferramenta também serve para acompanhar a teoria em exemplos pequenos.
+ferramenta também serve para acompanhar a teoria em exemplos pequenos. O
+[visualizador](../automata-visualiser/README.pt-BR.md) é uma página que lê o mesmo formato de texto, desenha o autômato e
+mostra uma execução um símbolo por vez.
 
 | | |
 |---|---|

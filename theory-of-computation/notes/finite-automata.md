@@ -11,7 +11,8 @@ automaton, to a deterministic one, to the smallest deterministic one.
 **Before reading:** sets, the union and the product of sets; graphs, and breadth-first search; what a
 word over an alphabet is.
 **In this repository:** the [finite automata toolkit](../automata/README.md), whose command `fa` runs
-every example below. The file names under `examples/` are those of the toolkit.
+every example below, and the [visualiser](../automata-visualiser/README.md), a page that draws the automata and
+shows the runs one symbol at a time. The file names under `examples/` are those of the toolkit.
 
 ## Deterministic finite automata
 
@@ -170,7 +171,9 @@ $-10.1$ ends in $`\{frac\}`$ and is accepted.
 ### In the code
 
 `(*NFA).EpsilonClosure`, `Move` and `Trace` in [simulate.go](../automata/simulate.go); ε-moves are stored
-under the key `Epsilon`, which is $-1$ and therefore never a symbol.
+under the key `Epsilon`, which is $-1$ and therefore never a symbol. `trace` in
+[run.ts](../automata-visualiser/src/run.ts) gives the same sets to the page, which marks the states that only the
+closure added apart from the ones that the symbol reached.
 
 ## The subset construction
 
@@ -427,6 +430,80 @@ rejecting state. A breadth-first search over the pairs finds such a pair, if the
 word. For $`a^*b^*`$ and $`(ab)^*`$ the pair after $\varepsilon$ accepts on both sides, and after $a$ the first
 accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab)*'`).
 
+## Drawing an automaton
+
+A drawing of an automaton is a graph on a plane, and the same automaton has good and bad ones. A reader follows the
+arrows from the start, so a drawing helps when the arrows mostly go the same way, few of them cross, and nothing is on
+top of anything else. Drawing in *layers* goes after these one at a time:
+
+1. put each state in a column;
+2. order the states of each column;
+3. choose a curve for each arrow, and then a place for its label.
+
+The column of a state is its distance from the start, the number of moves on a shortest path from $q_0$ to it:
+
+```math
+\text{column}(q) = \min \{\, |w| : w \text{ is a path of moves from } q_0 \text{ to } q \,\}
+```
+
+No move skips a column forwards: a move from column $i$ goes at most to column $i + 1$. The moves that go back, the
+ones inside a column and the loops are still there, and they need curves.
+
+Only the order inside the columns decides which arrows between two neighbouring columns cross. If $\pi(q)$ is the place
+of a state in its column, the arrows $p \to q$ and $p' \to q'$ between the same two columns cross when
+
+```math
+\big(\pi(p) - \pi(p')\big) \cdot \big(\pi(q) - \pi(q')\big) < 0
+```
+
+### How it works
+
+Trying every order of every column takes a time that grows with the factorials of their sizes. The *barycentre* rule of
+Sugiyama, Tagawa and Toda gets a good order fast: a state goes to the mean place of its neighbours in the column beside.
+The columns are swept forwards and back, and the best order seen is kept.
+
+```text
+column := distance from the start, by breadth-first search
+best := the columns in the order of the search
+repeat a few times, forwards and back:
+    for each column, beside one that was just ordered:
+        place(q) := mean of π(p) over the neighbours p of q in that column
+        sort the column by place
+    if fewer arrows cross than in best: best := the columns
+```
+
+The curves are chosen by cost. Each arrow has a short list of them, from the straight line to wide bends, and pays for
+bending, for running over a state and for coming close to another arrow. When there is a move in each direction between
+two states, each arrow bends to its own left, so the two are never on each other.
+
+### Worked example
+
+In the espresso machine the distances are 0 for broke, 1 for c25 and c50, and 2 for c75 and espresso. Take the last two
+columns in the order c25, c50 and espresso, c75. Three moves go between them:
+
+| move | $\pi$ on the left | $\pi$ on the right |
+|---|---|---|
+| c25 → c75 | 1 | 2 |
+| c50 → c75 | 2 | 2 |
+| c50 → espresso | 2 | 1 |
+
+The first and the last cross, because $(1 - 2) \cdot (2 - 1) < 0$. Now each state of the last column goes to the mean
+place of its neighbours: espresso has only c50, at 2, and c75 has c25 and c50, at $(1 + 2) / 2 = 1.5$. The order becomes
+c75, espresso, and nothing crosses. The other moves on $q$, c25 → c50 and c75 → espresso, stay inside their columns, as
+vertical arrows.
+
+### Cost
+
+The search looks at each of the $m$ arrows once, and a sweep sorts the columns, in $O(m + |Q| \log |Q|)$. Counting the
+crossings by pairs costs $O(m^2)$ for each sweep. The choice of the curves compares each arrow with what is close to it,
+which is the slow part for many arrows; by then the drawing is of little help to a reader too, and a table says more.
+
+### In the code
+
+`columnsOf`, `order` and `chooseArrows` in [layout.ts](../automata-visualiser/src/layout.ts). The states that the start
+cannot reach go one column before the states they move to. `fa dot` leaves the drawing to Graphviz, which also works in
+layers.
+
 ## Common mistakes
 
 - **Complementing an incomplete or nondeterministic automaton.** Swapping $F$ in a DFA with missing moves
@@ -451,6 +528,8 @@ accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab
    `fa equiv`, using `fa complement --alphabet ab 're:a*'` saved to a file.
 5. Remove the states of `turnstile.fa` by hand in the other order from the one `fa toregex` uses. Is the
    expression the same? Is the language?
+6. Put the states of `turnstile.fa` in columns. Why can no two arrows between neighbouring columns cross there, and
+   which arrows need a curve? Compare your drawing with the one of the visualiser.
 
 ## References
 
@@ -462,5 +541,8 @@ accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab
   11(6), 1968. DOI 10.1145/363347.363387. The construction from expressions to automata.
 - HOPCROFT, J. E. An n log n algorithm for minimizing states in a finite automaton. 1971. DOI
   10.1016/B978-0-12-417750-5.50022-1. The faster minimisation mentioned above.
+- SUGIYAMA, K.; TAGAWA, S.; TODA, M. Methods for Visual Understanding of Hierarchical System Structures. *IEEE
+  Transactions on Systems, Man, and Cybernetics*, 11(2), 1981. DOI 10.1109/TSMC.1981.4308636. Drawing in layers, with
+  the barycentre rule.
 
 The full list is in the [theory of computation references](../../docs/references/theory-of-computation.md).

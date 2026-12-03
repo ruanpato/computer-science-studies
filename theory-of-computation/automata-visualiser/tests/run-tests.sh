@@ -22,6 +22,8 @@ check lint "eslint finds nothing with the rules of eslint.config.js, which refus
 check types "tsc finds no error in src/ in strict mode" tsc -p tsconfig.json --noEmit
 check toolkit "the page reads, runs and converts every automaton of the recorded answers as the toolkit does" \
     node --test --test-reporter=spec tests/toolkit.test.js
+check layout "no state, arrow or label of the drawings is on top of another, and a drawing is always the same" \
+    node --test --test-reporter=spec tests/layout.test.js
 
 echo
 echo "$passed checks passed, $failed failed."

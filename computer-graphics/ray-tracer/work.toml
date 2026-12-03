@@ -1,0 +1,6 @@
+# The rays and the tree of boxes of the ray tracer, and their tests with AddressSanitizer.
+toolchain = "c-cpp"
+build = "make -s"
+test = "make -s test"
+clean = "make clean"
+uses = ["computer-graphics/software-rasteriser"]

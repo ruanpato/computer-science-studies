@@ -3,8 +3,8 @@
 # Segurança
 
 Codificação e criptografia na prática: um programa que quebra uma chave RSA pequena para ler uma mensagem, a
-codificação de Huffman, uma cifra de substituição e o ataque que a quebra, e um tutorial sobre assinar commits
-do Git com uma chave GPG.
+codificação de Huffman, uma cifra de substituição e o ataque que a quebra, uma autoridade certificadora de teste com
+um verificador das suas cadeias, e um tutorial sobre assinar commits do Git com uma chave GPG.
 
 Cada pasta abaixo é um trabalho, com o seu README e os seus testes, menos o tutorial, que é um texto para
 seguir.
@@ -15,6 +15,7 @@ seguir.
 | [rsa/javascript](rsa/javascript/README.pt-BR.md) | `rsa.js`, o mesmo programa em JavaScript, conferido com os mesmos casos e arquivos esperados do `rsa.c` | `node` |
 | [huffman-and-substitution](huffman-and-substitution/README.pt-BR.md) | a codificação de Huffman, com a árvore, a tabela de códigos, códigos canônicos e um arquivo comprimido que detecta danos, comparada com o `gzip`; e uma cifra de substituição monoalfabética, com chaves que são permutações do alfabeto. Um texto e o seu cifrado são comprimidos para o mesmo tamanho | `python` |
 | [breaking-substitution](breaking-substitution/README.pt-BR.md) | um ataque que lê um texto em português cifrado com a cifra acima, sem a chave: um primeiro palpite pelas frequências das letras, subida de encosta nas frequências de pares e trios contadas em um corpus público, e uma medida de quantas vezes ele funciona para cada comprimento | `python` |
+| [certificate-chain](certificate-chain/README.pt-BR.md) | uma raiz, uma intermediária e o certificado de um servidor, feitos com o OpenSSL na hora de rodar, e um verificador em Python que os lê byte a byte, confere as assinaturas RSA e as segue até a raiz. Trinta certificados bons e ruins, cada um com a resposta do `openssl verify` ao lado | `python` |
 | [free-theme-tutorial/tutorial](free-theme-tutorial/tutorial/README.pt-BR.md) | um tutorial, em inglês e em português, sobre criar uma chave GPG Ed25519, adicionar a parte pública dela ao GitHub e assinar commits e tags com o Git | a sua máquina, com `gpg` e `git` |
 
 Da raiz do repositório:
@@ -28,6 +29,8 @@ Da raiz do repositório:
 ./run security/huffman-and-substitution demo                     # oito cenas sobre as duas, cada uma conferida
 ./run security/breaking-substitution test                        # confere o ataque à cifra
 ./run security/breaking-substitution demo                        # uma mensagem lida sem a chave, em sete cenas
+./run security/certificate-chain test                            # faz uma autoridade de teste e confere o verificador
+./run security/certificate-chain demo                            # certificados bons e ruins, em sete cenas
 ```
 
 No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. O PowerShell não tem `<`, então mande a
@@ -44,6 +47,7 @@ O README de cada trabalho dá os comandos nativos.
 | Texto | O que explica |
 |---|---|
 | [RSA](notes/rsa.pt-BR.md) | a geração das chaves, a função totiente de Euler e o algoritmo de Euclides estendido, a cifração e a decifração por eleva-e-multiplica e por que uma desfaz a outra, e por que um módulo pequeno entrega a chave privada, com um exemplo resolvido de cada passo |
+| [Certificados e confiança](notes/certificates.pt-BR.md) | o que é assinado e por que um resumo não basta, os bytes do DER, como uma cadeia sobe até uma raiz, e tudo o que conferir além das assinaturas, com uma assinatura e o limite de intermediárias feitos à mão |
 | [Codificação de Huffman](notes/huffman-coding.pt-BR.md) | códigos livres de prefixos, a árvore construída à mão, por que nenhum código por símbolo é mais curto, a entropia como limite, e os códigos canônicos que os arquivos guardam |
 | [A cifra de substituição](notes/substitution-cipher.pt-BR.md) | a chave como uma permutação e a sua inversa, quantas chaves existem e por que isso não basta, e o que a cifra não esconde |
 | [Análise de frequência](notes/frequency-analysis.pt-BR.md) | as frequências de letras e de pares, a pontuação de uma chave calculada à mão, a subida de encosta com reinícios, o ganho de uma troca, e de quanto texto um ataque precisa |

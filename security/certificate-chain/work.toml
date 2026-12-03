@@ -2,7 +2,7 @@
 # build makes the keys and the certificates in build/pki, unless they are there. The signatures are checked with the power of
 # mathematics-for-computing/discrete-mathematics. run takes a command, such as: run cases.
 toolchain = "python"
-uses = ["mathematics-for-computing/discrete-mathematics/discrete"]
+uses = ["mathematics-for-computing/discrete-mathematics/discrete", "security/notes/certificates.md", "security/notes/certificates.pt-BR.md"]
 build = "python -m chain make"
 test = "sh tests/run-tests.sh"
 run = "python -m chain"

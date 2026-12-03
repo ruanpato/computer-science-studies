@@ -134,7 +134,7 @@ $$
 
 The result also holds when $m$ is a multiple of $p$ or of $q$, by the same argument modulo $p$ and modulo
 $q$ separately. And since $e$ and $d$ play the same part, encrypting with $d$ and decrypting with $e$ works
-too, which is how RSA signatures work.
+too, which is how RSA signatures work: see [certificates and trust](certificates.md).
 
 ### Square-and-multiply
 

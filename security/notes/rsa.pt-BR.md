@@ -134,7 +134,7 @@ $$
 
 O resultado vale também quando $m$ é múltiplo de $p$ ou de $q$, pelo mesmo argumento módulo $p$ e módulo
 $q$ separadamente. E como $e$ e $d$ fazem o mesmo papel, cifrar com $d$ e decifrar com $e$ também funciona,
-que é como as assinaturas RSA funcionam.
+que é como as assinaturas RSA funcionam: veja [certificados e confiança](certificates.pt-BR.md).
 
 ### Eleva-e-multiplica
 

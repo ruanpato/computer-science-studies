@@ -1,0 +1,8 @@
+# ruff settings of this work.
+# - EXE002: a Windows drive mounted into a container shows every file as executable, so the rule would fire
+#   on files that Git keeps with mode 644.
+line-length = 120
+
+[lint]
+extend-select = ["B", "I", "UP"]
+ignore = ["EXE002"]

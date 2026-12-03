@@ -1,0 +1,14 @@
+# For "openssl ca", which keeps the list of revoked certificates of an authority. make-cases.sh sets PKI, the folder, and
+# NAME, the authority.
+
+[ca]
+default_ca = revocation
+
+[revocation]
+database = ${ENV::PKI}/${ENV::NAME}.index
+crlnumber = ${ENV::PKI}/${ENV::NAME}.number
+default_md = sha256
+crl_extensions = list
+
+[list]
+authorityKeyIdentifier = keyid:always

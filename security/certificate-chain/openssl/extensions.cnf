@@ -1,0 +1,79 @@
+# What each kind of certificate may do. "critical" says that who does not know the extension has to refuse the
+# certificate. The scripts choose a section with -extensions.
+
+[req]
+distinguished_name = subject
+[subject]
+
+[root]
+basicConstraints = critical, CA:true
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+
+# pathlen:0: the certificates that it signs may not sign others.
+[intermediate]
+basicConstraints = critical, CA:true, pathlen:0
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[server]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:party.test, DNS:*.party.test, IP:127.0.0.1
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+# The sections below are for make-cases.sh.
+
+[client]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+extendedKeyUsage = clientAuth
+subjectAltName = DNS:party.test
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[without_alternative_name]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+extendedKeyUsage = serverAuth
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[without_certificate_signing]
+basicConstraints = critical, CA:true
+keyUsage = critical, digitalSignature, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[without_constraints]
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+# Only names under party.test: an extension that chain does not know, and openssl does.
+[intermediate_for_party]
+basicConstraints = critical, CA:true, pathlen:0
+keyUsage = critical, keyCertSign, cRLSign
+nameConstraints = critical, permitted;DNS:party.test
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+# 2.999 is the arc that the standard keeps for examples. Nobody gives these extensions a meaning.
+[unknown_critical]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+subjectAltName = DNS:party.test
+2.999.1 = critical, ASN1:UTF8String:bring a cake
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+
+[unknown]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+subjectAltName = DNS:party.test
+2.999.1 = ASN1:UTF8String:bring a cake
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always

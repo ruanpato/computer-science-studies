@@ -1,7 +1,7 @@
 #!/bin/sh
 # Checks the fuzzy controller: format and lint, the unit tests (the inference worked by hand with fractions and
-# against integrals of SciPy on random controllers, the falls of the surface, every mistake of the format), then
-# end-to-end runs of the command line, compared with
+# against integrals of SciPy on random controllers, the falls of the surface, every mistake of the format, the
+# sessions and the numbers of the documents), then end-to-end runs of the command line, compared with
 # tests/expected/, and the demo.
 #
 #   sh tests/run-tests.sh            check

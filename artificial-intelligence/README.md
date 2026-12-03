@@ -7,8 +7,9 @@ perceptron, backpropagation and gradient checking, each step a command that prin
 its numbers. Bayesian networks, with exact answers by enumeration and by variable elimination and approximate ones
 by sampling. Search and game playing on the two games of this repository: A* with admissible heuristics on the
 board of the minesweeper, and minimax with alpha-beta pruning on dominoes. An expert system shell with rules in
-plain text, forward and backward chaining, and explanations of its reasoning. Each folder below is a work of its
-own, with its README and its tests.
+plain text, forward and backward chaining, and explanations of its reasoning. A fuzzy controller with Mamdani
+inference, whose every step can be followed and whose last one is also computed exactly. Each folder below is a
+work of its own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -16,6 +17,7 @@ own, with its README and its tests.
 | [bayesian-networks](bayesian-networks/README.md) | the `bayesnet` package in Python and NumPy: networks read from text files, inference by enumeration and by variable elimination with a choice of order, rejection sampling, likelihood weighting and Gibbs sampling with their errors against the exact ones, d-separation, and a prompt where each observation updates every belief, on a burglar alarm, the office cat, a printer and a lamp | `python` |
 | [search-and-games](search-and-games/README.md) | the `searchgames` package in Python: breadth-first search, uniform-cost search and A* with six heuristics for a sapper who disarms the board of the minesweeper, each heuristic compared with the exact cost of every state; minimax, alpha-beta with move ordering and iterative deepening for dominoes; a player that does not see the hidden pieces, the player of the game in C, a tournament and a game to play in the terminal | `python` |
 | [expert-system](expert-system/README.md) | the `expert` package in Python: a text format for facts and if-then rules, with every mistake reported by line; forward chaining; backward chaining that asks for unknown facts and survives rules in a circle; answers to how, why and why not; a check for rules that never fire, drawings of the reasoning, and three invented knowledge bases with their cases | `python` |
+| [fuzzy-controller](fuzzy-controller/README.md) | the `fuzzy` package in Python and NumPy: controllers in plain text, with triangular and trapezoidal sets and if-then rules; Mamdani inference shown step by step, five methods of defuzzification and an exact centroid to measure the error of sampling; a check for readings without a rule, a measurement of where the output goes against the rules, charts of the sets and of the control surface, and the fan of a brigadeiro stall simulated for an afternoon | `python` |
 
 From the root of the repository:
 
@@ -29,6 +31,7 @@ From the root of the repository:
 ./run artificial-intelligence/search-and-games run solve    # disarm a minefield with A*
 ./run artificial-intelligence/search-and-games run play     # play dominoes against the computer
 ./run artificial-intelligence/expert-system run consult knowledge/pamonha-car.rules   # find out why a car is silent
+./run artificial-intelligence/fuzzy-controller run simulate controllers/brigadeiro-stall.fuzzy   # an afternoon of a fuzzy fan
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of each work gives the native
@@ -43,5 +46,6 @@ commands.
 | [Heuristic search](notes/heuristic-search.md) | state spaces, breadth-first and uniform-cost search, A* and why an admissible heuristic gives a cheapest path, heuristics from relaxed problems with the proof for each one of the minefield, and weighted A* |
 | [Game playing](notes/game-playing.md) | minimax, evaluation functions and depth limits, alpha-beta with a tree worked by hand, move ordering and iterative deepening, and what to do with hidden pieces |
 | [Rule-based systems](notes/rule-based-systems.md) | knowledge apart from the program, facts, rules, semantic networks and frames, forward and backward chaining with one case followed through both, rules in a circle, how and why, choosing a strategy, and the way from here to Prolog |
+| [Fuzzy control](notes/fuzzy-control.md) | sets with degrees and their operations, linguistic variables, Mamdani inference worked by hand, ways to defuzzify, the integral and the error of sampling it, why rules that agree may give an output that does not, and the controller in a loop |
 
 The books and papers are in the [artificial intelligence references](../docs/references/artificial-intelligence.md).

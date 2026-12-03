@@ -77,7 +77,7 @@ flowchart TB
 | 5 | as versões em C dos programas [MIPS](../mips/c-versions/README.pt-BR.md) e [RISC-V](../riscv/c-versions/README.pt-BR.md), [Tatu](../../compilers/tatu-language/README.pt-BR.md), o [interpretador de Scheme](../../programming-languages/scheme-interpreter/README.pt-BR.md) |
 | do 5 ao 4 | o [front end](../../compilers/front-end/README.pt-BR.md), a [análise semântica](../../compilers/semantic-analysis/README.pt-BR.md) e o [back end](../../compilers/back-end/README.pt-BR.md) do compilador de Tatu |
 | 4 | [MIPS](../mips/README.pt-BR.md), [RISC-V](../riscv/README.pt-BR.md), os [triângulos de Stirling](../stirling-triangles/README.pt-BR.md) |
-| 3 | [escalonamento da CPU](../../operating-systems/cpu-scheduling/README.pt-BR.md), [substituição de páginas](../../operating-systems/page-replacement/README.pt-BR.md), e os programas com [threads](../../operating-systems/README.pt-BR.md) |
+| 3 | [escalonamento da CPU](../../operating-systems/cpu-scheduling/README.pt-BR.md), [substituição de páginas](../../operating-systems/page-replacement/README.pt-BR.md), um [shell](../../operating-systems/unix-shell/README.pt-BR.md), e os programas com [threads](../../operating-systems/README.pt-BR.md) |
 | 2 | [conjuntos de instruções](../instruction-sets/README.pt-BR.md), as [imagens](../pipeline-simulator/programs/README.pt-BR.md) do simulador de pipeline |
 | 1 | o [simulador de pipeline](../pipeline-simulator/README.pt-BR.md), o [simulador de cache](../cache-simulator/README.pt-BR.md), o [processador com acumulador](../accumulator-cpu/README.pt-BR.md) |
 | 0 | [sistemas digitais](../digital-systems/README.pt-BR.md), [circuitos sequenciais](../sequential-circuits/README.pt-BR.md) |

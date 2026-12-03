@@ -78,7 +78,7 @@ flowchart TB
 | 5 | the C versions of the [MIPS](../mips/c-versions/README.md) and [RISC-V](../riscv/c-versions/README.md) programs, [Tatu](../../compilers/tatu-language/README.md), the [Scheme interpreter](../../programming-languages/scheme-interpreter/README.md) |
 | from 5 to 4 | the [front end](../../compilers/front-end/README.md), the [semantic analysis](../../compilers/semantic-analysis/README.md) and the [back end](../../compilers/back-end/README.md) of the Tatu compiler |
 | 4 | [MIPS](../mips/README.md), [RISC-V](../riscv/README.md), the [Stirling triangles](../stirling-triangles/README.md) |
-| 3 | [CPU scheduling](../../operating-systems/cpu-scheduling/README.md), [page replacement](../../operating-systems/page-replacement/README.md), and the programs with [threads](../../operating-systems/README.md) |
+| 3 | [CPU scheduling](../../operating-systems/cpu-scheduling/README.md), [page replacement](../../operating-systems/page-replacement/README.md), a [shell](../../operating-systems/unix-shell/README.md), and the programs with [threads](../../operating-systems/README.md) |
 | 2 | [instruction sets](../instruction-sets/README.md), the [images](../pipeline-simulator/programs/README.md) of the pipeline simulator |
 | 1 | the [pipeline simulator](../pipeline-simulator/README.md), the [cache simulator](../cache-simulator/README.md), the [accumulator CPU](../accumulator-cpu/README.md) |
 | 0 | [digital systems](../digital-systems/README.md), [sequential circuits](../sequential-circuits/README.md) |

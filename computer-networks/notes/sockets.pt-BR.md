@@ -116,7 +116,7 @@ ele precisa de um jeito de esperar por todos.
 
 | Desenho | Quem espera | O que custa | O que pode dar errado |
 |---|---|---|---|
-| um processo por cliente | cada processo, no seu `recv()` | um `fork()` por conexão, memória por processo | zumbis, se o pai não recolhe os que terminaram |
+| um processo por cliente | cada processo, no seu `recv()` | um `fork()` por conexão, memória por processo | [zumbis](../../operating-systems/notes/processes-and-descriptors.pt-BR.md), se o pai não recolhe os que terminaram |
 | uma thread por cliente | cada thread, no seu `recv()` | uma pilha por thread | corridas de dados, já que a memória é compartilhada |
 | um laço com `poll()` | o laço, por todos eles | o estado de cada cliente tem de ser guardado à mão | um passo lento segura todo mundo; ele usa um núcleo |
 

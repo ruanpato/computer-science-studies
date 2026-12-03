@@ -8,7 +8,8 @@ served; shortest job first; priorities; round-robin; queues with ageing), what e
 costs, all on one small workload that can be followed by hand.
 
 **Before reading:** what a process is, and that the operating system can stop one and go on with it later.
-Nothing else is needed. [Synchronising threads](synchronisation.md) shows what may go wrong when the scheduler
+Nothing else is needed. [Processes, descriptors and pipes](processes-and-descriptors.md) shows where processes come
+from. [Synchronising threads](synchronisation.md) shows what may go wrong when the scheduler
 stops a thread at a bad moment.
 **In this repository:** the [CPU scheduling simulator](../cpu-scheduling/README.md), which draws every schedule
 of this note.

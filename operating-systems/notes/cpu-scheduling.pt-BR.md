@@ -8,7 +8,8 @@ chegada; o menor primeiro; prioridades; round-robin; filas com envelhecimento), 
 ela custa, todas sobre uma carga pequena que dá para acompanhar à mão.
 
 **Antes de ler:** o que é um processo, e que o sistema operacional pode parar um processo e continuar com ele
-depois. Nada mais é preciso. [Sincronizar threads](synchronisation.pt-BR.md) mostra o que pode dar errado quando
+depois. Nada mais é preciso. [Processos, descritores e pipes](processes-and-descriptors.pt-BR.md) mostra de onde vêm
+os processos. [Sincronizar threads](synchronisation.pt-BR.md) mostra o que pode dar errado quando
 o escalonador para uma thread num momento ruim.
 **Neste repositório:** o [simulador de escalonamento da CPU](../cpu-scheduling/README.pt-BR.md), que desenha todas
 as escalas deste texto.

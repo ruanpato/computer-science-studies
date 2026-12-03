@@ -116,7 +116,7 @@ it needs a way of waiting for all of them.
 
 | Design | Who waits | What it costs | What can go wrong |
 |---|---|---|---|
-| a process per client | each process, in its own `recv()` | a `fork()` per connection, memory per process | zombies, if the parent does not collect the ones that ended |
+| a process per client | each process, in its own `recv()` | a `fork()` per connection, memory per process | [zombies](../../operating-systems/notes/processes-and-descriptors.md), if the parent does not collect the ones that ended |
 | a thread per client | each thread, in its own `recv()` | a stack per thread | data races, since the memory is shared |
 | one loop with `poll()` | the loop, for all of them | the state of each client has to be kept by hand | one slow step holds everybody; it uses one core |
 

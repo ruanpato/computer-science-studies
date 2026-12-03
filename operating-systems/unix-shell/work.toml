@@ -1,6 +1,7 @@
 # A small Unix shell. run opens it, and takes its options, such as: run --trace -c 'echo soup | cat'.
-# tests/run-tests.sh compares it with the sh of the image.
+# tests/run-tests.sh compares it with the sh of the image, and runs the sessions of the README and of the concept note.
 toolchain = "c-cpp"
+uses = ["operating-systems/notes/processes-and-descriptors.md", "operating-systems/notes/processes-and-descriptors.pt-BR.md"]
 build = "make"
 test = "make test"
 run = "build/conch"

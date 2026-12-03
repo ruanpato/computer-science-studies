@@ -4,7 +4,8 @@
 
 O plano de uma interface de voz para o [divisor de tropas](../../../troop-splitter/README.pt-BR.md): o usuário
 pergunta em voz alta quantas tropas um comandante tem, e o programa responde em voz alta. Esta pasta guarda
-só o plano; nenhum código dele foi escrito.
+só o plano; o código que foi escrito para ele se perdeu e não está neste repositório. Os
+[estudos de fala](../../../speech/README.pt-BR.md#como-este-estudo-começou) contam o que veio antes e depois dele.
 
 | | |
 |---|---|
@@ -14,8 +15,8 @@ só o plano; nenhum código dele foi escrito.
 
 ## O que pede
 
-Dividir $n$ tipos de tropa, cada um em $m$ níveis, entre $o$ comandantes do jogo Rise of Kingdoms, e deixar o
-usuário ouvir o resultado.
+Dividir $n$ tipos de tropa, cada um em $m$ níveis, entre $o$ comandantes de um jogo de estratégia, e deixar
+o usuário ouvir o resultado.
 
 - dividir as tropas por uma de várias regras, escolhida pelo usuário;
 - ouvir uma pergunta como "quantos arqueiros de nível 1 o primeiro comandante tem" e reconhecê-la;
@@ -35,5 +36,4 @@ A regra de divisão que existe, quociente e resto, está explicada em
 
 ## Limitações
 
-- Nenhum código da interface de voz foi escrito: nem o reconhecimento, nem a fala, nem a escolha da regra de
-  divisão.
+- O código da interface de voz se perdeu: não há aqui o reconhecimento, a fala nem a escolha da regra de divisão.

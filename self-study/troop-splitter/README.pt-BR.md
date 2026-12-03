@@ -4,7 +4,7 @@
 
 Um script em Python que lê as tropas de um exército do `troops.in`, pergunta quantos comandantes há e
 divide cada tropa entre eles pela divisão inteira, com o resto indo para o primeiro comandante. Foi começado
-para o jogo de estratégia Rise of Kingdoms, e mostra quociente e resto em ação.
+para um jogo de estratégia, e mostra quociente e resto em ação.
 
 | | |
 |---|---|
@@ -114,7 +114,7 @@ Uma conferência que falha mostra a diferença entre o arquivo esperado e o que 
 - O script imprime 200 linhas em branco para limpar a tela antes das tabelas.
 - O `troops.in` é lido da pasta atual, só com esse nome; uma linha que não tenha quatro campos separados por
   `-`, ou uma entrada que não seja um número, para o script com um `ValueError`.
-- A interface gráfica em Kivy e os comandos de voz que estavam planejados não têm código. A parte de voz está
+- A interface gráfica em Kivy que estava planejada não tem código, e o dos comandos de voz se perdeu. A parte de voz está
   descrita em [comandos de voz](../algorithms-basics/py_implementations/voice_recognition/README.pt-BR.md).
 
 ## Referências

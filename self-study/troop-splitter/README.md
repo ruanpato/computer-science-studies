@@ -4,7 +4,7 @@
 
 A Python script that reads the troops of an army from `troops.in`, asks how many commanders there are and
 shares every troop among them by integer division, the remainder going to the first commander. It was
-started for the strategy game Rise of Kingdoms, and shows quotient and remainder at work.
+started for a strategy game, and shows quotient and remainder at work.
 
 | | |
 |---|---|
@@ -114,7 +114,7 @@ A failed check prints the difference between the expected file and what the scri
 - The script prints 200 blank lines to clear the screen before the tables.
 - `troops.in` is read from the current folder, by that name only; a line that does not have four fields
   separated by `-`, or input that is not a number, stops the script with a `ValueError`.
-- The graphical interface in Kivy and the voice commands that were planned have no code. The voice part is
+- The graphical interface in Kivy that was planned has no code, and that of the voice commands was lost. The voice part is
   described in [voice commands](../algorithms-basics/py_implementations/voice_recognition/README.md).
 
 ## References

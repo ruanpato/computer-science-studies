@@ -3,8 +3,9 @@
 # Voice commands for the troop splitter
 
 The plan of a voice interface for the [troop splitter](../../../troop-splitter/README.md): the user asks
-aloud how many troops a commander has, and the program answers aloud. This folder holds only the plan; no
-code of it was written.
+aloud how many troops a commander has, and the program answers aloud. This folder holds only the plan;
+the code that was written for it was lost and is not in this repository. The
+[speech studies](../../../speech/README.md#how-this-study-began) tell what came before and after it.
 
 | | |
 |---|---|
@@ -14,8 +15,8 @@ code of it was written.
 
 ## What it asks
 
-Share $n$ kinds of troops, each at $m$ levels, among $o$ commanders of the game Rise of Kingdoms, and let
-the user hear the result.
+Share $n$ kinds of troops, each at $m$ levels, among $o$ commanders of a strategy game, and let the user
+hear the result.
 
 - split the troops by one of several rules, chosen by the user;
 - listen to a question such as "how many level 1 archers does the first commander have" and recognise it;
@@ -35,4 +36,4 @@ The splitting rule that exists, quotient and remainder, is explained in
 
 ## Limitations
 
-- No code of the voice interface was written: no recognition, no speech and no choice of splitting rule.
+- The code of the voice interface was lost: there is no recognition, no speech and no choice of splitting rule here.

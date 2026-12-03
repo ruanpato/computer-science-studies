@@ -227,7 +227,8 @@ para outros trabalhos:
 - [script](script/script.go): os eventos como `crash:p3@100`, aos quais um programa acrescenta os seus;
 - [term](term/term.go): as tabelas, as opções e a demonstração de um comando.
 
-Outro módulo da área os importa com uma linha `replace` no seu `go.mod` e cita esta pasta em `uses` no seu `work.toml`.
+Outro módulo da área os importa com uma linha `replace` no seu `go.mod` e cita esta pasta em `uses` no seu `work.toml`. O
+[armazenamento replicado](../replicated-store/README.pt-BR.md) faz isso, e o primário dele é o líder desta eleição.
 
 ## O que ele mede
 

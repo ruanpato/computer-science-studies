@@ -227,7 +227,7 @@ works:
 - [term](term/term.go): the tables, the flags and the demonstration of a command.
 
 Another module of the area imports them with a `replace` line in its `go.mod` and names this folder in `uses` in its
-`work.toml`.
+`work.toml`. The [replicated store](../replicated-store/README.md) does, and its primary is the leader of this election.
 
 ## What it measures
 

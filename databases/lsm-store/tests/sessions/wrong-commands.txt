@@ -1,0 +1,22 @@
+# a command that is wrong says why, and changes nothing
+# fails
+# options: --page-size 256 --memtable 2000
+get
+put
+delete
+put 'no end to this quote
+put '' a key needs at least one byte
+get a b
+scan a b c
+scan z a
+.trace
+.run
+.run seven
+.run 7
+.fill
+.fill -3
+.fill many
+.drop everything
+drop everything
+count
+.files

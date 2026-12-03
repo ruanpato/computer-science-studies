@@ -1,0 +1,14 @@
+# without Bloom filters, a key that is not there costs a page of each file whose first and last keys are around it
+# options: --page-size 256 --memtable 2000 --policy tiering --fan-out 4 --bits-per-key 0
+put aa first
+put zz last
+.flush
+put ab first
+put zy last
+.flush
+put ac first
+put zx last
+.flush
+.trace llama
+.trace zzz
+.run 2

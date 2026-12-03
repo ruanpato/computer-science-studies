@@ -1,7 +1,10 @@
-# The storage engine of a key-value store on an LSM-tree, and its tests with AddressSanitizer and UBSan. The pages come
-# from the DBMS simulator.
+# The key-value store on an LSM-tree: the program, its tests with AddressSanitizer, UBSan and Valgrind, and a scripted
+# session. The pages come from the DBMS simulator, and a test compares the Bloom filters with the ones of the randomised
+# algorithms.
 toolchain = "c-cpp"
-uses = ["databases/dbms-simulator"]
+uses = ["databases/dbms-simulator", "probability-and-statistics/randomised-algorithms/randomised"]
 build = "make -s"
 test = "make -s test"
+run = "build/lsm"
+demo = "sh demo.sh"
 clean = "make clean"

@@ -1,0 +1,43 @@
+A new store in store. Type .help for help and .quit to leave.
+lsm> get
+error: use get KEY. A key with spaces goes between single quotes
+lsm> put
+error: use put KEY VALUE, as in: put boto pink
+lsm> delete
+error: use delete KEY. A key with spaces goes between single quotes
+lsm> put 'no end to this quote
+error: use put KEY VALUE, as in: put boto pink
+lsm> put '' a key needs at least one byte
+error: use put KEY VALUE, as in: put boto pink
+lsm> get a b
+error: use get KEY. A key with spaces goes between single quotes
+lsm> scan a b c
+error: there are too many words, or a quote that does not end. A key with spaces goes between single quotes
+lsm> scan z a
+0 keys.
+pages read: 0
+lsm> .trace
+error: use .trace KEY. A key with spaces goes between single quotes
+lsm> .run
+error: use .run FILE or .run FILE PAGE, with their numbers, as in: .run 4 0
+lsm> .run seven
+error: use .run FILE or .run FILE PAGE, with their numbers, as in: .run 4 0
+lsm> .run 7
+error: there is no sorted file with the number 7. .files lists them
+lsm> .fill
+error: use .fill COUNT, with a number from 1 to 1000000
+lsm> .fill -3
+error: use .fill COUNT, with a number from 1 to 1000000
+lsm> .fill many
+error: use .fill COUNT, with a number from 1 to 1000000
+lsm> .drop everything
+error: there is no such command, or it takes no more words. Try .help
+lsm> drop everything
+error: there is no such command, or it takes no more words. Try .help
+lsm> count
+0 keys.
+pages read: 0
+lsm> .files
+leveling, fan-out 4, pages of 256 bytes, 10 bits for each key in the filters
+memtable: 0 keys, 0 of 2000 bytes; 000001.log: 20 bytes
+There are no sorted files yet.

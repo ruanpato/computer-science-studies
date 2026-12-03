@@ -1,0 +1,43 @@
+A new store in store. Type .help for help and .quit to leave.
+lsm> put aa first
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put zz last
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> .flush
+pages written: 4 (0 log, 3 flush, 0 merges, 1 manifest)
+The memtable went to a sorted file.
+lsm> put ab first
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put zy last
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> .flush
+pages written: 4 (0 log, 3 flush, 0 merges, 1 manifest)
+The memtable went to a sorted file.
+lsm> put ac first
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put zx last
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> .flush
+pages written: 4 (0 log, 3 flush, 0 merges, 1 manifest)
+The memtable went to a sorted file.
+lsm> .trace llama
+place       level  pages read  answer
+memtable        -           0  it is not there
+000006.run      1           1  it is not there
+000004.run      1           1  it is not there
+000002.run      1           1  it is not there
+There is no such key.
+pages read: 3, files that a filter refused: 0
+lsm> .trace zzz
+place       level  pages read  answer
+memtable        -           0  it is not there
+000006.run      1           0  the key is outside of its first and last keys
+000004.run      1           0  the key is outside of its first and last keys
+000002.run      1           0  the key is outside of its first and last keys
+There is no such key.
+pages read: 0, files that a filter refused: 0
+lsm> .run 2
+The sparse index, which is in memory, has 1 of the 2 keys:
+page  starts with
+   0  aa
+After them, the index takes 1 page, the filter 0, and the footer 1.

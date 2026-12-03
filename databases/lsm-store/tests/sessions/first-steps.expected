@@ -1,0 +1,114 @@
+A new store in store. Type .help for help and .quit to leave.
+lsm> put tuba it plays by itself at night
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put 'jar of pequi' the smell arrived in the next town
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put 'boto''s hat' still wet
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> put empty ''
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> get 'boto''s hat'
+still wet
+pages read: 0, files that a filter refused: 0
+lsm> get empty
+
+pages read: 0, files that a filter refused: 0
+lsm> get umbrella
+There is no such key.
+pages read: 0, files that a filter refused: 0
+lsm> .flush
+pages written: 5 (0 log, 4 flush, 0 merges, 1 manifest)
+The memtable went to a sorted file.
+lsm> put tuba it learned a waltz
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> delete 'jar of pequi'
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> delete umbrella
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> .trace tuba
+place     level  pages read  answer
+memtable      -           0  found
+it learned a waltz
+pages read: 0, files that a filter refused: 0
+lsm> .trace 'jar of pequi'
+place     level  pages read  answer
+memtable      -           0  a tombstone: it was deleted
+There is no such key.
+pages read: 0, files that a filter refused: 0
+lsm> .flush
+pages written: 10 (0 log, 4 flush, 4 merges, 2 manifest)
+The memtable went to a sorted file.
+1 merge read 2 pages.
+Dropped on the way: 2 old values and 2 tombstones.
+lsm> .files
+leveling, fan-out 2, pages of 256 bytes, 10 bits for each key in the filters
+memtable: 0 keys, 0 of 4096 bytes; 000005.log: 20 bytes
+level  file        entries  tombstones  pages  other pages  first key   last key
+    1  000006.run        3           0      1            3  boto's hat  tuba
+lsm> .trace tuba
+place       level  pages read  answer
+memtable        -           0  it is not there
+000006.run      1           1  found
+it learned a waltz
+pages read: 1, files that a filter refused: 0
+lsm> .run 6
+The sparse index, which is in memory, has 1 of the 3 keys:
+page  starts with
+   0  boto's hat
+After them, the index takes 1 page, the filter 1, and the footer 1.
+The filter has 30 bits and 7 hash functions, and should take 0.82% of the other keys for its own.
+lsm> .run 6 0
+key         value
+boto's hat  still wet
+empty
+tuba        it learned a waltz
+lsm> scan
+key         value
+boto's hat  still wet
+empty
+tuba        it learned a waltz
+3 keys.
+pages read: 1
+lsm> put 'jar of pequi' back, and stronger
+pages written: 1 (1 log, 0 flush, 0 merges, 0 manifest)
+lsm> scan j u
+key           value
+jar of pequi  back, and stronger
+tuba          it learned a waltz
+2 keys.
+pages read: 1
+lsm> scan tuba
+key   value
+tuba  it learned a waltz
+1 key.
+pages read: 1
+lsm> count empty tuba
+2 keys.
+pages read: 1
+lsm> .compact
+pages written: 10 (0 log, 4 flush, 4 merges, 2 manifest)
+The memtable went to a sorted file.
+1 merge read 2 pages.
+lsm> .files
+leveling, fan-out 2, pages of 256 bytes, 10 bits for each key in the filters
+memtable: 0 keys, 0 of 4096 bytes; 000008.log: 20 bytes
+level  file        entries  tombstones  pages  other pages  first key   last key
+    1  000009.run        4           0      1            3  boto's hat  tuba
+lsm> .trace 'jar of pequi'
+place       level  pages read  answer
+memtable        -           0  it is not there
+000009.run      1           1  found
+back, and stronger
+pages read: 1, files that a filter refused: 0
+lsm> .check
+Every sorted file is right.
+lsm> .costs
+written by    times  pages
+the log           8      8
+flushes           3     12
+merges            2      8
+the manifest      6      6
+Merges read 4 pages. Lookups: 7, which read 2. Scans: 4, which read 4.
+The filters said no 0 times and perhaps 2 times, 0 of them by mistake.
+Write amplification: 39.38, for 221 bytes of changes.
+Space amplification: 10.44, for 100 bytes that are alive.

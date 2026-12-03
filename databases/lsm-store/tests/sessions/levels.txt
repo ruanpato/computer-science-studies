@@ -1,0 +1,11 @@
+# a few hundred sightings go through three levels, and the counts of the costs agree with the files
+# options: --page-size 512 --memtable 1200 --fan-out 3
+.fill 900
+.files
+count
+scan capybara-5 capybara-7
+get capybara-5
+.costs
+.compact
+.files
+.costs

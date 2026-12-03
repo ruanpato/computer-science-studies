@@ -1,0 +1,30 @@
+# a key is written, changed, deleted and written again, and a merge leaves one entry for each key
+# options: --page-size 256 --memtable 4096 --fan-out 2
+put tuba it plays by itself at night
+put 'jar of pequi' the smell arrived in the next town
+put 'boto''s hat' still wet
+put empty ''
+get 'boto''s hat'
+get empty
+get umbrella
+.flush
+put tuba it learned a waltz
+delete 'jar of pequi'
+delete umbrella
+.trace tuba
+.trace 'jar of pequi'
+.flush
+.files
+.trace tuba
+.run 6
+.run 6 0
+scan
+put 'jar of pequi' back, and stronger
+scan j u
+scan tuba
+count empty tuba
+.compact
+.files
+.trace 'jar of pequi'
+.check
+.costs

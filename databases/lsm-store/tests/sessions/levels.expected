@@ -1,0 +1,73 @@
+A new store in store. Type .help for help and .quit to leave.
+lsm> .fill 900
+900 sightings were written.
+pages written: 288 (63 log, 90 flush, 122 merges, 13 manifest)
+The memtable went to a sorted file 9 times.
+4 merges read 111 pages.
+Dropped on the way: 20 old values and 0 tombstones.
+lsm> .files
+leveling, fan-out 3, pages of 512 bytes, 10 bits for each key in the filters
+memtable: 0 keys, 0 of 1200 bytes; 000023.log: 20 bytes
+level  file        entries  tombstones  pages  other pages  first key      last key
+    1  000022.run      100           0      7            3  anteater-1581  toucan-8023
+    3  000021.run      780           0     52            5  anteater-0000  toucan-9829
+lsm> count
+879 keys.
+pages read: 59
+lsm> scan capybara-5 capybara-7
+key            value
+capybara-5064  wearing a hat
+capybara-5108  reading the map upside down
+capybara-5316  queueing for coffee
+capybara-5324  asleep
+capybara-5361  wearing a hat
+capybara-5531  in the car park
+capybara-5576  late
+capybara-5791  queueing for coffee
+capybara-5792  reading the map upside down
+capybara-6007  asleep
+capybara-6052  eating the sign
+capybara-6222  wearing a hat
+capybara-6223  in the car park
+capybara-6267  reading the map upside down
+capybara-6438  eating the sign
+capybara-6483  queueing for coffee
+capybara-6691  asleep
+capybara-6698  in the car park
+capybara-6906  wearing a hat
+capybara-6913  eating the sign
+capybara-6951  reading the map upside down
+21 keys.
+pages read: 3
+lsm> get capybara-5
+There is no such key.
+pages read: 0, files that a filter refused: 2
+lsm> .costs
+written by    times  pages
+the log         900     63
+flushes           9     90
+merges            4    122
+the manifest     14     14
+Merges read 111 pages. Lookups: 1, which read 0. Scans: 2, which read 62.
+The filters said no 2 times and perhaps 0 times, 0 of them by mistake.
+Write amplification: 5.20, for 28465 bytes of changes.
+Space amplification: 1.24, for 27770 bytes that are alive.
+lsm> .compact
+pages written: 66 (0 log, 0 flush, 65 merges, 1 manifest)
+1 merge read 59 pages.
+Dropped on the way: 1 old value and 0 tombstones.
+lsm> .files
+leveling, fan-out 3, pages of 512 bytes, 10 bits for each key in the filters
+memtable: 0 keys, 0 of 1200 bytes; 000023.log: 20 bytes
+level  file        entries  tombstones  pages  other pages  first key      last key
+    3  000024.run      879           0     58            7  anteater-0000  toucan-9829
+lsm> .costs
+written by    times  pages
+the log         900     63
+flushes           9     90
+merges            5    187
+the manifest     15     15
+Merges read 170 pages. Lookups: 1, which read 0. Scans: 2, which read 62.
+The filters said no 2 times and perhaps 0 times, 0 of them by mistake.
+Write amplification: 6.39, for 28465 bytes of changes.
+Space amplification: 1.20, for 27770 bytes that are alive.

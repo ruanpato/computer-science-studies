@@ -1,0 +1,29 @@
+# a merge keeps a tombstone while an older file may have its key, and drops it when there is none
+# options: --page-size 256 --memtable 4096 --policy tiering --fan-out 2
+put macaw repeating the joke
+put tapir looking for its glasses
+.flush
+put armadillo rolled away
+.flush
+put capybara asleep in the fountain
+.flush
+put otter juggling
+.flush
+.files
+delete macaw
+delete heron
+.flush
+put sloth late
+.flush
+.files
+.run 17 0
+.trace macaw
+.trace heron
+put toucan stealing a sandwich
+.flush
+put jacana walking on water
+.flush
+.files
+.trace macaw
+count
+.check

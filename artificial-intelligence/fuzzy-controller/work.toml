@@ -1,0 +1,5 @@
+# A fuzzy controller with Mamdani inference in Python with NumPy; tests/run-tests.sh runs the unit tests, among them
+# the comparison with hand computations and with integrals of SciPy.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

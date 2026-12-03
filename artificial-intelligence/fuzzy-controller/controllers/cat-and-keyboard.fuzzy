@@ -1,0 +1,18 @@
+# A robot crinkles the bag of treats, so that the cat walks to the bag and not to the keyboard.
+# Nobody wrote a rule for a cat that sits in the middle of the room and looks at both.
+title The cat and the keyboard
+
+input distance in cm from 0 to 200
+  near is trapezoid 0 0 20 60
+  close is triangle 20 60 90
+  far is trapezoid 110 150 200 200
+
+output crinkle in dB from 0 to 60
+  whisper is triangle 0 10 20
+  rustle is triangle 10 25 40
+  thunder is triangle 30 45 60
+  otherwise 0
+
+rule if distance is near then crinkle is thunder
+rule if distance is close then crinkle is rustle
+rule if distance is far then crinkle is whisper

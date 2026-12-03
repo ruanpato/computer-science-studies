@@ -1,0 +1,28 @@
+# The fan of a stall that sells brigadeiros at a street fair. Heat melts them, damp air turns the
+# sprinkles into paste, and too much wind sends the paper cups to the pastel stall across the street.
+title The brigadeiro stall
+
+input temperature in °C from 15 to 45
+  cool is trapezoid 15 15 20 26
+  warm is triangle 20 26 32
+  hot is trapezoid 26 32 45 45
+
+input humidity in % from 0 to 100
+  dry is trapezoid 0 0 30 50
+  pleasant is triangle 30 50 70
+  sticky is trapezoid 50 70 100 100
+
+output fan in % from 0 to 100
+  still is triangle 0 0 25
+  slow is triangle 0 25 50
+  brisk is triangle 25 50 75
+  fast is triangle 50 75 100
+  gale is triangle 75 100 100
+
+rule if temperature is cool and humidity is not sticky then fan is still
+rule if temperature is cool and humidity is sticky then fan is slow
+rule if temperature is warm and humidity is not sticky then fan is slow
+rule if temperature is warm and humidity is sticky then fan is brisk
+rule if temperature is hot and humidity is dry then fan is brisk
+rule if temperature is hot and humidity is pleasant then fan is fast
+rule if temperature is hot and humidity is sticky then fan is gale

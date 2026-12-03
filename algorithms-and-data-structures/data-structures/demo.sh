@@ -48,6 +48,25 @@ insert 5 water the plastic plants\nnext\n" "Next: put out the dragon's fire (pri
     build/heap/heap_costs
 }
 
+sorting() {
+    step=$((step + 1))
+    printf '\n== %d. Nine sorts put 2048 numbered socks in order, from four baskets: shuffled, already in order, backwards, and
+   with only 16 different numbers. Twice the socks take 4 times the comparisons, or little more than 2.\n\n' "$step"
+    BENCH_OUT=build/demo-bench sh sorting-bench/bench.sh --largest 2048 --runs 3 2> /dev/null | tee build/demo.out
+    grep -q '^merge sort  *random  *2,048 ' build/demo.out || { echo "error: the table has no merge sort" >&2; exit 1; }
+    step=$((step + 1))
+    printf '\n== %d. The quick sort with 256 KiB of stack: 8192 shuffled socks are fine, and 8192 socks that were already in
+   order are too deep for it.\n\n' "$step"
+    quick="build/sorting-bench/sorting_bench --algorithm quick --largest 8192 --runs 1"
+    (ulimit -s 256 && $quick --input random 2> /dev/null | tail -1)
+    if sh -c "ulimit -c 0; ulimit -s 256; $quick --input sorted; exit \$?" > build/demo.out 2> /dev/null; then
+        echo "error: the stack was enough" >&2
+        exit 1
+    fi
+    tail -1 build/demo.out
+    echo "and at twice that size the system stops the program: there is no stack left."
+}
+
 red_black_tree() {
     show red-black-tree/red_black_set \
         "A red-black tree, with the red nodes in parentheses. Seven keys in ascending order would be a list in a plain
@@ -81,6 +100,7 @@ comparison() {
 
 queue_and_deque
 heap
+sorting
 red_black_tree
 b_tree
 comparison

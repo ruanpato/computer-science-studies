@@ -3,7 +3,7 @@
 #   make          build all
 #   make test     build all, then run each program on its inputs in tests/ and compare (run-tests.sh), and run
 #                 the unit tests and the demo
-#   make times    time the heap sort and the other sorts of the folder, for a minute or so
+#   make bench    measure the sorts and draw the charts, in build/sorting-bench/, in about 2 minutes
 #   make clean    remove build/
 CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic
 LDLIBS ?= -lm
@@ -24,8 +24,9 @@ B_TREE := b-tree/b_tree.c $(QUEUE)
 SORTS := sorting-bench/sorts.c heap/heap.c
 HEADERS := $(wildcard common/*.h queue-and-deque/*.h heap/*.h red-black-tree/*.h b-tree/*.h \
              sorting-bench/*.h tests/*.h)
-PROGRAMS += build/queue-and-deque/queues build/heap/priority_queue build/heap/heap_costs build/heap/sorting_times
+PROGRAMS += build/queue-and-deque/queues build/heap/priority_queue build/heap/heap_costs
 PROGRAMS += build/red-black-tree/red_black_set build/red-black-tree/tree_comparison build/b-tree/b_tree_index
+PROGRAMS += build/sorting-bench/sorting_bench
 UNIT_TESTS := build/queue-and-deque/tests/queue_and_deque_test build/heap/tests/heap_test \
               build/red-black-tree/tests/red_black_tree_test build/b-tree/tests/b_tree_test \
               build/sorting-bench/tests/sorts_test
@@ -55,11 +56,6 @@ build/heap/heap_costs: heap/heap_costs.c heap/heap.c $(HEADERS)
 	@mkdir -p $(dir $@)
 	$(call build_sources)
 
-build/heap/sorting_times: INCLUDED := sorting/product_sorting.c
-build/heap/sorting_times: heap/sorting_times.c heap/heap.c sorting/product_sorting.c $(HEADERS)
-	@mkdir -p $(dir $@)
-	$(call build_sources,-O2)
-
 build/red-black-tree/red_black_set: red-black-tree/red_black_set.c $(RED_BLACK) common/console.c \
                                     common/tree_drawing.c $(HEADERS)
 	@mkdir -p $(dir $@)
@@ -79,11 +75,16 @@ build/b-tree/b_tree_index: b-tree/b_tree_index.c $(B_TREE) common/console.c $(HE
 # The flag makes the compiler call a function before each comparison, which list_sorts.c uses to count those of the
 # program that it includes. The object for the unit tests takes its memory from them.
 LIST_SORTS := -O2 -fsanitize-coverage=trace-cmp
-build/sorting-bench/tests/list_sorts.o: sorting-bench/list_sorts.c sorting/product_sorting.c $(HEADERS)
+build/sorting-bench/list_sorts.o build/sorting-bench/tests/list_sorts.o: sorting-bench/list_sorts.c \
+                                                                         sorting/product_sorting.c $(HEADERS)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -Werror $(LIST_SORTS) -c -o $@ $<
 
 build/sorting-bench/tests/list_sorts.o: LIST_SORTS += -Dmalloc=check_malloc
+
+build/sorting-bench/sorting_bench: sorting-bench/sorting_bench.c $(SORTS) build/sorting-bench/list_sorts.o $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(call build_sources,-O2)
 
 # The unit tests and the structures they test take their memory from tests/check_malloc.c, which can run out of it.
 build/tests/check_malloc.o: tests/check_malloc.c tests/check_malloc.h
@@ -108,13 +109,13 @@ build/tests/fixed-time.so: tests/fixed-time.c
 test: all $(UNIT_TESTS)
 	sh run-tests.sh
 	@for unit in $(UNIT_TESTS); do $(MEMCHECK) $$unit || exit 1; done
-	@build/heap/sorting_times 1 2 500 > /dev/null && echo "sorting times: every sort gives the codes in order."
+	python3 -B sorting-bench/tests/test_bench.py
 	@sh demo.sh > /dev/null && echo "demo: every step prints what it should."
 
-times: build/heap/sorting_times
-	build/heap/sorting_times
+bench: build/sorting-bench/sorting_bench
+	sh sorting-bench/bench.sh
 
 clean:
 	rm -rf build
 
-.PHONY: all test times clean
+.PHONY: all test bench clean

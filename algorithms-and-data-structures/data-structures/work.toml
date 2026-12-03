@@ -1,5 +1,7 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+# Measures the sorts and draws the charts, in build/sorting-bench/.
+run = "sh sorting-bench/bench.sh"
 demo = "sh demo.sh"
 clean = "make clean"

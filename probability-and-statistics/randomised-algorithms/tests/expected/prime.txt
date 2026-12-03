@@ -1,0 +1,16 @@
+561 is composite: round 1 found a witness, 123.
+  n - 1 = 2^4 * 35
+  123^35 = 285 -> 441 -> 375 -> 375
+  The fixed bases, which are proven here: composite.
+3,215,031,751 is composite: round 1 found a witness, 1,372,175,474.
+  n - 1 = 2^1 * 1,607,515,875
+  1,372,175,474^1,607,515,875 = 1,085,871,652
+  The fixed bases, which are proven here: composite.
+2,147,483,647 passed 20 rounds. A composite does so with probability 9.1e-13 at most.
+  n - 1 = 2^1 * 1,073,741,823
+  2^1,073,741,823 = 1
+  The fixed bases, which are proven here: prime.
+1,433,895,289 is composite: round 1 found a witness, 1,054,209,174.
+  n - 1 = 2^3 * 179,236,911
+  1,054,209,174^179,236,911 = 221,466,124 -> 1,117,746,132 -> 343,196,090
+  The fixed bases, which are proven here: composite.

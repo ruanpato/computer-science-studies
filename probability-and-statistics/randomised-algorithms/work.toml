@@ -1,0 +1,8 @@
+# Randomised algorithms in Python, with the experiments that check their promises; the algorithms use the standard library,
+# the exact laws use NumPy and the charts matplotlib. tests/run-tests.sh runs ruff and the tests of tests/. The round trip
+# with security/rsa/rsa.c, which needs a C compiler, is the work in c-checks/.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+run = "python -m randomised"
+demo = "python -m randomised demo"
+clean = "rm -rf build"

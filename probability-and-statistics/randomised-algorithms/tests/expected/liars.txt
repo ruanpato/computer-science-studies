@@ -1,0 +1,22 @@
+Bases that say that a composite is prime; never more than 25% of them:
+n                        factors  Fermat liars  strong liars  of the n - 1 bases
+91                        7 * 13            36            18              20.00%
+561     3 * 11 * 17 (Carmichael)           320            10               1.79%
+2,047                    23 * 89           484           242              11.83%
+88,831                 211 * 421        44,100        22,050              24.82%
+
+How often the test was fooled, in 20,000 tries:
+                  measured    expected             allowed  inside
+91, 1 round         0.1787     0.18182    0.1686 to 0.1953     yes
+91, 2 rounds         0.033    0.033058   0.02705 to 0.0394     yes
+91, 3 rounds       0.00645   0.0060105  0.00355 to 0.00885     yes
+561, 1 round       0.01395    0.014337   0.0104 to 0.01865     yes
+561, 2 rounds      0.00015  0.00020555        0 to 0.00085     yes
+561, 3 rounds            0    2.95e-06        0 to 0.00015     yes
+2,047, 1 round      0.1164     0.11742   0.10645 to 0.1287     yes
+2,047, 2 rounds    0.01435    0.013787    0.00995 to 0.018     yes
+2,047, 3 rounds    0.00185   0.0016188   0.00045 to 0.0032     yes
+88,831, 1 round    0.24535     0.24821  0.23335 to 0.26325     yes
+88,831, 2 rounds    0.0629    0.061608   0.05345 to 0.0701     yes
+88,831, 3 rounds   0.01345    0.015292   0.01125 to 0.0197     yes
+All inside. With another seed, a right program fails here 12 in a million times, at most.

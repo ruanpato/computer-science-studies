@@ -1,0 +1,15 @@
+A filter of 32 bits with 3 positions for each key:
+added                 FNV-1a             mixed  positions
+pastel      488f80deb9ff5c0c  132d2c2fc4af358c   12 27 10
+coxinha     0a9f027f9a48cc91  582e3812be178d4c   12 31 18
+pamonha     b99a1006cb984dcb  bd07c60df20574fc    28 9 22
+brigadeiro  4cd5c0731c487ed1  5eb4dcfbb4326143    3 30 25
+
+bits   ...#.....##.#.....#...#..#.##.##  (11 on, bit 0 first)
+bytes  08 16 44 da
+
+asked   positions                            in the filter
+pastel   12 27 10                  maybe, and it was added
+quibe       3 4 5                          no, never added
+sushi     24 15 6                          no, never added
+pudim     27 18 9  maybe, and it was not: a false positive

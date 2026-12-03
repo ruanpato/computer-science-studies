@@ -1,0 +1,14 @@
+Comparisons of 200 sorts of n items that were already in order:
+n      measured  expected               allowed  inside
+10        24.48    24.437      23.029 to 26.045     yes
+100      642.26    647.85      626.41 to 672.11     yes
+1,000  10,950.9  10,985.9  10,754.3 to 11,245.2     yes
+All inside. With another seed, a right program fails here 3 in a million times, at most.
+
+One sort of 1,000 items, by the choice of the pivot:
+input     first item  random item
+shuffled      11,674       10,988
+sorted       499,500       10,704
+reversed     499,500       11,640
+5 values       2,776        2,560
+The worst case is 1,000 * 999 / 2 = 499,500.

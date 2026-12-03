@@ -1,0 +1,12 @@
+1,000 capybaras are on the list, and 50,000 tapirs try to get in. No capybara was sent away.
+The share of the tapirs that passed:
+bits per item  measured    expected              allowed  inside
+2, k = 1         0.3958     0.39355   0.36558 to 0.42094     yes
+4, k = 3         0.1486     0.14696   0.12764 to 0.16774     yes
+6, k = 4         0.0571    0.056087    0.04712 to 0.0659     yes
+8, k = 6        0.02302    0.021594    0.01692 to 0.0269     yes
+10, k = 7       0.00864    0.008201    0.00586 to 0.0109     yes
+12, k = 8       0.00362   0.0031454   0.00188 to 0.00464     yes
+16, k = 11      0.00044  0.00045931  8.00e-05 to 0.00102     yes
+All inside. With another seed, a right program fails here 7 in a million times, at most.
+The usual formula is within 0.11% of the expected values.

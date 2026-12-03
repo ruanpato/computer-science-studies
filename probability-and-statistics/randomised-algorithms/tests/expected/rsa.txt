@@ -1,0 +1,10 @@
+Keys with e = 65,537, of the size that security/rsa reads:
+p            q              n        message     ciphertext  odd numbers tried  came back
+34,583  37,831  1,308,309,473  1,112,369,116     88,686,178                 12        yes
+45,959  39,863  1,832,063,617  1,785,424,190    493,098,887                  8        yes
+34,351  38,453  1,320,899,003  1,284,666,823    402,927,605                 22        yes
+34,883  45,821  1,598,373,943  1,156,159,550  1,235,762,833                 14        yes
+42,403  33,391  1,415,878,573    894,720,092     48,797,090                 23        yes
+Of the odd numbers from 32,768 to 46,340 that pass one round, 0.264% are composite.
+Each prime above passed 20 rounds.
+For the input of security/rsa, run the command with --lines.

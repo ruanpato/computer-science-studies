@@ -271,8 +271,8 @@ rodada, a maioria para procurar os seus dedos.
   lá. Quem pode ler o quê, e depois de qual escrita, é o assunto da issue
   [#152](https://github.com/ruanpato/computer-science-studies/issues/152).
 - **Tempo.** A simulação tem rodadas, em que cada nó tem a sua vez, e uma resposta vem na hora. Entre nós de verdade
-  as mensagens levam qualquer tempo, e ninguém vê uma rodada. Processos com atrasos e os relógios deles são o assunto
-  da issue [#151](https://github.com/ruanpato/computer-science-studies/issues/151).
+  as mensagens levam qualquer tempo, e ninguém vê uma rodada. Processos com atrasos e os relógios deles estão em
+  [Relógios lógicos e a eleição de um líder](logical-clocks-and-election.pt-BR.md).
 - **Perto no anel não é perto no mapa.** Uma busca pode atravessar um oceano a cada passo.
 - **Só entre amigos.** Um nó que escolhe o próprio lugar escolhe as suas chaves, e um que mente manda as buscas para
   onde quiser.

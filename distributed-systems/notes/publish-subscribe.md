@@ -222,8 +222,7 @@ sensor now waits for every PUBACK before it says `offline`. A window of one mess
 price of one round trip per message.
 
 Between two publishers there is no order at all. "Which came first?" has no answer in the messages themselves, unless they
-carry a clock that the programs agree on. Logical clocks are the subject of issue
-[#151](https://github.com/ruanpato/computer-science-studies/issues/151).
+carry a clock that the programs agree on. [Logical clocks](logical-clocks-and-election.md) are such a clock.
 
 ## What the broker keeps
 
@@ -243,7 +242,7 @@ times the **keep-alive** that it announced. A device that loses its power sends 
 of a slow network. A short limit notices a failure soon and takes slow clients for dead ones; a long one is wrong less often
 and later. No limit is always right while a message may take any time, which is why systems that choose a leader or replicate
 data have to work also when a suspicion is wrong
-([#151](https://github.com/ruanpato/computer-science-studies/issues/151) and
+([Logical clocks and the election of a leader](logical-clocks-and-election.md), and issue
 [#152](https://github.com/ruanpato/computer-science-studies/issues/152)).
 
 ## A slow subscriber

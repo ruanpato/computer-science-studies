@@ -221,8 +221,8 @@ sensor espera todos os PUBACKs antes de dizer `offline`. Uma janela de uma mensa
 uma ida e volta por mensagem.
 
 Entre dois que publicam não há ordem nenhuma. "Qual veio primeiro?" não tem resposta nas próprias mensagens, a não ser que
-elas levem um relógio em que os programas concordem. Os relógios lógicos são o assunto da issue
-[#151](https://github.com/ruanpato/computer-science-studies/issues/151).
+elas levem um relógio em que os programas concordem. Os [relógios lógicos](logical-clocks-and-election.pt-BR.md) são um
+relógio assim.
 
 ## O que o broker guarda
 
@@ -242,7 +242,7 @@ O broker descobre que um cliente se foi quando a conexão se rompe, ou quando o 
 Um limite curto percebe logo uma falha e toma clientes lentos por mortos; um longo erra menos e mais tarde. Nenhum limite
 acerta sempre enquanto uma mensagem puder demorar qualquer tempo, e por isso os sistemas que escolhem um líder ou replicam
 dados têm de funcionar também quando uma suspeita está errada
-([#151](https://github.com/ruanpato/computer-science-studies/issues/151) e
+([Relógios lógicos e a eleição de um líder](logical-clocks-and-election.pt-BR.md), e a issue
 [#152](https://github.com/ruanpato/computer-science-studies/issues/152)).
 
 ## Um assinante lento

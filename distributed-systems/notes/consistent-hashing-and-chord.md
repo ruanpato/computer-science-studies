@@ -270,8 +270,8 @@ round, most of them to look its fingers up.
   may read what, and after which write, is the subject of issue
   [#152](https://github.com/ruanpato/computer-science-studies/issues/152).
 - **Time.** The simulation has rounds, in which each node has its turn, and an answer comes at once. Between real
-  nodes messages take any time, and nobody sees a round. Processes with delays and their clocks are the subject of
-  issue [#151](https://github.com/ruanpato/computer-science-studies/issues/151).
+  nodes messages take any time, and nobody sees a round. Processes with delays and their clocks are in
+  [Logical clocks and the election of a leader](logical-clocks-and-election.md).
 - **Near on the ring is not near on the map.** A lookup may cross an ocean at each step.
 - **Friends only.** A node that chooses its own place chooses its keys, and one that lies sends lookups wherever it
   likes.

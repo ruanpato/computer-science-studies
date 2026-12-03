@@ -1,0 +1,5 @@
+# The software rasteriser and its tests with AddressSanitizer.
+toolchain = "c-cpp"
+build = "make -s"
+test = "make -s test"
+clean = "make clean"

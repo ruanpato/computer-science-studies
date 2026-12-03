@@ -2,6 +2,7 @@
 # build/js, scripts/bundle.js joins it into build/page/binomial.js next to public/, and tests/run-tests.sh
 # checks the sources and runs the tests and the shared cases, all without the network.
 toolchain = "node"
+uses = ["probability-and-statistics/binomial-distribution/tests"]
 build = "tsc -p tsconfig.json && node scripts/bundle.js"
 test = "sh tests/run-tests.sh"
 demo = "node scripts/demo.js"

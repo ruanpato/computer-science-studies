@@ -1,6 +1,7 @@
 # The three.js scene of the bus stop. The build copies three.js from the node image; the tests open the page of the
 # web service in Chromium and look at what it draws.
 toolchain = "node"
+uses = ["computer-graphics/.htmlvalidate.json", "computer-graphics/eslint.config.js", "computer-graphics/package.json", "computer-graphics/tests"]
 services = ["web"]
 build = "sh copy-three.sh"
 test = "cd .. && sh tests/run-tests.sh threejs-scene"

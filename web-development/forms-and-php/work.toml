@@ -1,4 +1,5 @@
 toolchain = "node"
+uses = ["web-development/.htmlvalidate.json", "web-development/tests"]
 services = ["web"]
 test = "cd .. && sh tests/test-work.sh forms-and-php"
 run = "cd .. && sh tests/open.sh forms-and-php"

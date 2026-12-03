@@ -2,6 +2,7 @@
 # rejection, by likelihood weighting and by Gibbs; the loop and the diagnostics of the Gibbs sampler come from
 # self-study/bayesian-and-stochastic/mcmc; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
+uses = ["artificial-intelligence/notes/bayesian-networks.md", "artificial-intelligence/notes/bayesian-networks.pt-BR.md", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/bayesian-and-stochastic/hidden-markov-models", "self-study/bayesian-and-stochastic/markov-chains", "self-study/bayesian-and-stochastic/mcmc"]
 test = "sh tests/run-tests.sh"
 run = "python -m bayesnet"
 demo = "python -m bayesnet demo"

@@ -1,3 +1,4 @@
 # Image smoke tests: they build every toolchain image and run a hello-world and works of the repository in each.
 toolchain = "host"
+uses = ["competitive-programming/uri-online-judge/c", "competitive-programming/uri-online-judge/cpp", "competitive-programming/uri-online-judge/pascal", "computer-organization/digital-systems", "computer-organization/mips", "object-oriented-programming/exercises", "programming-languages/exercises", "self-study/iterative-fibonacci"]
 test = "sh smoke-test.sh"

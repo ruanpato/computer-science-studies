@@ -1,2 +1,3 @@
 toolchain = "python"
+uses = ["competitive-programming/uri-online-judge/check-solutions.sh"]
 test = "sh ../check-solutions.sh . && ruff check . && ruff format --check ."

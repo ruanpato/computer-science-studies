@@ -2,6 +2,7 @@
 # scikit-learn on invented data and on the digits that come with it. The linear algebra, the distances, the digits
 # and the forward-backward algorithm come from the neighbouring works, put on the path by clusters/siblings.py.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/bayesian-and-stochastic/hidden-markov-models", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/trees-and-forests"]
 test = "sh tests/run-tests.sh"
 run = "python -m clusters"
 demo = "python -m clusters demo"

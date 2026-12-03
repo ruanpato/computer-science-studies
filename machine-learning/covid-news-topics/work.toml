@@ -3,6 +3,7 @@
 # runs ruff and the tests of tests/. The collection comes from datasets.toml (cbc-covid-news and wordnet)
 # through covid-news-preprocessing; the tests and the demo do not need it.
 toolchain = "python"
+uses = ["machine-learning/covid-news-preprocessing", "machine-learning/notes/topic-models.md", "machine-learning/notes/topic-models.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m newstopics"
 demo = "python -m newstopics demo"

@@ -2,6 +2,7 @@
 # measured order of convergence; the direct systems and the matrix files are those of
 # mathematics-for-computing/linear-algebra, put on the path here. tests/run-tests.sh runs ruff and the tests.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "mathematics-for-computing/notes/numerical-methods.md", "mathematics-for-computing/notes/numerical-methods.pt-BR.md", "self-study/machine-learning/linear-regression"]
 test = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra sh tests/run-tests.sh"
 run = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra python -m numerical_methods"
 demo = "PYTHONPATH=/work/mathematics-for-computing/linear-algebra python -m numerical_methods demo"

@@ -1,4 +1,5 @@
 # The tests of the scripts in tools/: the content and commit checks end to end, the dataset fetcher and the
 # check of the reference lists, which also runs on the lists of this repository.
 toolchain = "host"
+uses = ["datasets.toml", "docs/references"]
 test = "sh test-checks.sh && sh hooks/run-python test_fetch_dataset.py && sh hooks/run-python test_check_references.py && sh hooks/run-python check_references.py"

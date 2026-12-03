@@ -2,6 +2,7 @@
 # cross-validation from scratch with NumPy, compared with scikit-learn, and a case study on a public dataset.
 # The models come from the neighbouring works, put on the path by validation/neighbours.py.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes"]
 test = "sh tests/run-tests.sh"
 run = "python -m validation"
 demo = "python -m validation demo"

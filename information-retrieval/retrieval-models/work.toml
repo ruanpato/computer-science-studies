@@ -4,6 +4,7 @@
 # juristcu-queries, juristcu-judgements, rslp-portuguese and portuguese-stopwords); the tests and the demo do
 # not need them.
 toolchain = "python"
+uses = ["information-retrieval/inverted-index", "information-retrieval/notes/ranking-and-measuring.md", "information-retrieval/notes/ranking-and-measuring.pt-BR.md"]
 test = "PYTHONPATH=/work/information-retrieval/inverted-index sh tests/run-tests.sh"
 run = "PYTHONPATH=/work/information-retrieval/inverted-index python -m retrieval"
 demo = "PYTHONPATH=/work/information-retrieval/inverted-index python -m retrieval demo"

@@ -4,6 +4,7 @@
 # tests/. The treebank comes from datasets.toml (ud-portuguese-bosque, -dev and -test); the demo and most tests
 # do not need it.
 toolchain = "python"
+uses = ["self-study/bayesian-and-stochastic/hidden-markov-models"]
 test = "sh tests/run-tests.sh"
 run = "python -m postag"
 demo = "python -m postag demo"

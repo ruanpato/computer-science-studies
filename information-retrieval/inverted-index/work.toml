@@ -3,6 +3,7 @@
 # datasets.toml (juristcu-documents, rslp-portuguese and portuguese-stopwords); the tests and the demo do not
 # need them.
 toolchain = "python"
+uses = ["information-retrieval/notes/inverted-index.md", "information-retrieval/notes/inverted-index.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m ptindex"
 demo = "python -m ptindex demo"

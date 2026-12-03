@@ -1,5 +1,6 @@
 # The DBMS simulator: the program, its tests with AddressSanitizer and UBSan, and a scripted session.
 toolchain = "c-cpp"
+uses = ["algorithms-and-data-structures/data-structures"]
 build = "make -s"
 test = "make -s test"
 run = "build/dbms"

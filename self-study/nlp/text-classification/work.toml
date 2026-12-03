@@ -3,6 +3,7 @@
 # with scikit-learn; tests/run-tests.sh runs ruff and the tests of tests/. The dataset comes from
 # datasets.toml (uci-sentiment-labelled-sentences); the tests and the demo do not need it.
 toolchain = "python"
+uses = ["self-study/machine-learning/logistic-and-naive-bayes"]
 test = "sh tests/run-tests.sh"
 run = "python -m textclass"
 demo = "python -m textclass demo"

@@ -3,6 +3,7 @@
 # tests/run-tests.sh runs ruff and the tests of tests/. The competition files come from Kaggle into
 # data/titanic/ (fetch.py, run on the host); the tests and the demo do not need them.
 toolchain = "python"
+uses = ["machine-learning/notes/supervised-learning-on-a-table.md", "machine-learning/notes/supervised-learning-on-a-table.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m titanic"
 demo = "python -m titanic demo"

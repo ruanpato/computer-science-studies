@@ -3,6 +3,7 @@
 # tests/. The collection and WordNet come from datasets.toml (cbc-covid-news and wordnet); the tests and
 # the demo do not need them.
 toolchain = "python"
+uses = ["machine-learning/notes/text-preprocessing.md", "machine-learning/notes/text-preprocessing.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m newsprep"
 demo = "python -m newsprep demo"

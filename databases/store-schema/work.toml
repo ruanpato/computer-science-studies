@@ -1,5 +1,6 @@
 # The SQL scripts load into new databases of the postgres service, through the shared scripts of tests/.
 toolchain = "c-cpp"
+uses = ["databases/tests", "databases/triggers"]
 services = ["postgres"]
 test = "cd .. && sh tests/run-tests.sh store-schema"
 run = "cd .. && sh tests/load.sh store-schema"

@@ -3,6 +3,7 @@
 # closed form or from quadrature; the summaries of PyMC in reference/ are saved, and the tests compare with them;
 # tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
+uses = ["self-study/bayesian-and-stochastic/beta-binomial", "self-study/bayesian-and-stochastic/markov-chains", "self-study/notes/markov-chain-monte-carlo.md", "self-study/notes/markov-chain-monte-carlo.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m mcmc"
 demo = "python -m mcmc demo"

@@ -1,4 +1,5 @@
 toolchain = "java"
+uses = ["object-oriented-programming/build.sh", "object-oriented-programming/check-format.sh", "object-oriented-programming/known-build-failures.txt", "object-oriented-programming/run-tests.sh", "object-oriented-programming/run-unit-tests.sh", "object-oriented-programming/test-support/TerminalInput.java", "object-oriented-programming/test-work.sh"]
 build = "cd ../.. && sh build.sh inheritance/publications"
 test = "cd ../.. && sh test-work.sh inheritance/publications"
 run = "cd ../.. && sh run-main.sh inheritance/publications Test"

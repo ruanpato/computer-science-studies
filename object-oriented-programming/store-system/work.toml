@@ -1,4 +1,5 @@
 toolchain = "java"
+uses = ["object-oriented-programming/build.sh", "object-oriented-programming/check-format.sh", "object-oriented-programming/known-build-failures.txt", "object-oriented-programming/run-main.sh", "object-oriented-programming/run-tests.sh", "object-oriented-programming/run-unit-tests.sh", "object-oriented-programming/test-support/TerminalInput.java", "object-oriented-programming/test-work.sh"]
 build = "cd .. && sh build.sh store-system"
 test = "cd .. && sh test-work.sh store-system && sh store-system/check-layers.sh && sh store-system/check-colours.sh && sh store-system/demo.sh > build/store-system-demo.out && echo 'The demo passed.' && mkdir -p build/release-8 && find store-system -maxdepth 1 -name '*.java' -exec javac -encoding UTF-8 --release 8 -Xlint:all,-options -Werror -d build/release-8/store-system {} + && echo 'The sources also build for Java 8.'"
 run = "cd .. && sh run-main.sh store-system Program"

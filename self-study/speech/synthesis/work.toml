@@ -2,6 +2,7 @@
 # pyttsx3; tests/run-tests.sh runs ruff and the tests of tests/. The voices and the recognisers come from data/
 # (tools/fetch_dataset.py): without them, the tests and the scenes that need them are skipped.
 toolchain = "python"
+uses = ["self-study/speech/recognition", "self-study/speech/signal-processing"]
 test = "sh tests/run-tests.sh"
 run = "python -m synthesis"
 demo = "python -m synthesis demo"

@@ -1,6 +1,7 @@
 # The binomial calculator in C and in Fortran, built with make, gcc and gfortran; tests/run-tests.sh gives
 # both the same inputs and compares what they print with tests/expected/.
 toolchain = "c-cpp"
+uses = ["probability-and-statistics/binomial-distribution/tests"]
 build = "make"
 test = "make test"
 run = "sh run.sh"

@@ -1,5 +1,6 @@
 # The front end of the compiler: grammars, LR(0) items, SLR(1) tables and the parser of Tatu, in Go.
 toolchain = "go"
+uses = ["theory-of-computation/lexer-generator"]
 build = "go build -buildvcs=false -o build/slr ./cmd/slr"
 test = "sh test.sh"
 run = "build/slr"

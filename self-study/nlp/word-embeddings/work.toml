@@ -3,6 +3,7 @@
 # and the tests of tests/. The text of Wikipedia comes from datasets.toml (ptwiki-articles-1); the demo and the tests do
 # not need it.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/machine-learning/clustering-and-mixtures", "self-study/nlp/ngram-models"]
 test = "sh tests/run-tests.sh"
 run = "python -m wordvec"
 demo = "python -m wordvec demo"

@@ -2,6 +2,7 @@
 # out-of-bag error, compared with scikit-learn on public datasets that come with it. The data and the folds come
 # from the neighbouring works, put on the path by trees/siblings.py.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/model-validation"]
 test = "sh tests/run-tests.sh"
 run = "python -m trees"
 demo = "python -m trees demo"

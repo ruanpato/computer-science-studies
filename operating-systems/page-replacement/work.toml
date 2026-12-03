@@ -1,5 +1,6 @@
 # The page replacement simulator; run takes a command, such as: run strings/cookbook.txt --policy clock --verbose.
 toolchain = "c-cpp"
+uses = ["computer-organization/cache-simulator/traces", "operating-systems/cpu-scheduling"]
 build = "make"
 test = "make test"
 run = "build/paging"

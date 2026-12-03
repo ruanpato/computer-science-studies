@@ -1,2 +1,3 @@
 toolchain = "python"
+uses = ["algorithms-and-data-structures/advanced-programming-techniques", "competitive-programming/uri-online-judge"]
 test = "python3 build_index.py --check && ruff check . && ruff format --check ."

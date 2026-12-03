@@ -1,6 +1,7 @@
 # The C versions of the RISC-V programs, built with gcc; tests/run-tests.sh compares what they print with
 # the expected outputs of the RISC-V programs.
 toolchain = "c-cpp"
+uses = ["computer-organization/riscv"]
 build = "make"
 test = "sh tests/run-tests.sh"
 clean = "rm -rf build"

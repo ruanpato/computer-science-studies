@@ -2,6 +2,7 @@
 # tests of tests/. The models and the recordings come from data/ (tools/fetch_dataset.py): without them, the tests
 # and the scenes that need them are skipped.
 toolchain = "python"
+uses = ["self-study/speech/signal-processing"]
 test = "sh tests/run-tests.sh"
 run = "python -m recognition"
 demo = "python -m recognition demo"

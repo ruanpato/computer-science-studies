@@ -1,5 +1,6 @@
 # The RSA program in JavaScript, run with Node.js; tests/run-tests.sh compares what it prints.
 toolchain = "node"
+uses = ["security/rsa"]
 test = "sh tests/run-tests.sh"
 run = "node rsa.js"
 clean = "rm -rf build"

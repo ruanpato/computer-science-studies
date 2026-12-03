@@ -1,4 +1,5 @@
 toolchain = "c-cpp"
+uses = ["competitive-programming/uri-online-judge/check-solutions.sh"]
 build = "make"
 test = "make test"
 clean = "make clean"

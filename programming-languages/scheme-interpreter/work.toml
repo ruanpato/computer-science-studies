@@ -1,5 +1,6 @@
 # An interpreter for a subset of Scheme, in Haskell. container.sh builds and tests the Cabal package without a network.
 toolchain = "haskell"
+uses = ["programming-languages/notes/evaluation-scope-and-closures.md", "programming-languages/notes/evaluation-scope-and-closures.pt-BR.md"]
 build = "sh container.sh build"
 test = "sh container.sh test"
 run = "build/scheme"

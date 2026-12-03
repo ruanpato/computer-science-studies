@@ -2,6 +2,7 @@
 # register allocation, and end-to-end runs in RARS. It runs in the riscv image, which has RARS,
 # rars-trace and Python for the cache simulator; test.sh says why.
 toolchain = "riscv"
+uses = ["compilers/front-end", "compilers/semantic-analysis", "computer-organization/cache-simulator", "theory-of-computation/lexer-generator"]
 build = "go build -buildvcs=false -o build/tatuc ./cmd/tatuc"
 test = "sh test.sh"
 run = "build/tatuc"

@@ -1,4 +1,5 @@
 toolchain = "c-cpp"
+uses = ["algorithms-and-data-structures/data-structures", "algorithms-and-data-structures/graphs/graph-search", "algorithms-and-data-structures/graphs/minimum-spanning-tree"]
 build = "make"
 test = "make test"
 run = "build/shortest_paths"

@@ -3,6 +3,7 @@
 # errors and their power; the tables and the proportion intervals to compare with come from
 # self-study/bayesian-and-stochastic; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
+uses = ["probability-and-statistics/notes/intervals-and-tests.md", "probability-and-statistics/notes/intervals-and-tests.pt-BR.md", "probability-and-statistics/notes/monte-carlo-simulation.md", "probability-and-statistics/notes/monte-carlo-simulation.pt-BR.md", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/bayesian-and-stochastic/markov-chains"]
 test = "sh tests/run-tests.sh"
 run = "python -m montecarlo"
 demo = "python -m montecarlo demo"

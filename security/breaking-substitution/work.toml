@@ -2,6 +2,7 @@
 # the package coding of that work. tests/run-tests.sh runs ruff and the tests of tests/. The corpus comes from
 # datasets.toml (ud-portuguese-bosque); without it, the work counts an invented text and some tests are skipped.
 toolchain = "python"
+uses = ["security/huffman-and-substitution", "self-study/nlp/ngram-models"]
 test = "sh tests/run-tests.sh"
 run = "python -m breaker"
 demo = "python -m breaker demo"

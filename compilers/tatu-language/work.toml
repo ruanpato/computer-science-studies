@@ -1,6 +1,7 @@
 # The reference of Tatu and its sample programs, with the command `tatu`, in Go. It runs in the riscv
 # image, which has the Go of the compiler, RARS for the programs and Python for the cache simulator.
 toolchain = "riscv"
+uses = ["compilers/back-end", "compilers/front-end", "compilers/semantic-analysis", "computer-organization/cache-simulator", "computer-organization/riscv", "computer-organization/stirling-triangles", "theory-of-computation/automata", "theory-of-computation/lexer-generator"]
 build = "go build -buildvcs=false -o build/tatu ./cmd/tatu"
 test = "sh test.sh"
 run = "build/tatu"

@@ -2,6 +2,7 @@
 # each simulated beside its exact result and compared with SciPy; the search scene imports the index and BM25 of
 # information-retrieval; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
+uses = ["information-retrieval/inverted-index", "information-retrieval/retrieval-models", "self-study/bayesian-and-stochastic/hidden-markov-models", "self-study/notes/markov-chains.md", "self-study/notes/markov-chains.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m markov"
 demo = "python -m markov demo"

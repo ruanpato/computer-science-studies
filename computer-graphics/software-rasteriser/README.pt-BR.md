@@ -37,7 +37,7 @@ O trabalho faz em software o que uma placa de vídeo e o seu driver fazem para u
 | [scenes/](scenes/) | as cenas de exemplo; [scenes/parts/](scenes/parts/) tem os arquivos que elas usam |
 | [render.sh](render.sh), [demo.sh](demo.sh) | desenham todas as cenas; tocam a demonstração |
 
-As bibliotecas não conhecem o programa: o que está em `src/`, sem o `main.c`, serve também a outro renderizador.
+As bibliotecas não conhecem o programa: o [traçador de raios](../ray-tracer/README.pt-BR.md) usa o que está em `src/`, sem o `main.c`.
 
 ### As cenas
 
@@ -266,7 +266,8 @@ Depois de uma mudança feita para mudar as imagens, olhe para elas e rode `pytho
 
 ## Limitações
 
-- Não há sombras, reflexos nem transparência: a luz de um ponto não sabe nada dos outros objetos.
+- Não há sombras, reflexos nem transparência: a luz de um ponto não sabe nada dos outros objetos. O
+  [traçador de raios](../ray-tracer/README.pt-BR.md) desenha as mesmas cenas com eles, e compara as suas imagens com as deste programa.
 - Uma textura não tem cópias menores nem filtro. Longe, os seus texels são pulados, e `--samples` só ajuda até 8 por 8.
 - `map_Kd` e as outras texturas dos arquivos MTL não são lidas, e a cor ambiente `Ka` também não: a luz ambiente usa a cor difusa.
 - O nome de um material é o mesmo na cena inteira. Quando dois arquivos OBJ usam um nome para duas cores, a primeira vence.

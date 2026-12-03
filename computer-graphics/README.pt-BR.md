@@ -4,13 +4,14 @@
 
 3D em tempo real no navegador com three.js: uma parada de ônibus no deserto feita de formas simples, com luzes, um painel e teclas que
 movem a câmera, e duas páginas de estudo de 2019, um cubo girando e um grupo de malhas. Depois, a mesma parada de ônibus sem biblioteca
-gráfica: um rasterizador em C que faz o que a placa de vídeo faz. Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e um
-comando que o roda.
+gráfica: um rasterizador em C que faz o que a placa de vídeo faz, e um traçador de raios que desenha as mesmas cenas com sombras, espelhos e
+vidro. Cada pasta abaixo é um trabalho próprio, com o seu README, os seus testes e um comando que o roda.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [threejs-scene](threejs-scene/README.pt-BR.md) | uma cena de esferas, cilindros e caixas, com uma textura calculada, sombras, um painel que toca os movimentos de um cacto e rola um barril, e teclas que andam; testes que olham o que um navegador desenha | `node`, com o serviço `web` |
 | [software-rasteriser](software-rasteriser/README.pt-BR.md) | triângulos desenhados em C sem biblioteca gráfica: matrizes, recorte, um z-buffer, texturas com a perspectiva corrigida, iluminação de Phong e um leitor de OBJ, com uma imagem do que cada etapa sabe; imagens comparadas por soma de verificação | `c-cpp` |
+| [ray-tracer](ray-tracer/README.pt-BR.md) | as cenas do rasterizador desenhadas seguindo raios de luz: esferas e planos exatos, malhas em uma árvore de caixas, sombras, espelhos, vidro e threads; os dois programas comparados pixel por pixel, com os tempos | `c-cpp` |
 | [threejs-basics](threejs-basics/README.pt-BR.md) | um cubo que gira um pouco a cada quadro, e um grupo que recebe duas malhas, esconde uma e a remove | `node`, com o serviço `web` |
 
 A cena usa uma versão fixa do three.js, que a construção copia da imagem, então ela abre sem internet. As páginas de estudo carregam o
@@ -24,16 +25,19 @@ Da raiz do repositório:
 ./run --stop-services                         # para o serviço no fim
 ./run computer-graphics/software-rasteriser run     # desenha as cenas de exemplo em arquivos PPM
 ./run computer-graphics/software-rasteriser demo    # toca uma sessão roteirizada, com as imagens em texto
+./run computer-graphics/ray-tracer run              # desenha-as de novo com raios, e mais quatro cenas
+./run computer-graphics/ray-tracer demo             # sombras, espelhos e vidro, um de cada vez, em texto
 ```
 
 Enquanto o serviço `web` roda, as páginas ficam em <http://127.0.0.1:8080/computer-graphics/>. Ele serve o
 repositório inteiro, só para leitura e só nesta máquina. No Windows PowerShell, use `.\run.ps1` com os
 mesmos argumentos.
 
-A explicação completa está em dois textos. [Cenas em three.js](notes/three-js-scenes.pt-BR.md) tem o grafo de cena e as
+A explicação completa está em três textos. [Cenas em three.js](notes/three-js-scenes.pt-BR.md) tem o grafo de cena e as
 suas matrizes, as formas e as texturas, a câmera perspectiva, o sombreamento de Lambert com as duas luzes da cena, o laço de
 desenho, as animações e os controles de órbita. [O pipeline gráfico](notes/graphics-pipeline.pt-BR.md) segue um triângulo à mão dos vértices aos
-pixels: projeção, recorte, cobertura, o z-buffer, a interpolação com a perspectiva correta e a iluminação de Phong. Os livros, os artigos e a documentação
+pixels: projeção, recorte, cobertura, o z-buffer, a interpolação com a perspectiva correta e a iluminação de Phong. [Traçado de raios](notes/ray-tracing.pt-BR.md)
+segue um raio à mão do olho até a sombra de uma bola, e continua com espelhos, vidro e a árvore de caixas. Os livros, os artigos e a documentação
 que eles citam estão nas
 [referências de computação gráfica](../docs/references/computer-graphics.md).
 

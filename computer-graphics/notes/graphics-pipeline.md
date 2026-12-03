@@ -8,7 +8,8 @@ chain, with numbers small enough for paper.
 
 **Before reading:** vectors, the dot and the cross product, and matrix multiplication. [Scenes in three.js](three-js-scenes.md) shows the same
 pieces from the outside.
-**In this repository:** [software-rasteriser](../software-rasteriser/README.md) does each step below in C, without a graphics library.
+**In this repository:** [software-rasteriser](../software-rasteriser/README.md) does each step below in C, without a graphics library. [Ray tracing](ray-tracing.md)
+is the other way to draw the same triangles.
 
 ## One vertex through four frames
 

@@ -7,7 +7,8 @@ pixel guarda o triângulo mais próximo, e o pixel ganha uma cor da luz naquele 
 para o papel.
 
 **Antes de ler:** vetores, produto escalar e vetorial, e multiplicação de matrizes. [Cenas em three.js](three-js-scenes.pt-BR.md) mostra as mesmas peças por fora.
-**Neste repositório:** o [software-rasteriser](../software-rasteriser/README.pt-BR.md) faz cada passo abaixo em C, sem biblioteca gráfica.
+**Neste repositório:** o [software-rasteriser](../software-rasteriser/README.pt-BR.md) faz cada passo abaixo em C, sem biblioteca gráfica. O
+[traçado de raios](ray-tracing.pt-BR.md) é a outra maneira de desenhar os mesmos triângulos.
 
 ## Um vértice por quatro referenciais
 

@@ -37,7 +37,7 @@ The work does in software what a graphics card and its driver do for a program s
 | [scenes/](scenes/) | the sample scenes; [scenes/parts/](scenes/parts/) has the files that they use |
 | [render.sh](render.sh), [demo.sh](demo.sh) | draw every scene; play the demo |
 
-The libraries do not know the program: what is in `src/`, without `main.c`, serves another renderer too.
+The libraries do not know the program: the [ray tracer](../ray-tracer/README.md) uses what is in `src/`, without `main.c`.
 
 ### The scenes
 
@@ -271,7 +271,8 @@ After a change that is meant to change the pictures, look at them and run
 
 ## Limitations
 
-- There are no shadows, no reflections and no transparency: the light of a point knows nothing of the other objects.
+- There are no shadows, no reflections and no transparency: the light of a point knows nothing of the other objects. The
+  [ray tracer](../ray-tracer/README.md) draws the same scenes with them, and compares its pictures with the ones of this program.
 - A texture has no smaller copies and no filter. Far away its texels are skipped, and `--samples` helps only up to 8 by 8.
 - `map_Kd` and the other textures of MTL files are not read, and the ambient colour `Ka` is not either: the ambient light uses the diffuse colour.
 - A material name is the same in the whole scene. When two OBJ files use one name for two colours, the first one wins.

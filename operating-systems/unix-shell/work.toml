@@ -1,0 +1,7 @@
+# A small Unix shell. run opens it, and takes its options, such as: run --trace -c 'echo soup | cat'.
+# tests/run-tests.sh compares it with the sh of the image.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/conch"
+clean = "make clean"

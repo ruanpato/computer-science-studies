@@ -1,0 +1,289 @@
+# A command gets its arguments, however many blanks are between them.
+printf '%s\n' one   two		three
+
+# Two commands after each other, with ";" or in two lines.
+echo first; echo second
+echo third
+
+# An empty line, a line of blanks and comments do nothing.
+
+
+# the next one starts in the middle of a line
+echo soup # with beans
+echo no#comment
+
+# $? is the status of the last command.
+true; echo $?
+false; echo $?
+sh -c 'exit 42'; echo $? $?
+
+# The status of the shell is that of its last command.
+true
+sh -c 'exit 7'
+
+# A command that does not exist gives 127, and the shell goes on.
+sharpen-the-spoon --fast; echo $?
+./missing; echo $?
+
+# A file without permission to run gives 126, and so does a folder.
+./plain.txt; echo $?
+./kitchen; echo $?
+
+# A script with an interpreter that does not exist is not found.
+./odd-script; echo $?
+
+# An argument larger than the system takes gives 126.
+/bin/echo HUGE > out; echo $?
+
+# A command ended by a signal gives 128 and the number of the signal, and the shell says which.
+sh -c 'kill -TERM $$'; echo $?
+sh -c 'kill -KILL $$'; echo $?
+sh -c 'kill -PIPE $$'; echo $?
+
+# The output goes to a file, which is created or emptied.
+echo long long line > out
+echo short > out
+cat out
+
+# >> adds to the end.
+echo one >> out; echo two >> out; cat out
+
+# The input comes from a file.
+tr a-z A-Z < soup.txt
+
+# Both, in any place of the command, and without blanks.
+<soup.txt sort>sorted
+> again < soup.txt tr a-z A-Z
+cat sorted again
+
+# The last of two redirections wins, and both files are created.
+echo here > first > second; cat first; echo -; cat second
+
+# 2> is for the errors.
+cat missing.txt 2> errors; echo $?; cat errors
+
+# > file 2>&1 sends both to the file, and 2>&1 > file only the output.
+sh -c 'echo out; echo error >&2' > both 2>&1
+sh -c 'echo out; echo error >&2' 2>&1 > output-only
+echo -; cat both; echo -; cat output-only
+
+# A digit is a descriptor only right before the sign.
+echo 2 > two; echo 2> none; echo a2>glued
+cat two none glued
+
+# Any descriptor up to 9 works, and the program sees it.
+sh -c 'cat <&7' 7< soup.txt
+sh -c 'echo through five >&5' 5> five; cat five
+
+# A descriptor that is not open cannot be copied.
+echo hello >&7; echo $?
+
+# A file that does not exist cannot be read, and the command does not run.
+echo ran < missing.txt; echo $?
+cat < missing.txt | cat; echo $?
+
+# A file that cannot be created: no folder, a folder, no name.
+echo ran > nowhere/out; echo $?
+echo ran > kitchen; echo $?
+echo ran > ""; echo $?
+
+# A redirection without a command creates the file.
+> empty; echo $?; wc -c < empty
+< missing.txt; echo $?
+
+# The name of the file is one word, even with a blank in a variable.
+export NAME='two words'
+echo hello > $NAME; cat 'two words'
+
+# A pipeline joins the output of each command to the input of the next.
+cat soup.txt | sort | head -n 1
+
+# The status of a pipeline is that of its last command.
+false | true; echo $?
+true | false; echo $?
+missing-one | cat; echo $?
+cat soup.txt | missing-two; echo $?
+true | sh -c 'kill -TERM $$'; echo $?
+
+# An error of the first command of a pipeline does not go through the pipe, unless 2>&1 says so.
+cat missing.txt | wc -l
+cat missing.txt 2>&1 | wc -l
+
+# A redirection wins over the pipe, because it comes after it.
+echo to the file > out | cat; cat out
+echo ignored | cat < soup.txt
+
+# A writer that nobody reads ends with a signal, and the pipeline goes on.
+yes | head -n 2
+yes | true; echo $?
+
+# A pipeline goes on in the next line after "|", and a line after a backslash.
+cat soup.txt |
+
+  sort -r | head -n 1
+echo one \
+  two
+echo glu\
+ed
+
+# && runs the next command after a success, || after a failure, from left to right.
+true && echo yes; false && echo no; echo $?
+true || echo no; false || echo yes
+false && echo a || echo b
+true || echo a && echo b
+false ||
+  true &&
+  echo after two lines
+
+# Single quotes keep everything, and double quotes keep the blanks and expand the variables.
+export WORD='a  b'
+printf '<%s>' '$WORD  \n' "$WORD  c" $WORD ${WORD}d x"$WORD"y; echo
+
+# An empty pair of quotes is an argument, and an empty variable is not.
+export NOTHING=
+printf '<%s>' "" '' $NOTHING $UNSET "$NOTHING" a""b; echo
+
+# Quotes may hold line ends and the signs of the shell.
+echo 'one
+two' "three | > & ; three"
+echo '#' a\ b \| \> \$HOME \"
+
+# Inside double quotes, a backslash only escapes some characters.
+printf '%s\n' "\a \$ \" \\ \
+joined" \a '\a'
+
+# The value of a variable is cut at its blanks, and glued to what is around it.
+export LIST=' two  words '
+printf '<%s>' a$LIST"b" $LIST; echo
+printf '<%s>' "$LIST"; echo
+
+# A dollar sign alone is a dollar sign, also before a quote.
+echo $ a$ "$" "$ a" $'x'
+
+# The command itself may come from a variable, and from several.
+export RUN='echo from a variable'
+$RUN; $NOTHING $RUN; $NOTHING; echo $?
+
+# export changes the environment of the next commands, and unset takes the variable away.
+export ONE=1 TWO='2 2'; sh -c 'echo $ONE $TWO'
+export ONE; unset TWO UNKNOWN; sh -c 'echo $ONE $TWO'
+export ONE=; sh -c 'echo "[$ONE]"'
+
+# A wrong name ends the script.
+export 1ST=2; echo not here
+
+# The same for unset.
+unset a-b; echo not here
+
+# cd changes the folder of the shell and of the next commands.
+cd kitchen; cat spoon.txt; cd ..; ls
+
+# cd alone goes home, and cd - goes back and says where.
+export HOME=kitchen; cd; cat spoon.txt; cd - > /dev/null; cat soup.txt
+
+# cd to what does not exist, or is not a folder, stays where it is.
+cd nowhere; echo $?; cd soup.txt; echo $?; cat soup.txt
+
+# cd with no name, and cd without a home, do nothing.
+cd ""; echo $?; unset HOME; cd; echo $?; cat soup.txt
+
+# cd in a pipeline runs in a child, and the shell stays where it was.
+cd kitchen | cat; cat soup.txt
+echo a | cd kitchen; cat soup.txt
+
+# The redirection of a built-in does not last.
+cd kitchen > out; echo back; cd ..; cat out
+cd nowhere 2> errors; echo $?; echo errors >&2
+
+# A redirection that fails keeps a built-in from running.
+cd kitchen < missing.txt; echo $?; cat soup.txt
+
+# exit leaves with the status it is given.
+echo before; exit 3; echo after
+
+# exit without a number leaves with the last status.
+sh -c 'exit 5'
+exit
+
+# exit keeps the last eight bits of the number.
+exit 300
+
+# exit with something that is not a number is an error.
+exit soon; echo not here
+
+# exit in a pipeline ends only its own child.
+exit 3 | cat; echo $?; cat soup.txt | exit 4; echo $?
+
+# An error in the redirection of exit ends the script, with the status 2.
+exit 0 > nowhere/out; echo not here
+
+# What is wrong in a line keeps the whole line from running, and ends the script.
+echo before
+echo not here; | cat
+echo not here either
+
+# A pipeline cannot start or end with "|", or have two of them.
+cat | | cat
+
+# The same for "&&".
+&& echo a
+
+# Two ";" in a row are something else.
+echo a;; echo b
+
+# One ";" needs a command before it.
+; echo a
+
+# A redirection needs a file.
+cat < ; echo a
+
+# The same before another redirection.
+cat > > out
+
+# A quote that never closes is an error at the end of the script.
+echo one
+echo "two
+echo three
+
+# A pipeline that never ends is another.
+echo one
+cat soup.txt |
+
+# A process in the background does not keep the shell waiting, and wait does.
+sh -c 'echo done > mark' & wait; cat mark
+
+# $! is the process in the background, and wait gives its status.
+sh -c 'exit 9' & wait $!; echo $?
+true & wait $!; echo $?
+true | sh -c 'exit 8' & wait $!; echo $?
+
+# wait says which signal ended the process.
+sh -c 'kill -TERM $$' & wait $!; echo $?
+
+# wait for a process that is not a child gives 127, and for what is not a number, 2.
+wait 1; echo $?; wait soup; echo $?; wait; echo $?
+
+# wait names a job by its number, and complains when there is none.
+sh -c 'exit 6' & wait %1; echo $?; wait %7; echo $?
+
+# In the background, the whole sequence of && and || runs apart from the shell.
+false && echo a || echo b > mark & wait; cat mark
+cd kitchen && cat spoon.txt & wait; cat soup.txt
+
+# In a script, a process in the background does not take the input of the shell.
+cat & wait $!; echo $?
+
+# Starting something in the background is a success, even when it fails later.
+false & echo $?; missing-three 2> errors & wait $!; echo $?
+
+# Nothing is left open: each program gets its three descriptors, and the one that it opens itself.
+ls /proc/self/fd; ls /proc/self/fd | cat; cat soup.txt | ls /proc/self/fd
+cat soup.txt | cat | ls /proc/self/fd > out 2>&1; cat out
+ls /proc/self/fd 5< soup.txt; ls /proc/self/fd
+ls /proc/self/fd > out & wait; cat out
+
+# PWD and OLDPWD are in the environment, and nothing else is added.
+cd kitchen; env | sort
+
+# A program that reads the standard input of the shell, when it is not the script.
+sort -r soup.txt | sort | head -n 2 | tail -n 1

@@ -75,7 +75,7 @@ if command -v clang-format > /dev/null; then
     run "the code follows the .clang-format of the repository" \
         clang-format --dry-run --Werror lsm.c lsm_costs.c src/*.c src/*.h tests/*.c tests/*.h
 fi
-run "the costs are measured in a small size, and what they promise holds" build/lsm_costs --small
+run "" python3 tests/readme_test.py
 run "the demo plays to the end, and each step prints what it says" sh demo.sh
 
 [ "$failed" -eq 0 ] && echo "All the tests passed."

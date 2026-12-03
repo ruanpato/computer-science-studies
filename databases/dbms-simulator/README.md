@@ -146,7 +146,7 @@ way.
 
 The index also has a price when rows are inserted. With one row in each `INSERT`, in a table of 100,000 rows, the program
 reads and writes 3 pages without the index and 8 with it. `build/index_costs --csv` prints these numbers for another program
-to read.
+to read: the [key-value store on an LSM-tree](../lsm-store/README.md) puts its own next to them.
 
 ## The files
 

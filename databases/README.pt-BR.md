@@ -5,7 +5,8 @@
 SQL e PL/pgSQL de 2017 e 2018: o esquema de uma loja virtual, e funções e triggers que auditam as mudanças
 numa tabela, aumentam salários e descontam os assentos de uma reserva de voo. O modelo
 entidade-relacionamento desse esquema, com as formas normais conferidas por um programa. Um simulador de SGBD em C, que
-guarda as tabelas em páginas, acha as linhas com uma árvore B+ e conta as páginas que cada consulta lê; e um
+guarda as tabelas em páginas, acha as linhas com uma árvore B+ e conta as páginas que cada consulta lê; um
+armazenamento chave-valor sobre uma árvore LSM, também em C, comparado com essa árvore B+ página a página; e um
 motor de transações em Python, com um log que conserta o banco depois de uma queda e o bloqueio em duas fases.
 Os nomes de tabelas, colunas, funções e triggers estão em inglês; as linhas de exemplo estão como foram
 escritas, em português. Cada pasta abaixo é um trabalho, com o seu README, os seus testes e um comando que o
@@ -17,6 +18,7 @@ carrega.
 | [store-model](store-model/README.pt-BR.md) | o modelo entidade-relacionamento desse esquema, as suas dependências funcionais e formas normais, e as tabelas decompostas, tudo comparado com o PostgreSQL | `python`, com o serviço `postgres` |
 | [triggers](triggers/README.pt-BR.md) | funções e triggers em PL/pgSQL: um registro de auditoria, aumentos de salário e reservas de voo | `c-cpp`, com o serviço `postgres` |
 | [dbms-simulator](dbms-simulator/README.pt-BR.md) | um motor de armazenamento em C: tabelas em arquivos de páginas com slots, valores longos em páginas próprias, um índice em árvore B+, um SQL pequeno e as páginas lidas por cada consulta | `c-cpp` |
+| [lsm-store](lsm-store/README.pt-BR.md) | um armazenamento chave-valor em C: um write-ahead log, uma tabela ordenada na memória, arquivos ordenados que nunca mudam, com filtros de Bloom, intercalações com duas políticas, quedas em cada ponto, e as páginas escritas e lidas ao lado das da árvore B+ | `c-cpp` |
 | [transactions](transactions/README.pt-BR.md) | um log de undo/redo com checkpoints, derrubado e consertado em cada ponto, e o bloqueio em duas fases estrito com escalas e deadlocks | `python` |
 
 Na raiz do repositório:
@@ -33,12 +35,13 @@ Enquanto o serviço roda, o banco que o `run` carrega continua lá, e o psql o a
 docker compose --profile postgres exec postgres psql -U study triggers
 ```
 
-O simulador e o motor de transações não precisam de serviço: `./run databases/dbms-simulator demo` e
-`./run databases/transactions demo` mostram o que eles fazem.
+O simulador, o armazenamento chave-valor e o motor de transações não precisam de serviço:
+`./run databases/dbms-simulator demo`, `./run databases/lsm-store demo` e `./run databases/transactions demo` mostram o que
+eles fazem.
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 
-A explicação completa está em quatro textos:
+A explicação completa está em cinco textos:
 
 - [DDL, triggers e PL/pgSQL](notes/ddl-triggers-and-plpgsql.pt-BR.md): tabelas e chaves, funções, e o que uma
   trigger pode fazer com a linha que recebe;
@@ -46,6 +49,8 @@ A explicação completa está em quatro textos:
   modelo às tabelas, dependências funcionais, da 1FN à FNBC, e a divisão de uma tabela;
 - [páginas e índices](notes/pages-and-indexes.pt-BR.md): o que há dentro de uma página, valores longos, a árvore
   B+, e quando um índice custa menos que ler a tabela inteira;
+- [árvores LSM](notes/log-structured-merge-trees.pt-BR.md): a memtable e os arquivos ordenados, o log, as lápides, as
+  intercalações, o que elas custam em escritas, leituras e espaço, e quando são melhores que uma árvore B+;
 - [transações, recuperação e travas](notes/transactions-and-recovery.pt-BR.md): o log de undo/redo, a recuperação, os
   checkpoints, as escalas serializáveis por conflito, o bloqueio em duas fases e os deadlocks.
 

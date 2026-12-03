@@ -175,7 +175,9 @@ Um caso pequeno, com $m = 32$, $k = 3$ e as chaves em UTF-8 (`run bits`):
 | `brigadeiro` | `4cd5c0731c487ed1` | `5eb4dcfbb4326143` | 3, 30, 25 |
 
 Os bytes são `08 16 44 da`, com 11 bits acesos. `quibe` (3, 4, 5) e `sushi` (24, 15, 6) não estão nele, e `pudim` (27, 18, 9) é um
-falso positivo. `bloom.BloomFilter.array` guarda os bytes, e [c-checks](c-checks/README.pt-BR.md) tem o mesmo formato em C.
+falso positivo. `bloom.BloomFilter.array` guarda os bytes, e [c-checks](c-checks/README.pt-BR.md) tem o mesmo formato em C. O
+[armazenamento chave-valor sobre uma árvore LSM](../../databases/lsm-store/README.pt-BR.md) guarda um desses filtros em cada um
+dos seus arquivos.
 
 ## Resultados
 

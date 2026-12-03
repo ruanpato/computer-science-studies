@@ -175,6 +175,7 @@ A small case, with $m = 32$, $k = 3$ and the keys in UTF-8 (`run bits`):
 
 The bytes are `08 16 44 da`, with 11 bits on. `quibe` (3, 4, 5) and `sushi` (24, 15, 6) are not in it, and `pudim` (27, 18, 9) is a
 false positive. `bloom.BloomFilter.array` holds the bytes, and [c-checks](c-checks/README.md) has the same format in C.
+The [key-value store on an LSM-tree](../../databases/lsm-store/README.md) keeps one of these filters in each of its files.
 
 ## Results
 

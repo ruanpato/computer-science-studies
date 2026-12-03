@@ -144,7 +144,8 @@ escolher. Este sempre usa o índice quando uma condição fala de um intervalo d
 o outro caminho.
 
 O índice também tem um preço quando entram linhas. Com uma linha em cada `INSERT`, numa tabela de 100.000 linhas, o programa lê
-e escreve 3 páginas sem o índice e 8 com ele. O `build/index_costs --csv` imprime esses números para outro programa ler.
+e escreve 3 páginas sem o índice e 8 com ele. O `build/index_costs --csv` imprime esses números para outro programa ler:
+o [armazenamento chave-valor sobre uma árvore LSM](../lsm-store/README.pt-BR.md) põe os dele ao lado.
 
 ## Os arquivos
 

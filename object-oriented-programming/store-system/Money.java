@@ -6,7 +6,8 @@ import java.util.Locale;
 
 /**
  * An amount of money, kept in decimal with two decimals, so that sums and products of amounts are
- * exact: ten times 0.1 is 1. An amount never changes; an operation returns a new one.
+ * exact: ten times 0.1 is 1. Only {@link #percent} rounds. An amount never changes; an operation
+ * returns a new one.
  */
 final class Money implements Comparable<Money> {
     static final Money ZERO = new Money(BigDecimal.ZERO);
@@ -58,8 +59,25 @@ final class Money implements Comparable<Money> {
         return new Money(amount.add(other.amount));
     }
 
+    Money minus(Money other) {
+        return new Money(amount.subtract(other.amount));
+    }
+
     Money times(int quantity) {
         return new Money(amount.multiply(BigDecimal.valueOf(quantity)));
+    }
+
+    /** The percentage given of the amount, rounded to the nearest cent, and half a cent up. */
+    Money percent(int percentage) {
+        return new Money(
+                amount.multiply(BigDecimal.valueOf(percentage))
+                        .movePointLeft(2)
+                        .setScale(DECIMALS, RoundingMode.HALF_UP));
+    }
+
+    /** The amount without its cents: 21.99 becomes 21. */
+    Money withoutCents() {
+        return new Money(amount.setScale(0, RoundingMode.DOWN));
     }
 
     /**

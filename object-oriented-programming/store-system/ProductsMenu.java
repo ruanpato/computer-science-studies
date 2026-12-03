@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -9,6 +10,10 @@ import java.util.Scanner;
  * not done and why, and the menu goes on.
  */
 class ProductsMenu {
+    /** The prices the store can have, in the order the menu numbers them. */
+    private static final List<PricingPolicy> PRICES =
+            Arrays.asList(new RegularPrices(), new PercentOff("Happy hour", 20), new NoCoins());
+
     private final Store store;
     private final Catalog catalog;
     private final Scanner in;
@@ -25,7 +30,7 @@ class ProductsMenu {
             System.out.print(
                     "\n\n"
                             + Line.title("Products menu")
-                            + "\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
+                            + "\n|   1) Register a new product.|\n|   2) Sell a product.|\n|   3) Restock a product.|\n|   4) See the data of every registered product.|\n|   5) See the data of one product.|\n|   6) Price every product for a quantity.|\n|   7) Save the price table to a file.|\n|   8) Choose the prices of the day.|\n|   0) Back to the main menu.|\n|   1938) Close Program|\n\n\n");
             option = Input.nextInt(in);
             switch (option) {
                 case 1:
@@ -48,6 +53,9 @@ class ProductsMenu {
                     break;
                 case 7:
                     savePriceTable();
+                    break;
+                case 8:
+                    choosePrices();
                     break;
                 case 0:
                     break;
@@ -209,16 +217,38 @@ class ProductsMenu {
         int quantity = Input.nextInt(in);
         System.out.print("|\n");
         FileQuestion.write(
-                in, "Price table", file -> PriceList.save(file, catalog.products(), quantity));
+                in,
+                "Price table",
+                file -> PriceList.save(file, catalog.products(), quantity, store.prices()));
     }
 
-    /** Prints what each product would cost for the quantity typed, by the rule of its kind. */
+    /** Puts the prices typed in the place of the ones the store has, from the next sale on. */
+    public void choosePrices() {
+        System.out.print("\n\n|   Prices today: " + store.prices().title() + "|\n|   Choose:");
+        for (int i = 0; i < PRICES.size(); i++) {
+            System.out.print((i == 0 ? " " : "; ") + (i + 1) + ") " + PRICES.get(i).title());
+        }
+        System.out.print("|\n|   Prices: ");
+        int number = Input.nextInt(in);
+        if (number < 1 || number > PRICES.size()) {
+            System.out.print(
+                    "|\n"
+                            + Line.problem("There are no prices " + number + ".")
+                            + "\n|   Prices not changed.|\n\n\n");
+            return;
+        }
+        store.changePrices(PRICES.get(number - 1));
+        System.out.print(
+                "|\n" + Line.done("Prices changed: " + store.prices().title() + ".") + "\n\n\n");
+    }
+
+    /** Prints what each product would cost for the quantity typed, by the prices of the day. */
     public void priceProducts() {
         System.out.print("\n\n|   Enter the quantity: ");
         int quantity = Input.nextInt(in);
         System.out.println("|\n");
         try {
-            Table table = PriceList.table(catalog.products(), quantity);
+            Table table = PriceList.table(catalog.products(), quantity, store.prices());
             System.out.println(Line.title("Price of " + quantity + " of each product"));
             System.out.print(table);
         } catch (InvalidQuantityException e) {

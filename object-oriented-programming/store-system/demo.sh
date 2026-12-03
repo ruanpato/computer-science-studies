@@ -45,6 +45,8 @@ play "Selling three of the Pastel de Vento charges two of them." \
     "Total: 4 (3 for the price of 2)" \
     1 2 "Pastel de Vento" 3 0 0
 
+play "The prices of the day change while the store is open: at happy hour the same three bottles cost 20% less, and their deposits stay whole."     "Total: 25.86 (20% off, plus 1.5 deposit a bottle)"     1 2 "Litrão Estupidamente Gelado" 3 8 2 2 "Litrão Estupidamente Gelado" 3 0 5 1 0 0
+
 play "A snack registered through the menu is a Product like the others: its data card shows the \
 lines of a snack, and the list of everything has a row for it." \
     "filled with nothing at all, 10 in stock" \

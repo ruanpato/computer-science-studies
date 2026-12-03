@@ -42,18 +42,36 @@ abstract class Product implements Priced, Printable {
     }
 
     /**
-     * Takes {@code amount} units out of the stock and returns what they cost together. When it
-     * throws, the stock stays as it was.
+     * Throws what {@link #sell} would throw for {@code amount} units, without selling them.
      *
      * @throws InvalidQuantityException if the amount is below 1
      * @throws InsufficientStockException if the stock holds fewer units than the amount
      */
-    public Money sell(int amount) throws InsufficientStockException {
+    public void checkSale(int amount) throws InsufficientStockException {
         Require.atLeast("quantity to sell", 1, amount);
         if (!checkStock(amount)) {
             throw new InsufficientStockException(name, stock, amount);
         }
-        Money total = priceFor(amount);
+    }
+
+    /**
+     * Sells {@code amount} units by the rule of the kind, like {@link #sell(int, PricingPolicy)}.
+     */
+    public Money sell(int amount) throws InsufficientStockException {
+        return sell(amount, new RegularPrices());
+    }
+
+    /**
+     * Takes {@code amount} units out of the stock and returns what they cost together with the
+     * prices given. When it throws, the stock stays as it was.
+     *
+     * @throws InvalidQuantityException if the amount is below 1
+     * @throws InsufficientStockException if the stock holds fewer units than the amount
+     * @throws InvalidPriceException if the prices give a negative total
+     */
+    public Money sell(int amount, PricingPolicy prices) throws InsufficientStockException {
+        checkSale(amount);
+        Money total = Require.notNegative("total of a sale", prices.priceFor(this, amount));
         stock -= amount;
         return total;
     }

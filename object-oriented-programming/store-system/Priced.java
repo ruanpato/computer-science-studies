@@ -18,6 +18,11 @@ interface Priced {
         return unitPrice().times(Require.atLeast("quantity", 0, quantity));
     }
 
+    /** The part of {@link #priceFor} that the customer gets back with the empty bottles. */
+    default Money depositFor(int quantity) {
+        return Money.ZERO;
+    }
+
     /** The rule {@link #priceFor} follows, in a few words. */
     default String pricingRule() {
         return "unit price";

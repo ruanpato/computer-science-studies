@@ -4,6 +4,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Everything the store holds: the company that runs it, its products, customers and employees, and
@@ -16,6 +17,7 @@ class Store {
     private final List<Employee> employees = new ArrayList<>();
     private final List<Sale> sales = new ArrayList<>();
     private final Clock clock;
+    private PricingPolicy prices = new RegularPrices();
 
     public Store(Company company) {
         this(company, Clock.systemDefaultZone());
@@ -50,9 +52,19 @@ class Store {
         return Collections.unmodifiableList(sales);
     }
 
+    /** The prices of the day, which every sale follows; a store opens with the regular ones. */
+    public PricingPolicy prices() {
+        return prices;
+    }
+
+    /** Changes the prices from the next sale on; the sales already made stay as they were. */
+    public void changePrices(PricingPolicy prices) {
+        this.prices = Objects.requireNonNull(prices, "prices");
+    }
+
     /**
-     * Sells {@code quantity} units of the product with the name given, dated now, and returns the
-     * sale. When it throws, the stock and the sales stay as they were.
+     * Sells {@code quantity} units of the product with the name given, by the prices of the day and
+     * dated now, and returns the sale. When it throws, the stock and the sales stay as they were.
      *
      * @throws InvalidQuantityException if the quantity is below 1
      */
@@ -60,15 +72,10 @@ class Store {
             throws UnknownProductException, InsufficientStockException {
         Product product = catalog.find(name);
         LocalDateTime now = LocalDateTime.now(clock).truncatedTo(ChronoUnit.SECONDS);
-        Money total = product.sell(quantity);
-        Sale sale =
-                new Sale(
-                        now,
-                        product.kind(),
-                        product.name(),
-                        quantity,
-                        product.pricingRule(),
-                        total);
+        product.checkSale(quantity);
+        String rule = Require.name("pricing rule of a sale", prices.ruleFor(product, quantity));
+        Money total = product.sell(quantity, prices);
+        Sale sale = new Sale(now, product.kind(), product.name(), quantity, rule, total);
         sales.add(sale);
         return sale;
     }

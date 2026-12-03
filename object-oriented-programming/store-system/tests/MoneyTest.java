@@ -25,6 +25,21 @@ class MoneyTest {
     }
 
     @Test
+    void aPercentageIsRoundedToTheNearestCentAndHalfACentGoesUp() {
+        assertEquals(Money.of("17.59"), Money.of("21.99").percent(80)); // 17.592
+        assertEquals(Money.of("0.03"), Money.of("0.05").percent(50)); // 0.025
+        assertEquals(Money.of("21.99"), Money.of("21.99").percent(100));
+        assertEquals(Money.ZERO, Money.of("21.99").percent(0));
+    }
+
+    @Test
+    void theCentsCanBeTakenOffAndAnAmountSubtracted() {
+        assertEquals(Money.of("21"), Money.of("21.99").withoutCents());
+        assertEquals(Money.ZERO, Money.of("0.99").withoutCents());
+        assertEquals(Money.of("0.1"), Money.of("0.3").minus(Money.of("0.2")));
+    }
+
+    @Test
     void theSameAmountWrittenInTwoWaysIsOneAmount() {
         assertEquals(Money.of("2"), Money.of("2.00"));
         assertEquals(Money.of("2").hashCode(), Money.of("2.00").hashCode());

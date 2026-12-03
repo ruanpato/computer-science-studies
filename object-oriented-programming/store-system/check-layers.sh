@@ -12,7 +12,7 @@ set -u
 cd "$(dirname "$0")"
 out=../build/layers
 domain="Money Require Table Priced Printable Product Drink ReturnableDrink Snack Catalog Customer Employee
-    Company Sale ProductTotal SalesReport Store StoreException UnknownProductException DuplicateProductException
+    Company PricingPolicy RegularPrices PercentOff NoCoins Sale ProductTotal SalesReport Store StoreException UnknownProductException DuplicateProductException
     InsufficientStockException InvalidValueException InvalidNameException InvalidPriceException
     InvalidQuantityException"
 files="PriceList Fields SalesCsv StoreFile StoreFileException TextFile"

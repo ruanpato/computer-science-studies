@@ -22,7 +22,12 @@ class ReturnableDrink extends Drink {
 
     @Override
     public Money priceFor(int quantity) {
-        return super.priceFor(quantity).plus(deposit.times(quantity));
+        return super.priceFor(quantity).plus(depositFor(quantity));
+    }
+
+    @Override
+    public Money depositFor(int quantity) {
+        return deposit.times(quantity);
     }
 
     @Override

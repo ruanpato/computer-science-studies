@@ -1,0 +1,11 @@
+Euclid's algorithm for 17 and 3,120: every value is x * 17 + y * 3,120
+value  quotient      x    y
+   17                1    0
+3,120         0      0    1
+   17       183      1    0
+    9         1   -183    1
+    8         1    184   -1
+    1         8   -367    2
+    0            3,120  -17
+gcd(17, 3,120) = 1 = -367 * 17 + 2 * 3,120
+The inverse of 17 modulo 3,120 is 2,753: 17 * 2,753 = 46,801 = 15 * 3,120 + 1.

@@ -1,0 +1,8 @@
+65^17 modulo 3,233; the exponent is 10001 in binary
+bit  step                    is now  value
+  1  square, times the base  65^1       65
+  0  square                  65^2      992
+  0  square                  65^4    1,232
+  0  square                  65^8    1,547
+  1  square, times the base  65^17   2,790
+65^17 = 2,790 modulo 3,233, with 5 products and not 16.

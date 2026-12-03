@@ -1,0 +1,4 @@
+Taking 2 of 4 in any order, without repetition:
+  coxinha esfiha    coxinha pamonha   coxinha pastel    esfiha pamonha    esfiha pastel
+  pamonha pastel
+6 listed, and the formula says 6.

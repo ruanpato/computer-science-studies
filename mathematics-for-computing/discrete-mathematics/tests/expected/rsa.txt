@@ -1,0 +1,18 @@
+Making the key
+1. Two primes, p = 61 and q = 53.
+2. The modulus, n = p q = 3,233.
+3. Its totient, (p - 1)(q - 1) = 3,120.
+4. The public exponent, e = 17: gcd(17, 3,120) = 1.
+5. The private exponent, d = 2,753, the inverse of e modulo the totient: e d = 46,801 = 15 * 3,120 + 1.
+Public: n = 3,233, e = 17. Private: d = 2,753, and p, q and the totient.
+
+A message and its way back
+65^17 = 2,790 modulo 3,233: the ciphertext.
+2,790^2,753 = 65 modulo 3,233: the message.
+
+The same way back in halves
+Modulo p: 45^53 = 4 modulo 61. Modulo q: 34^49 = 12 modulo 53.
+h = (4 - 12) * 38 = 1 modulo 61, and 12 + 1 * 53 = 65.
+Products: 15 and 15. Their cost, with b^2 for a product of b bits: 2,160 and 540, 4.00 times less.
+
+The message came back, both ways.

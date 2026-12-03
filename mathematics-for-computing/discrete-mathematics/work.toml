@@ -1,0 +1,10 @@
+# Counting, recurrences, induction and modular arithmetic in Python, with the standard library only, up to a small RSA. The
+# primes come from the Miller-Rabin test of probability-and-statistics/randomised-algorithms. The Stirling triangles are
+# compared with the recorded outputs of computer-organization/stirling-triangles, and the keys with the cases of security/rsa.
+# tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+uses = ["computer-organization/stirling-triangles/tests", "probability-and-statistics/randomised-algorithms/randomised", "security/rsa/tests"]
+test = "sh tests/run-tests.sh"
+run = "python -m discrete"
+demo = "python -m discrete demo"
+clean = "rm -rf build"

@@ -1,0 +1,52 @@
+cabal-version: 3.0
+name: mini-prolog
+version: 1.0.0
+synopsis: A small Prolog interpreter
+license: MIT
+build-type: Simple
+
+-- Every dependency comes with GHC, so the package builds without a network.
+common settings
+  default-language: GHC2021
+  default-extensions:
+    LambdaCase
+    OverloadedStrings
+
+  ghc-options: -Wall
+  build-depends:
+    base >=4.20 && <5,
+    containers,
+    text,
+
+-- The heap of a program is limited, so that a query that keeps growing is an error and not a machine without
+-- memory. The stack has a limit for the same reason. +RTS -K256m -M4g -RTS at the end of the command line gives a
+-- program more.
+common limits
+  ghc-options:
+    -rtsopts
+    "-with-rtsopts=-K64m -M2g"
+
+library
+  import: settings
+  hs-source-dirs: src
+  exposed-modules:
+    Prolog.Operators
+    Prolog.Printer
+    Prolog.Problem
+    Prolog.Reader
+    Prolog.Term
+    Prolog.Token
+
+test-suite tests
+  import: settings, limits
+  type: exitcode-stdio-1.0
+  hs-source-dirs: tests
+  main-is: Main.hs
+  other-modules:
+    Check
+    Generator
+    ReaderTests
+    Terms
+
+  build-depends:
+    mini-prolog,

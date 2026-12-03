@@ -3,4 +3,5 @@
 wer            the edit-distance alignment and the word error rate
 numbers_pt     numbers spelled out in Portuguese
 normalise      the text normalisation applied before comparing
+audio          any WAV file as mono, 16 kHz and 16 bits
 """

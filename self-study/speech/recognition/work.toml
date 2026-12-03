@@ -1,5 +1,5 @@
-# Offline speech recognition of Portuguese in Python: the word error rate and the text
-# normalisation; tests/run-tests.sh runs ruff and the tests of tests/.
+# Offline speech recognition of Portuguese in Python: the word error rate, the text normalisation and the audio
+# conversion; tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
 clean = "rm -rf build"

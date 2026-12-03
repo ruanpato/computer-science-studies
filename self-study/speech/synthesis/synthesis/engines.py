@@ -7,6 +7,7 @@ letters, so it receives the numbers spelled out by the normaliser of speech reco
 gTTS is not here: it needs the network, and scripts/gtts_voice.py runs it outside the container.
 """
 
+import sys
 import tempfile
 import time
 from collections.abc import Callable
@@ -174,6 +175,9 @@ class Pyttsx3:
         matching = [voice for voice in voices if speaks_portuguese(voice)]
         if not matching:
             raise MissingEngine("the system has no Brazilian Portuguese voice")
+        # runAndWait may return while eSpeak NG still writes; the drivers of the other systems have no such call.
+        driver = sys.modules.get("pyttsx3.drivers._espeak")
+        self._finish = driver.Synchronize if driver else lambda: None
         self.voice = matching[0].name
         self._engine.setProperty("voice", matching[0].id)
         self.load_seconds = time.perf_counter() - start
@@ -189,6 +193,7 @@ class Pyttsx3:
             ):  # the driver prints the name
                 self._engine.save_to_file(text, str(path))
                 self._engine.runAndWait()
+                self._finish()
             if not path.is_file():
                 raise MissingEngine("pyttsx3 wrote no file")
             found = wav.read(path)

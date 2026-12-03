@@ -38,7 +38,7 @@ well it is understood.
 From the root of the repository (see the [running guide](../../../docs/running.md) for the first-time setup):
 
 ```sh
-./run self-study/speech/synthesis test                        # ruff and the 52 tests
+./run self-study/speech/synthesis test                        # ruff and the 53 tests
 ./run self-study/speech/synthesis demo                        # six scenes, each checked
 ./run self-study/speech/synthesis run list                    # the voices, and what is in data/
 ./run self-study/speech/synthesis run phones "O queijo custa R$ 4,50." --espeak   # the sounds, beside those of eSpeak NG
@@ -106,7 +106,7 @@ speak.
 
 The whole test ran in the container (Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1, piper-tts 1.8.0, ONNX Runtime 1.32.0, ruff
 0.17.6), with the files in `data/` and without them. On Windows, with Python 3.12.15, NumPy 2.5.5 and SciPy 1.18.1 and
-none of the other packages, the tests that do not need them passed and 8 were skipped, and the demo passed with four
+none of the other packages, the tests that do not need them passed and 9 were skipped, and the demo passed with four
 scenes. The neural voices were not run outside the container, and nothing was run on Linux or macOS outside it.
 
 ### Example
@@ -255,14 +255,15 @@ The full explanation, with worked examples, is in [Speech synthesis](../../notes
 
 ## Tests
 
-`tests/run-tests.sh` runs three checks: `ruff format --check`, `ruff check` with the rules of `ruff.toml`, and the 52
+`tests/run-tests.sh` runs three checks: `ruff format --check`, `ruff check` with the rules of `ruff.toml`, and the 53
 tests of `tests/` with unittest:
 
 - `test_phones.py`: thirty words written by hand, the voiced "s" between words, the pauses and the numbers;
 - `test_formants.py`: the first formant of vowels and the place of the hisses, measured on the samples, the pitch of a
   question, and the same samples for the same text;
 - `test_batch.py`: the folder of a script written and read back, MP3 files turned into WAV, the check against silence,
-  clipping and wrong lengths, what the model of Coqui receives, and the real voices (skipped without them);
+  clipping and wrong lengths, what the model of Coqui receives, the whole file when eSpeak NG is slow, and the real voices
+  (skipped without them);
 - `test_compare.py`: a voice that whistles and a recogniser that repeats one sentence, with the errors counted by hand,
   the rules against eSpeak NG, with at most 3% of the phones different, and one start of eSpeak NG in a process, whoever
   needs it first (skipped without Piper);

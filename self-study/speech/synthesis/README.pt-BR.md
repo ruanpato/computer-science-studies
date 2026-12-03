@@ -39,7 +39,7 @@ ela é entendida.
 A partir da raiz do repositório (veja o [guia de execução](../../../docs/running.pt-BR.md) para a primeira vez):
 
 ```sh
-./run self-study/speech/synthesis test                        # o ruff e os 52 testes
+./run self-study/speech/synthesis test                        # o ruff e os 53 testes
 ./run self-study/speech/synthesis demo                        # seis cenas, cada uma conferida
 ./run self-study/speech/synthesis run list                    # as vozes, e o que está em data/
 ./run self-study/speech/synthesis run phones "O queijo custa R$ 4,50." --espeak   # os sons, ao lado dos do eSpeak NG
@@ -106,7 +106,7 @@ Os testes nunca enviam nada: eles o rodam sem `--send`, e contra um pacote próp
 
 O teste inteiro rodou no contêiner (Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1, piper-tts 1.8.0, ONNX Runtime 1.32.0, ruff
 0.17.6), com os arquivos em `data/` e sem eles. No Windows, com o Python 3.12.15, o NumPy 2.5.5 e o SciPy 1.18.1 e nenhum
-dos outros pacotes, os testes que não precisam deles passaram e 8 foram pulados, e a demonstração passou com quatro cenas.
+dos outros pacotes, os testes que não precisam deles passaram e 9 foram pulados, e a demonstração passou com quatro cenas.
 As vozes neurais não foram rodadas fora do contêiner, e nada foi rodado no Linux ou no macOS fora dele.
 
 ### Exemplo
@@ -257,14 +257,15 @@ A explicação completa, com exemplos resolvidos, está em [Síntese de fala](..
 
 ## Testes
 
-`tests/run-tests.sh` roda três conferências: `ruff format --check`, `ruff check` com as regras de `ruff.toml`, e os 52 testes
+`tests/run-tests.sh` roda três conferências: `ruff format --check`, `ruff check` com as regras de `ruff.toml`, e os 53 testes
 de `tests/` com o unittest:
 
 - `test_phones.py`: trinta palavras escritas à mão, o "s" sonoro entre palavras, as pausas e os números;
 - `test_formants.py`: o primeiro formante de vogais e o lugar dos chiados, medidos nas amostras, a altura de uma pergunta, e as
   mesmas amostras para o mesmo texto;
 - `test_batch.py`: a pasta de um script escrita e lida de volta, arquivos MP3 transformados em WAV, a conferência contra
-  silêncio, corte e durações erradas, o que o modelo do Coqui recebe, e as vozes reais (pulados sem elas);
+  silêncio, corte e durações erradas, o que o modelo do Coqui recebe, o arquivo inteiro quando o eSpeak NG demora, e as vozes
+  reais (pulados sem elas);
 - `test_compare.py`: uma voz que assobia e um reconhecedor que repete uma frase, com os erros contados à mão, as regras
   contra o eSpeak NG, com no máximo 3% dos fones diferentes, e um início só do eSpeak NG em cada processo, não importa quem
   precise dele primeiro (pulados sem o Piper);

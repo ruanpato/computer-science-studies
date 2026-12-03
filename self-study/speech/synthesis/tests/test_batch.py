@@ -1,6 +1,7 @@
 """The folders that the scripts write and the check of each file, with a voice that whistles and the real ones."""
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -135,7 +136,42 @@ class Letters(unittest.TestCase):
         self.assertEqual(engines.letters("a~", self.TABLE), [0, 2, 0])
 
 
+# The sizes of two sentences of pyttsx3, with each buffer of eSpeak NG delivered late by the given seconds.
+LATE = """
+import sys, time
+from pyttsx3.drivers import espeak
+from synthesis import engines
+receive = espeak.EspeakDriver._onSynth
+def late(self, *buffer):
+    time.sleep(float(sys.argv[1]))
+    return receive(self, *buffer)
+espeak.EspeakDriver._onSynth = late
+voice = engines.load("pyttsx3")
+print(*[voice.synthesise(text).samples.size for text in ("O pato pediu um café.", "Faltou luz.")])
+"""
+
+
 class SystemVoices(unittest.TestCase):
+    def test_the_file_is_complete_when_espeak_is_slow(self):
+        """pyttsx3 may return before eSpeak NG ends, and the file would be missing or cut."""
+        try:
+            engines.load("pyttsx3")
+            from pyttsx3.drivers import espeak  # noqa: F401
+        except (engines.MissingEngine, ImportError, RuntimeError) as error:
+            self.skipTest(str(error))
+        found = [
+            subprocess.run(
+                [sys.executable, "-c", LATE, delay],
+                cwd=Path(__file__).resolve().parents[1],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            for delay in ("0", "0.03")
+        ]
+        self.assertEqual([one.returncode for one in found], [0, 0], found[1].stderr)
+        self.assertEqual(found[0].stdout, found[1].stdout)
+
     def test_the_ways_to_say_brazilian_portuguese(self):
         """The drivers of pyttsx3 name the language in three places."""
 

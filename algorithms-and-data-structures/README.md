@@ -4,7 +4,7 @@
 
 Programs in C, C++ and Python from first loops and arrays to graphs: exercise lists on the basics of the language,
 stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches, minimum spanning
-trees and shortest paths, the analysis of algorithms next to measurements, and judge problems on greedy
+trees, shortest paths, flows and colourings, the analysis of algorithms next to measurements, and judge problems on greedy
 algorithms, flows and number theory. Each folder below is a work of its own, with its README and its tests.
 
 | Work | What it shows | Runs in |
@@ -15,6 +15,7 @@ algorithms, flows and number theory. Each folder below is a work of its own, wit
 | [graphs/graph-search](graphs/graph-search/README.md) | depth-first and breadth-first search between two vertices of a graph read as a matrix | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths and two topological sorts, with the steps of each algorithm | `c-cpp` |
+| [graphs/flow-and-colouring](graphs/flow-and-colouring/README.md) | the Edmonds-Karp maximum flow with a minimum cut, bipartite matching as a flow, and graph colouring by a greedy algorithm, by DSATUR and by an exact search | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, most of them stubs, and notes of nine lessons | `c-cpp` |
 
 From the root of the repository:
@@ -44,5 +45,7 @@ commands.
 | [Balanced trees](notes/balanced-trees.md) | red-black trees and B-trees: their rules, each case of their insertions and removals, and how they compare with AVL trees |
 | [Graphs](notes/graphs.md) | depth-first and breadth-first search, and Prim's and Kruskal's minimum spanning trees |
 | [Shortest paths and topological sort](notes/shortest-paths.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's algorithms, what a negative cycle does to each, and the orders of a graph without cycles |
+| [Maximum flow](notes/maximum-flow.md) | the residual graph, the Edmonds-Karp algorithm, why its last search gives a minimum cut, and a matching solved as a flow |
+| [Graph colouring](notes/graph-colouring.md) | the chromatic number, what the order does to a greedy colouring, DSATUR, where it misses, and the exact search |
 
 The books and papers are in the [algorithms and data structures references](../docs/references/algorithms-and-data-structures.md).

@@ -4,7 +4,7 @@
 
 Programas em C, C++ e Python dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
 linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos,
-árvores geradoras mínimas e caminhos mínimos, a análise de algoritmos ao lado de medidas, e problemas de juízes
+árvores geradoras mínimas, caminhos mínimos, fluxos e colorações, a análise de algoritmos ao lado de medidas, e problemas de juízes
 online sobre algoritmos gulosos, fluxos e teoria dos números. Cada pasta abaixo é um trabalho, com o seu README e
 os seus testes.
 
@@ -16,6 +16,7 @@ os seus testes.
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.pt-BR.md) | os caminhos mínimos de Dijkstra, de Bellman-Ford e de Floyd-Warshall e duas ordenações topológicas, com os passos de cada algoritmo | `c-cpp` |
+| [graphs/flow-and-colouring](graphs/flow-and-colouring/README.pt-BR.md) | o fluxo máximo de Edmonds-Karp com um corte mínimo, o emparelhamento bipartido como fluxo, e a coloração de grafos por um algoritmo guloso, pelo DSATUR e por uma busca exata | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
 
 Da raiz do repositório:
@@ -45,5 +46,7 @@ nativos.
 | [Árvores balanceadas](notes/balanced-trees.pt-BR.md) | árvores rubro-negras e árvores B: as regras delas, cada caso das inserções e remoções, e como elas se comparam com as árvores AVL |
 | [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |
 | [Caminhos mínimos e ordenação topológica](notes/shortest-paths.pt-BR.md) | os algoritmos de Dijkstra, de Bellman-Ford e de Floyd-Warshall, o que um ciclo negativo faz com cada um, e as ordens de um grafo sem ciclos |
+| [Fluxo máximo](notes/maximum-flow.pt-BR.md) | o grafo residual, o algoritmo de Edmonds-Karp, por que a última busca dele dá um corte mínimo, e um emparelhamento resolvido como fluxo |
+| [Coloração de grafos](notes/graph-colouring.pt-BR.md) | o número cromático, o que a ordem faz com uma coloração gulosa, o DSATUR, onde ele erra, e a busca exata |
 
 Os livros e artigos estão nas [referências de algoritmos e estruturas de dados](../docs/references/algorithms-and-data-structures.md).

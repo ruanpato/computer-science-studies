@@ -101,6 +101,13 @@ printf 'hoard(Nuts) :- hoard([nut|Nuts]).\n' > "$out/hoard.pl"
 gives "a list that never ends is an error and not a machine without memory" 'error: the query needs too much memory
 [exit 2]' "$prolog" --limit 900000000 -g 'hoard([])' "$out/hoard.pl" +RTS -M64m -RTS
 
+# The diagram in both READMEs is the one that the program draws.
+"$prolog" --tree 'grandparent(Who, jilo)' examples/five-capybaras.pl > "$out/tree.mmd"
+for readme in README.md README.pt-BR.md; do
+    awk '/^```mermaid$/ { inside = 1; next } /^```$/ { if (inside) exit } inside' "$readme" > "$out/readme.mmd"
+    same "the resolution tree in $readme is what --tree prints" "$out/tree.mmd" "$out/readme.mmd"
+done
+
 await() { # file, pattern ; waits until the file has a line with the pattern, for 30 seconds at most
     # The file is read while the program writes it, so a reading that fails is tried again too.
     tries=0

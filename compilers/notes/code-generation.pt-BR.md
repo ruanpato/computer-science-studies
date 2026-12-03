@@ -219,7 +219,7 @@ registrador `s`, que a função chamada devolve intacto, ou é salvo por quem ch
 ## Alocação de registradores por varredura linear
 
 Há mais valores que registradores. A alocação decide quais valores vivem em registradores e quais são
-**derramados** (spill) para o quadro. A coloração de grafos constrói o grafo dos valores vivos ao mesmo
+**derramados** (spill) para o quadro. A [coloração de grafos](../../algorithms-and-data-structures/notes/graph-colouring.pt-BR.md) constrói o grafo dos valores vivos ao mesmo
 tempo e o colore com $k$ registradores; a varredura linear é um esquema mais barato que trabalha com
 intervalos.
 

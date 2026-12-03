@@ -12,7 +12,7 @@ menor custo que o mantenha conexo.
 **Neste repositório:** [busca em grafos](../graphs/graph-search/README.pt-BR.md) e
 [árvore geradora mínima](../graphs/minimum-spanning-tree/README.pt-BR.md).
 **Depois de ler:** [Caminhos mínimos e ordenação topológica](shortest-paths.pt-BR.md), sobre grafos com pesos e
-direções.
+direções, [Fluxo máximo](maximum-flow.pt-BR.md) e [Coloração de grafos](graph-colouring.pt-BR.md).
 
 Todos os grafos daqui são não direcionados: uma aresta entre $u$ e $v$ pode ser percorrida nos dois
 sentidos. $V$ é o número de vértices e $E$ o número de arestas.

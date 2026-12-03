@@ -218,7 +218,7 @@ which the callee gives back intact, or is saved by the caller around the call.
 ## Register allocation by linear scan
 
 There are more values than registers. Allocation decides which values live in registers and which
-**spill** to the frame. Graph colouring builds the graph of values that are live at the same time and
+**spill** to the frame. [Graph colouring](../../algorithms-and-data-structures/notes/graph-colouring.md) builds the graph of values that are live at the same time and
 colours it with $k$ registers; linear scan is a cheaper scheme that works on intervals.
 
 ### How it works

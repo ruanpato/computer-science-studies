@@ -216,9 +216,10 @@ pilha: `why` mostra o topo, e perguntar de novo sobe.
 
 A explicação completa está em [Sistemas baseados em regras](../notes/rule-based-systems.pt-BR.md), com o mesmo caso seguido pelas duas estratégias.
 
-### Para um mini-Prolog
+### O mini-Prolog
 
-O encadeamento para trás daqui é o que um interpretador Prolog generaliza. Cada peça tem a sua correspondente:
+O encadeamento para trás daqui é o que um interpretador Prolog generaliza, e o [mini-Prolog](../../programming-languages/mini-prolog/README.pt-BR.md) deste repositório tem as regras de
+`pamonha-car` e de `gossip` entre os seus exemplos. Os testes dele leem as bases e os casos desta pasta e conferem que os dois programas concluem o mesmo. Cada peça tem a sua correspondente:
 
 | Aqui | No Prolog |
 |---|---|
@@ -227,8 +228,9 @@ O encadeamento para trás daqui é o que um interpretador Prolog generaliza. Cad
 | um objetivo é igual à conclusão de uma regra | um objetivo unifica com a cabeça de uma cláusula |
 | regras e condições na ordem do arquivo | cláusulas e objetivos do corpo em ordem: resolução SLD, em profundidade |
 | para na primeira regra que funciona | volta à última escolha em busca de mais soluções |
-| um objetivo que está sendo tentado é cortado, e as passadas se repetem | nada: uma regra assim não termina |
+| um objetivo que está sendo tentado é cortado, e as passadas se repetem | nada: uma regra assim não termina, e o mini-Prolog a para num limite de passos |
 | `Frame`, o raciocínio por trás de uma pergunta | a pilha de objetivos ancestrais de um rastro |
+| `how`, a árvore de uma conclusão | um predicado que lê as cláusulas do programa, como `how/1` em [silent-car.pl](../../programming-languages/mini-prolog/examples/silent-car.pl) |
 
 Como os fatos não têm variáveis, dois objetivos são o mesmo quando são iguais, e é isso que torna simples cortar círculos e lembrar falhas. Com variáveis, isso exige
 tabulação.

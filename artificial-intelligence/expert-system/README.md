@@ -216,9 +216,10 @@ wait for the answer are a stack: `why` shows its top, and asking again goes up.
 
 The full explanation is in [Rule-based systems](../notes/rule-based-systems.md), with the same case followed through both strategies.
 
-### For a mini-Prolog
+### The mini-Prolog
 
-The backward chaining here is the one that a Prolog interpreter generalises. Each piece has its counterpart:
+The backward chaining here is the one that a Prolog interpreter generalises, and the [mini-Prolog](../../programming-languages/mini-prolog/README.md) of this repository has the
+rules of `pamonha-car` and of `gossip` among its samples. Its tests read the bases and the cases of this folder and check that both programs conclude the same. Each piece has its counterpart:
 
 | Here | In Prolog |
 |---|---|
@@ -227,8 +228,9 @@ The backward chaining here is the one that a Prolog interpreter generalises. Eac
 | a goal is equal to the conclusion of a rule | a goal unifies with the head of a clause |
 | rules and conditions in the order of the file | clauses and body goals in order: SLD resolution, depth first |
 | stops at the first rule that works | goes back to the last choice for more solutions |
-| a goal under proof is cut, and passes are repeated | nothing: such a rule does not end |
+| a goal under proof is cut, and passes are repeated | nothing: such a rule does not end, and the mini-Prolog stops it at a limit of steps |
 | `Frame`, the reasoning behind a question | the stack of ancestor goals of a trace |
+| `how`, the tree of a conclusion | a predicate that reads the clauses of the program, as `how/1` in [silent-car.pl](../../programming-languages/mini-prolog/examples/silent-car.pl) |
 
 As facts have no variables, two goals are the same when they are equal, which is what makes it simple to cut circles and to remember failures. With variables, that needs
 tabling.

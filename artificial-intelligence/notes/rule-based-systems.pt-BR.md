@@ -9,7 +9,7 @@ tudo o que decorre disso, ou para trás, de uma pergunta até o que a resolveria
 
 **Antes de ler:** implicação lógica, grafos e recursão.
 **Neste repositório:** [expert-system](../expert-system/README.pt-BR.md), um pequeno shell com três conjuntos de regras. O
-mini-Prolog planejado para a área de linguagens de programação leva adiante o encadeamento para trás, com variáveis.
+[mini-Prolog](../../programming-languages/mini-prolog/README.pt-BR.md) leva adiante o encadeamento para trás, com variáveis.
 
 ## O conhecimento separado do programa
 
@@ -254,6 +254,10 @@ chama resolução SLD. Duas diferenças importam:
 
 - O Prolog procura todos os jeitos de estabelecer um objetivo, voltando à última escolha, e este shell para no primeiro.
 - O Prolog padrão não procura círculos. Uma regra que leva de volta ao próprio objetivo continua para sempre.
+
+O [mini-Prolog](../../programming-languages/mini-prolog/README.pt-BR.md) roda os dois conjuntos de regras deste texto com o caso como argumento, então uma consulta também pode perguntar em que casos um defeito
+acontece. A fofoca, na ordem mostrada acima, nunca chega à resposta lá, e o README mostra por quê. [Unificação e resolução](../../programming-languages/notes/unification-and-resolution.pt-BR.md) explica as duas
+ideias.
 
 ## Erros comuns
 

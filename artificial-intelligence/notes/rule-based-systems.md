@@ -9,7 +9,7 @@ follows, or backwards, from a question to what would settle it.
 
 **Before reading:** logical implication, graphs, and recursion.
 **In this repository:** [expert-system](../expert-system/README.md), a small shell with three sets of rules. The
-mini-Prolog planned for the area of programming languages takes backward chaining further, with variables.
+[mini-Prolog](../../programming-languages/mini-prolog/README.md) takes backward chaining further, with variables.
 
 ## Knowledge apart from the program
 
@@ -256,6 +256,9 @@ it. The search is the same, the rules in order and the conditions in order, and 
 
 - Prolog looks for all the ways to prove a goal, by going back to the last choice, and this shell stops at the first.
 - Standard Prolog does not look for circles. A rule that leads back to its own goal goes on forever.
+
+The [mini-Prolog](../../programming-languages/mini-prolog/README.md) runs the two sets of rules of this note with the case as an argument, so one query can also ask in which cases a fault happens. The gossip, in
+the order shown above, never gets to its answer there, and the README shows why. [Unification and resolution](../../programming-languages/notes/unification-and-resolution.md) explains both ideas.
 
 ## Common mistakes
 

@@ -94,10 +94,10 @@ values. With two ways to write one value, two programs could read different thin
 
 ### Worked example
 
-What identifies an object is a list of numbers in a tree, such as 2.5.4.3. The first two share one byte, $40 \cdot 2
-+ 5 = 85 = \mathtt{55}_{16}$, and each of the others has its own: `55 04 03`. A number above 127 takes several
-bytes, with 7 bits in each one, and the first bit says that there is more: 113549 is $6 \cdot 128^2 + 119 \cdot 128
-+ 13$, and becomes `86 f7 0d`.
+What identifies an object is a list of numbers in a tree, such as 2.5.4.3. The first two share one byte,
+$40 \cdot 2 + 5 = 85 = \mathtt{55}_{16}$, and each of the others has its own: `55 04 03`. A number above 127 takes
+several bytes, with 7 bits in each one, and the first bit says that there is more: 113549 is
+$6 \cdot 128^2 + 119 \cdot 128 + 13$, and becomes `86 f7 0d`.
 
 ## A chain
 

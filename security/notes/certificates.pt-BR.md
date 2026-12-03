@@ -37,8 +37,8 @@ No RSA, $d$ desfaz $e$ e $e$ desfaz $d$. Quem tem o expoente privado $d$ assina,
 ### Exemplo resolvido
 
 A chave pequena do
-[texto com o RSA](../../mathematics-for-computing/notes/modular-arithmetic.pt-BR.md#rsa-com-números-pequenos) tem $n
-= 3233$, $e = 17$ e $d = 2753$. Seja o resumo a soma dos códigos das letras, um ruim que dá para fazer à mão:
+[texto com o RSA](../../mathematics-for-computing/notes/modular-arithmetic.pt-BR.md#rsa-com-números-pequenos) tem
+$n = 3233$, $e = 17$ e $d = 2753$. Seja o resumo a soma dos códigos das letras, um ruim que dá para fazer à mão:
 
 | Mensagem | Resumo $h$ | Assinatura $h^{2753} \bmod 3233$ | De volta: $s^{17} \bmod 3233$ |
 |---|---:|---:|---:|
@@ -96,10 +96,10 @@ mesmos bytes assinados.
 
 ### Exemplo resolvido
 
-O que identifica um objeto é uma lista de números numa árvore, como 2.5.4.3. Os dois primeiros dividem um byte, $40
-\cdot 2 + 5 = 85 = \mathtt{55}_{16}$, e cada um dos outros tem o seu: `55 04 03`. Um número acima de 127 ocupa
-vários bytes, com 7 bits em cada um, e o primeiro bit diz que ainda há mais: 113549 é $6 \cdot 128^2 + 119 \cdot 128
-+ 13$, e vira `86 f7 0d`.
+O que identifica um objeto é uma lista de números numa árvore, como 2.5.4.3. Os dois primeiros dividem um byte,
+$40 \cdot 2 + 5 = 85 = \mathtt{55}_{16}$, e cada um dos outros tem o seu: `55 04 03`. Um número acima de 127 ocupa
+vários bytes, com 7 bits em cada um, e o primeiro bit diz que ainda há mais: 113549 é
+$6 \cdot 128^2 + 119 \cdot 128 + 13$, e vira `86 f7 0d`.
 
 ## Uma cadeia
 

@@ -3,3 +3,5 @@ toolchain = "haskell"
 build = "sh container.sh build"
 test = "sh container.sh test"
 clean = "rm -rf build"
+# The tests compare two samples with the rules and the cases of the expert system.
+uses = ["artificial-intelligence/expert-system/knowledge", "artificial-intelligence/expert-system/cases"]

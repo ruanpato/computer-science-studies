@@ -65,8 +65,10 @@ test-suite tests
     ReaderTests
     Reference
     Run
+    SampleTests
     Terms
     UnifyTests
 
   build-depends:
+    directory,
     mini-prolog,

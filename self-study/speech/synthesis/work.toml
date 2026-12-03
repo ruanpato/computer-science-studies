@@ -3,4 +3,6 @@
 # (tools/fetch_dataset.py): without them, the tests and the scenes that need them are skipped.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m synthesis"
+demo = "python -m synthesis demo"
 clean = "rm -rf build"

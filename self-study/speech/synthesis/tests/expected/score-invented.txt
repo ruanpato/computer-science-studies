@@ -1,0 +1,22 @@
+Speed; a real-time factor below 1 is faster than the speech
+voice    where  threads  load (s)  synthesis (s)  speech (s)  real-time factor  files ok
+tuba   offline        1      0.10           1.20         6.0             0.200    3 of 3
+flute  offline        2      1.20           0.30         4.1             0.073    2 of 3
+an abacus with a parrot on top, 2 logical processors, Vila Marreca, Python none; each time is the median of 3 round(s)
+
+Word error rate of each recogniser on each voice, and its 95% interval: 3 sentences, 14 words, level numbers
+voice                 parrot                 scribe
+tuba      7.1% (0.0 to 14.3)    21.4% (0.0 to 50.0)
+flute  85.7% (60.0 to 100.0)  85.7% (40.0 to 150.0)
+
+tuba, heard by parrot
+sentence 1, 14.3%
+  ref: o bode comeu a ata da reunião
+  hyp: o bode comeu * ata da reunião
+                    D
+
+flute, heard by parrot
+sentence 1, 100.0%
+  ref: o bode comeu a ata da  reunião
+  hyp: * *    *     * *   pio pio
+       D D    D     D D   S   S

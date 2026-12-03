@@ -1,0 +1,41 @@
+{
+  "machine": {
+    "processor": "an abacus with a parrot on top",
+    "logical_processors": 2,
+    "system": "Vila Marreca",
+    "python": "none"
+  },
+  "references": [
+    "O bode comeu a ata da reunião.",
+    "Dona Zuleica comprou 12 galinhas.",
+    "Faltou luz."
+  ],
+  "engines": [
+    {
+      "engine": "tuba",
+      "threads": 1,
+      "load_seconds": 0.1,
+      "repeat": 3,
+      "seconds": [0.5, 0.5, 0.2],
+      "audio_seconds": [2.5, 2.5, 1.0],
+      "problems": [[], [], []],
+      "transcripts": {
+        "parrot": ["o bode comeu ata da reunião", "dona zuleica comprou doze galinhas", "faltou luz"],
+        "scribe": ["O pote comeu a ata da união.", "Dona Zuleica comprou doze galinhas.", "Faltou a luz!"]
+      }
+    },
+    {
+      "engine": "flute",
+      "threads": 2,
+      "load_seconds": 1.2,
+      "repeat": 3,
+      "seconds": [0.1, 0.1, 0.1],
+      "audio_seconds": [2.0, 2.0, 0.1],
+      "problems": [[], [], ["0.10 s for 9 letters"]],
+      "transcripts": {
+        "parrot": ["pio pio", "doze galinhas", ""],
+        "scribe": ["Pio. Pio.", "Dona comprou galinhas.", "Obrigado por assistir."]
+      }
+    }
+  ]
+}

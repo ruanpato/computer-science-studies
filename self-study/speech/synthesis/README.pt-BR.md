@@ -92,9 +92,11 @@ para cada uma e um `run.json` com os tempos. O Git ignora a pasta.
   `compare` transforma em WAV os arquivos MP3 que ele salva. O gTTS não tem vínculo com o Google, e o serviço pode mudar ou
   recusar.
 
-**O pyttsx3 não foi rodado para este README.** A imagem `python` tem o pyttsx3 e não tem o eSpeak NG, então o script diz o que
-falta e para, e não há resultado dele abaixo. O script do gTTS enviou as vinte frases **uma vez**, em 03/12/2026, do Windows.
-Os testes nunca enviam nada: eles o rodam sem `--send`, e contra um pacote próprio que se recusa a falar.
+A voz do pyttsx3 no contêiner é a `pt-br` do eSpeak NG 1.52.0, nas 200 palavras por minuto que o pyttsx3 ajusta. A chamada
+dele que roda uma frase pode voltar antes de o eSpeak NG terminá-la, então este trabalho espera o fim.
+
+O script do gTTS enviou as vinte frases **uma vez**, em 03/12/2026, do Windows. Os testes nunca enviam nada: eles o rodam sem
+`--send`, e contra um pacote próprio que se recusa a falar.
 
 ### Nativamente
 
@@ -104,10 +106,11 @@ Os testes nunca enviam nada: eles o rodam sem `--send`, e contra um pacote próp
 | macOS | o mesmo; o pyttsx3 usa as vozes do sistema | os mesmos |
 | Windows | o mesmo, no PowerShell, ou o uv; o pyttsx3 usa o SAPI 5 | `uv run --no-project --with numpy --with scipy python -m synthesis demo` e `uv run --no-project --with numpy --with scipy python -m unittest discover -s tests`; some `--with piper-tts` para as vozes neurais |
 
-O teste inteiro rodou no contêiner (Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1, piper-tts 1.8.0, ONNX Runtime 1.32.0, ruff
-0.17.6), com os arquivos em `data/` e sem eles. No Windows, com o Python 3.12.15, o NumPy 2.5.5 e o SciPy 1.18.1 e nenhum
-dos outros pacotes, os testes que não precisam deles passaram e 9 foram pulados, e a demonstração passou com quatro cenas.
-As vozes neurais não foram rodadas fora do contêiner, e nada foi rodado no Linux ou no macOS fora dele.
+O teste inteiro rodou no contêiner (Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1, piper-tts 1.8.0, ONNX Runtime 1.32.0,
+pyttsx3 2.99 com o eSpeak NG 1.52.0, ruff 0.17.6), com os arquivos em `data/` e sem eles. No Windows, com o Python
+3.12.15, o NumPy 2.5.5 e o SciPy 1.18.1 e nenhum dos outros pacotes, os testes que não precisam deles passaram e 9 foram
+pulados, e a demonstração passou com quatro cenas. As vozes que usam um pacote não foram rodadas fora do contêiner, menos
+o gTTS, e nada foi rodado no Linux ou no macOS fora dele.
 
 ### Exemplo
 
@@ -137,7 +140,7 @@ português tem e outras línguas não. Elas têm 163 palavras depois da normaliz
 ```sh
 ./run self-study/speech/synthesis shell
 # no shell:
-for s in bip_bop piper_voice coqui_onnx; do python scripts/$s.py --repeat 5; done
+for s in bip_bop pyttsx3_voice piper_voice coqui_onnx; do python scripts/$s.py --repeat 5; done
 python -m synthesis compare
 ```
 
@@ -151,6 +154,7 @@ rodadas, e o tempo de carregar o modelo está à parte.
 | Voz | 1 thread | 4 threads | Carregar o modelo | Duração das 20 frases |
 |---|---:|---:|---:|---:|
 | Bip-Bop | 0,008 | ele usa uma | nenhum | 66,0 s |
+| pyttsx3, com o eSpeak NG | 0,004 | ele usa uma | 0,02 s | 49,3 s |
 | Piper | 0,061 | 0,021 | 0,37 s | 57,9 s |
 | Coqui, em ONNX | 0,061 | 0,021 | 0,62 s | 49,9 s |
 
@@ -159,11 +163,14 @@ rodando. Com uma thread, as duas vozes neurais falam umas 16 vezes mais rápido 
 de rede, e os fatores são iguais; o Coqui fala mais depressa, então as frases dele levam menos tempo para fazer. O tempo do
 Piper inclui transformar o texto em fones, o que o eSpeak NG faz, e o Coqui lê as letras.
 
+O tempo do pyttsx3 é quase todo de espera. Cada frase levou uns 11 ms, e 10 deles são a pausa do laço dele. O eSpeak NG
+terminou cada frase entre 1,4 e 2,5 ms depois da chamada, numa rodada.
+
 O gTTS não está na tabela, porque o tempo dele é o da rede e o de um computador do Google. Os vinte pedidos, numa rodada só,
 levaram 8,6 s para 85,5 s de som: de 0,32 a 0,65 s cada um, com o MP3 salvo, e sem a pausa de 1 s que o script faz entre eles.
 Isso dá um fator de 0,100, numa conexão e num dia.
 
-Todos os arquivos das quatro vozes passaram na conferência: pelo menos 40% acima de −45 dB, sem corte no fundo de escala, e
+Todos os arquivos das cinco vozes passaram na conferência: pelo menos 40% acima de −45 dB, sem corte no fundo de escala, e
 entre 30 e 250 ms por letra da frase. Um arquivo de silêncio não passa.
 
 ### O quanto elas são entendidas
@@ -174,23 +181,28 @@ bootstrap sobre as frases:
 | Voz | `vosk-small` | `whisper-tiny` | `whisper-base` |
 |---|---|---|---|
 | gTTS, pela rede | **11,7%** (5,8 a 18,5) | **22,7%** (14,8 a 31,6) | **9,2%** (2,6 a 17,4) |
-| Piper | 21,5% (13,3 a 29,5) | 38,7% (26,1 a 51,6) | 28,2% (15,2 a 43,8) |
-| Coqui, em ONNX | 40,5% (31,7 a 49,0) | 71,8% (55,4 a 89,2) | 55,2% (45,3 a 65,6) |
+| Piper | 20,9% (13,0 a 28,7) | 38,7% (26,1 a 51,6) | 28,2% (15,2 a 43,8) |
+| Coqui, em ONNX | 41,7% (32,7 a 50,6) | 69,9% (54,8 a 85,8) | 55,2% (45,3 a 65,6) |
+| pyttsx3, com o eSpeak NG | 87,7% (80,4 a 94,4) | 101,2% (86,6 a 118,1) | 97,5% (81,0 a 114,3) |
 | Bip-Bop | 88,3% (83,7 a 92,9) | 105,5% (87,9 a 126,8) | 96,3% (81,7 a 111,7) |
 
-- Os três reconhecedores dão a mesma ordem. O gTTS tem menos erros que o Piper, por 9,8 pontos para o Vosk (3,6 a 17,1), 16,0
-  para o `whisper-tiny` (3,7 a 28,0) e 19,0 para o `whisper-base` (8,3 a 31,7). O `whisper-base` escreveu sem erro 13 das 20
-  frases dele, e 6 das do Piper.
-- Entre as vozes que funcionam sem internet, o Piper é a mais entendida. Ele tem menos erros que o Coqui, por 19,0 pontos
-  para o Vosk (12,5 a 26,1), 33,1 para o `whisper-tiny` (21,1 a 46,3) e 27,0 para o `whisper-base` (14,1 a 39,1).
-- **O Bip-Bop quase não é entendido.** O Vosk acertou 20 das 163 palavras e nenhuma frase inteira. Ele não tem dados e tem
-  valores redondos para os formantes, e mostra quanto de uma voz está nos detalhes que ninguém escreveu.
-- Parte dos erros é dos reconhecedores e das frases, em que uma capivara atrasa um ônibus e uma lhama é azul. O Vosk
-  escreveu "ler mais um na praça" para "lhama azul na praça". Ninguém leu estas frases, então não se sabe aqui quantos
-  erros uma voz humana teria. Em outras frases, lidas por pessoas, os mesmos reconhecedores têm
-  [23,9%, 27,3% e 14,8%](../recognition/README.pt-BR.md#erros), e esses números não podem ser subtraídos destes.
-- O `whisper-base`, que foi o melhor naquelas gravações, perde para o Vosk nas três vozes sem internet e não na do Google. As
-  frases duram poucos segundos, e o Whisper lê janelas de 30. Se a razão é essa, não foi testado.
+- Os três reconhecedores põem o gTTS em primeiro, o Piper em segundo e o Coqui em terceiro. O gTTS tem menos erros que o Piper,
+  por 9,2 pontos para o Vosk (2,5 a 16,7), 16,0 para o `whisper-tiny` (3,7 a 28,0) e 19,0 para o `whisper-base` (8,3 a 31,7). O
+  `whisper-base` escreveu sem erro 13 das 20 frases dele, e 6 das do Piper.
+- Entre as vozes que funcionam sem internet, o Piper é a mais entendida. Ele tem menos erros que o Coqui, por 20,9 pontos
+  para o Vosk (14,3 a 28,2), 31,3 para o `whisper-tiny` (20,2 a 43,4) e 27,0 para o `whisper-base` (14,1 a 39,1).
+- **As duas vozes de formantes quase não são entendidas pelos reconhecedores.** O Vosk acertou 20 das 163 palavras do
+  Bip-Bop e 21 das do eSpeak NG, e nenhuma frase inteira de nenhum dos dois. Os erros do Bip-Bop menos os do eSpeak NG têm
+  um intervalo com o zero dentro para os três: 0,6 ponto para o Vosk (−7,5 a 8,4), 4,3 para o `whisper-tiny` (−15,9 a
+  27,6) e −1,2 para o `whisper-base` (−17,9 a 16,7).
+- Isso não faz as duas iguais para uma pessoa. Um reconhecedor que erra quase todas as palavras não separa duas vozes, e ninguém
+  as ouviu aqui.
+- Parte dos erros é dos reconhecedores e das frases, em que uma capivara atrasa um ônibus e uma lhama é azul. Depois do
+  Piper, o Vosk escreveu "a mais um na praça" para "a lhama azul na praça". Ninguém leu estas frases, então não se sabe
+  aqui quantos erros uma voz humana teria. Em outras frases, lidas por pessoas, os mesmos reconhecedores têm [23,9%, 27,3%
+  e 14,8%](../recognition/README.pt-BR.md#erros), e esses números não podem ser subtraídos destes.
+- O `whisper-base`, que foi o melhor naquelas gravações, perde para o Vosk nas quatro vozes sem internet e não na do
+  Google. As frases duram poucos segundos, e o Whisper lê janelas de 30. Se a razão é essa, não foi testado.
 - A voz do Google também é a mais lenta: as mesmas frases duram 85,5 s, e 57,9 s com o Piper. Quanto da diferença nos erros vem
   disso, não foi testado.
 - Ser entendida não é ser natural. Estes números não dizem nada sobre o quanto uma voz é agradável.
@@ -203,6 +215,9 @@ e o eSpeak NG lê "real quatro vírgula cinquenta". Os três reconhecedores escr
 eles entenderam a voz, e a voz estava errada. A taxa de erro conta isso contra o Piper, e deve contar. O gTTS também envia a
 frase como ela é, e o serviço a lê certo: os três escreveram quatro reais e cinquenta centavos, por extenso ou em
 algarismos.
+
+O pyttsx3 também envia a frase como ela é, ao eSpeak NG do Debian. Os fones dele para "R$ 4,50" são os de "real dólar
+quatro vírgula cinquenta", uma palavra a mais que na cópia que o Piper traz.
 
 ### As regras e o eSpeak NG
 
@@ -293,7 +308,11 @@ Uma conferência que falha mostra o que o comando dela escreveu, e cada teste di
   end escrito aqui.
 - O ruído que as vozes neurais sorteiam tem uma semente fixa, então uma rodada se repete. Outra semente mudaria as palavras que
   os reconhecedores perdem, e isso não foi medido.
-- O pyttsx3 não foi rodado, e ninguém ouviu as vozes.
+- Ninguém ouviu as vozes.
+- Os reconhecedores sorteiam números, então o que eles escrevem depende do que ouviram antes. Os mesmos arquivos do Piper
+  e do Coqui, ouvidos sem o pyttsx3 antes deles, deram taxas até 1,9 ponto longe das da tabela. A tabela inteira é de uma
+  rodada só do `compare`, com as cinco vozes.
+- O pyttsx3 foi medido só com o eSpeak NG, numa velocidade. O SAPI 5 e as vozes do macOS não foram rodados.
 - O gTTS rodou uma vez. O serviço não tem versão e pode mudar de voz, então os números dele são os de 03/12/2026 e podem não se
   repetir.
 - A velocidade foi medida numa máquina só, por um contêiner.

@@ -2,6 +2,7 @@
 # the exact laws use NumPy and the charts matplotlib. tests/run-tests.sh runs ruff and the tests of tests/. The round trip
 # with security/rsa/rsa.c, which needs a C compiler, is the work in c-checks/.
 toolchain = "python"
+uses = ["probability-and-statistics/notes/randomised-algorithms.md", "probability-and-statistics/notes/randomised-algorithms.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m randomised"
 demo = "python -m randomised demo"

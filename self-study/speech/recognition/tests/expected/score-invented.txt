@@ -1,0 +1,34 @@
+Word error rate at level numbers: 8 sentences, 68 words, 0.4 min
+recogniser  hits  subst.  deleted  inserted    WER   95% interval
+parrot        59       5        4         0  13.2%  5.6% to 25.5%
+scribe        68       0        0         8  11.8%  0.0% to 45.3%
+parrot minus scribe: +1.5 points, from -21.6 to +12.8
+
+The same transcripts, with more normalisation from left to right
+recogniser    raw  plain  numbers  accents
+parrot      60.7%  34.4%    13.2%    11.8%
+scribe      23.0%  15.6%    11.8%    11.8%
+
+Speed; a real-time factor below 1 is faster than the speech
+recogniser  threads  load (s)  recognise (s)  real-time factor
+parrot            1      0.50            4.9             0.196
+scribe            2      1.50           14.5             0.580
+an abacus with a parrot on top, 2 logical processors, Vila Marreca, Python none; each time is the median of 1 round(s)
+
+parrot: the worst sentences
+sentence 8, 100.0%
+  ref: silêncio na biblioteca
+  hyp: *        *  *
+       D        D  D
+sentence 7, 20.0%
+  ref: quem foi que pôs a avó na foto do avô
+  hyp: quem foi que pôs a avó na foto da avó
+                                      S  S
+most frequent substitutions: o -> os (1), geladão -> gelado (1)
+
+scribe: the worst sentences
+sentence 8, 266.7%
+  ref: silêncio na biblioteca *        *  *  *     * *     * *
+  hyp: silêncio na biblioteca inscreva se no canal e ative o sininho
+                              I        I  I  I     I I     I I
+most frequent substitutions: none

@@ -1,0 +1,6 @@
+ref: a capivara atrasou dois *      ônibus
+hyp: * capivara atrasou dois bondes já
+     D                       I      S
+
+3 hits, 1 substitution, 1 deletion, 1 insertion, 5 reference words
+WER: 60.0%

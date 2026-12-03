@@ -1,0 +1,4 @@
+raw      Olá! Dona Zuleica pesou 2 avós: 112 kg.
+plain    olá dona zuleica pesou 2 avós 112 kg
+numbers  olá dona zuleica pesou dois avós cento e doze quilos
+accents  ola dona zuleica pesou dois avos cento e doze quilos

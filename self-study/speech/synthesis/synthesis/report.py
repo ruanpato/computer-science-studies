@@ -22,6 +22,7 @@ def speed(results: dict, style: Style) -> list[str]:
                 found["engine"],
                 "network" if found["engine"] in NETWORK else "offline",
                 str(found["threads"] or "-"),
+                str(found["repeat"]),
                 f"{found['load_seconds']:.2f}",
                 f"{seconds:.2f}",
                 f"{sum(found['audio_seconds']):.1f}",
@@ -29,14 +30,14 @@ def speed(results: dict, style: Style) -> list[str]:
                 f"{total - bad} of {total}",
             ]
         )
-    header = ["voice", "where", "threads", "load (s)", "synthesis (s)", "speech (s)"]
+    header = ["voice", "where", "threads", "rounds", "load (s)", "synthesis (s)"]
     return [
         style.bold("Speed; a real-time factor below 1 is faster than the speech"),
-        *table([*header, "real-time factor", "files ok"], rows),
+        *table([*header, "speech (s)", "real-time factor", "files ok"], rows),
         style.dim(
             f"{machine['processor']}, {machine['logical_processors']} logical processors, "
-            f"{machine['system']}, Python {machine['python']}; each time is the median of "
-            f"{min(found['repeat'] for found in results['engines'])} round(s)"
+            f"{machine['system']}, Python {machine['python']}; each time is the median "
+            "of the rounds"
         ),
     ]
 

@@ -28,7 +28,7 @@
       "engine": "flute",
       "threads": 2,
       "load_seconds": 1.2,
-      "repeat": 3,
+      "repeat": 1,
       "seconds": [0.1, 0.1, 0.1],
       "audio_seconds": [2.0, 2.0, 0.1],
       "problems": [[], [], ["0.10 s for 9 letters"]],

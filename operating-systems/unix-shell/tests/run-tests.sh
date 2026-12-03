@@ -1,7 +1,7 @@
 #!/bin/sh
-# Checks the shell: the format of the sources, the parser on its own, the same lines in sh and in conch, and the
-# processes and the descriptors. `make test` builds everything first. The programs are the ones built with
-# AddressSanitizer and UndefinedBehaviorSanitizer.
+# Checks the shell: the format of the sources, the parser on its own, the same lines in sh and in conch, the
+# processes and the descriptors, a session at a pseudoterminal, and the demo. `make test` builds everything first. All
+# but the demo run the programs built with AddressSanitizer and UndefinedBehaviorSanitizer.
 #
 #   sh tests/run-tests.sh
 set -u
@@ -30,6 +30,8 @@ check unit "the parser and the words, with what is refused" build/unit_tests
 check same-as-sh "the cases of same-as-sh.txt and 300 random scripts do the same in sh" \
     python3 tests/test_same_as_sh.py
 check processes "no descriptor, zombie or long line gets in the way" python3 tests/test_processes.py
+check terminal "Ctrl-C, Ctrl-Z, Ctrl-D and the jobs, at a pseudoterminal" python3 tests/test_terminal.py
+check demo "the demo plays to its end" python3 demo.py
 
 echo
 echo "$passed checks passed, $failed failed."

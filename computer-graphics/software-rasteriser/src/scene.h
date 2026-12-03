@@ -11,7 +11,7 @@
 //   texture NAME                       a picture in text, made by the lines that follow:
 //   pixel CHARACTER COLOR                a character of the rows and its colour
 //   row CHARACTERS                       a row of the picture, from the top one down
-//   material NAME COLOR [texture NAME] [shine COLOR EXPONENT]
+//   material NAME COLOR [texture NAME] [shine COLOR EXPONENT] [mirror SHARE] [glass INDEX]
 //   shine COLOR EXPONENT               for what has a `color` in the lines below and not a material
 //   box WIDTH HEIGHT DEPTH             the shapes, each with the options that are below
 //   cylinder TOP BOTTOM HEIGHT
@@ -20,6 +20,10 @@
 //   mesh FILE                          an OBJ file, with the same options
 //   group ... end                      what is between them is placed in the frame of the group
 //   include FILE                       the lines of another file, here
+//
+// `mirror` is the share of the light that a surface reflects as a mirror, from 0 to 1, and `glass` says that
+// what is inside is transparent, with this index of refraction. They are for a program that follows rays; the
+// rasteriser draws the colour of the material.
 //
 // The options go at the end of the line of a shape, a mesh or a group:
 //
@@ -52,6 +56,8 @@ typedef struct {
     vec3 shine;   // the share that it gives back as a highlight
     int exponent; // the higher it is, the narrower the highlight
     int texture;  // whose colour multiplies `color`, or -1
+    double mirror;
+    double glass; // the index of refraction, or 0 for what is opaque
 } material;
 
 typedef struct {
@@ -60,9 +66,17 @@ typedef struct {
     vec3 color; // times the strength
 } light;
 
+// Every object has a mesh. A sphere and a plane also keep what their meshes stand for, for a program that can
+// do without the triangles.
+typedef enum { MESH_OBJECT, SPHERE_OBJECT, PLANE_OBJECT } object_kind;
+
 typedef struct {
     mat4 model; // from the frame of the mesh to the world
     int mesh;
+    object_kind kind;
+    double size[2]; // the radius, or the width and the depth
+    double repeat;  // of the texture of a plane
+    int material;   // of a sphere or of a plane
 } object;
 
 typedef struct {

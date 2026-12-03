@@ -255,7 +255,7 @@ A explicação completa, com um triângulo seguido à mão por todas as etapas, 
   é pintado uma vez. De dentro de formas fechadas, em 60 direções cada, todo pixel tem uma parede.
 - **Recorte.** Um chão que vai para trás da câmera é comparado, em cada pixel, com o ponto onde o raio daquele pixel o encontra. Dois triângulos que dividem uma aresta são
   cortados no mesmo ponto dela, até o último bit.
-- **Arquivos errados.** 50 arquivos OBJ, MTL e de cena com um erro são recusados com a linha e o motivo. 400 malhas com cantos a até um bilhão de metros são desenhadas sem
+- **Arquivos errados.** 52 arquivos OBJ, MTL e de cena com um erro são recusados com a linha e o motivo. 400 malhas com cantos a até um bilhão de metros são desenhadas sem
   estouro.
 - **Imagens** ([tests/pictures_test.py](tests/pictures_test.py)). 17 imagens de 320 por 200 pixels são comparadas com as somas de verificação de
   [tests/expected/pictures.txt](tests/expected/pictures.txt), com o programa compilado para uso e com o dos sanitizers. Ao lado de cada soma estão as cores médias de 16 por 10

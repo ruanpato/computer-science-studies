@@ -3,6 +3,8 @@
     python3 tests/pictures_test.py PROGRAM            check
     python3 tests/pictures_test.py PROGRAM --record   write what the program draws now to pictures.txt
 
+The folder of the work is the current one, so that computer-graphics/ray-tracer has its own pictures.txt.
+
 The first check is the SHA-256 of the whole file. The second one, for a picture with other bytes, tells a rounding apart
 from a picture that looks different: the mean colour of each of 16 by 10 blocks, in hexadecimal, may differ by 2 levels of 255.
 """

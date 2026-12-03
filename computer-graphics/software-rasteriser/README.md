@@ -259,7 +259,7 @@ The full explanation, with one triangle followed by hand through all the stages,
   pixel is painted once. From inside closed shapes, in 60 directions each, every pixel has one wall.
 - **Clipping.** A ground that goes behind the camera is compared, at each pixel, with the point where the ray of that pixel meets it. Two triangles that
   share an edge are cut at the same point of it, to the last bit.
-- **Wrong files.** 50 OBJ, MTL and scene files with a mistake are refused with the line and the reason. 400 meshes with corners up to a billion metres
+- **Wrong files.** 52 OBJ, MTL and scene files with a mistake are refused with the line and the reason. 400 meshes with corners up to a billion metres
   away are drawn without an overflow.
 - **Pictures** ([tests/pictures_test.py](tests/pictures_test.py)). 17 pictures of 320 by 200 pixels are compared with the checksums of
   [tests/expected/pictures.txt](tests/expected/pictures.txt), with the program as it is built for use and with the one of the sanitizers. Beside each checksum

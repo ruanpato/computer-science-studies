@@ -167,6 +167,22 @@ static bool read_material(reader *state, const lines *in) {
                                  "`texture` needs the name of a texture that is above, with its rows");
             }
             at += 2;
+        } else if (strcmp(in->words[at], "mirror") == 0) {
+            if (!read_numbers(in, state->problem, at + 1, 1, &added->mirror)) {
+                return false;
+            }
+            if (added->mirror < 0 || added->mirror > 1) {
+                return fail_line(in, state->problem, "`mirror` needs a share from 0 to 1");
+            }
+            at += 2;
+        } else if (strcmp(in->words[at], "glass") == 0) {
+            if (!read_numbers(in, state->problem, at + 1, 1, &added->glass)) {
+                return false;
+            }
+            if (added->glass < 1 || added->glass > 4) {
+                return fail_line(in, state->problem, "`glass` needs an index of refraction from 1 to 4");
+            }
+            at += 2;
         } else {
             return fail_line(in, state->problem, "a material has no `%.40s`", in->words[at]);
         }
@@ -359,11 +375,14 @@ static mat4 placed(const reader *state, const options *chosen) {
     return matrix_product(&state->frames[state->depth], &local);
 }
 
-static void add_object(scene *world, mat4 model, mesh shape) {
+// The new object stands for its triangles.
+static object *add_object(scene *world, mat4 model, mesh shape) {
     world->meshes = with_room(world->meshes, world->mesh_count, sizeof(mesh));
     world->meshes[world->mesh_count] = shape;
     world->objects = with_room(world->objects, world->object_count, sizeof(object));
-    world->objects[world->object_count++] = (object){model, world->mesh_count++};
+    object *added = &world->objects[world->object_count++];
+    *added = (object){.model = model, .mesh = world->mesh_count++, .kind = MESH_OBJECT, .material = -1};
+    return added;
 }
 
 static bool read_shape(reader *state, const lines *in, int sizes) {
@@ -387,13 +406,20 @@ static bool read_shape(reader *state, const lines *in, int sizes) {
     if (!invert_affine(&model, &inverse)) {
         return fail_line(in, problem, "the shape is too small or too large to be drawn");
     }
-    add_object(state->world, model,
-               strcmp(kind, "box") == 0 ? box_mesh((vec3){size[0], size[1], size[2]}, chosen.material)
-               : strcmp(kind, "cylinder") == 0
-                   ? cylinder_mesh(size[0], size[1], size[2], chosen.around, chosen.material)
-               : strcmp(kind, "sphere") == 0
-                   ? sphere_mesh(size[0], chosen.around, chosen.down, chosen.material)
-                   : plane_mesh(size[0], size[1], chosen.repeat, chosen.material));
+    object *added = add_object(
+        state->world, model,
+        strcmp(kind, "box") == 0 ? box_mesh((vec3){size[0], size[1], size[2]}, chosen.material)
+        : strcmp(kind, "cylinder") == 0
+            ? cylinder_mesh(size[0], size[1], size[2], chosen.around, chosen.material)
+        : strcmp(kind, "sphere") == 0 ? sphere_mesh(size[0], chosen.around, chosen.down, chosen.material)
+                                      : plane_mesh(size[0], size[1], chosen.repeat, chosen.material));
+    if (strcmp(kind, "sphere") == 0 || strcmp(kind, "plane") == 0) {
+        added->kind = kind[0] == 's' ? SPHERE_OBJECT : PLANE_OBJECT;
+        added->size[0] = size[0];
+        added->size[1] = size[1];
+        added->repeat = chosen.repeat;
+        added->material = chosen.material;
+    }
     return true;
 }
 

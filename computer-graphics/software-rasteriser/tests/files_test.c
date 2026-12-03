@@ -115,7 +115,8 @@ static void read_a_scene(void) {
                                   "# a comment\n"
                                   "camera 1 2 3  4 5 6  50 # another one\n"
                                   "texture flag\npixel r #ff0000\npixel w #ffffff\nrow rw\nrow ww\n"
-                                  "material cloth #ffffff texture flag shine #808080 9\n"
+                                  "material cloth #ffffff texture flag shine #808080 9 mirror 0.25\n"
+                                  "material lens #ffffff glass 1.5\n"
                                   "sun 0 3 0 #ffffff 2\nlamp 1 1 1 #ffffff 0.5\n"
                                   "group at 10 0 0 turn 0 90 0\n"
                                   "  group at 0 0 1\n"
@@ -124,7 +125,8 @@ static void read_a_scene(void) {
                                   "end\n"
                                   "shine #ffffff 5\n"
                                   "sphere 2 detail 8 4 color #00ff00\n"
-                                  "cylinder 0 1 2 detail 6 color #00ff00\n");
+                                  "cylinder 0 1 2 detail 6 color #00ff00\n"
+                                  "plane 6 3 repeat 2 material lens\n");
     scene world;
     error problem = {""};
     bool loaded = load_scene(&world, path, &problem);
@@ -136,7 +138,7 @@ static void read_a_scene(void) {
     CHECK(world.eye.x == 1 && world.target.z == 6 && world.angle == 50);
     CHECK(world.light_count == 2 && world.lights[0].far_away && world.lights[0].at.y == 1 &&
           world.lights[0].color.x == 2);
-    CHECK(world.object_count == 3);
+    CHECK(world.object_count == 4);
     // Turned a quarter about y, what is 2 metres in front, on z, is 2 metres to the right, on x.
     CHECK_VECTOR(transform_point(&world.objects[0].model, (vec3){0, 0, 0}), ((vec3){12, 0, 0}), 1e-12);
     CHECK_VECTOR(transform_point(&world.objects[0].model, (vec3){0, 0.5, 0.5}), ((vec3){13.5, 1, 0}), 1e-12);
@@ -144,6 +146,14 @@ static void read_a_scene(void) {
     const material *green = &world.materials[world.meshes[1].triangles[0].material];
     CHECK(green->exponent == 5 && green->color.y == 1 &&
           world.meshes[2].triangles[0].material == world.meshes[1].triangles[0].material);
+    // What the meshes stand for, and the two kinds of material that only matter to rays.
+    const object *ball = &world.objects[1], *ground = &world.objects[3];
+    CHECK(world.objects[0].kind == MESH_OBJECT && world.objects[2].kind == MESH_OBJECT);
+    CHECK(ball->kind == SPHERE_OBJECT && ball->size[0] == 2 && &world.materials[ball->material] == green);
+    CHECK(ground->kind == PLANE_OBJECT && ground->size[0] == 6 && ground->size[1] == 3 &&
+          ground->repeat == 2);
+    CHECK(world.materials[ground->material].glass == 1.5 && world.materials[ground->material].mirror == 0);
+    CHECK(world.materials[find_material(&world, "cloth")].mirror == 0.25 && green->glass == 0);
     const texture *flag = &world.textures[0];
     CHECK(flag->width == 2 && flag->height == 2);
     CHECK(texture_color(flag, 0.25, 0.75).y == 0 && texture_color(flag, 0.75, 0.75).y == 1);
@@ -185,6 +195,8 @@ static void refuse_wrong_scenes(void) {
          "line 4: this row has 1 pixels, and the one above has 2"},
         {"texture a\nmaterial m #ffffff texture a\n", "line 2: `texture` needs the name of a texture"},
         {"material m #ffffff\nmaterial m #000000\n", "line 2: there is already a material named m"},
+        {"material m #ffffff mirror 2\n", "line 1: `mirror` needs a share from 0 to 1"},
+        {"material m #ffffff glass 0.5\n", "line 1: `glass` needs an index of refraction from 1 to 4"},
         {"mesh nowhere.obj\n", "nowhere.obj: "},
         {"include wrong.scene\n", "line 1: there are more than 16 files that include each other"},
         {"camera 0 0 5  0 0 0  45\n", "there is nothing to draw in it"}};

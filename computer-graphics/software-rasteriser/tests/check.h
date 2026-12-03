@@ -1,5 +1,5 @@
-// What the tests share. CHECK counts a condition and prints the ones that fail, and `passed` prints the
-// sentence of a test when all of its checks held.
+// What the tests of this work and of computer-graphics/ray-tracer share. CHECK counts a condition and prints
+// the ones that fail, and `passed` prints the sentence of a test when all of its checks held.
 #ifndef CHECK_H
 #define CHECK_H
 
@@ -33,10 +33,5 @@ double random_share(void);
 // Writes a file to build/checked/ and returns its name, which lasts until the next call for the same `slot`,
 // 0 or 1.
 const char *write_file(int slot, const char *name, const char *text);
-
-void test_maths(void);
-void test_files(void);
-void test_coverage(void);
-void test_pipeline(void);
 
 #endif

@@ -1,6 +1,7 @@
 # Builds the store into build/ and runs its tests.
-#   make          build the program
+#   make          build the program and the one that measures the costs
 #   make test     build the tests too, with AddressSanitizer and UBSan, and run everything
+#   make costs    measure the store and compare it with the B+ tree of the DBMS simulator
 #   make clean    remove build/
 CFLAGS ?= -O2
 
@@ -15,11 +16,16 @@ ENGINE := $(filter-out src/output.c,$(wildcard src/*.c)) $(SHARED)
 HEADERS := $(wildcard src/*.h tests/*.h $(SIMULATOR)/src/*.h $(SIMULATOR)/tests/*.h)
 TESTS := $(patsubst tests/%.c,build/checked/%,$(wildcard tests/*_test.c))
 
-all: build/lsm
+all: build/lsm build/lsm_costs build/index_costs
 
-build/lsm: lsm.c src/output.c $(ENGINE) $(HEADERS)
+build/lsm build/lsm_costs: build/%: %.c src/output.c $(ENGINE) $(HEADERS)
 	@mkdir -p build
 	$(CC) $(WARNINGS) $(CFLAGS) -o $@ $(filter %.c,$^) -lm
+
+# The program of the simulator that measures its index, from its own sources.
+build/index_costs: $(SIMULATOR)/index_costs.c $(filter-out %/output.c,$(wildcard $(SIMULATOR)/src/*.c)) $(HEADERS)
+	@mkdir -p build
+	$(CC) $(WARNINGS) $(CFLAGS) -o $@ $(filter %.c,$^)
 
 build/checked/lsm: lsm.c src/output.c $(ENGINE) $(HEADERS)
 	@mkdir -p build/checked
@@ -32,7 +38,11 @@ $(TESTS): build/checked/%: tests/%.c $(ENGINE) $(HEADERS)
 test: all build/checked/lsm $(TESTS)
 	@sh tests/run-tests.sh
 
+costs: build/lsm_costs build/index_costs
+	@build/index_costs --csv > build/index-costs.csv
+	@build/lsm_costs build/index-costs.csv
+
 clean:
 	rm -rf build
 
-.PHONY: all test clean
+.PHONY: all test costs clean

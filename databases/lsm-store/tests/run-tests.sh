@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the tests that make built in build/: the test programs, the reader in Python, the recorded sessions, with the
-# ordinary program, with the one that has AddressSanitizer and UBSan and under Valgrind, and the demo.
+# ordinary program, with the one that has AddressSanitizer and UBSan and under Valgrind, the measurement and the demo.
 #
 #   sh tests/run-tests.sh            check
 #   sh tests/run-tests.sh --record   write the expected output of the sessions from what the program prints now
@@ -73,8 +73,9 @@ if command -v valgrind > /dev/null; then
 fi
 if command -v clang-format > /dev/null; then
     run "the code follows the .clang-format of the repository" \
-        clang-format --dry-run --Werror lsm.c src/*.c src/*.h tests/*.c tests/*.h
+        clang-format --dry-run --Werror lsm.c lsm_costs.c src/*.c src/*.h tests/*.c tests/*.h
 fi
+run "the costs are measured in a small size, and what they promise holds" build/lsm_costs --small
 run "the demo plays to the end, and each step prints what it says" sh demo.sh
 
 [ "$failed" -eq 0 ] && echo "All the tests passed."

@@ -124,6 +124,8 @@ setting of your user, so it is your call.
 | `./run <folder> shell` | opens a shell in the image of the work, in its folder |
 | `./run <folder> build` / `clean` | builds the work, or removes what the build wrote in its `build/` |
 | `./run --all test` | tests every work and prints a summary |
+| `./run --changed test [commit]` | tests only the works that the changes since a commit affect, with the files not committed yet; without a commit, since `origin/main` |
+| `./run --changed list [commit]` | shows those works, and why each one is there, without running them |
 | `./run --stop-services` | stops the services, keeping their data |
 | `./run --help` | every command and option |
 

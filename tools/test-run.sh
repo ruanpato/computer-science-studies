@@ -239,7 +239,82 @@ scenarios() { # runner name, runner command...
     fi
 }
 
+# ---------------------------------------------------------------- --changed
+
+# A small repository of its own, with the two runners and works that use each other; --changed list needs no engine.
+#   burrow     c-cpp    alone
+#   den        python   uses the folder shelf/books
+#   shelf      c-cpp    uses the file pantry/jam.txt
+#   pantry     go       has the service mqtt
+changed_repo=$(mktemp -d)
+trap 'rm -rf "$fixtures" "$out" "$changed_repo"' EXIT INT TERM
+mkdir -p "$changed_repo/burrow/src" "$changed_repo/den" "$changed_repo/shelf/books" "$changed_repo/pantry"
+for image in c-cpp python go mqtt; do
+    mkdir -p "$changed_repo/containers/$image/smoke"
+    echo "FROM scratch" > "$changed_repo/containers/$image/Containerfile"
+    echo hello > "$changed_repo/containers/$image/smoke/hello.txt"
+done
+printf 'toolchain = "c-cpp"\ntest = "true"\n' > "$changed_repo/burrow/work.toml"
+printf 'toolchain = "python"\nuses = ["shelf/books"]  # "quotes" in a comment\ntest = "true"\n' > "$changed_repo/den/work.toml"
+printf '# uses = ["burrow"]\ntoolchain = "c-cpp"\ntest = "true"\nuses = ["pantry/jam.txt", "pantry/tea.txt"]\n' > "$changed_repo/shelf/work.toml"
+printf 'toolchain = "go"\nservices = ["mqtt"]\ntest = "true"\n' > "$changed_repo/pantry/work.toml"
+for file in burrow/src/mole.c den/fox.py shelf/books/one.txt shelf/label.txt pantry/jam.txt pantry/salt.txt compose.yaml notes.md; do
+    echo one > "$changed_repo/$file"
+done
+cp run run.ps1 "$changed_repo/"
+in_changed_repo() { (cd "$changed_repo" && "$@"); }
+commit_changed_repo() {
+    in_changed_repo git add --all
+    in_changed_repo git -c user.name=Mole -c user.email=mole@example.org -c commit.gpgsign=false commit --quiet --message "$1"
+}
+in_changed_repo git -c init.defaultBranch=main init --quiet
+in_changed_repo git config core.autocrlf false
+commit_changed_repo one
+
+# Changes one file, lists the affected works and puts the file back. The works are given with the reason of each.
+check_changed() { # description, file, works ("" for none), runner command...
+    cc_desc=$1 cc_file=$2 cc_want=$3; shift 3
+    mkdir -p "$(dirname "$changed_repo/$cc_file")"
+    echo "# two" >> "$changed_repo/$cc_file"
+    in_changed_repo "$@" --changed list HEAD > "$out" 2>&1 </dev/null
+    status=$?
+    found=$(tr -d '\r' < "$out" | sed -n '/^WORK /,$p' | sed '1d; s/  */ /' | tr '\n' ';')
+    in_changed_repo git checkout --quiet -- .
+    in_changed_repo git clean --quiet --force -d
+    if [ "$status" -eq 0 ] && [ "$found" = "$cc_want" ]; then
+        passed=$((passed + 1)); echo "ok      $cc_desc"
+    else
+        failed=$((failed + 1)); echo "FAILED  $cc_desc (exit $status; found \"$found\", expected \"$cc_want\")"
+        sed 's/^/        | /' "$out"
+    fi
+}
+
+changed_scenarios() { # runner name, runner command...
+    name=$1; shift
+    check "$name: --changed list says when nothing changed" 0 "No work is affected" in_changed_repo "$@" --changed list HEAD
+    check "$name: --changed refuses a commit that does not exist" nonzero "No commit named 'origin/main'" \
+        in_changed_repo "$@" --changed list
+    check "$name: --changed refuses another action" nonzero "are supported" in_changed_repo "$@" --changed demo
+    check_changed "$name: a changed file reaches its own work" burrow/src/mole.c "burrow burrow/src/mole.c;" "$@"
+    check_changed "$name: a new file reaches its own work" burrow/src/new.c "burrow burrow/src/new.c;" "$@"
+    check_changed "$name: a used folder reaches the work that uses it" shelf/books/one.txt \
+        "den uses shelf/books/one.txt;shelf shelf/books/one.txt;" "$@"
+    check_changed "$name: a file beside a used folder does not" shelf/label.txt "shelf shelf/label.txt;" "$@"
+    check_changed "$name: a file used through another work reaches both" pantry/jam.txt \
+        "den uses pantry/jam.txt;pantry pantry/jam.txt;shelf uses pantry/jam.txt;" "$@"
+    check_changed "$name: an image reaches its works" containers/c-cpp/Containerfile \
+        "burrow containers/c-cpp/Containerfile;shelf containers/c-cpp/Containerfile;" "$@"
+    check_changed "$name: the smoke test of an image does not" containers/c-cpp/smoke/hello.txt "" "$@"
+    check_changed "$name: the configuration of a service reaches its works" containers/mqtt/Containerfile \
+        "pantry containers/mqtt/Containerfile;" "$@"
+    check_changed "$name: compose.yaml reaches the works with services" compose.yaml "pantry compose.yaml;" "$@"
+    check_changed "$name: run.ps1 reaches every work" run.ps1 "burrow run.ps1;den run.ps1;pantry run.ps1;shelf run.ps1;" "$@"
+    check_changed "$name: a file outside the works reaches none" notes.md "" "$@"
+}
+
+
 scenarios "./run" sh ./run --no-color
+changed_scenarios "./run" sh ./run --no-color
 
 if command -v pwsh >/dev/null 2>&1; then ps=pwsh
 elif command -v powershell.exe >/dev/null 2>&1; then ps=powershell.exe
@@ -247,6 +322,7 @@ else ps=
 fi
 if [ -n "$ps" ]; then
     scenarios "run.ps1" "$ps" -NoProfile -ExecutionPolicy Bypass -File run.ps1 --no-color
+    changed_scenarios "run.ps1" "$ps" -NoProfile -ExecutionPolicy Bypass -File run.ps1 --no-color
     check "run.ps1: the images built by ./run are reused, not rebuilt" 0 "c-hello: test passed" \
         "$ps" -NoProfile -ExecutionPolicy Bypass -File run.ps1 --no-color "$fixtures/c-hello" test
     if grep -q "Rebuilding" "$out"; then

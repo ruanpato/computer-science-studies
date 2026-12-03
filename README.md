@@ -59,6 +59,7 @@ Every work runs in a container, with Docker or Podman, through one command at th
 ./run <folder> demo     # play a scripted session, without input
 ./run --list            # every work and its toolchain
 ./run --all test        # test every work and print a summary
+./run --changed test    # test only the works that your changes affect
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. `./run --help` lists every command, and

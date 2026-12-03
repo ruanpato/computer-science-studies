@@ -23,6 +23,8 @@ Usage:
   ./run <folder> clean          remove what the build created
   ./run --list                  every work and its toolchain
   ./run --all test              test every work and print a summary
+  ./run --changed test [commit] test only the works that the changes since a commit affect; without it, origin/main
+  ./run --changed list [commit] show those works, and why, without running them
   ./run --clean-images          remove the images and dependency caches of this repository
   ./run --stop-services         stop the services of compose.yaml, keeping their data
   ./run --reset-services        stop the services and delete their data
@@ -313,8 +315,12 @@ cmd_all() { # action
     [ "${1:-}" = test ] || fail "Only './run --all test' is supported."
     works=$(list_works)
     [ -n "$works" ] || { echo "No work has a work.toml yet."; return 0; }
+    test_works "$works"
+}
+
+test_works() { # works, one per line
     results= failed=0
-    for w in $works; do
+    for w in $1; do
         start=$(date +%s)
         if (load_work "$ROOT/$w" && do_action test); then status=ok; else status=FAILED; failed=$((failed + 1)); fi
         results="$results$w $status $(( $(date +%s) - start ))
@@ -332,6 +338,91 @@ cmd_all() { # action
     total=$(printf '%s' "$results" | grep -c . || true)
     echo
     if [ "$failed" -eq 0 ]; then echo "$total works, all passed."; else echo "$total works, $failed failed."; return 1; fi
+}
+
+# Reads every work.toml and then, on standard input, the files that changed. Prints the works that those files reach,
+# in the order of list_works, each followed by a tab and the reason: a file of its folder, a path that it uses
+# (and what the works there use), its image, one of its services, or a file that every work depends on.
+affected_works() {
+    awk '
+        function inside(path, folder) { return path == folder || index(path, folder "/") == 1 }
+        function items(line,    out) {
+            out = ""
+            while (match(line, /"[^"]*"/)) {
+                out = out substr(line, RSTART + 1, RLENGTH - 2) "\n"
+                line = substr(line, RSTART + RLENGTH)
+            }
+            return out
+        }
+        FILENAME != "-" {
+            if (FNR == 1) { n++; name[n] = FILENAME; sub(/\/work\.toml$/, "", name[n]) }
+            if ($0 ~ /^[ \t]*toolchain[ \t]*=/) { image[n] = items($0); sub(/\n.*/, "", image[n]) }
+            else if ($0 ~ /^[ \t]*services[ \t]*=/) services[n] = items($0)
+            else if ($0 ~ /^[ \t]*uses[ \t]*=/) uses[n] = items($0)
+            next
+        }
+        $0 != "" { sub(/\r$/, ""); files++; file[files] = $0 }
+        END {
+            # The paths that a work uses grow with those of the works that they are in, or that are in them.
+            do {
+                grown = 0
+                for (w = 1; w <= n; w++) {
+                    count = split(uses[w], path, "\n")
+                    for (p = 1; p < count; p++) for (other = 1; other <= n; other++) {
+                        if (other == w || uses[other] == "" || (w, other) in joined) continue
+                        if (inside(path[p], name[other]) || inside(name[other], path[p])) {
+                            uses[w] = uses[w] uses[other]; joined[w, other] = 1; grown = 1
+                        }
+                    }
+                }
+            } while (grown)
+            for (w = 1; w <= n; w++) {
+                reason = ""
+                count = split(uses[w], path, "\n")
+                for (f = 1; f <= files && reason == ""; f++) {
+                    if (file[f] ~ /^(run|run\.ps1|\.clang-format|\.editorconfig)$/) reason = file[f]
+                    else if (inside(file[f], name[w])) reason = file[f]
+                    else if (file[f] == "compose.yaml" && services[w] != "") reason = file[f]
+                    else if (split(file[f], part, "/") > 2 && part[1] == "containers" && part[3] != "smoke" \
+                        && (part[2] == image[w] || index("\n" services[w], "\n" part[2] "\n"))) reason = file[f]
+                    for (p = 1; p < count && reason == ""; p++)
+                        if (inside(file[f], path[p])) reason = "uses " file[f]
+                }
+                if (reason != "") printf "%s\t%s\n", name[w], reason
+            }
+        }
+    ' "$@" -
+}
+
+# The files that differ between a commit and the working tree, counting from where the branch left that commit, and
+# the new files that Git does not ignore.
+changed_files() { # commit
+    git -c core.quotepath=off diff --name-only --no-renames "$1" && git -c core.quotepath=off ls-files --others --exclude-standard
+}
+
+cmd_changed() { # action, commit
+    action=${1:-} base=${2:-origin/main}
+    case "$action" in
+        test | list) ;;
+        *) fail "Only './run --changed test' and './run --changed list' are supported." ;;
+    esac
+    command -v git >/dev/null 2>&1 || fail "--changed needs Git on the PATH."
+    cd "$ROOT"
+    git rev-parse --git-dir >/dev/null 2>&1 || fail "--changed needs a clone of the repository: this folder is not one."
+    from=$(git merge-base "$base" HEAD 2>/dev/null) \
+        || fail "No commit named '$base' that this branch started from. Name another: ./run --changed $action <commit>."
+    files=$(changed_files "$from") || fail "Git could not list the files that changed."
+    works=$(list_works)
+    # shellcheck disable=SC2086 # the paths of works have no spaces
+    found=$(printf '%s\n' "$files" | affected_works $(printf '%s\n' "$works" | sed 's#$#/work.toml#'))
+    if [ -z "$found" ]; then echo "No work is affected by what changed since $base."; return 0; fi
+    info "$(printf '%s\n' "$found" | grep -c .) of $(printf '%s\n' "$works" | grep -c .) works affected by what changed since $base"
+    if [ "$action" = list ]; then
+        printf '%-60s %s\n' "WORK" "BECAUSE OF"
+        printf '%s\n' "$found" | while IFS="$(printf '\t')" read -r w reason; do printf '%-60s %s\n' "$w" "$reason"; done
+        return 0
+    fi
+    test_works "$(printf '%s\n' "$found" | cut -f1)"
 }
 
 cmd_clean_images() {
@@ -361,6 +452,7 @@ case "${1:-}" in
     "" | -h | --help | help) usage ;;
     --list) cmd_list ;;
     --all) shift; cmd_all "${1:-}" ;;
+    --changed) shift; cmd_changed "$@" ;;
     --clean-images) cmd_clean_images ;;
     --stop-services) SERVICES_COMMAND=down; cmd_services ;;
     --reset-services) SERVICES_COMMAND=reset; cmd_services ;;

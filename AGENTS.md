@@ -77,11 +77,13 @@ Everything runs in containers, with Docker or Podman, through one command at the
 ./run <folder> shell      # open a shell in the image of the work
 ./run --list              # every work and its toolchain
 ./run --all test          # test everything
+./run --changed test      # test only the works that the changes affect
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. `docs/running.md` covers the setup.
 
-- A work declares its toolchain and commands in `work.toml`. A new work needs one.
+- A work declares its toolchain and commands in `work.toml`. A new work needs one. `uses` lists what its build or
+  tests read outside its folder.
 - One minimal image per toolchain lives in `containers/`. Reuse an image; add a package to an image only
   when a work needs it, and say so in the commit.
 - Services (PostgreSQL with TimescaleDB, Neo4j, an MQTT broker, a web server) come from `compose.yaml`

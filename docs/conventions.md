@@ -46,6 +46,7 @@ demo = "sh demo.sh"                      # required when the work has an interfa
 clean = "rm -rf build"                   # optional
 network = true                           # optional; containers have no network by default
 services = ["postgres"]                  # optional; profiles of compose.yaml
+uses = ["compilers/front-end"]           # optional; paths outside the folder that the build or the tests read
 ```
 
 - The file uses a small part of TOML: one `key = value` per line; strings in double quotes, with the escapes
@@ -61,6 +62,10 @@ services = ["postgres"]                  # optional; profiles of compose.yaml
   before the command and runs the work in their network, which has no internet access; a work cannot ask
   for both `services` and `network = true`. The profiles, host names and credentials are in
   [containers/README.md](../containers/README.md#services).
+- `uses` lists the folders and files outside the work, from the root of the repository, that its build or its tests
+  read: the code of another work, a script of the area, a concept note whose numbers a test checks. What the works
+  named there use comes along. `./run --changed test` relies on it: a change in a path that nobody declares does not
+  test the work that reads it.
 
 ## Text files
 
@@ -101,6 +106,9 @@ The tool versions are pinned in the container images, not here.
 ## Tests
 
 - Every work has a `test` command in `work.toml`, and `./run <folder> test` runs it in the container.
+- `./run --changed test` tests the works that a change affects: those with a changed file in their folder or in what
+  they use, those of a changed image, those with services when `compose.yaml` or the folder of the service changes, and
+  all of them when `run`, `run.ps1`, `.clang-format` or `.editorconfig` changes. `./run --all test` tests everything.
 - A program that reads input has at least one input file with its expected output.
 - A work that implements an algorithm that exists in a library is also compared with that library.
 

@@ -25,6 +25,8 @@ Usage:
   .\run.ps1 <folder> clean          remove what the build created
   .\run.ps1 --list                  every work and its toolchain
   .\run.ps1 --all test              test every work and print a summary
+  .\run.ps1 --changed test [commit] test only the works that the changes since a commit affect; without it, origin/main
+  .\run.ps1 --changed list [commit] show those works, and why, without running them
   .\run.ps1 --clean-images          remove the images and dependency caches of this repository
   .\run.ps1 --stop-services         stop the services of compose.yaml, keeping their data
   .\run.ps1 --reset-services        stop the services and delete their data
@@ -142,6 +144,11 @@ function Get-TomlValue([string]$File, [string]$Key) {
     return $null
 }
 
+# The strings of an array of a work.toml, one by one; nothing when the key is absent.
+function Get-TomlList([string]$File, [string]$Key) {
+    foreach ($item in (Get-TomlValue $File $Key)) { if ($item) { $item } }
+}
+
 function Get-KnownToolchains {
     $names = Get-ChildItem -LiteralPath (Join-Path $Root 'containers') -Directory |
         Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'Containerfile') } |
@@ -168,7 +175,7 @@ function Read-Work([string]$Folder) {
         Stop-Run "$($script:Work)/work.toml names the toolchain '$($script:Toolchain)'; the known ones are: $($known -join ' ')."
     }
     $script:Network = Get-TomlValue $script:WorkToml 'network'
-    $script:Services = @(Get-TomlValue $script:WorkToml 'services' | Where-Object { $_ })
+    $script:Services = @(Get-TomlList $script:WorkToml 'services')
     foreach ($s in $script:Services) {
         if ($ServiceProfiles -notcontains $s) {
             Stop-Run "$($script:Work)/work.toml names the service '$s'; the services of compose.yaml are: $($ServiceProfiles -join ' ')."
@@ -395,9 +402,13 @@ function Invoke-All([string]$Action) {
     if ($Action -ne 'test') { Stop-Run "Only '.\run.ps1 --all test' is supported." }
     $works = Get-Works
     if ($works.Count -eq 0) { 'No work has a work.toml yet.'; return }
+    Test-Works $works
+}
+
+function Test-Works([string[]]$Works) {
     $results = @()
     $failed = 0
-    foreach ($w in $works) {
+    foreach ($w in $Works) {
         $start = Get-Date
         # Each work runs in its own PowerShell process, so that a work which stops early leaves the others running.
         & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath (Join-Path $Root $w) test
@@ -416,6 +427,89 @@ function Invoke-All([string]$Action) {
     ''
     if ($failed -eq 0) { "$($results.Count) works, all passed." }
     else { "$($results.Count) works, $failed failed."; $script:Status = 1 }
+}
+
+# The works that a list of changed files reaches, in the order of Get-Works, each with the reason: a file of its folder,
+# a path that it uses (and what the works there use), its image, one of its services, or a file that every work
+# depends on. It does what affected_works of ./run does.
+function Test-Inside([string]$Path, [string]$Folder) {
+    return ($Path -ceq $Folder) -or $Path.StartsWith($Folder + '/', [StringComparison]::Ordinal)
+}
+
+function Get-AffectedWorks([string[]]$Works, [string[]]$Files) {
+    $info = @{}
+    foreach ($w in $Works) {
+        $toml = Join-Path (Join-Path $Root $w) 'work.toml'
+        $uses = New-Object 'System.Collections.Generic.List[string]'
+        foreach ($u in @(Get-TomlList $toml 'uses')) { $uses.Add($u) }
+        $info[$w] = @{
+            Image = [string](Get-TomlValue $toml 'toolchain')
+            Services = @(Get-TomlList $toml 'services')
+            Uses = $uses
+            Joined = @{}
+        }
+    }
+    # The paths that a work uses grow with those of the works that they are in, or that are in them.
+    $using = @($Works | Where-Object { $info[$_].Uses.Count -gt 0 })
+    do {
+        $grown = $false
+        foreach ($w in $using) {
+            foreach ($path in $info[$w].Uses.ToArray()) {
+                foreach ($other in $using) {
+                    if ($other -ceq $w -or $info[$w].Joined.ContainsKey($other)) { continue }
+                    if ((Test-Inside $path $other) -or (Test-Inside $other $path)) {
+                        $info[$w].Uses.AddRange($info[$other].Uses.ToArray())
+                        $info[$w].Joined[$other] = $true
+                        $grown = $true
+                    }
+                }
+            }
+        }
+    } while ($grown)
+    foreach ($w in $Works) {
+        $reason = ''
+        foreach ($f in $Files) {
+            $part = $f.Split('/')
+            if (@('run', 'run.ps1', '.clang-format', '.editorconfig') -ccontains $f) { $reason = $f }
+            elseif (Test-Inside $f $w) { $reason = $f }
+            elseif ($f -ceq 'compose.yaml' -and $info[$w].Services.Count -gt 0) { $reason = $f }
+            elseif ($part.Count -gt 2 -and $part[0] -ceq 'containers' -and $part[2] -cne 'smoke' -and
+                ($part[1] -ceq $info[$w].Image -or $info[$w].Services -ccontains $part[1])) { $reason = $f }
+            else { foreach ($u in $info[$w].Uses) { if (Test-Inside $f $u) { $reason = "uses $f"; break } } }
+            if ($reason) { break }
+        }
+        if ($reason) { , @($w, $reason) }
+    }
+}
+
+function Invoke-Changed([string]$Action, [string]$Base) {
+    if (@('test', 'list') -notcontains $Action) { Stop-Run "Only '.\run.ps1 --changed test' and '.\run.ps1 --changed list' are supported." }
+    if (-not $Base) { $Base = 'origin/main' }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-Run '--changed needs Git on the PATH.' }
+    Push-Location -LiteralPath $Root
+    try {
+        & git rev-parse --git-dir *> $null
+        if ($LASTEXITCODE -ne 0) { Stop-Run '--changed needs a clone of the repository: this folder is not one.' }
+        $from = & git merge-base $Base HEAD 2> $null
+        if ($LASTEXITCODE -ne 0 -or -not $from) {
+            Stop-Run "No commit named '$Base' that this branch started from. Name another: .\run.ps1 --changed $Action <commit>."
+        }
+        # The files that differ between that commit and the working tree, and the new files that Git does not ignore.
+        $files = @(& git -c core.quotepath=off diff --name-only --no-renames $from)
+        if ($LASTEXITCODE -ne 0) { Stop-Run 'Git could not list the files that changed.' }
+        $files += @(& git -c core.quotepath=off ls-files --others --exclude-standard)
+        if ($LASTEXITCODE -ne 0) { Stop-Run 'Git could not list the files that changed.' }
+    } finally { Pop-Location }
+    $works = Get-Works
+    $found = @(Get-AffectedWorks $works $files)
+    if ($found.Count -eq 0) { "No work is affected by what changed since $Base."; return }
+    Write-Info "$($found.Count) of $($works.Count) works affected by what changed since $Base"
+    if ($Action -eq 'list') {
+        '{0,-60} {1}' -f 'WORK', 'BECAUSE OF'
+        foreach ($one in $found) { '{0,-60} {1}' -f $one[0], $one[1] }
+        return
+    }
+    Test-Works @($found | ForEach-Object { $_[0] })
 }
 
 function Remove-Images {
@@ -441,6 +535,12 @@ switch -Regex ($first) {
     '^(|-h|--help|help)$' { $Usage; break }
     '^--list$' { Show-List; break }
     '^--all$' { Invoke-All $(if ($Arguments.Count -gt 1) { $Arguments[1] } else { '' }); break }
+    '^--changed$' {
+        $action = if ($Arguments.Count -gt 1) { $Arguments[1] } else { '' }
+        $base = if ($Arguments.Count -gt 2) { $Arguments[2] } else { '' }
+        Invoke-Changed $action $base
+        break
+    }
     '^--clean-images$' { Remove-Images; break }
     '^--stop-services$' { Stop-Services $false; break }
     '^--reset-services$' { Stop-Services $true; break }

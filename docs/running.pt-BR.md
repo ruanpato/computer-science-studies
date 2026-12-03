@@ -128,6 +128,8 @@ muda uma configuração do seu usuário, então a escolha é sua.
 | `./run <pasta> shell` | abre um shell na imagem do trabalho, na pasta dele |
 | `./run <pasta> build` / `clean` | constrói o trabalho, ou apaga o que a construção gravou no `build/` dele |
 | `./run --all test` | testa todos os trabalhos e imprime um resumo |
+| `./run --changed test [commit]` | testa só os trabalhos que as mudanças desde um commit afetam, com os arquivos ainda sem commit; sem dizer o commit, desde a `origin/main` |
+| `./run --changed list [commit]` | mostra esses trabalhos, e por que cada um está ali, sem rodá-los |
 | `./run --stop-services` | para os serviços, mantendo os dados |
 | `./run --help` | todos os comandos e opções |
 

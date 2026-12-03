@@ -1,0 +1,2 @@
+stderr: fuzzy: the stall has a temperature and a humidity, and controllers/cat-and-keyboard.fuzzy does not use both
+exit 2

@@ -1,0 +1,42 @@
+The brigadeiro stall
+
+1. Fuzzify: how much each reading belongs to each set
+  temperature = 52 °C, outside the universe, so 45 is used
+    cool: 0
+    warm: 0
+    hot: 1
+  humidity = 80 %
+    dry: 0
+    pleasant: 0
+    sticky: 1
+
+2. Evaluate the rules: 'and' is the smaller degree, 'or' the larger
+  1. if temperature is cool and humidity is not sticky then fan is still: 0
+  2. if temperature is cool and humidity is sticky then fan is slow: 0
+  3. if temperature is warm and humidity is not sticky then fan is slow: 0
+  4. if temperature is warm and humidity is sticky then fan is brisk: 0
+  5. if temperature is hot and humidity is dry then fan is brisk: 0
+  6. if temperature is hot and humidity is pleasant then fan is fast: 0
+  7. if temperature is hot and humidity is sticky then fan is gale: 1
+
+3. Clip: each set of fan is cut at its strongest rule
+  still |                                                             | 0
+  slow  |                                                             | 0
+  brisk |                                                             | 0
+  fast  |                                                             | 0
+  gale  |                                              ▁▂▂▃▃▄▄▅▅▆▆▇▇██| 1
+
+4. Aggregate: the highest of the clipped sets
+        |                                              ▁▂▂▃▃▄▄▅▅▆▆▇▇██|
+         0                            50                           100
+
+  as straight pieces, with the height at both ends of each one:
+
+     from        to  height      to     area     moment
+   0.0000   75.0000  0.0000  0.0000   0.0000     0.0000
+  75.0000  100.0000  0.0000  1.0000  12.5000  1145.8333
+                              total  12.5000  1145.8333
+
+5. Defuzzify: the line that splits the area in two halves
+  fan = 92.68 %
+exit 0

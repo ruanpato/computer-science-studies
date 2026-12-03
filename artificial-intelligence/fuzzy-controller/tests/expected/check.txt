@@ -1,0 +1,5 @@
+The brigadeiro stall
+  inputs: 2, rules: 7
+
+  Every reading has a rule, and every set is used.
+exit 0

@@ -1,0 +1,15 @@
+The brigadeiro stall
+  the exact centroid is 80725/1772, about 45.555869
+
+  points  trapezoidal rule  plain sums
+      11         +0.864955   +2.553375
+      21         +0.113337   +0.985887
+      51         +0.019216   +0.371040
+     101         +0.004580   +0.180996
+     201         +0.001613   +0.089955
+     501         +0.000184   +0.035556
+    1001         +0.000065   +0.017756
+   10001         -0.000000   +0.001770
+
+  how far each centroid is from the exact one; the controller uses the trapezoidal rule
+exit 0

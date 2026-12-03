@@ -1,0 +1,11 @@
+The morning of a programmer
+  inputs: 2, rules: 5
+
+  remark   line 9: no rule uses 'coffee is some'
+  remark   line 10: no rule uses 'coffee is plenty'
+  problem  line 12: no rule fires for mood from 0 to below 4 and coffee from 1 to 5, and there is no 'otherwise'
+  problem  line 12: no rule fires for mood from 4 to 6 and coffee from 0 to 5, and there is no 'otherwise'
+  remark   line 17: the same condition as line 16, which says grunt where this one says speech
+  remark   line 19: the same condition as line 18, with the same conclusion: one of them adds nothing
+  remark   line 20: asks mood to be two things at once; the smaller counts
+exit 1

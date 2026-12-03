@@ -1,0 +1,8 @@
+stderr: fuzzy: tests/controllers/broken.fuzzy:4: a triangle takes 3 numbers, its corners from left to right, and there are 2
+stderr: fuzzy: tests/controllers/broken.fuzzy:5: the corner 9 is outside the universe of weather, from 0 to 8
+stderr: fuzzy: tests/controllers/broken.fuzzy:6: 'blob' is not a shape; use triangle or trapezoid
+stderr: fuzzy: tests/controllers/broken.fuzzy:10: 'maybe' does not start a statement; use title, input, output, otherwise, rule, or a set as in 'warm is triangle 20 26 32'
+stderr: fuzzy: tests/controllers/broken.fuzzy:12: there is no input 'wether'; there is: weather
+stderr: fuzzy: tests/controllers/broken.fuzzy:13: umbrella has no set 'ajar'; it has: shut, open
+stderr: fuzzy: tests/controllers/broken.fuzzy:14: write a rule as 'rule if temperature is hot then fan is fast'
+exit 2

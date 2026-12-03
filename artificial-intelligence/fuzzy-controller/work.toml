@@ -1,5 +1,8 @@
 # A fuzzy controller with Mamdani inference in Python with NumPy; tests/run-tests.sh runs the unit tests, among them
-# the comparison with hand computations and with integrals of SciPy.
+# the comparison with hand computations and with integrals of SciPy, and the end-to-end runs. Charts are made with
+# matplotlib.
 toolchain = "python"
 test = "sh tests/run-tests.sh"
+run = "python -m fuzzy"
+demo = "sh demo.sh"
 clean = "rm -rf build"

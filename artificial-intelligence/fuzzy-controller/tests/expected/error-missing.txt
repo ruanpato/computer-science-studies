@@ -1,0 +1,2 @@
+stderr: fuzzy: cannot read controllers/nothing.fuzzy: No such file or directory
+exit 2

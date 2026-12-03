@@ -1,0 +1,5 @@
+The cat and the keyboard
+  inputs: 1, rules: 3
+
+  remark   line 10: no rule fires for distance from 90 to 110, and the output is 0
+exit 0

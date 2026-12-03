@@ -1,0 +1,20 @@
+# Everything that 'check' looks for, in one controller.
+title The morning of a programmer
+
+input mood from 0 to 10
+  grumpy is triangle 0 0 4
+  awake is triangle 6 10 10
+input coffee in cups from 0 to 5
+  none is triangle 0 0 1
+  some is triangle 0 2 4
+  plenty is trapezoid 3 5 5 5
+
+output talk in words from 0 to 100
+  grunt is triangle 0 0 40
+  speech is triangle 60 100 100
+
+rule if mood is grumpy and coffee is none then talk is grunt
+rule if coffee is none and mood is grumpy then talk is speech
+rule if mood is awake then talk is speech
+rule if mood is awake then talk is speech
+rule if mood is grumpy and mood is awake then talk is grunt

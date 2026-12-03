@@ -1,0 +1,13 @@
+The brigadeiro stall
+  temperature = 28 °C, humidity = 55 %
+
+   ▁▂▂▃▃▄▄▅▅▆▆▆▆▆▆▆▆▆▆▆▅▅▄▄▃▃▂▂▂▂▂▂▂▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▂▂▂▂
+  0                            50                           100
+
+  method                fan  what it is
+  centroid            45.56  the centre of gravity of the curve
+  bisector            37.77  the line that splits the area in two halves
+  mean-of-maxima      25.00  the middle of the places where the curve is the highest
+  smallest-of-maxima  17.00  the first of those places
+  largest-of-maxima   33.00  the last of those places
+exit 0

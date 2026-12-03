@@ -1,0 +1,2 @@
+stderr: fuzzy: no rule fires for mood = 5, coffee = 0, and there is no 'otherwise'; 'check' shows where that happens
+exit 2

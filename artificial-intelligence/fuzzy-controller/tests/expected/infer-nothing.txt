@@ -1,0 +1,26 @@
+The cat and the keyboard
+
+1. Fuzzify: how much each reading belongs to each set
+  distance = 100 cm
+    near: 0
+    close: 0
+    far: 0
+
+2. Evaluate the rules: 'and' is the smaller degree, 'or' the larger
+  1. if distance is near then crinkle is thunder: 0
+  2. if distance is close then crinkle is rustle: 0
+  3. if distance is far then crinkle is whisper: 0
+
+3. Clip: each set of crinkle is cut at its strongest rule
+  whisper |                                                             | 0
+  rustle  |                                                             | 0
+  thunder |                                                             | 0
+
+4. Aggregate: the highest of the clipped sets
+          |                                                             |
+           0                            30                            60
+  no rule fires, so there is no curve
+
+5. Defuzzify: without a curve, the 'otherwise' of the file
+  crinkle = 0 dB
+exit 0

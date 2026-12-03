@@ -1,0 +1,31 @@
+The brigadeiro stall
+
+  input temperature in °C
+    cool |████████████▇▆▆▅▄▄▃▂▂▁                                       | trapezoid 15 15 20 26
+    warm |           ▁▂▂▃▄▄▅▆▆▇███▇▆▆▅▄▄▃▂▂▁                           | triangle 20 26 32
+    hot  |                       ▁▂▂▃▄▄▅▆▆▇████████████████████████████| trapezoid 26 32 45 45
+          15                           30                            45
+
+  input humidity in %
+    dry      |████████████████████▇▆▆▅▄▄▃▂▂▁                               | trapezoid 0 0 30 50
+    pleasant |                   ▁▂▂▃▄▄▅▆▆▇███▇▆▆▅▄▄▃▂▂▁                   | triangle 30 50 70
+    sticky   |                               ▁▂▂▃▄▄▅▆▆▇████████████████████| trapezoid 50 70 100 100
+              0                            50                           100
+
+  output fan in %
+    still |██▇▇▆▆▅▅▄▄▃▃▂▂▁                                              | triangle 0 0 25
+    slow  | ▁▂▂▃▃▄▄▅▅▆▆▇▇███▇▇▆▆▅▅▄▄▃▃▂▂▁                               | triangle 0 25 50
+    brisk |                ▁▂▂▃▃▄▄▅▅▆▆▇▇███▇▇▆▆▅▅▄▄▃▃▂▂▁                | triangle 25 50 75
+    fast  |                               ▁▂▂▃▃▄▄▅▅▆▆▇▇███▇▇▆▆▅▅▄▄▃▃▂▂▁ | triangle 50 75 100
+    gale  |                                              ▁▂▂▃▃▄▄▅▅▆▆▇▇██| triangle 75 100 100
+           0                            50                           100
+
+  rules
+    1. if temperature is cool and humidity is not sticky then fan is still
+    2. if temperature is cool and humidity is sticky then fan is slow
+    3. if temperature is warm and humidity is not sticky then fan is slow
+    4. if temperature is warm and humidity is sticky then fan is brisk
+    5. if temperature is hot and humidity is dry then fan is brisk
+    6. if temperature is hot and humidity is pleasant then fan is fast
+    7. if temperature is hot and humidity is sticky then fan is gale
+exit 0

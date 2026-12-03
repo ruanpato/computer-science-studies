@@ -1,0 +1,2 @@
+stderr: fuzzy: the reading of humidity is missing; write humidity=N, with N from 0 to 100
+exit 2

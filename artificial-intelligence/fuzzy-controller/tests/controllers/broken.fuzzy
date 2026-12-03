@@ -1,0 +1,14 @@
+# One mistake of each kind on most of the lines.
+title A controller with problems
+input weather in clouds from 0 to 8
+  sunny is triangle 0 0
+  grey is triangle 2 5 9
+  black is blob 5 8 8
+output umbrella from 0 to 1
+  shut is triangle 0 0 1
+  open is triangle 0 1 1
+  maybe not
+rule if weather is sunny then umbrella is shut
+rule if wether is black then umbrella is open
+rule if weather is black then umbrella is ajar
+rule weather is black and umbrella is open

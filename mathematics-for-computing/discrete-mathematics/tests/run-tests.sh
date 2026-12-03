@@ -18,7 +18,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: the counts, the recurrences, the identities, RSA and the interface" \
+check unit "the tests of tests/: the counts, the recurrences, the identities, RSA, the notes and the interface" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

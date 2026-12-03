@@ -3,7 +3,7 @@
 # compared with the recorded outputs of computer-organization/stirling-triangles, and the keys with the cases of security/rsa.
 # tests/run-tests.sh runs ruff and the tests of tests/.
 toolchain = "python"
-uses = ["computer-organization/stirling-triangles/tests", "probability-and-statistics/randomised-algorithms/randomised", "security/rsa/tests"]
+uses = ["computer-organization/stirling-triangles/tests", "mathematics-for-computing/notes/counting-and-recurrences.md", "mathematics-for-computing/notes/counting-and-recurrences.pt-BR.md", "mathematics-for-computing/notes/modular-arithmetic.md", "mathematics-for-computing/notes/modular-arithmetic.pt-BR.md", "probability-and-statistics/randomised-algorithms/randomised", "security/rsa/tests"]
 test = "sh tests/run-tests.sh"
 run = "python -m discrete"
 demo = "python -m discrete demo"

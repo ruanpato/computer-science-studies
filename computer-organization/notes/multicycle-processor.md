@@ -12,7 +12,7 @@ cycle.
 **In this repository:** the [accumulator CPU](../accumulator-cpu/README.md), in VHDL; the registers and the adder it
 is made of, in [sequential circuits](../sequential-circuits/README.md). Processors with many registers, seen from
 their programs, are in [MIPS assembly](mips-calling-convention.md) and
-[RISC-V](riscv-memory-and-recursion.md).
+[RISC-V](riscv-memory-and-recursion.md), and [RISC and CISC](risc-and-cisc.md) compares them with this one.
 
 ## Where the operands are
 

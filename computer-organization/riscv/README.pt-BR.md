@@ -110,6 +110,7 @@ A segunda execução termina com status de saída 1.
   que valem 1, módulo $2^{32}$.
 
 A explicação completa está em [RISC-V: acesso à memória, recursão e a pilha](../notes/riscv-memory-and-recursion.pt-BR.md).
+[Conjuntos de instruções](../instruction-sets/README.pt-BR.md) tem uma rotina neste conjunto e em MIPS, lado a lado.
 
 ## Testes
 

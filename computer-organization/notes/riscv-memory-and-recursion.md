@@ -13,7 +13,8 @@ by the rules of the calling convention, and the stack that makes recursion possi
 RISC-V differs mostly in names and details, which this note points out.
 **In this repository:** [RISC-V assembly](../riscv/README.md), eight programs run in the RARS simulator,
 and their [C versions](../riscv/c-versions/README.md). The note on
-[Stirling numbers](stirling-recursion-and-wide-integers.md) goes on from the recursion of this one.
+[Stirling numbers](stirling-recursion-and-wide-integers.md) goes on from the recursion of this one, and
+[RISC and CISC](risc-and-cisc.md) says what the choices of the instruction set cost and give.
 
 ## RV32I in one page
 

@@ -10,7 +10,7 @@ each other only when both follow it.
 
 **Before reading:** binary and hexadecimal numbers, and what a function call and a stack are in C.
 **In this repository:** [MIPS assembly](../mips/README.md), the exercises and the minesweeper game, which
-run in the MARS simulator.
+run in the MARS simulator. [RISC and CISC](risc-and-cisc.md) puts the instructions of MIPS and of RISC-V side by side.
 
 ## Instruction formats
 

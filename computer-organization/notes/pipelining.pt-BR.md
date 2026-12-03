@@ -13,7 +13,8 @@ ciclos por instrução, e as instruções RISC-V de
 [RISC-V: acesso à memória, recursão e a pilha](riscv-memory-and-recursion.pt-BR.md). A última parte usa a
 [memória cache](cache-memory.pt-BR.md).
 **Neste repositório:** o [simulador de pipeline](../pipeline-simulator/README.pt-BR.md), que desenhou todos os diagramas
-abaixo, e os [programas](../pipeline-simulator/programs/README.pt-BR.md) dele.
+abaixo, e os [programas](../pipeline-simulator/programs/README.pt-BR.md) dele. O que um conjunto de instruções faz para
+que estes estágios sejam possíveis está em [RISC e CISC](risc-and-cisc.pt-BR.md).
 
 ## Cinco estágios
 

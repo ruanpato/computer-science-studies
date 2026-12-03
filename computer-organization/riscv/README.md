@@ -110,6 +110,7 @@ The second run ends with exit status 1.
   $k$ of $b$ that are 1, modulo $2^{32}$.
 
 The full explanation is in [RISC-V: memory access, recursion and the stack](../notes/riscv-memory-and-recursion.md).
+[Instruction sets](../instruction-sets/README.md) has one routine in this set and in MIPS, side by side.
 
 ## Tests
 

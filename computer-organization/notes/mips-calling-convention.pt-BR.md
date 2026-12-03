@@ -10,7 +10,7 @@ Programas escritos por pessoas diferentes só conseguem chamar uns aos outros qu
 
 **Antes de ler:** números binários e hexadecimais, e o que são uma chamada de função e uma pilha em C.
 **Neste repositório:** [assembly MIPS](../mips/README.pt-BR.md), os exercícios e o jogo de campo minado, que
-rodam no simulador MARS.
+rodam no simulador MARS. [RISC e CISC](risc-and-cisc.pt-BR.md) põe as instruções do MIPS e do RISC-V lado a lado.
 
 ## Formatos de instrução
 

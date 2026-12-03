@@ -12,7 +12,7 @@ instruções dele ciclo a ciclo.
 **Neste repositório:** a [CPU de acumulador](../accumulator-cpu/README.pt-BR.md), em VHDL; os registradores e o somador de
 que ela é feita, em [circuitos sequenciais](../sequential-circuits/README.pt-BR.md). Processadores com muitos
 registradores, vistos pelos programas deles, estão em [assembly MIPS](mips-calling-convention.pt-BR.md) e
-[RISC-V](riscv-memory-and-recursion.pt-BR.md).
+[RISC-V](riscv-memory-and-recursion.pt-BR.md), e [RISC e CISC](risc-and-cisc.pt-BR.md) os compara com este.
 
 ## Onde estão os operandos
 

@@ -93,6 +93,7 @@ Invalid option!
   inteiros, caracteres e cadeias, terminar o programa ou tocar um som MIDI.
 
 A explicação completa está em [assembly MIPS e a convenção de chamada](../notes/mips-calling-convention.pt-BR.md).
+[Conjuntos de instruções](../instruction-sets/README.pt-BR.md) tem uma rotina neste conjunto e em RISC-V, lado a lado.
 
 ## Testes
 

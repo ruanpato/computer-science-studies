@@ -10,8 +10,9 @@ minesweeper game, run in the MARS simulator, with C versions of two of them; exe
 and loops in RV32I, run in RARS with their memory traces, each with a C version; the triangles of the Stirling
 numbers in RV32IM and in C, compared line by line; a cache whose mapping and policies are parameters,
 which replays the memory accesses of RISC-V programs recorded in RARS; and a five-stage pipeline that runs those
-programs, by hand and compiled, and says where their cycles go. Each folder below is a work of its own,
-with its README and its tests.
+programs, by hand and compiled, and says where their cycles go. Two notes compare the instruction sets and place
+everything in the levels of a computer, with their code checked by the simulators. Each folder below is a work of its
+own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -22,6 +23,8 @@ with its README and its tests.
 | [mips/c-versions](mips/c-versions/README.md) | the vector exercise and the minesweeper game in C, built with warnings as checks and run under Valgrind | `c-cpp` |
 | [riscv](riscv/README.md) | RV32I programs run in RARS: the minimum, a swap and a selection sort of an array, recursive factorial and Fibonacci, multiplication by shifts and adds, a times table and Floyd's triangle, with unit tests that check the calling convention and the memory trace of each run | `riscv` |
 | [riscv/c-versions](riscv/c-versions/README.md) | the same eight programs in C, which print the same bytes as the RISC-V ones for every recorded case, with unit tests against references | `c-cpp` |
+| [instruction-sets](instruction-sets/README.md) | the largest element of an array in RV32I, and the check of the code that the notes on RISC and CISC and on the levels of a computer quote: every block is in its file, every RISC-V word is the one RARS makes | `riscv` |
+| [instruction-sets/mips](instruction-sets/mips/README.md) | the same routine in MIPS, and the same check of the notes with the MIPS words of MARS | `mips` |
 | [stirling-triangles](stirling-triangles/README.md) | the triangles of the Stirling numbers of both kinds in RV32IM: recursion with its frames on the stack, the same with a table, and loops, in 64-bit numbers kept in pairs of registers, with instructions and stack counted per size | `riscv` |
 | [stirling-triangles/c-version](stirling-triangles/c-version/README.md) | the same programs in C, which print the same bytes, with unit tests that list the permutations and the partitions the numbers count | `c-cpp` |
 | [cache-simulator](cache-simulator/README.md) | a cache with direct, set-associative and fully associative mapping, five replacement policies and two write policies, which replays memory traces and shows hits, misses, their causes and the lines of each set | `python` |
@@ -41,6 +44,8 @@ From the root of the repository:
 ./run computer-organization/mips shell              # open a shell where mars minesweeper/main.s plays the game
 ./run computer-organization/riscv test              # run every RISC-V program in RARS and compare its output
 ./run computer-organization/riscv demo              # play the scripted session of the RISC-V programs
+./run computer-organization/instruction-sets test       # check the code of two notes, with RARS
+./run computer-organization/instruction-sets/mips test  # check the code of two notes, with MARS
 ./run computer-organization/stirling-triangles test   # run the Stirling triangles in RARS and compare their output
 ./run computer-organization/stirling-triangles demo   # a scripted session of the Stirling triangles
 ./run computer-organization/cache-simulator test    # unit, comparison and end-to-end tests of the simulator
@@ -64,6 +69,8 @@ commands.
 | [The five-stage pipeline](notes/pipelining.md) | the stages and the registers between them, the ideal gain, data hazards, waiting and forwarding, the load and its use, branches and their flushes, predictors with one and two bits, the branch target buffer, and what a cache miss costs, with the cycles drawn by the simulator |
 | [MIPS assembly and the calling convention](notes/mips-calling-convention.md) | the instruction formats and their machine code, the registers, `jal` and `jr`, the stack frame and the system calls of MARS, with the departures of the game from the convention |
 | [RISC-V: memory access, recursion and the stack](notes/riscv-memory-and-recursion.md) | the registers and formats of RV32I, the address of an array element, selection sort, the calling convention, the frames of a recursion, the calls of Fibonacci, multiplication by shifts and adds, and how to read a memory trace |
+| [RISC and CISC](notes/risc-and-cisc.md) | instruction formats and their fields, the limits of a fixed size, addressing modes, the load-store design, the cost of decoding, and one routine in MIPS and in RISC-V with the encodings side by side |
+| [A computer in levels](notes/multilevel-machine.md) | the six levels from the digital logic to a high-level language, translation and interpretation, where each project of the repository lives, and one line of C followed down to the carries of an adder |
 | [Stirling numbers: recursion and 64-bit integers](notes/stirling-recursion-and-wide-integers.md) | the two recurrences and what they count, a routine that calls itself twice and its number of calls, memoisation, 64-bit products, sums and decimal text on RV32IM, with each step worked out by hand |
 
 The books and manuals are in the [computer organization references](../docs/references/computer-organization.md).

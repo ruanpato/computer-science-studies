@@ -91,6 +91,7 @@ Invalid option!
   integers, characters and strings, ending the program, or playing a MIDI note.
 
 The full explanation is in [MIPS assembly and the calling convention](../notes/mips-calling-convention.md).
+[Instruction sets](../instruction-sets/README.md) has one routine in this set and in RISC-V, side by side.
 
 ## Tests
 

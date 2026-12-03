@@ -13,7 +13,8 @@ instruction, and the RISC-V instructions of
 [RISC-V: memory access, recursion and the stack](riscv-memory-and-recursion.md). The last part uses
 [cache memory](cache-memory.md).
 **In this repository:** the [pipeline simulator](../pipeline-simulator/README.md), which drew every diagram below, and
-its [programs](../pipeline-simulator/programs/README.md).
+its [programs](../pipeline-simulator/programs/README.md). What an instruction set does to make these stages possible is in
+[RISC and CISC](risc-and-cisc.md).
 
 ## Five stages
 

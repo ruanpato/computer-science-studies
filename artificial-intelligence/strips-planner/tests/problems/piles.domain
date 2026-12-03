@@ -1,0 +1,7 @@
+domain piles: the smallest world with something to do
+predicate on(x, y)
+predicate clear(x)
+action move(x, from, to)
+  needs on(x, from), clear(x), clear(to), x != to
+  adds on(x, to), clear(from)
+  deletes on(x, from), clear(to)

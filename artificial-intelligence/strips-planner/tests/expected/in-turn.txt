@@ -1,0 +1,19 @@
+sussman: the Sussman anomaly, one fact of the goal at a time
+
+  on(a, b), then on(b, c)
+  for       actions
+  on(a, b)        4  unstack(c, a); put-down(c); pick-up(a); stack(a, b)
+  on(b, c)        4  unstack(a, b); put-down(a); pick-up(b); stack(b, c)  undoes on(a, b)
+  on(a, b)        2  pick-up(a); stack(a, b)
+  10 actions
+
+  on(b, c), then on(a, b)
+  for       actions
+  on(b, c)        2  pick-up(b); stack(b, c)
+  on(a, b)        6  unstack(b, c); put-down(b); unstack(c, a); put-down(c); pick-up(a); stack(a, b)  undoes on(b, c)
+  on(b, c)        4  unstack(a, b); put-down(a); pick-up(b); stack(b, c)                              undoes on(a, b)
+  on(a, b)        2  pick-up(a); stack(a, b)
+  14 actions
+
+  With the whole goal in view: 6 actions.
+exit 0

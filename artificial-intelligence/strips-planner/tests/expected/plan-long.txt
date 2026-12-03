@@ -1,0 +1,65 @@
+fridge: the cake is under the lunchboxes
+  relaxed-plan: 12 actions, 17 states expanded, 47 generated
+
+    1. unstack(beans, soup)    take beans from the top of soup
+    2. put-down(beans)         put beans on the table
+    3. unstack(soup, mystery)  take soup from the top of mystery
+    4. put-down(soup)          put soup on the table
+    5. unstack(mystery, cake)  take mystery from the top of cake
+    6. put-down(mystery)       put mystery on the table
+    7. pick-up(soup)           take soup from the table
+    8. stack(soup, mystery)    put soup on mystery
+    9. pick-up(beans)          take beans from the table
+   10. stack(beans, soup)      put beans on soup
+   11. pick-up(cake)           take cake from the table
+   12. stack(cake, beans)      put cake on beans
+
+  start                                     1. unstack
+                                                                           <beans>
+                                 [beans]
+                                  [soup]                                    [soup]
+                                [mystery]                                 [mystery]
+                                  [cake]                                    [cake]
+  ---------------------------------------   ---------------------------------------
+
+  2. put-down                               3. unstack
+                                                                            <soup>
+                                  [soup]
+                                [mystery]                                 [mystery]
+   [beans]                        [cake]     [beans]                        [cake]
+  ---------------------------------------   ---------------------------------------
+
+  4. put-down                               5. unstack
+                                                                          <mystery>
+                                [mystery]
+   [beans]    [soup]              [cake]     [beans]    [soup]              [cake]
+  ---------------------------------------   ---------------------------------------
+
+  6. put-down                               7. pick-up
+                                                        <soup>
+   [beans]    [soup]  [mystery]   [cake]     [beans]            [mystery]   [cake]
+  ---------------------------------------   ---------------------------------------
+
+  8. stack                                  9. pick-up
+                                             <beans>
+                        [soup]                                    [soup]
+   [beans]            [mystery]   [cake]                        [mystery]   [cake]
+  ---------------------------------------   ---------------------------------------
+
+  10. stack                                 11. pick-up
+                                                                            <cake>
+                       [beans]                                   [beans]
+                        [soup]                                    [soup]
+                      [mystery]   [cake]                        [mystery]
+  ---------------------------------------   ---------------------------------------
+
+  12. stack
+                        [cake]
+                       [beans]
+                        [soup]
+                      [mystery]
+  ---------------------------------------
+
+  Checked without the planner: each action can happen, and the goal is there at the end.
+  There may be a shorter plan: the estimate can be above the number of actions that are left.
+exit 0

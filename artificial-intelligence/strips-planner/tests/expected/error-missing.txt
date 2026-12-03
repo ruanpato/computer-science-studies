@@ -1,0 +1,2 @@
+stderr: strips: cannot read worlds/blocks/nothing.problem: No such file or directory
+exit 2

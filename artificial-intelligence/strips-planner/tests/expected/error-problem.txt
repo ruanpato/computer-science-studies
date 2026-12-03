@@ -1,0 +1,6 @@
+stderr: strips: tests/problems/broken.problem:3: the object 'b' is listed twice
+stderr: strips: tests/problems/broken.problem:4: 'c' in 'on(a, c)' is not in the line 'objects'
+stderr: strips: tests/problems/broken.problem:4: clear(a, b) has 2 names; write it as clear(x)
+stderr: strips: tests/problems/broken.problem:5: there is no predicate 'under'; there is: on, clear
+stderr: strips: tests/problems/broken.problem:6: a line of a problem cannot start with 'hurry'; use problem, domain, objects, start or goal
+exit 2

@@ -1,0 +1,19 @@
+lookout: lunch and a letter for the lookout, and a piano for the square
+  breadth-first: 12 actions, 281 states expanded, 1,214 generated
+
+    1. go(kombi, square, bakery)       kombi goes from square to bakery
+    2. load(pamonha, kombi, bakery)    put pamonha in kombi at bakery
+    3. load(piano, kombi, bakery)      put piano in kombi at bakery
+    4. go(kombi, bakery, square)       kombi goes from bakery to square
+    5. unload(pamonha, kombi, square)  take pamonha out of kombi at square
+    6. unload(piano, kombi, square)    take piano out of kombi at square
+    7. go(goat, lookout, square)       goat goes from lookout to square
+    8. load(pamonha, goat, square)     put pamonha in goat at square
+    9. load(letter, goat, square)      put letter in goat at square
+   10. go(goat, square, lookout)       goat goes from square to lookout
+   11. unload(pamonha, goat, lookout)  take pamonha out of goat at lookout
+   12. unload(letter, goat, lookout)   take letter out of goat at lookout
+
+  Checked without the planner: each action can happen, and the goal is there at the end.
+  No plan is shorter: this method never gives a longer one for this problem.
+exit 0

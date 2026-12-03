@@ -1,0 +1,2 @@
+stderr: strips: sofa has no towers of blocks to show; use 'plan'
+exit 2

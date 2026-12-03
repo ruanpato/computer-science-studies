@@ -1,0 +1,6 @@
+problem broken: a problem with one mistake of each common kind
+domain piles
+objects a, b, b
+start on(a, b), on(a, c), clear(a, b)
+goal under(b, a)
+hurry

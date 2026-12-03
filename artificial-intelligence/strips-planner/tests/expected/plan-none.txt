@@ -1,0 +1,3 @@
+knot: each block on top of the other
+  breadth-first: No plan exists: the goal is in none of the 22 states that the start leads to.
+exit 1

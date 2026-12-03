@@ -1,0 +1,3 @@
+Not a plan for sussman.
+  tests/problems/short.plan: the goal is not there at the end: on(a, b), on(b, c)
+exit 1

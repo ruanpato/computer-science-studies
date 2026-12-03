@@ -1,0 +1,12 @@
+problem lookout: lunch and a letter for the lookout, and a piano for the square
+domain  delivery: parcels, vehicles, and the ways that each vehicle can take
+
+  objects  kombi, goat, pamonha, letter, piano, bakery, square, lookout
+  start    at(kombi, square), at(goat, lookout), at(pamonha, bakery), at(letter, square),
+           at(piano, bakery), fits(pamonha, kombi), fits(letter, kombi), fits(piano, kombi),
+           fits(pamonha, goat), fits(letter, goat), way(kombi, bakery, square),
+           way(kombi, square, bakery), way(goat, square, lookout), way(goat, lookout, square)
+  goal     at(pamonha, lookout), at(letter, lookout), at(piano, square)
+
+  Once the schemas are applied to the objects: 24 actions, 17 facts that can change and 9 that cannot.
+exit 0

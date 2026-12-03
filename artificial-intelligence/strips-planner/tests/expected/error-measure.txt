@@ -1,0 +1,2 @@
+stderr: strips: worlds/blocks/turn-6.problem has more than 1,000 states; this command visits all of them, so use a smaller problem or a larger --limit
+exit 2

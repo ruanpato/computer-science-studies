@@ -1,0 +1,20 @@
+sussman: the Sussman anomaly
+  breadth-first: 6 actions, 21 states expanded, 42 generated
+
+    1. unstack(c, a)  take c from the top of a
+    2. put-down(c)    put c on the table
+    3. pick-up(b)     take b from the table
+    4. stack(b, c)    put b on c
+    5. pick-up(a)     take a from the table
+    6. stack(a, b)    put a on b
+
+  start         1. unstack    2. put-down   3. pick-up    4. stack      5. pick-up    6. stack
+                <c>                             <b>                     <a>
+                                                                                              [a]
+  [c]                                                             [b]           [b]           [b]
+  [a] [b]       [a] [b]       [a] [b] [c]   [a]     [c]   [a]     [c]           [c]           [c]
+  -----------   -----------   -----------   -----------   -----------   -----------   -----------
+
+  Checked without the planner: each action can happen, and the goal is there at the end.
+  No plan is shorter: this method never gives a longer one for this problem.
+exit 0

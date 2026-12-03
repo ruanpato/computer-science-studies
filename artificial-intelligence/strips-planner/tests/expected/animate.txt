@@ -1,0 +1,71 @@
+sussman: the Sussman anomaly
+  start
+
+
+  [c]
+  [a] [b]
+  -----------
+
+  1. take c from the top of a
+  <c>
+
+
+  [a] [b]
+  -----------
+
+  2. put c on the table
+          <c>
+
+
+  [a] [b]
+  -----------
+
+  2. put c on the table
+
+
+
+  [a] [b] [c]
+  -----------
+
+  3. take b from the table
+      <b>
+
+
+  [a]     [c]
+  -----------
+
+  4. put b on c
+          <b>
+
+
+  [a]     [c]
+  -----------
+
+  4. put b on c
+
+
+          [b]
+  [a]     [c]
+  -----------
+
+  5. take a from the table
+  <a>
+
+          [b]
+          [c]
+  -----------
+
+  6. put a on b
+          <a>
+
+          [b]
+          [c]
+  -----------
+
+  6. put a on b
+
+          [a]
+          [b]
+          [c]
+  -----------
+exit 0

@@ -1,0 +1,5 @@
+problem orphan: its domain has mistakes
+domain broken
+objects a
+start clear(a)
+goal clear(a)

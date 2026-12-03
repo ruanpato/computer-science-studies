@@ -1,0 +1,14 @@
+turn-4: turn a tower of 4 blocks upside down
+  125 states, 125 of them with a way to the goal
+  the farthest is 12 actions from it
+
+  estimate      of the distance  too high  by up to  jumps
+  goal-count               29 %         0         0      0
+  goal-share               29 %         0         0      0
+  rounds                   43 %         0         0      0
+  relaxed-plan             67 %         3         1      4
+
+  of the distance: all the estimates added, over all the true distances added
+  too high: states whose estimate is above the true distance
+  jumps: actions along which the estimate falls by more than one
+exit 0

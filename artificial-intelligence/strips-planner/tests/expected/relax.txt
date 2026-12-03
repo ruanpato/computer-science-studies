@@ -1,0 +1,27 @@
+sussman: the Sussman anomaly, with nothing ever deleted
+
+  start    on-table(a), on(c, a), clear(c), on-table(b), clear(b), hand-empty
+
+  round 1
+    possible  pick-up(b), unstack(c, a)
+    new       holding(b), holding(c), clear(a)
+
+  round 2
+    possible  pick-up(a), put-down(b), put-down(c), stack(b, a), stack(b, b), stack(b, c),
+              stack(c, a), stack(c, b), stack(c, c)
+    new       holding(a), on-table(c), on(b, a), on(b, b), on(b, c), on(c, b), on(c, c)
+
+  round 3
+    possible  pick-up(c), put-down(a), unstack(b, a), unstack(b, b), unstack(b, c),
+              unstack(c, b), unstack(c, c), stack(a, a), stack(a, b), stack(a, c)
+    new       on(a, a), on(a, b), on(a, c)
+
+  The goal is there after 3 rounds: no plan has fewer actions.
+  A plan without deletes has 5 actions:
+    round 1  unstack(c, a)
+    round 1  pick-up(b)
+    round 2  stack(b, c)
+    round 2  pick-up(a)
+    round 3  stack(a, b)
+  The shortest plan has 6.
+exit 0

@@ -1,0 +1,5 @@
+# The Sussman anomaly by someone who starts with the second half of the goal.
+1. pick-up(b)
+2. stack(b, c)
+3. pick-up(a)
+4. stack(a, b)

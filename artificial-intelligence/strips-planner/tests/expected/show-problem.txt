@@ -1,0 +1,14 @@
+problem sussman: the Sussman anomaly
+domain  blocks: blocks on a table, and a hand that holds one at a time
+
+  start
+  [c]
+  [a] [b]
+  -----------
+
+  objects  a, b, c
+  start    on-table(a), on(c, a), clear(c), on-table(b), clear(b), hand-empty
+  goal     on(a, b), on(b, c)
+
+  Once the schemas are applied to the objects: 24 actions, 19 facts that can change.
+exit 0

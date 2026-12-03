@@ -1,0 +1,7 @@
+States expanded by each method
+
+  problem  plan  breadth-first  goal-count  goal-share  rounds  relaxed-plan
+  turn-6     12          > 100          27          27      53            12
+
+  plan: the number of actions of the shortest plan found
+exit 0

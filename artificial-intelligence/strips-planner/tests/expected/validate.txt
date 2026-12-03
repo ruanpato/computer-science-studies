@@ -1,0 +1,2 @@
+A plan for sussman, with 6 actions.
+exit 0

@@ -1,0 +1,3 @@
+turn-6: turn a tower of 6 blocks upside down
+  breadth-first: The search stopped at 100 states without an answer. Give it more with --limit, or try --method relaxed-plan.
+exit 1

@@ -1,0 +1,4 @@
+Not a plan for sussman.
+  tests/problems/greedy.plan:4: pick-up(a): it needs clear(a)
+  The state before it: clear(b), hand-empty, on(b, c), on(c, a), on-table(a)
+exit 1

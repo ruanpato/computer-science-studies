@@ -1,0 +1,10 @@
+film-night: everything on the sofa before the film begins
+  goal-count: 3 actions, 3 states expanded, 10 generated
+
+    1. carry(popcorn)  carry popcorn to the sofa
+    2. carry(guarana)  carry guarana to the sofa
+    3. carry(blanket)  carry blanket to the sofa
+
+  Checked without the planner: each action can happen, and the goal is there at the end.
+  There may be a shorter plan: one action can give 3 facts of the goal, and the estimate counts 3.
+exit 0

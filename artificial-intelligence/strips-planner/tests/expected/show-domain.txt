@@ -1,0 +1,27 @@
+domain blocks: blocks on a table, and a hand that holds one at a time
+
+  what can be true
+    on(x, y)     x is on y
+    on-table(x)  x is on the table
+    clear(x)     nothing is on x
+    holding(x)   the hand holds x
+    hand-empty   the hand is empty
+
+  what can be done
+    pick-up(x)  take x from the table
+      needs   on-table(x), clear(x), hand-empty
+      adds    holding(x)
+      deletes on-table(x), clear(x), hand-empty
+    put-down(x)  put x on the table
+      needs   holding(x)
+      adds    on-table(x), clear(x), hand-empty
+      deletes holding(x)
+    unstack(x, y)  take x from the top of y
+      needs   on(x, y), clear(x), hand-empty
+      adds    holding(x), clear(y)
+      deletes on(x, y), clear(x), hand-empty
+    stack(x, y)  put x on y
+      needs   holding(x), clear(y)
+      adds    on(x, y), clear(x), hand-empty
+      deletes holding(x), clear(y)
+exit 0

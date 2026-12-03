@@ -1,0 +1,3 @@
+no-popcorn: somebody ate it
+  breadth-first: No plan exists: no sequence of actions makes on-sofa(popcorn) true.
+exit 1

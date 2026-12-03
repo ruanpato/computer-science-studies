@@ -1,0 +1,6 @@
+stderr: strips: tests/problems/broken.domain:2: the sentence speaks of {z}, which is not in on(x, y)
+stderr: strips: tests/problems/broken.domain:5: on(x) has 1 name; write it as on(x, y)
+stderr: strips: tests/problems/broken.domain:6: there is no predicate 'heavy'; there is: on, clear
+stderr: strips: tests/problems/broken.domain:8: 'y' in 'clear(y)' is not a parameter of throw(x)
+stderr: strips: tests/problems/broken.domain:10: a line of a domain cannot start with 'wait'; use domain, predicate, action, needs, adds or deletes
+exit 2

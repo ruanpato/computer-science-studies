@@ -1,0 +1,14 @@
+film-night: everything on the sofa before the film begins
+  16 states, 16 of them with a way to the goal
+  the farthest is 2 actions from it
+
+  estimate      of the distance  too high  by up to  jumps
+  goal-count              114 %         2         2      6
+  goal-share               67 %         0         0      0
+  rounds                   67 %         0         0      0
+  relaxed-plan            114 %         2         2      6
+
+  of the distance: all the estimates added, over all the true distances added
+  too high: states whose estimate is above the true distance
+  jumps: actions along which the estimate falls by more than one
+exit 0

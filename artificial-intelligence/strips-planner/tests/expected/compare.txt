@@ -1,0 +1,17 @@
+States expanded by each method
+
+  problem     plan  breadth-first  goal-count  goal-share  rounds  relaxed-plan
+  turn-3         6             13           6           6       7             6
+  turn-4         8             47           9           9      13             8
+  turn-5        10            184          15          15      25            10
+  turn-6        12            806          27          27      53            12
+  turn-7        14          3,854          53          53     131            14
+  turn-8        16         20,078         105         105     382            16
+  sussman        6             21          13          13      10            10
+  fridge        12            115          60          60      43            17
+  knot        none             22          22          22      22            22
+  film-night     2             11      (+1) 3           5       5        (+1) 3
+
+  plan: the number of actions of the shortest plan found
+  (+1): the method gave a plan with one action more than that
+exit 0

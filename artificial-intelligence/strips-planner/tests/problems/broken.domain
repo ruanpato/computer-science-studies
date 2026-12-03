@@ -1,0 +1,10 @@
+domain broken: a domain with one mistake of each common kind
+predicate on(x, y): {x} is on {z}
+predicate clear(x)
+action lift(x)
+  needs clear(x), on(x)
+  adds heavy(x)
+action throw(x): throw {x} out of the window
+  needs clear(y)
+  deletes clear(x)
+wait a minute

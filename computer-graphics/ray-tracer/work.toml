@@ -1,4 +1,4 @@
-# The rays and the tree of boxes of the ray tracer, and their tests with AddressSanitizer.
+# The ray tracer and its tests with AddressSanitizer.
 toolchain = "c-cpp"
 build = "make -s"
 test = "make -s test"

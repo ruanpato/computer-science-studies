@@ -1,0 +1,26 @@
+# Balls on a board: one of glass, one of steel, one of chalk and two for the beach. The glass ball turns the board upside
+# down, and the light that goes through the red pane is red.
+camera 0 2.6 8.4  0 0.9 0  34
+background #b9c9d6
+ambient #ffffff #8a8f99 0.3
+sun -6 8 4 #fff1dc 0.75
+
+texture board
+pixel x #2f5d73
+pixel . #f0ead9
+row .x
+row x.
+material board #ffffff texture board
+
+material glass #f4fbff shine #ffffff 600 glass 1.5
+material steel #8f949c shine #ffffff 600 mirror 0.85
+material chalk #e8e6df
+material red-glass #f98478 shine #ffffff 600 glass 1.5
+
+plane 14 14 repeat 7 material board
+sphere 1 at 0.2 1 0.9 material glass
+sphere 1.1 at -2.2 1.1 -1.4 material steel
+sphere 0.6 at 2.3 0.6 1.2 material chalk
+sphere 0.5 at 1.9 0.5 -1.3 color #e0a92e
+sphere 0.35 at -1.5 0.35 1.9 color #3b7d4f
+box 0.08 1.5 1.3 at -2.6 0.75 1.1 turn 0 -25 0 material red-glass

@@ -1,0 +1,15 @@
+# The bus stop of the software rasteriser, with a lake in front of it. There is no lake in this desert, and what the mirror
+# shows is all that there is of it. The rasteriser draws a blue board.
+camera 7.3 2.6 11.5  0.9 0.9 0  42
+clip 0.1 200
+background #87ceeb
+ambient #ffffff #b08d57 0.5093
+sun 10 17.32051 9 #fff4dd 0.8276
+
+plane 200 200 color #e2c186
+
+material water #5fa8d3 shine #ffffff 400 mirror 0.8
+cylinder 4.6 4.6 0.04 at 2.2 0 5.4 stretch 1.25 1 0.5 detail 64 material water
+
+shine #404040 24
+include ../../software-rasteriser/scenes/parts/bus-stop-objects.scene

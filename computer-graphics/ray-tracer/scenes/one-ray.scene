@@ -1,0 +1,10 @@
+# The ray that the note on ray tracing follows by hand: it goes straight ahead from the camera, through the middle of the
+# picture, to the lower half of a ball that is half a mirror, and from there to the ground in the shadow of the ball.
+camera 0 0.4 4.8  0 0.4 0  40
+background #87ceeb
+ambient #ffffff #ffffff 0.2
+sun 0 0.8 -0.6 #ffffff 0.8
+
+material half-mirror #000000 mirror 0.5
+plane 40 40 color #ffffff
+sphere 1 at 0 1 0 material half-mirror

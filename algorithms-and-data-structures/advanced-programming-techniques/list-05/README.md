@@ -13,6 +13,7 @@ number of its problem.
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solution | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solution | 2 |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solution | 2 |
+| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017_band.cpp`](uri_2017_band.cpp) | solution | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solution | 2 |
 
 - Every problem has a **solution**. Those of this folder have test cases written for this repository and a
@@ -70,6 +71,12 @@ farther than k.
 **Technique:** dynamic programming by diagonals: for each number of edits, how far each diagonal of the usual
 table gets, until one reaches the last cell; O(k n) for strings of n characters, where the whole table would
 have n^2 cells. Between tied strings the first one is the answer, which the text does not say.
+
+**Second solution:** [uri_2017_band.cpp](uri_2017_band.cpp) uses the usual table of the edit distance, kept to
+the 2k + 1 cells of each row that are at most k from the main diagonal. It is shorter to follow and also O(k
+n), but it always fills the whole band, while the diagonals stop at the first answer. On the largest input it
+took 1.75 s, and uri_2017.cpp 0.04 s: the median of five runs, in the container and on a busy laptop, so only
+the proportion says something.
 
 ### UVa 10131: Is Bigger Smarter?
 

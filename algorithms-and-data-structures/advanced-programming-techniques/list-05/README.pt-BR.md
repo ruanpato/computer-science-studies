@@ -13,6 +13,7 @@ seu juiz e o número do seu problema.
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solução | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solução | 2 |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solução | 2 |
+| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017_band.cpp`](uri_2017_band.cpp) | solução | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
 
 - Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
@@ -70,6 +71,12 @@ que k.
 **Técnica:** programação dinâmica por diagonais: para cada número de edições, até onde cada diagonal da tabela
 usual chega, até que uma alcance a última célula; O(k n) para cadeias de n caracteres, em que a tabela inteira
 teria n^2 células. Entre cadeias empatadas a resposta é a primeira, o que o texto não diz.
+
+**Segunda solução:** [uri_2017_band.cpp](uri_2017_band.cpp) usa a tabela usual da distância de edição,
+limitada às 2k + 1 células de cada linha que estão a no máximo k da diagonal principal. É mais fácil de seguir
+e também é O(k n), mas sempre preenche a faixa inteira, enquanto as diagonais param na primeira resposta. Na
+maior entrada ela levou 1,75 s, e uri_2017.cpp levou 0,04 s: a mediana de cinco execuções, no container e num
+notebook ocupado, então só a proporção diz alguma coisa.
 
 ### UVa 10131: Is Bigger Smarter?
 

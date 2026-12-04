@@ -1,5 +1,8 @@
+# The screens of a site, in HTML and CSS. tests/run-tests.sh runs the checks that the works of the area share, which load the
+# pages from the web service, and the tests that open them in Chromium, driven by the class Page of the automata visualiser.
 toolchain = "node"
-uses = ["web-development/.htmlvalidate.json", "web-development/tests"]
+uses = ["web-development/.htmlvalidate.json", "web-development/placeholder.svg", "web-development/tests", "theory-of-computation/automata-visualiser/tests/browser.js"]
 services = ["web"]
-test = "cd .. && sh tests/test-work.sh front-end-project"
+test = "sh tests/run-tests.sh"
 run = "cd .. && sh tests/open.sh front-end-project"
+demo = "node scripts/demo.js"

@@ -167,9 +167,10 @@ coffee           4      1
 - The lines may come in any order. The order matters only between processes that arrive at the same instant.
 
 The same file describes a queue with one server: the customers are the processes, the service times are the
-bursts, and `fcfs` is the order of the line. A simulation of queues, such as the one planned for
-[probability and statistics](../../probability-and-statistics/README.md), can read these files and compare itself
-with this program: `run --csv` prints the time each process started, finished and waited, and the summary of the
+bursts, and `fcfs` is the order of the line. The [simulation of queues](../../probability-and-statistics/queue-simulation/README.md)
+of probability and statistics reads these files and
+[compares itself](../../probability-and-statistics/queue-simulation/c-checks/README.md) with this program:
+`run --csv` prints the time each process started, finished and waited, and the summary of the
 CPU gives the utilisation and the average length of the queue, from time 0 to the end of the last process.
 `generate` draws the times between arrivals and the bursts from geometric distributions, the counterpart of the
 exponential ones when time is counted in whole units: a gap of 0 or more, with mean `--mean-gap`, and a burst of 1

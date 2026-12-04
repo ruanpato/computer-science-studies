@@ -166,9 +166,10 @@ coffee           4      1
 - As linhas podem vir em qualquer ordem. A ordem só importa entre processos que chegam no mesmo instante.
 
 O mesmo arquivo descreve uma fila com um atendente: os clientes são os processos, os tempos de atendimento são as
-rajadas, e `fcfs` é a ordem da fila. Uma simulação de filas, como a planejada para
-[probabilidade e estatística](../../probability-and-statistics/README.pt-BR.md), pode ler esses arquivos e se comparar
-com este programa: `run --csv` imprime quando cada processo começou e terminou e quanto esperou, e o resumo da CPU dá
+rajadas, e `fcfs` é a ordem da fila. A [simulação de filas](../../probability-and-statistics/queue-simulation/README.pt-BR.md)
+de probabilidade e estatística lê esses arquivos e
+[se compara](../../probability-and-statistics/queue-simulation/c-checks/README.pt-BR.md) com este programa:
+`run --csv` imprime quando cada processo começou e terminou e quanto esperou, e o resumo da CPU dá
 a utilização e o tamanho médio da fila, do instante 0 ao fim do último processo. O `generate` sorteia os tempos entre
 chegadas e as rajadas de distribuições geométricas, a contrapartida das exponenciais quando o tempo é contado em
 unidades inteiras: um intervalo de 0 ou mais, com média `--mean-gap`, e uma rajada de 1 ou mais, com média

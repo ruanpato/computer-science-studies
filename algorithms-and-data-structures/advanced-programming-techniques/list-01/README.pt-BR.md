@@ -9,7 +9,7 @@ o número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solução | 1 |
-| URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | esboço | 1 |
+| URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solução | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | esboço | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | esboço | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | esboço | 3 |
@@ -37,6 +37,15 @@ altura final em cada milímetro do comprimento, a resposta é quantas vezes o la
 
 **Técnica:** ad hoc: em cada posição o laser começa um pedaço novo nas camadas que a posição anterior manteve,
 então a resposta soma as descidas do formato final; O(c) para um bloco de comprimento c.
+
+### URI 1266: Tornado!
+
+Os postes de uma cerca circular ficam a cada dois metros, e alguns caíram. Um poste de madeira toma o lugar de
+um caído só onde o arame ficaria mais de quatro metros sem poste. A resposta é o menor número de postes de
+madeira, para cercas de 5 a 5000 postes.
+
+**Técnica:** ad hoc: uma falha de g postes caídos leva piso(g / 2) de madeira, e uma cerca sem nenhum de pé
+leva teto(n / 2); O(n) para n postes.
 
 ### UVa 161: Traffic Lights
 

@@ -75,6 +75,7 @@ Solutions:
 - URI 1107: [list-01/uri_1107.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp)
 - URI 1145: [C](../uri-online-judge/c/1145.c)
 - URI 1150: [C](../uri-online-judge/c/1150.c)
+- URI 1266: [list-01/uri_1266.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp)
 - URI 2717: [Python](../uri-online-judge/python/2717.py)
 - URI 2766: [C](../uri-online-judge/c/2766.c)
 - UVa 11498: [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp)
@@ -245,7 +246,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 
 | List | Topic of the list | Files |
 |---|---|---|
-| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
+| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | Fenwick trees and union-find | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, greedy algorithms, divide and conquer | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, bipartite matching, flows | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
@@ -309,7 +310,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1238 | Strings | C | [C](../uri-online-judge/c/1238.c) |
 | URI | 1239 | Strings | C | [C](../uri-online-judge/c/1239.c) |
 | URI | 1241 | Strings | C | [C](../uri-online-judge/c/1241.c) |
-| URI | 1266 | list topic: ad hoc | C++ | [list-01/uri_1266.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp) (stub) |
+| URI | 1266 | Ad hoc: conditions and loops | C++ | [list-01/uri_1266.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp) |
 | URI | 1272 | Strings | C | [C](../uri-online-judge/c/1272.c) |
 | URI | 1284 | list topic: not given | C++ | [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp) (stub) |
 | URI | 1323 | list topic: not given | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) (stub) |

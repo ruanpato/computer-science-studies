@@ -9,7 +9,7 @@ number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solution | 1 |
-| URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | stub | 1 |
+| URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solution | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | stub | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | stub | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
@@ -37,6 +37,15 @@ final height at each millimetre of the length, the answer is how many times the 
 
 **Technique:** ad hoc: at each position the laser starts a new piece in the layers that the position before
 kept, so the answer adds the descents of the final shape; O(c) for a block of length c.
+
+### URI 1266: Tornado!
+
+The posts of a circular fence stand every two metres, and some of them fell. A wooden post takes the place of
+a fallen one only where the wire would otherwise go more than four metres without a post. The answer is the
+smallest number of wooden posts, for fences of 5 to 5000 posts.
+
+**Technique:** ad hoc: a gap of g fallen posts takes floor(g / 2) wooden ones, and a fence with none standing
+takes ceil(n / 2); O(n) for n posts.
 
 ### UVa 161: Traffic Lights
 

@@ -10,7 +10,7 @@ number of its problem.
 |---|---|---|---|---|---|
 | URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solution | 1 |
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solution | 1 |
-| URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | stub | 0 |
+| URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solution | 1 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | stub | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
@@ -46,6 +46,13 @@ smallest number of wooden posts, for fences of 5 to 5000 posts.
 
 **Technique:** ad hoc: a gap of g fallen posts takes floor(g / 2) wooden ones, and a fence with none standing
 takes ceil(n / 2); O(n) for n posts.
+
+### URI 1467: Zerinho ou Um
+
+Three players show zero or one at the same time, and the one whose value nobody else shows wins. The answer is
+the initial of the winner, or an asterisk when the three values are equal.
+
+**Technique:** ad hoc: each player is compared with the other two; O(1) for a round.
 
 ### UVa 161: Traffic Lights
 

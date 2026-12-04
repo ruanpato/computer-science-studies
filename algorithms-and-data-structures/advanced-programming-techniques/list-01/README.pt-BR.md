@@ -10,7 +10,7 @@ o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solução | 1 |
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solução | 1 |
-| URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | esboço | 0 |
+| URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solução | 1 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | esboço | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | esboço | 3 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solução | 1 |
@@ -46,6 +46,13 @@ madeira, para cercas de 5 a 5000 postes.
 
 **Técnica:** ad hoc: uma falha de g postes caídos leva piso(g / 2) de madeira, e uma cerca sem nenhum de pé
 leva teto(n / 2); O(n) para n postes.
+
+### URI 1467: Zerinho ou Um
+
+Três jogadores mostram zero ou um ao mesmo tempo, e ganha aquele cujo valor ninguém mais mostra. A resposta é
+a inicial do ganhador, ou um asterisco quando os três valores são iguais.
+
+**Técnica:** ad hoc: cada jogador é comparado com os outros dois; O(1) para uma rodada.
 
 ### UVa 161: Traffic Lights
 

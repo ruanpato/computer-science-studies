@@ -509,6 +509,9 @@ máquina que pode voltar e ler o que escreveu: uma [máquina de Turing](decidabi
    do outro jeito com `cfg toempty` ou `cfg tofinal`.
 6. Use o lema do bombeamento em $`\{ ww \mid w \in \{a, b\}^* \}`$, com $z = a^p b^p a^p b^p$.
 
+Outros sete, resolvidos passo a passo, estão em
+[Linguagens livres de contexto: exercícios resolvidos](../exercises/context-free-languages.pt-BR.md).
+
 ## Referências
 
 - MENEZES, P. B. Linguagens formais e autômatos. 5. ed. Bookman, 2008. Gramáticas livres de contexto, formas

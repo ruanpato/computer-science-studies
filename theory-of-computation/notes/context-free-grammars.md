@@ -500,6 +500,9 @@ machine that can go back and read what it wrote: a [Turing machine](decidability
    other way with `cfg toempty` or `cfg tofinal`.
 6. Use the pumping lemma on $`\{ ww \mid w \in \{a, b\}^* \}`$, with $z = a^p b^p a^p b^p$.
 
+Seven more, solved step by step, are in
+[Context-free languages: solved exercises](../exercises/context-free-languages.md).
+
 ## References
 
 - MENEZES, P. B. Linguagens formais e autômatos. 5. ed. Bookman, 2008. Context-free grammars, normal forms

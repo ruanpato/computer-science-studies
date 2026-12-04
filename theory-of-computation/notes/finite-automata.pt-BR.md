@@ -436,6 +436,53 @@ e um de rejeição. Uma busca em largura pelos pares encontra esse par, se houve
 curta. Para $`a^*b^*`$ e $`(ab)^*`$ o par depois de $\varepsilon$ aceita dos dois lados, e depois de $a$ o
 primeiro aceita e o segundo não: $a$ é a testemunha (`fa equiv 're:a*b*' 're:(ab)*'`).
 
+## Onde as linguagens regulares terminam
+
+Um autômato tem um número finito de estados, então o que ele lembra de uma palavra é uma entre finitas coisas. Uma
+linguagem que precisa de mais não é regular. Há dois jeitos de transformar isso em uma demonstração.
+
+**O lema do bombeamento.** Se $L$ é regular, há um $p$ tal que todo $w \in L$ com $|w| \geq p$ se divide em $w = xyz$, com
+$|xy| \leq p$ e $y \neq \varepsilon$, e
+
+```math
+xy^iz \in L \quad\text{para todo } i \geq 0
+```
+
+Tome como $p$ o número de estados de um AFD para $L$. Depois de cada um dos $p$ primeiros símbolos de $w$, e antes do
+primeiro, o AFD está em algum estado. São $p + 1$ momentos e $p$ estados, então um estado vem duas vezes. O que foi lido
+entre os dois momentos é $y$: leva de um estado a ele mesmo, e pode ser lido qualquer número de vezes, ou nenhuma.
+
+Para mostrar que uma linguagem *não* é regular, suponha que é e procure uma contradição: para qualquer $p$, uma palavra
+$w \in L$ com pelo menos $p$ símbolos que nenhuma divisão salve.
+
+**Prefixos para distinguir.** Duas palavras $x$ e $y$ são *distinguidas* por $z$ quando uma das palavras $xz$ e $yz$ está
+em $L$ e a outra não. Palavras que levam um AFD ao mesmo estado nunca são distinguidas, então $n$ palavras distinguidas
+duas a duas precisam de $n$ estados, e infinitas delas não deixam nenhum AFD. A recíproca também vale: quando há só um
+número finito de classes de palavras que nada distingue, as classes são os estados de um AFD, e ele é o mínimo. É o teorema
+de Myhill e Nerode, e o refinamento da [Minimização](#minimização) procura as palavras $z$ a partir das mais curtas.
+
+### Exemplo resolvido
+
+Um café empilha as xícaras em quadrados, então os números bons de xícaras são 0, 1, 4, 9 e assim por diante. A linguagem
+$`\{\, c^{n^2} \mid n \geq 0 \,\}`$ não é regular.
+
+*Com o lema.* Para um número $p$, que é pelo menos 1, tome $w = c^{p^2}$. Uma divisão dá $y = c^k$ com
+$1 \leq k \leq p$, e $xy^2z$ tem $p^2 + k$ xícaras. Mas
+
+```math
+p^2 < p^2 + k \leq p^2 + p < p^2 + 2p + 1 = (p + 1)^2
+```
+
+e não há um quadrado entre dois quadrados seguidos. Então $xy^2z$ não está na linguagem, para nenhuma divisão.
+
+*Com prefixos.* Tome $c^{m^2}$ e $c^{n^2}$ com $m < n$, e acrescente $2m + 1$ xícaras a cada uma. A primeira vira
+$(m + 1)^2$, um quadrado. A segunda vira $n^2 + 2m + 1$, que é mais que $n^2$ e menos que $(n + 1)^2$, e não é. Então duas
+das palavras $\varepsilon, c, c^4, c^9, \dots$ nunca podem dividir um estado.
+
+Também se mostra que uma linguagem não é regular pelo que ela daria: se $L$ fosse regular, o complemento dela, ou a
+interseção dela com uma linguagem regular, também seria, e uma dessas pode ser uma que já se sabe que não é. Os
+[exercícios resolvidos](../exercises/regular-languages.pt-BR.md#r7-um-portão-sem-limite) têm os três jeitos em ação.
+
 ## Desenhar um autômato
 
 O desenho de um autômato é um grafo num plano, e um mesmo autômato tem desenhos bons e ruins. Quem lê segue as setas a
@@ -522,6 +569,8 @@ trabalha em camadas.
   antigo perde os estados alcançados por ε logo depois de ler $a$.
 - **Minimizar sem remover os estados inalcançáveis.** Eles podem sobrar como blocos a mais.
 - **Ler $`ab^*`$ como $`(ab)^*`$.** A estrela vale para o átomo antes dela.
+- **Escolher a divisão no lema do bombeamento.** A palavra é você quem escolhe, e a divisão não: o argumento tem de
+  funcionar para todas. E o lema só vai em um sentido. Uma linguagem que pode ser bombeada ainda pode não ser regular.
 
 ## Teste-se
 
@@ -537,6 +586,9 @@ trabalha em camadas.
    mesma? E a linguagem?
 6. Ponha os estados de `turnstile.fa` em colunas. Por que duas setas entre colunas vizinhas não podem se cruzar ali, e
    quais setas precisam de curva? Compare o seu desenho com o do visualizador.
+
+Outros oito, resolvidos passo a passo, estão em
+[Linguagens regulares: exercícios resolvidos](../exercises/regular-languages.pt-BR.md).
 
 ## Referências
 

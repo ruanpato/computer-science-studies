@@ -430,6 +430,53 @@ rejecting state. A breadth-first search over the pairs finds such a pair, if the
 word. For $`a^*b^*`$ and $`(ab)^*`$ the pair after $\varepsilon$ accepts on both sides, and after $a$ the first
 accepts and the second does not: $a$ is the witness (`fa equiv 're:a*b*' 're:(ab)*'`).
 
+## Where regular languages end
+
+An automaton has finitely many states, so what it remembers about a word is one of finitely many things. A language that
+needs more is not regular. There are two ways to turn that into a proof.
+
+**The pumping lemma.** If $L$ is regular, there is a $p$ such that every $w \in L$ with $|w| \geq p$ splits as $w = xyz$,
+with $|xy| \leq p$ and $y \neq \varepsilon$, and
+
+```math
+xy^iz \in L \quad\text{for every } i \geq 0
+```
+
+Take $p$ as the number of states of a DFA for $L$. After each of the first $p$ symbols of $w$, and before the first one,
+the DFA is in some state. Those are $p + 1$ moments and $p$ states, so a state comes twice. What was read between the two
+moments is $y$: it leads from a state to itself, and can be read any number of times, or none.
+
+To show that a language is *not* regular, suppose that it is, and look for a contradiction: for whatever $p$, a word
+$w \in L$ with at least $p$ symbols that no split can save.
+
+**Prefixes to tell apart.** Two words $x$ and $y$ are *told apart* by $z$ when one of $xz$ and $yz$ is in $L$ and the other
+is not. Words that lead a DFA to the same state are never told apart, so $n$ words that are told apart two by two need $n$
+states, and infinitely many of them leave no DFA. The converse is also true: when there are only finitely many classes of
+words that nothing tells apart, the classes are the states of a DFA, and it is the minimal one. That is the theorem of
+Myhill and Nerode, and the refinement of [Minimisation](#minimisation) looks for the words $z$ from the shortest on.
+
+### Worked example
+
+A café stacks its cups in squares, so the good numbers of cups are 0, 1, 4, 9 and so on. The language
+$`\{\, c^{n^2} \mid n \geq 0 \,\}`$ is not regular.
+
+*With the lemma.* For a number $p$, which is at least 1, take $w = c^{p^2}$. A split gives $y = c^k$ with
+$1 \leq k \leq p$, and $xy^2z$ has $p^2 + k$ cups. But
+
+```math
+p^2 < p^2 + k \leq p^2 + p < p^2 + 2p + 1 = (p + 1)^2
+```
+
+and there is no square between two squares in a row. So $xy^2z$ is not in the language, for any split.
+
+*With prefixes.* Take $c^{m^2}$ and $c^{n^2}$ with $m < n$, and add $2m + 1$ cups to each. The first becomes $(m + 1)^2$, a
+square. The second becomes $n^2 + 2m + 1$, which is more than $n^2$ and less than $(n + 1)^2$, and is not. So no two of the
+words $\varepsilon, c, c^4, c^9, \dots$ can share a state.
+
+A language can also be shown not to be regular by what it would give: if $L$ were regular, its complement, or its
+intersection with a regular language, would be too, and one of those may be known not to be. The
+[solved exercises](../exercises/regular-languages.md#r7-a-gate-without-a-limit) have the three ways at work.
+
 ## Drawing an automaton
 
 A drawing of an automaton is a graph on a plane, and the same automaton has good and bad ones. A reader follows the
@@ -515,6 +562,8 @@ layers.
   misses the states reached by ε right after reading $a$.
 - **Minimising without removing unreachable states.** They may survive as extra blocks.
 - **Reading $`ab^*`$ as $`(ab)^*`$.** The star applies to the atom before it.
+- **Choosing the split in the pumping lemma.** The word is yours to choose, and the split is not: the argument has to work
+  for all of them. And the lemma only goes one way. A language that can be pumped may still not be regular.
 
 ## Check yourself
 
@@ -530,6 +579,8 @@ layers.
    expression the same? Is the language?
 6. Put the states of `turnstile.fa` in columns. Why can no two arrows between neighbouring columns cross there, and
    which arrows need a curve? Compare your drawing with the one of the visualiser.
+
+Eight more, solved step by step, are in [Regular languages: solved exercises](../exercises/regular-languages.md).
 
 ## References
 

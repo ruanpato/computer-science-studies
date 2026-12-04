@@ -266,3 +266,18 @@ url = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CUR
 sha256 = "23cc26534ef22c1da59496ef2064b90a3481ef41973256e5fdf69d7780fc9817"
 licence = "CC BY"
 source = "https://dados.ons.org.br/dataset/curva-carga"
+
+# Speech Commands v0.02, the validation and the test parts: recordings of one second of single English words, with a
+# number for each speaker, in the archives that the loader of google/speech_commands on Hugging Face reads. Used by
+# self-study/speech/keyword-spotting.
+[datasets.speech-commands-validation]
+url = "https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.02/v0.02_validation.tar.gz"
+sha256 = "868bdecd3dc12276ee55d2aeca5b1f02d913d6f17875181c1bf9d465fa2f7be1"
+licence = "CC BY 4.0"
+source = "https://huggingface.co/datasets/google/speech_commands/blob/57ba463ab37e1e7845e0626539a6f6d0fcfbe64a/README.md"
+
+[datasets.speech-commands-test]
+url = "https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.02/v0.02_test.tar.gz"
+sha256 = "45aedb39cb2c9f03e098a8d5c98350d6d8473c432ad4558fce26c6feb478a812"
+licence = "CC BY 4.0"
+source = "https://huggingface.co/datasets/google/speech_commands/blob/57ba463ab37e1e7845e0626539a6f6d0fcfbe64a/README.md"

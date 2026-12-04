@@ -89,6 +89,8 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `ons-load-curve-2017` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2017 in the four subsystems of the Brazilian power system, 1,535,067 bytes |
 | `ons-load-curve-2018` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2018 in the four subsystems of the Brazilian power system, 1,535,696 bytes |
 | `ons-load-curve-2019` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2019 in the four subsystems of the Brazilian power system, 1,536,600 bytes |
+| `speech-commands-validation` | CC BY 4.0 | [card of Speech Commands at the revision read](https://huggingface.co/datasets/google/speech_commands/blob/57ba463ab37e1e7845e0626539a6f6d0fcfbe64a/README.md) | [keyword spotting](../self-study/speech/keyword-spotting/README.md): the validation part of Speech Commands v0.02, 9,981 recordings of 35 words and one of noise in a `.tar.gz` of 229,117,586 bytes |
+| `speech-commands-test` | CC BY 4.0 | [card of Speech Commands at the revision read](https://huggingface.co/datasets/google/speech_commands/blob/57ba463ab37e1e7845e0626539a6f6d0fcfbe64a/README.md) | [keyword spotting](../self-study/speech/keyword-spotting/README.md): the test part, 4,482 recordings of words and 408 of noise in a `.tar.gz` of 112,395,851 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -236,6 +238,17 @@ Creative Commons Attribution (CC BY), without a version, which asks to name ONS 
 The files are fetched and not changed; the work converts the hours to UTC and does not load the hours without a value. ONS
 says that published data can be corrected later, so a checksum may stop matching. The credit: Operador Nacional do Sistema
 Elétrico (ONS), Curva de Carga Horária, https://dados.ons.org.br/dataset/curva-carga.
+
+The two `speech-commands-*` entries are the validation and the test parts of version 0.02 of Speech Commands, by Pete
+Warden, at Google: one second or less of one English word in each file, mono 16-bit WAV at 16 kHz, from 256 people in the
+first part and 239 others in the second. They are the archives that the loader of `google/speech_commands` on Hugging
+Face downloads. The card, read on 2026-12-04 at the revision `57ba463ab37e1e7845e0626539a6f6d0fcfbe64a`, and the licence
+inside each archive give Creative Commons Attribution 4.0 International. The paper says that the people who spoke agreed
+to take part first, in a process made so that the recordings could be redistributed freely, and that the number in a file
+name is a hash with no link to an account. The card asks not to try to find out who the speakers are. The work reports
+counts and rates, and no recording is committed. No SHA-256 is published: the ones in `datasets.toml` were computed from
+the files downloaded on that day, whose sizes are those that the server declares. The citation: Warden, P. Speech
+Commands: A Dataset for Limited-Vocabulary Speech Recognition. arXiv:1804.03209, 2018. https://arxiv.org/abs/1804.03209.
 
 ## Datasets that come with a library
 

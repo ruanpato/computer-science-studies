@@ -338,7 +338,7 @@ linear model would be lost. No family wins everywhere: that is what the validati
 2. What are the importances by impurity in the tree of the ten hats, with the entropy instead of Gini? ($0.610$ and
    $0.390$: the root had 1 bit and the leaves have none, so the decreases add up to 1.)
 3. In a forest of 5 trees, how many trees judge a sample out of bag, on average? Why does the out-of-bag error of a
-   small forest tend to be too high? ($5 	imes 0.37$, less than two trees: it measures a smaller forest.)
+   small forest tend to be too high? ($5 \times 0.37$, less than two trees: it measures a smaller forest.)
 4. With $\rho = 0.5$, how much of the variance of one tree does a forest of infinitely many trees keep? And of 10?
    (A half; $0.5 + 0.5/10 = 0.55$.)
 5. Run `./run self-study/machine-learning/trees-and-forests run map --model full-tree`. Where do the thin stripes

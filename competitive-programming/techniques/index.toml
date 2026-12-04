@@ -20,7 +20,7 @@ stub = [
     "apt:list-01/uri_1578.cpp", "apt:list-01/uri_2066.cpp",
     "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1215.cpp", "apt:list-03/uri_1587.cpp",
     "apt:list-03/uri_1835.cpp", "apt:list-03/uri_2018.cpp",
-    "apt:list-04/uri_1843.cpp", "apt:list-04/uva_10026.cpp",
+    "apt:list-04/uri_1843.cpp",
     "apt:list-10/uri_1323.cpp", "apt:list-10/uri_1475.cpp", "apt:list-10/uri_1580.cpp",
     "apt:list-10/uri_1687.cpp", "apt:list-10/uri_1839.cpp",
     "apt:list-11/uri_1356.cpp", "apt:list-11/uri_1904.cpp",
@@ -169,7 +169,9 @@ prioridade para que cada escolha custe O(log n)."""
 files = [
     "uri-cpp:1018.cpp", "uri-cpp:1021.cpp",
     "uri-python:1018.py", "uri-python:1021.py",
-    "apt:lesson-01/uri_1633.cpp", "apt:lesson-01/uri_1633_stdio.cpp", "apt:list-02/uri_1851.cpp",
+    "apt:lesson-01/uri_1633.cpp", "apt:lesson-01/uri_1633_stdio.cpp",
+    "apt:list-02/uri_1851.cpp",
+    "apt:list-04/uva_10026.cpp",
 ]
 
 [[technique]]

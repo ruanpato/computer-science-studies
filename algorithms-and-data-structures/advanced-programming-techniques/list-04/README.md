@@ -10,7 +10,7 @@ is named after its judge and the number of its problem.
 |---|---|---|---|---|---|
 | URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | stub | 0 |
 | UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solution | 1 |
-| UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | stub | 0 |
+| UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | solution | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
@@ -31,6 +31,15 @@ lines of 50.
 
 **Technique:** divide and conquer: both directions follow the same division in quarters, one writing the
 symbols and the other reading them; O(n log n) for n bits.
+
+### UVa 10026: Shoemaker's Problem
+
+A shoemaker has up to 1000 jobs and does one at a time. Job i takes T days, and costs a fine of S cents for
+each day before it starts. The answer is the order of the jobs with the lowest total fine, and the first in
+lexicographic order among the tied ones.
+
+**Technique:** greedy, by an exchange argument: swapping two neighbours changes the total only by T_i S_j -
+T_j S_i, so the jobs go by T / S, compared without a division; O(n log n) for n jobs.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

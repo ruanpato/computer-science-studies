@@ -10,7 +10,7 @@ dele; um arquivo tem no nome o seu juiz e o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | esboço | 0 |
 | UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solução | 1 |
-| UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | esboço | 0 |
+| UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | solução | 1 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
@@ -31,6 +31,15 @@ linhas de 50.
 
 **Técnica:** divisão e conquista: os dois sentidos seguem a mesma divisão em quartos, um escrevendo os
 símbolos e o outro os lendo; O(n log n) para n bits.
+
+### UVa 10026: Shoemaker's Problem
+
+Um sapateiro tem até 1000 trabalhos e faz um de cada vez. O trabalho i leva T dias, e custa uma multa de S
+centavos por dia antes de começar. A resposta é a ordem dos trabalhos com a menor multa total, e a primeira em
+ordem lexicográfica entre as empatadas.
+
+**Técnica:** guloso, por um argumento de troca: trocar dois vizinhos muda o total só em T_i S_j - T_j S_i,
+então os trabalhos vão por T / S, comparados sem divisão; O(n log n) para n trabalhos.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

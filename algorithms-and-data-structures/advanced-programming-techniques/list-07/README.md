@@ -11,7 +11,7 @@ problem.
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solution | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solution | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solution | 1 |
-| UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | does not compile | 0 |
+| UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | solution | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
@@ -48,6 +48,15 @@ can reach every other, with two decimal places.
 
 **Technique:** Kruskal's algorithm stopped when S groups are left, since the satellites join them: the last
 link it takes is D; O(P^2 log P).
+
+### UVa 10600: ACM Contest and Blackout
+
+Fewer than 100 schools need power, and some pairs of them can be connected at a given cost. The answer is the
+cost of the cheapest plan that connects them all and the cost of the second cheapest plan, which is the same
+when two plans tie.
+
+**Technique:** second best spanning tree: Kruskal's algorithm once, and then once without each link of the
+first tree; O(m log m + n m) for n schools and m connections.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

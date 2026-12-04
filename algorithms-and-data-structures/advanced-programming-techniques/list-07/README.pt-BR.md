@@ -11,7 +11,7 @@ seu problema.
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solução | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solução | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solução | 1 |
-| UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | não compila | 0 |
+| UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | solução | 1 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
@@ -48,6 +48,15 @@ qualquer outro, com duas casas decimais.
 
 **Técnica:** o algoritmo de Kruskal, parado quando restam S grupos, já que os satélites os unem: a última
 ligação que ele pega é D; O(P^2 log P).
+
+### UVa 10600: ACM Contest and Blackout
+
+Menos de 100 escolas precisam de energia, e alguns pares delas podem ser ligados por um custo dado. A resposta
+é o custo do plano mais barato que liga todas e o custo do segundo plano mais barato, que é o mesmo quando
+dois planos empatam.
+
+**Técnica:** segunda melhor árvore geradora: o algoritmo de Kruskal uma vez, e depois uma vez sem cada ligação
+da primeira árvore; O(m log m + n m) para n escolas e m ligações.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

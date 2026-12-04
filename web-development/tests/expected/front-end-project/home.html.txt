@@ -1,10 +1,30 @@
-title: Nome a definir
+title: M8 - Início
 reference: style.css
 reference: ../placeholder.svg
+text: Ir para o conteúdo
+reference: home.html
 reference: ../placeholder.svg
-placeholder: CEP
-alt: logo
-title: logo
-reference: ../placeholder.svg
+text: M8
+text: CEP
+text: Buscar
+text: Os 8 números, com ou sem o traço.
+text: CEP completo. A busca não procura nada: não há servidor.
+reference: home.html
+text: Início
+reference: log-in.html
+text: Entrar
+reference: sign-up.html
+text: Criar conta
+text: Boas-vindas ao M8
+text: As telas de um site, em HTML e CSS. Não há servidor por trás delas: os formulários conferem no navegador o que se digita e não enviam nada.
+text: Por onde começar
+reference: sign-up.html
+text: Criar conta
+text: O cadastro, com nome, CPF, e-mail e senha.
+reference: log-in.html
+text: Entrar
+text: O login de quem já tem conta, com e-mail e senha.
 reference: sign-up-log-in.html
-text: Sign Up/Login
+text: Cadastrar-se ou entrar
+text: Os dois formulários na mesma página.
+text: © 2017, desenvolvido por Ruan Pato

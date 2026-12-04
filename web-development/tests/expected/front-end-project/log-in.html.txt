@@ -1,11 +1,26 @@
-title: M8 - Sign Up
-reference: log-in.css
+title: M8 - Entrar
+reference: style.css
 reference: ../placeholder.svg
-reference: ../placeholder.svg
+text: Ir para o conteúdo
 reference: home.html
-alt: M8
-title: M8
 reference: ../placeholder.svg
-placeholder: Email
-placeholder: Password
-value: Login
+text: M8
+reference: home.html
+text: Início
+reference: log-in.html
+text: Entrar
+reference: sign-up.html
+text: Criar conta
+text: Entrar
+text: Todos os campos são obrigatórios. Esta é só a tela: o botão confere os campos e não envia nada.
+text: E-mail
+text: O endereço da sua conta, com o sinal @.
+text: Senha
+text: A senha da sua conta.
+text: Entrar
+text: Tudo preenchido. Num site com servidor, o botão enviaria estes dados; aqui, eles não saem desta página.
+text: Ainda não tem conta?
+reference: sign-up.html
+text: Crie a sua conta
+text: .
+text: © 2017, desenvolvido por Ruan Pato

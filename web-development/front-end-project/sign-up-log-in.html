@@ -2,63 +2,154 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Cadastrar-se ou Logar</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Os formulários de cadastro e de login do M8, na mesma página."
+    />
+    <title>M8 - Cadastrar-se ou entrar</title>
+    <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="../placeholder.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="../placeholder.svg" type="image/svg+xml" />
   </head>
-
   <body>
-    <div class="all-content">
-      <br /><br />
-      <div class="container-1">
-        <h3>Inscreva-se</h3>
-        <input
-          type="text"
-          class="input-text"
-          name="name"
-          placeholder="Nome completo"
-        />
-        <input type="text" class="input-text" name="cpf" placeholder="CPF" />
-        <input
-          type="email"
-          class="input-text"
-          name="email"
-          placeholder="Email"
-        />
-        <br />
-        <input
-          type="submit"
-          class="button"
-          name="submit"
-          value="Confirmar inscrição"
-        />
-        <br /><br />
+    <a class="skip-link" href="#content">Ir para o conteúdo</a>
+    <header class="header">
+      <div class="wrapper">
+        <a class="brand" href="home.html"
+          ><img alt="" src="../placeholder.svg" width="64" height="48" />M8</a
+        >
+        <nav class="menu" aria-label="Páginas">
+          <ul>
+            <li><a href="home.html">Início</a></li>
+            <li><a href="log-in.html">Entrar</a></li>
+            <li><a href="sign-up.html">Criar conta</a></li>
+          </ul>
+        </nav>
       </div>
-      <div class="container-2">
-        <br />
-        <h3>Login</h3>
-        <input
-          type="text"
-          class="input-text"
-          name="user"
-          placeholder="Usuário"
-        />
-        <input
-          type="password"
-          class="input-text"
-          name="password"
-          placeholder="Senha"
-        />
-        <br />
-        <input
-          type="submit"
-          class="button"
-          name="log-in-button"
-          value="Buscar"
-        />
-        <br /><br />
+    </header>
+    <main id="content" class="content" tabindex="-1">
+      <h1>Cadastrar-se ou entrar</h1>
+      <div class="columns">
+        <form class="panel" method="dialog" aria-labelledby="sign-up-title">
+          <h2 id="sign-up-title">Inscreva-se</h2>
+          <p class="note">
+            Todos os campos são obrigatórios. Esta é só a tela: o botão confere
+            os campos e não envia nada.
+          </p>
+          <div class="field">
+            <label for="sign-up-name">Nome completo</label>
+            <input
+              id="sign-up-name"
+              class="input"
+              type="text"
+              name="name"
+              autocomplete="name"
+              required
+              aria-describedby="sign-up-name-help"
+            />
+            <p id="sign-up-name-help" class="help">
+              O seu nome, como você o escreve.
+            </p>
+          </div>
+          <div class="field">
+            <label for="sign-up-cpf">CPF</label>
+            <input
+              id="sign-up-cpf"
+              class="input"
+              type="text"
+              name="cpf"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="14"
+              pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
+              required
+              aria-describedby="sign-up-cpf-help"
+            />
+            <p id="sign-up-cpf-help" class="help">
+              Os 11 números, com ou sem os pontos e o traço.
+            </p>
+          </div>
+          <div class="field">
+            <label for="sign-up-email">E-mail</label>
+            <input
+              id="sign-up-email"
+              class="input"
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-describedby="sign-up-email-help"
+            />
+            <p id="sign-up-email-help" class="help">
+              Um endereço com o sinal @.
+            </p>
+          </div>
+          <div class="field">
+            <label for="sign-up-password">Senha</label>
+            <input
+              id="sign-up-password"
+              class="input"
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+              aria-describedby="sign-up-password-help"
+            />
+            <p id="sign-up-password-help" class="help">
+              Pelo menos 8 caracteres.
+            </p>
+          </div>
+          <button class="button" type="submit">Confirmar inscrição</button>
+          <p class="done" role="status">
+            Tudo preenchido. Num site com servidor, o botão enviaria estes
+            dados; aqui, eles não saem desta página.
+          </p>
+        </form>
+        <form class="panel" method="dialog" aria-labelledby="log-in-title">
+          <h2 id="log-in-title">Entrar</h2>
+          <p class="note">
+            Todos os campos são obrigatórios. Esta é só a tela: o botão confere
+            os campos e não envia nada.
+          </p>
+          <div class="field">
+            <label for="log-in-email">E-mail</label>
+            <input
+              id="log-in-email"
+              class="input"
+              type="email"
+              name="email"
+              autocomplete="username"
+              required
+              aria-describedby="log-in-email-help"
+            />
+            <p id="log-in-email-help" class="help">
+              O endereço da sua conta, com o sinal @.
+            </p>
+          </div>
+          <div class="field">
+            <label for="log-in-password">Senha</label>
+            <input
+              id="log-in-password"
+              class="input"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              aria-describedby="log-in-password-help"
+            />
+            <p id="log-in-password-help" class="help">A senha da sua conta.</p>
+          </div>
+          <button class="button" type="submit">Entrar</button>
+          <p class="done" role="status">
+            Tudo preenchido. Num site com servidor, o botão enviaria estes
+            dados; aqui, eles não saem desta página.
+          </p>
+        </form>
       </div>
-    </div>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2017, desenvolvido por Ruan Pato</p>
+    </footer>
   </body>
 </html>

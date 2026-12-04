@@ -1,128 +1,312 @@
-/*Removes default browser margins*/
+/* The stylesheet of the four screens. The narrow layout comes first, and wider screens add columns. */
+
+:root {
+  color-scheme: light;
+
+  /* The names of the colours. */
+  --page: #d3d3d3;
+  --ink: #1b1b1b;
+  --link: #003c71;
+  --bar: #87ceeb;
+  --panel: #1ca2f1;
+  --edge: #444444;
+  --field: #ffffff;
+  --button: #ffffff;
+  --button-ink: #1b1b1b;
+  --error: #85001a;
+  --error-back: #ffffff;
+  --done: #0b5d1e;
+  --done-back: #ffffff;
+  --footer: #444444;
+  --footer-ink: #ffffff;
+  --focus: #1b1b1b;
+  --focus-halo: #ffffff;
+}
+
 * {
   box-sizing: border-box;
-  font-family: Verdana;
-  margin: 0;
-  padding: 0;
 }
 
-head,
 body {
-  background-color: #d3d3d3;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: Verdana, Geneva, sans-serif;
+  line-height: 1.5;
 }
 
-.clear {
-  overflow: auto;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
 }
 
-.wrapper {
-  padding: 6px 8px;
-  margin: auto;
-  width: 100%;
-  max-width: 900px;
+h1 {
+  font-size: 1.75rem;
 }
 
-.input-search {
-  padding: 6px 8px;
-  width: 100%;
-  height: 30px;
-  margin-top: 24px;
-  border: 0;
-  border-radius: 3px;
-}
-
-.search {
-  padding: 6px 8px;
-  display: inline-block;
-  width: 80%;
-}
-
-.side {
-  padding: 6px 8px;
-  display: inline-block;
-  float: right;
-}
-
-.header {
-  background-color: #87ceeb;
-  padding: 10px 15px;
-}
-
-.header h1 {
-  padding: 10px 15px;
-  height: 80px;
-}
-
-.log-sign {
-  padding: 6px 8px;
-  float: right;
-  margin-top: 0px;
-  font-size: 12px;
-}
-
-.log-sign a {
-  padding: 6px 8px;
-  text-decoration: none;
-  color: white;
-  padding: 0px 15px 0px 0px;
-}
-
-.all-content {
-  margin: auto;
-  width: 80%;
-}
-
-.container-1 {
-  padding: 14px 16px;
-  width: 500px;
-  float: left;
-}
-
-.container-2 {
-  padding: 14px 16px;
-  border-style: solid;
-  border-width: 3px;
-  border-color: #444444;
-  border-radius: 8px;
-  width: 500px;
-  float: left;
-}
-
-.input-text {
-  padding: 6px 8px;
-  width: 100%;
-  margin-top: 24px;
-  border: 0;
-  border-radius: 3px;
+h2 {
+  font-size: 1.375rem;
 }
 
 h3 {
-  text-align: center;
+  font-size: 1.125rem;
 }
 
+a {
+  color: var(--link);
+}
+
+/* The outline of what has the focus is dark with a light halo, so that it shows on every background. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+/* When the focus moves to something off the screen, the browser also shows what is around it: the outline, the
+   label and the help of a field. */
+a,
+.input,
 .button {
-  background-color: white;
-  color: black;
-  border-radius: 3px;
-  padding: 5px 10px;
-  width: 250px;
-  text-align: center;
+  scroll-margin-block: 4rem;
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background-color: var(--button);
+  color: var(--button-ink);
+}
+
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Header and footer */
+
+.header {
+  padding: 1rem;
+  background-color: var(--bar);
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: bold;
   text-decoration: none;
-  font-size: 18px;
-  color: #333;
-  text-shadow: none; /* Prevent inheritence from `body` */
-  background-color: #fff;
-  border: 1px solid #fff;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
   display: block;
-  margin: auto;
-  margin-top: 24px;
+  padding: 0.6rem 0.75rem;
+  color: var(--ink);
+}
+
+.menu a[aria-current="page"] {
+  border-bottom: 3px solid var(--ink);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.search {
+  display: block;
+  flex: 1 1 100%;
+}
+
+.search-line {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-line .input {
+  flex: 1;
+  min-width: 0;
 }
 
 .footer {
-  padding: 6px 8px;
-  background-color: #444444;
-  height: 30px;
+  padding: 1rem;
+  background-color: var(--footer);
+  color: var(--footer-ink);
+  text-align: center;
+}
+
+/* Content */
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
   width: 100%;
-  position: absolute;
-  margin: 0px 0px 0px; /* height of your footer */
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 3px solid var(--edge);
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.panel a {
+  color: var(--ink);
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.columns {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Forms */
+
+form.panel {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.other-way {
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+  background-color: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+  background-color: var(--button);
+  color: var(--button-ink);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* The help of a field says what it takes. It is always there and always tied to the field, and when the
+   browser finds the field wrong, after it was used, the same sentence becomes the error message. */
+.help {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.input:user-invalid {
+  border-color: var(--error);
+  border-style: dashed;
+}
+
+.input:user-invalid + .help,
+.search-form:has(.input:user-invalid) .help {
+  padding: 0.375rem 0.5rem;
+  border-left: 5px solid var(--error);
+  background-color: var(--error-back);
+  color: var(--error);
+  font-weight: bold;
+}
+
+.input:user-invalid + .help::before,
+.search-form:has(.input:user-invalid) .help::before {
+  content: "Corrija: ";
+}
+
+/* The form has no server, so a form that is right says so without sending anything. */
+.done {
+  display: none;
+  padding: 0.5rem 0.75rem;
+  border-left: 5px solid var(--done);
+  background-color: var(--done-back);
+  color: var(--done);
+}
+
+form:valid .done {
+  display: block;
+}
+
+/* Wider screens */
+
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 52rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search {
+    flex: 1 1 18rem;
+  }
 }

@@ -1,13 +1,35 @@
-title: Cadastrar-se ou Logar
+title: M8 - Cadastrar-se ou entrar
 reference: style.css
 reference: ../placeholder.svg
+text: Ir para o conteúdo
+reference: home.html
 reference: ../placeholder.svg
+text: M8
+reference: home.html
+text: Início
+reference: log-in.html
+text: Entrar
+reference: sign-up.html
+text: Criar conta
+text: Cadastrar-se ou entrar
 text: Inscreva-se
-placeholder: Nome completo
-placeholder: CPF
-placeholder: Email
-value: Confirmar inscrição
-text: Login
-placeholder: Usuário
-placeholder: Senha
-value: Buscar
+text: Todos os campos são obrigatórios. Esta é só a tela: o botão confere os campos e não envia nada.
+text: Nome completo
+text: O seu nome, como você o escreve.
+text: CPF
+text: Os 11 números, com ou sem os pontos e o traço.
+text: E-mail
+text: Um endereço com o sinal @.
+text: Senha
+text: Pelo menos 8 caracteres.
+text: Confirmar inscrição
+text: Tudo preenchido. Num site com servidor, o botão enviaria estes dados; aqui, eles não saem desta página.
+text: Entrar
+text: Todos os campos são obrigatórios. Esta é só a tela: o botão confere os campos e não envia nada.
+text: E-mail
+text: O endereço da sua conta, com o sinal @.
+text: Senha
+text: A senha da sua conta.
+text: Entrar
+text: Tudo preenchido. Num site com servidor, o botão enviaria estes dados; aqui, eles não saem desta página.
+text: © 2017, desenvolvido por Ruan Pato

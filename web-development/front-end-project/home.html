@@ -2,45 +2,83 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Nome a definir</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A página inicial do M8, com a busca por CEP e os caminhos para criar uma conta e entrar."
+    />
+    <title>M8 - Início</title>
+    <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="../placeholder.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="../placeholder.svg" type="image/svg+xml" />
   </head>
-
   <body>
-    <header class="header clear">
+    <a class="skip-link" href="#content">Ir para o conteúdo</a>
+    <header class="header">
       <div class="wrapper">
-        <div class="search">
-          <input
-            type="text"
-            class="input-search"
-            name="search-musics"
-            placeholder="CEP"
-          />
-        </div>
-
-        <div class="side">
-          <h1>
-            <img
-              alt="logo"
-              title="logo"
-              src="../placeholder.svg"
-              width="70"
-              height="50"
-            />
-          </h1>
-
-          <div class="log-sign">
-            <a href="sign-up-log-in.html"><u>Sign Up/Login</u></a>
-          </div>
-        </div>
-        <!--*/http://www.flextool.com.br/tabela_cores.html-->
+        <a class="brand" href="home.html"
+          ><img alt="" src="../placeholder.svg" width="64" height="48" />M8</a
+        >
+        <search class="search">
+          <form class="search-form" method="dialog">
+            <label for="search-postcode">CEP</label>
+            <div class="search-line">
+              <input
+                id="search-postcode"
+                class="input"
+                type="text"
+                name="postcode"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                maxlength="9"
+                pattern="\d{5}-?\d{3}"
+                required
+                aria-describedby="search-postcode-help"
+              />
+              <button class="button" type="submit">Buscar</button>
+            </div>
+            <p id="search-postcode-help" class="help">
+              Os 8 números, com ou sem o traço.
+            </p>
+            <p class="done" role="status">
+              CEP completo. A busca não procura nada: não há servidor.
+            </p>
+          </form>
+        </search>
+        <nav class="menu" aria-label="Páginas">
+          <ul>
+            <li><a href="home.html" aria-current="page">Início</a></li>
+            <li><a href="log-in.html">Entrar</a></li>
+            <li><a href="sign-up.html">Criar conta</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
-
-    <!-- <div class="footer">
-    	<a class="credits">&copy; 2017, Desenvolvido por: Ruan Pato</a>
-	</div> -->
+    <main id="content" class="content" tabindex="-1">
+      <h1>Boas-vindas ao M8</h1>
+      <p>
+        As telas de um site, em HTML e CSS. Não há servidor por trás delas: os
+        formulários conferem no navegador o que se digita e não enviam nada.
+      </p>
+      <section aria-labelledby="start-title">
+        <h2 id="start-title">Por onde começar</h2>
+        <ul class="cards">
+          <li class="panel">
+            <h3><a href="sign-up.html">Criar conta</a></h3>
+            <p>O cadastro, com nome, CPF, e-mail e senha.</p>
+          </li>
+          <li class="panel">
+            <h3><a href="log-in.html">Entrar</a></h3>
+            <p>O login de quem já tem conta, com e-mail e senha.</p>
+          </li>
+          <li class="panel">
+            <h3><a href="sign-up-log-in.html">Cadastrar-se ou entrar</a></h3>
+            <p>Os dois formulários na mesma página.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2017, desenvolvido por Ruan Pato</p>
+    </footer>
   </body>
 </html>

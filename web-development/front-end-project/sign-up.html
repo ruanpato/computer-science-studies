@@ -1,34 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>M8 - Sign Up</title>
-    <link rel="stylesheet" type="text/css" href="sign-up.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="O formulário de cadastro do M8, com nome, CPF, e-mail e senha."
+    />
+    <title>M8 - Criar conta</title>
+    <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="../placeholder.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="../placeholder.svg" type="image/svg+xml" />
   </head>
-
   <body>
-    <header class="content clear">
-      <h1>
-        <a href="home.html"
-          ><img alt="M8" title="M8" src="../placeholder.svg"
-        /></a>
-      </h1>
-      <input type="text" class="input-text" name="name" placeholder="Name" />
-      <input type="text" class="input-text" name="email" placeholder="Email" />
-      <input
-        type="password"
-        class="input-text"
-        name="password"
-        placeholder="Password"
-      />
-      <input
-        type="button"
-        class="button"
-        name="create-account"
-        value="Create account"
-      />
+    <a class="skip-link" href="#content">Ir para o conteúdo</a>
+    <header class="header">
+      <div class="wrapper">
+        <a class="brand" href="home.html"
+          ><img alt="" src="../placeholder.svg" width="64" height="48" />M8</a
+        >
+        <nav class="menu" aria-label="Páginas">
+          <ul>
+            <li><a href="home.html">Início</a></li>
+            <li><a href="log-in.html">Entrar</a></li>
+            <li><a href="sign-up.html" aria-current="page">Criar conta</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
+    <main id="content" class="content" tabindex="-1">
+      <form class="panel" method="dialog" aria-labelledby="sign-up-title">
+        <h1 id="sign-up-title">Criar conta</h1>
+        <p class="note">
+          Todos os campos são obrigatórios. Esta é só a tela: o botão confere os
+          campos e não envia nada.
+        </p>
+        <div class="field">
+          <label for="sign-up-name">Nome completo</label>
+          <input
+            id="sign-up-name"
+            class="input"
+            type="text"
+            name="name"
+            autocomplete="name"
+            required
+            aria-describedby="sign-up-name-help"
+          />
+          <p id="sign-up-name-help" class="help">
+            O seu nome, como você o escreve.
+          </p>
+        </div>
+        <div class="field">
+          <label for="sign-up-cpf">CPF</label>
+          <input
+            id="sign-up-cpf"
+            class="input"
+            type="text"
+            name="cpf"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="14"
+            pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
+            required
+            aria-describedby="sign-up-cpf-help"
+          />
+          <p id="sign-up-cpf-help" class="help">
+            Os 11 números, com ou sem os pontos e o traço.
+          </p>
+        </div>
+        <div class="field">
+          <label for="sign-up-email">E-mail</label>
+          <input
+            id="sign-up-email"
+            class="input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="sign-up-email-help"
+          />
+          <p id="sign-up-email-help" class="help">Um endereço com o sinal @.</p>
+        </div>
+        <div class="field">
+          <label for="sign-up-password">Senha</label>
+          <input
+            id="sign-up-password"
+            class="input"
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+            aria-describedby="sign-up-password-help"
+          />
+          <p id="sign-up-password-help" class="help">
+            Pelo menos 8 caracteres.
+          </p>
+        </div>
+        <button class="button" type="submit">Criar conta</button>
+        <p class="done" role="status">
+          Tudo preenchido. Num site com servidor, o botão enviaria estes dados;
+          aqui, eles não saem desta página.
+        </p>
+      </form>
+      <p class="other-way">
+        Já tem conta? <a href="log-in.html">Entre com o seu e-mail</a>.
+      </p>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2017, desenvolvido por Ruan Pato</p>
+    </footer>
   </body>
 </html>

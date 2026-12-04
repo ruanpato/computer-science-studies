@@ -12,13 +12,14 @@ nome o seu juiz e o número do seu problema.
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato |  | sem arquivo |  |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | esboço | 0 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | esboço | 0 |
-| URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`uri_1215.cpp`](uri_1215.cpp) | esboço | 0 |
-| URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`uri_2018.cpp`](uri_2018.cpp) | esboço | 0 |
+| URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solução | 3 |
+| URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`list-02/uri_2018.py`](../list-02/uri_2018.py) | solução | 1 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
   pasta não tem arquivo para ele.
-- Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
+- Uma linha sem título é um problema que a lista não dá; a solução dele está na
+  [lista 2](../list-02/README.pt-BR.md).
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
 

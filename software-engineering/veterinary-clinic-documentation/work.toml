@@ -1,0 +1,8 @@
+# The requirements, the use cases and the test cases of the scheduling system in ../veterinary-clinic. The cases run against
+# its pages, in the web service, with Chromium driven by the class Page of the automata visualiser.
+toolchain = "node"
+uses = ["software-engineering/veterinary-clinic", "theory-of-computation/automata-visualiser/tests/browser.js"]
+services = ["web"]
+test = "sh tests/run-tests.sh"
+run = "node scripts/run-cases.js"
+demo = "node scripts/demo.js"

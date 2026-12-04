@@ -1,0 +1,12 @@
+# Linear and integer programs in exact fractions, in Python: the simplex method and branch and bound. SciPy, for the comparison
+# with HiGHS, and matplotlib, for the charts, are in the image; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+uses = [
+    "metaheuristics/travelling-salesman/examples",
+    "metaheuristics/notes/linear-and-integer-programming.md",
+    "metaheuristics/notes/linear-and-integer-programming.pt-BR.md",
+]
+test = "sh tests/run-tests.sh"
+run = "python -m lp"
+demo = "python -m lp demo"
+clean = "rm -rf build"

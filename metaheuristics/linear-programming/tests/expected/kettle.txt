@@ -1,0 +1,20 @@
+kettle: maximise cups = 2 tea - biscuits
+  magic:  -3 tea + 2 biscuits <= 4
+  guests: tea - biscuits <= 3/2
+  tea >= 0, biscuits >= 0
+  whole: tea, biscuits
+
+cups has no best value, found with 2 relaxations and 1 pivot.
+Proof: start at this whole point,
+  variable  value
+  tea       0
+  biscuits  0
+
+  constraint  left side      right side  apart
+  magic               0  <=           4      4
+  guests              0  <=         3/2    3/2
+and go on for ever with these whole steps, which break nothing:
+  variable  step
+  tea          1
+  biscuits     1
+Each step changes cups by 1.

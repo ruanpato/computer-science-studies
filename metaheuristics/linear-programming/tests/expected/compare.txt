@@ -1,0 +1,10 @@
+  program   kind          here        HiGHS
+  workshop  linear       375/4    93.750000  same point
+  workshop  whole           90    90.000000  same point
+  circus    linear     22053/5  4410.600000  same point
+  circus    whole         3975  3975.000000  same point
+  beale     linear         5/4     1.250000  same point
+  picnic    linear          21    21.000000  same point
+  castle    linear  infeasible   infeasible
+  kettle    linear   unbounded    unbounded
+  kettle    whole    unbounded    unbounded

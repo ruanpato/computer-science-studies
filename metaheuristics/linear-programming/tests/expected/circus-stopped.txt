@@ -1,0 +1,23 @@
+circus: maximise coins = 325 llamas + 385 ducks + 140 bear + 345 snails
+  tent:    4 llamas + 4 ducks + 3 bear + 4 snails <= 57
+  hay:     4 llamas + ducks + 5 bear + 4 snails <= 46
+  glitter: llamas + 4 ducks + 3 bear + 7 snails <= 47
+  quiet:   bear + snails >= 5
+  poster:  llamas - ducks = 1
+  llamas >= 0, ducks >= 0, bear >= 0, snails >= 0
+  whole: llamas, ducks, bear, snails
+
+Stopped at the limit of nodes, after 4 relaxations and 18 pivots, with parts of the tree open.
+The best coins so far is 3975, and 4335 is a bound:
+  variable  value
+  llamas    4
+  ducks     3
+  bear      1
+  snails    4
+
+  constraint  left side      right side  apart
+  tent               47  <=          57     10
+  hay                40  <=          46      6
+  glitter            47  <=          47      0
+  quiet               5  >=           5      0
+  poster              1   =           1      0

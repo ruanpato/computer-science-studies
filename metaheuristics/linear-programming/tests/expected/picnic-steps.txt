@@ -1,0 +1,99 @@
+picnic: minimise price = 3 cheese + 2 bread + 4 cake + debt
+  hunger: 2 cheese + 3 bread + cake >= 24
+  plates: cheese + bread + cake = 10
+  again:  2 cheese + 2 bread + 2 cake = 20
+  grudge: -cheese + debt >= -5
+  1 <= cheese <= 6, bread >= 0, cake >= 2, debt free
+
+The columns of the tableau
+  moved, so that nothing is below 0: cheese = 1 + cheese', cake = 2 + cake', debt = debt+ - debt-
+  slack, what is left of a <=: s4 of grudge, s5 of the upper bound of cheese
+  surplus, what is above a >=: s1 of hunger
+  artificial, for a first basis: a1 of hunger, a2 of plates, a3 of again
+  multiplied by -1: grudge
+  z is -price, because the method maximises
+  z is without the constant -11, of the moved variables
+
+Phase 1, tableau 1
+  basis  cheese'  bread  cake'  debt+  debt-  s1  s4  s5  a1  a2  a3  right  ratio
+  a1           2      3      1      0      0  -1   0   0   1   0   0     20     10
+  a2           1      1      1      0      0   0   0   0   0   1   0      7      7
+  a3           2      2      2      0      0   0   0   0   0   0   1     14      7
+  s4         [1]      0      0     -1      1   0   1   0   0   0   0      4      4
+  s5           1      0      0      0      0   0   0   1   0   0   0      5      5
+  w           -5     -6     -4      0      0   1   0   0   0   0   0    -41
+  cheese' enters: the first column with a negative entry in w. s4 leaves: 4 is the least ratio.
+
+Phase 1, tableau 2
+  basis    cheese'  bread  cake'  debt+  debt-  s1  s4  s5  a1  a2  a3  right  ratio
+  a1             0      3      1      2     -2  -1  -2   0   1   0   0     12      4
+  a2             0    [1]      1      1     -1   0  -1   0   0   1   0      3      3
+  a3             0      2      2      2     -2   0  -2   0   0   0   1      6      3
+  cheese'        1      0      0     -1      1   0   1   0   0   0   0      4      -
+  s5             0      0      0      1     -1   0  -1   1   0   0   0      1      -
+  w              0     -6     -4     -5      5   1   5   0   0   0   0    -21
+  bread enters: the first column with a negative entry in w. a2 leaves: 3 is the least ratio, and it comes first among the ties.
+
+Phase 1, tableau 3
+  basis    cheese'  bread  cake'  debt+  debt-  s1  s4  s5  a1  a2  a3  right  ratio
+  a1             0      0     -2     -1    [1]  -1   1   0   1  -3   0      3      3
+  bread          0      1      1      1     -1   0  -1   0   0   1   0      3      -
+  a3             0      0      0      0      0   0   0   0   0  -2   1      0      -
+  cheese'        1      0      0     -1      1   0   1   0   0   0   0      4      4
+  s5             0      0      0      1     -1   0  -1   1   0   0   0      1      -
+  w              0      0      2      1     -1   1  -1   0   0   6   0     -3
+  debt- enters: the first column with a negative entry in w. a1 leaves: 3 is the least ratio.
+
+Phase 1, tableau 4
+  basis    cheese'  bread  cake'  debt+  debt-  s1  s4  s5  a1  a2  a3  right
+  debt-          0      0     -2     -1      1  -1   1   0   1  -3   0      3
+  bread          0      1     -1      0      0  -1   0   0   1  -2   0      6
+  a3             0      0      0      0      0   0   0   0   0  -2   1      0
+  cheese'        1      0      2      0      0   1   0   0  -1   3   0      1
+  s5             0      0     -2      0      0  -1   0   1   1  -3   0      4
+  w              0      0      0      0      0   0   0   0   1   3   0      0
+  w = 0: every artificial variable is 0, and the basis is feasible.
+
+Phase 2, tableau 5
+  basis    cheese'  bread  cake'  debt+  debt-  s1  s4  s5  right  ratio
+  debt-          0      0     -2     -1      1  -1   1   0      3      -
+  bread          0      1     -1      0      0  -1   0   0      6      -
+  a3             0      0      0      0      0   0   0   0      0      -
+  cheese'        1      0    [2]      0      0   1   0   0      1    1/2
+  s5             0      0     -2      0      0  -1   0   1      4      -
+  z              0      0     -2      0      0  -2   1   0    -12
+  cake' enters: the first column with a negative entry in z. cheese' leaves: 1/2 is the least ratio.
+
+Phase 2, tableau 6
+  basis  cheese'  bread  cake'  debt+  debt-     s1  s4  s5  right  ratio
+  debt-        1      0      0     -1      1      0   1   0      4      -
+  bread      1/2      1      0      0      0   -1/2   0   0   13/2      -
+  a3           0      0      0      0      0      0   0   0      0      -
+  cake'      1/2      0      1      0      0  [1/2]   0   0    1/2      1
+  s5           1      0      0      0      0      0   0   1      5      -
+  z            1      0      0      0      0     -1   1   0    -11
+  s1 enters: the first column with a negative entry in z. cake' leaves: 1 is the least ratio.
+
+Phase 2, tableau 7
+  basis  cheese'  bread  cake'  debt+  debt-  s1  s4  s5  right
+  debt-        1      0      0     -1      1   0   1   0      4
+  bread        1      1      1      0      0   0   0   0      7
+  a3           0      0      0      0      0   0   0   0      0
+  s1           1      0      2      0      0   1   0   0      1
+  s5           1      0      0      0      0   0   0   1      5
+  z            2      0      2      0      0   0   1   0    -10
+  No entry of z is negative: the basis is optimal.
+
+The best price is 21, found with 3 pivots in phase 1 and 2 in phase 2.
+  variable  value
+  cheese    1
+  bread     7
+  cake      2
+  debt      -4
+
+  constraint  left side      right side  apart
+  hunger             25  >=          24      1
+  plates             10   =          10      0
+  again              20   =          20      0
+  grudge             -5  >=          -5      0
+Proof: the constraints added up as 2 plates + grudge and the bounds of cheese, cake say that price is 21 at least.

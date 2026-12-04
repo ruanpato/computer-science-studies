@@ -1,0 +1,24 @@
+picnic: minimise price = 3 cheese + 2 bread + 4 cake + debt
+  hunger: 2 cheese + 3 bread + cake >= 24
+  plates: cheese + bread + cake = 10
+  again:  2 cheese + 2 bread + 2 cake = 20
+  grudge: -cheese + debt >= -5
+  1 <= cheese <= 6, bread >= 0, cake >= 2, debt free
+
+The best price is 21.
+
+  constraint  left side  right side  price  from  to
+  hunger             25          24      0   any  25
+  plates             10          10      2    10  10
+  again              20          20      0    20  20
+  grudge             -5          -5      1   any  -1
+One unit more on the right side changes price by the price, while the right side stays between
+'from' and 'to' and the rest does not change.
+
+  variable  value  factor  from   to
+  cheese        1       3     1  any
+  bread         7       2   any    4
+  cake          2       4     2  any
+  debt         -4       1     0  any
+The point stays the best while its factor in price is between 'from' and 'to'.
+A basic variable is 0, so other bases have the same point, and their ranges can be wider.

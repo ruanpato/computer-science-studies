@@ -1,0 +1,25 @@
+workshop: maximise acorns = 9 umbrellas + 7 hats
+  felt:  2 umbrellas + 3 hats <= 23
+  glue:  2 umbrellas + hats <= 20
+  stall: umbrellas + hats >= 2
+  umbrellas >= 0, hats >= 0
+  whole: umbrellas, hats
+
+#1 acorns = 375/4 at umbrellas = 37/4, hats = 3/2: divide hats
++- #2 hats <= 1: acorns = 185/2 at umbrellas = 19/2, hats = 1: divide umbrellas
+|  +- #4 umbrellas <= 9: acorns = 88 at umbrellas = 9, hats = 1: whole
+|  `- #5 umbrellas >= 10: acorns = 90 at umbrellas = 10: whole, the best
+`- #3 hats >= 2: acorns = 181/2 at umbrellas = 17/2, hats = 2: divide umbrellas
+   +- umbrellas <= 8: not solved: acorns <= 181/2 from above
+   `- umbrellas >= 9: not solved: acorns <= 181/2 from above
+
+The best acorns is 90, found with 5 relaxations and 12 pivots.
+  variable   value
+  umbrellas  10
+  hats       0
+
+  constraint  left side      right side  apart
+  felt               20  <=          23      3
+  glue               20  <=          20      0
+  stall              10  >=           2      8
+Proof: the 4 boxes of the tree cover every whole point, and each one has a proof that nothing in it is better.

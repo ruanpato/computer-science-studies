@@ -1,0 +1,9 @@
+13 cities, 78 roads, two roads at each city.
+  program  sets  length  broken sets  pivots
+  1           0    2725           31     111
+  2           6    3195           15     147
+  3          11    3254            1     167
+  4          12    3482            0     170
+The last one breaks none of the 4,082 sets, with a constraint for 12 of them.
+Whole roads: 1 relaxation.
+The shortest tour has length 3482: 1 2 13 8 3 5 4 9 6 10 12 7 11.

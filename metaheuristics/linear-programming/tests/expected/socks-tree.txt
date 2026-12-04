@@ -1,0 +1,21 @@
+socks: maximise joy = 0
+  odd: 2 left - 2 right = 1
+  left >= 0, right >= 0
+  whole: left, right
+
+#1 joy = 0 at left = 1/2: divide left
++- #2 left <= 0: empty
+`- #3 left >= 1: joy = 0 at left = 1, right = 1/2: divide right
+   +- #4 right <= 0: empty
+   `- #5 right >= 1: joy = 0 at left = 3/2, right = 1: divide left
+      +- #6 left <= 1: empty
+      `- #7 left >= 2: joy = 0 at left = 2, right = 3/2: divide right
+         +- #8 right <= 1: empty
+         `- #9 right >= 2: joy = 0 at left = 5/2, right = 2: divide left
+            +- #10 left <= 2: empty
+            `- #11 left >= 3: joy = 0 at left = 3, right = 5/2: divide right
+               +- #12 right <= 2: empty
+... and 19 lines more; see --lines.
+
+Stopped at the limit of nodes, after 30 relaxations and 30 pivots, with parts of the tree open.
+No whole point was found, and nothing says that there is none. Try more with --nodes.

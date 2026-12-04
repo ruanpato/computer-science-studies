@@ -1,0 +1,28 @@
+circus: maximise coins = 325 llamas + 385 ducks + 140 bear + 345 snails
+  tent:    4 llamas + 4 ducks + 3 bear + 4 snails <= 57
+  hay:     4 llamas + ducks + 5 bear + 4 snails <= 46
+  glitter: llamas + 4 ducks + 3 bear + 7 snails <= 47
+  quiet:   bear + snails >= 5
+  poster:  llamas - ducks = 1
+  llamas >= 0, ducks >= 0, bear >= 0, snails >= 0
+  whole: llamas, ducks, bear, snails
+
+This is about the program without whole numbers, which is the one that has prices.
+
+The best coins is 22053/5 = 4410.6.
+
+  constraint  left side  right side    price     from       to
+  tent          1337/25          57        0  1337/25      any
+  hay                46          46    363/5       35  1330/27
+  glitter            47          47    347/5       33   699/13
+  quiet               5           5  -2156/5     37/9   214/23
+  poster              1           1   -174/5   -67/21     14/3
+One unit more on the right side changes coins by the price, while the right side stays between
+'from' and 'to' and the rest does not change.
+
+  variable   value  factor    from   to
+  llamas    124/25     325  -515/4  any
+  ducks      99/25     385  -275/4  any
+  bear        11/5     140    -223  487
+  snails      14/5     345      -2  708
+The point stays the best while its factor in coins is between 'from' and 'to'.

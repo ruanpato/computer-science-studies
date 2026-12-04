@@ -1,0 +1,31 @@
+circus: maximise coins = 325 llamas + 385 ducks + 140 bear + 345 snails
+  tent:    4 llamas + 4 ducks + 3 bear + 4 snails <= 57
+  hay:     4 llamas + ducks + 5 bear + 4 snails <= 46
+  glitter: llamas + 4 ducks + 3 bear + 7 snails <= 47
+  quiet:   bear + snails >= 5
+  poster:  llamas - ducks = 1
+  llamas >= 0, ducks >= 0, bear >= 0, snails >= 0
+  whole: llamas, ducks, bear, snails
+
+#1 coins = 22053/5 at llamas = 124/25, ducks = 99/25, bear = 11/5, snails = 14/5: divide bear
++- #2 bear <= 2: coins = 4338 at llamas = 24/5, ducks = 19/5, bear = 2, snails = 3: divide llamas
+|  +- #4 llamas <= 4: coins = 3975 at llamas = 4, ducks = 3, bear = 1, snails = 4: whole, the best
+|  `- #5 llamas >= 5: empty
+`- #3 bear >= 3: coins = 4133 at llamas = 24/5, ducks = 19/5, bear = 3, snails = 2: divide llamas
+   +- #6 llamas <= 4: coins = 3910 at llamas = 4, ducks = 3, bear = 3, snails = 3: whole
+   `- #7 llamas >= 5: empty
+
+The best coins is 3975, found with 7 relaxations and 29 pivots.
+  variable  value
+  llamas    4
+  ducks     3
+  bear      1
+  snails    4
+
+  constraint  left side      right side  apart
+  tent               47  <=          57     10
+  hay                40  <=          46      6
+  glitter            47  <=          47      0
+  quiet               5  >=           5      0
+  poster              1   =           1      0
+Proof: the 4 boxes of the tree cover every whole point, and each one has a proof that nothing in it is better.

@@ -1,0 +1,7 @@
+  beale     The example of Beale (1955), which goes round in circles with the rule of the largest coefficient.
+  castle    A sand castle that cannot be built: higher than the flag, lower than the tide, and with less sand than both.
+  circus    A small circus shares out a week: how many shows of each act?
+  kettle    A magic kettle pays for its own tea, so nobody ever has to stop.
+  picnic    The cheapest picnic for a family of badgers: bounds, an equality, a balance that can be negative, and a line too many.
+  socks     Pairs of socks with one sock too many: a whole solution does not exist, and no finite tree of boxes shows it.
+  workshop  A workshop makes umbrellas for ducks and hats for snails, and sells them for acorns.

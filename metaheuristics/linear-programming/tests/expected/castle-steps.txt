@@ -1,0 +1,37 @@
+castle: maximise pride = 3 towers + walls
+  flag: 2 towers + walls >= 12
+  tide: towers + walls <= 7
+  sand: 3 towers + walls <= 14
+  towers >= 0, walls >= 0
+
+The columns of the tableau
+  slack, what is left of a <=: s2 of tide, s3 of sand
+  surplus, what is above a >=: s1 of flag
+  artificial, for a first basis: a1 of flag
+
+Phase 1, tableau 1
+  basis  towers  walls  s1  s2  s3  a1  right  ratio
+  a1          2      1  -1   0   0   1     12      6
+  s2          1      1   0   1   0   0      7      7
+  s3        [3]      1   0   0   1   0     14   14/3
+  w          -2     -1   1   0   0   0    -12
+  towers enters: the first column with a negative entry in w. s3 leaves: 14/3 is the least ratio.
+
+Phase 1, tableau 2
+  basis   towers  walls  s1  s2    s3  a1  right  ratio
+  a1           0    1/3  -1   0  -2/3   1    8/3      8
+  s2           0  [2/3]   0   1  -1/3   0    7/3    7/2
+  towers       1    1/3   0   0   1/3   0   14/3     14
+  w            0   -1/3   1   0   2/3   0   -8/3
+  walls enters: the first column with a negative entry in w. s2 leaves: 7/2 is the least ratio.
+
+Phase 1, tableau 3
+  basis   towers  walls  s1    s2    s3  a1  right
+  a1           0      0  -1  -1/2  -1/2   1    3/2
+  walls        0      1   0   3/2  -1/2   0    7/2
+  towers       1      0   0  -1/2   1/2   0    7/2
+  w            0      0   1   1/2   1/2   0   -3/2
+  No entry of w is negative and w = -3/2: an artificial variable stays above 0.
+
+There is no feasible point, found with 2 pivots in phase 1 and 0 in phase 2.
+Proof: the constraints added up as -flag + 1/2 tide + 1/2 sand, with the bounds, say that 0 <= -3/2.

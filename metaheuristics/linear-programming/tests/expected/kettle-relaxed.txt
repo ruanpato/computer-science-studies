@@ -1,0 +1,37 @@
+kettle: maximise cups = 2 tea - biscuits
+  magic:  -3 tea + 2 biscuits <= 4
+  guests: tea - biscuits <= 3/2
+  tea >= 0, biscuits >= 0
+  whole: tea, biscuits
+
+The columns of the tableau
+  slack, what is left of a <=: s1 of magic, s2 of guests
+
+Phase 2, tableau 1
+  basis  tea  biscuits  s1  s2  right  ratio
+  s1      -3         2   1   0      4      -
+  s2     [1]        -1   0   1    3/2    3/2
+  z       -2         1   0   0      0
+  tea enters: the first column with a negative entry in z. s2 leaves: 3/2 is the least ratio.
+
+Phase 2, tableau 2
+  basis  tea  biscuits  s1  s2  right
+  s1       0        -1   1   3   17/2
+  tea      1        -1   0   1    3/2
+  z        0        -1   0   2      3
+  biscuits enters and no entry of its column is positive: nothing stops it.
+
+cups has no best value, found with 0 pivots in phase 1 and 1 in phase 2.
+Proof: start at this point,
+  variable  value
+  tea       3/2 = 1.5
+  biscuits  0
+
+  constraint  left side      right side  apart
+  magic            -9/2  <=           4   17/2
+  guests            3/2  <=         3/2      0
+and go on for ever in this direction, which breaks nothing:
+  variable  step
+  tea          1
+  biscuits     1
+Each step changes cups by 1.

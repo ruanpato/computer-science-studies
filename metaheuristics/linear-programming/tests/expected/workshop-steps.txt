@@ -1,0 +1,74 @@
+workshop: maximise acorns = 9 umbrellas + 7 hats
+  felt:  2 umbrellas + 3 hats <= 23
+  glue:  2 umbrellas + hats <= 20
+  stall: umbrellas + hats >= 2
+  umbrellas >= 0, hats >= 0
+  whole: umbrellas, hats
+
+The columns of the tableau
+  slack, what is left of a <=: s1 of felt, s2 of glue
+  surplus, what is above a >=: s3 of stall
+  artificial, for a first basis: a3 of stall
+
+Phase 1, tableau 1
+  basis  umbrellas  hats  s1  s2  s3  a3  right  ratio
+  s1             2     3   1   0   0   0     23   23/2
+  s2             2     1   0   1   0   0     20     10
+  a3           [1]     1   0   0  -1   1      2      2
+  w             -1    -1   0   0   1   0     -2
+  umbrellas enters: the first column with a negative entry in w. a3 leaves: 2 is the least ratio.
+
+Phase 1, tableau 2
+  basis      umbrellas  hats  s1  s2  s3  a3  right
+  s1                 0     1   1   0   2  -2     19
+  s2                 0    -1   0   1   2  -2     16
+  umbrellas          1     1   0   0  -1   1      2
+  w                  0     0   0   0   0   1      0
+  w = 0: every artificial variable is 0, and the basis is feasible.
+
+Phase 2, tableau 3
+  basis      umbrellas  hats  s1  s2   s3  right  ratio
+  s1                 0     1   1   0    2     19   19/2
+  s2                 0    -1   0   1  [2]     16      8
+  umbrellas          1     1   0   0   -1      2      -
+  z                  0     2   0   0   -9     18
+  s3 enters: the first column with a negative entry in z. s2 leaves: 8 is the least ratio.
+
+Phase 2, tableau 4
+  basis      umbrellas  hats  s1   s2  s3  right  ratio
+  s1                 0   [2]   1   -1   0      3    3/2
+  s3                 0  -1/2   0  1/2   1      8      -
+  umbrellas          1   1/2   0  1/2   0     10     20
+  z                  0  -5/2   0  9/2   0     90
+  hats enters: the first column with a negative entry in z. s1 leaves: 3/2 is the least ratio.
+
+Phase 2, tableau 5
+  basis      umbrellas  hats    s1    s2  s3  right
+  hats               0     1   1/2  -1/2   0    3/2
+  s3                 0     0   1/4   1/4   1   35/4
+  umbrellas          1     0  -1/4   3/4   0   37/4
+  z                  0     0   5/4  13/4   0  375/4
+  No entry of z is negative: the basis is optimal.
+
+Without whole numbers
+The best acorns is 375/4 = 93.75, found with 1 pivot in phase 1 and 2 in phase 2.
+  variable   value
+  umbrellas  37/4 = 9.25
+  hats       3/2 = 1.5
+
+  constraint  left side      right side  apart
+  felt               23  <=          23      0
+  glue               20  <=          20      0
+  stall            43/4  >=           2   35/4
+Proof: the constraints added up as 5/4 felt + 13/4 glue say that acorns is 375/4 at most.
+
+The best acorns is 90, found with 5 relaxations and 12 pivots.
+  variable   value
+  umbrellas  10
+  hats       0
+
+  constraint  left side      right side  apart
+  felt               20  <=          23      3
+  glue               20  <=          20      0
+  stall              10  >=           2      8
+Proof: the 4 boxes of the tree cover every whole point, and each one has a proof that nothing in it is better.

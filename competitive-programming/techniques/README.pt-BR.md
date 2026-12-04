@@ -146,6 +146,7 @@ Soluções:
 - URI 1239: [C](../uri-online-judge/c/1239.c)
 - URI 1241: [C](../uri-online-judge/c/1241.c)
 - URI 1272: [C](../uri-online-judge/c/1272.c)
+- URI 1284: [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp)
 - URI 2242: [C](../uri-online-judge/c/2242.c)
 - URI 2765: [Python](../uri-online-judge/python/2765.py)
 - UVa 11221: [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp)
@@ -276,7 +277,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1284](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp), [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
+| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Índice por problema
 
@@ -338,7 +339,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1241 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1241.c) |
 | URI | 1266 | Ad hoc: condições e laços | C++ | [list-01/uri_1266.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp) |
 | URI | 1272 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1272.c) |
-| URI | 1284 | tema da lista: não informado | C++ | [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp) (esboço) |
+| URI | 1284 | Cadeias de caracteres | C++ | [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp) |
 | URI | 1298 | Grafos: árvores geradoras e união e busca | C++ | [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp) |
 | URI | 1323 | Matemática: sequências, fórmulas e contagem | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) |
 | URI | 1356 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp) |

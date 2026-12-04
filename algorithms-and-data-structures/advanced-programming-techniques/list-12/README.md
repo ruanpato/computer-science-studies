@@ -9,7 +9,7 @@ number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solution | 1 |
-| URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | stub | 0 |
+| URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solution | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | does not compile | 0 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | stub | 0 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | does not compile | 0 |
@@ -34,6 +34,16 @@ the same key or in another one, where every sound moves by the same distance.
 
 **Technique:** Knuth, Morris and Pratt's search over the steps between neighbouring sounds, modulo 12, which
 are the same in every key; O(m + t) for a song of m sounds and an excerpt of t.
+
+### URI 1284: Digitando no Telefone Celular
+
+A telephone with a dictionary of up to 100 000 words types a letter by itself whenever all the words that
+begin with what is already there go on with that same letter. The first letter always takes a key. The answer
+is the average number of keys for the words of the dictionary, with two decimal places.
+
+**Technique:** trie with counts: each word pays a key at the prefixes after which there is more than one way
+to go; O(26 s) for s letters. The text does not say how to round an average in the middle, such as 1.125: the
+program prints the even neighbour, 1.12, and the test accepts both.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

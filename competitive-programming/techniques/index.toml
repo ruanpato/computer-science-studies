@@ -17,7 +17,7 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 stub = [
     "uri-cpp:1022.cpp",
     "apt:list-10/uri_1475.cpp",
-    "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp", "apt:list-12/uri_1904.cpp",
+    "apt:list-12/uri_1491.cpp", "apt:list-12/uri_1904.cpp",
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
@@ -145,7 +145,7 @@ files = [
     "uri-c:1272.c", "uri-c:2242.c",
     "uri-python:2765.py",
     "apt:list-01/uva_11221.cpp",
-    "apt:list-12/uri_1127.cpp",
+    "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp",
 ]
 
 [[technique]]

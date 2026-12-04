@@ -9,7 +9,7 @@ número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solução | 1 |
-| URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | esboço | 0 |
+| URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solução | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | não compila | 0 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | esboço | 0 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | não compila | 0 |
@@ -34,6 +34,16 @@ ou em outro, em que todo som anda a mesma distância.
 
 **Técnica:** busca de Knuth, Morris e Pratt sobre os passos entre sons vizinhos, módulo 12, que são iguais em
 qualquer tom; O(m + t) para uma música de m sons e um trecho de t.
+
+### URI 1284: Digitando no Telefone Celular
+
+Um telefone com um dicionário de até 100 000 palavras digita uma letra sozinho sempre que todas as palavras
+que começam com o que já está escrito continuam com aquela mesma letra. A primeira letra sempre pede uma
+tecla. A resposta é a média de teclas para as palavras do dicionário, com duas casas decimais.
+
+**Técnica:** trie com contagens: cada palavra paga uma tecla nos prefixos depois dos quais há mais de um
+caminho; O(26 s) para s letras. O texto não diz como arredondar uma média no meio, como 1.125: o programa
+imprime o vizinho par, 1.12, e o teste aceita os dois.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

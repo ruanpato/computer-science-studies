@@ -10,7 +10,7 @@ número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solução | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solução | 1 |
-| URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | não compila | 0 |
+| URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solução | 1 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | esboço | 0 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | não compila | 0 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | esboço | 0 |
@@ -44,6 +44,16 @@ tecla. A resposta é a média de teclas para as palavras do dicionário, com dua
 **Técnica:** trie com contagens: cada palavra paga uma tecla nos prefixos depois dos quais há mais de um
 caminho; O(26 s) para s letras. O texto não diz como arredondar uma média no meio, como 1.125: o programa
 imprime o vizinho par, 1.12, e o teste aceita os dois.
+
+### URI 1406: Jukebox
+
+Uma busca encontra as músicas com um pedaço de texto no título ou no nome do artista. Há até 30 músicas e 6
+artistas, e o artista pode ser tirado de qualquer uma das músicas. Para cada música há um pedaço mais curto
+que encontra só ela, e a resposta é a menor soma dos comprimentos desses pedaços.
+
+**Técnica:** todo conjunto de artistas que ficam, cada um numa só música, já que um artista de duas músicas
+não encontra nenhuma sozinha; para cada conjunto, a música que economiza mais letras mantém o artista. O(n^2
+l^4 + 2^a n l^2) para n músicas, a artistas e nomes de l letras.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

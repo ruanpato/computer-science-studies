@@ -21,7 +21,7 @@ stub = [
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
-    "apt:list-12/uri_1406.cpp", "apt:list-12/uri_1859.cpp",
+    "apt:list-12/uri_1859.cpp",
 ]
 
 [[technique]]
@@ -145,7 +145,7 @@ files = [
     "uri-c:1272.c", "uri-c:2242.c",
     "uri-python:2765.py",
     "apt:list-01/uva_11221.cpp",
-    "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp",
+    "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1406.cpp",
 ]
 
 [[technique]]

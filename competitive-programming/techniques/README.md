@@ -147,6 +147,7 @@ Solutions:
 - URI 1241: [C](../uri-online-judge/c/1241.c)
 - URI 1272: [C](../uri-online-judge/c/1272.c)
 - URI 1284: [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp)
+- URI 1406: [list-12/uri_1406.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp)
 - URI 2242: [C](../uri-online-judge/c/2242.c)
 - URI 2765: [Python](../uri-online-judge/python/2765.py)
 - UVa 11221: [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp)
@@ -277,7 +278,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | List | Topic of the list | Files |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
+| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Index by problem
 
@@ -345,7 +346,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1356 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp) |
 | URI | 1362 | Graphs: flows and matchings | C++ | [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp) |
 | URI | 1391 | Graphs: shortest paths | C++ | [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp) |
-| URI | 1406 | list topic: not given | C++ | [list-12/uri_1406.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp) (does not compile) |
+| URI | 1406 | Strings | C++ | [list-12/uri_1406.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp) |
 | URI | 1423 | Graphs: shortest paths | C++ | [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp) |
 | URI | 1437 | Simulation | C | [C](../uri-online-judge/c/1437.c) |
 | URI | 1447 | Graphs: flows and matchings | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |

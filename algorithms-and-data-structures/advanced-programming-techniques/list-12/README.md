@@ -10,7 +10,7 @@ number of its problem.
 |---|---|---|---|---|---|
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solution | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solution | 1 |
-| URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | does not compile | 0 |
+| URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solution | 1 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | stub | 0 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | does not compile | 0 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | stub | 0 |
@@ -44,6 +44,16 @@ is the average number of keys for the words of the dictionary, with two decimal 
 **Technique:** trie with counts: each word pays a key at the prefixes after which there is more than one way
 to go; O(26 s) for s letters. The text does not say how to round an average in the middle, such as 1.125: the
 program prints the even neighbour, 1.12, and the test accepts both.
+
+### URI 1406: Jukebox
+
+A search finds the songs with a piece of text in the title or in the name of the artist. There are up to 30
+songs and 6 artists, and the artist can be taken off any of the songs. For each song there is a shortest piece
+that finds only that song, and the answer is the lowest sum of the lengths of those pieces.
+
+**Technique:** every set of artists that stay, each in a single song, since an artist of two songs finds
+neither alone; for each set, the song that saves the most letters keeps its artist. O(n^2 l^4 + 2^a n l^2) for
+n songs, a artists and names of l letters.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

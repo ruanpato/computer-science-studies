@@ -187,6 +187,7 @@ Solutions:
 - URI 1587: [list-03/uri_1587.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp)
 - URI 1804: [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp)
 - URI 1861: [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp)
+- URI 2914: [list-09/uri_2914.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp)
 
 ### Graphs: shortest paths
 
@@ -266,7 +267,6 @@ Files of the lists whose code names no technique, under the topic of their list.
 
 | List | Topic of the list | Files |
 |---|---|---|
-| [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, bipartite matching, flows | [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1323](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp), [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp), [URI 1580](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp), [URI 1687](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp), [URI 1839](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
 | [list-11](../../algorithms-and-data-structures/advanced-programming-techniques/list-11) | not given | [URI 1356](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) |
 | [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1127](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp), [URI 1284](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp), [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
@@ -382,7 +382,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 2765 | Strings | Python | [Python](../uri-online-judge/python/2765.py) |
 | URI | 2766 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/2766.c) |
 | URI | 2808 | Geometry | C, Pascal | [C](../uri-online-judge/c/2808.c), [Pascal](../uri-online-judge/pascal/2808.pas) |
-| URI | 2914 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uri_2914.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) (does not compile) |
+| URI | 2914 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-09/uri_2914.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
 | UVa | 109 | Geometry | C++ | [lesson-09/uva_109.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-09/uva_109.cpp) (does not compile) |
 | UVa | 161 | Simulation | C++ | [list-01/uva_161.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_161.cpp) |
 | UVa | 183 | Divide and conquer | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) |

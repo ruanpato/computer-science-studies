@@ -24,7 +24,6 @@ stub = [
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
-    "apt:list-09/uri_2914.cpp",
     "apt:list-12/uri_1406.cpp", "apt:list-12/uri_1859.cpp",
 ]
 
@@ -199,6 +198,7 @@ files = [
     "apt:lesson-02/uri_1804.cpp",
     "apt:list-02/uri_1215.cpp", "apt:list-02/uri_1861_one_map.cpp", "apt:list-02/uri_1861_two_maps.cpp",
     "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1477.cpp", "apt:list-03/uri_1587.cpp",
+    "apt:list-09/uri_2914.cpp",
 ]
 
 [[technique]]
@@ -302,11 +302,6 @@ files = [
 ]
 
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
-[[list]]
-folder = "apt:list-09"
-en = "Ford-Fulkerson, bipartite matching, flows"
-pt = "Ford-Fulkerson, emparelhamento bipartido, fluxos"
-
 [[list]]
 folder = "apt:list-10"
 en = ""

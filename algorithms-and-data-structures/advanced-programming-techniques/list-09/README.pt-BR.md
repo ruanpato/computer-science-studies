@@ -13,7 +13,7 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | solução | 1 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos | [`uri_2014.cpp`](uri_2014.cpp) | solução | 2 |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solução | 1 |
-| URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | não compila | 0 |
+| URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) | Procurando pelo Fator de Risco | [`uri_2914.cpp`](uri_2914.cpp) | solução | 2 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
@@ -73,6 +73,14 @@ aguenta uma de cada vez. A resposta é o maior número de pessoas que terminam n
 
 **Técnica:** fluxo máximo com o algoritmo de Dinic, com cada posição dividida em uma entrada e uma saída para
 que o gelo deixe passar uma pessoa; O(E f) para E arestas e f pessoas.
+
+### URI 2914: Procurando pelo Fator de Risco
+
+Cada uma de até 50 000 perguntas dá N e K, até 100 000, e quer saber quantos números de 2 a N não têm divisor
+primo maior que K.
+
+**Técnica:** árvore de Fenwick sobre o maior divisor primo de cada número, achado com um crivo, e as perguntas
+respondidas em ordem de N; O(m log m + q log q) para números até m e q perguntas.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

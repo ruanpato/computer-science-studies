@@ -13,7 +13,7 @@ named after its judge and the number of its problem.
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | solution | 1 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos | [`uri_2014.cpp`](uri_2014.cpp) | solution | 2 |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solution | 1 |
-| URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | does not compile | 0 |
+| URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) | Procurando pelo Fator de Risco | [`uri_2914.cpp`](uri_2914.cpp) | solution | 2 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
@@ -72,6 +72,14 @@ answer is the largest number of people that end on a wood.
 
 **Technique:** maximum flow with Dinic's algorithm, with each square split into an entrance and an exit so
 that the ice lets one person through; O(E f) for E edges and f people.
+
+### URI 2914: Procurando pelo Fator de Risco
+
+Each of up to 50 000 questions gives N and K, up to 100 000, and asks how many numbers from 2 to N have no
+prime divisor above K.
+
+**Technique:** Fenwick tree over the largest prime divisor of each number, found with a sieve, and the
+questions answered in order of N; O(m log m + q log q) for numbers up to m and q questions.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

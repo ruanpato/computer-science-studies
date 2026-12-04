@@ -198,10 +198,7 @@ Soluções:
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp)
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp)
-
-Esboços e rascunhos:
-
-- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila)
+- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp)
 
 ### Divisão e conquista
 
@@ -368,7 +365,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1930 | Entrada, saída e aritmética | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1954 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1954.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1954.cpp) |
 | URI | 1955 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1955.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1955.cpp) |
-| URI | 1972 | Grafos: caminhos mínimos | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila) |
+| URI | 1972 | Grafos: caminhos mínimos | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) |
 | URI | 1987 | Teoria dos números | C | [C](../uri-online-judge/c/1987.c) |
 | URI | 2017 | Programação dinâmica | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp) |
 | URI | 2018 | Ordenação e seleção | Python | [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py) |

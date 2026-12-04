@@ -12,7 +12,7 @@ arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1391](https://judge.beecrowd.com/en/problems/view/1391) | Quase Menor Caminho | [`uri_1391.cpp`](uri_1391.cpp) | solução | 2 |
 | URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solução | 1 |
 | URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solução | 1 |
-| URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | não compila | 0 |
+| URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | solução | 2 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
@@ -50,6 +50,14 @@ pego. A resposta é a chance do caminho mais seguro do primeiro cruzamento ao ú
 
 **Técnica:** o algoritmo de Dijkstra com produtos em vez de somas, que funciona porque nenhuma chance passa de
 1; O(n^2) para n cruzamentos. O juiz aceita uma diferença de um milionésimo, e o teste também.
+
+### URI 1972: Nêmesis
+
+Num labirinto de até 500 x 500 posições há paredes, posições livres e posições com uma besta que custa de 1 a
+9 de energia para vencer. A resposta é a menor energia de uma posição a outra, nas quatro direções, ou uma
+palavra fixa quando não há caminho.
+
+**Técnica:** o algoritmo de Dijkstra sobre as posições, com fila de prioridade; O(p log p) para p posições.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

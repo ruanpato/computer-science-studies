@@ -8,7 +8,7 @@ is named after its judge and the number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | stub | 0 |
+| URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | solution | 2 |
 | UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solution | 1 |
 | UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | solution | 1 |
 
@@ -21,6 +21,17 @@ is named after its judge and the number of its problem.
 ## The problems
 
 What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1843: O Enigma do Príncipe
+
+A board of up to 4 x 5 cells has up to ten colours. A click on a cell gives its colour to the top left corner
+and to every cell that the corner reaches, in the four directions, through cells of its old colour or of the
+new one. The answer is the fewest clicks that leave the board with one colour.
+
+**Technique:** breadth-first search over states: the cells outside the region of the corner keep their first
+colours, so a state is the region, in 20 bits, and its colour; at most 10 * 2^20 states, and far fewer in
+practice. The topic of the list names backtracking; here two orders of clicks often meet in the same state,
+which the search visits once.
 
 ### UVa 183: Bit maps
 

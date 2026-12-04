@@ -8,7 +8,7 @@ dele; um arquivo tem no nome o seu juiz e o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | esboço | 0 |
+| URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | solução | 2 |
 | UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solução | 1 |
 | UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | solução | 1 |
 
@@ -21,6 +21,17 @@ dele; um arquivo tem no nome o seu juiz e o número do seu problema.
 ## Os problemas
 
 O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1843: O Enigma do Príncipe
+
+Um tabuleiro de até 4 x 5 células tem até dez cores. Um clique numa célula dá a cor dela ao canto superior
+esquerdo e a toda célula que o canto alcança, nas quatro direções, por células da cor antiga dele ou da nova.
+A resposta é o menor número de cliques que deixa o tabuleiro com uma cor só.
+
+**Técnica:** busca em largura sobre estados: as células fora da região do canto mantêm as primeiras cores,
+então um estado é a região, em 20 bits, e a cor dela; no máximo 10 * 2^20 estados, e muito menos na prática. O
+tema da lista é backtracking; aqui duas ordens de cliques muitas vezes chegam ao mesmo estado, que a busca
+visita uma vez só.
 
 ### UVa 183: Bit maps
 

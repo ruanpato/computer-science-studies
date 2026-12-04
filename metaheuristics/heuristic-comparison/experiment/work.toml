@@ -1,0 +1,8 @@
+# The experiment that the folder above analyses: record.py runs plan.toml with the tsp command of travelling-salesman, which is
+# in C++, and --check runs it again and compares the results with the stored ones.
+toolchain = "c-cpp"
+uses = ["metaheuristics/travelling-salesman"]
+build = "make -s -j4"
+test = "python3 record.py --check"
+run = "python3 record.py"
+clean = "rm -rf build"

@@ -7,7 +7,8 @@ automata from text files, runs words through them, converts between the models, 
 them, and builds them from regular expressions; a page that draws an automaton and animates the reading of a
 word; a lexical analyser generator that puts the toolkit to work on the tokens of a programming language; a
 toolkit for context-free grammars and pushdown automata; a simulator of Turing machines, with a universal one
-among them; and a SAT solver with reductions between NP-complete problems.
+among them; a SAT solver with reductions between NP-complete problems; and exercises solved step by step, whose
+automata, grammars and machines those tools read.
 
 | Work | What it shows | Runs in |
 |---|---|---|
@@ -17,6 +18,7 @@ among them; and a SAT solver with reductions between NP-complete problems.
 | [context-free-grammars](context-free-grammars/README.md) | `cfg` and the Go package `cfg`: grammars in the format of the compiler's front end, the removal of direct, indirect and hidden left recursion, Chomsky normal form stage by stage, the CYK table with a parse tree, counts of parse trees and the search for ambiguous words, and pushdown automata that accept by final state or by empty stack, with conversions between grammars and automata in both directions. `cfg cyk examples/arithmetic.grammar 'x+x*x'` prints the table and the tree | `go` |
 | [turing-machines](turing-machines/README.md) | `tm` and the Go package `turing`: machines with one tape or more in text files, every configuration of a run, an animated tape, a limit of steps and the endless runs in which a configuration comes back, the addition in unary, the copy of a word with one tape and with two, the recognition of aⁿbⁿcⁿ, busy beavers, the code of a machine over 0 and 1, a universal machine that runs it, and the diagonal argument on real codes. `tm universal examples/unary-addition.tm 11+1` runs a machine directly and by the universal one | `go` |
 | [sat-and-reductions](sat-and-reductions/README.md) | `sat` and the Go package `sat`: formulas and graphs in the DIMACS formats, a DPLL solver with unit propagation, pure literals and three branching rules, every step of a search, the reductions from SAT to 3-SAT to clique to vertex cover with the functions that turn a solution of one problem into one of the other, graph colouring and sudoku as formulas, and the cost of the search on random formulas and on the pigeonhole principle. `sat chain examples/breakfast.cnf` solves the four problems and brings the last solution back to the first | `go` |
+| [exercises](exercises/README.md) | twenty-two exercises on regular languages, context-free languages and computability, each solved step by step: automata and grammars with their proofs, closure properties, both pumping lemmas, the CYK table by hand, machines that decide and that only recognise, reductions, and questions that Rice's theorem answers or does not. The tests run the commands of the texts, draw the diagrams from the files and compare each automaton, grammar and machine with a definition of its language | `go` |
 
 From the root of the repository:
 
@@ -34,6 +36,8 @@ From the root of the repository:
 ./run theory-of-computation/turing-machines demo                              # a tour of tm, without input
 ./run theory-of-computation/sat-and-reductions test                           # every test of the solver and of the reductions
 ./run theory-of-computation/sat-and-reductions demo                           # a tour of sat, without input
+./run theory-of-computation/exercises test                                    # the solutions against the tools
+./run theory-of-computation/exercises run fa run regular/lake-gate.fa oi ooo  # a word of an exercise through its DFA
 ```
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments. The README of the work gives the native
@@ -47,7 +51,7 @@ the track that goes from these automata through a lexical analyser generator and
 
 | Note | What it explains |
 |---|---|
-| [Finite automata](notes/finite-automata.md) | DFAs, NFAs and ε-NFAs, the ε-closure, the subset construction and its exponential worst case, minimisation by partition refinement, regular expressions and Thompson's construction, closure properties and the product construction, state elimination, equivalence, and the drawing of an automaton in layers, with a worked example of each on the sample automata |
+| [Finite automata](notes/finite-automata.md) | DFAs, NFAs and ε-NFAs, the ε-closure, the subset construction and its exponential worst case, minimisation by partition refinement, regular expressions and Thompson's construction, closure properties and the product construction, state elimination, equivalence, the pumping lemma and the prefixes that a DFA has to tell apart, and the drawing of an automaton in layers, with a worked example of each on the sample automata |
 | [Lexical analysis with finite automata](notes/lexical-analysis.md) | tokens and specifications, one DFA for all the rules with the smallest tag as priority, minimisation that keeps rules apart, the longest match and its scanning loop with its quadratic worst case, character classes, lexical errors, rules that never win, and a table, generated code or a hand-written lexer, with a worked example of each on the sample specifications |
 | [Context-free grammars and pushdown automata](notes/context-free-grammars.md) | derivations and parse trees, ambiguity and the Catalan numbers, left recursion and how to remove it, Chomsky normal form, the CYK algorithm, pushdown automata with their two ways of accepting, why grammars and automata describe the same languages, and the pumping lemma, with a worked example of each on the sample files |
 | [Turing machines, decidability and the halting problem](notes/decidability.md) | configurations and verdicts, machines with more tapes, the code of a machine and the universal machine, recognisable and decidable languages, the diagonal argument, the halting problem and what a simulator can do about it, busy beavers, reductions and Rice's theorem, with a worked example on the sample machines |

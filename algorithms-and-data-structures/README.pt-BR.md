@@ -43,6 +43,7 @@ nativos.
 | [Filas e heaps](notes/queues-and-heaps.pt-BR.md) | filas e deques num vetor circular, heaps binários como filas de prioridades, a construção de um em tempo linear, e o heapsort |
 | [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | a ordenação por inserção e por seleção, o merge sort e o quick sort, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |
 | [Análise de algoritmos](notes/algorithm-analysis.pt-BR.md) | O, Ômega e Theta, recorrências por substituição, pela árvore de recursão e pelo teorema mestre, e análise amortizada, com cada previsão ao lado de uma medida |
+| [Programação dinâmica, escolhas gulosas e divisão e conquista](notes/dynamic-programming-and-greedy.pt-BR.md) | os estados e a ordem de uma tabela, com a distância de edição e duas formas de encolhê-la, o argumento da troca de uma regra gulosa e as regras que ele derruba, e uma divisão em quartos |
 | [Árvores de busca](notes/search-trees.pt-BR.md) | árvores binárias de busca e árvores AVL, a altura delas e as rotações que a mantêm perto de $\log_2 n$ |
 | [Árvores balanceadas](notes/balanced-trees.pt-BR.md) | árvores rubro-negras e árvores B: as regras delas, cada caso das inserções e remoções, e como elas se comparam com as árvores AVL |
 | [Grafos](notes/graphs.pt-BR.md) | buscas em profundidade e em largura, e as árvores geradoras mínimas de Prim e de Kruskal |

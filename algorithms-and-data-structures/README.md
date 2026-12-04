@@ -42,6 +42,7 @@ commands.
 | [Queues and heaps](notes/queues-and-heaps.md) | queues and deques on a circular array, binary heaps as priority queues, building one in linear time, and heapsort |
 | [Sorting and searching](notes/sorting-and-searching.md) | insertion, selection, merge and quick sort, binary search and a hash table with chaining, as the programs of this area do them |
 | [Analysis of algorithms](notes/algorithm-analysis.md) | O, Omega and Theta, recurrences by substitution, by the recursion tree and by the master theorem, and amortised analysis, each prediction next to a measurement |
+| [Dynamic programming, greedy choices and divide and conquer](notes/dynamic-programming-and-greedy.md) | states and the order of a table, with the edit distance and two ways to shrink it, the exchange argument of a greedy rule and the rules it refutes, and a division in quarters |
 | [Search trees](notes/search-trees.md) | binary search trees and AVL trees, their height and the rotations that keep it near $\log_2 n$ |
 | [Balanced trees](notes/balanced-trees.md) | red-black trees and B-trees: their rules, each case of their insertions and removals, and how they compare with AVL trees |
 | [Graphs](notes/graphs.md) | depth-first and breadth-first search, and Prim's and Kruskal's minimum spanning trees |

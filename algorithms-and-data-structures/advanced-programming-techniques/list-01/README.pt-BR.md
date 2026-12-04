@@ -17,7 +17,7 @@ o número do seu problema.
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solução | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solução | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | solução | 1 |
-| UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | esboço | 1 |
+| UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | solução | 1 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
@@ -66,6 +66,13 @@ para a frente, a partir da última célula, sempre a devolve. A resposta é K, o
 
 **Técnica:** cada célula é comparada com a que está à mesma distância do fim e com a do outro lado da
 diagonal; O(n) para n caracteres.
+
+### UVa 11498: Division of Nlogonia
+
+Um ponto de divisão separa um plano em quatro países por uma linha norte-sul e uma leste-oeste. Para cada
+residência, a resposta diz em que país ela está, pelas iniciais, ou que ela está numa divisa.
+
+**Técnica:** os sinais das duas diferenças até o ponto de divisão; O(1) para uma residência.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

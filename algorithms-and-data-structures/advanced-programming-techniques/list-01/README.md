@@ -17,7 +17,7 @@ number of its problem.
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solution | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | solution | 1 |
-| UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | stub | 1 |
+| UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | solution | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
@@ -66,6 +66,13 @@ fewer than 10 000 characters.
 
 **Technique:** each cell is compared with the one at the same distance from the end and with the one across
 the diagonal; O(n) for n characters.
+
+### UVa 11498: Division of Nlogonia
+
+A division point splits a plane into four countries by a north-south line and an east-west line. For each
+residence, the answer says in which country it is, by its initials in Portuguese, or that it is on a border.
+
+**Technique:** the signs of the two differences to the division point; O(1) for a residence.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

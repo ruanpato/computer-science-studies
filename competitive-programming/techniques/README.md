@@ -76,6 +76,7 @@ Solutions:
 - URI 1150: [C](../uri-online-judge/c/1150.c)
 - URI 2717: [Python](../uri-online-judge/python/2717.py)
 - URI 2766: [C](../uri-online-judge/c/2766.c)
+- UVa 11498: [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp)
 
 ### Mathematics: sequences and formulas
 
@@ -199,7 +200,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 
 | List | Topic of the list | Files |
 |---|---|---|
-| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp), [UVa 11498](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |
+| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | Fenwick trees and union-find | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1215](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1215.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp), [URI 2018](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_2018.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, greedy algorithms, divide and conquer | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 183](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
 | [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | graphs | [UVa 1174](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp), [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
@@ -320,7 +321,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | UVa | 10600 | list topic: graphs | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) (does not compile) |
 | UVa | 11221 | Strings | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
 | UVa | 11380 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) (does not compile) |
-| UVa | 11498 | list topic: ad hoc | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) (stub) |
+| UVa | 11498 | Ad hoc: conditions and loops | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |
 <!-- build_index.py writes up to here -->
 
 ## How to run

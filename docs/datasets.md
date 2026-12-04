@@ -85,6 +85,10 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `piper-cadu-config` | CC0-1.0 | [model card of the voice at the revision fetched](https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD) | [speech synthesis](../self-study/speech/synthesis/README.md): the configuration of that voice, with its table of phones, 6,256 bytes |
 | `coqui-pt-voice` | BSD-3-Clause for the original model; none stated for the conversion | [catalogue of models of Coqui TTS](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json) | [speech synthesis](../self-study/speech/synthesis/README.md): the Portuguese model `tts_models/pt/cv/vits` of Coqui TTS converted to ONNX, 71,024,123 bytes |
 | `coqui-pt-tokens` | BSD-3-Clause for the original model; none stated for the conversion | [catalogue of models of Coqui TTS](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json) | [speech synthesis](../self-study/speech/synthesis/README.md): the table of the characters that the model reads, 1,410 bytes |
+| `ons-load-curve-2016` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2016 in the four subsystems of the Brazilian power system, 1,538,249 bytes |
+| `ons-load-curve-2017` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2017 in the four subsystems of the Brazilian power system, 1,535,067 bytes |
+| `ons-load-curve-2018` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2018 in the four subsystems of the Brazilian power system, 1,535,696 bytes |
+| `ons-load-curve-2019` | CC BY | [ONS open data portal, Curva de Carga Horária](https://dados.ons.org.br/dataset/curva-carga) | [time series stored in a database](../self-study/machine-learning/time-series/README.md): the mean load of each hour of 2019 in the four subsystems of the Brazilian power system, 1,536,600 bytes |
 
 The six `fsdd-digit-*` entries are single recordings from release v1.0.10 of the Free Spoken Digit Dataset
 (FSDD), published on GitHub as `Jakobovski/free-spoken-digit-dataset`: one spoken digit (0, 2, 3, 5, 7 and
@@ -224,6 +228,14 @@ at the revision `9092b0c5e3717b6c61ae563cfd98dc86cc536b3a`: a conversion to ONNX
 Coqui TTS, trained on the Portuguese part of Common Voice. The catalogue of Coqui, read on 2026-12-02, gives the
 BSD-3-Clause licence to the original model; the page of the conversion states none, so the files are fetched and never
 committed. No sound made by a voice is committed either.
+
+The four `ons-load-curve-*` entries are the files of 2016 to 2019 of the hourly load curve (*Curva de Carga Horária*)
+published by ONS, the Operador Nacional do Sistema Elétrico, in its open data portal. Each row has a subsystem, an hour of
+the clock of Brasília and a load in mean megawatts. The licence was read on 2026-12-04 in the legal notice of the portal:
+Creative Commons Attribution (CC BY), without a version, which asks to name ONS as the source and to say what was changed.
+The files are fetched and not changed; the work converts the hours to UTC and does not load the hours without a value. ONS
+says that published data can be corrected later, so a checksum may stop matching. The credit: Operador Nacional do Sistema
+Elétrico (ONS), Curva de Carga Horária, https://dados.ons.org.br/dataset/curva-carga.
 
 ## Datasets that come with a library
 

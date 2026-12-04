@@ -222,7 +222,8 @@ model.coef_, model.intercept_, model.predict(X_new)
 ```
 
 A [validação de modelos](../model-validation/README.pt-BR.md) ajusta os seus polinômios assim, e mostra o viés e a
-variância dos mínimos quadrados e da Ridge.
+variância dos mínimos quadrados e da Ridge. O trabalho de
+[séries temporais](../time-series/README.pt-BR.md) prevê com uma reta sobre valores passados.
 
 ## Referências
 

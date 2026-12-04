@@ -40,6 +40,10 @@ The simulator, the key-value store and the transaction engine need no service: `
 `./run databases/lsm-store demo` and `./run databases/transactions demo` show what they do. The graphs need Neo4j,
 which `./run databases/graph-database demo` starts.
 
+The `postgres` service has the TimescaleDB extension. [Time series stored in a database](../self-study/machine-learning/time-series/README.md),
+in the self-study area, uses it: a hypertable, a load that can be repeated, window queries, gap filling and a continuous
+aggregate.
+
 On Windows PowerShell, use `.\run.ps1` with the same arguments.
 
 The full explanation is in six notes:

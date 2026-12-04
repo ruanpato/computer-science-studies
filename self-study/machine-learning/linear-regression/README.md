@@ -214,7 +214,7 @@ model.coef_, model.intercept_, model.predict(X_new)
 ```
 
 [Model validation](../model-validation/README.md) fits its polynomials this way, and shows the bias and the variance
-of least squares and Ridge.
+of least squares and Ridge. [Time series](../time-series/README.md) forecasts with a line on past values.
 
 ## References
 

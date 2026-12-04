@@ -41,6 +41,11 @@ O simulador, o armazenamento chave-valor e o motor de transações não precisam
 `./run databases/dbms-simulator demo`, `./run databases/lsm-store demo` e `./run databases/transactions demo` mostram o que
 eles fazem. Os grafos precisam do Neo4j, que `./run databases/graph-database demo` sobe.
 
+O serviço `postgres` tem a extensão TimescaleDB. O trabalho
+[séries temporais guardadas num banco de dados](../self-study/machine-learning/time-series/README.pt-BR.md), da área de estudo
+por conta própria, usa a extensão: uma hypertable, uma carga que pode ser repetida, consultas com janela, preenchimento de
+lacunas e um agregado contínuo.
+
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 
 A explicação completa está em seis textos:

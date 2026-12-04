@@ -10,7 +10,7 @@ arquivo tem no nome o seu juiz e o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1148](https://judge.beecrowd.com/en/problems/view/1148) | Países em Guerra | [`uri_1148.cpp`](uri_1148.cpp) | solução | 1 |
 | URI | [1391](https://judge.beecrowd.com/en/problems/view/1391) | Quase Menor Caminho | [`uri_1391.cpp`](uri_1391.cpp) | solução | 2 |
-| URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | não compila | 0 |
+| URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solução | 1 |
 | URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | não compila | 0 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | não compila | 0 |
 
@@ -33,6 +33,15 @@ até 100 perguntas é o menor tempo de uma cidade a outra, ou uma mensagem quand
 **Técnica:** componentes fortemente conexas, para que cada país vire um vértice, e depois o algoritmo de
 Dijkstra para cada pergunta; O(n^2) para uma pergunta sobre n cidades, com uma matriz em vez de fila de
 prioridade porque todo par pode ter um acordo.
+
+### URI 1423: A aventura de Super Mário
+
+Um mapa tem até 50 vilas e 50 castelos ligados por ruas. A pé, cada unidade de comprimento leva uma unidade de
+tempo. Botas mágicas percorrem até L unidades em tempo zero, no máximo K vezes, de um lugar a outro, e nunca
+passam de um castelo. A resposta é o menor tempo do último castelo até a vila 1.
+
+**Técnica:** o algoritmo de Floyd-Warshall por todos os lugares, para as caminhadas, e só pelas vilas, para as
+corridas, e depois o melhor tempo até cada lugar com mais um uso das botas; O(n^3 + K n^2) para n lugares.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

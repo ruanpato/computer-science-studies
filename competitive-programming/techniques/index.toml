@@ -24,7 +24,7 @@ stub = [
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
-    "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp", "apt:list-08/uri_1972.cpp",
+    "apt:list-08/uri_1655.cpp", "apt:list-08/uri_1972.cpp",
     "apt:list-09/uri_1362.cpp", "apt:list-09/uri_1447.cpp", "apt:list-09/uri_1490.cpp",
     "apt:list-09/uri_2914.cpp",
     "apt:list-12/uri_1406.cpp", "apt:list-12/uri_1859.cpp",

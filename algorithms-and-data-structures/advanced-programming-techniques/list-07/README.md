@@ -9,7 +9,7 @@ problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solution | 1 |
-| UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | does not compile | 0 |
+| UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solution | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | does not compile | 0 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | does not compile | 0 |
 
@@ -30,6 +30,15 @@ them. The answer is the lowest total cost of a set of links that joins all the c
 
 **Technique:** minimum spanning tree with Kruskal's algorithm and union-find, and a map from names to numbers;
 O(n log n) for n links.
+
+### UVa 10147: Highways
+
+Up to 750 towns are points on a plane, and some pairs already have a highway. The answer is a set of new
+straight highways, with the lowest total length, that makes every town reachable from every other, or a
+message when none is needed. Any set with the lowest length is accepted.
+
+**Technique:** minimum spanning tree with Prim's algorithm, where the highways that exist have length zero,
+and lengths compared by their squares; O(n^2) for n towns.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

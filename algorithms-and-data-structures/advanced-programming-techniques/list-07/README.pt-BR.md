@@ -9,7 +9,7 @@ seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solução | 1 |
-| UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | não compila | 0 |
+| UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solução | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | não compila | 0 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | não compila | 0 |
 
@@ -30,6 +30,15 @@ resposta é o menor custo total de um conjunto de ligações que une todas as ci
 
 **Técnica:** árvore geradora mínima com o algoritmo de Kruskal e união e busca, e um mapa de nomes para
 números; O(n log n) para n ligações.
+
+### UVa 10147: Highways
+
+Até 750 cidades são pontos num plano, e alguns pares já têm uma estrada. A resposta é um conjunto de estradas
+retas novas, com o menor comprimento total, que deixa toda cidade alcançável a partir de qualquer outra, ou
+uma mensagem quando não falta nenhuma. Qualquer conjunto com o menor comprimento é aceito.
+
+**Técnica:** árvore geradora mínima com o algoritmo de Prim, em que as estradas que existem têm comprimento
+zero, e comprimentos comparados pelos quadrados; O(n^2) para n cidades.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

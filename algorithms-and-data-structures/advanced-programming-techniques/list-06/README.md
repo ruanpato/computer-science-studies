@@ -8,7 +8,7 @@ the number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto |  | no file |  |
+| URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solution | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas |  | no file |  |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | no file |  |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | no file |  |
@@ -25,6 +25,17 @@ the number of its problem.
 ## The problems
 
 What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1298: Corrija o labirinto
+
+A pond is a grid of 2N rows and 2N + 1 columns of cells, with a barrier two metres long at fixed points, where
+each one can be turned between vertical and horizontal. A machine has to go from the top left cell to the
+bottom left one through every cell exactly once. The answer is the fewest barriers to turn, for N up to 300.
+
+**Technique:** spanning tree, with union-find: a barrier is an edge of one of two graphs, each the dual of the
+other, depending on how it is turned, and the machine can pass when those of the first graph form a spanning
+tree. The program keeps as many of them as a forest takes; O(N^2) barriers, each with two searches of almost
+constant time.
 
 ### UVa 10765: Doves and bombs
 

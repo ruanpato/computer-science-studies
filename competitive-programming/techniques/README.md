@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 159 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 160 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -239,6 +239,7 @@ When everything has to be joined at the lowest total cost, or groups merge over 
 
 Solutions:
 
+- URI 1298: [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp)
 - URI 1835: [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp)
 - UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
 - UVa 10147: [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp)
@@ -325,6 +326,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1266 | Ad hoc: conditions and loops | C++ | [list-01/uri_1266.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp) |
 | URI | 1272 | Strings | C | [C](../uri-online-judge/c/1272.c) |
 | URI | 1284 | list topic: not given | C++ | [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp) (stub) |
+| URI | 1298 | Graphs: spanning trees and union-find | C++ | [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp) |
 | URI | 1323 | list topic: not given | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) (stub) |
 | URI | 1356 | list topic: not given | C++ | [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp) (stub) |
 | URI | 1362 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp) (does not compile) |

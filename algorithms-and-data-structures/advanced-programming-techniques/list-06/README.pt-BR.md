@@ -8,7 +8,7 @@ o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto |  | sem arquivo |  |
+| URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solução | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas |  | sem arquivo |  |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | sem arquivo |  |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | sem arquivo |  |
@@ -25,6 +25,18 @@ o número do seu problema.
 ## Os problemas
 
 O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1298: Corrija o labirinto
+
+Um tanque é uma malha de 2N linhas e 2N + 1 colunas de células, com barreiras de dois metros em pontos fixos,
+em que cada uma pode ficar na vertical ou na horizontal. Uma máquina precisa ir da célula de cima à esquerda
+até a de baixo à esquerda passando por cada célula exatamente uma vez. A resposta é o menor número de
+barreiras a virar, para N até 300.
+
+**Técnica:** árvore geradora, com união e busca: uma barreira é uma aresta de um de dois grafos, cada um o
+dual do outro, conforme a posição dela, e a máquina passa quando as do primeiro grafo formam uma árvore
+geradora. O programa mantém tantas delas quantas cabem numa floresta; O(N^2) barreiras, cada uma com duas
+buscas de tempo quase constante.
 
 ### UVa 10765: Doves and bombs
 

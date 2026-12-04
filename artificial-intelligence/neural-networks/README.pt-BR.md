@@ -15,7 +15,8 @@ mão e veja a perda cair. O pacote `neuralnet` foi feito para ser importado por 
 | Roda em | `python` |
 
 Python e NumPy foram escolhidos porque cada fórmula da retropropagação é uma operação de vetores no NumPy, e
-porque o detector de palavras-chave previsto para os estudos de voz pode então importar a rede como pacote.
+porque o [detector de palavras-chave](../../self-study/speech/keyword-spotting/README.pt-BR.md) dos estudos de voz
+importa a rede como pacote.
 
 ## O que pede
 

@@ -143,7 +143,8 @@ any input. `python -m speech_signal mfcc <input> --csv <file>` writes the coeffi
 another language.
 
 [Offline speech recognition](../recognition/README.md) reads its recordings with `wav` and plays the kettle of
-`synth` to its recognisers.
+`synth` to its recognisers. [Keyword spotting](../keyword-spotting/README.md) gives the MFCCs of `features` to a small
+network.
 
 ## Tests
 

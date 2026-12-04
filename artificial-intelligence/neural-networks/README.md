@@ -15,7 +15,8 @@ watch the loss fall. The `neuralnet` package is built to be imported by other wo
 | Runs in | `python` |
 
 Python and NumPy were chosen because each formula of backpropagation is one array operation in NumPy, and
-because the keyword spotter planned for the speech studies can then import the network as a package.
+because the [keyword spotter](../../self-study/speech/keyword-spotting/README.md) of the speech studies imports the network as
+a package.
 
 ## What it asks
 

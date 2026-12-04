@@ -146,7 +146,8 @@ qualquer entrada. `python -m speech_signal mfcc <entrada> --csv <arquivo>` grava
 programa em outra linguagem.
 
 O [reconhecimento de fala sem internet](../recognition/README.pt-BR.md) lê as suas gravações com `wav` e toca a
-chaleira de `synth` para os seus reconhecedores.
+chaleira de `synth` para os seus reconhecedores. A [detecção de palavras-chave](../keyword-spotting/README.pt-BR.md)
+dá os MFCC de `features` a uma rede pequena.
 
 ## Testes
 

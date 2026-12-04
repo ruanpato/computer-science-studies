@@ -437,10 +437,13 @@ $ python3 build_index.py --check
 
 ## Concepts
 
-Each technique of the index has one or two sentences on when it applies. For the graph searches and
-spanning trees that the graph lists of advanced programming techniques study, the full explanation is in
-[Graphs](../../algorithms-and-data-structures/notes/graphs.md). The other techniques have no concept note
-of their own in this repository yet.
+Each technique of the index has a few sentences on when it applies. The full explanation of some of them is in
+the notes of algorithms and data structures: [dynamic programming, greedy choices and divide and
+conquer](../../algorithms-and-data-structures/notes/dynamic-programming-and-greedy.md),
+[graphs](../../algorithms-and-data-structures/notes/graphs.md), for the searches and the spanning trees,
+[shortest paths](../../algorithms-and-data-structures/notes/shortest-paths.md) and [maximum
+flow](../../algorithms-and-data-structures/notes/maximum-flow.md). The other techniques have no concept note
+of their own in this repository.
 
 ## Tests
 

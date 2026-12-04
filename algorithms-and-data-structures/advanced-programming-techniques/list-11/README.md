@@ -14,11 +14,10 @@ the number of its problem.
 | URI | [1634](https://judge.beecrowd.com/en/problems/view/1634) | Outra Loteria | [`uri_1634.cpp`](uri_1634.cpp) | solution | 1 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) | Par ou Ímpar 2.0 | [`uri_1904.cpp`](uri_1904.cpp) | solution | 5 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, except 1602 and 1634, which have test cases only, and were not
+  sent to the judges.
+- The pages of beecrowd ask for a sign-in.
 
 ## The problems
 

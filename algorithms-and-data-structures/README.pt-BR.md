@@ -2,11 +2,11 @@
 
 # Algoritmos e estruturas de dados
 
-Programas em C, C++ e Python dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico da
-linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos,
-árvores geradoras mínimas, caminhos mínimos, fluxos e colorações, a análise de algoritmos ao lado de medidas, e problemas de juízes
-online sobre algoritmos gulosos, fluxos e teoria dos números. Cada pasta abaixo é um trabalho, com o seu README e
-os seus testes.
+Programas em C, C++ e Python dos primeiros laços e vetores até os grafos: listas de exercícios sobre o básico
+da linguagem, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps e árvores, buscas em grafos,
+árvores geradoras mínimas, caminhos mínimos, fluxos e colorações, a análise de algoritmos ao lado de medidas,
+e problemas de juízes online, de algoritmos gulosos e programação dinâmica a fluxos, contagem e cadeias de
+caracteres. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|

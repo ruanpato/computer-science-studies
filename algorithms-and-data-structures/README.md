@@ -2,10 +2,11 @@
 
 # Algorithms and data structures
 
-Programs in C, C++ and Python from first loops and arrays to graphs: exercise lists on the basics of the language,
-stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches, minimum spanning
-trees, shortest paths, flows and colourings, the analysis of algorithms next to measurements, and judge problems on greedy
-algorithms, flows and number theory. Each folder below is a work of its own, with its README and its tests.
+Programs in C, C++ and Python from first loops and arrays to graphs: exercise lists on the basics of the
+language, stacks, queues, linked lists, sorting, searching, hashing, heaps and trees, graph searches, minimum
+spanning trees, shortest paths, flows and colourings, the analysis of algorithms next to measurements, and
+judge problems from greedy algorithms and dynamic programming to flows, counting and strings. Each folder
+below is a work of its own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|

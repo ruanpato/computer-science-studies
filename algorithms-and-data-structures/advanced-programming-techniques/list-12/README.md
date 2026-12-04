@@ -15,12 +15,10 @@ number of its problem.
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | solution | 3 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`list-11/uri_1904.cpp`](../list-11/uri_1904.cpp) | solution | 5 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, and were not sent to the judges.
 - A row with no title is a problem the list does not name; its solution is in [list 11](../list-11/README.md).
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- The pages of beecrowd ask for a sign-in.
 
 ## The problems
 

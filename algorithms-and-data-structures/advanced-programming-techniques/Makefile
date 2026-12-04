@@ -8,7 +8,7 @@ CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
 KNOWN_WARNINGS := $(shell cat tests/known-warnings.txt 2>/dev/null)
 werror = $(if $(filter $(1),$(KNOWN_WARNINGS)),,-Werror)
 
-# Files that do not compile: unfinished stubs without a main or with a syntax error, and a draft.
+# The file that does not compile: a draft that calls functions it does not define.
 BROKEN := lesson-09/uva_109.cpp
 
 SOURCES := $(filter-out $(BROKEN),$(wildcard lesson-*/*.cpp list-*/*.cpp))

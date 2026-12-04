@@ -438,10 +438,13 @@ $ python3 build_index.py --check
 
 ## Conceitos
 
-Cada técnica do índice tem uma ou duas frases sobre quando se aplica. Para as buscas em grafos e as
-árvores geradoras que as listas de grafos de técnicas avançadas de programação estudam, a explicação
-completa está em [Grafos](../../algorithms-and-data-structures/notes/graphs.pt-BR.md). As outras técnicas
-ainda não têm um texto de conceitos próprio neste repositório.
+Cada técnica do índice tem algumas frases sobre quando se aplica. A explicação completa de algumas delas está
+nos textos de algoritmos e estruturas de dados: [programação dinâmica, escolhas gulosas e divisão e
+conquista](../../algorithms-and-data-structures/notes/dynamic-programming-and-greedy.pt-BR.md),
+[grafos](../../algorithms-and-data-structures/notes/graphs.pt-BR.md), para as buscas e as árvores geradoras,
+[caminhos mínimos](../../algorithms-and-data-structures/notes/shortest-paths.pt-BR.md) e [fluxo
+máximo](../../algorithms-and-data-structures/notes/maximum-flow.pt-BR.md). As outras técnicas não têm um texto
+de conceitos próprio neste repositório.
 
 ## Testes
 

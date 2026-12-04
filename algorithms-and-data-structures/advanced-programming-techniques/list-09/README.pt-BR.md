@@ -15,12 +15,10 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solução | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) | Procurando pelo Fator de Risco | [`uri_2914.cpp`](uri_2914.cpp) | solução | 2 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
+- A lista não dá o 2914, que é um arquivo desta pasta; o título dele é o do juiz.
+- Os links do UVa abrem o PDF do problema, e as páginas do beecrowd pedem login.
 
 ## Os problemas
 

@@ -15,12 +15,10 @@ número do seu problema.
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | solução | 2 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`list-05/uri_1475.cpp`](../list-05/uri_1475.cpp) | solução | 1 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
 - Uma linha sem título é um problema que a lista não dá; a solução dele está na [lista 5](../list-05/README.pt-BR.md).
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- As páginas do beecrowd pedem login.
 
 ## Os problemas
 

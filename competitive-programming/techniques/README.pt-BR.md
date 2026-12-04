@@ -194,6 +194,7 @@ Soluções:
 - URI 1215: [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp)
 - URI 1356: [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp)
 - URI 1477: [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp)
+- URI 1491: [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp)
 - URI 1587: [list-03/uri_1587.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp)
 - URI 1804: [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp)
 - URI 1861: [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp)
@@ -278,7 +279,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
+| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Índice por problema
 
@@ -355,7 +356,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1475 | Programação dinâmica; tema da lista: não informado | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
 | URI | 1477 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | Grafos: fluxos e emparelhamentos | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
-| URI | 1491 | tema da lista: não informado | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) (esboço) |
+| URI | 1491 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) |
 | URI | 1578 | Entrada, saída e aritmética | C++ | [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp) |
 | URI | 1580 | Matemática: sequências, fórmulas e contagem | C++ | [list-10/uri_1580.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp) |
 | URI | 1587 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1587.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp) |

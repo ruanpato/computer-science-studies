@@ -11,7 +11,7 @@ número do seu problema.
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solução | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solução | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solução | 1 |
-| URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | esboço | 0 |
+| URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | solução | 1 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | não compila | 0 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | esboço | 0 |
 
@@ -54,6 +54,17 @@ que encontra só ela, e a resposta é a menor soma dos comprimentos desses peda�
 **Técnica:** todo conjunto de artistas que ficam, cada um numa só música, já que um artista de duas músicas
 não encontra nenhuma sozinha; para cada conjunto, a música que economiza mais letras mantém o artista. O(n^2
 l^4 + 2^a n l^2) para n músicas, a artistas e nomes de l letras.
+
+### URI 1491: Linguagem de Blogger
+
+Um texto de até 100 000 letras mistura maiúsculas e minúsculas, e uma palavra T tem até 5 letras. Cada uma de
+até 100 000 seleções pega um trecho do texto, e a resposta é o maior número de letras na caixa errada entre os
+lugares do trecho em que T aparece em qualquer caixa, ou -1 quando não aparece. Depois a caixa do trecho
+inteiro é invertida.
+
+**Técnica:** árvore de segmentos com o menor e o maior número de letras erradas, que se trocam quando uma
+ocorrência é invertida inteira, e uma árvore de Fenwick para as ocorrências que uma ponta do trecho corta;
+O((p + n t^2) log p) para p letras, n seleções e t letras em T.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

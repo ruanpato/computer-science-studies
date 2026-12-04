@@ -11,7 +11,7 @@ number of its problem.
 | URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solution | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solution | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solution | 1 |
-| URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | stub | 0 |
+| URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | solution | 1 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | does not compile | 0 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | stub | 0 |
 
@@ -54,6 +54,17 @@ that finds only that song, and the answer is the lowest sum of the lengths of th
 **Technique:** every set of artists that stay, each in a single song, since an artist of two songs finds
 neither alone; for each set, the song that saves the most letters keeps its artist. O(n^2 l^4 + 2^a n l^2) for
 n songs, a artists and names of l letters.
+
+### URI 1491: Linguagem de Blogger
+
+A text of up to 100 000 letters mixes upper and lower case, and a word T has up to 5 letters. Each of up to
+100 000 selections takes a stretch of the text, and the answer is the most letters in the wrong case among the
+places of the stretch where T occurs in any case, or -1 where it does not occur. Then the case of the whole
+stretch is inverted.
+
+**Technique:** segment tree with the fewest and the most wrong letters, which swap when an occurrence is
+inverted as a whole, and a Fenwick tree for the occurrences that an end of the stretch cuts; O((p + n t^2) log
+p) for p letters, n selections and t letters in T.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

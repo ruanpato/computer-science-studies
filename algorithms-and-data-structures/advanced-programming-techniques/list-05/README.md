@@ -8,7 +8,7 @@ number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solution | 1 |
+| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solution | 2 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solution | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solution | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solution | 2 |

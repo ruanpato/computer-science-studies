@@ -13,7 +13,7 @@ number of its problem.
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solution | 1 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | solution | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | solution | 2 |
-| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
+| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 2 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solution | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | solution | 1 |

@@ -9,7 +9,7 @@ number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solution | 1 |
-| URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka |  | no file |  |
+| URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solution | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | no file |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | no file |  |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | no file |  |
@@ -33,6 +33,17 @@ chosen regions counts twice.
 
 **Technique:** dynamic programming, as in the subset sum: a bitset holds the sums the regions seen so far can
 make, and a shift adds the next region to all of them; O(R K / w) for R regions and words of w bits.
+
+### URI 1210: Produção Ótima de Ótima Vodka
+
+A factory uses one still, whose upkeep for a year and whose resale price depend on its age. At the start of a
+year it can be sold for a new one, and at its age limit it has to be. The answer is the lowest cost of N
+years, up to 2000, and the years of the replacements; among the plans that tie, the one that replaces as early
+as possible and as often as possible.
+
+**Technique:** dynamic programming over the year and the age of the still, from the last year back; going
+forward, the still is replaced whenever that costs no more than keeping it; O(N M) for stills that last M
+years.
 
 ### UVa 10131: Is Bigger Smarter?
 

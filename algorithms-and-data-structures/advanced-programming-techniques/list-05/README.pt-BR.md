@@ -9,7 +9,7 @@ seu juiz e o número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solução | 1 |
-| URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka |  | sem arquivo |  |
+| URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solução | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | sem arquivo |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | sem arquivo |  |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | sem arquivo |  |
@@ -33,6 +33,17 @@ regiões escolhidas conta duas vezes.
 
 **Técnica:** programação dinâmica, como na soma de subconjuntos: um bitset guarda as somas que as regiões já
 vistas fazem, e um deslocamento soma a próxima região a todas; O(R K / w) para R regiões e palavras de w bits.
+
+### URI 1210: Produção Ótima de Ótima Vodka
+
+Uma fábrica usa um destilador, cuja manutenção de um ano e cujo preço de revenda dependem da idade. No começo
+de um ano ele pode ser trocado por um novo, e na idade limite tem de ser. A resposta é o menor custo de N
+anos, até 2000, e os anos das trocas; entre os planos empatados, o que troca o mais cedo possível e sempre que
+possível.
+
+**Técnica:** programação dinâmica sobre o ano e a idade do destilador, do último ano para trás; indo para a
+frente, ele é trocado sempre que isso não custa mais do que mantê-lo; O(N M) para destiladores que duram M
+anos.
 
 ### UVa 10131: Is Bigger Smarter?
 

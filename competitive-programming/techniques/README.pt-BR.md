@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 155 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 156 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -218,6 +218,7 @@ Quando a melhor resposta de uma entrada é feita das melhores respostas de entra
 Soluções:
 
 - URI 1203: [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp)
+- URI 1210: [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp)
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
 ### Grafos: buscas em largura e em profundidade
@@ -311,6 +312,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1153 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1153.c) |
 | URI | 1165 | Teoria dos números | C | [C](../uri-online-judge/c/1165.c) |
 | URI | 1203 | Programação dinâmica | C++ | [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp) |
+| URI | 1210 | Programação dinâmica | C++ | [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp) |
 | URI | 1215 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp) |
 | URI | 1234 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1234.c) |
 | URI | 1235 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1235.c) |

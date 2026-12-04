@@ -219,6 +219,14 @@ Soluções:
 
 - UVa 10765: [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp)
 
+### Grafos: árvores geradoras e união e busca
+
+Quando é preciso ligar tudo com o menor custo total, ou quando grupos se juntam ao longo do tempo: o algoritmo de Kruskal pega as arestas mais baratas que ligam dois grupos, em O(E log E) com união e busca, e o de Prim faz crescer uma árvore só, em O(V^2) sem heap, o que serve a um grafo completo. A maior aresta da árvore é também o menor limite que liga todos os vértices.
+
+Soluções:
+
+- UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
+
 ### Esboços e rascunhos por lista
 
 Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.
@@ -228,7 +236,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | árvores de Fenwick e união-busca | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1215](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1215.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp), [URI 2018](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_2018.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
-| [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | grafos | [UVa 1174](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp), [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
+| [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | grafos | [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, emparelhamento bipartido, fluxos | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp), [UVa 11380](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) |
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1323](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp), [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp), [URI 1580](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp), [URI 1687](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp), [URI 1839](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
 | [list-11](../../algorithms-and-data-structures/advanced-programming-techniques/list-11) | não informado | [URI 1356](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) |
@@ -338,7 +346,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | UVa | 161 | Simulação | C++ | [list-01/uva_161.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_161.cpp) |
 | UVa | 183 | Divisão e conquista | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) |
 | UVa | 573 | Simulação | C++ | [list-01/uva_573.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_573.cpp) |
-| UVa | 1174 | tema da lista: grafos | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) (não compila) |
+| UVa | 1174 | Grafos: árvores geradoras e união e busca | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) |
 | UVa | 10026 | Algoritmos gulosos | C++ | [list-04/uva_10026.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
 | UVa | 10131 | Programação dinâmica | C++ | [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp) |
 | UVa | 10147 | tema da lista: grafos | C++ | [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp) (não compila) |

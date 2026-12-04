@@ -8,7 +8,7 @@ problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | does not compile | 0 |
+| UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solution | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | does not compile | 0 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | does not compile | 0 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | does not compile | 0 |
@@ -18,6 +18,18 @@ problem.
   folder has no file for it.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### UVa 1174: IP-TV
+
+Links between up to 2000 cities, known by their names, have a cost from 1 to 30, and there are up to 50 000 of
+them. The answer is the lowest total cost of a set of links that joins all the cities.
+
+**Technique:** minimum spanning tree with Kruskal's algorithm and union-find, and a map from names to numbers;
+O(n log n) for n links.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

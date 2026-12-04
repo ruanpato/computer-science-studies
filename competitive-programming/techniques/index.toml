@@ -30,7 +30,6 @@ stub = [
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
     "apt:list-07/uva_10147.cpp", "apt:list-07/uva_10369.cpp", "apt:list-07/uva_10600.cpp",
-    "apt:list-07/uva_1174.cpp",
     "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp",
     "apt:list-08/uri_1972.cpp",
     "apt:list-09/uri_1362.cpp", "apt:list-09/uri_1447.cpp", "apt:list-09/uri_1490.cpp",
@@ -264,6 +263,22 @@ componentes, ciclos, pontes e pontos de articulação, as duas em O(V + E). Os v
 como uma posição num tabuleiro com as chaves que se tem."""
 files = [
     "apt:list-06/uva_10765.cpp",
+]
+
+[[technique]]
+id = "spanning-trees"
+en = "Graphs: spanning trees and union-find"
+pt = "Grafos: árvores geradoras e união e busca"
+when_en = """When everything has to be joined at the lowest total cost, or groups merge over time: \
+Kruskal's algorithm takes the cheapest edges that join two groups, in O(E log E) with union-find, and \
+Prim's grows one tree, in O(V^2) without a heap, which suits a complete graph. The largest edge of the \
+tree is also the smallest limit that joins every vertex."""
+when_pt = """Quando é preciso ligar tudo com o menor custo total, ou quando grupos se juntam ao longo do \
+tempo: o algoritmo de Kruskal pega as arestas mais baratas que ligam dois grupos, em O(E log E) com união \
+e busca, e o de Prim faz crescer uma árvore só, em O(V^2) sem heap, o que serve a um grafo completo. A \
+maior aresta da árvore é também o menor limite que liga todos os vértices."""
+files = [
+    "apt:list-07/uva_1174.cpp",
 ]
 
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.

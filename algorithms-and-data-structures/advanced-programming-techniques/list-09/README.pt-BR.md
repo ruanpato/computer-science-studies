@@ -12,7 +12,7 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | não compila | 0 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | não compila | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | sem arquivo |  |
-| UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | não compila | 0 |
+| UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solução | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | não compila | 0 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -21,6 +21,20 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 - Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### UVa 11380: Down Went The Titanic
+
+Um mapa de até 30 x 30 posições mostra pessoas em cima de gelo flutuante, água que ninguém atravessa, gelo
+flutuante que afunda atrás da primeira pessoa que sai dele, icebergs por onde dá para passar mas não ficar, e
+madeiras grandes onde P pessoas podem ficar. As pessoas andam nas quatro direções, e um gelo ou um iceberg
+aguenta uma de cada vez. A resposta é o maior número de pessoas que terminam numa madeira.
+
+**Técnica:** fluxo máximo com o algoritmo de Dinic, com cada posição dividida em uma entrada e uma saída para
+que o gelo deixe passar uma pessoa; O(E f) para E arestas e f pessoas.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

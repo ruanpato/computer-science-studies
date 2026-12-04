@@ -32,7 +32,7 @@ does-not-compile = [
     "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp",
     "apt:list-08/uri_1972.cpp",
     "apt:list-09/uri_1362.cpp", "apt:list-09/uri_1447.cpp", "apt:list-09/uri_1490.cpp",
-    "apt:list-09/uri_2914.cpp", "apt:list-09/uva_11380.cpp",
+    "apt:list-09/uri_2914.cpp",
     "apt:list-12/uri_1406.cpp", "apt:list-12/uri_1859.cpp",
 ]
 
@@ -279,6 +279,22 @@ maior aresta da árvore é também o menor limite que liga todos os vértices.""
 files = [
     "apt:list-07/uva_10147.cpp", "apt:list-07/uva_10369.cpp", "apt:list-07/uva_10600.cpp",
     "apt:list-07/uva_1174.cpp",
+]
+
+[[technique]]
+id = "flows"
+en = "Graphs: flows and matchings"
+pt = "Grafos: fluxos e emparelhamentos"
+when_en = """When things are assigned to places with limited room, or a network has capacities: a \
+bipartite matching by augmenting paths costs O(VE), and Dinic's algorithm finds a maximum flow through \
+levels of shortest paths. A limit on a vertex becomes an edge between its entrance and its exit, and \
+costs on the edges ask for the cheapest augmenting path."""
+when_pt = """Quando coisas são distribuídas em lugares com espaço limitado, ou uma rede tem capacidades: \
+um emparelhamento bipartido por caminhos aumentantes custa O(VE), e o algoritmo de Dinic encontra um \
+fluxo máximo por níveis de caminhos mínimos. Um limite num vértice vira uma aresta entre a entrada e a \
+saída dele, e custos nas arestas pedem o caminho aumentante mais barato."""
+files = [
+    "apt:list-09/uva_11380.cpp",
 ]
 
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.

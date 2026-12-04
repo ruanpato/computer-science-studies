@@ -12,7 +12,7 @@ named after its judge and the number of its problem.
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | does not compile | 0 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | does not compile | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | no file |  |
-| UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | does not compile | 0 |
+| UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solution | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | does not compile | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -21,6 +21,20 @@ named after its judge and the number of its problem.
 - A row with no title is a file of this folder whose problem the list does not name.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### UVa 11380: Down Went The Titanic
+
+A map of up to 30 x 30 squares shows people standing on floating ice, water that nobody crosses, floating ice
+that drowns behind the first person to leave it, icebergs where one can pass but not stay, and large woods
+where P people can stay. People walk in the four directions, and an ice or an iceberg holds one at a time. The
+answer is the largest number of people that end on a wood.
+
+**Technique:** maximum flow with Dinic's algorithm, with each square split into an entrance and an exit so
+that the ice lets one person through; O(E f) for E edges and f people.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

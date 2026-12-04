@@ -215,7 +215,8 @@ Para um programa em outra linguagem, o `convert` dá o grafo e o `matrix --tsv` 
 separados por tabulações. Um par sem caminho não tem linha, e um que um ciclo negativo estraga tem o custo `-inf`.
 
 [flow-and-colouring](../flow-and-colouring/README.pt-BR.md) é feito assim: ele compila o grafo, os arquivos e os caminhos a partir
-desta pasta.
+desta pasta. O [graph-database](../../../databases/graph-database/README.pt-BR.md) lê em Python a saída de `convert` e de
+`matrix --tsv`.
 
 O heap de `dijkstra()` é o de [data-structures/heap](../../data-structures/heap/README.pt-BR.md), em C. Ele não tem uma operação
 para diminuir a prioridade de um item, então um vértice entra de novo quando o custo dele diminui, e a entrada antiga é pulada

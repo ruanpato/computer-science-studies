@@ -8,6 +8,7 @@ entidade-relacionamento desse esquema, com as formas normais conferidas por um p
 guarda as tabelas em páginas, acha as linhas com uma árvore B+ e conta as páginas que cada consulta lê; um
 armazenamento chave-valor sobre uma árvore LSM, também em C, comparado com essa árvore B+ página a página; e um
 motor de transações em Python, com um log que conserta o banco depois de uma queda e o bloqueio em duas fases.
+Grafos no Neo4j, um banco de grafos, cujas respostas são comparadas com as de programas em C++.
 Os nomes de tabelas, colunas, funções e triggers estão em inglês; as linhas de exemplo estão como foram
 escritas, em português. Cada pasta abaixo é um trabalho, com o seu README, os seus testes e um comando que o
 carrega.
@@ -20,6 +21,7 @@ carrega.
 | [dbms-simulator](dbms-simulator/README.pt-BR.md) | um motor de armazenamento em C: tabelas em arquivos de páginas com slots, valores longos em páginas próprias, um índice em árvore B+, um SQL pequeno e as páginas lidas por cada consulta | `c-cpp` |
 | [lsm-store](lsm-store/README.pt-BR.md) | um armazenamento chave-valor em C: um write-ahead log, uma tabela ordenada na memória, arquivos ordenados que nunca mudam, com filtros de Bloom, intercalações com duas políticas, quedas em cada ponto, e as páginas escritas e lidas ao lado das da árvore B+ | `c-cpp` |
 | [transactions](transactions/README.pt-BR.md) | um log de undo/redo com checkpoints, derrubado e consertado em cada ponto, e o bloqueio em duas fases estrito com escalas e deadlocks | `python` |
+| [graph-database](graph-database/README.pt-BR.md) | caminhos mínimos, componentes conexos e centralidade em Cypher, nos grafos dos programas em C++ e comparados com eles | `c-cpp`, com o serviço `neo4j` |
 
 Na raiz do repositório:
 
@@ -37,11 +39,11 @@ docker compose --profile postgres exec postgres psql -U study triggers
 
 O simulador, o armazenamento chave-valor e o motor de transações não precisam de serviço:
 `./run databases/dbms-simulator demo`, `./run databases/lsm-store demo` e `./run databases/transactions demo` mostram o que
-eles fazem.
+eles fazem. Os grafos precisam do Neo4j, que `./run databases/graph-database demo` sobe.
 
 No Windows PowerShell, use `.\run.ps1` com os mesmos argumentos.
 
-A explicação completa está em cinco textos:
+A explicação completa está em seis textos:
 
 - [DDL, triggers e PL/pgSQL](notes/ddl-triggers-and-plpgsql.pt-BR.md): tabelas e chaves, funções, e o que uma
   trigger pode fazer com a linha que recebe;
@@ -52,7 +54,9 @@ A explicação completa está em cinco textos:
 - [árvores LSM](notes/log-structured-merge-trees.pt-BR.md): a memtable e os arquivos ordenados, o log, as lápides, as
   intercalações, o que elas custam em escritas, leituras e espaço, e quando são melhores que uma árvore B+;
 - [transações, recuperação e travas](notes/transactions-and-recovery.pt-BR.md): o log de undo/redo, a recuperação, os
-  checkpoints, as escalas serializáveis por conflito, o bloqueio em duas fases e os deadlocks.
+  checkpoints, as escalas serializáveis por conflito, o bloqueio em duas fases e os deadlocks;
+- [bancos de grafos](notes/graph-databases.pt-BR.md): o grafo de propriedades, consultas como padrões, caminhos com menos
+  arestas e de menor custo, componentes e centralidade.
 
 Os livros, artigos e manuais estão nas [referências de bancos de dados](../docs/references/databases.md).
 

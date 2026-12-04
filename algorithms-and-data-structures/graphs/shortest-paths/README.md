@@ -214,7 +214,7 @@ For a program in another language, `convert` gives the graph and `matrix --tsv` 
 cost separated by tabs. A pair without a path has no line, and one that a negative cycle spoils has the cost `-inf`.
 
 [flow-and-colouring](../flow-and-colouring/README.md) is built this way: it compiles the graph, its files and the paths from this
-folder.
+folder. [graph-database](../../../databases/graph-database/README.md) reads the output of `convert` and `matrix --tsv` in Python.
 
 The heap of `dijkstra()` is the one of [data-structures/heap](../../data-structures/heap/README.md), in C. It has no operation
 to lower the priority of an item, so a vertex goes in again when its cost goes down, and the old entry is skipped when it

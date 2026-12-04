@@ -7,7 +7,8 @@ changes to a table, raise salaries and take the seats of a flight booking. The e
 schema, with its normal forms checked by a program. A DBMS simulator in C, which keeps
 its tables in pages, finds rows with a B+ tree and counts the pages that each query reads; a key-value
 store on an LSM-tree, also in C, compared with that B+ tree page by page; and a transaction
-engine in Python, with a log that repairs the database after a crash and two-phase locking. The names of
+engine in Python, with a log that repairs the database after a crash and two-phase locking. Graphs in Neo4j, a graph
+database, whose answers are compared with those of C++ programs. The names of
 tables, columns, functions and triggers are in English; the sample rows are as written, in Portuguese. Each
 folder below is a work of its own, with its README, its tests and a command that loads it.
 
@@ -19,6 +20,7 @@ folder below is a work of its own, with its README, its tests and a command that
 | [dbms-simulator](dbms-simulator/README.md) | a storage engine in C: tables in files of pages with slots, long values in pages of their own, a B+ tree index, a small SQL and the pages read by each query | `c-cpp` |
 | [lsm-store](lsm-store/README.md) | a key-value store in C: a write-ahead log, a sorted table in memory, sorted files that never change, with Bloom filters, merges with two policies, crashes at every point, and the pages written and read next to those of the B+ tree | `c-cpp` |
 | [transactions](transactions/README.md) | an undo/redo log with checkpoints, crashed and repaired at every point, and strict two-phase locking with schedules and deadlocks | `python` |
+| [graph-database](graph-database/README.md) | shortest paths, connected components and centrality in Cypher, on the graphs of the C++ programs and compared with them | `c-cpp`, with the `neo4j` service |
 
 From the root of the repository:
 
@@ -35,11 +37,12 @@ docker compose --profile postgres exec postgres psql -U study triggers
 ```
 
 The simulator, the key-value store and the transaction engine need no service: `./run databases/dbms-simulator demo`,
-`./run databases/lsm-store demo` and `./run databases/transactions demo` show what they do.
+`./run databases/lsm-store demo` and `./run databases/transactions demo` show what they do. The graphs need Neo4j,
+which `./run databases/graph-database demo` starts.
 
 On Windows PowerShell, use `.\run.ps1` with the same arguments.
 
-The full explanation is in five notes:
+The full explanation is in six notes:
 
 - [DDL, triggers and PL/pgSQL](notes/ddl-triggers-and-plpgsql.md): tables and keys, functions, and what a
   trigger can do with the row it receives;
@@ -50,7 +53,9 @@ The full explanation is in five notes:
 - [log-structured merge trees](notes/log-structured-merge-trees.md): the memtable and the sorted files, the log, tombstones,
   merges, what they cost in writes, reads and space, and when they are better than a B+ tree;
 - [transactions, recovery and locks](notes/transactions-and-recovery.md): the undo/redo log, recovery, checkpoints,
-  conflict-serialisable schedules, two-phase locking and deadlocks.
+  conflict-serialisable schedules, two-phase locking and deadlocks;
+- [graph databases](notes/graph-databases.md): the property graph, queries as patterns, paths with the fewest edges and
+  with the lowest cost, components and centrality.
 
 The books, papers and manuals are in the [databases references](../docs/references/databases.md).
 

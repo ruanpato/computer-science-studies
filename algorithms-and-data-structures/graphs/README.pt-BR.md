@@ -37,6 +37,5 @@ converte as matrizes para ele, para um programa que precise ler os grafos desses
 
 - No [protocolo de roteamento](../../computer-networks/routing-protocol/README.pt-BR.md) da área de redes de computadores,
   cada roteador acha os seus caminhos mínimos a partir dos custos que os vizinhos lhe contam.
-- Um estudo de algoritmos de grafos num banco de dados de grafos, o Neo4j, está planejado na área de bancos
-  de dados: ele carrega os grafos desses trabalhos e compara os resultados das consultas com os programas
-  daqui.
+- [Algoritmos de grafos num banco de grafos](../../databases/graph-database/README.pt-BR.md), na área de bancos de dados,
+  carrega os grafos destes trabalhos no Neo4j e compara as respostas das consultas com as dos programas daqui.

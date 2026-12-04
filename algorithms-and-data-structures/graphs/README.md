@@ -38,5 +38,5 @@ matrices to it, for a program that has to read the graphs of these works.
 
 - In the [routing protocol](../../computer-networks/routing-protocol/README.md) of the computer networks area, each router
   finds its shortest paths from the costs that its neighbours tell it.
-- A study of graph algorithms in a graph database, Neo4j, is planned in the databases area: it loads the
-  graphs of these works and compares the results of its queries with the programs here.
+- [Graph algorithms in a graph database](../../databases/graph-database/README.md), in the databases area, loads the graphs of
+  these works in Neo4j and compares the answers of its queries with those of the programs here.

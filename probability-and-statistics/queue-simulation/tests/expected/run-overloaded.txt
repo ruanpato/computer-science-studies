@@ -1,0 +1,35 @@
+M/M/1: 1.2 arrivals per minute, 1 server at 1 per minute, load 1.2
+2,000 customers in 2032.7 minutes, from an empty room to an empty room, with seed 2026
+
+                 this run  steady state
+waiting time Wq    205.16      no limit
+time inside W      206.18      no limit
+in the line Lq     201.86      no limit
+inside L           202.86      no limit
+utilisation       0.99649             1
+P(wait > 0)         0.996             1
+
+Little's law: the clock counted the line, and the customers counted their waits
+             by the clock  rate x time
+in the line        201.86       201.86
+inside             202.86       202.86
+
+Share of the time with each number of customers inside
+   0-24  ######################
+  25-49  ################
+  50-74  #################################
+  75-99  #################
+100-124  ######################
+125-149  ###################
+150-174  ##################
+175-199  #########
+200-224  #########
+225-249  ###############
+250-274  ###############
+275-299  ########################
+300-324  ########################################
+325-349  ###################################
+350-374  ######################
+375-399  #########
+
+With a load above 1 the line gets longer by 0.2 customers per minute, for ever.

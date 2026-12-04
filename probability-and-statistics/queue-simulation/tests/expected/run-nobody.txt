@@ -1,0 +1,2 @@
+M/M/1: 0.8 arrivals per minute, 1 server at 1 per minute, load 0.8
+Nobody came: there is no wait to average, and the clock did not move.

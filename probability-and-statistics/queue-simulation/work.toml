@@ -1,0 +1,10 @@
+# Queues simulated event by event in Python, beside the formulas of queueing theory. The exponential, the Student t and the
+# intervals come from probability-and-statistics/monte-carlo, and the workloads of one scene and of the tests from
+# operating-systems/cpu-scheduling. tests/run-tests.sh runs ruff and the tests of tests/. The comparison with the scheduler
+# itself, which needs a C compiler, is the work in c-checks/.
+toolchain = "python"
+uses = ["operating-systems/cpu-scheduling/workloads", "probability-and-statistics/monte-carlo"]
+test = "sh tests/run-tests.sh"
+run = "python -m queueing"
+demo = "python -m queueing demo"
+clean = "rm -rf build"

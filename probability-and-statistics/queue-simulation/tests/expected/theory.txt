@@ -1,0 +1,13 @@
+M/M/c with 2.4 arrivals per minute, and 1 per minute served by each server
+
+                        c = 2    c = 3     c = 4      c = 5
+load                      1.2      0.8       0.6       0.48
+waiting time Wq      no limit   1.0787    0.1794   0.043655
+time inside W        no limit   2.0787    1.1794     1.0437
+in the line Lq       no limit   2.5888   0.43056    0.10477
+inside L             no limit   4.9888    2.8306     2.5048
+utilisation                 1      0.8       0.6       0.48
+P(wait > 0)                 1  0.64719   0.28704     0.1135
+P(wait > a service)         1  0.35519  0.057953  0.0084303
+
+Where a value has no limit, the line grows for ever.

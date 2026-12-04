@@ -1,0 +1,6 @@
+process,arrival,burst,priority,start,finish,waiting,turnaround,response
+video-export,0,40,2,0,40,0,40,0
+clock-tick,1,1,1,40,41,39,40,39
+cat-picture,1,2,2,41,43,40,42,40
+spell-check,2,1,2,43,44,41,42,41
+to-do-list,3,2,2,44,46,41,43,41

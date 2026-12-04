@@ -1,0 +1,27 @@
+M/H2/3: 0.8 arrivals per minute, 3 servers at 1 per minute, load 0.266667
+2,000 customers in 2498.2 minutes, from an empty room to an empty room, with seed 2026
+
+                 this run  steady state
+waiting time Wq  0.032402             -
+time inside W      1.0514             -
+in the line Lq    0.02594             -
+inside L          0.84176             -
+utilisation       0.27194             -
+P(wait > 0)        0.0535             -
+
+Little's law: the clock counted the line, and the customers counted their waits
+             by the clock  rate x time
+in the line       0.02594      0.02594
+inside            0.84176      0.84176
+
+Share of the time with each number of customers inside
+0  ########################################
+1  #################################
+2  #############
+3  ###
+4  #
+5  #
+6
+7
+
+One run has no interval around it, and it started empty: compare does it properly.

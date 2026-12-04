@@ -1,0 +1,74 @@
+M/M/2: 1.6 arrivals per minute, 2 servers at 1 per minute, load 0.8
+
+    0.30  customer 1 arrives and goes to counter 1
+          counter 1  [....................]  customer 1, until 1.41
+          counter 2  [                    ]  free
+          line       (nobody)
+          so far     1 called, after 0.00 of waiting on average
+
+    0.31  customer 2 arrives and goes to counter 2
+          counter 1  [....................]  customer 1, until 1.41
+          counter 2  [....................]  customer 2, until 0.49
+          line       (nobody)
+          so far     2 called, after 0.00 of waiting on average
+
+    0.49  customer 2 leaves counter 2
+          counter 1  [###.................]  customer 1, until 1.41
+          counter 2  [                    ]  free
+          line       (nobody)
+          so far     2 called, after 0.00 of waiting on average
+
+    1.41  customer 1 leaves counter 1
+          counter 1  [                    ]  free
+          counter 2  [                    ]  free
+          line       (nobody)
+          so far     2 called, after 0.00 of waiting on average
+
+    1.99  customer 3 arrives and goes to counter 1
+          counter 1  [....................]  customer 3, until 4.83
+          counter 2  [                    ]  free
+          line       (nobody)
+          so far     3 called, after 0.00 of waiting on average
+
+    2.46  customer 4 arrives and goes to counter 2
+          counter 1  [###.................]  customer 3, until 4.83
+          counter 2  [....................]  customer 4, until 5.43
+          line       (nobody)
+          so far     4 called, after 0.00 of waiting on average
+
+    3.38  customer 5 arrives and joins the line
+          counter 1  [#########...........]  customer 3, until 4.83
+          counter 2  [######..............]  customer 4, until 5.43
+          line       5
+          so far     4 called, after 0.00 of waiting on average
+
+    4.58  customer 6 arrives and joins the line
+          counter 1  [##################..]  customer 3, until 4.83
+          counter 2  [##############......]  customer 4, until 5.43
+          line       5 6
+          so far     4 called, after 0.00 of waiting on average
+
+    4.83  customer 3 leaves counter 1
+          counter 1  [....................]  customer 5, until 7.74
+          counter 2  [###############.....]  customer 4, until 5.43
+          line       6
+          so far     5 called, after 0.29 of waiting on average
+
+    5.20  customer 7 arrives and joins the line
+          counter 1  [##..................]  customer 5, until 7.74
+          counter 2  [##################..]  customer 4, until 5.43
+          line       6 7
+          so far     5 called, after 0.29 of waiting on average
+
+    5.43  customer 4 leaves counter 2
+          counter 1  [####................]  customer 5, until 7.74
+          counter 2  [....................]  customer 6, until 6.47
+          line       7
+          so far     6 called, after 0.38 of waiting on average
+
+    6.47  customer 6 leaves counter 2
+          counter 1  [###########.........]  customer 5, until 7.74
+          counter 2  [....................]  customer 7, until 6.64
+          line       (nobody)
+          so far     7 called, after 0.51 of waiting on average
+

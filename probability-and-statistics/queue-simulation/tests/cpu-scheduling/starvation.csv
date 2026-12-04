@@ -1,0 +1,10 @@
+process,arrival,burst,priority,start,finish,waiting,turnaround,response
+old-backup,0,5,5,0,5,0,5,0
+selfie-1,0,4,1,5,9,5,9,5
+selfie-2,3,4,1,9,13,6,10,6
+selfie-3,7,4,1,13,17,6,10,6
+selfie-4,11,4,1,17,21,6,10,6
+selfie-5,15,4,1,21,25,6,10,6
+selfie-6,19,4,1,25,29,6,10,6
+selfie-7,23,4,1,29,33,6,10,6
+selfie-8,27,4,1,33,37,6,10,6

@@ -1,0 +1,5 @@
+process,arrival,burst,priority,start,finish,waiting,turnaround,response
+owl,12,4,0,12,16,0,4,0
+raccoon,3,5,0,3,8,0,5,0
+vampire,13,2,0,16,18,3,5,3
+moth,30,1,0,30,31,0,1,0

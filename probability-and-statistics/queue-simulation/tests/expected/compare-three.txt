@@ -1,0 +1,24 @@
+M/M/3: the simulation beside the formulas; a service takes 1 minute on average
+20 independent runs, each with 20,000 customers after the warm-up; seed 2026
+The column +- is the half width of the 95% interval, with a ! when it misses the theory.
+
+load          measure   theory  simulated         +-
+0.5   waiting time Wq  0.15789    0.15584  0.0033805
+        time inside W   1.1579     1.1562  0.0065722
+       in the line Lq  0.23684    0.23423  0.0053927
+             inside L   1.7368     1.7367   0.010859
+          utilisation      0.5    0.50084  0.0021513
+          P(wait > 0)  0.23684    0.23699  0.0025958
+0.8   waiting time Wq   1.0787     1.0845   0.035302
+        time inside W   2.0787     2.0849   0.036771
+       in the line Lq   2.5888     2.6034   0.087891
+             inside L   4.9888     5.0061   0.094989
+          utilisation      0.8    0.80089  0.0035081
+          P(wait > 0)  0.64719    0.64721  0.0054611
+
+12 of the 12 intervals hold the theory. Of right intervals at 95%, 0.6 in 12 miss on average.
+None is farther than chance takes it one time in a million.
+
+The waiting time against the load (| is the formula)
+0.5  ######|
+0.8  ########################################|

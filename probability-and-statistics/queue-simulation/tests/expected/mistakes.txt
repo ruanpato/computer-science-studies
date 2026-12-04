@@ -1,0 +1,11 @@
+M/M/1 at a load of 0.8, where the mean wait is 4
+1000 experiments with 40,000 customers each, the same for every recipe; seed 2026
+
+recipe                             mean Wq       +-  holds it  std. error
+one run, each wait as independent   3.9842  0.04766    18.40%       1.23%
+200 short runs, from empty          3.4989  0.30012    12.50%       1.05%
+20 runs, from empty                 3.9372  0.43463    91.10%       0.90%
+20 runs, after a warm-up            3.9873  0.48528    92.30%       0.84%
+one run, a warm-up, 20 batches      3.9872  0.44604    93.20%       0.80%
+
+Promised: 95%. The first recipe has to hold it 17.10% of the times, by the formula for a long run.

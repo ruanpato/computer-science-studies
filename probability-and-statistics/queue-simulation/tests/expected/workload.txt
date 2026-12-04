@@ -1,0 +1,11 @@
+office-microwave.txt: 5 customers, 1 server, first come, first served
+
+process  arrival  burst  server  start  finish  waiting
+lasagna        0      7       1      0       7        0
+noodles        2      4       1      7      11        5
+coffee         4      1       1     11      12        7
+popcorn        5      4       1     12      16        7
+fish           6      3       1     16      19       10
+
+waiting time 5.80 on average, time inside 9.60
+busy for 100.00% of the 19 units of time; 1.53 in the line on average

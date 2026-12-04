@@ -1,0 +1,10 @@
+M/M/1: customers until the 95% interval of L is within 5% of it
+
+load  inside L  warm-up   customers
+0.5          1       32      18,440
+0.8          4      363     138,293
+0.9          9    1,714     583,902
+0.95        19    7,414   2,397,071
+0.99        99  197,014  61,156,025
+
+Close to a load of 1 the customers grow like 1 / (1 - load)^2. The warm-up is for each run, and is added to them.

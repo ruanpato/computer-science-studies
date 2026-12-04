@@ -1,0 +1,18 @@
+One server with a load of 0.8, and services of 1 minute on average, with more or less luck in them
+20 independent runs, each with 20,000 customers after the warm-up; seed 2026
+The column +- is the half width of the 95% interval, with a ! when it misses the theory.
+
+queue       service  variation  Wq, theory  simulated        +-
+M/M/1   exponential          1           4      4.015   0.11256
+M/D/1      constant          0           2     2.0134  0.047716
+M/E4/1       erlang       0.25         2.5     2.4909  0.063579
+M/H2/1      mixture          4          10     9.6393    0.4524
+
+4 of the 4 intervals hold the theory. Of right intervals at 95%, 0.2 in 4 miss on average.
+None is farther than chance takes it one time in a million.
+
+The waiting time (| is the Pollaczek-Khinchine formula)
+exponential  ################|
+   constant  ########|
+     erlang  ##########|
+    mixture  ####################################### |

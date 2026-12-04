@@ -1,0 +1,19 @@
+Customers inside an M/M/1 queue that opens empty: the exact mean, and the mean of 200 runs with seed 2026
+
+load  minute   exact  simulated  std. error  of the steady state
+0.8       10  2.0303       2.04     0.14799               50.76%
+         100  3.7919      3.715     0.29368               94.80%
+         450   3.999      4.115     0.29461               99.98%
+        1000       4       4.05     0.31525              100.00%
+1         10  3.0906       3.03     0.19152                    -
+         100  10.791     10.285     0.56236                    -
+         450   23.44      22.95      1.2852                    -
+        1000  35.185      36.51      1.7838                    -
+1.1       10  3.7066      3.635     0.21747                    -
+         100  16.964     15.935     0.69333                    -
+         450  54.475     53.595      1.8967                    -
+        1000  109.93     111.24      2.9816                    -
+
+Load 0.8: the steady state has 4 inside. The warm-up of the other commands ends at 454 minutes.
+Load 1: With a load of 1 the line has no average: it wanders, and gets longer like the square root of the time.
+Load 1.1: With a load above 1 the line gets longer by 0.1 customers per minute, for ever.

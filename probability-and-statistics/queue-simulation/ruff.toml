@@ -1,0 +1,11 @@
+# ruff settings of this work.
+# - EXE002: a Windows drive mounted into a container shows every file as executable, so the rule would fire
+#   on files that Git keeps with mode 644.
+# - the packages of the neighbouring works count as part of this one when the imports are sorted: importing queueing
+#   first is what puts them on the path.
+[lint]
+extend-select = ["B", "I", "UP"]
+ignore = ["EXE002"]
+
+[lint.isort]
+known-first-party = ["markov", "montecarlo", "queueing"]

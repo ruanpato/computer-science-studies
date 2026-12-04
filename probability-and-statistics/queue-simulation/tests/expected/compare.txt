@@ -1,0 +1,45 @@
+M/M/1: the simulation beside the formulas; a service takes 1 minute on average
+20 independent runs, each with 20,000 customers after the warm-up; seed 2026
+The column +- is the half width of the 95% interval, with a ! when it misses the theory.
+
+load          measure   theory  simulated         +-
+0.3   waiting time Wq  0.42857    0.42703  0.0062871
+        time inside W   1.4286     1.4275  0.0092033
+       in the line Lq  0.12857    0.12838  0.0020881
+             inside L  0.42857    0.42886  0.0032033
+          utilisation      0.3    0.30049  0.0012992
+          P(wait > 0)      0.3    0.30003  0.0017089
+0.5   waiting time Wq        1    0.99551   0.016031
+        time inside W        2     1.9958   0.018897
+       in the line Lq      0.5    0.49887  0.0086423
+             inside L        1    0.99969   0.010399
+          utilisation      0.5    0.50083  0.0021505
+          P(wait > 0)      0.5    0.49973  0.0022615
+0.7   waiting time Wq   2.3333     2.3288   0.051559
+        time inside W   3.3333     3.3291   0.053105
+       in the line Lq   1.6333      1.635   0.038551
+             inside L   2.3333     2.3361   0.040448
+          utilisation      0.7     0.7011  0.0029922
+          P(wait > 0)      0.7    0.70006  0.0030736
+0.8   waiting time Wq        4      4.015    0.11256
+        time inside W        5     5.0154    0.11405
+       in the line Lq      3.2     3.2129   0.093684
+             inside L        4     4.0137   0.095987
+          utilisation      0.8    0.80085  0.0035152
+          P(wait > 0)      0.8    0.80082  0.0033859
+0.9   waiting time Wq        9     8.8588     0.5505
+        time inside W       10     9.8583    0.55155
+       in the line Lq      8.1     7.9728    0.50558
+             inside L        9      8.873    0.50738
+          utilisation      0.9    0.90023  0.0030923
+          P(wait > 0)      0.9    0.90023  0.0032477
+
+30 of the 30 intervals hold the theory. Of right intervals at 95%, 1.5 in 30 miss on average.
+None is farther than chance takes it one time in a million.
+
+The waiting time against the load (| is the formula)
+0.3  ##|
+0.5  ####|
+0.7  ##########|
+0.8  ##################|
+0.9  ####################################### |

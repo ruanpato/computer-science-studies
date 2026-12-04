@@ -10,7 +10,7 @@ o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solução | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solução | 1 |
-| URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | sem arquivo |  |
+| URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solução | 2 |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | sem arquivo |  |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | sem arquivo |  |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | sem arquivo |  |
@@ -45,6 +45,15 @@ pergunta é se alguns toques deixam todas as torres no A. São até 4000 pontes.
 
 **Técnica:** paridade em cada parte conexa, com união e busca: um toque nunca muda se o número de torres no B
 de uma parte é ímpar, e um número par vai a zero de duas em duas; O(n + m log n) para n torres e m pontes.
+
+### URI 1908: Multicampi
+
+Até 1000 linhas de transporte vão e voltam por até 100 lugares cada, de um total de 10 000. Um passe é pago ao
+embarcar numa linha, seja qual for a distância. A resposta é o menor número de passes do lugar 1 até o último,
+que sempre pode ser alcançado.
+
+**Técnica:** busca em largura num grafo cujos vértices são os lugares e as linhas, para que cada linha seja
+aberta uma vez em vez de ligar os seus lugares dois a dois; O(n + s) para n lugares e s paradas.
 
 ### UVa 10765: Doves and bombs
 

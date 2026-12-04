@@ -10,7 +10,7 @@ the number of its problem.
 |---|---|---|---|---|---|
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solution | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solution | 1 |
-| URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | no file |  |
+| URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solution | 2 |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | no file |  |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | no file |  |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | no file |  |
@@ -45,6 +45,15 @@ of both. The question is whether some touches leave every tower on A. There are 
 **Technique:** parity in each connected part, with union-find: a touch never changes whether the number of
 towers on B in a part is odd, and an even number can be brought to zero two by two; O(n + m log n) for n
 towers and m bridges.
+
+### URI 1908: Multicampi
+
+Up to 1000 transport lines go back and forth through up to 100 places each, out of 10 000. A ticket is paid
+when boarding a line, whatever the distance. The answer is the fewest tickets from place 1 to the last one,
+which can always be reached.
+
+**Technique:** breadth-first search in a graph whose vertices are the places and the lines, so that each line
+is opened once instead of joining all of its places two by two; O(n + s) for n places and s stops.
 
 ### UVa 10765: Doves and bombs
 

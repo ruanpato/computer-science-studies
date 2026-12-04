@@ -76,12 +76,24 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 ## Testes
 
-O [run-tests.sh](run-tests.sh) roda cada solução com cada entrada de `tests/<arquivo>/` e compara o que ela
-imprime com a saída gravada ao lado; uma solução em C++ roda a partir de `build/` e também no Valgrind com a
-verificação de vazamentos, e a em Python com o `python3`. São 33 casos: um ou mais para cada solução, as
-entradas dos esboços da lista 1, que não imprimem nada, e as mesmas entradas para as duas versões de 1633,
-1861 e 1602. O `case-3` do 1215 tem uma palavra de 264 letras e uma placa de 215 caracteres com hífens.
-`tests/known-warnings.txt` e `tests/known-memory-errors.txt` estão vazios.
+O teste tem duas partes. O [run-tests.sh](run-tests.sh) roda cada solução com cada entrada de
+`tests/<arquivo>/` e compara o que ela imprime com a saída gravada ao lado; uma solução em C++ roda a partir
+de `build/` e também no Valgrind com a verificação de vazamentos, e a em Python com o `python3`. Cada solução
+tem um caso ou mais, e as duas versões de 1633, 1861 e 1602 têm os mesmos. O `case-3` do 1215 tem uma palavra
+de 264 letras e uma placa de 215 caracteres com hífens. `tests/known-warnings.txt` e
+`tests/known-memory-errors.txt` estão vazios.
+
+O [tests/stress.py](tests/stress.py) compara soluções com força bruta. Uma solução entra quando existe
+`tests/<arquivo>/reference.py`: esse módulo acha a saída certa tentando tudo ou seguindo as regras do problema
+passo a passo, e sorteia entradas pequenas. O script confere com ele as saídas gravadas e depois roda a
+solução em 60 entradas sorteadas, sempre as mesmas para uma semente. Ele para na primeira diferença e mostra a
+entrada. `--seed` e `--runs` escolhem outras entradas e mais entradas, e `--time` mede o tempo da maior
+entrada dos problemas em que o tempo é apertado:
+
+```sh
+python3 tests/stress.py --seed 7 --runs 1000
+python3 tests/stress.py --time
+```
 
 O que um caso imprime vai para uma pasta temporária criada pelo `mktemp`, e só a comparação lê esse
 arquivo. Cada caso pode rodar por `CASE_TIMEOUT` segundos, 60 por padrão, e pelo dobro disso no Valgrind. Um

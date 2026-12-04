@@ -76,12 +76,23 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 ## Tests
 
-[run-tests.sh](run-tests.sh) runs each solution on every input in `tests/<file>/` and compares what it prints
-with the recorded output next to it; a C++ solution runs from `build/` and also under Valgrind with the leak
-check, and the Python one with `python3`. There are 33 cases: one or more for each solution, the inputs of
-the stubs of list 1, which print nothing, and the same inputs for both versions of 1633, 1861 and 1602.
-`case-3` of 1215 has a word of 264 letters and a hyphenated sign of 215 characters. `tests/known-warnings.txt`
-and `tests/known-memory-errors.txt` are empty.
+The test has two parts. [run-tests.sh](run-tests.sh) runs each solution on every input in `tests/<file>/` and
+compares what it prints with the recorded output next to it; a C++ solution runs from `build/` and also under
+Valgrind with the leak check, and the Python one with `python3`. Each solution has one case or more, and both
+versions of 1633, 1861 and 1602 have the same ones. `case-3` of 1215 has a word of 264 letters and a
+hyphenated sign of 215 characters. `tests/known-warnings.txt` and `tests/known-memory-errors.txt` are empty.
+
+[tests/stress.py](tests/stress.py) compares solutions with brute force. A solution takes part when
+`tests/<file>/reference.py` exists: that module finds the right output by trying everything or by following
+the rules of the problem step by step, and draws small random inputs. The script checks the recorded outputs
+against it, and then runs the solution on 60 random inputs, always the same ones for a seed. It stops at the
+first difference and shows the input. `--seed` and `--runs` choose other inputs and more of them, and
+`--time` times the largest input of the problems where the time is tight:
+
+```sh
+python3 tests/stress.py --seed 7 --runs 1000
+python3 tests/stress.py --time
+```
 
 What a case prints goes to a temporary folder made by `mktemp`, and only the comparison reads it. Each case
 may run for `CASE_TIMEOUT` seconds, 60 by default, and for twice that under Valgrind. A case that runs past

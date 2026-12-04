@@ -1,7 +1,8 @@
 # Builds the C++ solutions of the lessons and lists into build/ and runs the tests. A warning stops the build,
 # except for the files listed in tests/known-warnings.txt.
 #   make          build every solution that compiles
-#   make test     build them, then run each case in tests/ and compare (run-tests.sh)
+#   make test     build them, run each case in tests/ and compare (run-tests.sh), then compare the solutions
+#                 with brute force on random inputs (tests/stress.py)
 #   make clean    remove build/
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
 KNOWN_WARNINGS := $(shell cat tests/known-warnings.txt 2>/dev/null)
@@ -23,6 +24,7 @@ build/%: %.cpp
 
 test: all
 	sh run-tests.sh
+	python3 tests/stress.py
 
 clean:
 	rm -rf build

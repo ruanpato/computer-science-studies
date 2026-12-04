@@ -170,7 +170,7 @@ The test says that *some* technique differs. Which ones is the next question.
 ## Many pairs: Holm
 
 Eight techniques make $8 \cdot 7 / 2 = 28$ pairs. If nothing differs and each pair is tested at 5%, something is found in many experiments: with
-28 independent tests it would be in $1 - 0.95^{28} = 76\%$ of them. The level should be for the whole *family* of claims.
+28 independent tests it would be in $`1 - 0.95^{28} = 76\%`$ of them. The level should be for the whole *family* of claims.
 
 *Bonferroni's* correction tests each of $m$ pairs at $\alpha / m$. *Holm's* does better with the same promise. It goes from the smallest p-value up
 and compares the first with $\alpha / m$, the second with $\alpha / (m - 1)$, and so on, and stops at the first that is too large.

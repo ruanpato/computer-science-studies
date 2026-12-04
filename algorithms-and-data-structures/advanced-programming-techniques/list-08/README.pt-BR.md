@@ -14,11 +14,10 @@ arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solução | 1 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | solução | 2 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, menos a 1391, que só tem casos de teste, e não foram
+  enviadas aos juízes.
+- As páginas do beecrowd pedem login.
 
 ## Os problemas
 

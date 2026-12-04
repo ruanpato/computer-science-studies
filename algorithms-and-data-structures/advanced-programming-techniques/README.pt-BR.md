@@ -21,16 +21,16 @@ Cada arquivo tem no nome o seu juiz e o número do seu problema, como `uri_1215.
 |---|---|---|---|
 | [lesson-01](lesson-01/) | uma fila de prioridade | 1633 | |
 | [lesson-02](lesson-02/) | uma árvore de Fenwick (binary indexed tree) | 1804 | |
-| [lesson-03](lesson-03/) a [lesson-08](lesson-08/) | anotações: árvores geradoras, caminhos mínimos, fluxos, programação dinâmica, vetores de sufixos, geometria | |
+| [lesson-03](lesson-03/) a [lesson-08](lesson-08/) | anotações: árvores geradoras, caminhos mínimos, fluxos, programação dinâmica, vetores de sufixos, geometria | | |
 | [lesson-09](lesson-09/) | fecho convexo | | 109, um rascunho |
 | [list-01](list-01/) | ad hoc | 1107, 1266, 1467, 1578, 2066, 161, 573, 10284, 11221, 11498 | |
 | [list-02](list-02/) | conjuntos e mapas | 1215, 1851, 1861, 2018 | |
 | [list-03](list-03/) | árvores de Fenwick e união e busca | 1112, 1477, 1587, 1835, 1215 (na list-02), 2018 (na list-02) | |
 | [list-04](list-04/) | backtracking, guloso, divisão e conquista | 1843, 183, 10026 | |
 | [list-05](list-05/) | programação dinâmica | 1203, 1210, 1475, 1838, 2017, 10131 | |
-| [list-06](list-06/) | BFS, DFS e Dijkstra | 10765 | 1298, 1706, 1908, 1910, 1954, 1955 |
+| [list-06](list-06/) | BFS, DFS e Dijkstra | 1298, 1706, 1908, 1910, 1954, 1955, 10765 | |
 | [list-07](list-07/) | grafos | 1174, 10147, 10369, 10600 | |
-| [list-08](list-08/) | Dijkstra, Bellman-Ford, Floyd-Warshall | 1391 | 1148, 1423, 1655, 1972 |
+| [list-08](list-08/) | Dijkstra, Bellman-Ford, Floyd-Warshall | 1148, 1391, 1423, 1655, 1972 | |
 | [list-09](list-09/) | Ford-Fulkerson, emparelhamento bipartido, fluxos | 11380 | 1362, 1447, 1490, 2014, 2914 |
 | [list-10](list-10/) | | | 1323, 1474, 1580, 1687, 1839, 1475 |
 | [list-11](list-11/) | | 1602, 1634 | 1356, 1904 |

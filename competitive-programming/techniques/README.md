@@ -425,7 +425,7 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 ```text
 $ python3 build_index.py --check
-159 files indexed, every link resolves and both READMEs are up to date.
+165 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Concepts

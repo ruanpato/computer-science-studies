@@ -16,11 +16,9 @@ o número do seu problema.
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word | [`uri_1955.cpp`](uri_1955.cpp) | solução | 3 |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solução | 1 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
+- Os links do UVa abrem o PDF do problema, e as páginas do beecrowd pedem login.
 
 ## Os problemas
 

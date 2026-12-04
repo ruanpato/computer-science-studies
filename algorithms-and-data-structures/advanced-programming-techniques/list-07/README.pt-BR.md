@@ -13,11 +13,9 @@ seu problema.
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solução | 1 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | solução | 1 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
+- Os links do UVa abrem o PDF do problema.
 
 ## Os problemas
 

@@ -16,11 +16,9 @@ the number of its problem.
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word | [`uri_1955.cpp`](uri_1955.cpp) | solution | 3 |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solution | 1 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, and were not sent to the judges.
+- The links of UVa open the PDF of the problem, and the pages of beecrowd ask for a sign-in.
 
 ## The problems
 

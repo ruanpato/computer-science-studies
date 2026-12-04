@@ -1,0 +1,9 @@
+# Matches between the armadillos (a) and the capybaras (c) that end in a draw, one letter for each goal. After a
+# goal, the word goes on to the goal that makes it level again, and then begins a new match.
+match   -> "a" armad "c" match
+         | "c" capy "a" match
+         | ε
+armad   -> "a" armad "c" armad
+         | ε
+capy    -> "c" capy "a" capy
+         | ε

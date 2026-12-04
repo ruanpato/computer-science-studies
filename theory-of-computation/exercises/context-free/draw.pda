@@ -1,0 +1,13 @@
+# The match of the week, between the armadillos (a) and the capybaras (c), one letter for each goal. A word is
+# accepted when the match ends in a draw. The stack has the goals of advantage, all of the side that is winning.
+states  level ahead
+start   level
+bottom  Z
+accept  level
+level a Z -> ahead A Z
+level c Z -> ahead C Z
+ahead a A -> ahead A A
+ahead c A -> ahead ε
+ahead c C -> ahead C C
+ahead a C -> ahead ε
+ahead ε Z -> level Z

@@ -1,0 +1,6 @@
+# The words of lawn.grammar with one tree each: between an o and its i, everybody who went out came back.
+lawn -> "o" lawn
+      | "o" trip "i" lawn
+      | ε
+trip -> "o" trip "i" trip
+      | ε

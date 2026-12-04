@@ -1,0 +1,35 @@
+# Three flavours of ice cream, of acerola (a), burnt sugar (b) and coconut (c), for a party. Accepts the words that
+# do not have the same number of each. The automaton guesses two flavours that differ, and forgets the third.
+# The stack has the advantage of one over the other, as in draw.pda.
+states  guess ab bc differ-ab differ-bc
+start   guess
+bottom  Z
+accept  differ-ab differ-bc
+guess ε Z -> ab Z
+guess ε Z -> bc Z
+
+# a against b, whatever c
+ab a Z -> ab A Z
+ab a A -> ab A A
+ab a B -> ab ε
+ab b Z -> ab B Z
+ab b B -> ab B B
+ab b A -> ab ε
+ab c Z -> ab Z
+ab c A -> ab A
+ab c B -> ab B
+ab ε A -> differ-ab A
+ab ε B -> differ-ab B
+
+# b against c, whatever a
+bc b Z -> bc B Z
+bc b B -> bc B B
+bc b C -> bc ε
+bc c Z -> bc C Z
+bc c C -> bc C C
+bc c B -> bc ε
+bc a Z -> bc Z
+bc a B -> bc B
+bc a C -> bc C
+bc ε B -> differ-bc B
+bc ε C -> differ-bc C

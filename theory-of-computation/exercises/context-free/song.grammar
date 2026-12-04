@@ -1,0 +1,10 @@
+# The song of the macaw who learned it from the radio: verses of la and li, with a whistle (fiu) between two of them.
+# A verse may be silent, and nothing asks for the jingle.
+song   -> verse "fiu" song
+        | verse
+verse  -> "la" verse
+        | ending
+ending -> "li"
+        | ε
+jingle -> "la" jingle
+        | "compre"

@@ -1,0 +1,6 @@
+# The bill at Café Quântico: some coffees (c), then some biscuits (b), then the coins (m). A coffee costs one coin
+# and a biscuit two, and nobody leaves a tip.
+bill   -> "c" bill "m"
+        | snacks
+snacks -> "b" snacks "m" "m"
+        | ε

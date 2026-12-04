@@ -1,0 +1,16 @@
+# The cash register of Café Quântico. Each coin still to be paid is an M on the stack: a coffee (c) puts one, a
+# biscuit (b) puts two, and a coin (m) takes one. The states keep the order: coffees, biscuits, coins.
+mode    empty-stack
+states  coffees biscuits coins
+start   coffees
+bottom  Z
+coffees  c Z -> coffees  M Z
+coffees  c M -> coffees  M M
+coffees  b Z -> biscuits M M Z
+coffees  b M -> biscuits M M M
+coffees  m M -> coins    ε
+coffees  ε Z -> coffees  ε
+biscuits b M -> biscuits M M M
+biscuits m M -> coins    ε
+coins    m M -> coins    ε
+coins    ε Z -> coins    ε

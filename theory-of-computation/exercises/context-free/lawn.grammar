@@ -1,0 +1,5 @@
+# Capybaras go out of the lake (o) and come back in (i). Nobody comes back who did not go out, and some may stay
+# on the lawn. Each i goes with some earlier o, and this grammar lets it be any of them.
+lawn -> "o" lawn
+      | "o" lawn "i" lawn
+      | ε

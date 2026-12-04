@@ -260,15 +260,16 @@ Solutions:
 - UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp)
 - UVa 10600: [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp)
 
-### Graphs: flows and matchings
+### Graphs: flows, cuts and matchings
 
-When things are assigned to places with limited room, or a network has capacities: a bipartite matching by augmenting paths costs O(VE), and Dinic's algorithm finds a maximum flow through levels of shortest paths. A limit on a vertex becomes an edge between its entrance and its exit, and costs on the edges ask for the cheapest augmenting path.
+When things are assigned to places with limited room, or a network has capacities: a bipartite matching by augmenting paths costs O(VE), and Dinic's algorithm finds a maximum flow through levels of shortest paths. A limit on a vertex becomes an edge between its entrance and its exit, and costs on the edges ask for the cheapest augmenting path. To split a graph in two with the fewest edges between the parts, and no source or sink given, Stoer and Wagner's algorithm costs O(V^3).
 
 Solutions:
 
 - URI 1362: [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp)
 - URI 1447: [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp)
 - URI 1490: [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp)
+- URI 1859: [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp)
 - URI 2014: [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp)
 - UVa 11380: [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp)
 
@@ -279,7 +280,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | List | Topic of the list | Files |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
+| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Index by problem
 
@@ -345,17 +346,17 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1298 | Graphs: spanning trees and union-find | C++ | [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp) |
 | URI | 1323 | Mathematics: sequences, formulas and counting | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) |
 | URI | 1356 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp) |
-| URI | 1362 | Graphs: flows and matchings | C++ | [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp) |
+| URI | 1362 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp) |
 | URI | 1391 | Graphs: shortest paths | C++ | [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp) |
 | URI | 1406 | Strings | C++ | [list-12/uri_1406.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp) |
 | URI | 1423 | Graphs: shortest paths | C++ | [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp) |
 | URI | 1437 | Simulation | C | [C](../uri-online-judge/c/1437.c) |
-| URI | 1447 | Graphs: flows and matchings | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |
+| URI | 1447 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |
 | URI | 1467 | Ad hoc: conditions and loops | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
 | URI | 1474 | Mathematics: sequences, formulas and counting | C++ | [list-10/uri_1474.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1474.cpp) |
 | URI | 1475 | Dynamic programming; list topic: not given | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (stub) |
 | URI | 1477 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
-| URI | 1490 | Graphs: flows and matchings | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
+| URI | 1490 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
 | URI | 1491 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) |
 | URI | 1578 | Input, output and arithmetic | C++ | [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp) |
 | URI | 1580 | Mathematics: sequences, formulas and counting | C++ | [list-10/uri_1580.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp) |
@@ -372,7 +373,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1839 | Mathematics: sequences, formulas and counting | C++ | [list-10/uri_1839.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
 | URI | 1843 | Graphs: breadth-first and depth-first search | C++ | [list-04/uri_1843.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | URI | 1851 | Greedy algorithms | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |
-| URI | 1859 | list topic: not given | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) (does not compile) |
+| URI | 1859 | Graphs: flows, cuts and matchings | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) |
 | URI | 1861 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
 | URI | 1904 | Number theory; list topic: not given | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (stub) |
 | URI | 1908 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp) |
@@ -382,7 +383,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1955 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1955.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1955.cpp) |
 | URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) |
 | URI | 1987 | Number theory | C | [C](../uri-online-judge/c/1987.c) |
-| URI | 2014 | Graphs: flows and matchings | C++ | [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp) |
+| URI | 2014 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp) |
 | URI | 2017 | Dynamic programming | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp) |
 | URI | 2018 | Sorting and selection | Python | [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py) |
 | URI | 2066 | Mathematics: sequences, formulas and counting | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
@@ -407,7 +408,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | UVa | 10600 | Graphs: spanning trees and union-find | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | UVa | 10765 | Graphs: breadth-first and depth-first search | C++ | [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp) |
 | UVa | 11221 | Strings | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
-| UVa | 11380 | Graphs: flows and matchings | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) |
+| UVa | 11380 | Graphs: flows, cuts and matchings | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) |
 | UVa | 11498 | Ad hoc: conditions and loops | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |
 <!-- build_index.py writes up to here -->
 

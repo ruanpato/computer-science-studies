@@ -12,7 +12,7 @@ number of its problem.
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solution | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solution | 1 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | solution | 1 |
-| URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | does not compile | 0 |
+| URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | solution | 3 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | stub | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -65,6 +65,17 @@ stretch is inverted.
 **Technique:** segment tree with the fewest and the most wrong letters, which swap when an occurrence is
 inverted as a whole, and a Fenwick tree for the occurrences that an end of the stretch cuts; O((p + n t^2) log
 p) for p letters, n selections and t letters in T.
+
+### URI 1859: Arqueologia Congelante
+
+Up to 50 people have genetic codes of the same length, up to 10 000 letters, read as circles. Two people are
+relatives when their codes share a piece with at least P% of that length. The people go into two families,
+neither of them empty, and the answer is the fewest pairs of relatives in different families.
+
+**Technique:** minimum cut of the graph of relatives with Stoer and Wagner's algorithm; the relatives come
+from sorting a pair of hashes of each piece with the smallest length allowed. O(n l log(n l) + n^3) for n
+people and codes of l letters. Two different pieces could have the same pair of hashes, which is very unlikely
+and is not checked.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

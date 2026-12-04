@@ -21,7 +21,6 @@ stub = [
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
-    "apt:list-12/uri_1859.cpp",
 ]
 
 [[technique]]
@@ -301,19 +300,23 @@ files = [
 
 [[technique]]
 id = "flows"
-en = "Graphs: flows and matchings"
-pt = "Grafos: fluxos e emparelhamentos"
+en = "Graphs: flows, cuts and matchings"
+pt = "Grafos: fluxos, cortes e emparelhamentos"
 when_en = """When things are assigned to places with limited room, or a network has capacities: a \
 bipartite matching by augmenting paths costs O(VE), and Dinic's algorithm finds a maximum flow through \
 levels of shortest paths. A limit on a vertex becomes an edge between its entrance and its exit, and \
-costs on the edges ask for the cheapest augmenting path."""
+costs on the edges ask for the cheapest augmenting path. To split a graph in two with the fewest edges \
+between the parts, and no source or sink given, Stoer and Wagner's algorithm costs O(V^3)."""
 when_pt = """Quando coisas são distribuídas em lugares com espaço limitado, ou uma rede tem capacidades: \
 um emparelhamento bipartido por caminhos aumentantes custa O(VE), e o algoritmo de Dinic encontra um \
 fluxo máximo por níveis de caminhos mínimos. Um limite num vértice vira uma aresta entre a entrada e a \
-saída dele, e custos nas arestas pedem o caminho aumentante mais barato."""
+saída dele, e custos nas arestas pedem o caminho aumentante mais barato. Para dividir um grafo em dois \
+com o menor número de arestas entre as partes, sem origem nem destino dados, o algoritmo de Stoer e \
+Wagner custa O(V^3)."""
 files = [
     "apt:list-09/uri_1362.cpp", "apt:list-09/uri_1447.cpp", "apt:list-09/uri_1490.cpp",
     "apt:list-09/uri_2014.cpp", "apt:list-09/uva_11380.cpp",
+    "apt:list-12/uri_1859.cpp",
 ]
 
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.

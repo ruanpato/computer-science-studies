@@ -12,7 +12,7 @@ número do seu problema.
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | solução | 1 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solução | 1 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | solução | 1 |
-| URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | não compila | 0 |
+| URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | solução | 3 |
 | URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | esboço | 0 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -65,6 +65,18 @@ inteiro é invertida.
 **Técnica:** árvore de segmentos com o menor e o maior número de letras erradas, que se trocam quando uma
 ocorrência é invertida inteira, e uma árvore de Fenwick para as ocorrências que uma ponta do trecho corta;
 O((p + n t^2) log p) para p letras, n seleções e t letras em T.
+
+### URI 1859: Arqueologia Congelante
+
+Até 50 pessoas têm códigos genéticos do mesmo comprimento, de até 10 000 letras, lidos como círculos. Duas
+pessoas são parentes quando os códigos delas têm em comum um pedaço com pelo menos P% desse comprimento. As
+pessoas vão para duas famílias, nenhuma delas vazia, e a resposta é o menor número de pares de parentes em
+famílias diferentes.
+
+**Técnica:** corte mínimo do grafo de parentes com o algoritmo de Stoer e Wagner; os parentes saem da
+ordenação de um par de hashes de cada pedaço com o menor comprimento permitido. O(n l log(n l) + n^3) para n
+pessoas e códigos de l letras. Dois pedaços diferentes poderiam ter o mesmo par de hashes, o que é muito
+improvável e não é conferido.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

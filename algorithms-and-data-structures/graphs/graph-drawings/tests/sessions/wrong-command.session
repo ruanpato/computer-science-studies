@@ -1,0 +1,5 @@
+# An unknown command points to the help.
+$ draw ../shortest-paths/graphs/bread-round.graph
+error: there is no command draw
+Run graph_drawings help to see the commands.
+exit 2

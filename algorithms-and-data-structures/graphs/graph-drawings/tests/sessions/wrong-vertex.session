@@ -1,0 +1,5 @@
+# An unknown vertex comes with the names that the file has.
+$ bfs ../shortest-paths/graphs/bread-round.graph Baker
+error: ../shortest-paths/graphs/bread-round.graph has no vertex Baker; it has Bakery, Square, Bridge, Mill, Castle, Swamp, Dragon-Cave, Lighthouse
+Run graph_drawings help to see the commands.
+exit 2

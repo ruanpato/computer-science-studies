@@ -1,0 +1,20 @@
+# Without arguments the program prints its help.
+$ 
+Draws what a graph algorithm does, step by step.
+
+  bfs <file> <start>         breadth-first search
+  dfs <file> <start>         depth-first search
+  prim <file> <start>        minimum spanning tree, by Prim's algorithm
+  kruskal <file>             minimum spanning tree, by Kruskal's algorithm
+  path <file> <from> <to>    shortest path
+  help                       this text
+
+  --dot <folder>             write each step to the folder as a DOT file, for Graphviz
+  --steps                    path: the steps of the algorithm too, and not only the path
+  --algorithm <name>         path: dijkstra or bellman-ford; without it, Dijkstra's when no weight is negative
+  --no-color                 no colours; they are also off with NO_COLOR and outside a terminal
+
+sh render.sh <folder> turns the DOT files into SVG images and into a page that goes through them.
+The files with the graphs are those of shortest-paths; its README has the format. In the folder graphs:
+  bfs graphs/night-museum.graph Door --dot build/museum
+exit 0

@@ -1,0 +1,22 @@
+# The doors of the Museum of Lost Umbrellas, at night. Mustard, the cat of the guard, goes through all of them.
+undirected
+vertex Door
+vertex Umbrellas
+vertex Gloves
+vertex Mummy
+vertex Cloakroom
+vertex Clocks
+vertex Cafeteria
+vertex Cheese
+edge Door Umbrellas
+edge Door Gloves
+edge Umbrellas Mummy
+edge Umbrellas Cloakroom
+edge Gloves Cloakroom
+edge Gloves Clocks
+edge Mummy Cafeteria
+edge Cloakroom Cafeteria
+edge Clocks Clocks           # a revolving door
+vertex Vault                 # the key is with the umbrellas, and nobody knows in which one
+edge Cafeteria Cheese
+edge Vault Safe

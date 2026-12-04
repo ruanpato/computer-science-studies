@@ -1,0 +1,9 @@
+# When there is no path the drawing has the costs only, and the program ends with 1.
+$ path ../shortest-paths/graphs/bread-round.graph Bakery Lighthouse
+Shortest path from Bakery to Lighthouse, by Dijkstra
+
+  step  what happens
+     1  No path leads to Lighthouse
+
+There is no path.
+exit 1

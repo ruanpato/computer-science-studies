@@ -1,0 +1,11 @@
+# Without --steps there is one drawing, with the shortest path.
+$ path ../shortest-paths/graphs/bread-round.graph Bakery Dragon-Cave --dot build/session
+Shortest path from Bakery to Dragon-Cave, by Dijkstra
+
+  step  what happens
+     1  The shortest path has 5 edges and costs 13
+
+Path: Bakery -> Bridge -> Square -> Castle -> Swamp -> Dragon-Cave
+
+Wrote 1 drawing to build/session. To see them: sh render.sh build/session
+exit 0

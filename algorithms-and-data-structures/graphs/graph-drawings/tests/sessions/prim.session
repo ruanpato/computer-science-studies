@@ -1,0 +1,25 @@
+# Prim's algorithm grows one tree, and takes the lightest edge that leaves it.
+$ prim ../shortest-paths/graphs/bread-round.graph Bakery --dot build/session
+Minimum spanning tree by Prim's algorithm, from Bakery
+
+  step  what happens
+     1  The tree starts with Bakery
+     2  The lightest edge that leaves the tree is Bakery -- Bridge (2), and brings Bridge in
+     3  The lightest edge that leaves the tree is Bridge -- Square (1), and brings Square in
+     4  The lightest edge that leaves the tree is Square -- Castle (5), and brings Castle in
+     5  The lightest edge that leaves the tree is Castle -- Swamp (2), and brings Swamp in
+     6  The lightest edge that leaves the tree is Mill -- Swamp (2), and brings Mill in
+     7  The lightest edge that leaves the tree is Swamp -- Dragon-Cave (3), and brings Dragon-Cave in
+     8  No edge leaves the tree any more: it has 6 edges that cost 15
+
+  edge                  weight
+  Bakery -- Bridge           2
+  Bridge -- Square           1
+  Square -- Castle           5
+  Castle -- Swamp            2
+  Mill -- Swamp              2
+  Swamp -- Dragon-Cave       3
+  in all                    15
+
+Wrote 8 drawings to build/session. To see them: sh render.sh build/session
+exit 0

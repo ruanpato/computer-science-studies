@@ -1,0 +1,7 @@
+toolchain = "c-cpp"
+uses = ["algorithms-and-data-structures/data-structures/heap", "algorithms-and-data-structures/graphs/shortest-paths", "algorithms-and-data-structures/graphs/graph-search/tests", "algorithms-and-data-structures/graphs/minimum-spanning-tree/tests"]
+build = "make"
+test = "make test"
+run = "sh run.sh"
+demo = "sh demo.sh"
+clean = "make clean"

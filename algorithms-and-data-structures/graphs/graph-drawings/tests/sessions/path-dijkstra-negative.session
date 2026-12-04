@@ -1,0 +1,4 @@
+# Dijkstra's algorithm does not take a negative weight.
+$ path ../shortest-paths/graphs/goblin-market.graph Purse Soup --algorithm dijkstra
+error: Dijkstra's algorithm needs weights of zero or more, and the edge from Cat to Cheese has weight -4
+exit 2

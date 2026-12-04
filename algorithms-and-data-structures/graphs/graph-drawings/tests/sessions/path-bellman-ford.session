@@ -1,0 +1,23 @@
+# A negative weight calls for the Bellman-Ford algorithm, which goes through all the edges in rounds.
+$ path ../shortest-paths/graphs/wizard-errands.graph Farm Inn --steps
+Shortest path from Farm to Inn, by Bellman-Ford
+
+  step  what happens
+     1  The start costs 0, and nothing else has a path yet
+     2  Farm -> Market (2) takes the cost of Market from ∞ to 2
+     3  Farm -> Wizard (5) takes the cost of Wizard from ∞ to 5
+     4  Round 1 through all the edges is over
+     5  Market -> Palace (3) takes the cost of Palace from ∞ to 5
+     6  Market -> Inn (6) takes the cost of Inn from ∞ to 8
+     7  Wizard -> Market (-4) takes the cost of Market from 2 to 1
+     8  Round 2 through all the edges is over
+     9  Palace -> Inn (1) takes the cost of Inn from 8 to 6
+    10  Market -> Palace (3) takes the cost of Palace from 5 to 4
+    11  Round 3 through all the edges is over
+    12  Palace -> Inn (1) takes the cost of Inn from 6 to 5
+    13  Round 4 through all the edges is over
+    14  Round 5 through all the edges is over
+    15  The shortest path has 4 edges and costs 5
+
+Path: Farm -> Wizard -> Market -> Palace -> Inn
+exit 0

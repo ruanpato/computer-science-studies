@@ -1,0 +1,5 @@
+# --steps is for the path: the other commands always have all the steps.
+$ bfs graphs/night-museum.graph Door --steps
+error: the command bfs does not take --steps
+Run graph_drawings help to see the commands.
+exit 2

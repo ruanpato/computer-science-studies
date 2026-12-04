@@ -1,0 +1,12 @@
+# From a vertex without edges the tree is the start, and it goes in and out of the queue.
+$ bfs ../shortest-paths/graphs/bread-round.graph Lighthouse
+Breadth-first search from Lighthouse
+
+  step  what happens
+     1  Lighthouse goes into the queue, 0 edges from the start
+     2  Lighthouse comes out of the queue
+     3  The queue is empty: the tree has 1 of the 8 vertices
+
+Order: Lighthouse
+Tree: no edges
+exit 0

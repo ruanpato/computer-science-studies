@@ -1,0 +1,4 @@
+# A spanning tree needs an undirected graph, and the program says so.
+$ prim ../shortest-paths/graphs/goblin-market.graph Purse
+error: a minimum spanning tree is of an undirected graph, and this one is directed
+exit 2

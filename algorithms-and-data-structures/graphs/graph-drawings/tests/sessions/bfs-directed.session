@@ -1,0 +1,18 @@
+# A directed edge is followed forwards only, so what is behind the start stays out of the tree.
+$ bfs ../shortest-paths/graphs/permit-office.graph stamp
+Breadth-first search from stamp
+
+  step  what happens
+     1  stamp goes into the queue, 0 edges from the start
+     2  stamp comes out of the queue
+     3  stamp leads to signature, which goes into the queue, 1 edge from the start
+     4  stamp leads to permit, which goes into the queue, 1 edge from the start
+     5  signature comes out of the queue
+     6  signature leads to form, which goes into the queue, 2 edges from the start
+     7  permit comes out of the queue
+     8  form comes out of the queue
+     9  The queue is empty: the tree has 4 of the 5 vertices
+
+Order: stamp, signature, permit, form
+Tree: stamp -> signature, stamp -> permit, signature -> form
+exit 0

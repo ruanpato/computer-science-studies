@@ -1,0 +1,27 @@
+# The folder for the drawings cannot be a file.
+$ bfs graphs/night-museum.graph Door --dot Makefile
+Breadth-first search from Door
+
+  step  what happens
+     1  Door goes into the queue, 0 edges from the start
+     2  Door comes out of the queue
+     3  Door leads to Umbrellas, which goes into the queue, 1 edge from the start
+     4  Door leads to Gloves, which goes into the queue, 1 edge from the start
+     5  Umbrellas comes out of the queue
+     6  Umbrellas leads to Mummy, which goes into the queue, 2 edges from the start
+     7  Umbrellas leads to Cloakroom, which goes into the queue, 2 edges from the start
+     8  Gloves comes out of the queue
+     9  Gloves leads to Clocks, which goes into the queue, 2 edges from the start
+    10  Mummy comes out of the queue
+    11  Mummy leads to Cafeteria, which goes into the queue, 3 edges from the start
+    12  Cloakroom comes out of the queue
+    13  Clocks comes out of the queue
+    14  Cafeteria comes out of the queue
+    15  Cafeteria leads to Cheese, which goes into the queue, 4 edges from the start
+    16  Cheese comes out of the queue
+    17  The queue is empty: the tree has 8 of the 10 vertices
+
+Order: Door, Umbrellas, Gloves, Mummy, Cloakroom, Clocks, Cafeteria, Cheese
+Tree: Door -> Umbrellas, Door -> Gloves, Umbrellas -> Mummy, Umbrellas -> Cloakroom, Gloves -> Clocks, Mummy -> Cafeteria, Cafeteria -> Cheese
+error: cannot create the folder Makefile; choose another one after --dot
+exit 2

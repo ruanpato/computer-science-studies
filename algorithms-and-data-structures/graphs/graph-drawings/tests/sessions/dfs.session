@@ -1,0 +1,25 @@
+# A depth-first search goes as far as it can, and comes back when a vertex leads to nothing new.
+$ dfs graphs/night-museum.graph Door
+Depth-first search from Door
+
+  step  what happens
+     1  The search starts at Door
+     2  Door leads to Umbrellas, and the search goes there
+     3  Umbrellas leads to Mummy, and the search goes there
+     4  Mummy leads to Cafeteria, and the search goes there
+     5  Cafeteria leads to Cloakroom, and the search goes there
+     6  Cloakroom leads to Gloves, and the search goes there
+     7  Gloves leads to Clocks, and the search goes there
+     8  Clocks leads to nothing new: back to Gloves
+     9  Gloves leads to nothing new: back to Cloakroom
+    10  Cloakroom leads to nothing new: back to Cafeteria
+    11  Cafeteria leads to Cheese, and the search goes there
+    12  Cheese leads to nothing new: back to Cafeteria
+    13  Cafeteria leads to nothing new: back to Mummy
+    14  Mummy leads to nothing new: back to Umbrellas
+    15  Umbrellas leads to nothing new: back to Door
+    16  The stack is empty: the tree has 8 of the 10 vertices
+
+Order: Door, Umbrellas, Mummy, Cafeteria, Cloakroom, Gloves, Clocks, Cheese
+Tree: Door -> Umbrellas, Umbrellas -> Mummy, Mummy -> Cafeteria, Cafeteria -> Cloakroom, Cloakroom -> Gloves, Gloves -> Clocks, Cafeteria -> Cheese
+exit 0

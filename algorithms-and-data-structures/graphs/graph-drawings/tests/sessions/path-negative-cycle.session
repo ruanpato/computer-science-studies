@@ -1,0 +1,11 @@
+# The negative cycle is drawn when it leaves the vertex without a shortest path.
+$ path ../shortest-paths/graphs/goblin-market.graph Purse Crown --dot build/session
+Shortest path from Purse to Crown, by Bellman-Ford
+
+  step  what happens
+     1  Each lap of the negative cycle costs -1, so no path to Crown is the shortest
+
+Negative cycle: Cheese -> Candle -> Cat -> Cheese
+
+Wrote 1 drawing to build/session. To see them: sh render.sh build/session
+exit 1

@@ -1,0 +1,4 @@
+# A file that is not there is named in the error.
+$ kruskal graphs/day-museum.graph
+error: graphs/day-museum.graph: cannot open the file; check its name and the folder you are in
+exit 2

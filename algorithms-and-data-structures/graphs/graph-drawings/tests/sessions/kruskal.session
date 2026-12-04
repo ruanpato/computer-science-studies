@@ -1,0 +1,29 @@
+# Kruskal's algorithm goes through the edges by weight, and leaves out those that would close a cycle.
+$ kruskal ../shortest-paths/graphs/bread-round.graph
+Minimum spanning tree by Kruskal's algorithm
+
+  step  what happens
+     1  Every vertex is alone, and the edges come from the lightest to the heaviest
+     2  Square -- Square (1) would close a cycle, and stays out
+     3  Bridge -- Square (1) joins two trees
+     4  Bakery -- Bridge (2) joins two trees
+     5  Mill -- Swamp (2) joins two trees
+     6  Castle -- Swamp (2) joins two trees
+     7  Swamp -- Dragon-Cave (3) joins two trees
+     8  Bakery -- Square (4) would close a cycle, and stays out
+     9  Square -- Castle (5) joins two trees
+    10  Square -- Mill (6) would close a cycle, and stays out
+    11  Castle -- Dragon-Cave (6) would close a cycle, and stays out
+    12  Bridge -- Mill (8) would close a cycle, and stays out
+    13  Square -- Castle (9) would close a cycle, and stays out
+    14  There are no more edges to come, and there are 2 trees with 6 edges that cost 15
+
+  edge                  weight
+  Bridge -- Square           1
+  Bakery -- Bridge           2
+  Mill -- Swamp              2
+  Castle -- Swamp            2
+  Swamp -- Dragon-Cave       3
+  Square -- Castle           5
+  in all                    15
+exit 0

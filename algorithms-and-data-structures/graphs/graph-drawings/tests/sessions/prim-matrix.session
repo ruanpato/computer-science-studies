@@ -1,0 +1,23 @@
+# On a graph of minimum-spanning-tree, the same edges in the same order, with the cost of 39.
+$ prim ../minimum-spanning-tree/tests/minimum_spanning_tree/case_0_adjacency.in 6
+Minimum spanning tree by Prim's algorithm, from 6
+
+  step  what happens
+     1  The tree starts with 6
+     2  The lightest edge that leaves the tree is 4 -- 6 (9), and brings 4 in
+     3  The lightest edge that leaves the tree is 2 -- 4 (5), and brings 2 in
+     4  The lightest edge that leaves the tree is 1 -- 4 (7), and brings 1 in
+     5  The lightest edge that leaves the tree is 0 -- 1 (7), and brings 0 in
+     6  The lightest edge that leaves the tree is 0 -- 3 (5), and brings 3 in
+     7  The lightest edge that leaves the tree is 3 -- 5 (6), and brings 5 in
+     8  No edge leaves the tree any more: it has 6 edges that cost 39
+
+  edge    weight
+  4 -- 6       9
+  2 -- 4       5
+  1 -- 4       7
+  0 -- 1       7
+  0 -- 3       5
+  3 -- 5       6
+  in all      39
+exit 0

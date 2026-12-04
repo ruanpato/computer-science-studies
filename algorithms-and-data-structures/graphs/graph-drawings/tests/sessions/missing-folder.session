@@ -1,0 +1,5 @@
+# --dot needs the folder, and an option is not one.
+$ path ../shortest-paths/graphs/bread-round.graph Bakery Mill --dot --steps
+error: --dot needs a value after it
+Run graph_drawings help to see the commands.
+exit 2

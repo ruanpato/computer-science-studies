@@ -1,0 +1,19 @@
+# The files of graph-search can be drawn too: the vertices are named by their numbers.
+$ dfs ../graph-search/tests/graph_search/adjacency-paths.in 0
+Depth-first search from 0
+
+  step  what happens
+     1  The search starts at 0
+     2  0 leads to 1, and the search goes there
+     3  1 leads to 3, and the search goes there
+     4  3 leads to 2, and the search goes there
+     5  2 leads to nothing new: back to 3
+     6  3 leads to 4, and the search goes there
+     7  4 leads to nothing new: back to 3
+     8  3 leads to nothing new: back to 1
+     9  1 leads to nothing new: back to 0
+    10  The stack is empty: the tree has 5 of the 5 vertices
+
+Order: 0, 1, 3, 2, 4
+Tree: 0 -> 1, 1 -> 3, 3 -> 2, 3 -> 4
+exit 0

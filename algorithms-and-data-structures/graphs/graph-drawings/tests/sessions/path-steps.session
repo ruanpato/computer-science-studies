@@ -1,0 +1,26 @@
+# Each time that Dijkstra's algorithm takes a vertex or lowers a cost there is a drawing.
+$ path ../shortest-paths/graphs/bread-round.graph Bakery Swamp --steps
+Shortest path from Bakery to Swamp, by Dijkstra
+
+  step  what happens
+     1  The start costs 0, and nothing else has a path yet
+     2  Bakery has the lowest cost of those that are not final: 0 is final
+     3  Bakery -- Square (4) takes the cost of Square from ∞ to 4
+     4  Bakery -- Bridge (2) takes the cost of Bridge from ∞ to 2
+     5  Bridge has the lowest cost of those that are not final: 2 is final
+     6  Bridge -- Square (1) takes the cost of Square from 4 to 3
+     7  Bridge -- Mill (8) takes the cost of Mill from ∞ to 10
+     8  Square has the lowest cost of those that are not final: 3 is final
+     9  Square -- Mill (6) takes the cost of Mill from 10 to 9
+    10  Square -- Castle (5) takes the cost of Castle from ∞ to 8
+    11  Castle has the lowest cost of those that are not final: 8 is final
+    12  Castle -- Swamp (2) takes the cost of Swamp from ∞ to 10
+    13  Castle -- Dragon-Cave (6) takes the cost of Dragon-Cave from ∞ to 14
+    14  Mill has the lowest cost of those that are not final: 9 is final
+    15  Swamp has the lowest cost of those that are not final: 10 is final
+    16  Swamp -- Dragon-Cave (3) takes the cost of Dragon-Cave from 14 to 13
+    17  Dragon-Cave has the lowest cost of those that are not final: 13 is final
+    18  The shortest path has 4 edges and costs 10
+
+Path: Bakery -> Bridge -> Square -> Castle -> Swamp
+exit 0

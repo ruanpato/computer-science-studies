@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A graph algorithm, step by step</title>
+<style>
+  body { max-width: 62rem; margin: 1rem auto; padding: 0 1rem; font: 1rem/1.4 system-ui, sans-serif; color: #222; background: #fff; }
+  h1 { font-size: 1.3rem; }
+  figure { margin: 1rem 0; overflow-x: auto; }
+  img { display: block; max-width: 100%; margin: auto; }
+  .stepping img { max-height: calc(100vh - 8rem); }
+  nav { display: flex; gap: .5rem; align-items: center; position: sticky; top: 0; padding: .5rem 0; background: #fff; }
+  nav[hidden], .stepping figure:not(.shown) { display: none; }
+  /* The image has the caption too, so with one image at a time the text is for those who cannot see it. */
+  .stepping figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button { font: inherit; padding: .3rem .8rem; }
+  input { flex: 1; }
+</style>
+</head>
+<body>
+<nav hidden>
+  <button id="back">Back</button>
+  <button id="next">Next</button>
+  <button id="play">Play</button>
+  <input id="step" type="range" min="1" value="1" aria-label="Step">
+  <output id="number" aria-live="polite"></output>
+</nav>
+<!-- frames -->
+<script>
+// Without JavaScript the page shows all the images, one under the other. With it, one at a time.
+const figures = [...document.querySelectorAll("figure")];
+const [back, next, play, step, number] = ["back", "next", "play", "step", "number"].map(id => document.getElementById(id));
+let timer = null;
+
+function show(wanted) {
+  const position = Math.min(Math.max(wanted, 1), figures.length);
+  figures.forEach((figure, i) => figure.classList.toggle("shown", i === position - 1));
+  step.value = position;
+  number.textContent = `${position} of ${figures.length}`;
+  back.disabled = position === 1;
+  next.disabled = position === figures.length;
+  if (position === figures.length) stop();
+}
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  play.textContent = "Play";
+}
+function toggle() {
+  if (timer !== null) return stop();
+  if (step.valueAsNumber === figures.length) show(1);
+  play.textContent = "Pause";
+  timer = setInterval(() => show(step.valueAsNumber + 1), 1500);
+}
+
+step.max = figures.length;
+back.onclick = () => { stop(); show(step.valueAsNumber - 1); };
+next.onclick = () => { stop(); show(step.valueAsNumber + 1); };
+play.onclick = toggle;
+step.oninput = () => { stop(); show(step.valueAsNumber); };
+document.onkeydown = event => {
+  if (event.target === step) return; // the slider has its own keys
+  if (event.key === "ArrowLeft") back.click();
+  if (event.key === "ArrowRight") next.click();
+};
+document.body.classList.add("stepping");
+document.querySelector("nav").hidden = false;
+show(1);
+</script>
+</body>
+</html>

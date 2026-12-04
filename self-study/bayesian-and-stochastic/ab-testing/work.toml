@@ -1,0 +1,10 @@
+# Bayesian A/B testing in Python with NumPy: two Beta posteriors, the probability that one variant is better by draws, by
+# quadrature and by an exact sum, the expected loss of each choice, the two-proportion z test on the same counts, and what
+# repeated looks do to both, simulated and exact; the Beta distribution, the normal and the tables come from the works in
+# `uses`; tests/run-tests.sh runs ruff and the tests of tests/.
+toolchain = "python"
+uses = ["probability-and-statistics/monte-carlo", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/bayesian-and-stochastic/markov-chains"]
+test = "sh tests/run-tests.sh"
+run = "python -m abtest"
+demo = "python -m abtest demo"
+clean = "rm -rf build"

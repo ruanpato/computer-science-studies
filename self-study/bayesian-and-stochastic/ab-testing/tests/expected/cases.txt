@@ -1,0 +1,8 @@
+              A         B  P(B > A)  loss of A   loss of B  p-value  z test  posterior  loss
+ferry    24/200    36/200    0.9527    0.06011  0.00070412   0.0929  nobody     nobody     B
+soup   100/1000  103/1000    0.5877  0.0070231   0.0040291   0.8242  nobody     nobody     B
+bell        1/8       5/9    0.9601    0.34886   0.0034056   0.0637  nobody     nobody     B
+choir   90/1000   54/1000    0.0009   2.92e-06    0.035931   0.0018       A          A     A
+
+The rules: z test, p < 0.05; posterior, 0.975 sure; expected loss <= 0.005.
+The loss of A is what is lost, on average, by keeping A: the mean of B - A where B is better, and 0 elsewhere.

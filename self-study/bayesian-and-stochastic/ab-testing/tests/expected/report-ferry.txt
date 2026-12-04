@@ -1,0 +1,50 @@
+which sign at the pier fills the ferry of Captain Nestor?
+  A: Ferry, 2 coins
+  B: Ferry, 2 coins. The capybara steers
+
+The two rates, from the prior Beta(1, 1)
+   counts    rate      posterior    mean      sd      95% interval
+A  24/200  0.1200  Beta(25, 177)  0.1238  0.0231  0.0821 to 0.1724
+B  36/200  0.1800  Beta(37, 165)  0.1832  0.0271  0.1330 to 0.2392
+
+The difference B - A, and which variant it favours
+-0.083 to -0.062 A
+-0.062 to -0.042 A
+-0.042 to -0.021 A  ##
+-0.021 to +0.000 A  ######
++0.000 to +0.021 B  ################
++0.021 to +0.042 B  ##############################
++0.042 to +0.062 B  ########################################
++0.062 to +0.083 B  ######################################
++0.083 to +0.104 B  ##########################
++0.104 to +0.125 B  #############
++0.125 to +0.146 B  #####
++0.146 to +0.166 B  #
++0.166 to +0.187 B
+
+                               centre        95% interval
+credible, from the posterior  +0.0594  -0.0103 to +0.1296
+confidence, from the counts   +0.0600  -0.0097 to +0.1297
+
+Is B better?
+P(B > A) by quadrature          0.952654
+P(B > A) by 100,000 draws       0.952230, give or take 0.000674
+expected loss of keeping A      0.06011
+expected loss of keeping B      0.00070412
+z of the two-proportion test    +1.6803
+p-value, two sides              0.0929
+
+How to read it
+- P(B > A) = 0.9527: if the prior is right, B has the higher rate with this probability. It does not say by
+  how much, and it is a statement about these counts with this prior.
+- Keep B, and 0.70412 yes are lost in every 1000 people, on average: none where B is the better
+  one, and the difference where it is not. A small loss may also mean that the two are nearly the same.
+- p-value = 0.0929: with two equal rates, about 93 times in 1000 the counts would be at least this far apart.
+  It is not the probability that the rates are equal, and 1 - p is not the probability that B is better.
+- The credible interval holds the difference with probability 0.95, given the prior. The confidence interval comes
+  from a recipe that holds the true difference in about 95% of the experiments, when the counts are not small.
+
+Who wins, after one look
+  z test, p < 0.05        nobody
+  posterior, 0.975 sure   nobody
+  expected loss <= 0.005  B

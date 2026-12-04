@@ -1,0 +1,11 @@
+24/200 and 36/200 with several priors
+                     prior  worth  mean B - A  P(B > A)  loss of A   loss of B  posterior  loss
+uniform         Beta(1, 1)      2     +0.0594    0.9527    0.06011  0.00070412     nobody     B
+Jeffreys    Beta(0.5, 0.5)      1     +0.0597    0.9539   0.060384  0.00068212     nobody     B
+a hint         Beta(6, 44)     50     +0.0480    0.9382    0.04884   0.0008404     nobody     B
+harbour      Beta(60, 440)    500     +0.0171    0.8316   0.018748   0.0016055     nobody     B
+stubborn  Beta(1200, 8800)  10000     +0.0012    0.6018  0.0024674    0.001291     nobody     B
+
+Worth: how many people the prior counts as, in each variant. The more it is worth, the more it pulls both rates to
+the same place, and the smaller the difference looks.
+The z test has no prior, and says p = 0.0929 whatever is believed.

@@ -11,7 +11,7 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solução | 1 |
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | solução | 3 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | solução | 1 |
-| URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | sem arquivo |  |
+| URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos | [`uri_2014.cpp`](uri_2014.cpp) | solução | 2 |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solução | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | não compila | 0 |
 
@@ -53,6 +53,16 @@ ataque.
 **Técnica:** emparelhamento bipartido máximo com o algoritmo de Hopcroft e Karp, entre os trechos de linhas e
 os trechos de colunas que os peões separam, em que cada casa livre é uma aresta; O(n^3) para um tabuleiro de n
 x n.
+
+### URI 2014: Grupos Sanguineos
+
+Grupos sanguíneos são conjuntos de antígenos, num mundo com N pais, N alelos em cada indivíduo e N antígenos,
+até 100. Um alelo carrega um antígeno ou nenhum, e um filho recebe um alelo de cada pai. Dados os grupos dos
+pais, a resposta para cada um de até 40 grupos é se um filho pode tê-lo.
+
+**Técnica:** emparelhamento bipartido com caminhos aumentantes, entre os antígenos do grupo perguntado e os
+pais que os têm; o grupo vazio só precisa que nenhum pai tenha todos os antígenos. O(q n^3) para q grupos e n
+pais.
 
 ### UVa 11380: Down Went The Titanic
 

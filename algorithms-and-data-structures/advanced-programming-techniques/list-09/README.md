@@ -11,7 +11,7 @@ named after its judge and the number of its problem.
 | URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solution | 1 |
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | solution | 3 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | solution | 1 |
-| URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | no file |  |
+| URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos | [`uri_2014.cpp`](uri_2014.cpp) | solution | 2 |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solution | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | does not compile | 0 |
 
@@ -52,6 +52,16 @@ squares with no attack.
 **Technique:** maximum bipartite matching with Hopcroft and Karp's algorithm, between the stretches of rows
 and the stretches of columns that the pawns cut, where each free square is an edge; O(n^3) for a board of n x
 n.
+
+### URI 2014: Grupos Sanguineos
+
+Blood groups are sets of antigens, in a world with N parents, N alleles in each individual and N antigens, up
+to 100. An allele carries one antigen or none, and a child gets one allele from each parent. Given the groups
+of the parents, the answer for each of up to 40 groups is whether a child can have it.
+
+**Technique:** bipartite matching with augmenting paths, between the antigens of the group asked and the
+parents that have them; the empty group needs only that no parent has every antigen. O(q n^3) for q groups and
+n parents.
 
 ### UVa 11380: Down Went The Titanic
 

@@ -11,7 +11,7 @@ number of its problem.
 | URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solution | 1 |
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solution | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solution | 1 |
-| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | stub | 0 |
+| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | solution | 2 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | stub | 0 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | stub | 0 |
 
@@ -48,6 +48,16 @@ modulo 10^9 + 7.
 **Technique:** permutations with repetition, n! divided by the factorial of how many times each letter
 appears, where the division is a product by the inverse modulo the prime; O(n + log p) for n letters and the
 prime p.
+
+### URI 1687: Destrave o celular
+
+A phone is unlocked by a pattern over a grid of N x N points, N up to 15, that goes through exactly P points,
+P up to 100 000. A point can come again, but not twice in a row, and the finger goes straight from a point to
+another only when no other point lies between them. The answer is the number of patterns modulo 1 300 031.
+
+**Technique:** the power of the matrix of the moves between points, where the points that a turn or a
+reflection of the grid takes to each other share a row: 36 rows for N = 15; O(c^3 log P) for c rows, close to
+N^2 / 8.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

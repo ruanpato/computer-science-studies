@@ -11,7 +11,7 @@ número do seu problema.
 | URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solução | 1 |
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solução | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solução | 1 |
-| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | esboço | 0 |
+| URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | solução | 2 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | esboço | 0 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | esboço | 0 |
 
@@ -47,6 +47,15 @@ maiúsculas, módulo 10^9 + 7.
 
 **Técnica:** permutações com repetição, n! dividido pelo fatorial de quantas vezes cada letra aparece, em que
 a divisão é um produto pelo inverso módulo o primo; O(n + log p) para n letras e o primo p.
+
+### URI 1687: Destrave o celular
+
+Um celular é destravado por um padrão numa malha de N x N pontos, N até 15, que passa por exatamente P pontos,
+P até 100 000. Um ponto pode se repetir, mas não duas vezes seguidas, e o dedo só vai direto de um ponto a
+outro quando não há outro ponto entre eles. A resposta é o número de padrões módulo 1 300 031.
+
+**Técnica:** a potência da matriz dos movimentos entre pontos, em que os pontos que um giro ou um reflexo da
+malha leva um ao outro dividem uma linha: 36 linhas para N = 15; O(c^3 log P) para c linhas, perto de N^2 / 8.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

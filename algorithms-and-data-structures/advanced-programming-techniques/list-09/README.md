@@ -10,7 +10,7 @@ named after its judge and the number of its problem.
 |---|---|---|---|---|---|
 | URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solution | 1 |
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | solution | 3 |
-| URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | does not compile | 0 |
+| URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | solution | 1 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | no file |  |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solution | 1 |
 | URI | [2914](https://judge.beecrowd.com/en/problems/view/2914) |  | [`uri_2914.cpp`](uri_2914.cpp) | does not compile | 0 |
@@ -42,6 +42,16 @@ in all of them. The answer is the lowest total price, or a word when the seats a
 
 **Technique:** minimum cost flow with successive shortest paths, each found by Dijkstra's algorithm with
 potentials; O(n^3) for n cities, since each path but the last fills a route out of the first city.
+
+### URI 1490: Torres que Atacam
+
+A chess board of up to 100 x 100 squares has pawns in some of them. Two rooks attack each other when they
+share a row or a column and no pawn stands between them. The answer is the largest number of rooks on free
+squares with no attack.
+
+**Technique:** maximum bipartite matching with Hopcroft and Karp's algorithm, between the stretches of rows
+and the stretches of columns that the pawns cut, where each free square is an edge; O(n^3) for a board of n x
+n.
 
 ### UVa 11380: Down Went The Titanic
 

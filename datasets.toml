@@ -74,6 +74,14 @@ sha256 = "326bd879b70e73e6408eb98ddae0f8606d6e5b32d56de677626bce76e908dbec"
 licence = "CC BY-SA 3.0"
 source = "https://archive.org/details/ptwiki-20220420"
 
+# The works of Machado de Assis (1839-1908), one text file each in Windows-1252, in the corpus "machado" of NLTK: ten
+# novels, short stories, columns, plays, poems and criticism. Used by self-study/nlp/transformer.
+[datasets.machado]
+url = "https://raw.githubusercontent.com/nltk/nltk_data/5f09e470fe339e1a119dd174ca284129a3c7a5bb/packages/corpora/machado.zip"
+sha256 = "772463b1553c1b0ff1fc0360768b31f59b488f7a52d44cc92c3e31ca289acce9"
+licence = "Public Domain"
+source = "https://github.com/nltk/nltk_data/blob/5f09e470fe339e1a119dd174ca284129a3c7a5bb/packages/corpora/machado.xml"
+
 # Airfoil Self-Noise, UCI Machine Learning Repository: 1503 wind-tunnel measurements of NACA 0012 blade
 # sections, five features and the scaled sound pressure level in dB, tab-separated in airfoil_self_noise.dat
 # inside the zip. Used by self-study/machine-learning/linear-regression.

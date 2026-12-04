@@ -65,6 +65,7 @@ uv run tools/fetch_dataset.py @(uv run tools/fetch_dataset.py --list | ForEach-O
 | `ud-portuguese-bosque-dev` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [part-of-speech tagging](../self-study/nlp/pos-tagging/README.md): the development file of the same treebank, 1,172 sentences, 1,873,903 bytes |
 | `ud-portuguese-bosque-test` | CC BY-SA 4.0 | [LICENSE.txt of release r2.19](https://github.com/UniversalDependencies/UD_Portuguese-Bosque/blob/r2.19/LICENSE.txt) | [part-of-speech tagging](../self-study/nlp/pos-tagging/README.md): the test file of the same treebank, 1,167 sentences, 1,819,980 bytes; also the [byte-pair encoding tokenizer](../self-study/nlp/bpe-tokenizer/README.md), which is measured on it |
 | `ptwiki-articles-1` | CC BY-SA 3.0 | [the dump of 2022-04-20 at the Internet Archive](https://archive.org/details/ptwiki-20220420) | [word embeddings](../self-study/nlp/word-embeddings/README.md): the first part of the articles of the Portuguese Wikipedia on 20 April 2022, the pages 1 to 105695, as XML with wiki markup compressed with bzip2, 165,969,163 bytes |
+| `machado` | Public Domain | [machado.xml of the NLTK data at the commit fetched](https://github.com/nltk/nltk_data/blob/5f09e470fe339e1a119dd174ca284129a3c7a5bb/packages/corpora/machado.xml) | [attention and a small transformer](../self-study/nlp/transformer/README.md): the works of Machado de Assis (1839–1908) as text files in Windows-1252, of which the work reads the ten novels, 6,151,774 bytes |
 | `airfoil-self-noise` | CC BY 4.0 | [UCI Machine Learning Repository, Airfoil Self-Noise](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise) | [linear regression three ways](../self-study/machine-learning/linear-regression/README.md): the zip of the UCI page, 60,126 bytes, holding `airfoil_self_noise.dat`, 1503 rows of five features and the target |
 | `uci-sentiment-labelled-sentences` | CC BY 4.0 | [UCI Machine Learning Repository, dataset 331](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) | [text classification](../self-study/nlp/text-classification/README.md): Sentiment Labelled Sentences, 3,000 sentences of reviews from amazon.com, imdb.com and yelp.com, 500 positive and 500 negative from each site, in a zip archive of 84,188 bytes |
 | `cbc-covid-news` | CC BY-NC-SA 4.0 | [the Kaggle page of the original, in the Internet Archive on 2021-11-23](http://web.archive.org/web/20211123091215/https://www.kaggle.com/ryanxjhan/cbc-news-coronavirus-articles-march-26) | [preprocessing of a COVID-19 news collection](../machine-learning/covid-news-preprocessing/README.md): 6,788 articles about COVID-19 from cbc.ca, in English, in one CSV file of 34,377,157 bytes; its processed form is the input of the [topics of the COVID-19 news collection](../machine-learning/covid-news-topics/README.md) |
@@ -117,6 +118,13 @@ the one that the item states, and was read on 2026-12-02 with the
 the GNU Free Documentation License. The authors of each article are in its history on
 [pt.wikipedia.org](https://pt.wikipedia.org/). The file is fetched into `data/` and is not changed; the work
 writes the text without markup into its `build/` folder, which Git ignores.
+
+`machado` is the corpus of that name in the data of NLTK, at the commit `5f09e470fe339e1a119dd174ca284129a3c7a5bb` of
+`nltk/nltk_data`: the works of Machado de Assis, with one text file each. Its record, `machado.xml`, read on 2026-12-04, gives the
+licence "Public Domain". The list of licences of the same repository says the same and asks the reader to verify it at the
+source. The author died in 1908, and the works are his; the headings of the files name the printed edition that they
+were digitised from. The SHA-256 was computed from the file fetched on that day, whose Git object name is the one that GitHub
+lists for it. The work leaves the headings aside, and no text of the novels is committed.
 
 `airfoil-self-noise` is the Airfoil Self-Noise dataset of the UCI Machine Learning Repository: NASA
 measurements of NACA 0012 airfoil blade sections in an anechoic wind tunnel, with the frequency, the angle of

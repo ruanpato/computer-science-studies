@@ -1,0 +1,9 @@
+# Short spoken commands from MFCCs with a small neural network, in Python with NumPy; a small convolutional network in
+# PyTorch for comparison. tests/run-tests.sh runs ruff and the tests of tests/. The recordings come from data/
+# (tools/fetch_dataset.py): without them, the tests and the scenes that need them are skipped.
+toolchain = "python"
+uses = ["self-study/speech/signal-processing", "self-study/speech/recognition", "artificial-intelligence/neural-networks"]
+test = "sh tests/run-tests.sh"
+run = "python -m keyword_spotting"
+demo = "python -m keyword_spotting demo"
+clean = "rm -rf build"

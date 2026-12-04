@@ -8,7 +8,7 @@ número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | esboço | 0 |
+| URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solução | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | esboço | 0 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | não compila | 0 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | esboço | 0 |
@@ -21,6 +21,19 @@ número do seu problema.
 - Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1127: Plágio Musical
+
+Uma música tem até 100 000 sons e um trecho até 10 000, cada um com o nome de uma letra de A a G, com # para
+meio tom acima ou b para meio tom abaixo. A pergunta é se o trecho está em algum lugar da música, no mesmo tom
+ou em outro, em que todo som anda a mesma distância.
+
+**Técnica:** busca de Knuth, Morris e Pratt sobre os passos entre sons vizinhos, módulo 12, que são iguais em
+qualquer tom; O(m + t) para uma música de m sons e um trecho de t.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

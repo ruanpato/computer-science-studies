@@ -17,8 +17,7 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 stub = [
     "uri-cpp:1022.cpp",
     "apt:list-10/uri_1475.cpp",
-    "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp",
-    "apt:list-12/uri_1904.cpp",
+    "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp", "apt:list-12/uri_1904.cpp",
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
@@ -132,16 +131,21 @@ files = [
 id = "strings"
 en = "Strings"
 pt = "Cadeias de caracteres"
-when_en = """When the input is text: walk the characters once with an index, keep the state the rule needs \
-(inside a word, inside a tag, the next case to use), and read whole lines when spaces matter."""
-when_pt = """Quando a entrada é texto: percorrer os caracteres uma vez com um índice, guardar o estado que a regra \
-pede (dentro de uma palavra, dentro de uma marcação, a próxima caixa a usar) e ler linhas inteiras quando os \
-espaços importam."""
+when_en = """When the input is text: walk the characters once with an index, keep the state the rule \
+needs (inside a word, inside a tag, the next case to use), and read whole lines when spaces matter. To \
+look for a pattern without going back in the text, Knuth, Morris and Pratt's algorithm keeps how much of \
+it matches so far, in O(n + m); a trie keeps the words that begin the same way together."""
+when_pt = """Quando a entrada é texto: percorrer os caracteres uma vez com um índice, guardar o estado \
+que a regra pede (dentro de uma palavra, dentro de uma marcação, a próxima caixa a usar) e ler linhas \
+inteiras quando os espaços importam. Para procurar um padrão sem voltar no texto, o algoritmo de Knuth, \
+Morris e Pratt guarda quanto dele já casou, em O(n + m); uma trie mantém juntas as palavras que começam \
+igual."""
 files = [
     "uri-c:1024.c", "uri-c:1234.c", "uri-c:1235.c", "uri-c:1238.c", "uri-c:1239.c", "uri-c:1241.c",
     "uri-c:1272.c", "uri-c:2242.c",
     "uri-python:2765.py",
     "apt:list-01/uva_11221.cpp",
+    "apt:list-12/uri_1127.cpp",
 ]
 
 [[technique]]

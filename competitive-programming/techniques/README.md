@@ -134,11 +134,12 @@ Stubs and drafts:
 
 ### Strings
 
-When the input is text: walk the characters once with an index, keep the state the rule needs (inside a word, inside a tag, the next case to use), and read whole lines when spaces matter.
+When the input is text: walk the characters once with an index, keep the state the rule needs (inside a word, inside a tag, the next case to use), and read whole lines when spaces matter. To look for a pattern without going back in the text, Knuth, Morris and Pratt's algorithm keeps how much of it matches so far, in O(n + m); a trie keeps the words that begin the same way together.
 
 Solutions:
 
 - URI 1024: [C](../uri-online-judge/c/1024.c)
+- URI 1127: [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp)
 - URI 1234: [C](../uri-online-judge/c/1234.c)
 - URI 1235: [C](../uri-online-judge/c/1235.c)
 - URI 1238: [C](../uri-online-judge/c/1238.c)
@@ -275,7 +276,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | List | Topic of the list | Files |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1127](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp), [URI 1284](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp), [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
+| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1284](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp), [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Index by problem
 
@@ -320,7 +321,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1107 | Ad hoc: conditions and loops | C++ | [list-01/uri_1107.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp) |
 | URI | 1112 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-03/uri_1112.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp) |
 | URI | 1115 | Mathematics: sequences, formulas and counting | C | [C](../uri-online-judge/c/1115.c) |
-| URI | 1127 | list topic: not given | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) (stub) |
+| URI | 1127 | Strings | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) |
 | URI | 1145 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1145.c) |
 | URI | 1148 | Graphs: shortest paths | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) |
 | URI | 1150 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1150.c) |

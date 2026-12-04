@@ -8,7 +8,7 @@ number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | stub | 0 |
+| URI | [1127](https://judge.beecrowd.com/en/problems/view/1127) | Plágio Musical | [`uri_1127.cpp`](uri_1127.cpp) | solution | 1 |
 | URI | [1284](https://judge.beecrowd.com/en/problems/view/1284) | Digitando no Telefone Celular | [`uri_1284.cpp`](uri_1284.cpp) | stub | 0 |
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | does not compile | 0 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | stub | 0 |
@@ -21,6 +21,19 @@ number of its problem.
 - A row with no title is a file of this folder whose problem the list does not name.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1127: Plágio Musical
+
+A song has up to 100 000 sounds and an excerpt up to 10 000, each one named by a letter from A to G, with #
+for half a tone up or b for half a tone down. The question is whether the excerpt is somewhere in the song, in
+the same key or in another one, where every sound moves by the same distance.
+
+**Technique:** Knuth, Morris and Pratt's search over the steps between neighbouring sounds, modulo 12, which
+are the same in every key; O(m + t) for a song of m sounds and an excerpt of t.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

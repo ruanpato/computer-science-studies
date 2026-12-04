@@ -10,7 +10,7 @@ problem.
 |---|---|---|---|---|---|
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solution | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solution | 1 |
-| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | does not compile | 0 |
+| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solution | 1 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | does not compile | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -39,6 +39,15 @@ message when none is needed. Any set with the lowest length is accepted.
 
 **Technique:** minimum spanning tree with Prim's algorithm, where the highways that exist have length zero,
 and lengths compared by their squares; O(n^2) for n towns.
+
+### UVa 10369: Artic Network
+
+P outposts, up to 500, get radios with the same range D, and S of them also get a satellite channel, which
+talks to the other satellite channels at any distance. The answer is the smallest D with which every outpost
+can reach every other, with two decimal places.
+
+**Technique:** Kruskal's algorithm stopped when S groups are left, since the satellites join them: the last
+link it takes is D; O(P^2 log P).
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

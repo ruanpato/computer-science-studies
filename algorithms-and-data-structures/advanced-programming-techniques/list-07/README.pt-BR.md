@@ -10,7 +10,7 @@ seu problema.
 |---|---|---|---|---|---|
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solução | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solução | 1 |
-| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | não compila | 0 |
+| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solução | 1 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | não compila | 0 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -39,6 +39,15 @@ uma mensagem quando não falta nenhuma. Qualquer conjunto com o menor compriment
 
 **Técnica:** árvore geradora mínima com o algoritmo de Prim, em que as estradas que existem têm comprimento
 zero, e comprimentos comparados pelos quadrados; O(n^2) para n cidades.
+
+### UVa 10369: Artic Network
+
+P postos, até 500, recebem rádios com o mesmo alcance D, e S deles recebem também um canal de satélite, que
+fala com os outros canais de satélite a qualquer distância. A resposta é o menor D com que todo posto alcança
+qualquer outro, com duas casas decimais.
+
+**Técnica:** o algoritmo de Kruskal, parado quando restam S grupos, já que os satélites os unem: a última
+ligação que ele pega é D; O(P^2 log P).
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

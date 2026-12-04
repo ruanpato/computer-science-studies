@@ -9,7 +9,7 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solução | 1 |
-| URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | não compila | 0 |
+| URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | solução | 3 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | não compila | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | sem arquivo |  |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solução | 1 |
@@ -33,6 +33,16 @@ tamanhos que servem. A pergunta é se todo mundo pode receber uma camiseta que s
 
 **Técnica:** emparelhamento bipartido com caminhos aumentantes, em que um tamanho atende tantos voluntários
 quantas camisetas tem; O(m^2) para m voluntários.
+
+### URI 1447: Back to the Future
+
+Um grupo de D amigos viaja da primeira de até 100 cidades até a última. Entre duas cidades há no máximo uma
+rota, usada em qualquer sentido, com um preço por pessoa e o mesmo número K de lugares livres em todas. A
+resposta é o menor preço total, ou uma palavra quando os lugares não bastam.
+
+**Técnica:** fluxo de custo mínimo com caminhos mínimos sucessivos, cada um achado pelo algoritmo de Dijkstra
+com potenciais; O(n^3) para n cidades, já que cada caminho, menos o último, enche uma rota que sai da primeira
+cidade.
 
 ### UVa 11380: Down Went The Titanic
 

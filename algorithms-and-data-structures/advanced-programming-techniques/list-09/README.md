@@ -9,7 +9,7 @@ named after its judge and the number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solution | 1 |
-| URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | does not compile | 0 |
+| URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | solution | 3 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | does not compile | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | no file |  |
 | UVa | [11380](https://onlinejudge.org/external/113/11380.pdf) | Down Went The Titanic | [`uva_11380.cpp`](uva_11380.cpp) | solution | 1 |
@@ -33,6 +33,15 @@ two sizes. The question is whether everyone can get a shirt that fits.
 
 **Technique:** bipartite matching with augmenting paths, where a size is taken by as many volunteers as it has
 shirts; O(m^2) for m volunteers.
+
+### URI 1447: Back to the Future
+
+A group of D friends travels from the first of up to 100 cities to the last one. Between two cities there is
+at most one route, used in either direction, with a price for each person and the same number K of free seats
+in all of them. The answer is the lowest total price, or a word when the seats are not enough.
+
+**Technique:** minimum cost flow with successive shortest paths, each found by Dijkstra's algorithm with
+potentials; O(n^3) for n cities, since each path but the last fills a route out of the first city.
 
 ### UVa 11380: Down Went The Titanic
 

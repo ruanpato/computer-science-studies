@@ -2,7 +2,7 @@
 
 # Natural language processing
 
-Studies of how a program can model, tag and classify text and give its words a place, on corpora in Portuguese. Each folder below is a work
+Studies of how a program can model, tag and classify text, give its words a place and write more of it, on corpora in Portuguese. Each folder below is a work
 of its own, with its README, its `work.toml` and its tests.
 
 | Work | What it shows | Runs in |
@@ -12,15 +12,17 @@ of its own, with its README, its `work.toml` and its tests.
 | [pos-tagging](pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](../bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python` |
 | [bpe-tokenizer](bpe-tokenizer/README.md) | a byte-pair encoding tokenizer with the standard library only: the merges learned from a corpus, any UTF-8 text encoded and given back exactly, a text format for the vocabulary, tokens per word by size of the vocabulary beside bytes, characters and words, and a view that colours the tokens and explains the training step by step; compared with the library tokenizers, whose results are saved | `python` |
 | [word-embeddings](word-embeddings/README.md) | word vectors learned from the Portuguese Wikipedia by skip-gram and CBOW with negative sampling, written from scratch, with gradients checked against finite differences; a prompt for neighbours and analogies, the share of analogies solved beside a baseline that ignores the relation, and maps on the principal components of [clustering and mixtures](../machine-learning/clustering-and-mixtures/README.md); compared with gensim, whose measures are saved | `python` |
+| [transformer](transformer/README.md) | attention and a decoder-only transformer from scratch, in NumPy and in PyTorch, trained on subwords of [bpe-tokenizer](bpe-tokenizer/README.md) and on characters of the novels of Machado de Assis; text drawn with temperature and top-k, maps of the attention in the terminal, a cache of keys and values that is timed, and the bits per character beside the n-grams of [ngram-models](ngram-models/README.md); compared with the attention of PyTorch | `python` |
 
 The corpus of the n-gram models, of the tagger and of the tokenizer, the Portuguese Bosque treebank of Universal
-Dependencies, the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, and the text of
-the word vectors, a part of the Portuguese Wikipedia, are fetched by a script and listed in
+Dependencies, the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, the text of
+the word vectors, a part of the Portuguese Wikipedia, and the novels of the transformer, by Machado de Assis, are fetched by
+a script and listed in
 [datasets](../../docs/datasets.md). The ideas are explained in
 [N-gram language models](../notes/ngram-language-models.md), [Text classification](../notes/text-classification.md),
 [Part-of-speech tagging](../notes/part-of-speech-tagging.md),
-[Subword tokenization](../notes/subword-tokenization.md) and [Word embeddings](../notes/word-embeddings.md), and the
-references are in the
+[Subword tokenization](../notes/subword-tokenization.md), [Word embeddings](../notes/word-embeddings.md) and
+[Attention and transformers](../notes/attention-and-transformers.md), and the references are in the
 [self-study references](../../docs/references/self-study.md).
 
 The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),

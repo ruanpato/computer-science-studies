@@ -251,7 +251,7 @@ ids are not written, because the order gives them:
 The default special token is `<|endoftext|>`, which separates two documents in one sequence. Its name inside a text is
 text like any other; only `encode(text, special=True)` reads it as the token, so that a document cannot end another one.
 
-From Python, as a [language model](../README.md) would use it:
+From Python, as a language model uses it, such as the [transformer](../transformer/README.md):
 
 ```python
 from pathlib import Path

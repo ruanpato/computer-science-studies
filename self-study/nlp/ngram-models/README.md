@@ -201,7 +201,8 @@ word gets probability 0. Both are options of the models here (`vocab_size` and `
   order, is not implemented.
 - `<unk>` is not suggested, and is generated only by a model without smoothing that saw nothing else after
   a context; the generated sentences show how little a trigram model
-  remembers, and often stop in the middle of a thought.
+  remembers, and often stop in the middle of a thought. The [transformer](../transformer/README.md) looks further
+  back, and is compared with these models on the same tokens.
 
 ## Beyond the assignment
 

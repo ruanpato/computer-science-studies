@@ -230,7 +230,7 @@ lagoa -0.75 0.5
 
 Only the input vectors are saved, as they come out of the training and not divided by their length. Next to the file, a JSON
 file of the same name keeps the settings, the curve of the loss and the analogies solved along the way; a reader of vectors can
-ignore it. To start from the vectors in another work, such as the one on attention that comes next in this track:
+ignore it. To start from the vectors in another work (the [transformer](../transformer/README.md) learns its own):
 
 ```python
 import sys

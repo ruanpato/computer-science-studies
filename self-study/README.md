@@ -10,7 +10,7 @@ from the likelihood to learning; speech signal processing from scratch, from a W
 recognisers compared by their word error rate, voices compared by how well those recognisers understand them, and spoken commands
 recognised by a small network;
 n-gram language
-models, a part-of-speech tagger, a subword tokenizer and word vectors of Portuguese text; linear regression three
+models, a part-of-speech tagger, a subword tokenizer, word vectors and a small transformer of Portuguese text; linear regression three
 ways, logistic regression and
 Naive Bayes written from scratch, the validation of those models, nearest neighbours, trees and forests, support vector machines,
 clusters, principal components and mixtures without labels, and sentiment classifiers built on the linear models.
@@ -39,6 +39,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [nlp/pos-tagging](nlp/pos-tagging/README.md) | a part-of-speech tagger of Portuguese as a hidden Markov model of one or two tags of context, decoded by the Viterbi of [hidden Markov models](bayesian-and-stochastic/hidden-markov-models/README.md), with suffixes and shapes for unknown words, accuracy on known and unknown words with the confusion matrix, and a prompt that colours the tags; compared with the most frequent tag and with two taggers of NLTK | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [nlp/bpe-tokenizer](nlp/bpe-tokenizer/README.md) | a byte-pair encoding tokenizer with the standard library only: the merges learned from a Portuguese corpus, any UTF-8 text encoded and given back exactly, a documented file, tokens per word by size of the vocabulary and a view that colours the tokens; compared with the library tokenizers, whose results are saved | `python`, with a corpus fetched by `tools/fetch_dataset.py` |
 | [nlp/word-embeddings](nlp/word-embeddings/README.md) | word vectors learned from the Portuguese Wikipedia by skip-gram and CBOW with negative sampling, written from scratch, with gradients checked against finite differences; a prompt for neighbours and analogies, the share of analogies solved beside a baseline that ignores the relation, and maps on the principal components of [clustering and mixtures](machine-learning/clustering-and-mixtures/README.md); compared with gensim, whose measures are saved | `python`, with a text fetched by `tools/fetch_dataset.py` |
+| [nlp/transformer](nlp/transformer/README.md) | attention and a decoder-only transformer from scratch, in NumPy and in PyTorch, trained on subwords of [bpe-tokenizer](nlp/bpe-tokenizer/README.md) and on characters of the novels of Machado de Assis; text drawn with temperature and top-k, maps of the attention in the terminal, a cache of keys and values that is timed, and the bits per character beside the n-grams of [ngram-models](nlp/ngram-models/README.md); compared with the attention of PyTorch | `python`, with a text fetched by `tools/fetch_dataset.py` |
 | [machine-learning/logistic-and-naive-bayes](machine-learning/logistic-and-naive-bayes/README.md) | binary and softmax logistic regression by gradient descent, Gaussian and multinomial Naive Bayes, precision, recall, F1, ROC curves and calibration; compared with scikit-learn | `python` |
 | [machine-learning/model-validation](machine-learning/model-validation/README.md) | k-fold and stratified cross-validation, the bias-variance decomposition by simulation and exactly, learning and validation curves, leakage and its correction by a pipeline, nested cross-validation, bootstrap intervals, grid and random search, and a case study with a part held out; compared with scikit-learn | `python` |
 | [machine-learning/trees-and-forests](machine-learning/trees-and-forests/README.md) | k-nearest neighbours, decision trees by entropy and Gini, and random forests with the out-of-bag error and two importances of each feature; decision boundaries, trees drawn as text, DOT and Mermaid, and nested cross-validation; compared with scikit-learn, the trees split by split | `python` |
@@ -70,6 +71,7 @@ echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line
 ./run self-study/nlp/pos-tagging demo                        # tag sentences about ducks, scene by scene
 ./run self-study/nlp/bpe-tokenizer demo                      # papa, pata, pato and the merges that join them
 ./run self-study/nlp/word-embeddings demo                    # learn where ducklings live, from gossip
+./run self-study/nlp/transformer demo                        # who lost the umbrella, and which head remembers
 ./run self-study/machine-learning/logistic-and-naive-bayes demo   # two classifiers, scene by scene
 ./run self-study/machine-learning/model-validation demo           # folds, curves, leaks and a case study
 ./run self-study/machine-learning/trees-and-forests demo          # a goat, her hats and three classifiers
@@ -110,5 +112,6 @@ pages recorded in its `tests/pages/`.
 | [Part-of-speech tagging](notes/part-of-speech-tagging.md) | the tagset and the baseline, the hidden Markov model of words and tags, counts with a prior, unknown words by their endings and shapes, trigrams as pairs of tags, and how to measure a tagger |
 | [Subword tokenization](notes/subword-tokenization.md) | words, characters and the units between them, the bytes of UTF-8, byte-pair encoding with its ties and its two ways of counting, why no string is learned twice, encoding in the order of the merges, special tokens, and the size of a vocabulary |
 | [Word embeddings](notes/word-embeddings.md) | words by their company, skip-gram and CBOW, negative sampling with its gradients, subsampling and the alias table, the vectors as a factorisation of the mutual information, neighbours, analogies and their baseline, and the biases of the text |
+| [Attention and transformers](notes/attention-and-transformers.md) | queries, keys and values with an example by hand, the division by the square root, the causal mask, several heads, positions, residual blocks and layer normalisation, the count of the parameters, the training and its two losses, temperature and top-k, the cache, how far to trust an attention map, and what separates a small model from the large ones |
 
 The books, the papers and the manuals are in the [self-study references](../docs/references/self-study.md).

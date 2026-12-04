@@ -254,7 +254,7 @@ O token especial padrão é `<|endoftext|>`, que separa dois documentos numa seq
 texto como qualquer outro; só `encode(text, special=True)` o lê como o token, para que um documento não possa encerrar
 outro.
 
-Em Python, como um [modelo de linguagem](../README.pt-BR.md) o usaria:
+Em Python, como um modelo de linguagem o usa, por exemplo o [transformer](../transformer/README.pt-BR.md):
 
 ```python
 from pathlib import Path

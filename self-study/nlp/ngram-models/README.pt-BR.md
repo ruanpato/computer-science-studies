@@ -205,7 +205,8 @@ nunca vista depois de outra recebe probabilidade 0. As duas são opções dos mo
   ordem, não está implementado.
 - `<unk>` não é sugerido, e só é gerado por um modelo sem suavização que não viu outra coisa depois de um
   contexto; as frases geradas mostram o pouco que um modelo de trigramas lembra, e
-  muitas vezes param no meio de uma ideia.
+  muitas vezes param no meio de uma ideia. O [transformer](../transformer/README.pt-BR.md) olha mais para trás, e é
+  comparado com estes modelos nos mesmos tokens.
 
 ## Além do enunciado
 

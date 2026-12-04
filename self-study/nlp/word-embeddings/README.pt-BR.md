@@ -228,7 +228,7 @@ lagoa -0.75 0.5
 
 Só os vetores de entrada são gravados, como saem do treino e sem dividir pelo comprimento. Ao lado do arquivo, um JSON de mesmo
 nome guarda os ajustes, a curva da perda e as analogias resolvidas ao longo do treino; quem lê os vetores pode ignorá-lo. Para
-partir dos vetores em outro trabalho, como o de atenção, que vem a seguir nesta trilha:
+partir dos vetores em outro trabalho (o [transformer](../transformer/README.pt-BR.md) aprende os seus):
 
 ```python
 import sys

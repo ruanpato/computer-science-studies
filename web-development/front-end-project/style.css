@@ -1,9 +1,10 @@
 /* The stylesheet of the four screens. The narrow layout comes first, and wider screens add columns. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* The names of the colours. */
+  /* A single set of names for the colours. The dark scheme and the print sheet, at the end, only change
+     their values. */
   --page: #d3d3d3;
   --ink: #1b1b1b;
   --link: #003c71;
@@ -308,5 +309,88 @@ form:valid .done {
 
   .search {
     flex: 1 1 18rem;
+  }
+}
+
+/* Dark scheme, for who asks for it in the system or in the browser */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #15191c;
+    --ink: #f1f4f6;
+    --link: #87ceeb;
+    --bar: #123a52;
+    --panel: #17405c;
+    --edge: #9fb4c2;
+    --field: #0c1318;
+    --button: #87ceeb;
+    --button-ink: #10191f;
+    --error: #ffb3bd;
+    --error-back: #2a0d12;
+    --done: #a6e5b5;
+    --done-back: #0c2414;
+    --footer: #0c0f11;
+    --footer-ink: #f1f4f6;
+    --focus: #ffd75e;
+    --focus-halo: #15191c;
+  }
+}
+
+/* On paper a form is something to fill in with a pen: black on white, a line for each field, the help of each
+   field, and none of what only works on a screen. */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --ink: #000000;
+    --link: #000000;
+    --bar: #ffffff;
+    --panel: #ffffff;
+    --edge: #000000;
+    --field: #ffffff;
+    --error: #000000;
+    --error-back: #ffffff;
+    --footer: #ffffff;
+    --footer-ink: #000000;
+  }
+
+  body {
+    min-height: 0;
+    font-size: 11pt;
+  }
+
+  .skip-link,
+  .menu,
+  .search,
+  .note,
+  .button,
+  .done,
+  .other-way {
+    display: none;
+  }
+
+  .header {
+    padding: 0 0 0.5rem;
+    border-bottom: 1px solid #000000;
+  }
+
+  .content {
+    padding: 1rem 0;
+  }
+
+  .panel {
+    border-width: 1px;
+    break-inside: avoid;
+  }
+
+  .input {
+    border-width: 0 0 1px;
+    border-style: solid;
+  }
+
+  .cards a::after {
+    content: " (" attr(href) ")";
+    font-weight: normal;
   }
 }

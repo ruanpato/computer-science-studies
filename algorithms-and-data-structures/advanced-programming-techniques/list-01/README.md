@@ -15,7 +15,7 @@ number of its problem.
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
-| UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | stub | 1 |
+| UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solution | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | stub | 1 |
 | UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | stub | 1 |
 
@@ -47,6 +47,15 @@ which it ends below the bottom. All the numbers go from 1 to 100.
 
 **Technique:** simulation of each day in hundredths of a foot, so that every height is a whole number; O(d)
 for d days, a few hundred at most.
+
+### UVa 10284: Chessboard in FEN
+
+Each line describes a chessboard in the Forsyth-Edwards notation: the rows from the top, a letter for each
+piece and a digit for a run of empty squares. The answer is the number of empty squares that no piece of
+either colour attacks. The position does not have to be a legal one.
+
+**Technique:** simulation: each piece marks the squares it attacks, and the lines of a bishop, a rook and a
+queen stop at the first piece; O(1) for a board.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

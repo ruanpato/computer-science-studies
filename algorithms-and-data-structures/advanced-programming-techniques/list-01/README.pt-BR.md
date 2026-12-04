@@ -15,7 +15,7 @@ o número do seu problema.
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | esboço | 3 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solução | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solução | 1 |
-| UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | esboço | 1 |
+| UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solução | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | esboço | 1 |
 | UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | esboço | 1 |
 
@@ -47,6 +47,15 @@ termina abaixo do fundo. Todos os números vão de 1 a 100.
 
 **Técnica:** simulação de cada dia em centésimos de pé, para que toda altura seja um número inteiro; O(d) para
 d dias, no máximo algumas centenas.
+
+### UVa 10284: Chessboard in FEN
+
+Cada linha descreve um tabuleiro de xadrez na notação de Forsyth-Edwards: as linhas a partir do topo, uma
+letra para cada peça e um algarismo para uma sequência de casas vazias. A resposta é o número de casas vazias
+que nenhuma peça, de nenhuma das cores, ataca. A posição não precisa ser possível num jogo.
+
+**Técnica:** simulação: cada peça marca as casas que ataca, e as linhas do bispo, da torre e da dama param na
+primeira peça; O(1) para um tabuleiro.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

@@ -84,6 +84,9 @@ ________________________________________________________________________________
 
 The headlines of the recorded pages are made up for the tests.
 
+The [search over news headlines](../../information-retrieval/headline-search/README.md) reads what `headlines.py`
+prints, describes its format line by line, and searches the headlines collected over several days.
+
 ## Concepts
 
 - **Scraping.** `requests.get` downloads the HTML, `BeautifulSoup` parses it into a tree, and `find_all`

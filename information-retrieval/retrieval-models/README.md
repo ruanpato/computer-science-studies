@@ -307,6 +307,8 @@ A failure prints the output of the check that failed; `build/unit.txt` keeps the
 - The models read the words and nothing else. The work on [Markov
   chains](../../self-study/bayesian-and-stochastic/markov-chains/README.md) adds a signal from links, PageRank, to the
   BM25 of this one.
+- The sweep of $k_1$ and $b$ is on documents of many words. The [search over news headlines](../headline-search/README.md)
+  runs the same models on documents of one line, where almost no word is repeated.
 - The randomisation test takes the 150 queries as a sample of all queries, which the synthetic ones are not.
 - The charts are drawn for at most three systems.
 

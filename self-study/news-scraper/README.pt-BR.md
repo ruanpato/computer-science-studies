@@ -85,6 +85,9 @@ ________________________________________________________________________________
 
 As manchetes das páginas gravadas foram inventadas para os testes.
 
+A [busca em manchetes de notícias](../../information-retrieval/headline-search/README.pt-BR.md) lê o que o
+`headlines.py` imprime, descreve o formato linha por linha e busca nas manchetes coletadas em vários dias.
+
 ## Conceitos
 
 - **Raspagem.** O `requests.get` baixa o HTML, o `BeautifulSoup` o transforma numa árvore, e o `find_all` com

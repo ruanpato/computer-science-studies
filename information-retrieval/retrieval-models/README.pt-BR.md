@@ -307,6 +307,9 @@ Uma falha mostra a saída da verificação que falhou; `build/unit.txt` guarda a
 - Os modelos leem as palavras e mais nada. O trabalho sobre [cadeias de
   Markov](../../self-study/bayesian-and-stochastic/markov-chains/README.pt-BR.md) soma um sinal dos links, o PageRank, ao
   BM25 deste.
+- A varredura de $k_1$ e $b$ é em documentos de muitas palavras. A [busca em manchetes de
+  notícias](../headline-search/README.pt-BR.md) roda os mesmos modelos em documentos de uma linha, onde quase nenhuma
+  palavra se repete.
 - O teste de aleatorização toma as 150 consultas como uma amostra de todas as consultas, o que as sintéticas não são.
 - Os gráficos são desenhados para no máximo três sistemas.
 

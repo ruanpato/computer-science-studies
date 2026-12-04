@@ -1,0 +1,7 @@
+# The cheapest path has more edges, and goes by a negative weight.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/wizard-errands.graph Farm Inn --prefix Session
+Fewest edges: Farm -> Market -> Inn
+  2 edges, and the cost is 8
+Lowest cost: Farm -> Wizard -> Market -> Palace -> Inn
+  4 edges, and the cost is 5
+exit 0

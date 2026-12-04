@@ -1,0 +1,5 @@
+# Two files become two graphs, each with its label.
+$ load ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/wizard-errands.graph ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/goblin-market.graph --prefix Session
+SessionWizardErrands: 5 vertices and 7 edges, directed
+SessionGoblinMarket: 7 vertices and 7 edges, directed
+exit 0

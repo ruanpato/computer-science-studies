@@ -1,0 +1,4 @@
+# A vertex that the graph does not have.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/bread-round.graph Bakery Moon --prefix Session
+error: the graph has no vertex Moon
+exit 2

@@ -1,0 +1,6 @@
+# A vertex without edges is a component of its own.
+$ components ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/bread-round.graph --prefix Session
+  component  size  vertices
+          1     7  Bakery, Square, Bridge, Mill, Castle, Swamp, Dragon-Cave
+          2     1  Lighthouse
+exit 0

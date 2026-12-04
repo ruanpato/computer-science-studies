@@ -1,0 +1,9 @@
+# The graphs of the C++ programs in Neo4j, and the answers of the two compared.
+toolchain = "c-cpp"
+uses = ["algorithms-and-data-structures/graphs/shortest-paths", "algorithms-and-data-structures/graphs/flow-and-colouring", "algorithms-and-data-structures/graphs/graph-search/tests/graph_search", "algorithms-and-data-structures/graphs/minimum-spanning-tree/tests/minimum_spanning_tree"]
+services = ["neo4j"]
+build = "make"
+test = "make test"
+run = "python3 -m graphdb"
+demo = "sh demo.sh"
+clean = "make clean"

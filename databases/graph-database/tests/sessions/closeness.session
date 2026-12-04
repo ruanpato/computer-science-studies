@@ -1,0 +1,20 @@
+# The vertex in the middle of the round is the closest to the others, and the query comes before the answer.
+$ closeness ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/bread-round.graph --cypher --prefix Session
+MATCH (v:SessionBreadRound)
+CALL (v) {
+  MATCH path = ANY SHORTEST (w:SessionBreadRound)-[:EDGE]-*(v)
+  RETURN round(sum(CASE WHEN w = v THEN 0.0 ELSE 1.0 / length(path) END), 9) AS closeness
+}
+RETURN v.name AS vertex, closeness, COUNT { (v)-[:EDGE]-() } AS edges
+ORDER BY closeness DESC, v.number
+
+  vertex       closeness  edges
+  Square           5.000      6
+  Mill             4.500      3
+  Castle           4.500      4
+  Bridge           4.333      3
+  Swamp            4.333      3
+  Bakery           3.667      2
+  Dragon-Cave      3.667      2
+  Lighthouse       0.000      0
+exit 0

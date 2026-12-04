@@ -1,0 +1,7 @@
+# The matrices of the other two programs are graph files too.
+$ compare ../../algorithms-and-data-structures/graphs/graph-search/tests/graph_search/two-components.in --prefix Session
+  graph           vertices  edges  fewest edges  costs  every path  components  closeness  colouring  flow
+  two-components         5      4  same          same   same        same        same       same          -
+
+The database and the C++ programs give the same answers. A - is a question that the graph does not have.
+exit 0

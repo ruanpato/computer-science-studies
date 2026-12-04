@@ -1,0 +1,4 @@
+# A question about a graph that is not in the database.
+$ components ../../algorithms-and-data-structures/graphs/flow-and-colouring/graphs/kingdoms.graph --prefix Session
+error: SessionKingdoms is not in the database; load its file first
+exit 2

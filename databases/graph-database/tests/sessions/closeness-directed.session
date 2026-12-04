@@ -1,0 +1,9 @@
+# In a directed graph, only those that can reach a vertex are near it.
+$ closeness ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/wizard-errands.graph --prefix Session
+  vertex  closeness  edges
+  Inn         3.000      2
+  Market      2.500      4
+  Palace      2.000      3
+  Farm        1.833      3
+  Wizard      1.833      2
+exit 0

@@ -1,0 +1,4 @@
+# A vertex that nothing reaches.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/bread-round.graph Bakery Lighthouse --prefix Session
+No path goes from Bakery to Lighthouse.
+exit 1

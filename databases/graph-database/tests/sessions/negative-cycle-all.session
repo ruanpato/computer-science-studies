@@ -1,0 +1,11 @@
+# The cycle spoils only what it reaches.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/goblin-market.graph Purse --prefix Session
+  to        fewest edges  lowest cost  its last edge
+  Purse                0            0  -
+  Cheese               1         -inf  Cat -> Cheese
+  Umbrella             1            3  Purse -> Umbrella
+  Candle               2         -inf  Cheese -> Candle
+  Cat                  3         -inf  Candle -> Cat
+  Crown                4         -inf  Cat -> Crown
+  Soup                 2            5  Umbrella -> Soup
+exit 0

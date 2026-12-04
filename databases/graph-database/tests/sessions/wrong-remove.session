@@ -1,0 +1,4 @@
+# Removing needs to know what.
+$ remove --prefix Session
+error: remove needs the files of the graphs, or --all
+exit 2

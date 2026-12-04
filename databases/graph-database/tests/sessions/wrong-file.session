@@ -1,0 +1,4 @@
+# A file that does not exist.
+$ load nowhere.graph --prefix Session
+error: nowhere.graph: cannot open the file; check its name and the folder you are in
+exit 2

@@ -1,0 +1,6 @@
+# A negative cycle on the way leaves no lowest cost.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/goblin-market.graph Purse Crown --prefix Session
+Fewest edges: Purse -> Cheese -> Candle -> Cat -> Crown
+  4 edges, and the cost is 15
+Lowest cost: none, because a path can go around a negative cycle and cost less each time
+exit 1

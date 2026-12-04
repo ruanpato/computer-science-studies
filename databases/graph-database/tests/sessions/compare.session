@@ -1,0 +1,8 @@
+# Every question on a graph, in the database and in C++.
+$ compare ../../algorithms-and-data-structures/graphs/flow-and-colouring/graphs/soup-pipes.graph ../../algorithms-and-data-structures/graphs/flow-and-colouring/graphs/kingdoms.graph --prefix Session
+  graph       vertices  edges  fewest edges  costs  every path  components  closeness  colouring  flow
+  soup-pipes         7     13  same          same   same        same        same       -          same
+  kingdoms           8     12  same          same   same        same        same       same       -
+
+The database and the C++ programs give the same answers. A - is a question that the graph does not have.
+exit 0

@@ -1,0 +1,5 @@
+# A command that does not exist.
+$ dance
+error: argument <command>: invalid choice: 'dance' (choose from load, list, remove, path, components, closeness, compare, times)
+Run it with --help to see the commands.
+exit 2

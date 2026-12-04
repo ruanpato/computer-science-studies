@@ -1,0 +1,11 @@
+# The path with the fewest edges and the cheapest one are two questions, and end in different edges.
+$ path ../../algorithms-and-data-structures/graphs/shortest-paths/graphs/bread-round.graph Bakery --prefix Session
+  to           fewest edges  lowest cost  its last edge
+  Bakery                  0            0  -
+  Square                  1            3  Bridge -> Square
+  Bridge                  1            2  Bakery -> Bridge
+  Mill                    2            9  Square -> Mill
+  Castle                  2            8  Square -> Castle
+  Swamp                   3           10  Castle -> Swamp
+  Dragon-Cave             3           13  Swamp -> Dragon-Cave
+exit 0

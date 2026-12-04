@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 157 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 158 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -220,6 +220,7 @@ Solutions:
 - URI 1203: [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp)
 - URI 1210: [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp)
 - URI 1475: [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp)
+- URI 1838: [list-05/uri_1838.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1838.cpp)
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
 ### Graphs: breadth-first and depth-first search
@@ -346,6 +347,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1687 | list topic: not given | C++ | [list-10/uri_1687.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp) (stub) |
 | URI | 1804 | Data structures: sets, maps, Fenwick and segment trees | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |
 | URI | 1835 | Graphs: spanning trees and union-find | C++ | [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
+| URI | 1838 | Dynamic programming | C++ | [list-05/uri_1838.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1838.cpp) |
 | URI | 1839 | list topic: not given | C++ | [list-10/uri_1839.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) (stub) |
 | URI | 1843 | Graphs: breadth-first and depth-first search | C++ | [list-04/uri_1843.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | URI | 1851 | Greedy algorithms | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |

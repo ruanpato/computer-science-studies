@@ -11,7 +11,7 @@ number of its problem.
 | URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solution | 1 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solution | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solution | 1 |
-| URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | no file |  |
+| URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solution | 2 |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | no file |  |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solution | 2 |
 
@@ -53,6 +53,15 @@ of the patches that cover all the holes.
 
 **Technique:** dynamic programming on a circle: each patch can start at a hole, the circle is opened at each
 hole in turn, and two pointers find the first hole beyond each patch; O(n^2) for n holes.
+
+### URI 1838: A Pedra Filosofal
+
+Up to 1000 requests ask to use one object from a minute to another, within the 3600 minutes of a week, and two
+requests that overlap cannot both be accepted. One may start in the minute the other ends. The answer is the
+largest number of minutes in use.
+
+**Technique:** dynamic programming over the minutes: the best up to a minute is the best up to the one before,
+or a request that ends now and the best up to its start; O(n + t) for n requests in t minutes.
 
 ### UVa 10131: Is Bigger Smarter?
 

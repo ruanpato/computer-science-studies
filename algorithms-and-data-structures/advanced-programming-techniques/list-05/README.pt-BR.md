@@ -11,7 +11,7 @@ seu juiz e o número do seu problema.
 | URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solução | 1 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solução | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solução | 1 |
-| URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | sem arquivo |  |
+| URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solução | 2 |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | sem arquivo |  |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
 
@@ -53,6 +53,15 @@ menor comprimento total dos remendos que cobrem todos os furos.
 
 **Técnica:** programação dinâmica num círculo: cada remendo pode começar num furo, o círculo é aberto em cada
 furo por vez, e dois ponteiros acham o primeiro furo além de cada remendo; O(n^2) para n furos.
+
+### URI 1838: A Pedra Filosofal
+
+Até 1000 pedidos querem usar um objeto de um minuto a outro, dentro dos 3600 minutos de uma semana, e dois
+pedidos que se sobrepõem não podem ser aceitos juntos. Um pode começar no minuto em que o outro termina. A
+resposta é o maior número de minutos em uso.
+
+**Técnica:** programação dinâmica sobre os minutos: o melhor até um minuto é o melhor até o anterior, ou um
+pedido que termina agora e o melhor até o começo dele; O(n + t) para n pedidos em t minutos.
 
 ### UVa 10131: Is Bigger Smarter?
 

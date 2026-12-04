@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 167 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 168 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando um
 comentário nele a nomeia. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila"
 marca os rascunhos que as compilações deixam de lado.
@@ -209,7 +209,7 @@ Soluções:
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp)
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp)
-- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp)
+- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp), [list-08/uri_1972_buckets.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972_buckets.cpp)
 
 ### Divisão e conquista
 
@@ -371,7 +371,7 @@ Soluções:
 | URI | 1930 | Entrada, saída e aritmética | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1954 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1954.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1954.cpp) |
 | URI | 1955 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1955.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1955.cpp) |
-| URI | 1972 | Grafos: caminhos mínimos | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) |
+| URI | 1972 | Grafos: caminhos mínimos | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp), [list-08/uri_1972_buckets.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972_buckets.cpp) |
 | URI | 1987 | Teoria dos números | C | [C](../uri-online-judge/c/1987.c) |
 | URI | 2014 | Grafos: fluxos, cortes e emparelhamentos | C++ | [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp) |
 | URI | 2017 | Programação dinâmica | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp), [list-05/uri_2017_band.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017_band.cpp) |
@@ -433,7 +433,7 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 ```text
 $ python3 build_index.py --check
-167 files indexed, every link resolves and both READMEs are up to date.
+168 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Conceitos

@@ -13,6 +13,7 @@ after its judge and the number of its problem.
 | URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solution | 1 |
 | URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solution | 1 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | solution | 2 |
+| URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972_buckets.cpp`](uri_1972_buckets.cpp) | solution | 2 |
 
 - Every problem has a **solution**. Those of this folder have test cases written for this repository and a
   comparison with brute force on random inputs, except 1391, which has test cases only, and were not sent to
@@ -58,6 +59,11 @@ of energy to defeat. The answer is the least energy from one position to another
 fixed word when there is no way.
 
 **Technique:** Dijkstra's algorithm on the positions, with a priority queue; O(p log p) for p positions.
+
+**Second solution:** [uri_1972_buckets.cpp](uri_1972_buckets.cpp) uses Dijkstra's algorithm with ten buckets
+in place of the priority queue (Dial's algorithm), O(p + e) for an answer of e. A step costs at most 9, so the
+open positions always fit in ten energies in a row. On the largest input it took 0.02 s, and uri_1972.cpp 0.12
+s: the median of five runs, in the container and on a busy laptop, so only the proportion says something.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

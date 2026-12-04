@@ -224,7 +224,7 @@ algoritmo de Dijkstra com fila de prioridade, em O((V + E) log V), para pesos qu
 Bellman-Ford, em O(VE), quando podem ser; Floyd-Warshall, em O(V^3), para todos os pares de vértices."""
 files = [
     "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1391.cpp", "apt:list-08/uri_1423.cpp",
-    "apt:list-08/uri_1655.cpp", "apt:list-08/uri_1972.cpp",
+    "apt:list-08/uri_1655.cpp", "apt:list-08/uri_1972.cpp", "apt:list-08/uri_1972_buckets.cpp",
 ]
 
 [[technique]]

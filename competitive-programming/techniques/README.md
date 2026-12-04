@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 167 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 168 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment in
 it names it. A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the
 drafts that the builds leave out.
@@ -209,7 +209,7 @@ Solutions:
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp)
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp)
-- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp)
+- URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp), [list-08/uri_1972_buckets.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972_buckets.cpp)
 
 ### Divide and conquer
 
@@ -371,7 +371,7 @@ Solutions:
 | URI | 1930 | Input, output and arithmetic | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1954 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1954.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1954.cpp) |
 | URI | 1955 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1955.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1955.cpp) |
-| URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) |
+| URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp), [list-08/uri_1972_buckets.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972_buckets.cpp) |
 | URI | 1987 | Number theory | C | [C](../uri-online-judge/c/1987.c) |
 | URI | 2014 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp) |
 | URI | 2017 | Dynamic programming | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp), [list-05/uri_2017_band.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017_band.cpp) |
@@ -432,7 +432,7 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 ```text
 $ python3 build_index.py --check
-167 files indexed, every link resolves and both READMEs are up to date.
+168 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Concepts

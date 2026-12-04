@@ -13,6 +13,7 @@ arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solução | 1 |
 | URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solução | 1 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | solução | 2 |
+| URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972_buckets.cpp`](uri_1972_buckets.cpp) | solução | 2 |
 
 - Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
   comparação com força bruta em entradas sorteadas, menos a 1391, que só tem casos de teste, e não foram
@@ -57,6 +58,12 @@ Num labirinto de até 500 x 500 posições há paredes, posições livres e posi
 palavra fixa quando não há caminho.
 
 **Técnica:** o algoritmo de Dijkstra sobre as posições, com fila de prioridade; O(p log p) para p posições.
+
+**Segunda solução:** [uri_1972_buckets.cpp](uri_1972_buckets.cpp) usa o algoritmo de Dijkstra com dez baldes
+no lugar da fila de prioridade (algoritmo de Dial), O(p + e) para uma resposta e. Um passo custa no máximo 9,
+então as posições abertas sempre cabem em dez energias seguidas. Na maior entrada ela levou 0,02 s, e
+uri_1972.cpp levou 0,12 s: a mediana de cinco execuções, no container e num notebook ocupado, então só a
+proporção diz alguma coisa.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

@@ -10,7 +10,7 @@ seu juiz e o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solução | 1 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solução | 1 |
-| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | sem arquivo |  |
+| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solução | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | sem arquivo |  |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | sem arquivo |  |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
@@ -44,6 +44,15 @@ possível.
 **Técnica:** programação dinâmica sobre o ano e a idade do destilador, do último ano para trás; indo para a
 frente, ele é trocado sempre que isso não custa mais do que mantê-lo; O(N M) para destiladores que duram M
 anos.
+
+### URI 1475: Remendo
+
+Um pneu com C centímetros de circunferência tem até 1000 furos, e há remendos de dois comprimentos, que não
+podem ser cortados. Um remendo cobre todo furo embaixo dele, com as duas pontas incluídas. A resposta é o
+menor comprimento total dos remendos que cobrem todos os furos.
+
+**Técnica:** programação dinâmica num círculo: cada remendo pode começar num furo, o círculo é aberto em cada
+furo por vez, e dois ponteiros acham o primeiro furo além de cada remendo; O(n^2) para n furos.
 
 ### UVa 10131: Is Bigger Smarter?
 

@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 156 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 157 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -219,6 +219,7 @@ Soluções:
 
 - URI 1203: [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp)
 - URI 1210: [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp)
+- URI 1475: [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp)
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
 ### Grafos: buscas em largura e em profundidade
@@ -331,7 +332,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1437 | Simulação | C | [C](../uri-online-judge/c/1437.c) |
 | URI | 1447 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) (não compila) |
 | URI | 1467 | Ad hoc: condições e laços | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
-| URI | 1475 | tema da lista: não informado | C++ | [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
+| URI | 1475 | Programação dinâmica; tema da lista: não informado | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
 | URI | 1477 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) (não compila) |
 | URI | 1491 | tema da lista: não informado | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) (esboço) |

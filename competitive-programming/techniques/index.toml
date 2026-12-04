@@ -247,7 +247,8 @@ e as mesmas entradas menores voltam muitas vezes: resolver cada uma uma vez só,
 tabela, e preencher a tabela numa ordem que deixe pronta toda resposta de que se precisa. O custo é o \
 número de posições vezes o trabalho de cada uma."""
 files = [
-    "apt:list-05/uri_1203.cpp", "apt:list-05/uri_1210.cpp", "apt:list-05/uva_10131.cpp",
+    "apt:list-05/uri_1203.cpp", "apt:list-05/uri_1210.cpp", "apt:list-05/uri_1475.cpp",
+    "apt:list-05/uva_10131.cpp",
 ]
 
 [[technique]]

@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 160 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 161 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -240,6 +240,7 @@ When everything has to be joined at the lowest total cost, or groups merge over 
 Solutions:
 
 - URI 1298: [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp)
+- URI 1706: [list-06/uri_1706.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1706.cpp)
 - URI 1835: [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp)
 - UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
 - UVa 10147: [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp)
@@ -348,6 +349,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1634 | Number theory | C++ | [list-11/uri_1634.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1634.cpp) |
 | URI | 1655 | Graphs: shortest paths | C++ | [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (does not compile) |
 | URI | 1687 | list topic: not given | C++ | [list-10/uri_1687.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp) (stub) |
+| URI | 1706 | Graphs: spanning trees and union-find | C++ | [list-06/uri_1706.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1706.cpp) |
 | URI | 1804 | Data structures: sets, maps, Fenwick and segment trees | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |
 | URI | 1835 | Graphs: spanning trees and union-find | C++ | [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | URI | 1838 | Dynamic programming | C++ | [list-05/uri_1838.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1838.cpp) |

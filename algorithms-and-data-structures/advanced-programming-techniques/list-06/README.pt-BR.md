@@ -9,7 +9,7 @@ o número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solução | 1 |
-| URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas |  | sem arquivo |  |
+| URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solução | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | sem arquivo |  |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | sem arquivo |  |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | sem arquivo |  |
@@ -37,6 +37,14 @@ barreiras a virar, para N até 300.
 dual do outro, conforme a posição dela, e a máquina passa quando as do primeiro grafo formam uma árvore
 geradora. O programa mantém tantas delas quantas cabem numa floresta; O(N^2) barreiras, cada uma com duas
 buscas de tempo quase constante.
+
+### URI 1706: Pontes Mágicas
+
+Até 1000 torres tocam um de dois sons, A ou B, e tocar numa ponte entre duas torres muda o som das duas. A
+pergunta é se alguns toques deixam todas as torres no A. São até 4000 pontes.
+
+**Técnica:** paridade em cada parte conexa, com união e busca: um toque nunca muda se o número de torres no B
+de uma parte é ímpar, e um número par vai a zero de duas em duas; O(n + m log n) para n torres e m pontes.
 
 ### UVa 10765: Doves and bombs
 

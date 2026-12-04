@@ -9,7 +9,7 @@ the number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solution | 1 |
-| URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas |  | no file |  |
+| URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solution | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) |  |  | no file |  |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | no file |  |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | no file |  |
@@ -36,6 +36,15 @@ bottom left one through every cell exactly once. The answer is the fewest barrie
 other, depending on how it is turned, and the machine can pass when those of the first graph form a spanning
 tree. The program keeps as many of them as a forest takes; O(N^2) barriers, each with two searches of almost
 constant time.
+
+### URI 1706: Pontes Mágicas
+
+Up to 1000 towers play one of two sounds, A or B, and touching a bridge between two towers changes the sound
+of both. The question is whether some touches leave every tower on A. There are up to 4000 bridges.
+
+**Technique:** parity in each connected part, with union-find: a touch never changes whether the number of
+towers on B in a part is odd, and an even number can be brought to zero two by two; O(n + m log n) for n
+towers and m bridges.
 
 ### UVa 10765: Doves and bombs
 

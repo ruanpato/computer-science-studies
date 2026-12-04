@@ -282,7 +282,7 @@ e busca, e o de Prim faz crescer uma árvore só, em O(V^2) sem heap, o que serv
 maior aresta da árvore é também o menor limite que liga todos os vértices."""
 files = [
     "apt:list-03/uri_1835.cpp",
-    "apt:list-06/uri_1298.cpp",
+    "apt:list-06/uri_1298.cpp", "apt:list-06/uri_1706.cpp",
     "apt:list-07/uva_10147.cpp", "apt:list-07/uva_10369.cpp", "apt:list-07/uva_10600.cpp",
     "apt:list-07/uva_1174.cpp",
 ]

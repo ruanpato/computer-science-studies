@@ -1,0 +1,6 @@
+# The simulated queue beside the CPU scheduling simulator of operating-systems/cpu-scheduling, which is in C: the same workloads
+# go through both programs. run-checks.sh builds the scheduler in this folder and runs compare.py.
+toolchain = "c-cpp"
+uses = ["operating-systems/cpu-scheduling", "probability-and-statistics/monte-carlo/montecarlo/__init__.py", "probability-and-statistics/queue-simulation/queueing", "probability-and-statistics/queue-simulation/tests/cpu-scheduling"]
+test = "sh run-checks.sh"
+clean = "rm -rf build"

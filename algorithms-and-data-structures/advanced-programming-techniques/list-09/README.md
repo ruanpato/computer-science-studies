@@ -8,7 +8,7 @@ named after its judge and the number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | does not compile | 0 |
+| URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solution | 1 |
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | does not compile | 0 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | does not compile | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | no file |  |
@@ -25,6 +25,14 @@ named after its judge and the number of its problem.
 ## The problems
 
 What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1362: Minha Camiseta Me Serve
+
+There are N shirts, up to 36, the same number of each of six sizes, and up to 30 volunteers, each of whom fits
+two sizes. The question is whether everyone can get a shirt that fits.
+
+**Technique:** bipartite matching with augmenting paths, where a size is taken by as many volunteers as it has
+shirts; O(m^2) for m volunteers.
 
 ### UVa 11380: Down Went The Titanic
 

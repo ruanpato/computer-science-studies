@@ -8,7 +8,7 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | não compila | 0 |
+| URI | [1362](https://judge.beecrowd.com/en/problems/view/1362) | Minha Camiseta Me Serve | [`uri_1362.cpp`](uri_1362.cpp) | solução | 1 |
 | URI | [1447](https://judge.beecrowd.com/en/problems/view/1447) | Back to the Future | [`uri_1447.cpp`](uri_1447.cpp) | não compila | 0 |
 | URI | [1490](https://judge.beecrowd.com/en/problems/view/1490) | Torres que Atacam | [`uri_1490.cpp`](uri_1490.cpp) | não compila | 0 |
 | URI | [2014](https://judge.beecrowd.com/en/problems/view/2014) | Grupos Sanguineos |  | sem arquivo |  |
@@ -25,6 +25,14 @@ um arquivo tem no nome o seu juiz e o número do seu problema.
 ## Os problemas
 
 O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1362: Minha Camiseta Me Serve
+
+Há N camisetas, até 36, o mesmo número de cada um de seis tamanhos, e até 30 voluntários, cada um com dois
+tamanhos que servem. A pergunta é se todo mundo pode receber uma camiseta que serve.
+
+**Técnica:** emparelhamento bipartido com caminhos aumentantes, em que um tamanho atende tantos voluntários
+quantas camisetas tem; O(m^2) para m voluntários.
 
 ### UVa 11380: Down Went The Titanic
 

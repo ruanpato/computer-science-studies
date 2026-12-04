@@ -17,7 +17,7 @@ algorithms, flows and number theory. Each folder below is a work of its own, wit
 | [graphs/shortest-paths](graphs/shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths and two topological sorts, with the steps of each algorithm | `c-cpp` |
 | [graphs/flow-and-colouring](graphs/flow-and-colouring/README.md) | the Edmonds-Karp maximum flow with a minimum cut, bipartite matching as a flow, and graph colouring by a greedy algorithm, by DSATUR and by an exact search | `c-cpp` |
 | [graphs/graph-drawings](graphs/graph-drawings/README.md) | a drawing of each step of the graph searches, the spanning trees and the shortest paths, made with Graphviz, and a page that goes through them | `c-cpp` |
-| [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, most of them stubs, and notes of nine lessons | `c-cpp` |
+| [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, with a comparison with brute force, and notes of nine lessons | `c-cpp` |
 
 From the root of the repository:
 

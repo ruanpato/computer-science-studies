@@ -18,7 +18,7 @@ os seus testes.
 | [graphs/shortest-paths](graphs/shortest-paths/README.pt-BR.md) | os caminhos mínimos de Dijkstra, de Bellman-Ford e de Floyd-Warshall e duas ordenações topológicas, com os passos de cada algoritmo | `c-cpp` |
 | [graphs/flow-and-colouring](graphs/flow-and-colouring/README.pt-BR.md) | o fluxo máximo de Edmonds-Karp com um corte mínimo, o emparelhamento bipartido como fluxo, e a coloração de grafos por um algoritmo guloso, pelo DSATUR e por uma busca exata | `c-cpp` |
 | [graphs/graph-drawings](graphs/graph-drawings/README.pt-BR.md) | um desenho de cada passo das buscas em grafos, das árvores geradoras e dos caminhos mínimos, feito com o Graphviz, e uma página que passa por eles | `c-cpp` |
-| [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
+| [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, com uma comparação com força bruta, e anotações de nove aulas | `c-cpp` |
 
 Da raiz do repositório:
 

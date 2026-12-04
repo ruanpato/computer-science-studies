@@ -12,11 +12,9 @@ dele; um arquivo tem no nome o seu juiz e o número do seu problema.
 | UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solução | 1 |
 | UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | solução | 1 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
+- Os links do UVa abrem o PDF do problema, e as páginas do beecrowd pedem login.
 
 ## Os problemas
 

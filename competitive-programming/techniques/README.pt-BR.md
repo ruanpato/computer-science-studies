@@ -417,7 +417,7 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 ```text
 $ python3 build_index.py --check
-153 files indexed, every link resolves and both READMEs are up to date.
+159 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Conceitos

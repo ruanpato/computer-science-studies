@@ -15,11 +15,9 @@ seu juiz e o número do seu problema.
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solução | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
 
-- Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
-  compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
-  pasta não tem arquivo para ele.
-- Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
-  beecrowd não foram abertos um a um.
+- Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
+  comparação com força bruta em entradas sorteadas, e não foram enviadas aos juízes.
+- Os links do UVa abrem o PDF do problema, e as páginas do beecrowd pedem login.
 
 ## Os problemas
 

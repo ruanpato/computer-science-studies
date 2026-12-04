@@ -15,11 +15,9 @@ number of its problem.
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solution | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solution | 2 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, and were not sent to the judges.
+- The links of UVa open the PDF of the problem, and the pages of beecrowd ask for a sign-in.
 
 ## The problems
 

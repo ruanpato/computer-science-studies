@@ -19,11 +19,9 @@ number of its problem.
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | solution | 1 |
 | UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | solution | 1 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, and were not sent to the judges.
+- The links of UVa open the PDF of the problem, and the pages of beecrowd ask for a sign-in.
 
 ## The problems
 

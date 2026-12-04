@@ -15,12 +15,10 @@ and the number of its problem.
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solution | 3 |
 | URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`list-02/uri_2018.py`](../list-02/uri_2018.py) | solution | 1 |
 
-- A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
-  compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
-  folder has no file for it.
+- Every problem has a **solution**. Those of this folder have test cases written for this repository and a
+  comparison with brute force on random inputs, and were not sent to the judges.
 - A row with no title is a problem the list does not name; its solution is in [list 2](../list-02/README.md).
-- The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
-  of beecrowd were not opened one by one.
+- The pages of beecrowd ask for a sign-in.
 
 ## The problems
 

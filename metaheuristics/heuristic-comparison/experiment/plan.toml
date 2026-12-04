@@ -1,0 +1,36 @@
+# The experiment, as it was fixed before the first run of it. record.py runs it, and the package comparison
+# analyses it by the rules below.
+
+# The instances, with the kind, the number of cities and the seed in the name of each: the file of
+# uniform-50-101 is what tsp generate uniform 50 --seed 101 prints. They are draws of two generators, two of
+# each size and kind, and no other work of this repository uses them.
+instances = [
+    "uniform-50-101", "uniform-50-102", "clusters-50-103", "clusters-50-104",
+    "uniform-75-105", "uniform-75-106", "clusters-75-107", "clusters-75-108",
+    "uniform-100-109", "uniform-100-110", "clusters-100-111", "clusters-100-112",
+    "uniform-125-113", "uniform-125-114", "clusters-125-115", "clusters-125-116",
+    "uniform-150-117", "uniform-150-118", "clusters-150-119", "clusters-150-120",
+    "uniform-200-121", "uniform-200-122", "clusters-200-123", "clusters-200-124",
+]
+# Every technique of tsp, with the parameters that it has without --set.
+techniques = ["random", "nearest", "local", "tabu", "annealing", "ants", "evolution", "memetic"]
+# In cost computations, as in the README of tsp.
+budget = 20000
+# Runs of each technique on each instance, with the seeds 1, 2, 3...
+runs = 15
+
+# The curves are kept for two instances only, the first of 200 cities of each kind, after equal parts of the
+# budget.
+curves = ["uniform-200-121", "clusters-200-123"]
+parts = 20
+
+[analysis]
+# One observation is one instance: the median cost of the runs of a technique on it.
+summary = "median"
+# Friedman's test across all the techniques first, and then Wilcoxon's signed-rank test, with two sides and
+# the exact distribution, on the logarithms of the medians of each pair of techniques.
+level = 0.05
+# Two techniques with the same median on an instance: Pratt's rule gives the zero a rank and no sign.
+zeros = "pratt"
+# The correction of the p-values of the pairs, which are one family.
+correction = "holm"

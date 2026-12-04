@@ -71,18 +71,24 @@ files = [
 
 [[technique]]
 id = "mathematics"
-en = "Mathematics: sequences and formulas"
-pt = "Matemática: sequências e fórmulas"
-when_en = """When the answer is a sum, a sequence or the root of an equation: write the closed formula or the \
-recurrence, and mind the cases it does not cover, such as a negative discriminant or a division by zero."""
-when_pt = """Quando a resposta é uma soma, uma sequência ou a raiz de uma equação: escrever a fórmula fechada ou \
-a recorrência, e cuidar dos casos que ela não cobre, como um discriminante negativo ou uma divisão por zero."""
+en = "Mathematics: sequences, formulas and counting"
+pt = "Matemática: sequências, fórmulas e contagem"
+when_en = """When the answer is a sum, a sequence, a count or the root of an equation: write the closed \
+formula or the recurrence, and mind the cases it does not cover, such as a negative discriminant or a \
+division by zero. A linear recurrence or the walks in a small graph, for a huge number of steps, come \
+from the power of a matrix in O(log n) products. Combinations modulo a prime come from factorials and \
+their inverses."""
+when_pt = """Quando a resposta é uma soma, uma sequência, uma contagem ou a raiz de uma equação: escrever \
+a fórmula fechada ou a recorrência, e cuidar dos casos que ela não cobre, como um discriminante negativo \
+ou uma divisão por zero. Uma recorrência linear ou os passeios num grafo pequeno, para um número enorme \
+de passos, saem da potência de uma matriz em O(log n) produtos. Combinações módulo um primo saem de \
+fatoriais e dos inversos deles."""
 files = [
     "uri-c:1115.c", "uri-c:1151.c", "uri-c:1153.c",
     "uri-cpp:1022.cpp",
     "uri-python:1036.py",
     "apt:list-01/uri_2066.cpp",
-    "apt:list-10/uri_1323.cpp",
+    "apt:list-10/uri_1323.cpp", "apt:list-10/uri_1474.cpp",
 ]
 
 [[technique]]

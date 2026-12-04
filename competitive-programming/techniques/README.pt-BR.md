@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 166 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 167 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -82,9 +82,9 @@ Soluções:
 - URI 2766: [C](../uri-online-judge/c/2766.c)
 - UVa 11498: [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp)
 
-### Matemática: sequências e fórmulas
+### Matemática: sequências, fórmulas e contagem
 
-Quando a resposta é uma soma, uma sequência ou a raiz de uma equação: escrever a fórmula fechada ou a recorrência, e cuidar dos casos que ela não cobre, como um discriminante negativo ou uma divisão por zero.
+Quando a resposta é uma soma, uma sequência, uma contagem ou a raiz de uma equação: escrever a fórmula fechada ou a recorrência, e cuidar dos casos que ela não cobre, como um discriminante negativo ou uma divisão por zero. Uma recorrência linear ou os passeios num grafo pequeno, para um número enorme de passos, saem da potência de uma matriz em O(log n) produtos. Combinações módulo um primo saem de fatoriais e dos inversos deles.
 
 Soluções:
 
@@ -93,6 +93,7 @@ Soluções:
 - URI 1151: [C](../uri-online-judge/c/1151.c)
 - URI 1153: [C](../uri-online-judge/c/1153.c)
 - URI 1323: [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp)
+- URI 1474: [list-10/uri_1474.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1474.cpp)
 - URI 2066: [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp)
 
 Esboços e rascunhos:
@@ -297,10 +298,10 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1019 | Entrada, saída e aritmética | C++, Python | [C++](../uri-online-judge/cpp/1019.cpp), [Python](../uri-online-judge/python/1019.py) |
 | URI | 1020 | Entrada, saída e aritmética | C++, Python | [C++](../uri-online-judge/cpp/1020.cpp), [Python](../uri-online-judge/python/1020.py) |
 | URI | 1021 | Algoritmos gulosos | C++, Python | [C++](../uri-online-judge/cpp/1021.cpp), [Python](../uri-online-judge/python/1021.py) |
-| URI | 1022 | Matemática: sequências e fórmulas | C++ | [C++](../uri-online-judge/cpp/1022.cpp) (esboço) |
+| URI | 1022 | Matemática: sequências, fórmulas e contagem | C++ | [C++](../uri-online-judge/cpp/1022.cpp) (esboço) |
 | URI | 1024 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1024.c) |
 | URI | 1035 | Ad hoc: condições e laços | Python | [Python](../uri-online-judge/python/1035.py) |
-| URI | 1036 | Matemática: sequências e fórmulas | Python | [Python](../uri-online-judge/python/1036.py) |
+| URI | 1036 | Matemática: sequências, fórmulas e contagem | Python | [Python](../uri-online-judge/python/1036.py) |
 | URI | 1037 | Ad hoc: condições e laços | Python | [Python](../uri-online-judge/python/1037.py) |
 | URI | 1038 | Ad hoc: condições e laços | Python | [Python](../uri-online-judge/python/1038.py) |
 | URI | 1040 | Ad hoc: condições e laços | Python | [Python](../uri-online-judge/python/1040.py) |
@@ -314,13 +315,13 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1078 | Ad hoc: condições e laços | C | [C](../uri-online-judge/c/1078.c) |
 | URI | 1107 | Ad hoc: condições e laços | C++ | [list-01/uri_1107.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp) |
 | URI | 1112 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1112.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp) |
-| URI | 1115 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1115.c) |
+| URI | 1115 | Matemática: sequências, fórmulas e contagem | C | [C](../uri-online-judge/c/1115.c) |
 | URI | 1127 | tema da lista: não informado | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) (esboço) |
 | URI | 1145 | Ad hoc: condições e laços | C | [C](../uri-online-judge/c/1145.c) |
 | URI | 1148 | Grafos: caminhos mínimos | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) |
 | URI | 1150 | Ad hoc: condições e laços | C | [C](../uri-online-judge/c/1150.c) |
-| URI | 1151 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1151.c) |
-| URI | 1153 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1153.c) |
+| URI | 1151 | Matemática: sequências, fórmulas e contagem | C | [C](../uri-online-judge/c/1151.c) |
+| URI | 1153 | Matemática: sequências, fórmulas e contagem | C | [C](../uri-online-judge/c/1153.c) |
 | URI | 1165 | Teoria dos números | C | [C](../uri-online-judge/c/1165.c) |
 | URI | 1203 | Programação dinâmica | C++ | [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp) |
 | URI | 1210 | Programação dinâmica | C++ | [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp) |
@@ -334,7 +335,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1272 | Cadeias de caracteres | C | [C](../uri-online-judge/c/1272.c) |
 | URI | 1284 | tema da lista: não informado | C++ | [list-12/uri_1284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp) (esboço) |
 | URI | 1298 | Grafos: árvores geradoras e união e busca | C++ | [list-06/uri_1298.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1298.cpp) |
-| URI | 1323 | Matemática: sequências e fórmulas | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) |
+| URI | 1323 | Matemática: sequências, fórmulas e contagem | C++ | [list-10/uri_1323.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp) |
 | URI | 1356 | tema da lista: não informado | C++ | [list-11/uri_1356.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1356.cpp) (esboço) |
 | URI | 1362 | Grafos: fluxos e emparelhamentos | C++ | [list-09/uri_1362.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp) |
 | URI | 1391 | Grafos: caminhos mínimos | C++ | [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp) |
@@ -343,6 +344,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1437 | Simulação | C | [C](../uri-online-judge/c/1437.c) |
 | URI | 1447 | Grafos: fluxos e emparelhamentos | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |
 | URI | 1467 | Ad hoc: condições e laços | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
+| URI | 1474 | Matemática: sequências, fórmulas e contagem | C++ | [list-10/uri_1474.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1474.cpp) |
 | URI | 1475 | Programação dinâmica; tema da lista: não informado | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
 | URI | 1477 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | Grafos: fluxos e emparelhamentos | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
@@ -375,7 +377,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 2014 | Grafos: fluxos e emparelhamentos | C++ | [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp) |
 | URI | 2017 | Programação dinâmica | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp) |
 | URI | 2018 | Ordenação e seleção | Python | [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py) |
-| URI | 2066 | Matemática: sequências e fórmulas | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
+| URI | 2066 | Matemática: sequências, fórmulas e contagem | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | URI | 2242 | Cadeias de caracteres | C | [C](../uri-online-judge/c/2242.c) |
 | URI | 2252 | Ordenação e seleção | C | [C](../uri-online-judge/c/2252.c) |
 | URI | 2717 | Ad hoc: condições e laços | Python | [Python](../uri-online-judge/python/2717.py) |

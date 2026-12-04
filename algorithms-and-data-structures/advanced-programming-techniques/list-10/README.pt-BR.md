@@ -9,7 +9,7 @@ número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solução | 1 |
-| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | sem arquivo |  |
+| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solução | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | esboço | 0 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | esboço | 0 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | esboço | 0 |
@@ -31,6 +31,14 @@ O que cada problema pede, em palavras deste repositório; o texto completo está
 A resposta é quantos quadrados, de qualquer lado, aparecem num quadriculado de N x N quadrados, com N até 100.
 
 **Técnica:** a soma dos N primeiros quadrados, com a fórmula fechada; O(1).
+
+### URI 1474: Ônibus
+
+Uma fila de N metros é feita de micro-ônibus de 5 metros, em K cores, e ônibus de 10 metros, em L cores. A
+resposta são os seis últimos dígitos do número de filas diferentes. Os três números vão até 10^15.
+
+**Técnica:** uma recorrência linear pelo último veículo, f(n) = K f(n - 1) + L f(n - 2), calculada com a
+potência de uma matriz de 2 x 2; O(log N).
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

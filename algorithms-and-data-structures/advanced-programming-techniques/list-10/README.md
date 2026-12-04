@@ -9,7 +9,7 @@ number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solution | 1 |
-| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | no file |  |
+| URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solution | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | stub | 0 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | stub | 0 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | stub | 0 |
@@ -31,6 +31,14 @@ What each problem asks, in words of this repository; the judge has the full text
 The answer is how many squares, of every side, can be seen in a grid of N x N squares, with N up to 100.
 
 **Technique:** the sum of the first N squares, with its closed formula; O(1).
+
+### URI 1474: Ônibus
+
+A line N metres long is made of minibuses of 5 metres, in K colours, and buses of 10 metres, in L colours. The
+answer is the last six digits of the number of different lines. The three numbers go up to 10^15.
+
+**Technique:** a linear recurrence on the last vehicle, f(n) = K f(n - 1) + L f(n - 2), computed with the
+power of a matrix of 2 x 2; O(log N).
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

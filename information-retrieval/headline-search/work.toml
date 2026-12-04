@@ -1,0 +1,11 @@
+# Search over the headlines that self-study/news-scraper prints: a converter of its output, the index of
+# information-retrieval/inverted-index and the models of information-retrieval/retrieval-models, both put on the
+# path here. tests/run-tests.sh runs ruff and the tests of tests/. The tests and the demo use the invented
+# headlines of samples/ and no network; the rules and the stopwords of datasets.toml (rslp-portuguese and
+# portuguese-stopwords) are read when they have been fetched.
+toolchain = "python"
+uses = ["information-retrieval/inverted-index", "information-retrieval/retrieval-models", "self-study/news-scraper", "information-retrieval/notes/short-texts.md", "information-retrieval/notes/short-texts.pt-BR.md"]
+test = "PYTHONPATH=/work/information-retrieval/inverted-index:/work/information-retrieval/retrieval-models sh tests/run-tests.sh"
+run = "PYTHONPATH=/work/information-retrieval/inverted-index:/work/information-retrieval/retrieval-models python -m headline_search"
+demo = "PYTHONPATH=/work/information-retrieval/inverted-index:/work/information-retrieval/retrieval-models python -m headline_search demo"
+clean = "rm -rf build"

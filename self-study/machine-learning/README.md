@@ -11,12 +11,14 @@ scikit-learn. Each folder below is a work of its own, with its README, its `work
 | [logistic-and-naive-bayes](logistic-and-naive-bayes/README.md) | binary and softmax logistic regression by gradient descent, Gaussian and multinomial Naive Bayes, the confusion matrix, precision, recall, F1, ROC curves, reliability diagrams with Platt scaling and isotonic regression; compared with scikit-learn | `python` |
 | [model-validation](model-validation/README.md) | k-fold and stratified cross-validation, the bias-variance decomposition by simulation and exactly, learning and validation curves, leakage and its correction by a pipeline, nested cross-validation, bootstrap intervals, grid and random search, and a case study with a part held out; compared with scikit-learn | `python` |
 | [trees-and-forests](trees-and-forests/README.md) | k-nearest neighbours with four distances, decision trees by entropy and Gini with limits, random forests with the out-of-bag error, importance by impurity and by permutation, trees drawn as text, DOT and Mermaid, and the three families by nested cross-validation; compared with scikit-learn, the trees split by split | `python` |
+| [support-vector-machines](support-vector-machines/README.md) | a linear machine by subgradient descent on the hinge loss with a duality gap, the dual with linear, polynomial and RBF kernels by sequential minimal optimisation, the margin and the support vectors drawn, what $`C`$ and $`\gamma`$ do, a page with sliders, and the two families by nested cross-validation; compared with scikit-learn, and the problem that each of its classes solves | `python` |
 | [clustering-and-mixtures](clustering-and-mixtures/README.md) | k-means with the k-means++ start, the elbow, the silhouette and the BIC, principal components through the covariance and through an SVD by Jacobi rotations, mixtures of Gaussians by EM with its log-likelihood, the iterations as a film, and the mixture read as a hidden Markov model; compared with scikit-learn | `python` |
 
 The ideas are explained in [Linear regression three ways](../notes/linear-regression.md),
 [Logistic regression and Naive Bayes](../notes/logistic-regression-and-naive-bayes.md),
 [Model validation and the bias-variance trade-off](../notes/model-validation.md),
-[Neighbours, trees and forests](../notes/neighbours-trees-and-forests.md) and
+[Neighbours, trees and forests](../notes/neighbours-trees-and-forests.md),
+[Support vector machines and kernels](../notes/support-vector-machines.md) and
 [Clusters, components and mixtures](../notes/clusters-components-and-mixtures.md),
 and the references are in the [self-study references](../../docs/references/self-study.md).
 

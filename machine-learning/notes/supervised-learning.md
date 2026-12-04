@@ -248,8 +248,11 @@ $\tfrac12 \lVert w \rVert^2 + C \sum_i \max(0, 1 - y_i (w^\top x_i + b))$: the h
 distance from the border to the line $m = 1$ is $1/\lVert w \rVert$, so a small $\lVert w \rVert$ is a wide
 street between the classes. The solution only needs products $x_i^\top x_j$. Replace them by a **kernel**
 $K(x_i, x_j)$, such as $e^{-\gamma \lVert x_i - x_j \rVert^2}$, and the border bends while the algorithm stays
-the same. This repository does not implement it; the Titanic competition uses the one of scikit-learn
-([models.py](../titanic-competition/titanic/models.py)).
+the same. The primal, the dual and the kernels, derived:
+[Support vector machines and kernels](../../self-study/notes/support-vector-machines.md). Code:
+[linear.py](../../self-study/machine-learning/support-vector-machines/svm/linear.py) and
+[smo.py](../../self-study/machine-learning/support-vector-machines/svm/smo.py). The Titanic competition uses the one
+of scikit-learn ([models.py](../titanic-competition/titanic/models.py)).
 
 ### Nearest neighbours
 
@@ -405,7 +408,7 @@ examples are enough to show how a model works, and not to show that it does.
 | [Linear regression, Ridge, Lasso](../../self-study/machine-learning/linear-regression/README.md) | squared error; $\alpha$ | the effect of each feature must be read; few examples | curves and interactions that nobody gave it; scales |
 | [Logistic regression](../../self-study/machine-learning/logistic-and-naive-bayes/README.md) | log loss; $C$ | a first classifier, probabilities, many sparse features such as words | the same as the line |
 | [Naive Bayes](../../self-study/machine-learning/logistic-and-naive-bayes/README.md) | likelihood of each class; smoothing | very few examples, text, one pass over the data | correlated features counted twice: probabilities too sure |
-| Support vector machine (scikit-learn) | hinge; $C$ and the kernel | borders that bend, up to some thousands of examples | scales, the choice of $\gamma$, no direct probabilities |
+| [Support vector machine](../../self-study/machine-learning/support-vector-machines/README.md) | hinge; $C$ and the kernel | borders that bend, up to some thousands of examples | scales, the choice of $\gamma$, no direct probabilities |
 | [Nearest neighbours](../../self-study/machine-learning/trees-and-forests/README.md) | none; $k$ | few dimensions, and a distance that means something | slow answers, scales, many dimensions |
 | [Tree](../../self-study/machine-learning/trees-and-forests/README.md) | impurity; depth, size of a leaf | the answer must be explained as questions | a small change in the data gives another tree |
 | [Random forest](../../self-study/machine-learning/trees-and-forests/README.md) | impurity; the number of features per question | a table of mixed columns, with little tuning | size, no extrapolation |

@@ -2,7 +2,7 @@
 # table through the models of the other works, which capybaras/paths.py puts on the path. tests/run-tests.sh runs
 # ruff and the tests, which compute every number of the two notes again and follow their links.
 toolchain = "python"
-uses = ["machine-learning/notes", "mathematics-for-computing/linear-algebra", "mathematics-for-computing/notes", "self-study/machine-learning/clustering-and-mixtures", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/model-validation", "self-study/machine-learning/trees-and-forests", "self-study/notes"]
+uses = ["machine-learning/notes", "mathematics-for-computing/linear-algebra", "mathematics-for-computing/notes", "self-study/machine-learning/clustering-and-mixtures", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/model-validation", "self-study/machine-learning/support-vector-machines", "self-study/machine-learning/trees-and-forests", "self-study/notes"]
 test = "sh tests/run-tests.sh"
 run = "python -m capybaras"
 demo = "python -m capybaras demo"

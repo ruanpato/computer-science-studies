@@ -248,9 +248,12 @@ Uma máquina de vetores de suporte linear minimiza
 $\tfrac12 \lVert w \rVert^2 + C \sum_i \max(0, 1 - y_i (w^\top x_i + b))$: a hinge, com a penalidade do Ridge. A
 distância da fronteira à reta $m = 1$ é $1/\lVert w \rVert$, então um $\lVert w \rVert$ pequeno é uma rua larga
 entre as classes. A solução só precisa dos produtos $x_i^\top x_j$. Troque-os por um **kernel** $K(x_i, x_j)$,
-como $e^{-\gamma \lVert x_i - x_j \rVert^2}$, e a fronteira se curva enquanto o algoritmo continua o mesmo. Este
-repositório não a implementa; a competição do Titanic usa a do scikit-learn
-([models.py](../titanic-competition/titanic/models.py)).
+como $e^{-\gamma \lVert x_i - x_j \rVert^2}$, e a fronteira se curva enquanto o algoritmo continua o mesmo. O
+primal, o dual e os kernels, deduzidos:
+[Máquinas de vetores de suporte e kernels](../../self-study/notes/support-vector-machines.pt-BR.md). Código:
+[linear.py](../../self-study/machine-learning/support-vector-machines/svm/linear.py) e
+[smo.py](../../self-study/machine-learning/support-vector-machines/svm/smo.py). A competição do Titanic usa a do
+scikit-learn ([models.py](../titanic-competition/titanic/models.py)).
 
 ### Vizinhos mais próximos
 
@@ -407,7 +410,7 @@ bastam para mostrar como um modelo funciona, e não para mostrar que ele funcion
 | [Regressão linear, Ridge, Lasso](../../self-study/machine-learning/linear-regression/README.pt-BR.md) | erro quadrático; $\alpha$ | o efeito de cada variável tem que ser lido; poucos exemplos | curvas e interações que ninguém lhe deu; escalas |
 | [Regressão logística](../../self-study/machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | perda logarítmica; $C$ | um primeiro classificador, probabilidades, muitas variáveis esparsas como palavras | o mesmo que a reta |
 | [Naive Bayes](../../self-study/machine-learning/logistic-and-naive-bayes/README.pt-BR.md) | verossimilhança de cada classe; suavização | pouquíssimos exemplos, texto, uma só passada nos dados | variáveis correlacionadas contadas duas vezes: probabilidades seguras demais |
-| Máquina de vetores de suporte (scikit-learn) | hinge; $C$ e o kernel | fronteiras que se curvam, até alguns milhares de exemplos | escalas, a escolha de $\gamma$, sem probabilidades diretas |
+| [Máquina de vetores de suporte](../../self-study/machine-learning/support-vector-machines/README.pt-BR.md) | hinge; $C$ e o kernel | fronteiras que se curvam, até alguns milhares de exemplos | escalas, a escolha de $\gamma$, sem probabilidades diretas |
 | [Vizinhos mais próximos](../../self-study/machine-learning/trees-and-forests/README.pt-BR.md) | nenhuma; $k$ | poucas dimensões, e uma distância que significa algo | respostas lentas, escalas, muitas dimensões |
 | [Árvore](../../self-study/machine-learning/trees-and-forests/README.pt-BR.md) | impureza; profundidade, tamanho da folha | a resposta tem que ser explicada como perguntas | uma pequena mudança nos dados dá outra árvore |
 | [Floresta aleatória](../../self-study/machine-learning/trees-and-forests/README.pt-BR.md) | impureza; o número de variáveis por pergunta | uma tabela de colunas variadas, com pouco ajuste | tamanho, não extrapola |

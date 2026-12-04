@@ -1,0 +1,7 @@
+# Support vector machines from scratch with NumPy: the linear one by subgradient descent on the hinge loss and the one
+# with kernels by sequential minimal optimisation of the dual, compared with scikit-learn. The data and the folds come
+# from the neighbouring works, put on the path by svm/siblings.py.
+toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/model-validation"]
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

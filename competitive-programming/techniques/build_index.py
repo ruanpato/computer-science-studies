@@ -26,34 +26,22 @@ WORDS = {
         "does-not-compile": "does not compile",
         "solutions": "Solutions",
         "unfinished": "Stubs and drafts",
-        "lists": "Stubs and drafts by list",
-        "lists_intro": "Files of the lists whose code names no technique, under the topic of their list.",
-        "list": "List",
-        "topic": "Topic of the list",
         "files": "Files",
         "languages": "Languages",
-        "no_topic": "not given",
         "judge": "Judge",
         "problem": "Problem",
         "technique": "Technique",
-        "of_list": "list topic: {}",
     },
     "pt": {
         "stub": "esboço",
         "does-not-compile": "não compila",
         "solutions": "Soluções",
         "unfinished": "Esboços e rascunhos",
-        "lists": "Esboços e rascunhos por lista",
-        "lists_intro": "Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.",
-        "list": "Lista",
-        "topic": "Tema da lista",
         "files": "Arquivos",
         "languages": "Linguagens",
-        "no_topic": "não informado",
         "judge": "Juiz",
         "problem": "Problema",
         "technique": "Técnica",
-        "of_list": "tema da lista: {}",
     },
 }
 
@@ -158,30 +146,7 @@ def generate(index: dict, language: str) -> str:
                 lines.append(f"- {judge} {number}: {files}")
             lines.append("")
 
-    lines += [f"### {words['lists']}", "", words["lists_intro"], ""]
-    lines += [
-        f"| {words['list']} | {words['topic']} | {words['files']} |",
-        "|---|---|---|",
-    ]
-    listed: dict[str, str] = {}
-    for entry in index["list"]:
-        folder = resolve(index, entry["folder"])
-        topic = entry[language] or words["no_topic"]
-        files = sorted(
-            (
-                Solution(PurePosixPath(p))
-                for p in pending
-                if PurePosixPath(p).parent == folder and p not in technique_of
-            ),
-            key=lambda s: (s.judge, s.number, str(s.path)),
-        )
-        for solution in files:
-            listed[str(solution.path)] = words["of_list"].format(topic)
-        names = ", ".join(f"[{s.judge} {s.number}]({link(s.path)})" for s in files)
-        lines.append(f"| [{folder.name}]({link(folder)}) | {topic} | {names} |")
-    lines.append("")
-
-    everything = [Solution(PurePosixPath(p)) for p in list(technique_of) + list(listed)]
+    everything = [Solution(PurePosixPath(p)) for p in technique_of]
     lines += [
         "### " + {"en": "Index by problem", "pt": "Índice por problema"}[language],
         "",
@@ -192,7 +157,7 @@ def generate(index: dict, language: str) -> str:
     for (judge, number), group in by_problem(everything).items():
         kinds = []
         for solution in group:
-            kind = technique_of.get(str(solution.path)) or listed[str(solution.path)]
+            kind = technique_of[str(solution.path)]
             if kind not in kinds:
                 kinds.append(kind)
         languages = ", ".join(dict.fromkeys(s.language for s in group))
@@ -216,11 +181,7 @@ def problems(index: dict) -> list[str]:
             messages.append(f"{name}: no such solution file")
     for name in {n for n in tagged if tagged.count(n) > 1}:
         messages.append(f"{name}: in more than one technique")
-    list_folders = {resolve(index, entry["folder"]) for entry in index["list"]}
     covered = {resolve(index, n) for n in tagged}
-    covered |= {
-        resolve(index, n) for n in states if resolve(index, n).parent in list_folders
-    }
     for path in sorted(on_disk - covered):
         messages.append(f"{path}: not in the index")
     return messages

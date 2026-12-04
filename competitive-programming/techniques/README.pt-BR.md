@@ -24,11 +24,10 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 167 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
-técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
-um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
-da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
-rascunhos que as compilações deixam de lado.
+O índice cobre os 165 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando um
+comentário nele a nomeia. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila"
+marca os rascunhos que as compilações deixam de lado.
 
 <!-- build_index.py writes from here -->
 ### Entrada, saída e aritmética
@@ -273,15 +272,6 @@ Soluções:
 - URI 2014: [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp)
 - UVa 11380: [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp)
 
-### Esboços e rascunhos por lista
-
-Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.
-
-| Lista | Tema da lista | Arquivos |
-|---|---|---|
-| [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
-
 ### Índice por problema
 
 | Juiz | Problema | Técnica | Linguagens | Arquivos |
@@ -354,7 +344,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1447 | Grafos: fluxos, cortes e emparelhamentos | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |
 | URI | 1467 | Ad hoc: condições e laços | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
 | URI | 1474 | Matemática: sequências, fórmulas e contagem | C++ | [list-10/uri_1474.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1474.cpp) |
-| URI | 1475 | Programação dinâmica; tema da lista: não informado | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
+| URI | 1475 | Programação dinâmica | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp) |
 | URI | 1477 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | Grafos: fluxos, cortes e emparelhamentos | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
 | URI | 1491 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) |
@@ -375,7 +365,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1851 | Algoritmos gulosos | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |
 | URI | 1859 | Grafos: fluxos, cortes e emparelhamentos | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) |
 | URI | 1861 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
-| URI | 1904 | Teoria dos números; tema da lista: não informado | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (esboço) |
+| URI | 1904 | Teoria dos números | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) |
 | URI | 1908 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp) |
 | URI | 1910 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1910.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1910.cpp) |
 | URI | 1930 | Entrada, saída e aritmética | C | [C](../uri-online-judge/c/1930.c) |
@@ -461,7 +451,7 @@ ainda não têm um texto de conceitos próprio neste repositório.
 
 `python3 build_index.py --check` falha, e diz por quê, quando:
 
-- um arquivo de solução das pastas indexadas não está em nenhuma técnica nem em nenhuma lista;
+- um arquivo de solução das pastas indexadas não está em nenhuma técnica;
 - um arquivo citado no [index.toml](index.toml) não existe, ou está em duas técnicas;
 - a parte gerada do `README.md` ou do `README.pt-BR.md` difere do que o script grava;
 - um link relativo de um dos READMEs aponta para um arquivo ou uma pasta que não existe.
@@ -472,8 +462,8 @@ O teste do trabalho depois roda `ruff check` e `ruff format --check` no script.
 
 - Cada arquivo tem uma técnica principal. Uma solução que também usa outra, como as filas de prioridade
   das soluções gulosas, aparece só sob a técnica principal.
-- As marcações vêm da leitura do código. Esboços e rascunhos não têm código para ler, então ficam no lugar
-  que um comentário neles ou o tema da sua lista indica; as listas 10 a 12 não informam tema.
+- As marcações vêm da leitura do código. O esboço e o rascunho que restam ficam no lugar que o código deles ou
+  um comentário nele indica.
 - O índice não traz os títulos dos problemas, e aponta para os arquivos deste repositório, não para os
   juízes.
 - A técnica de uma solução nova tem de ser acrescentada à mão no `index.toml`; a conferência só avisa que

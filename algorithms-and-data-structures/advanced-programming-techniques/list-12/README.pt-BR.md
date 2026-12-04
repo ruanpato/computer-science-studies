@@ -13,12 +13,12 @@ número do seu problema.
 | URI | [1406](https://judge.beecrowd.com/en/problems/view/1406) | Jukebox | [`uri_1406.cpp`](uri_1406.cpp) | solução | 1 |
 | URI | [1491](https://judge.beecrowd.com/en/problems/view/1491) | Linguagem de Blogger | [`uri_1491.cpp`](uri_1491.cpp) | solução | 1 |
 | URI | [1859](https://judge.beecrowd.com/en/problems/view/1859) | Arqueologia Congelante | [`uri_1859.cpp`](uri_1859.cpp) | solução | 3 |
-| URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`uri_1904.cpp`](uri_1904.cpp) | esboço | 0 |
+| URI | [1904](https://judge.beecrowd.com/en/problems/view/1904) |  | [`list-11/uri_1904.cpp`](../list-11/uri_1904.cpp) | solução | 5 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
   pasta não tem arquivo para ele.
-- Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
+- Uma linha sem título é um problema que a lista não dá; a solução dele está na [lista 11](../list-11/README.pt-BR.md).
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
 

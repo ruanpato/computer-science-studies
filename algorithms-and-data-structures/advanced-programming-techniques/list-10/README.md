@@ -13,12 +13,12 @@ number of its problem.
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solution | 1 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | solution | 2 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | solution | 2 |
-| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | stub | 0 |
+| URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`list-05/uri_1475.cpp`](../list-05/uri_1475.cpp) | solution | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
   folder has no file for it.
-- A row with no title is a file of this folder whose problem the list does not name.
+- A row with no title is a problem the list does not name; its solution is in [list 5](../list-05/README.md).
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
 

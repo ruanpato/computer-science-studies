@@ -24,11 +24,10 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 167 source files of the four URI works and of the twelve lists and nine lessons of
-advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
-in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
-A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
-that the builds leave out.
+The index covers the 165 source files of the four URI works and of the twelve lists and nine lessons of
+advanced programming techniques. A file appears under a technique when its code uses it, or when a comment in
+it names it. A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the
+drafts that the builds leave out.
 
 <!-- build_index.py writes from here -->
 ### Input, output and arithmetic
@@ -273,15 +272,6 @@ Solutions:
 - URI 2014: [list-09/uri_2014.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2014.cpp)
 - UVa 11380: [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp)
 
-### Stubs and drafts by list
-
-Files of the lists whose code names no technique, under the topic of their list.
-
-| List | Topic of the list | Files |
-|---|---|---|
-| [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | not given | [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
-
 ### Index by problem
 
 | Judge | Problem | Technique | Languages | Files |
@@ -354,7 +344,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1447 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) |
 | URI | 1467 | Ad hoc: conditions and loops | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
 | URI | 1474 | Mathematics: sequences, formulas and counting | C++ | [list-10/uri_1474.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1474.cpp) |
-| URI | 1475 | Dynamic programming; list topic: not given | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp), [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (stub) |
+| URI | 1475 | Dynamic programming | C++ | [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp) |
 | URI | 1477 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | Graphs: flows, cuts and matchings | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) |
 | URI | 1491 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) |
@@ -375,7 +365,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1851 | Greedy algorithms | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |
 | URI | 1859 | Graphs: flows, cuts and matchings | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) |
 | URI | 1861 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
-| URI | 1904 | Number theory; list topic: not given | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (stub) |
+| URI | 1904 | Number theory | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) |
 | URI | 1908 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp) |
 | URI | 1910 | Graphs: breadth-first and depth-first search | C++ | [list-06/uri_1910.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1910.cpp) |
 | URI | 1930 | Input, output and arithmetic | C | [C](../uri-online-judge/c/1930.c) |
@@ -460,7 +450,7 @@ of their own in this repository yet.
 
 `python3 build_index.py --check` fails, and says why, when:
 
-- a solution file of the indexed folders is in no technique and in no list;
+- a solution file of the indexed folders is in no technique;
 - a file named in [index.toml](index.toml) does not exist, or is in two techniques;
 - the generated part of `README.md` or `README.pt-BR.md` differs from what the script writes;
 - a relative link in either README points to a file or folder that does not exist.
@@ -471,8 +461,7 @@ The test of the work then runs `ruff check` and `ruff format --check` on the scr
 
 - Each file has one main technique. A solution that also uses another one, such as the priority queues of
   the greedy solutions, is listed only under its main technique.
-- The tags come from reading the code. Stubs and drafts carry no code to read, so they are placed by a
-  comment in them or by the topic of their list; lists 10 to 12 give no topic.
+- The tags come from reading the code. The stub and the draft that are left are placed by their code or a comment in it.
 - The index has no problem titles, and it links to the files of this repository, not to the judges.
 - The technique of a new solution has to be added to `index.toml` by hand; the check only says that it is
   missing.

@@ -2,9 +2,8 @@
 # README.md and README.pt-BR.md, and checks that every solution file of the folders below is tagged.
 #
 # A file is named "<folder>:<file>", with <folder> one of the keys of [folders]. Each technique lists the
-# files whose code uses it as their main technique. Files that are not solutions are listed under [state]
-# and appear either in a technique, when their code or a comment in them names it, or under the topic of
-# their list.
+# files whose code uses it as their main technique. A file that is not a solution is listed under [state]
+# too, and its technique comes from its code or from a comment in it.
 
 [folders]
 uri-c = "competitive-programming/uri-online-judge/c"
@@ -16,8 +15,6 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 [state]
 stub = [
     "uri-cpp:1022.cpp",
-    "apt:list-10/uri_1475.cpp",
-    "apt:list-12/uri_1904.cpp",
 ]
 does-not-compile = [
     "apt:lesson-09/uva_109.cpp",
@@ -318,14 +315,3 @@ files = [
     "apt:list-09/uri_2014.cpp", "apt:list-09/uva_11380.cpp",
     "apt:list-12/uri_1859.cpp",
 ]
-
-# Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
-[[list]]
-folder = "apt:list-10"
-en = ""
-pt = ""
-
-[[list]]
-folder = "apt:list-12"
-en = ""
-pt = ""

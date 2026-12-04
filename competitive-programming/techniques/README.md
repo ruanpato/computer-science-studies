@@ -194,11 +194,11 @@ When the input is a weighted graph and the question is the cheapest way between 
 
 Solutions:
 
+- URI 1148: [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp)
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 
 Stubs and drafts:
 
-- URI 1148: [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) (does not compile)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp) (does not compile)
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (does not compile)
 - URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (does not compile)
@@ -315,7 +315,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1115 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1115.c) |
 | URI | 1127 | list topic: not given | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) (stub) |
 | URI | 1145 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1145.c) |
-| URI | 1148 | Graphs: shortest paths | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) (does not compile) |
+| URI | 1148 | Graphs: shortest paths | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) |
 | URI | 1150 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1150.c) |
 | URI | 1151 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1151.c) |
 | URI | 1153 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1153.c) |

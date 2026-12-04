@@ -194,11 +194,11 @@ Quando a entrada é um grafo com pesos e a pergunta é o caminho mais barato ent
 
 Soluções:
 
+- URI 1148: [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp)
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 
 Esboços e rascunhos:
 
-- URI 1148: [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) (não compila)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp) (não compila)
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (não compila)
 - URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila)
@@ -315,7 +315,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1115 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1115.c) |
 | URI | 1127 | tema da lista: não informado | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) (esboço) |
 | URI | 1145 | Ad hoc: condições e laços | C | [C](../uri-online-judge/c/1145.c) |
-| URI | 1148 | Grafos: caminhos mínimos | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) (não compila) |
+| URI | 1148 | Grafos: caminhos mínimos | C++ | [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp) |
 | URI | 1150 | Ad hoc: condições e laços | C | [C](../uri-online-judge/c/1150.c) |
 | URI | 1151 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1151.c) |
 | URI | 1153 | Matemática: sequências e fórmulas | C | [C](../uri-online-judge/c/1153.c) |

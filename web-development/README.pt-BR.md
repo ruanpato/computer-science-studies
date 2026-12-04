@@ -14,7 +14,7 @@ README, os seus testes e um comando que o abre.
 | [personal-page](personal-page/README.pt-BR.md) | uma página pessoal com uma tabela de trabalhos e uma lista de interesses | `node`, com o serviço `web` |
 | [landing-page](landing-page/README.pt-BR.md) | a mesma página pessoal com mais uma lista | `node`, com o serviço `web` |
 | [forms-and-php](forms-and-php/README.pt-BR.md) | um formulário de contato estilizado com CSS e enviado a um script PHP | `node`, com o serviço `web` |
-| [front-end-project](front-end-project/README.pt-BR.md) | as telas de um site: uma página inicial com um campo de busca e formulários de cadastro e de login | `node`, com o serviço `web` |
+| [front-end-project](front-end-project/README.pt-BR.md) | as telas de um site, responsivas e acessíveis: uma página inicial com um campo de busca e formulários de cadastro e de login, com um esquema escuro e uma folha de impressão | `node`, com o serviço `web` |
 
 Na raiz do repositório:
 
@@ -28,8 +28,10 @@ Enquanto o serviço `web` roda, as páginas ficam em <http://127.0.0.1:8080/web-
 repositório inteiro, só para leitura, e só nesta máquina. No Windows PowerShell, use `.\run.ps1` com os
 mesmos argumentos.
 
-A explicação completa está em [HTML, CSS e formulários](notes/html-css-and-forms.pt-BR.md): a estrutura de
-uma página, marcação válida, CSS e como um formulário envia os seus campos.
+A explicação completa está em dois textos: [HTML, CSS e formulários](notes/html-css-and-forms.pt-BR.md), sobre
+a estrutura de uma página, marcação válida, CSS e como um formulário envia os seus campos, e
+[Páginas responsivas e acessíveis](notes/responsive-and-accessible-pages.pt-BR.md), sobre elementos semânticos,
+disposições para cada largura, contraste, o teclado e os erros de um formulário.
 
 Os livros, padrões e manuais estão nas
 [referências de desenvolvimento web](../docs/references/web-development.md).
@@ -50,6 +52,8 @@ e de [tests/open.sh](tests/open.sh).
 | [tests/check_pages.py](tests/check_pages.py) | carrega cada página do serviço web, com cada arquivo local que ela referencia, compara-a com o seu retrato em `tests/expected/` e envia o formulário de contato; `--work` o limita a um trabalho e `--record` grava os retratos |
 | [tests/test-work.sh](tests/test-work.sh) | roda os três scripts acima para um trabalho |
 | [tests/open.sh](tests/open.sh) | confere que as páginas de um trabalho carregam e imprime os endereços delas |
+
+O projeto de front-end também tem testes próprios, que abrem as páginas dele no Chromium, e uma `demo`.
 
 Um retrato guarda o título de uma página, cada trecho do seu texto, os seus atributos `alt`, `title`,
 `placeholder` e `value` e os arquivos locais que ela referencia, então uma mudança no que a página mostra faz o

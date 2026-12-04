@@ -13,7 +13,7 @@ folder below is a work of its own, with its README, its tests and a command that
 | [personal-page](personal-page/README.md) | a personal page with a table of works and a list of interests | `node`, with the `web` service |
 | [landing-page](landing-page/README.md) | the same personal page with one more list | `node`, with the `web` service |
 | [forms-and-php](forms-and-php/README.md) | a contact form styled with CSS and posted to a PHP script | `node`, with the `web` service |
-| [front-end-project](front-end-project/README.md) | the screens of a site: a home page with a search field, and sign-up and log-in forms | `node`, with the `web` service |
+| [front-end-project](front-end-project/README.md) | the screens of a site, responsive and accessible: a home page with a search field, and sign-up and log-in forms, with a dark scheme and a print sheet | `node`, with the `web` service |
 
 From the root of the repository:
 
@@ -27,8 +27,10 @@ While the `web` service runs, the pages are at <http://127.0.0.1:8080/web-develo
 whole repository read-only, and only on this machine. On Windows PowerShell, use `.\run.ps1` with the same
 arguments.
 
-The full explanation is in [HTML, CSS and forms](notes/html-css-and-forms.md): the structure of a page,
-valid markup, CSS and how a form posts its fields.
+The full explanation is in two texts: [HTML, CSS and forms](notes/html-css-and-forms.md), on the structure of
+a page, valid markup, CSS and how a form posts its fields, and
+[Responsive and accessible pages](notes/responsive-and-accessible-pages.md), on semantic elements, layouts for
+each width, contrast, the keyboard and the errors of a form.
 
 The books, standards and manuals are in the
 [web development references](../docs/references/web-development.md).
@@ -49,6 +51,8 @@ and [tests/open.sh](tests/open.sh).
 | [tests/check_pages.py](tests/check_pages.py) | loads each page from the web service, with every local file it references, compares it with its snapshot in `tests/expected/`, and submits the contact form; `--work` limits it to one work and `--record` writes the snapshots |
 | [tests/test-work.sh](tests/test-work.sh) | runs the three scripts above for one work |
 | [tests/open.sh](tests/open.sh) | checks that the pages of one work load and prints their addresses |
+
+The front-end project also has tests of its own, which open its pages in Chromium, and a `demo`.
 
 A snapshot holds the title of a page, each piece of its text, its `alt`, `title`, `placeholder` and `value`
 attributes and the local files it references, so a change to what a page shows makes the test fail. Links

@@ -11,7 +11,7 @@ number of its problem.
 | URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solution | 1 |
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solution | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solution | 1 |
-| URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | stub | 1 |
+| URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | solution | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
@@ -53,6 +53,15 @@ Three players show zero or one at the same time, and the one whose value nobody 
 the initial of the winner, or an asterisk when the three values are equal.
 
 **Technique:** ad hoc: each player is compared with the other two; O(1) for a round.
+
+### URI 1578: Matriz de Quadrados
+
+Each value of a matrix of up to 20 x 20 is squared on its own, and the result is printed in columns aligned to
+the right, each one as wide as its widest value. The values fit in 32 bits without a sign, the titles of the
+matrices start at number 4, and an empty line separates them.
+
+**Technique:** input and output: the squares go up to (2^32 - 1)^2, in unsigned integers of 64 bits, and the
+width of a column is known only after its last row; O(m^2) for a matrix of m rows.
 
 ### UVa 161: Traffic Lights
 

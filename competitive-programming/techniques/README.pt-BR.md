@@ -52,6 +52,7 @@ Soluções:
 - URI 1017: [C++](../uri-online-judge/cpp/1017.cpp), [Pascal](../uri-online-judge/pascal/1017.pas), [Python](../uri-online-judge/python/1017.py)
 - URI 1019: [C++](../uri-online-judge/cpp/1019.cpp), [Python](../uri-online-judge/python/1019.py)
 - URI 1020: [C++](../uri-online-judge/cpp/1020.cpp), [Python](../uri-online-judge/python/1020.py)
+- URI 1578: [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp)
 - URI 1930: [C](../uri-online-judge/c/1930.c)
 - URI 2749: [Python](../uri-online-judge/python/2749.py)
 
@@ -247,7 +248,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
-| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
+| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | árvores de Fenwick e união-busca | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, emparelhamento bipartido, fluxos | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
@@ -326,7 +327,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1475 | tema da lista: não informado | C++ | [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (esboço) |
 | URI | 1490 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) (não compila) |
 | URI | 1491 | tema da lista: não informado | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) (esboço) |
-| URI | 1578 | tema da lista: ad hoc | C++ | [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp) (esboço) |
+| URI | 1578 | Entrada, saída e aritmética | C++ | [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp) |
 | URI | 1580 | tema da lista: não informado | C++ | [list-10/uri_1580.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp) (esboço) |
 | URI | 1587 | tema da lista: árvores de Fenwick e união-busca | C++ | [list-03/uri_1587.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp) (esboço) |
 | URI | 1602 | Teoria dos números | C++ | [list-11/uri_1602_bitset.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bitset.cpp), [list-11/uri_1602_bool_array.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bool_array.cpp) |

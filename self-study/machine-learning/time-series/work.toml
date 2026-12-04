@@ -1,0 +1,4 @@
+# Trend, season and remainder of a series, and exponential smoothing, from scratch and compared with statsmodels.
+toolchain = "python"
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

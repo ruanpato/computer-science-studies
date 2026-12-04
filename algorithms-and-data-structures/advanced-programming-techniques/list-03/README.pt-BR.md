@@ -10,7 +10,7 @@ nome o seu juiz e o número do seu problema.
 |---|---|---|---|---|---|
 | URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solução | 1 |
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato | [`uri_1477.cpp`](uri_1477.cpp) | solução | 1 |
-| URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | esboço | 0 |
+| URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | solução | 1 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | esboço | 0 |
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solução | 3 |
 | URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`list-02/uri_2018.py`](../list-02/uri_2018.py) | solução | 1 |
@@ -44,6 +44,19 @@ cada um. São até um milhão de operações.
 
 **Técnica:** uma árvore de segmentos com as três contagens em cada nó, e as mudanças de um intervalo inteiro
 passadas para baixo só quando uma operação desce por ele; O(log n) para uma operação em n jogadores.
+
+### URI 1587: BIT Park
+
+Dois times de até 1 275 902 jogadores jogam numa piscina de dois quilômetros, e os eventos do jogo vêm em
+ordem: o árbitro entrega a bola a um jogador, um jogador se move, a bola vai para um jogador, entra num gol ou
+sai da piscina. Um jogador está impedido quando menos de 2/11 dos adversários estão mais perto do gol atacado.
+Quando um deles pega a bola, o próximo gol não conta, a menos que antes a bola saia da piscina. A resposta é o
+placar, e as posições são em milímetros.
+
+**Técnica:** uma árvore de Fenwick para cada time, sobre as posições da piscina, conta os adversários mais
+perto do gol; O(log p) para um evento, com p posições. Um jogador impedido quando o árbitro lhe entrega a bola
+também anula o próximo gol: o texto do problema não abre exceção para isso, e o juiz não conferiu essa
+leitura.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

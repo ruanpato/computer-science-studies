@@ -8,7 +8,7 @@ number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | stub | 1 |
+| URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solution | 1 |
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | stub | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | stub | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | stub | 1 |
@@ -28,6 +28,15 @@ number of its problem.
 ## The problems
 
 What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1107: Escultura à Laser
+
+A laser carves a block one millimetre of height at a time. In each pass it moves along the block and is on
+only where that layer has to go. Given the height and the length of the block, up to 10 000 each, and the
+final height at each millimetre of the length, the answer is how many times the laser is turned on.
+
+**Technique:** ad hoc: at each position the laser starts a new piece in the layers that the position before
+kept, so the answer adds the descents of the final shape; O(c) for a block of length c.
 
 ### UVa 161: Traffic Lights
 

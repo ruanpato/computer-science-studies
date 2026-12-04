@@ -8,7 +8,7 @@ o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | esboço | 1 |
+| URI | [1107](https://judge.beecrowd.com/en/problems/view/1107) | Escultura à Laser | [`uri_1107.cpp`](uri_1107.cpp) | solução | 1 |
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | esboço | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | esboço | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | esboço | 1 |
@@ -28,6 +28,15 @@ o número do seu problema.
 ## Os problemas
 
 O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1107: Escultura à Laser
+
+Um laser esculpe um bloco, um milímetro de altura por vez. Em cada passada ele percorre o bloco e só fica
+ligado onde aquela camada precisa sair. Dados a altura e o comprimento do bloco, de até 10 000 cada, e a
+altura final em cada milímetro do comprimento, a resposta é quantas vezes o laser é ligado.
+
+**Técnica:** ad hoc: em cada posição o laser começa um pedaço novo nas camadas que a posição anterior manteve,
+então a resposta soma as descidas do formato final; O(c) para um bloco de comprimento c.
 
 ### UVa 161: Traffic Lights
 

@@ -16,7 +16,7 @@ number of its problem.
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solution | 1 |
-| UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | stub | 1 |
+| UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | solution | 1 |
 | UVa | [11498](https://onlinejudge.org/external/114/11498.pdf) | Division of Nlogonia | [`uva_11498.cpp`](uva_11498.cpp) | stub | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -56,6 +56,16 @@ either colour attacks. The position does not have to be a legal one.
 
 **Technique:** simulation: each piece marks the squares it attacks, and the lines of a bishop, a rook and a
 queen stop at the first piece; O(1) for a board.
+
+### UVa 11221: Magic square palindromes
+
+The letters of a sentence, without spaces and punctuation, are written row by row in a K x K table. The
+sentence is a magic square palindrome when reading the table by rows, by columns, and both ways backwards from
+the last cell always gives it back. The answer is K, or a message when the sentence is not one. A sentence has
+fewer than 10 000 characters.
+
+**Technique:** each cell is compared with the one at the same distance from the end and with the one across
+the diagonal; O(n) for n characters.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

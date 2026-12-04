@@ -135,6 +135,7 @@ Soluções:
 - URI 1272: [C](../uri-online-judge/c/1272.c)
 - URI 2242: [C](../uri-online-judge/c/2242.c)
 - URI 2765: [Python](../uri-online-judge/python/2765.py)
+- UVa 11221: [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp)
 
 ### Simulação
 
@@ -198,7 +199,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
-| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp), [UVa 11221](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp), [UVa 11498](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |
+| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp), [UVa 11498](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | árvores de Fenwick e união-busca | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1215](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1215.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp), [URI 2018](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_2018.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 183](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
 | [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | grafos | [UVa 1174](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp), [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
@@ -317,7 +318,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | UVa | 10284 | Simulação | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
 | UVa | 10369 | tema da lista: grafos | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) (não compila) |
 | UVa | 10600 | tema da lista: grafos | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) (não compila) |
-| UVa | 11221 | tema da lista: ad hoc | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) (esboço) |
+| UVa | 11221 | Cadeias de caracteres | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
 | UVa | 11380 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) (não compila) |
 | UVa | 11498 | tema da lista: ad hoc | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) (esboço) |
 <!-- build_index.py writes up to here -->

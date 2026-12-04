@@ -17,8 +17,7 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 stub = [
     "uri-cpp:1022.cpp",
     "apt:list-01/uri_1107.cpp", "apt:list-01/uri_1266.cpp", "apt:list-01/uri_1467.cpp",
-    "apt:list-01/uri_1578.cpp", "apt:list-01/uri_2066.cpp", "apt:list-01/uva_11221.cpp",
-    "apt:list-01/uva_11498.cpp",
+    "apt:list-01/uri_1578.cpp", "apt:list-01/uri_2066.cpp", "apt:list-01/uva_11498.cpp",
     "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1215.cpp", "apt:list-03/uri_1587.cpp",
     "apt:list-03/uri_1835.cpp", "apt:list-03/uri_2018.cpp",
     "apt:list-04/uri_1843.cpp", "apt:list-04/uva_10026.cpp", "apt:list-04/uva_183.cpp",
@@ -140,6 +139,7 @@ files = [
     "uri-c:1024.c", "uri-c:1234.c", "uri-c:1235.c", "uri-c:1238.c", "uri-c:1239.c", "uri-c:1241.c",
     "uri-c:1272.c", "uri-c:2242.c",
     "uri-python:2765.py",
+    "apt:list-01/uva_11221.cpp",
 ]
 
 [[technique]]

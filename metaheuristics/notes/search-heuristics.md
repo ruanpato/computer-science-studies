@@ -294,7 +294,7 @@ length 3,486. Nothing is shorter, so it is the shortest, although no search prom
 - **The same budget, counted in the same way.** Iterations are not a budget: one of tabu search costs thousands of
   times as much as one of annealing.
 - **Many runs.** A run is a throw of dice. Compare medians and spreads, and use a statistical test before saying that one
-  technique is better.
+  technique is better: [Comparing heuristics](comparing-heuristics.md).
 - **Other instances for tuning.** Parameters that were chosen on the instances of the final table make that table a
   table of who was tuned most.
 - **The whole curve.** Who is first after a tenth of the budget is often not the first at the end.

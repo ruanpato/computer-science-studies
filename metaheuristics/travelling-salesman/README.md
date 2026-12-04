@@ -307,7 +307,8 @@ What the tables show, for these instances and these parameters:
   them.
 
 These are medians of 20 runs on one instance each. Whether the differences can be told from luck is a question for
-statistical tests, for which `--csv` and `--curves` write every run:
+statistical tests. The [statistical comparison](../heuristic-comparison/README.md) does them on 24 other instances, with the
+runs that `--csv` and `--curves` write:
 
 | File | Columns |
 |---|---|

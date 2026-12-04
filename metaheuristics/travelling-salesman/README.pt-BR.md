@@ -309,7 +309,8 @@ O que as tabelas mostram, para estas instâncias e estes parâmetros:
   delas.
 
 Estas são medianas de 20 execuções em uma instância de cada tipo. Se as diferenças se distinguem da sorte é uma pergunta para
-testes estatísticos, para os quais `--csv` e `--curves` escrevem todas as execuções:
+testes estatísticos. A [comparação estatística](../heuristic-comparison/README.pt-BR.md) os faz em outras 24 instâncias, com
+as execuções que `--csv` e `--curves` escrevem:
 
 | Arquivo | Colunas |
 |---|---|

@@ -297,7 +297,7 @@ encontrá-lo.
 - **O mesmo orçamento, contado do mesmo jeito.** Iterações não são um orçamento: uma da busca tabu custa milhares de vezes
   mais do que uma do recozimento.
 - **Muitas execuções.** Uma execução é um lance de dados. Compare medianas e espalhamentos, e use um teste estatístico antes
-  de dizer que uma técnica é melhor.
+  de dizer que uma técnica é melhor: [Comparar heurísticas](comparing-heuristics.pt-BR.md).
 - **Outras instâncias para os ajustes.** Parâmetros escolhidos nas instâncias da tabela final fazem dela uma tabela de quem
   foi mais ajustado.
 - **A curva inteira.** Quem está em primeiro depois de um décimo do orçamento muitas vezes não é o primeiro no fim.

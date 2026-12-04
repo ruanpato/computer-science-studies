@@ -1,6 +1,9 @@
 # A small decoder-only transformer: attention in NumPy and the model in PyTorch, with the subword tokenizer and the
-# n-gram models of this area; tests/run-tests.sh runs ruff and the tests of tests/.
+# n-gram models of this area; tests/run-tests.sh runs ruff and the tests of tests/. The demo and the tests make their
+# text; the longer training reads one of datasets.toml.
 toolchain = "python"
 uses = ["self-study/nlp/bpe-tokenizer", "self-study/nlp/ngram-models"]
 test = "sh tests/run-tests.sh"
+run = "python -m transformer"
+demo = "python -m transformer demo"
 clean = "rm -rf build"

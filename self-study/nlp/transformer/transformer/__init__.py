@@ -5,8 +5,8 @@
 - training, generation: the loop, and the text drawn with temperature and top-k;
 - tokens: characters, or the subwords of self-study/nlp/bpe-tokenizer;
 - evaluation: perplexity and bits per character, beside the models of self-study/nlp/ngram-models;
-- village, corpora: the texts;
-- storage: a model in a file.
+- village, corpora, plans: the texts and the trainings;
+- storage, render, plots, cli, demo: files, text, charts and the terminal interface.
 """
 
 from transformer.generation import generate

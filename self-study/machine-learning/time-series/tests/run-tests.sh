@@ -1,6 +1,7 @@
 #!/bin/sh
 # Checks the time series work: the format and the lint of ruff, and the unit tests of tests/ with unittest, among them the
-# comparison with statsmodels.
+# comparison with statsmodels and pandas. It needs the postgres service, and creates and drops the databases
+# test_time_series...
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p build
@@ -18,7 +19,7 @@ check() { # name, description, command...
 
 check format "the sources follow ruff format" ruff format --check .
 check lint "ruff check finds nothing" ruff check .
-check unit "the tests of tests/: worked examples, statsmodels, and no look at the future" \
+check unit "the tests of tests/: worked examples, statsmodels, the database against pandas, and no look at the future" \
     python -m unittest discover --start-directory tests --verbose
 
 echo

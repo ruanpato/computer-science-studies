@@ -239,3 +239,30 @@ url = "https://huggingface.co/csukuangfj/vits-coqui-pt-cv/resolve/9092b0c5e3717b
 sha256 = "4b4ba3385bf661b87735835de24365e25623d250be0621bc184dff050df4c2fb"
 licence = "BSD-3-Clause for the original model; none stated for the conversion"
 source = "https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json"
+
+# Hourly load curve (Curva de Carga Horária) of ONS, the operator of the Brazilian power system: one CSV file per
+# year with the mean load of each hour in four subsystems. ONS says that it may correct files already published, and
+# the checksum then changes. Used by self-study/machine-learning/time-series.
+[datasets.ons-load-curve-2016]
+url = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2016.csv"
+sha256 = "6c057f9ed63152c11be74505e572812a3dce330b738a770647004c1c6e16bb0a"
+licence = "CC BY"
+source = "https://dados.ons.org.br/dataset/curva-carga"
+
+[datasets.ons-load-curve-2017]
+url = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2017.csv"
+sha256 = "038ca7e08bb3c5d81ccf98e35c4f179bf27777f2a41030aca22ee93a30e2f88a"
+licence = "CC BY"
+source = "https://dados.ons.org.br/dataset/curva-carga"
+
+[datasets.ons-load-curve-2018]
+url = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2018.csv"
+sha256 = "6d71d7783c0e559da601c76223b7fb2b11819a6e2ee2648e8c999b85e9e7f316"
+licence = "CC BY"
+source = "https://dados.ons.org.br/dataset/curva-carga"
+
+[datasets.ons-load-curve-2019]
+url = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2019.csv"
+sha256 = "23cc26534ef22c1da59496ef2064b90a3481ef41973256e5fdf69d7780fc9817"
+licence = "CC BY"
+source = "https://dados.ons.org.br/dataset/curva-carga"

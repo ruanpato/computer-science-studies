@@ -1,4 +1,6 @@
-# Trend, season and remainder of a series, and exponential smoothing, from scratch and compared with statsmodels.
+# Decomposition and exponential smoothing from scratch compared with statsmodels, and forecasts from a rolling origin. The
+# regression of the neighbouring work is put on the path by timeseries/neighbours.py.
 toolchain = "python"
+uses = ["mathematics-for-computing/linear-algebra", "self-study/machine-learning/linear-regression"]
 test = "sh tests/run-tests.sh"
 clean = "rm -rf build"

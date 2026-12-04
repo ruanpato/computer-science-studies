@@ -10,7 +10,9 @@ ideas the pages use on the way: sessions, password hashes, bound queries and a c
 **Before reading:** what a table, a primary key and a foreign key are, as in
 [DDL, triggers and PL/pgSQL](../../databases/notes/ddl-triggers-and-plpgsql.md), and how a form posts its
 fields, as in [HTML, CSS and forms](../../web-development/notes/html-css-and-forms.md).
-**In this repository:** [veterinary-clinic](../veterinary-clinic/README.md).
+**In this repository:** [veterinary-clinic](../veterinary-clinic/README.md), and
+[veterinary-clinic-documentation](../veterinary-clinic-documentation/README.md), with the whole list of its requirements
+and use cases.
 
 ## Requirements and use cases
 
@@ -27,6 +29,9 @@ something plays from outside the system.
 3. For each use case, write the main flow, step by step, and the alternative flows: errors and choices.
 4. Write the non-functional requirements apart, and attach each to the use cases it constrains.
 5. Give every use case an identifier, so that pages, tables and tests can point back to it.
+
+How to write a requirement that a test can answer, and how to keep the ties between them, is in
+[Testable requirements, traceability and test cases](testable-requirements-and-traceability.md).
 
 ### Worked example
 

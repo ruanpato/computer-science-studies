@@ -11,7 +11,9 @@ um dígito verificador.
 **Antes de ler:** o que são uma tabela, uma chave primária e uma chave estrangeira, como em
 [DDL, triggers e PL/pgSQL](../../databases/notes/ddl-triggers-and-plpgsql.pt-BR.md), e como um formulário
 envia os seus campos, como em [HTML, CSS e formulários](../../web-development/notes/html-css-and-forms.pt-BR.md).
-**Neste repositório:** [veterinary-clinic](../veterinary-clinic/README.pt-BR.md).
+**Neste repositório:** [veterinary-clinic](../veterinary-clinic/README.pt-BR.md), e
+[veterinary-clinic-documentation](../veterinary-clinic-documentation/README.pt-BR.md), com a lista inteira dos
+requisitos e dos casos de uso dele.
 
 ## Requisitos e casos de uso
 
@@ -30,6 +32,9 @@ um papel que alguém ou algo desempenha de fora do sistema.
    escolhas.
 4. Escreva os requisitos não funcionais à parte, e ligue cada um aos casos de uso que ele restringe.
 5. Dê um identificador a cada caso de uso, para que páginas, tabelas e testes possam apontar para ele.
+
+Como escrever um requisito a que um teste consegue responder, e como manter as ligações entre eles, está em
+[Requisitos testáveis, rastreabilidade e casos de teste](testable-requirements-and-traceability.pt-BR.md).
 
 ### Exemplo resolvido
 

@@ -11,7 +11,7 @@ the number of its problem.
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solution | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solution | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solution | 2 |
-| URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | no file |  |
+| URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde | [`uri_1910.cpp`](uri_1910.cpp) | solution | 1 |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | no file |  |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | no file |  |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solution | 1 |
@@ -54,6 +54,14 @@ which can always be reached.
 
 **Technique:** breadth-first search in a graph whose vertices are the places and the lines, so that each line
 is opened once instead of joining all of its places two by two; O(n + s) for n places and s stops.
+
+### URI 1910: Ajude Clotilde
+
+A remote control goes from a channel to the next one, the previous one, twice or three times its number, or
+half of an even number. The channels go from 1 to 100 000, and up to 100 of them may not be shown on the way.
+The answer is the fewest presses from one channel to another, or -1.
+
+**Technique:** breadth-first search over the channels, where each button is an edge; O(c) for c channels.
 
 ### UVa 10765: Doves and bombs
 

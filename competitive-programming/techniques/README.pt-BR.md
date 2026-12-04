@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 162 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 163 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -232,6 +232,7 @@ Soluções:
 
 - URI 1843: [list-04/uri_1843.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp)
 - URI 1908: [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp)
+- URI 1910: [list-06/uri_1910.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1910.cpp)
 - UVa 10765: [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp)
 
 ### Grafos: árvores geradoras e união e busca
@@ -361,6 +362,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1861 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
 | URI | 1904 | tema da lista: não informado | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) (esboço), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (esboço) |
 | URI | 1908 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp) |
+| URI | 1910 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1910.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1910.cpp) |
 | URI | 1930 | Entrada, saída e aritmética | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1972 | Grafos: caminhos mínimos | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila) |
 | URI | 1987 | Teoria dos números | C | [C](../uri-online-judge/c/1987.c) |

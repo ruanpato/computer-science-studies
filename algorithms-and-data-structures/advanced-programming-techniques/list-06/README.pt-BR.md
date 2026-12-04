@@ -11,7 +11,7 @@ o número do seu problema.
 | URI | [1298](https://judge.beecrowd.com/en/problems/view/1298) | Corrija o labirinto | [`uri_1298.cpp`](uri_1298.cpp) | solução | 1 |
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solução | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solução | 2 |
-| URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde |  | sem arquivo |  |
+| URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde | [`uri_1910.cpp`](uri_1910.cpp) | solução | 1 |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | sem arquivo |  |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | sem arquivo |  |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solução | 1 |
@@ -54,6 +54,14 @@ que sempre pode ser alcançado.
 
 **Técnica:** busca em largura num grafo cujos vértices são os lugares e as linhas, para que cada linha seja
 aberta uma vez em vez de ligar os seus lugares dois a dois; O(n + s) para n lugares e s paradas.
+
+### URI 1910: Ajude Clotilde
+
+Um controle remoto vai de um canal para o seguinte, o anterior, o dobro ou o triplo do número dele, ou a
+metade de um número par. Os canais vão de 1 a 100 000, e até 100 deles não podem aparecer no caminho. A
+resposta é o menor número de toques de um canal a outro, ou -1.
+
+**Técnica:** busca em largura sobre os canais, em que cada botão é uma aresta; O(c) para c canais.
 
 ### UVa 10765: Doves and bombs
 

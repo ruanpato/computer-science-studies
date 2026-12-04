@@ -265,7 +265,7 @@ componentes, ciclos, pontes e pontos de articulação, as duas em O(V + E). Os v
 como uma posição num tabuleiro com as chaves que se tem."""
 files = [
     "apt:list-04/uri_1843.cpp",
-    "apt:list-06/uri_1908.cpp", "apt:list-06/uva_10765.cpp",
+    "apt:list-06/uri_1908.cpp", "apt:list-06/uri_1910.cpp", "apt:list-06/uva_10765.cpp",
 ]
 
 [[technique]]

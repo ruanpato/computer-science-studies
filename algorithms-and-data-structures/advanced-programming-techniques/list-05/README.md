@@ -13,13 +13,27 @@ number of its problem.
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | no file |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | no file |  |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | no file |  |
-| UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? |  | no file |  |
+| UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solution | 2 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
   compile** is skipped by the Makefile, which names it; **no file** means the list names the problem and this
   folder has no file for it.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### UVa 10131: Is Bigger Smarter?
+
+Each elephant has a weight and an IQ, and there are up to 1000 of them. The answer is a longest sequence of
+elephants in which the weights strictly increase and the IQs strictly decrease, as its length and the numbers
+of the elephants. Any longest sequence is accepted.
+
+**Technique:** dynamic programming, as in the longest increasing subsequence: the elephants are sorted by
+weight, and each one extends the longest sequence that ends at a lighter one with a higher IQ; O(n^2) for n
+elephants.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

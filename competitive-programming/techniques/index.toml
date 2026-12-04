@@ -234,6 +234,22 @@ files = [
     "apt:list-04/uva_183.cpp",
 ]
 
+[[technique]]
+id = "dynamic-programming"
+en = "Dynamic programming"
+pt = "Programação dinâmica"
+when_en = """When the best answer of an input is made of best answers of smaller inputs, and the same \
+smaller inputs come back many times: solve each one once, keep its answer in a table, and fill the table \
+in an order that has every answer ready when it is needed. The cost is the number of entries times the \
+work of each one."""
+when_pt = """Quando a melhor resposta de uma entrada é feita das melhores respostas de entradas menores, \
+e as mesmas entradas menores voltam muitas vezes: resolver cada uma uma vez só, guardar a resposta numa \
+tabela, e preencher a tabela numa ordem que deixe pronta toda resposta de que se precisa. O custo é o \
+número de posições vezes o trabalho de cada uma."""
+files = [
+    "apt:list-05/uva_10131.cpp",
+]
+
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
 [[list]]
 folder = "apt:list-01"

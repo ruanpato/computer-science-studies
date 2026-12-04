@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 153 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 154 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -203,6 +203,14 @@ Solutions:
 
 - UVa 183: [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp)
 
+### Dynamic programming
+
+When the best answer of an input is made of best answers of smaller inputs, and the same smaller inputs come back many times: solve each one once, keep its answer in a table, and fill the table in an order that has every answer ready when it is needed. The cost is the number of entries times the work of each one.
+
+Solutions:
+
+- UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
+
 ### Stubs and drafts by list
 
 Files of the lists whose code names no technique, under the topic of their list.
@@ -324,6 +332,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | UVa | 573 | Simulation | C++ | [list-01/uva_573.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_573.cpp) |
 | UVa | 1174 | list topic: graphs | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) (does not compile) |
 | UVa | 10026 | Greedy algorithms | C++ | [list-04/uva_10026.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
+| UVa | 10131 | Dynamic programming | C++ | [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp) |
 | UVa | 10147 | list topic: graphs | C++ | [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp) (does not compile) |
 | UVa | 10284 | Simulation | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
 | UVa | 10369 | list topic: graphs | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) (does not compile) |

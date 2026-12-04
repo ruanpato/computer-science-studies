@@ -13,13 +13,26 @@ seu juiz e o número do seu problema.
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | sem arquivo |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | sem arquivo |  |
 | URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | sem arquivo |  |
-| UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? |  | sem arquivo |  |
+| UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
   compila** fica fora da compilação pelo nome; **sem arquivo** quer dizer que a lista dá o problema e esta
   pasta não tem arquivo para ele.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### UVa 10131: Is Bigger Smarter?
+
+Cada elefante tem um peso e um QI, e há até 1000 deles. A resposta é uma sequência mais longa de elefantes em
+que os pesos crescem e os QIs diminuem estritamente, com o tamanho dela e os números dos elefantes. Qualquer
+sequência mais longa é aceita.
+
+**Técnica:** programação dinâmica, como na maior subsequência crescente: os elefantes são ordenados por peso,
+e cada um estende a sequência mais longa que termina num mais leve com QI maior; O(n^2) para n elefantes.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

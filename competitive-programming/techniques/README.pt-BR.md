@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 153 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 154 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -203,6 +203,14 @@ Soluções:
 
 - UVa 183: [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp)
 
+### Programação dinâmica
+
+Quando a melhor resposta de uma entrada é feita das melhores respostas de entradas menores, e as mesmas entradas menores voltam muitas vezes: resolver cada uma uma vez só, guardar a resposta numa tabela, e preencher a tabela numa ordem que deixe pronta toda resposta de que se precisa. O custo é o número de posições vezes o trabalho de cada uma.
+
+Soluções:
+
+- UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
+
 ### Esboços e rascunhos por lista
 
 Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.
@@ -324,6 +332,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | UVa | 573 | Simulação | C++ | [list-01/uva_573.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_573.cpp) |
 | UVa | 1174 | tema da lista: grafos | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) (não compila) |
 | UVa | 10026 | Algoritmos gulosos | C++ | [list-04/uva_10026.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
+| UVa | 10131 | Programação dinâmica | C++ | [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp) |
 | UVa | 10147 | tema da lista: grafos | C++ | [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp) (não compila) |
 | UVa | 10284 | Simulação | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
 | UVa | 10369 | tema da lista: grafos | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) (não compila) |

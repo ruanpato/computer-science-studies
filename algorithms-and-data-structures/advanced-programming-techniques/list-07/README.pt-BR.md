@@ -11,6 +11,7 @@ seu problema.
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solução | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solução | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solução | 1 |
+| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369_prim.cpp`](uva_10369_prim.cpp) | solução | 1 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | solução | 1 |
 
 - Todo problema tem uma **solução**. As desta pasta têm casos de teste escritos para este repositório e uma
@@ -46,6 +47,12 @@ qualquer outro, com duas casas decimais.
 
 **Técnica:** o algoritmo de Kruskal, parado quando restam S grupos, já que os satélites os unem: a última
 ligação que ele pega é D; O(P^2 log P).
+
+**Segunda solução:** [uva_10369_prim.cpp](uva_10369_prim.cpp) usa o algoritmo de Prim, O(P^2), que olha cada
+par de postos uma vez e não guarda lista de ligações. Aqui todo par é uma ligação, então ordenar todas, como
+faz o algoritmo de Kruskal, custa mais do que fazer a árvore crescer. Na maior entrada ela levou 0,06 s, e
+uva_10369.cpp levou 0,26 s: a mediana de cinco execuções, no container e num notebook ocupado, então só a
+proporção diz alguma coisa.
 
 ### UVa 10600: ACM Contest and Blackout
 

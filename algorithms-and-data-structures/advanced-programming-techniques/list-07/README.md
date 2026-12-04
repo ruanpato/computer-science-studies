@@ -11,6 +11,7 @@ problem.
 | UVa | [1174](https://onlinejudge.org/external/11/1174.pdf) | IP-TV | [`uva_1174.cpp`](uva_1174.cpp) | solution | 1 |
 | UVa | [10147](https://onlinejudge.org/external/101/10147.pdf) | Highways | [`uva_10147.cpp`](uva_10147.cpp) | solution | 1 |
 | UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369.cpp`](uva_10369.cpp) | solution | 1 |
+| UVa | [10369](https://onlinejudge.org/external/103/10369.pdf) | Artic Network | [`uva_10369_prim.cpp`](uva_10369_prim.cpp) | solution | 1 |
 | UVa | [10600](https://onlinejudge.org/external/106/10600.pdf) | ACM Contest and Blackout | [`uva_10600.cpp`](uva_10600.cpp) | solution | 1 |
 
 - Every problem has a **solution**. Those of this folder have test cases written for this repository and a
@@ -46,6 +47,12 @@ can reach every other, with two decimal places.
 
 **Technique:** Kruskal's algorithm stopped when S groups are left, since the satellites join them: the last
 link it takes is D; O(P^2 log P).
+
+**Second solution:** [uva_10369_prim.cpp](uva_10369_prim.cpp) uses Prim's algorithm, O(P^2), which looks at
+each pair of outposts once and keeps no list of links. Every pair is a link here, so sorting them all, as
+Kruskal's algorithm does, costs more than growing the tree. On the largest input it took 0.06 s, and
+uva_10369.cpp 0.26 s: the median of five runs, in the container and on a busy laptop, so only the proportion
+says something.
 
 ### UVa 10600: ACM Contest and Blackout
 

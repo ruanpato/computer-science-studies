@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 166 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 167 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment in
 it names it. A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the
 drafts that the builds leave out.
@@ -256,7 +256,7 @@ Solutions:
 - URI 1835: [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp)
 - UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
 - UVa 10147: [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp)
-- UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp)
+- UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [list-07/uva_10369_prim.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369_prim.cpp)
 - UVa 10600: [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp)
 
 ### Graphs: flows, cuts and matchings
@@ -394,7 +394,7 @@ Solutions:
 | UVa | 10131 | Dynamic programming | C++ | [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp) |
 | UVa | 10147 | Graphs: spanning trees and union-find | C++ | [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp) |
 | UVa | 10284 | Simulation | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
-| UVa | 10369 | Graphs: spanning trees and union-find | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) |
+| UVa | 10369 | Graphs: spanning trees and union-find | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [list-07/uva_10369_prim.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369_prim.cpp) |
 | UVa | 10600 | Graphs: spanning trees and union-find | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | UVa | 10765 | Graphs: breadth-first and depth-first search | C++ | [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp) |
 | UVa | 11221 | Strings | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
@@ -432,7 +432,7 @@ The native commands were checked on Linux, inside the container, and not on macO
 
 ```text
 $ python3 build_index.py --check
-166 files indexed, every link resolves and both READMEs are up to date.
+167 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Concepts

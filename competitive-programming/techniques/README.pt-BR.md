@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 166 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 167 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando um
 comentário nele a nomeia. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila"
 marca os rascunhos que as compilações deixam de lado.
@@ -256,7 +256,7 @@ Soluções:
 - URI 1835: [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp)
 - UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
 - UVa 10147: [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp)
-- UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp)
+- UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [list-07/uva_10369_prim.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369_prim.cpp)
 - UVa 10600: [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp)
 
 ### Grafos: fluxos, cortes e emparelhamentos
@@ -394,7 +394,7 @@ Soluções:
 | UVa | 10131 | Programação dinâmica | C++ | [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp) |
 | UVa | 10147 | Grafos: árvores geradoras e união e busca | C++ | [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp) |
 | UVa | 10284 | Simulação | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
-| UVa | 10369 | Grafos: árvores geradoras e união e busca | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) |
+| UVa | 10369 | Grafos: árvores geradoras e união e busca | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [list-07/uva_10369_prim.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369_prim.cpp) |
 | UVa | 10600 | Grafos: árvores geradoras e união e busca | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | UVa | 10765 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp) |
 | UVa | 11221 | Cadeias de caracteres | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
@@ -433,7 +433,7 @@ Os comandos nativos foram conferidos no Linux, dentro do container, e não no ma
 
 ```text
 $ python3 build_index.py --check
-166 files indexed, every link resolves and both READMEs are up to date.
+167 files indexed, every link resolves and both READMEs are up to date.
 ```
 
 ## Conceitos

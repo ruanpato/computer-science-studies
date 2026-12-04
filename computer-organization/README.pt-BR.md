@@ -2,8 +2,10 @@
 
 # Organização de computadores
 
-Circuitos combinacionais e sequenciais em VHDL, programas em assembly MIPS e RISC-V, e simuladores de uma
+Circuitos combinacionais e sequenciais em portas e em VHDL, programas em assembly MIPS e RISC-V, e simuladores de uma
 cache e de um pipeline:
+dois decodificadores, de ASCII para braille e de quatro bits para um display de sete segmentos, levados da tabela
+verdade a um circuito do Logisim Evolution e a VHDL;
 conversores de código entre binário e código Gray, somadores, registradores, máquinas de estados e um
 processador com acumulador que roda um jogo, simulados com o GHDL; um laço sobre dois vetores, um menu, um som
 MIDI e um jogo de campo minado, rodados no simulador MARS, com versões em C de dois deles; exercícios sobre
@@ -16,6 +18,8 @@ conferido pelos simuladores. Cada pasta abaixo é um trabalho, com o seu README 
 
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
+| [logic-circuits](logic-circuits/README.pt-BR.md) | um conversor de ASCII para braille e um decodificador para um display de sete segmentos, da tabela verdade, pelos mapas de Karnaugh, a circuitos de portas para o Logisim Evolution, com um minimizador que os desenha e uma simulação de todas as linhas | `java` |
+| [logic-circuits/vhdl](logic-circuits/vhdl/README.pt-BR.md) | os mesmos dois decodificadores em VHDL, conferidos contra os mesmos vetores de teste | `vhdl` |
 | [digital-systems](digital-systems/README.pt-BR.md) | conversores de código Gray, um somador de quatro bits com antecipação de vai-um (carry lookahead) e um somador de oito bits feito de dois blocos com antecipação de vai-um, com testbenches que se conferem | `vhdl` |
 | [sequential-circuits](sequential-circuits/README.pt-BR.md) | um somador de 6 bits em complemento de dois, um registrador de deslocamento e um contador assíncrono feitos de flip-flops D, e um detector de sequência como máquina de Moore e como máquina de Mealy, com testbenches exaustivos e formas de onda desenhadas no terminal | `vhdl` |
 | [accumulator-cpu](accumulator-cpu/README.pt-BR.md) | um processador multiciclo de 16 bits com acumulador, o caminho de dados e a unidade de controle dele, uma memória e um console, com um montador, programas que vão até um jogo, uma vista dos registradores ciclo a ciclo, e um modelo com que toda execução é comparada | `vhdl` |
@@ -35,6 +39,9 @@ conferido pelos simuladores. Cada pasta abaixo é um trabalho, com o seu README 
 Na raiz do repositório:
 
 ```sh
+./run computer-organization/logic-circuits test     # simula os circuitos de portas e confere os circuitos, os mapas e as contagens
+./run computer-organization/logic-circuits demo     # uma sessão com roteiro, com uma palavra em braille e um preço no display
+./run computer-organization/logic-circuits/vhdl test  # confere os mesmos dois decodificadores em VHDL
 ./run computer-organization/digital-systems test    # simula cada testbench e compara as formas de onda
 ./run computer-organization/sequential-circuits test  # sintetiza os registradores e as máquinas de estados e roda os testbenches
 ./run computer-organization/sequential-circuits demo  # uma sessão roteirizada, com as formas de onda no terminal
@@ -61,7 +68,7 @@ nativos.
 
 | Texto | O que explica |
 |---|---|
-| [Circuitos combinacionais](notes/combinational-circuits.pt-BR.md) | funções booleanas e XOR, o código Gray e a conversão nos dois sentidos, o meio somador e o somador completo, por que um somador com propagação de vai-um (ripple-carry) é lento, e o complemento de dois com o seu overflow |
+| [Circuitos combinacionais](notes/combinational-circuits.pt-BR.md) | funções booleanas e XOR, o código Gray e a conversão nos dois sentidos, somas de produtos, mapas de Karnaugh e linhas que não importam, o método de Quine e McCluskey, o meio somador e o somador completo, por que um somador com propagação de vai-um (ripple-carry) é lento, e o complemento de dois com o seu overflow |
 | [Circuitos sequenciais e máquinas de estados](notes/sequential-circuits.pt-BR.md) | o flip-flop D, o registrador de deslocamento e o contador assíncrono, as máquinas de Moore e de Mealy e o que muda nas saídas delas, e o detector de qualquer padrão |
 | [Um processador em vários ciclos](notes/multicycle-processor.pt-BR.md) | o acumulador e os modos de endereçamento, o caminho de dados, a unidade de controle com os seus estados, os ciclos por instrução, a multiplicação e a divisão em passos, as rotinas sem pilha, e os dispositivos mapeados em memória |
 | [Antecipação de vai-um](notes/carry-lookahead.pt-BR.md) | os sinais gera e propaga, as equações do vai-um de um bloco de 4 bits, os sinais de grupo, e os dois jeitos de juntar blocos |

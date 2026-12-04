@@ -2,8 +2,10 @@
 
 # Computer organization
 
-Combinational and sequential circuits in VHDL, programs in MIPS and RISC-V assembly, and simulators of a cache and
-of a pipeline:
+Combinational and sequential circuits in gates and in VHDL, programs in MIPS and RISC-V assembly, and simulators of a
+cache and of a pipeline:
+two decoders, from ASCII to braille and from four bits to a display of seven segments, taken from the truth table to a
+circuit of Logisim Evolution and to VHDL;
 code converters between binary and Gray code, adders, registers, state machines and a processor with an
 accumulator that runs a game, simulated with GHDL; a loop over two vectors, a menu, a MIDI note and a
 minesweeper game, run in the MARS simulator, with C versions of two of them; exercises on arrays, recursion
@@ -16,6 +18,8 @@ own, with its README and its tests.
 
 | Work | What it shows | Runs in |
 |---|---|---|
+| [logic-circuits](logic-circuits/README.md) | an ASCII to braille converter and a decoder for a display of seven segments, from the truth table through Karnaugh maps to circuits of gates for Logisim Evolution, with a minimizer that draws them and a simulation of every row | `java` |
+| [logic-circuits/vhdl](logic-circuits/vhdl/README.md) | the same two decoders in VHDL, checked against the same test vectors | `vhdl` |
 | [digital-systems](digital-systems/README.md) | Gray code converters, a four-bit carry lookahead adder and an eight-bit adder made of two lookahead blocks, with self-checking testbenches | `vhdl` |
 | [sequential-circuits](sequential-circuits/README.md) | a 6-bit adder in two's complement, a shift register and an asynchronous counter made of D flip-flops, and one sequence detector as a Moore and as a Mealy machine, with exhaustive testbenches and waveforms drawn in the terminal | `vhdl` |
 | [accumulator-cpu](accumulator-cpu/README.md) | a 16-bit multi-cycle processor with an accumulator, its datapath and control unit, a memory and a console, with an assembler, programs up to a game, a view of the registers cycle by cycle, and a model that every run is compared with | `vhdl` |
@@ -35,6 +39,9 @@ own, with its README and its tests.
 From the root of the repository:
 
 ```sh
+./run computer-organization/logic-circuits test     # simulate the circuits of gates and check them, their maps and their counts
+./run computer-organization/logic-circuits demo     # a scripted session, with a word in braille and a price on the display
+./run computer-organization/logic-circuits/vhdl test  # check the same two decoders in VHDL
 ./run computer-organization/digital-systems test    # simulate every testbench and compare the waveforms
 ./run computer-organization/sequential-circuits test  # synthesise the registers and state machines and run their testbenches
 ./run computer-organization/sequential-circuits demo  # a scripted session, with the waveforms in the terminal
@@ -61,7 +68,7 @@ commands.
 
 | Note | What it explains |
 |---|---|
-| [Combinational circuits](notes/combinational-circuits.md) | Boolean functions and XOR, Gray code and the conversion both ways, the half and the full adder, why a ripple-carry adder is slow, and two's complement with its overflow |
+| [Combinational circuits](notes/combinational-circuits.md) | Boolean functions and XOR, Gray code and the conversion both ways, sums of products, Karnaugh maps and rows that do not matter, the method of Quine and McCluskey, the half and the full adder, why a ripple-carry adder is slow, and two's complement with its overflow |
 | [Sequential circuits and state machines](notes/sequential-circuits.md) | the D flip-flop, the shift register and the asynchronous counter, Moore and Mealy machines and how their outputs differ, and the detector of any pattern |
 | [A processor in several cycles](notes/multicycle-processor.md) | the accumulator and the addressing modes, the datapath, the control unit with its states, cycles per instruction, multiplication and division in steps, routines without a stack, and memory-mapped devices |
 | [Carry lookahead](notes/carry-lookahead.md) | the generate and propagate signals, the carry equations of a 4-bit block, the group signals, and the two ways of joining blocks |

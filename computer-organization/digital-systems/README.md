@@ -85,7 +85,8 @@ The commands were checked inside the container, and not natively on any system.
 
 The full explanation is in [combinational circuits](../notes/combinational-circuits.md) and
 [carry lookahead](../notes/carry-lookahead.md). Circuits with memory are in
-[sequential circuits](../sequential-circuits/README.md), next to an adder whose carry ripples.
+[sequential circuits](../sequential-circuits/README.md), next to an adder whose carry ripples. The way from a truth
+table to the equations is in [logic circuits](../logic-circuits/README.md).
 
 ## Tests
 

@@ -6,11 +6,12 @@ Um circuito combinacional calcula as suas saídas só a partir das entradas: ele
 mesmas entradas dão sempre as mesmas saídas, depois do tempo que os sinais levam para atravessar as suas
 portas. Conversores de código e somadores são os primeiros circuitos desse tipo que a maioria das pessoas
 constrói, e eles mostram como uma equação booleana vira uma descrição em VHDL que um simulador pode
-conferir.
+conferir. Dois decodificadores mostram o caminho antes da equação: de uma tabela a uma soma de produtos pequena.
 
 **Antes de ler:** números binários e as operações AND, OR e NOT.
 **Neste repositório:** [sistemas digitais](../digital-systems/README.pt-BR.md), os conversores de código Gray
-e os somadores em VHDL; [circuitos sequenciais](../sequential-circuits/README.pt-BR.md), um somador de 6 bits
+e os somadores em VHDL; [circuitos lógicos](../logic-circuits/README.pt-BR.md), dois decodificadores da tabela
+verdade às portas; [circuitos sequenciais](../sequential-circuits/README.pt-BR.md), um somador de 6 bits
 em complemento de dois.
 
 ## Funções booleanas e XOR
@@ -101,6 +102,124 @@ um bit por linha, de `gray(3) <= binary(3);` até `gray(0) <= binary(1) xor bina
 `binary(0) <= gray(3) xor gray(2) xor gray(1) xor gray(0);`. Os testbenches deles percorrem as 16 entradas
 e conferem cada saída com uma asserção.
 
+## Da tabela às portas
+
+Toda tabela tem um circuito, e o caminho até ele é mecânico. Um **literal** é uma entrada ou o inverso dela, $a$ ou
+$\overline{a}$. O produto de todas as entradas que é 1 só em uma linha é o **mintermo** daquela linha: na linha 101 de três
+entradas ele é $a \overline{b} c$. A soma dos mintermos das linhas com 1 é a tabela:
+
+```math
+f = \sum_{r \,:\, f(r) = 1} m_r
+```
+
+Cada produto é uma porta AND, a soma é uma porta OR, e uma porta NOT dá cada inverso. Essa **soma de produtos** é certa e
+grande. O que a diminui é uma regra só, aplicada enquanto der:
+
+```math
+p\, q + p\, \overline{q} = p\, (q + \overline{q}) = p
+```
+
+Dois produtos que diferem em um literal só, invertido em um deles, se juntam num produto sem ele.
+
+## Mapas de Karnaugh
+
+Um mapa de Karnaugh é a tabela desenhada para que os pares que a regra junta fiquem um ao lado do outro. As linhas e as
+colunas vão em código Gray, 00, 01, 11, 10, então duas casas vizinhas diferem numa entrada só.
+
+### Como funciona
+
+1. Escreva a tabela no mapa: 1, 0, ou $x$ onde qualquer valor serve.
+2. Cubra os uns com retângulos de 1, 2, 4, 8 ou 16 casas, sem nenhum 0. Um retângulo pode passar pela borda do mapa, porque
+   a última coluna difere da primeira numa entrada só, e a última linha da primeira também. Os grupos podem se sobrepor.
+3. Faça cada grupo do maior tamanho que der. Um grupo de $2^k$ casas num mapa de $n$ entradas é um produto de $n - k$
+   literais: as entradas que não mudam dentro dele.
+4. Escolha o menor número de grupos que cobre todos os uns.
+
+Um $x$, um **tanto faz** (don't care), é uma linha que nunca acontece ou cuja saída ninguém lê. Ele pode entrar num grupo
+que fica maior com ele, e nada pede para cobri-lo. O que o circuito dá naquela linha quem decide são os grupos: é 1 quando
+um deles tem a casa.
+
+### Exemplo resolvido
+
+O segmento `e` de um display de sete segmentos, o de baixo à esquerda, acende nos dígitos 0, 2, 6 e 8. Os quatro bits da
+entrada também formam os números de 10 a 15, que não são dígito:
+
+| $d_3 d_2$ \ $d_1 d_0$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **00** | 1 (A) | 0 | 0 | 1 (A, B) |
+| **01** | 0 | 0 | 0 | 1 (B) |
+| **11** | $x$ | $x$ | $x$ | $x$ (B) |
+| **10** | 1 (A) | 0 | $x$ | $x$ (A, B) |
+
+- O grupo A são os quatro cantos, que são vizinhos pelas bordas. Em todos eles $d_2 = 0$ e $d_0 = 0$, e as outras duas
+  entradas mudam, então o produto dele é $`\overline{d_2}\, \overline{d_0}`$.
+- O grupo B é a última coluna, onde $d_1 = 1$ e $d_0 = 0$: $`d_1\, \overline{d_0}`$.
+
+Juntos eles têm os quatro uns, então $`e = \overline{d_2}\, \overline{d_0} + d_1\, \overline{d_0}`$: dois produtos de dois
+literais, onde a tabela dava quatro produtos de quatro. O circuito acende o segmento para o 10 e o 14, cujas casas estão
+nos grupos, e não para o 11, o 12, o 13 e o 15.
+
+### Mais de quatro entradas
+
+Com cinco entradas há dois mapas de 16 casas, um para cada valor da primeira entrada, e as casas no mesmo lugar dos dois
+também são vizinhas. Um grupo no mesmo lugar dos dois mapas perde a primeira entrada do seu produto. Os
+[mapas do conversor para braille](../logic-circuits/README.pt-BR.md#mapas-de-karnaugh) têm grupos dos dois tipos. Com seis
+entradas são quatro mapas, e o olho começa a perder grupos.
+
+### No código
+
+O [`KarnaughMap.java`](../logic-circuits/src/KarnaughMap.java) escreve os mapas de três a cinco entradas com os seus grupos,
+e `./run computer-organization/logic-circuits run map seven-segment e` imprime o de cima.
+
+## O método de Quine e McCluskey
+
+A mesma busca pode ser feita sem desenho, para qualquer número de entradas. Um grupo que não cabe em nenhum maior é um
+**implicante primo**. Sempre se pode fazer uma menor soma só com primos: pôr no lugar de um grupo o primo que o contém não
+cobre menos e nunca custa mais literais.
+
+### Como funciona
+
+1. Escreva em binário as linhas com 1 e com $x$. Junte todo par que difere em um bit, com um traço no lugar desse bit, e
+   repita com os resultados: dois deles se juntam quando os traços estão nos mesmos lugares e um bit difere.
+2. O que não se juntou com nada é primo.
+3. Faça um quadro dos primos contra as linhas com 1. As linhas com $x$ não entram nele: elas ajudaram a deixar os grupos
+   grandes, e ninguém precisa cobri-las.
+4. Um 1 que um único primo cobre faz dele um primo **essencial**. Pegue os essenciais, e procure entre os outros o jeito
+   mais barato de cobrir o que sobra.
+
+### Exemplo resolvido
+
+O segmento `e` de novo, com os uns 0000, 0010, 0110 e 1000, e $x$ de 1010 a 1111. As junções terminam em cinco primos:
+
+| Primo | Produto | Linhas | 0000 | 0010 | 0110 | 1000 |
+|---|---|---|---|---|---|---|
+| `-0-0` | $`\overline{d_2}\, \overline{d_0}`$ | 0, 2, 8, 10 | sim | sim | | sim |
+| `--10` | $`d_1\, \overline{d_0}`$ | 2, 6, 10, 14 | | sim | sim | |
+| `1--0` | $`d_3\, \overline{d_0}`$ | 8, 10, 12, 14 | | | | sim |
+| `1-1-` | $`d_3\, d_1`$ | 10, 11, 14, 15 | | | | |
+| `11--` | $`d_3\, d_2`$ | 12, 13, 14, 15 | | | | |
+
+Só o `-0-0` cobre o 0000 e só o `--10` cobre o 0110, então os dois são essenciais, e juntos eles cobrem tudo. É a soma que o
+mapa deu.
+
+### Custo
+
+Num produto, cada entrada está, está invertida ou não está, então há $3^n$ produtos de $n$ entradas, e a primeira parte pode
+passar por boa parte deles. A segunda parte é o problema de cobrir um conjunto com o menor número de conjuntos dados, para o
+qual não se conhece método rápido. Com cinco entradas nenhuma das duas pesa; com dezenas, os programas abrem mão da garantia
+da menor soma.
+
+### No código
+
+O [`Minimizer.java`](../logic-circuits/src/Minimizer.java) tem a primeira parte em `primes` e a segunda em `cover`, que
+experimenta, para o 1 com menos escolhas, cada primo que o cobre. Ele guarda todas as somas que empatam como menores, e o
+circuito fica com as que deixam as saídas compartilharem portas. Os testes dele comparam o custo de cada soma com uma busca
+que não sabe nada de primos.
+
+A menor soma de cada saída nem sempre é o menor circuito: quando várias saídas precisam do mesmo produto, uma porta serve a
+todas, e a [comparação de portas](../logic-circuits/README.pt-BR.md#quanto-a-simplificação-economiza) tem um caso em que o
+circuito lido linha a linha tem menos delas.
+
 ## Somar bits
 
 Um **meio somador** soma dois bits $a$ e $b$: o bit da soma é $a \oplus b$ e o vai-um é $a \cdot b$. Um
@@ -111,7 +230,8 @@ s = a \oplus b \oplus c, \qquad c_{\text{out}} = a \cdot b + c \cdot (a \oplus b
 $$
 
 A soma é a paridade das três entradas. O vai-um é 1 quando os dois bits são 1, ou quando exatamente um
-deles é 1 e chega um vai-um.
+deles é 1 e chega um vai-um. Ele é a maioria dos três, e um mapa de Karnaugh o dá como
+$a b + a c + b c$; a forma acima tem o XOR de que a soma já precisa.
 
 ### Exemplo resolvido
 
@@ -188,6 +308,12 @@ completo por bit, e o testbench dele compara todas as somas de dois números de 
   bit mais alto fica como está. Usar $b_{i-1}$ dá outro código, em que números consecutivos podem diferir
   em mais de um bit.
 
+- **Escrever as colunas de um mapa como 00, 01, 10, 11.** Vizinhas difeririam em duas entradas, e os grupos seriam produtos
+  de nada. A ordem é 00, 01, 11, 10.
+- **Agrupar três ou seis casas.** Um produto tem $2^k$ casas. Três uns em linha são dois grupos de dois que se sobrepõem.
+- **Cobrir todo $x$.** Um $x$ entra num grupo só quando o grupo fica maior com ele; um grupo feito só de $x$ é uma porta para
+  nada.
+
 ## Teste-se
 
 1. Por que uma leitura feita no meio de uma mudança de um contador Gray sempre dá um dos dois valores?
@@ -195,11 +321,24 @@ completo por bit, e o testbench dele compara todas as somas de dois números de 
 3. Troque `gray(1) <= binary(2) xor binary(1);` para usar `binary(0)` no lugar de `binary(2)` e rode
    `./run computer-organization/digital-systems test`: qual asserção falha primeiro, e para qual entrada?
 
+4. Ponha 0 no lugar de cada $x$ no mapa do segmento `e` e agrupe os uns de novo: quantos literais tem a soma agora?
+5. No mapa do segmento `c`, três grupos de oito casas cobrem nove uns. Ache os três, e depois compare com
+   `./run computer-organization/logic-circuits run map seven-segment c`.
+
 ## Referências
 
 - ASHENDEN, Peter J. The student's guide to VHDL. 2nd ed. Morgan Kaufmann, 2008. Para o próprio VHDL:
   entidades, arquiteturas, sinais e testbenches.
 - D'AMORE, Roberto. VHDL: descrição e síntese de circuitos digitais. LTC, 2005. Para a descrição de
   circuitos combinacionais em VHDL, em português.
+
+- HARRIS, David M.; HARRIS, Sarah L. Digital design and computer architecture. Morgan Kaufmann, 2007. Para equações
+  booleanas, mapas de Karnaugh e blocos combinacionais.
+- KARNAUGH, Maurice. The map method for synthesis of combinational logic circuits. Transactions of the American Institute of
+  Electrical Engineers, Part I, v. 72, n. 5, 1953. Para os mapas, pelo autor do método.
+- MCCLUSKEY, Edward J. Minimization of Boolean functions. The Bell System Technical Journal, v. 35, n. 6, 1956. Para a busca
+  da menor soma sem desenho.
+- QUINE, W. V. The problem of simplifying truth functions. The American Mathematical Monthly, v. 59, n. 8, 1952. Para os
+  implicantes primos.
 
 Veja as [referências de organização de computadores](../../docs/references/computer-organization.md).

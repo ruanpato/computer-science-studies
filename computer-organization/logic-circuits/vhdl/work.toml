@@ -1,0 +1,5 @@
+# The two decoders of logic-circuits in VHDL, checked by GHDL against the same test vectors.
+toolchain = "vhdl"
+uses = ["computer-organization/logic-circuits/vectors"]
+test = "sh test.sh"
+clean = "rm -rf build"

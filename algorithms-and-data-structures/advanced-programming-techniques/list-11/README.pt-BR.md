@@ -8,7 +8,7 @@ número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1356](https://judge.beecrowd.com/en/problems/view/1356) | Júpiter Ataca! | [`uri_1356.cpp`](uri_1356.cpp) | esboço | 0 |
+| URI | [1356](https://judge.beecrowd.com/en/problems/view/1356) | Júpiter Ataca! | [`uri_1356.cpp`](uri_1356.cpp) | solução | 1 |
 | URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bitset.cpp`](uri_1602_bitset.cpp) | solução | 4 |
 | URI | [1602](https://judge.beecrowd.com/en/problems/view/1602) | Hiperprimos | [`uri_1602_bool_array.cpp`](uri_1602_bool_array.cpp) | solução | 4 |
 | URI | [1634](https://judge.beecrowd.com/en/problems/view/1634) | Outra Loteria | [`uri_1634.cpp`](uri_1634.cpp) | solução | 1 |
@@ -19,6 +19,19 @@ número do seu problema.
   pasta não tem arquivo para ele.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1356: Júpiter Ataca!
+
+Uma memória de até 100 000 bytes começa com zeros, e um byte tem B valores possíveis. Os comandos mudam um
+byte ou pedem o hash de uma porção, que é o número que os bytes dela escrevem na base B, módulo um primo P
+maior que B. B e P vão até 10^9, e são até 100 000 comandos.
+
+**Técnica:** árvore de Fenwick módulo P com cada byte vezes a potência de B da sua posição, em que uma
+potência do inverso de B corrige a soma de uma porção; O((L + N) log L) para L bytes e N comandos.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

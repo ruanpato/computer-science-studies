@@ -1,0 +1,8 @@
+# Two digital circuits for Logisim Evolution and the program that simplifies, draws and checks them. The tests
+# compare each circuit file, simulated without a window, with its truth table.
+toolchain = "java"
+build = "sh build.sh"
+test = "sh test.sh"
+run = "sh logic.sh"
+demo = "sh demo.sh"
+clean = "rm -rf build"

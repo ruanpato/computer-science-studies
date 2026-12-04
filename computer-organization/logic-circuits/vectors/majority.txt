@@ -1,0 +1,10 @@
+# majority: every row of its truth table; x takes 0 or 1
+a b c m
+0 0 0 0
+0 0 1 0
+0 1 0 0
+0 1 1 1
+1 0 0 0
+1 0 1 1
+1 1 0 1
+1 1 1 1

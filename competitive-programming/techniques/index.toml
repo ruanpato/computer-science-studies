@@ -17,7 +17,6 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 stub = [
     "uri-cpp:1022.cpp",
     "apt:list-10/uri_1475.cpp",
-    "apt:list-11/uri_1904.cpp",
     "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp",
     "apt:list-12/uri_1904.cpp",
 ]
@@ -95,15 +94,18 @@ files = [
 id = "number-theory"
 en = "Number theory"
 pt = "Teoria dos números"
-when_en = """When the problem is about divisibility, primes or fractions: the sieve of Eratosthenes finds every \
-prime up to a limit in O(n log log n), Euclid's algorithm gives the greatest common divisor in O(log n), \
-and the digits of a number tell whether 3 divides it."""
-when_pt = """Quando o problema trata de divisibilidade, primos ou frações: o crivo de Eratóstenes encontra \
-todos os primos até um limite em O(n log log n), o algoritmo de Euclides dá o máximo divisor comum em \
-O(log n), e os dígitos de um número dizem se 3 o divide."""
+when_en = """When the problem is about divisibility, primes or fractions: the sieve of Eratosthenes finds \
+every prime up to a limit in O(n log log n), Euclid's algorithm gives the greatest common divisor in \
+O(log n), the digits of a number tell whether 3 divides it, and the binary digits of two numbers tell \
+whether a binomial coefficient is even."""
+when_pt = """Quando o problema trata de divisibilidade, primos ou frações: o crivo de Eratóstenes \
+encontra todos os primos até um limite em O(n log log n), o algoritmo de Euclides dá o máximo divisor \
+comum em O(log n), os dígitos de um número dizem se 3 o divide, e os dígitos binários de dois números \
+dizem se um coeficiente binomial é par."""
 files = [
     "uri-c:1165.c", "uri-c:1987.c",
     "apt:list-11/uri_1602_bitset.cpp", "apt:list-11/uri_1602_bool_array.cpp", "apt:list-11/uri_1634.cpp",
+    "apt:list-11/uri_1904.cpp",
 ]
 
 [[technique]]
@@ -312,11 +314,6 @@ files = [
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
 [[list]]
 folder = "apt:list-10"
-en = ""
-pt = ""
-
-[[list]]
-folder = "apt:list-11"
 en = ""
 pt = ""
 

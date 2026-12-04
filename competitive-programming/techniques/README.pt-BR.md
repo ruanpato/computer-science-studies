@@ -105,13 +105,14 @@ Esboços e rascunhos:
 
 ### Teoria dos números
 
-Quando o problema trata de divisibilidade, primos ou frações: o crivo de Eratóstenes encontra todos os primos até um limite em O(n log log n), o algoritmo de Euclides dá o máximo divisor comum em O(log n), e os dígitos de um número dizem se 3 o divide.
+Quando o problema trata de divisibilidade, primos ou frações: o crivo de Eratóstenes encontra todos os primos até um limite em O(n log log n), o algoritmo de Euclides dá o máximo divisor comum em O(log n), os dígitos de um número dizem se 3 o divide, e os dígitos binários de dois números dizem se um coeficiente binomial é par.
 
 Soluções:
 
 - URI 1165: [C](../uri-online-judge/c/1165.c)
 - URI 1602: [list-11/uri_1602_bitset.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bitset.cpp), [list-11/uri_1602_bool_array.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bool_array.cpp)
 - URI 1634: [list-11/uri_1634.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1634.cpp)
+- URI 1904: [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp)
 - URI 1987: [C](../uri-online-judge/c/1987.c)
 
 ### Geometria
@@ -274,7 +275,6 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) |
-| [list-11](../../algorithms-and-data-structures/advanced-programming-techniques/list-11) | não informado | [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) |
 | [list-12](../../algorithms-and-data-structures/advanced-programming-techniques/list-12) | não informado | [URI 1127](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp), [URI 1284](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1284.cpp), [URI 1406](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1406.cpp), [URI 1491](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp), [URI 1859](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp), [URI 1904](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) |
 
 ### Índice por problema
@@ -370,7 +370,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1851 | Algoritmos gulosos | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |
 | URI | 1859 | tema da lista: não informado | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) (não compila) |
 | URI | 1861 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
-| URI | 1904 | tema da lista: não informado | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) (esboço), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (esboço) |
+| URI | 1904 | Teoria dos números; tema da lista: não informado | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (esboço) |
 | URI | 1908 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1908.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1908.cpp) |
 | URI | 1910 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uri_1910.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1910.cpp) |
 | URI | 1930 | Entrada, saída e aritmética | C | [C](../uri-online-judge/c/1930.c) |

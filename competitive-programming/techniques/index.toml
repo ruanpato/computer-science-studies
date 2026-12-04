@@ -189,18 +189,21 @@ files = [
 
 [[technique]]
 id = "data-structures"
-en = "Data structures: sets, maps and Fenwick trees"
-pt = "Estruturas de dados: conjuntos, mapas e árvores de Fenwick"
-when_en = """When the same questions are asked many times: a set keeps distinct values in order, a map counts \
-or groups by key, both in O(log n) per operation, and a Fenwick tree answers prefix sums and point updates \
-in O(log n)."""
-when_pt = """Quando as mesmas perguntas são feitas muitas vezes: um conjunto guarda valores distintos em ordem, um \
-mapa conta ou agrupa por chave, os dois em O(log n) por operação, e uma árvore de Fenwick responde somas de \
-prefixos e atualizações de um ponto em O(log n)."""
+en = "Data structures: sets, maps, Fenwick and segment trees"
+pt = "Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos"
+when_en = """When the same questions are asked many times: a set keeps distinct values in order, a map \
+counts or groups by key, both in O(log n) per operation, and a Fenwick tree answers prefix sums and point \
+updates in O(log n). A segment tree answers about any interval, and changes a whole interval in O(log n) \
+by leaving the change at the nodes that cover it until someone looks below them."""
+when_pt = """Quando as mesmas perguntas são feitas muitas vezes: um conjunto guarda valores distintos em \
+ordem, um mapa conta ou agrupa por chave, os dois em O(log n) por operação, e uma árvore de Fenwick \
+responde somas de prefixos e atualizações de um ponto em O(log n). Uma árvore de segmentos responde sobre \
+qualquer intervalo, e muda um intervalo inteiro em O(log n) deixando a mudança nos nós que o cobrem até \
+que alguém olhe abaixo deles."""
 files = [
     "apt:lesson-02/uri_1804.cpp",
     "apt:list-02/uri_1215.cpp", "apt:list-02/uri_1861_one_map.cpp", "apt:list-02/uri_1861_two_maps.cpp",
-    "apt:list-03/uri_1112.cpp",
+    "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1477.cpp",
 ]
 
 [[technique]]

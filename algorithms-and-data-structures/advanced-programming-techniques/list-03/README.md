@@ -9,7 +9,7 @@ and the number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solution | 1 |
-| URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato |  | no file |  |
+| URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato | [`uri_1477.cpp`](uri_1477.cpp) | solution | 1 |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | stub | 0 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | stub | 0 |
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solution | 3 |
@@ -34,6 +34,15 @@ corners, at a fixed price for each. There are up to 10 000 messages.
 
 **Technique:** a Fenwick tree in two dimensions, where a rectangle is made of four sums from the corner of the
 field; O(log x log y) for a message.
+
+### URI 1477: Homem, Elefante e Rato
+
+Up to 100 000 players stand in a line, and all of them start with the first of three symbols. An operation
+moves the players of an interval to the next symbol, in a cycle, or asks how many players of an interval use
+each one. There are up to a million operations.
+
+**Technique:** a segment tree with the three counts in each node, and the changes of a whole interval passed
+down only when an operation goes below it; O(log n) for an operation on n players.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

@@ -9,7 +9,7 @@ nome o seu juiz e o número do seu problema.
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
 | URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solução | 1 |
-| URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato |  | sem arquivo |  |
+| URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato | [`uri_1477.cpp`](uri_1477.cpp) | solução | 1 |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | esboço | 0 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | esboço | 0 |
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solução | 3 |
@@ -35,6 +35,15 @@ um preço fixo por erva. São até 10 000 mensagens.
 
 **Técnica:** uma árvore de Fenwick em duas dimensões, em que um retângulo sai de quatro somas a partir do
 canto do campo; O(log x log y) para uma mensagem.
+
+### URI 1477: Homem, Elefante e Rato
+
+Até 100 000 jogadores ficam em fila, e todos começam com o primeiro de três símbolos. Uma operação passa os
+jogadores de um intervalo para o próximo símbolo, em ciclo, ou pergunta quantos jogadores de um intervalo usam
+cada um. São até um milhão de operações.
+
+**Técnica:** uma árvore de segmentos com as três contagens em cada nó, e as mudanças de um intervalo inteiro
+passadas para baixo só quando uma operação desce por ele; O(log n) para uma operação em n jogadores.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

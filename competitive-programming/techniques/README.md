@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 153 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 154 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -175,14 +175,15 @@ Solutions:
 - URI 2018: [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py)
 - URI 2252: [C](../uri-online-judge/c/2252.c)
 
-### Data structures: sets, maps and Fenwick trees
+### Data structures: sets, maps, Fenwick and segment trees
 
-When the same questions are asked many times: a set keeps distinct values in order, a map counts or groups by key, both in O(log n) per operation, and a Fenwick tree answers prefix sums and point updates in O(log n).
+When the same questions are asked many times: a set keeps distinct values in order, a map counts or groups by key, both in O(log n) per operation, and a Fenwick tree answers prefix sums and point updates in O(log n). A segment tree answers about any interval, and changes a whole interval in O(log n) by leaving the change at the nodes that cover it until someone looks below them.
 
 Solutions:
 
 - URI 1112: [list-03/uri_1112.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp)
 - URI 1215: [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp)
+- URI 1477: [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp)
 - URI 1804: [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp)
 - URI 1861: [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp)
 
@@ -298,7 +299,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1067 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1067.c) |
 | URI | 1078 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1078.c) |
 | URI | 1107 | Ad hoc: conditions and loops | C++ | [list-01/uri_1107.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp) |
-| URI | 1112 | Data structures: sets, maps and Fenwick trees | C++ | [list-03/uri_1112.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp) |
+| URI | 1112 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-03/uri_1112.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp) |
 | URI | 1115 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1115.c) |
 | URI | 1127 | list topic: not given | C++ | [list-12/uri_1127.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1127.cpp) (stub) |
 | URI | 1145 | Ad hoc: conditions and loops | C | [C](../uri-online-judge/c/1145.c) |
@@ -307,7 +308,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1151 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1151.c) |
 | URI | 1153 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1153.c) |
 | URI | 1165 | Number theory | C | [C](../uri-online-judge/c/1165.c) |
-| URI | 1215 | Data structures: sets, maps and Fenwick trees | C++ | [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp) |
+| URI | 1215 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp) |
 | URI | 1234 | Strings | C | [C](../uri-online-judge/c/1234.c) |
 | URI | 1235 | Strings | C | [C](../uri-online-judge/c/1235.c) |
 | URI | 1238 | Strings | C | [C](../uri-online-judge/c/1238.c) |
@@ -326,6 +327,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1447 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uri_1447.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp) (does not compile) |
 | URI | 1467 | Ad hoc: conditions and loops | C++ | [list-01/uri_1467.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp) |
 | URI | 1475 | list topic: not given | C++ | [list-10/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp) (stub) |
+| URI | 1477 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-03/uri_1477.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1477.cpp) |
 | URI | 1490 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uri_1490.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp) (does not compile) |
 | URI | 1491 | list topic: not given | C++ | [list-12/uri_1491.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1491.cpp) (stub) |
 | URI | 1578 | Input, output and arithmetic | C++ | [list-01/uri_1578.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp) |
@@ -336,13 +338,13 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1634 | Number theory | C++ | [list-11/uri_1634.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1634.cpp) |
 | URI | 1655 | Graphs: shortest paths | C++ | [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (does not compile) |
 | URI | 1687 | list topic: not given | C++ | [list-10/uri_1687.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp) (stub) |
-| URI | 1804 | Data structures: sets, maps and Fenwick trees | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |
+| URI | 1804 | Data structures: sets, maps, Fenwick and segment trees | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |
 | URI | 1835 | list topic: Fenwick trees and union-find | C++ | [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) (stub) |
 | URI | 1839 | list topic: not given | C++ | [list-10/uri_1839.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) (stub) |
 | URI | 1843 | list topic: backtracking, greedy algorithms, divide and conquer | C++ | [list-04/uri_1843.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) (stub) |
 | URI | 1851 | Greedy algorithms | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |
 | URI | 1859 | list topic: not given | C++ | [list-12/uri_1859.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1859.cpp) (does not compile) |
-| URI | 1861 | Data structures: sets, maps and Fenwick trees | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
+| URI | 1861 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-02/uri_1861_one_map.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_one_map.cpp), [list-02/uri_1861_two_maps.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1861_two_maps.cpp) |
 | URI | 1904 | list topic: not given | C++ | [list-11/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1904.cpp) (stub), [list-12/uri_1904.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-12/uri_1904.cpp) (stub) |
 | URI | 1930 | Input, output and arithmetic | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (does not compile) |

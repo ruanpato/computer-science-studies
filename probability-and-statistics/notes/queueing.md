@@ -346,7 +346,7 @@ the context switches, is the work that arrives, and the load with it.
 3. A new machine has the same mean time and half of the variance of an exponential. By how much does the wait fall? (From
    $(1 + 1)/2$ to $(1 + 0.5)/2$: a quarter.)
 4. Why does the interval of `compare --loads 0.9` have a half width four or five times the one of `--loads 0.8`, with the same
-   customers? (The variance of the average has $(1 - ho)^4$ below it: 35,901 in the place of 1,976, whose root is 4.3 times
+   customers? (The variance of the average has $(1 - \rho)^4$ below it: 35,901 in the place of 1,976, whose root is 4.3 times
    larger.)
 
 ## References

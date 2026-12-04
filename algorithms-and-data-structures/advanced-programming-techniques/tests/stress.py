@@ -1,7 +1,8 @@
 """Compares the solutions with brute force on small random inputs.
 
-A solution <path>, such as list-04/uva_10026.cpp, takes part when tests/<path>/reference.py exists. That
-module has:
+A solution <path>, such as list-04/uva_10026.cpp, takes part when tests/<path>/reference.py exists. A second
+solution of the same problem, such as list-07/uva_10369_prim.cpp, uses the module of the first one and gets
+the same random inputs. That module has:
 
     solve(text)      the right output for a whole input, found by brute force or by a direct translation of
                      the rules of the problem, never by the algorithm of the solution
@@ -22,6 +23,7 @@ from the solution alone. A case whose name starts with "big-" is too large for t
 import argparse
 import importlib.util
 import random
+import re
 import statistics
 import subprocess
 import sys
@@ -35,8 +37,15 @@ RUNS = 60
 TIME_LIMIT = 60
 
 
+def first_solution(source: str) -> str:
+    """The solution whose reference this one uses: itself, or the one without the last word of the name."""
+    if (TESTS / source / "reference.py").exists():
+        return source
+    return re.sub(r"(/[a-z]+_\d+)_\w+\.", r"\1.", source)
+
+
 def load(source: str) -> ModuleType:
-    path = TESTS / source / "reference.py"
+    path = TESTS / first_solution(source) / "reference.py"
     spec = importlib.util.spec_from_file_location(
         source.replace("/", "_").replace(".", "_"), path
     )
@@ -83,7 +92,9 @@ def compare(source: str, seed: int, runs: int | None) -> str | None:
         if wrong:
             return f"{case.name}: the recorded output is not right\n{wrong}"
     for number in range(runs or getattr(module, "RUNS", RUNS)):
-        text = module.generate(random.Random(f"{seed}/{source}/{number}"))
+        text = module.generate(
+            random.Random(f"{seed}/{first_solution(source)}/{number}")
+        )
         try:
             wrong = verdict(module, text, run(source, text))
         except (RuntimeError, subprocess.TimeoutExpired) as error:
@@ -97,7 +108,7 @@ def show_times(source: str, seed: int) -> None:
     module = load(source)
     if not hasattr(module, "largest"):
         return
-    text = module.largest(random.Random(f"{seed}/{source}/largest"))
+    text = module.largest(random.Random(f"{seed}/{first_solution(source)}/largest"))
     times = []
     for _ in range(5):
         start = time.perf_counter()
@@ -119,13 +130,15 @@ def main() -> int:
     parser.add_argument("--time", action="store_true", help="time the largest inputs")
     options = parser.parse_args()
 
+    folders = (path.relative_to(TESTS).as_posix() for path in TESTS.glob("list-*/*/"))
     known = sorted(
-        path.parent.relative_to(TESTS).as_posix()
-        for path in TESTS.glob("*/*/reference.py")
+        source
+        for source in folders
+        if (TESTS / first_solution(source) / "reference.py").exists()
     )
     for source in options.sources:
         if source not in known:
-            print(f"{source}: no tests/{source}/reference.py", file=sys.stderr)
+            print(f"{source}: no reference.py in tests/ for it", file=sys.stderr)
             return 2
     failed = 0
     for source in options.sources or known:

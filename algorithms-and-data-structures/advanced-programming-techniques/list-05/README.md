@@ -12,7 +12,7 @@ number of its problem.
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solution | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solution | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solution | 2 |
-| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | no file |  |
+| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solution | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solution | 2 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -62,6 +62,16 @@ largest number of minutes in use.
 
 **Technique:** dynamic programming over the minutes: the best up to a minute is the best up to the one before,
 or a request that ends now and the best up to its start; O(n + t) for n requests in t minutes.
+
+### URI 2017: Seis Strings
+
+A string x and a limit k of up to 100 come before five strings of up to 100 000 characters. The answer is the
+number of the string with the smallest edit distance to x, and that distance, or -1 when even that one is
+farther than k.
+
+**Technique:** dynamic programming by diagonals: for each number of edits, how far each diagonal of the usual
+table gets, until one reaches the last cell; O(k n) for strings of n characters, where the whole table would
+have n^2 cells. Between tied strings the first one is the answer, which the text does not say.
 
 ### UVa 10131: Is Bigger Smarter?
 

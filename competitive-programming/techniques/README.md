@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 158 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 159 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -221,6 +221,7 @@ Solutions:
 - URI 1210: [list-05/uri_1210.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1210.cpp)
 - URI 1475: [list-05/uri_1475.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1475.cpp)
 - URI 1838: [list-05/uri_1838.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1838.cpp)
+- URI 2017: [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp)
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
 ### Graphs: breadth-first and depth-first search
@@ -357,6 +358,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1930 | Input, output and arithmetic | C | [C](../uri-online-judge/c/1930.c) |
 | URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (does not compile) |
 | URI | 1987 | Number theory | C | [C](../uri-online-judge/c/1987.c) |
+| URI | 2017 | Dynamic programming | C++ | [list-05/uri_2017.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_2017.cpp) |
 | URI | 2018 | Sorting and selection | Python | [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py) |
 | URI | 2066 | Mathematics: sequences and formulas | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | URI | 2242 | Strings | C | [C](../uri-online-judge/c/2242.c) |

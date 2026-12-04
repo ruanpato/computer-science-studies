@@ -12,7 +12,7 @@ seu juiz e o número do seu problema.
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka | [`uri_1210.cpp`](uri_1210.cpp) | solução | 1 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo | [`uri_1475.cpp`](uri_1475.cpp) | solução | 1 |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal | [`uri_1838.cpp`](uri_1838.cpp) | solução | 2 |
-| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings |  | sem arquivo |  |
+| URI | [2017](https://judge.beecrowd.com/en/problems/view/2017) | Seis Strings | [`uri_2017.cpp`](uri_2017.cpp) | solução | 2 |
 | UVa | [10131](https://onlinejudge.org/external/101/10131.pdf) | Is Bigger Smarter? | [`uva_10131.cpp`](uva_10131.cpp) | solução | 2 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -62,6 +62,16 @@ resposta é o maior número de minutos em uso.
 
 **Técnica:** programação dinâmica sobre os minutos: o melhor até um minuto é o melhor até o anterior, ou um
 pedido que termina agora e o melhor até o começo dele; O(n + t) para n pedidos em t minutos.
+
+### URI 2017: Seis Strings
+
+Uma cadeia x e um limite k de até 100 vêm antes de cinco cadeias de até 100 000 caracteres. A resposta é o
+número da cadeia com a menor distância de edição até x, e essa distância, ou -1 quando até ela está mais longe
+que k.
+
+**Técnica:** programação dinâmica por diagonais: para cada número de edições, até onde cada diagonal da tabela
+usual chega, até que uma alcance a última célula; O(k n) para cadeias de n caracteres, em que a tabela inteira
+teria n^2 células. Entre cadeias empatadas a resposta é a primeira, o que o texto não diz.
 
 ### UVa 10131: Is Bigger Smarter?
 

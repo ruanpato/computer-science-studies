@@ -248,7 +248,7 @@ tabela, e preencher a tabela numa ordem que deixe pronta toda resposta de que se
 número de posições vezes o trabalho de cada uma."""
 files = [
     "apt:list-05/uri_1203.cpp", "apt:list-05/uri_1210.cpp", "apt:list-05/uri_1475.cpp",
-    "apt:list-05/uri_1838.cpp", "apt:list-05/uva_10131.cpp",
+    "apt:list-05/uri_1838.cpp", "apt:list-05/uri_2017.cpp", "apt:list-05/uva_10131.cpp",
 ]
 
 [[technique]]

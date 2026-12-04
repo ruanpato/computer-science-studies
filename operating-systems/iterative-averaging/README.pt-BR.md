@@ -78,6 +78,8 @@ $2/11 \approx 0{,}181818$ e assim por diante.
 
 A explicação completa, com um diagrama das iterações, está em
 [sincronizar threads](../notes/synchronisation.pt-BR.md#barreiras).
+[Programas paralelos e o ganho deles](../../distributed-systems/parallel-speedup/README.pt-BR.md) reparte o trabalho em fatias
+com OpenMP e com MPI, e mede o que mais threads trazem.
 
 ## Testes
 

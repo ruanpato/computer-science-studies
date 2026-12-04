@@ -120,6 +120,8 @@ way: `lstsq_normal` and `lstsq_qr` for the normal equation, `cholesky` and `chol
 `symmetric_eigenpairs` for the principal components, `qr_decompose` for its SVD and `cholesky` for the densities.
 [Numerical methods](../numerical-methods/README.md) solves systems by Gauss-Seidel and checks them with `solve`, recognises
 positive definite matrices with `cholesky`, and reads the same matrix files.
+[Parallel programs and their speedup](../../distributed-systems/parallel-speedup/README.md) multiplies matrices with threads and
+with processes, and shows what the order of the loops does to the time.
 
 ### Example
 

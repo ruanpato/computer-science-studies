@@ -79,6 +79,8 @@ and so on.
 
 The full explanation, with a diagram of the iterations, is in
 [synchronising threads](../notes/synchronisation.md#barriers).
+[Parallel programs and their speedup](../../distributed-systems/parallel-speedup/README.md) shares work in slices with OpenMP
+and with MPI, and measures what more threads bring.
 
 ## Tests
 

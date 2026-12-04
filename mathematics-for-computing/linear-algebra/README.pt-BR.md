@@ -121,6 +121,8 @@ condição.
 `symmetric_eigenpairs` para as componentes principais, `qr_decompose` para a sua SVD e `cholesky` para as densidades.
 [Métodos numéricos](../numerical-methods/README.pt-BR.md) resolve sistemas por Gauss-Seidel e os confere com `solve`,
 reconhece matrizes positivas definidas com `cholesky`, e lê os mesmos arquivos de matrizes.
+[Programas paralelos e o ganho deles](../../distributed-systems/parallel-speedup/README.pt-BR.md) multiplica matrizes com threads
+e com processos, e mostra o que a ordem dos laços faz com o tempo.
 
 ### Exemplo
 

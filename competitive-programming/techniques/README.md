@@ -92,6 +92,7 @@ Solutions:
 - URI 1115: [C](../uri-online-judge/c/1115.c)
 - URI 1151: [C](../uri-online-judge/c/1151.c)
 - URI 1153: [C](../uri-online-judge/c/1153.c)
+- URI 2066: [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp)
 
 Stubs and drafts:
 
@@ -248,7 +249,6 @@ Files of the lists whose code names no technique, under the topic of their list.
 
 | List | Topic of the list | Files |
 |---|---|---|
-| [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | Fenwick trees and union-find | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, greedy algorithms, divide and conquer | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, bipartite matching, flows | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
@@ -347,7 +347,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1972 | Graphs: shortest paths | C++ | [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (does not compile) |
 | URI | 1987 | Number theory | C | [C](../uri-online-judge/c/1987.c) |
 | URI | 2018 | Sorting and selection | Python | [list-02/uri_2018.py](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_2018.py) |
-| URI | 2066 | list topic: ad hoc | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) (stub) |
+| URI | 2066 | Mathematics: sequences and formulas | C++ | [list-01/uri_2066.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | URI | 2242 | Strings | C | [C](../uri-online-judge/c/2242.c) |
 | URI | 2252 | Sorting and selection | C | [C](../uri-online-judge/c/2252.c) |
 | URI | 2717 | Ad hoc: conditions and loops | Python | [Python](../uri-online-judge/python/2717.py) |

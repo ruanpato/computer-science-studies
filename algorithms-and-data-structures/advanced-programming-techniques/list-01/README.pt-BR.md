@@ -12,7 +12,7 @@ o número do seu problema.
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solução | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solução | 1 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | solução | 1 |
-| URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | esboço | 3 |
+| URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | solução | 2 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solução | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solução | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solução | 1 |
@@ -62,6 +62,14 @@ títulos das matrizes começam no número 4, e uma linha vazia as separa.
 
 **Técnica:** entrada e saída: os quadrados vão até (2^32 - 1)^2, em inteiros de 64 bits sem sinal, e a largura
 de uma coluna só é conhecida depois da última linha; O(m^2) para uma matriz de m linhas.
+
+### URI 2066: amelborP mU
+
+O reverso de um número tem os algarismos dele da direita para a esquerda, sem os zeros que ficam na frente. A
+resposta é quantos números com exatamente K algarismos são menores que o seu reverso, para K até 18.
+
+**Técnica:** combinatória: inverter forma pares entre os números cujas duas pontas não são zero, então metade
+dos que não são palíndromos é menor; O(K).
 
 ### UVa 161: Traffic Lights
 

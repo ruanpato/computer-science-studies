@@ -12,7 +12,7 @@ number of its problem.
 | URI | [1266](https://judge.beecrowd.com/en/problems/view/1266) | Tornado! | [`uri_1266.cpp`](uri_1266.cpp) | solution | 1 |
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | solution | 1 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | solution | 1 |
-| URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
+| URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | solution | 2 |
 | UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | solution | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | solution | 1 |
@@ -62,6 +62,14 @@ matrices start at number 4, and an empty line separates them.
 
 **Technique:** input and output: the squares go up to (2^32 - 1)^2, in unsigned integers of 64 bits, and the
 width of a column is known only after its last row; O(m^2) for a matrix of m rows.
+
+### URI 2066: amelborP mU
+
+The reverse of a number has its digits from right to left, without the zeros that end up in front. The answer
+is how many numbers with exactly K digits are smaller than their reverse, for K up to 18.
+
+**Technique:** combinatorics: reversing pairs the numbers whose two ends are not zero, so half of those that
+are not palindromes are smaller; O(K).
 
 ### UVa 161: Traffic Lights
 

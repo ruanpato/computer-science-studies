@@ -8,7 +8,7 @@ nome o seu juiz e o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | esboço | 0 |
+| URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solução | 1 |
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato |  | sem arquivo |  |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | esboço | 0 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | esboço | 0 |
@@ -22,6 +22,19 @@ nome o seu juiz e o número do seu problema.
   [lista 2](../list-02/README.pt-BR.md).
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1112: Schweisen
+
+Ervas aparecem num campo de até 1000 x 1000 posições, no máximo dez por vez em uma delas. Entre esses avisos
+vêm perguntas: quanto custa tirar todas as ervas vistas até ali num retângulo, dado por dois cantos opostos, a
+um preço fixo por erva. São até 10 000 mensagens.
+
+**Técnica:** uma árvore de Fenwick em duas dimensões, em que um retângulo sai de quatro somas a partir do
+canto do campo; O(log x log y) para uma mensagem.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

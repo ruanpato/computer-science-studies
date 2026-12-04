@@ -8,7 +8,7 @@ and the number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | stub | 0 |
+| URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solution | 1 |
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato |  | no file |  |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | stub | 0 |
 | URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | stub | 0 |
@@ -21,6 +21,19 @@ and the number of its problem.
 - A row with no title is a problem the list does not name; its solution is in [list 2](../list-02/README.md).
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1112: Schweisen
+
+Weeds appear on a field of up to 1000 x 1000 positions, at most ten at a time in one of them. Between these
+messages come questions: what it costs to remove every weed seen so far in a rectangle, given by two opposite
+corners, at a fixed price for each. There are up to 10 000 messages.
+
+**Technique:** a Fenwick tree in two dimensions, where a rectangle is made of four sums from the corner of the
+field; O(log x log y) for a message.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

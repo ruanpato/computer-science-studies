@@ -13,7 +13,7 @@ number of its problem.
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | stub | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | stub | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | stub | 3 |
-| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | stub | 1 |
+| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solution | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | stub | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | stub | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | stub | 1 |
@@ -24,6 +24,20 @@ number of its problem.
   folder has no file for it.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### UVa 161: Traffic Lights
+
+Several traffic lights turn green at the same instant. A light with cycle c spends c - 5 seconds green, 5
+orange and c red, and starts again. The answer is the first time, after some light has left the green, when
+all of them are green again, as hours, minutes and seconds, or a fixed message when that takes more than five
+hours. There are 2 to 100 lights with cycles of 10 to 90 seconds.
+
+**Technique:** simulation of each second, with the remainder by 2c telling the colour; O(18 000 n) for n
+lights.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

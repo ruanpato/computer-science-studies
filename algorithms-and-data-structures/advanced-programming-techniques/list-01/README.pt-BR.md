@@ -13,7 +13,7 @@ o número do seu problema.
 | URI | [1467](https://judge.beecrowd.com/en/problems/view/1467) | Zerinho ou Um | [`uri_1467.cpp`](uri_1467.cpp) | esboço | 0 |
 | URI | [1578](https://judge.beecrowd.com/en/problems/view/1578) | Matriz de Quadrados | [`uri_1578.cpp`](uri_1578.cpp) | esboço | 1 |
 | URI | [2066](https://judge.beecrowd.com/en/problems/view/2066) | amelborP mU | [`uri_2066.cpp`](uri_2066.cpp) | esboço | 3 |
-| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | esboço | 1 |
+| UVa | [161](https://onlinejudge.org/external/1/161.pdf) | Traffic Lights | [`uva_161.cpp`](uva_161.cpp) | solução | 1 |
 | UVa | [573](https://onlinejudge.org/external/5/573.pdf) | The Snail | [`uva_573.cpp`](uva_573.cpp) | esboço | 1 |
 | UVa | [10284](https://onlinejudge.org/external/102/10284.pdf) | Chessboard in FEN | [`uva_10284.cpp`](uva_10284.cpp) | esboço | 1 |
 | UVa | [11221](https://onlinejudge.org/external/112/11221.pdf) | Magic square palindromes | [`uva_11221.cpp`](uva_11221.cpp) | esboço | 1 |
@@ -24,6 +24,20 @@ o número do seu problema.
   pasta não tem arquivo para ele.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### UVa 161: Traffic Lights
+
+Vários semáforos ficam verdes no mesmo instante. Um semáforo de ciclo c passa c - 5 segundos verde, 5 laranja
+e c vermelho, e recomeça. A resposta é o primeiro instante, depois que algum deles saiu do verde, em que todos
+estão verdes de novo, em horas, minutos e segundos, ou uma mensagem fixa quando isso leva mais de cinco horas.
+São de 2 a 100 semáforos, com ciclos de 10 a 90 segundos.
+
+**Técnica:** simulação de cada segundo, com o resto da divisão por 2c dizendo a cor; O(18 000 n) para n
+semáforos.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

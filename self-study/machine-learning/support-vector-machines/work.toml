@@ -4,4 +4,6 @@
 toolchain = "python"
 uses = ["mathematics-for-computing/linear-algebra", "self-study/bayesian-and-stochastic/beta-binomial", "self-study/machine-learning/linear-regression", "self-study/machine-learning/logistic-and-naive-bayes", "self-study/machine-learning/model-validation"]
 test = "sh tests/run-tests.sh"
+run = "python -m svm"
+demo = "python -m svm demo"
 clean = "rm -rf build"

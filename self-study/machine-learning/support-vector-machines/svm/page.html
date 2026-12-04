@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The widest road of Vila Sossego</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: #fcfcfb;
+        --ink: #0b0b0b;
+        --muted: #52514e;
+        --line: #c3c2b7;
+        --goose: #1f5fae;
+        --tomato: #b3431a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #161615;
+          --ink: #f3f2ee;
+          --muted: #b9b7ae;
+          --line: #55534c;
+          --goose: #7fb2f0;
+          --tomato: #f39a72;
+        }
+      }
+      body {
+        margin: 0 auto;
+        max-width: 62rem;
+        padding: 1rem;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0.5rem 0;
+      }
+      #knobs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 0.75rem 1.5rem;
+        margin: 1rem 0;
+      }
+      label {
+        display: grid;
+        gap: 0.25rem;
+      }
+      select,
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+      .goose {
+        color: var(--goose);
+      }
+      .tomato {
+        color: var(--tomato);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      #facts {
+        min-height: 4.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>The widest road of Vila Sossego</h1>
+      <p>
+        The council wants a road between the
+        <strong class="goose">geese &#9679;</strong> and the
+        <strong class="tomato">tomato plants &#9650;</strong>. Move C and gamma and watch the road.
+      </p>
+      <div id="knobs" role="group" aria-label="The knobs of the machine">
+        <label
+          >Day
+          <select id="day"></select>
+        </label>
+        <label
+          >Kernel
+          <select id="kernel">
+            <option value="linear">linear</option>
+            <option value="poly2">polynomial, degree 2</option>
+            <option value="poly3">polynomial, degree 3</option>
+            <option value="rbf">RBF</option>
+          </select>
+        </label>
+        <label
+          ><span>C, the price of a sample on the road: <span id="C-value"></span></span>
+          <input id="C" type="range" min="0" step="1" />
+        </label>
+        <label
+          ><span>gamma, how local the RBF is: <span id="gamma-value"></span></span>
+          <input id="gamma" type="range" min="0" step="1" />
+        </label>
+      </div>
+      <canvas id="map" width="960" height="640" role="img" aria-describedby="facts"></canvas>
+      <p id="facts" aria-live="polite"></p>
+      <p class="muted">
+        The thick line is the middle of the road, where f = 0. The thin ones are its edges, where f is
+        &minus;1 and 1. A ring marks a support vector: without the others the road would be the same. A dashed
+        ring marks one with &alpha; = C, on the road or on the wrong side of it. The new samples are 4,000
+        drawn by the same recipe.
+      </p>
+      <p id="trouble" role="alert"></p>
+    </main>
+    <script>
+      const data = /* data */ null;
+      const element = (id) => document.getElementById(id);
+      const canvas = element("map");
+      const pen = canvas.getContext("2d");
+      const HALF = [15.6, 10.4]; // metres from the well to the edges of the map
+
+      const kernels = {
+        linear: (dot) => dot,
+        poly2: (dot, distance, gamma) => (gamma * dot + 1) ** 2,
+        poly3: (dot, distance, gamma) => (gamma * dot + 1) ** 3,
+        rbf: (dot, distance, gamma) => Math.exp(-gamma * distance),
+      };
+
+      function decision(day, kernel, model) {
+        const held = model.i.map((i) => day.X[i]);
+        const apply = kernels[kernel];
+        return (x, y) => {
+          let sum = model.b;
+          for (let k = 0; k < held.length; k++) {
+            const [u, v] = held[k];
+            const distance = (u - x) ** 2 + (v - y) ** 2;
+            sum += model.beta[k] * apply(u * x + v * y, distance, model.gamma);
+          }
+          return sum;
+        };
+      }
+
+      function chosen() {
+        const day = data.days[element("day").value];
+        const kernel = element("kernel").value;
+        const row = kernel === "rbf" ? Number(element("gamma").value) : 0;
+        return { day, kernel, model: day.models[kernel][row][Number(element("C").value)] };
+      }
+
+      const toX = (x) => ((x + HALF[0]) / (2 * HALF[0])) * canvas.width;
+      const toY = (y) => ((HALF[1] - y) / (2 * HALF[1])) * canvas.height;
+
+      // The line f = level, one segment per cell of the mesh: where it enters and leaves by linear interpolation.
+      function contour(f, columns, rows, level) {
+        pen.beginPath();
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < columns; c++) {
+            const corners = [
+              [c, r],
+              [c + 1, r],
+              [c + 1, r + 1],
+              [c, r + 1],
+            ];
+            const points = [];
+            for (let k = 0; k < 4; k++) {
+              const [c0, r0] = corners[k];
+              const [c1, r1] = corners[(k + 1) % 4];
+              const a = f[r0 * (columns + 1) + c0] - level;
+              const b = f[r1 * (columns + 1) + c1] - level;
+              if (a > 0 !== b > 0) {
+                const t = a / (a - b);
+                points.push([c0 + t * (c1 - c0), r0 + t * (r1 - r0)]);
+              }
+            }
+            for (let k = 0; k + 1 < points.length; k += 2) {
+              pen.moveTo((points[k][0] / columns) * canvas.width, (points[k][1] / rows) * canvas.height);
+              pen.lineTo(
+                (points[k + 1][0] / columns) * canvas.width,
+                (points[k + 1][1] / rows) * canvas.height,
+              );
+            }
+          }
+        }
+        pen.stroke();
+      }
+
+      function draw() {
+        const { day, kernel, model } = chosen();
+        const colour = (name) => getComputedStyle(document.documentElement).getPropertyValue(name);
+        const f = decision(day, kernel, model);
+        const columns = 120;
+        const rows = 80;
+        const values = new Float64Array((columns + 1) * (rows + 1));
+        for (let r = 0; r <= rows; r++) {
+          for (let c = 0; c <= columns; c++) {
+            values[r * (columns + 1) + c] = f(
+              (2 * c * HALF[0]) / columns - HALF[0],
+              HALF[1] - (2 * r * HALF[1]) / rows,
+            );
+          }
+        }
+        pen.fillStyle = colour("--page");
+        pen.fillRect(0, 0, canvas.width, canvas.height);
+        const width = canvas.width / columns;
+        const height = canvas.height / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < columns; c++) {
+            const at = r * (columns + 1) + c;
+            const value =
+              (values[at] + values[at + 1] + values[at + columns + 1] + values[at + columns + 2]) / 4;
+            pen.globalAlpha = Math.abs(value) < 1 ? 0.08 : 0.26;
+            pen.fillStyle = colour(value > 0 ? "--tomato" : "--goose");
+            pen.fillRect(c * width, r * height, width, height);
+          }
+        }
+        pen.globalAlpha = 1;
+        pen.strokeStyle = colour("--ink");
+        for (const [level, thickness] of [
+          [-1, 1.2],
+          [1, 1.2],
+          [0, 3.5],
+        ]) {
+          pen.lineWidth = thickness;
+          contour(values, columns, rows, level);
+        }
+        const C = data.C[Number(element("C").value)];
+        const weight = new Map(model.i.map((i, k) => [i, Math.abs(model.beta[k])]));
+        day.X.forEach(([x, y], i) => {
+          const [px, py] = [toX(x), toY(y)];
+          pen.fillStyle = colour(day.y[i] ? "--tomato" : "--goose");
+          pen.beginPath();
+          if (day.y[i]) {
+            pen.moveTo(px, py - 7);
+            pen.lineTo(px + 6.5, py + 5);
+            pen.lineTo(px - 6.5, py + 5);
+          } else {
+            pen.arc(px, py, 5.5, 0, 2 * Math.PI);
+          }
+          pen.fill();
+          if (weight.has(i)) {
+            pen.lineWidth = 2;
+            pen.setLineDash(weight.get(i) >= C * (1 - 1e-5) ? [4, 3] : []);
+            pen.beginPath();
+            pen.arc(px, py, 11, 0, 2 * Math.PI);
+            pen.stroke();
+            pen.setLineDash([]);
+          }
+        });
+        report(day, kernel, model, C);
+      }
+
+      function report(day, kernel, model, C) {
+        const percent = (share) => `${(100 * share).toFixed(1)}%`;
+        element("C-value").textContent = String(C);
+        element("gamma-value").textContent =
+          kernel === "rbf" ? String(data.gamma[Number(element("gamma").value)]) : "only with the RBF kernel";
+        element("gamma").disabled = kernel !== "rbf";
+        const road =
+          kernel !== "linear"
+            ? "The road bends, so it has no single width in metres."
+            : model.width === null
+              ? "There is no road: the best w is 0, and everybody gets the same answer."
+              : `The road is ${(2 * model.width).toFixed(2)} m wide.`;
+        const unsettled = model.settled ? "" : " The solver stopped at its limit of steps before the end.";
+        element("facts").textContent =
+          `${model.i.length} support vectors of ${day.X.length} samples, ${model.bounded} of them with alpha = C. ` +
+          `${road} Right on ${percent(model.train)} of its samples and on ${percent(model.fresh)} of the new ones.` +
+          unsettled;
+        canvas.setAttribute("aria-label", `The village, ${day.about}, with the road of a ${kernel} kernel`);
+      }
+
+      // The program that wrote this page computed f at the well for every machine. Here it is again.
+      function disagreements() {
+        let count = 0;
+        for (const day of Object.values(data.days)) {
+          for (const [kernel, rows] of Object.entries(day.models)) {
+            for (const model of rows.flat()) {
+              const gap = Math.abs(decision(day, kernel, model)(0, 0) - model.probe);
+              count += gap > 1e-3 * Math.max(1, Math.abs(model.probe));
+            }
+          }
+        }
+        return count;
+      }
+
+      for (const [name, day] of Object.entries(data.days)) {
+        element("day").add(new Option(day.about, name));
+      }
+      element("day").value = "windy";
+      element("C").max = String(data.C.length - 1);
+      element("C").value = String(Math.floor(data.C.length / 2));
+      element("gamma").max = String(data.gamma.length - 1);
+      element("gamma").value = String(Math.floor(data.gamma.length / 2));
+      element("knobs").addEventListener("input", draw);
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+      const wrong = disagreements();
+      if (wrong) {
+        element("trouble").textContent =
+          `${wrong} machines of this page do not give the values of the program that wrote it.`;
+      }
+      draw();
+    </script>
+  </body>
+</html>

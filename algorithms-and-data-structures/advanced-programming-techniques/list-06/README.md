@@ -13,7 +13,7 @@ the number of its problem.
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solution | 2 |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde | [`uri_1910.cpp`](uri_1910.cpp) | solution | 1 |
 | URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis | [`uri_1954.cpp`](uri_1954.cpp) | solution | 3 |
-| URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | no file |  |
+| URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word | [`uri_1955.cpp`](uri_1955.cpp) | solution | 3 |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solution | 1 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -72,6 +72,14 @@ S to the one of individual T, modulo 10^9 + 7, with up to a million arcs.
 **Technique:** strongly connected components with Kosaraju's algorithm, which finds them in topological order,
 and then a sum over the arcs between two species, each counted once; O(n + m log m) for n individuals and m
 arcs. The searches keep their own stack, for paths of 100 000 vertices.
+
+### URI 1955: See Word
+
+A table says which pairs of up to 1000 orcas share a dialect. The question is whether they fit in two tanks so
+that any two orcas in the same tank share one.
+
+**Technique:** two colours by breadth-first search, in the graph of the pairs that share nothing; O(n^2) for n
+orcas.
 
 ### UVa 10765: Doves and bombs
 

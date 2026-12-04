@@ -1,8 +1,10 @@
 # An hourly series in TimescaleDB: window queries compared with pandas, decomposition and exponential smoothing from
 # scratch compared with statsmodels, and forecasts from a rolling origin. The regression of the neighbouring work is put
-# on the path by timeseries/neighbours.py. tests/run-tests.sh runs ruff and the tests.
+# on the path by timeseries/neighbours.py. tests/run-tests.sh runs ruff, the tests and the demonstration.
 toolchain = "python"
 uses = ["mathematics-for-computing/linear-algebra", "self-study/machine-learning/linear-regression"]
 services = ["postgres"]
 test = "sh tests/run-tests.sh"
+run = "python -m timeseries"
+demo = "python -m timeseries demo"
 clean = "rm -rf build"

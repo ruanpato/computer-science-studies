@@ -11,7 +11,7 @@ nome o seu juiz e o número do seu problema.
 | URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solução | 1 |
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato | [`uri_1477.cpp`](uri_1477.cpp) | solução | 1 |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | solução | 1 |
-| URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | esboço | 0 |
+| URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | solução | 1 |
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solução | 3 |
 | URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`list-02/uri_2018.py`](../list-02/uri_2018.py) | solução | 1 |
 
@@ -57,6 +57,14 @@ placar, e as posições são em milímetros.
 perto do gol; O(log p) para um evento, com p posições. Um jogador impedido quando o árbitro lhe entrega a bola
 também anula o próximo gol: o texto do problema não abre exceção para isso, e o juiz não conferiu essa
 leitura.
+
+### URI 1835: Promessa de Campanha
+
+Um município tem até 100 pontos principais e algumas estradas entre eles. A resposta é quantas estradas
+faltam, no mínimo, para ir de qualquer ponto a qualquer outro, ou uma mensagem quando não falta nenhuma.
+
+**Técnica:** união e busca: cada estrada entre dois grupos deixa um grupo a menos, e g grupos precisam de g -
+1 estradas; O(m log n) para m estradas entre n pontos.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

@@ -233,6 +233,7 @@ Quando é preciso ligar tudo com o menor custo total, ou quando grupos se juntam
 
 Soluções:
 
+- URI 1835: [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp)
 - UVa 1174: [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp)
 - UVa 10147: [list-07/uva_10147.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp)
 - UVa 10369: [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp)
@@ -252,7 +253,6 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 
 | Lista | Tema da lista | Arquivos |
 |---|---|---|
-| [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | árvores de Fenwick e união-busca | [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, emparelhamento bipartido, fluxos | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) |
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1323](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp), [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp), [URI 1580](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp), [URI 1687](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp), [URI 1839](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
@@ -340,7 +340,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1655 | Grafos: caminhos mínimos | C++ | [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (não compila) |
 | URI | 1687 | tema da lista: não informado | C++ | [list-10/uri_1687.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp) (esboço) |
 | URI | 1804 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |
-| URI | 1835 | tema da lista: árvores de Fenwick e união-busca | C++ | [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) (esboço) |
+| URI | 1835 | Grafos: árvores geradoras e união e busca | C++ | [list-03/uri_1835.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp) |
 | URI | 1839 | tema da lista: não informado | C++ | [list-10/uri_1839.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) (esboço) |
 | URI | 1843 | tema da lista: backtracking, algoritmos gulosos, divisão e conquista | C++ | [list-04/uri_1843.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp) (esboço) |
 | URI | 1851 | Algoritmos gulosos | C++ | [list-02/uri_1851.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1851.cpp) |

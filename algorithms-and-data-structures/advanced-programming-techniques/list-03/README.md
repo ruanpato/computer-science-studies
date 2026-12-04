@@ -11,7 +11,7 @@ and the number of its problem.
 | URI | [1112](https://judge.beecrowd.com/en/problems/view/1112) | Schweisen | [`uri_1112.cpp`](uri_1112.cpp) | solution | 1 |
 | URI | [1477](https://judge.beecrowd.com/en/problems/view/1477) | Homem, Elefante e Rato | [`uri_1477.cpp`](uri_1477.cpp) | solution | 1 |
 | URI | [1587](https://judge.beecrowd.com/en/problems/view/1587) | BIT Park | [`uri_1587.cpp`](uri_1587.cpp) | solution | 1 |
-| URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | stub | 0 |
+| URI | [1835](https://judge.beecrowd.com/en/problems/view/1835) | Promessa de Campanha | [`uri_1835.cpp`](uri_1835.cpp) | solution | 1 |
 | URI | [1215](https://judge.beecrowd.com/en/problems/view/1215) |  | [`list-02/uri_1215.cpp`](../list-02/uri_1215.cpp) | solution | 3 |
 | URI | [2018](https://judge.beecrowd.com/en/problems/view/2018) |  | [`list-02/uri_2018.py`](../list-02/uri_2018.py) | solution | 1 |
 
@@ -56,6 +56,14 @@ score, and positions are in millimetres.
 the goal; O(log p) for an event, with p positions. A player who is offside when the referee hands them the
 ball also annuls the next goal: the text of the problem does not make an exception for it, and the judge did
 not check this reading.
+
+### URI 1835: Promessa de Campanha
+
+A town has up to 100 main points and some roads between them. The answer is how many more roads it takes, at
+least, to go from any point to any other, or a message when nothing is missing.
+
+**Technique:** union-find: each road between two groups leaves one group less, and g groups need g - 1 roads;
+O(m log n) for m roads between n points.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

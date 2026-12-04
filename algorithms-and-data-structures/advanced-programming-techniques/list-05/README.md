@@ -8,7 +8,7 @@ number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo |  | no file |  |
+| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solution | 1 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka |  | no file |  |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | no file |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | no file |  |
@@ -24,6 +24,15 @@ number of its problem.
 ## The problems
 
 What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1203: Pontes de São Petersburgo
+
+A city has up to 100 regions and K bridges, each between two of them. The question is whether some regions can
+be chosen so that the numbers of bridges that touch each one add up to exactly K, where a bridge between two
+chosen regions counts twice.
+
+**Technique:** dynamic programming, as in the subset sum: a bitset holds the sums the regions seen so far can
+make, and a shift adds the next region to all of them; O(R K / w) for R regions and words of w bits.
 
 ### UVa 10131: Is Bigger Smarter?
 

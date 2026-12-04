@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 154 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 155 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -217,6 +217,7 @@ When the best answer of an input is made of best answers of smaller inputs, and 
 
 Solutions:
 
+- URI 1203: [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp)
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
 ### Graphs: breadth-first and depth-first search
@@ -309,6 +310,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 1151 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1151.c) |
 | URI | 1153 | Mathematics: sequences and formulas | C | [C](../uri-online-judge/c/1153.c) |
 | URI | 1165 | Number theory | C | [C](../uri-online-judge/c/1165.c) |
+| URI | 1203 | Dynamic programming | C++ | [list-05/uri_1203.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uri_1203.cpp) |
 | URI | 1215 | Data structures: sets, maps, Fenwick and segment trees | C++ | [list-02/uri_1215.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-02/uri_1215.cpp) |
 | URI | 1234 | Strings | C | [C](../uri-online-judge/c/1234.c) |
 | URI | 1235 | Strings | C | [C](../uri-online-judge/c/1235.c) |

@@ -8,7 +8,7 @@ seu juiz e o número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo |  | sem arquivo |  |
+| URI | [1203](https://judge.beecrowd.com/en/problems/view/1203) | Pontes de São Petersburgo | [`uri_1203.cpp`](uri_1203.cpp) | solução | 1 |
 | URI | [1210](https://judge.beecrowd.com/en/problems/view/1210) | Produção Ótima de Ótima Vodka |  | sem arquivo |  |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) | Remendo |  | sem arquivo |  |
 | URI | [1838](https://judge.beecrowd.com/en/problems/view/1838) | A Pedra Filosofal |  | sem arquivo |  |
@@ -24,6 +24,15 @@ seu juiz e o número do seu problema.
 ## Os problemas
 
 O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1203: Pontes de São Petersburgo
+
+Uma cidade tem até 100 regiões e K pontes, cada uma entre duas delas. A pergunta é se dá para escolher algumas
+regiões de modo que os números de pontes que tocam cada uma somem exatamente K, em que uma ponte entre duas
+regiões escolhidas conta duas vezes.
+
+**Técnica:** programação dinâmica, como na soma de subconjuntos: um bitset guarda as somas que as regiões já
+vistas fazem, e um deslocamento soma a próxima região a todas; O(R K / w) para R regiões e palavras de w bits.
 
 ### UVa 10131: Is Bigger Smarter?
 

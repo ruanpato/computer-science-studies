@@ -154,5 +154,5 @@ int main(int argc, char **argv) {
         printf("%d of %d checks passed\n", all[0] - all[1], all[0]);
     }
     MPI_Finalize();
-    return all[1] == 0 ? 0 : 1;
+    return world_rank == 0 && all[1] > 0 ? 1 : 0; /* only process 0, as in speedup_mpi.c */
 }

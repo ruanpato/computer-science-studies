@@ -181,5 +181,7 @@ int main(int argc, char **argv) {
     MPI_Comm_size(MPI_COMM_WORLD, &processes);
     int status = run(argc, argv, me, processes);
     MPI_Finalize();
-    return status;
+    /* Process 0 speaks for all. With Open MPI 5.0.7, mpirun hangs now and then when several processes end
+       with an error. */
+    return me == 0 ? status : 0;
 }

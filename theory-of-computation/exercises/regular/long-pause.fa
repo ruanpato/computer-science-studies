@@ -1,0 +1,11 @@
+# What the secret knock must not have, or somebody falls asleep: two pauses (p) in a row. The NFA guesses the
+# first of the two.
+kind     nfa
+alphabet k p
+start    listen
+accept   asleep
+listen   k -> listen
+listen   p -> listen yawn
+yawn     p -> asleep
+asleep   k -> asleep
+asleep   p -> asleep

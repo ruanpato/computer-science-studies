@@ -1,0 +1,12 @@
+# The macaws of the park say a or r. The alarm goes off, and stays on, when somebody says the same thing twice
+# in a row. The NFA guesses which cry is the first of the two.
+kind     nfa
+alphabet a r
+start    calm
+accept   alarm
+calm     a -> calm heard-a
+calm     r -> calm heard-r
+heard-a  a -> alarm
+heard-r  r -> alarm
+alarm    a -> alarm
+alarm    r -> alarm

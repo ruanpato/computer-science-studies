@@ -1,0 +1,14 @@
+# A ticket with one mark under a coffee stain: a word of ticket.fa without one of its symbols. Two copies of the
+# ticket: the ε-moves from the clean one to the stained one skip the mark that cannot be read.
+kind     enfa
+alphabet h d
+start    blank
+accept   dot'
+blank    h -> hole
+hole     d -> dot
+dot      h -> hole
+blank    ε -> hole'
+hole     ε -> dot'
+dot      ε -> hole'
+hole'    d -> dot'
+dot'     h -> hole'

@@ -1,0 +1,11 @@
+# The armadillos' secret knock, first rule: it begins with a knock (k) and ends with one. Between the two there
+# may be more knocks and pauses (p).
+kind     dfa
+alphabet k p
+start    silence
+accept   knock
+silence  k -> knock
+knock    k -> knock
+knock    p -> pause
+pause    k -> knock
+pause    p -> pause

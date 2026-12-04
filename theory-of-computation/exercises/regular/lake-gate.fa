@@ -1,0 +1,11 @@
+# The gate between the lake and the lawn of the Parque das Capivaras. A capybara goes out (o) or comes back in
+# (i). At most two may be on the lawn, and everybody is in the lake when the park closes. The state is how many
+# are out.
+kind     dfa
+alphabet o i
+start    none
+accept   none
+none     o -> one
+one      o -> two
+one      i -> none
+two      i -> one

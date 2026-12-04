@@ -1,0 +1,8 @@
+# No two pauses (p) in a row: the complement of long-pause.fa, determinised first.
+kind     dfa
+alphabet k p
+start    awake
+accept   awake yawn
+awake    k -> awake
+awake    p -> yawn
+yawn     k -> awake

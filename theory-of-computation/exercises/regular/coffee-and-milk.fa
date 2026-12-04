@@ -1,0 +1,8 @@
+# Orders at Café Quântico, one after the other: a coffee (c), or a coffee with milk (cm).
+kind     dfa
+alphabet c m
+start    fresh
+accept   fresh poured
+fresh    c -> poured
+poured   c -> poured
+poured   m -> fresh

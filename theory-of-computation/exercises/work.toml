@@ -1,0 +1,7 @@
+# Solved exercises on the theory of computation; the tests compare the texts with the files and the tools of the area.
+toolchain = "go"
+build = "mkdir -p build && go build -buildvcs=false -o build github.com/ruanpato/computer-science-studies/theory-of-computation/automata/cmd/fa github.com/ruanpato/computer-science-studies/theory-of-computation/context-free-grammars/cmd/cfg github.com/ruanpato/computer-science-studies/theory-of-computation/turing-machines/cmd/tm"
+test = "sh test.sh"
+run = "sh tool.sh"
+clean = "rm -rf build"
+uses = ["theory-of-computation/automata", "theory-of-computation/context-free-grammars", "theory-of-computation/turing-machines", "theory-of-computation/lexer-generator", "compilers/front-end", "theory-of-computation/notes"]

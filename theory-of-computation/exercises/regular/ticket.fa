@@ -1,0 +1,8 @@
+# A ticket of the little train of the park: a hole (h) and a dot (d), once or more.
+kind     dfa
+alphabet h d
+start    blank
+accept   dot
+blank    h -> hole
+hole     d -> dot
+dot      h -> hole

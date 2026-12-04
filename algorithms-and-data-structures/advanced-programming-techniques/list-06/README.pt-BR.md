@@ -12,7 +12,7 @@ o número do seu problema.
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solução | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solução | 2 |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde | [`uri_1910.cpp`](uri_1910.cpp) | solução | 1 |
-| URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | sem arquivo |  |
+| URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis | [`uri_1954.cpp`](uri_1954.cpp) | solução | 3 |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | sem arquivo |  |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solução | 1 |
 
@@ -62,6 +62,16 @@ metade de um número par. Os canais vão de 1 a 100 000, e até 100 deles não p
 resposta é o menor número de toques de um canal a outro, ou -1.
 
 **Técnica:** busca em largura sobre os canais, em que cada botão é uma aresta; O(c) para c canais.
+
+### URI 1954: Caminhos Evolucionários Possíveis
+
+Arcos dizem quais de até 100 000 indivíduos podem ser pais de quais. Dois indivíduos são da mesma espécie
+quando cada um pode ser ancestral do outro. A resposta é o número de caminhos de espécies da do indivíduo S
+até a do indivíduo T, módulo 10^9 + 7, com até um milhão de arcos.
+
+**Técnica:** componentes fortemente conexas com o algoritmo de Kosaraju, que as encontra em ordem topológica,
+e depois uma soma sobre os arcos entre duas espécies, cada um contado uma vez; O(n + m log m) para n
+indivíduos e m arcos. As buscas têm a sua própria pilha, para caminhos de 100 000 vértices.
 
 ### UVa 10765: Doves and bombs
 

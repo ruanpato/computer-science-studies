@@ -12,7 +12,7 @@ the number of its problem.
 | URI | [1706](https://judge.beecrowd.com/en/problems/view/1706) | Pontes Mágicas | [`uri_1706.cpp`](uri_1706.cpp) | solution | 1 |
 | URI | [1908](https://judge.beecrowd.com/en/problems/view/1908) | Multicampi | [`uri_1908.cpp`](uri_1908.cpp) | solution | 2 |
 | URI | [1910](https://judge.beecrowd.com/en/problems/view/1910) | Ajude Clotilde | [`uri_1910.cpp`](uri_1910.cpp) | solution | 1 |
-| URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis |  | no file |  |
+| URI | [1954](https://judge.beecrowd.com/en/problems/view/1954) | Caminhos Evolucionários Possíveis | [`uri_1954.cpp`](uri_1954.cpp) | solution | 3 |
 | URI | [1955](https://judge.beecrowd.com/en/problems/view/1955) | See Word |  | no file |  |
 | UVa | [10765](https://onlinejudge.org/external/107/10765.pdf) | Doves and bombs | [`uva_10765.cpp`](uva_10765.cpp) | solution | 1 |
 
@@ -62,6 +62,16 @@ half of an even number. The channels go from 1 to 100 000, and up to 100 of them
 The answer is the fewest presses from one channel to another, or -1.
 
 **Technique:** breadth-first search over the channels, where each button is an edge; O(c) for c channels.
+
+### URI 1954: Caminhos Evolucionários Possíveis
+
+Arcs say which of up to 100 000 individuals may be a parent of which. Two individuals are of one species when
+each may be an ancestor of the other. The answer is the number of paths of species from the one of individual
+S to the one of individual T, modulo 10^9 + 7, with up to a million arcs.
+
+**Technique:** strongly connected components with Kosaraju's algorithm, which finds them in topological order,
+and then a sum over the arcs between two species, each counted once; O(n + m log m) for n individuals and m
+arcs. The searches keep their own stack, for paths of 100 000 vertices.
 
 ### UVa 10765: Doves and bombs
 

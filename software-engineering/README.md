@@ -4,18 +4,21 @@
 
 A scheduling system for a veterinary clinic, from 2019: PHP pages over a MariaDB database, where clients
 register and employees see their appointments and reports. The text of the pages and the sample rows are
-in Portuguese; the file names, the schema and the comments are in English. The folder below is a work of
-its own, with its README, its tests and a command that loads it with fictitious sample data.
+in Portuguese; the file names, the schema and the comments are in English. Each folder below is a work of
+its own, with its README and its tests. The second one documents the first and tests it against its requirements.
 
 | Work | What it shows | Runs in |
 |---|---|---|
 | [veterinary-clinic](veterinary-clinic/README.md) | a PHP and MariaDB web system: registration with a CPF check, login with password hashes and sessions, the appointments and reports of an employee, and a relational schema with foreign keys | `node`, with the `web` service |
+| [veterinary-clinic-documentation](veterinary-clinic-documentation/README.md) | the documents of that system as text next to the code: requirements with identifiers, use cases, a test plan, and test cases that a person and a browser follow by the same sentences, with the recorded results and a traceability table | `node`, with the `web` service |
 
 From the root of the repository:
 
 ```sh
 ./run software-engineering/veterinary-clinic test    # start the web service, check the style and run the recorded and end-to-end tests
 ./run software-engineering/veterinary-clinic run     # load the database with the sample data and print the address of the login page
+./run software-engineering/veterinary-clinic-documentation test    # check the documents and run every test case against the system
+./run software-engineering/veterinary-clinic-documentation demo    # follow one requirement from its sentence to the browser
 ./run --stop-services                                # stop the service when done
 ```
 
@@ -29,5 +32,6 @@ employees `teste` and `corujinha` log in with the password `local-only`. On Wind
 | Note | What it explains |
 |---|---|
 | [Requirements, data model and tests of a web system](notes/requirements-data-model-and-tests.md) | use cases, the mapping of a conceptual model to tables and the redundancy it can hide, sessions, password hashes and bound queries, the CPF check digits, and tests at three levels traced back to the use cases |
+| [Testable requirements, traceability and test cases](notes/testable-requirements-and-traceability.md) | how to write a requirement that can be tested, how to tie it to use cases and test cases and find what is missing, equivalence classes and boundary values, and test cases that a program reads from the document |
 
 The books and manuals are in the [software engineering references](../docs/references/software-engineering.md).

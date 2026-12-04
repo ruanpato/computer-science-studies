@@ -21,6 +21,9 @@ A web system for a veterinary clinic, built from a relational model of its data:
 - employees log in and see their open and closed consultations and the list of their appointments;
 - each appointment links an animal, its owner and an employee, and may have a report.
 
+The whole list of requirements, with the use cases and the test cases that check them against this system, is in
+[veterinary-clinic-documentation](../veterinary-clinic-documentation/README.md).
+
 ## Contents
 
 | File | What it holds |

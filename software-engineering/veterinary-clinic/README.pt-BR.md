@@ -21,6 +21,9 @@ Um sistema web para uma clínica veterinária, feito a partir de um modelo relac
 - funcionários entram e veem as suas consultas em aberto e fechadas e a lista dos seus agendamentos;
 - cada agendamento liga um animal, o seu dono e um funcionário, e pode ter um relatório.
 
+A lista inteira de requisitos, com os casos de uso e os casos de teste que os conferem neste sistema, está em
+[veterinary-clinic-documentation](../veterinary-clinic-documentation/README.pt-BR.md).
+
 ## Conteúdo
 
 | Arquivo | O que contém |

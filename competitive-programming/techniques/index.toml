@@ -16,7 +16,7 @@ apt = "algorithms-and-data-structures/advanced-programming-techniques"
 [state]
 stub = [
     "uri-cpp:1022.cpp",
-    "apt:list-10/uri_1475.cpp", "apt:list-10/uri_1839.cpp",
+    "apt:list-10/uri_1475.cpp",
     "apt:list-11/uri_1356.cpp", "apt:list-11/uri_1904.cpp",
     "apt:list-12/uri_1127.cpp", "apt:list-12/uri_1284.cpp", "apt:list-12/uri_1491.cpp",
     "apt:list-12/uri_1904.cpp",
@@ -88,7 +88,7 @@ files = [
     "uri-python:1036.py",
     "apt:list-01/uri_2066.cpp",
     "apt:list-10/uri_1323.cpp", "apt:list-10/uri_1474.cpp", "apt:list-10/uri_1580.cpp",
-    "apt:list-10/uri_1687.cpp",
+    "apt:list-10/uri_1687.cpp", "apt:list-10/uri_1839.cpp",
 ]
 
 [[technique]]

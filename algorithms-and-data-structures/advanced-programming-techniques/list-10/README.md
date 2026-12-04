@@ -12,7 +12,7 @@ number of its problem.
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solution | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solution | 1 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | solution | 2 |
-| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | stub | 0 |
+| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | solution | 2 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | stub | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -58,6 +58,14 @@ another only when no other point lies between them. The answer is the number of 
 **Technique:** the power of the matrix of the moves between points, where the points that a turn or a
 reflection of the grid takes to each other share a row: 36 rows for N = 15; O(c^3 log P) for c rows, close to
 N^2 / 8.
+
+### URI 1839: A Câmara Secreta
+
+A plan of up to 50 x 50 squares marks each one as wall or free. For each region given by two corners, the
+answer is in how many other ways its wall squares can be arranged inside it, modulo 10^9 + 7.
+
+**Technique:** combinations, minus the arrangement of today, with sums from the corner of the plan to count
+the walls of a region; O(s + log p) for a plan of s squares and the prime p, and O(1) for each region.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

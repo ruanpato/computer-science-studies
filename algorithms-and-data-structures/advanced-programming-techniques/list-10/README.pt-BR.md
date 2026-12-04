@@ -12,7 +12,7 @@ número do seu problema.
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solução | 2 |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solução | 1 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | solução | 2 |
-| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | esboço | 0 |
+| URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | solução | 2 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | esboço | 0 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -56,6 +56,15 @@ outro quando não há outro ponto entre eles. A resposta é o número de padrõe
 
 **Técnica:** a potência da matriz dos movimentos entre pontos, em que os pontos que um giro ou um reflexo da
 malha leva um ao outro dividem uma linha: 36 linhas para N = 15; O(c^3 log P) para c linhas, perto de N^2 / 8.
+
+### URI 1839: A Câmara Secreta
+
+Uma planta de até 50 x 50 quadrados marca cada um como parede ou livre. Para cada região dada por dois cantos,
+a resposta é de quantas outras formas os quadrados de parede dela podem ser arrumados ali dentro, módulo 10^9
++ 7.
+
+**Técnica:** combinações, menos o arranjo atual, com somas a partir do canto da planta para contar as paredes
+de uma região; O(s + log p) para uma planta de s quadrados e o primo p, e O(1) para cada região.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

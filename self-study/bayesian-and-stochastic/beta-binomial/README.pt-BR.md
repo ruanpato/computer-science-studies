@@ -143,8 +143,8 @@ O `tests/run-tests.sh` roda três conferências: `ruff format --check`, `ruff ch
 
 ## Limitações
 
-- Uma proporção só: sem modelo hierárquico, sem priori que não seja a Beta e sem modelo sem posteriori em
-  forma fechada. O [Monte Carlo via cadeias de Markov](../mcmc/README.pt-BR.md) começa por esta mesma
+- Uma proporção só (o [teste A/B bayesiano](../ab-testing/README.pt-BR.md) compara duas): sem modelo
+  hierárquico, sem priori que não seja a Beta e sem modelo sem posteriori em forma fechada. O [Monte Carlo via cadeias de Markov](../mcmc/README.pt-BR.md) começa por esta mesma
   posteriori e segue para uma sem forma fechada. Cortado em 200 valores da taxa, o modelo também é uma
   [rede bayesiana](../../../artificial-intelligence/bayesian-networks/README.pt-BR.md), que encontra a mesma média.
 - O intervalo de maior densidade é recusado para uma priori ou posteriori em U, $a, b < 1$, cujo conjunto mais

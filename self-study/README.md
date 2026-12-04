@@ -4,7 +4,7 @@
 
 Small programs and a first REST API, written while learning: the subsets of a word,
 the Fibonacci numbers, troops shared among commanders, a news scraper and an API in Flask on PostgreSQL;
-a study of Bayesian updating, from the binomial to the Beta-Binomial model; Markov chains, PageRank, random
+a study of Bayesian updating, from the binomial to the Beta-Binomial model, and of A/B tests on top of it; Markov chains, PageRank, random
 walks and Poisson processes, simulated and exact; Markov chain Monte Carlo from scratch; hidden Markov models,
 from the likelihood to learning; speech signal processing from scratch, from a WAV file to MFCCs; two offline speech
 recognisers compared by their word error rate, and voices compared by how well those recognisers understand them;
@@ -24,6 +24,7 @@ Each folder below is a work of its own, with its README, its `work.toml` and its
 | [flask-restful-api](flask-restful-api/README.md) | a REST API in Flask with one resource, and a helper that lists and adds people in PostgreSQL with bound parameters | `python`, with the `postgres` service |
 | [voice commands](algorithms-basics/py_implementations/voice_recognition/README.md) | the plan of a voice interface for the troop splitter; it has no code | nothing to run |
 | [bayesian-and-stochastic/beta-binomial](bayesian-and-stochastic/beta-binomial/README.md) | a Beta prior updated by binomial data, its credible intervals beside the Wald, Wilson and Clopper-Pearson confidence intervals, their coverage for small samples and the posterior predictive; compared with SciPy | `python` |
+| [bayesian-and-stochastic/ab-testing](bayesian-and-stochastic/ab-testing/README.md) | which of two variants has the higher rate: the probability that B is better by draws, by quadrature and by an exact sum, the expected loss of each choice, the two-proportion z test on the same counts, and what repeated looks do to both, simulated and exact; compared with SciPy | `python` |
 | [bayesian-and-stochastic/markov-chains](bayesian-and-stochastic/markov-chains/README.md) | finite Markov chains with their stationary distribution by linear solve, by power iteration and by a long run, PageRank alone and added to BM25, the gambler's ruin and absorbing chains, returns of random walks to the origin, and Poisson processes, each simulation within a tolerance of its exact result; compared with SciPy | `python` |
 | [bayesian-and-stochastic/mcmc](bayesian-and-stochastic/mcmc/README.md) | random-walk Metropolis-Hastings with a tuned step, Gibbs sampling and Hamiltonian Monte Carlo, with traces, autocorrelation, effective sample size and R-hat, on posteriors with an exact answer; detailed balance checked on a few states; compared with PyMC and ArviZ, whose summaries are saved | `python` |
 | [bayesian-and-stochastic/hidden-markov-models](bayesian-and-stochastic/hidden-markov-models/README.md) | forward and backward with scaling and with logarithms, Viterbi with its trellis drawn step by step, posterior decoding and Baum-Welch with restarts, on the weather guessed from a cat, a loaded die and a coffee machine; compared with the enumeration of every path and with NLTK | `python` |
@@ -52,6 +53,7 @@ From the root of the repository:
 echo "Ana Banana" | ./run self-study/subsets run     # run a program on one line of input
 ./run self-study/flask-restful-api test              # start the PostgreSQL service and check the API
 ./run self-study/bayesian-and-stochastic/beta-binomial demo   # play the Bayesian update, scene by scene
+./run self-study/bayesian-and-stochastic/ab-testing demo      # two signs at the pier, and somebody who keeps looking
 ./run self-study/bayesian-and-stochastic/markov-chains demo   # chains, PageRank, ruin, walks and capybaras
 ./run self-study/bayesian-and-stochastic/mcmc demo            # three samplers and how to tell when they fail
 ./run self-study/bayesian-and-stochastic/hidden-markov-models demo   # likelihood, decoding and learning, scene by scene
@@ -83,6 +85,7 @@ pages recorded in its `tests/pages/`.
 | [Subsets, sequences and fair shares](notes/subsets-sequences-and-shares.md) | the power set counted in binary, the Fibonacci recurrence by iteration, and sharing by quotient and remainder |
 | [HTTP, scraping and a REST API](notes/http-scraping-and-rest.md) | requests, methods and status codes, finding elements in HTML, resources and REST in Flask, and bound parameters in SQL |
 | [Bayesian updating of a proportion](notes/bayesian-updating.md) | Bayes' rule, the conjugate Beta prior of the binomial, credible and confidence intervals, their coverage, the posterior predictive and the incomplete beta function |
+| [Bayesian A/B testing](notes/bayesian-ab-testing.md) | two posteriors and their difference, the probability that one variant is better by three roads, the expected loss derived, the z test on the same counts and what each number says, the prior counted as people, and repeated looks: the false alarms of both approaches, and what a posterior promises when its prior is right |
 | [Markov chains and random walks](notes/markov-chains.md) | transition matrices and diagrams, the stationary distribution with its classes and periods, how far a simulation may be from it, detailed balance, PageRank alone and in a search, absorbing chains and the gambler's ruin, returns to the origin and Pólya's theorem, the Poisson process and its wait, and tolerances in standard errors |
 | [Markov chain Monte Carlo](notes/markov-chain-monte-carlo.md) | draws instead of integrals, Metropolis-Hastings, Gibbs sampling and Hamiltonian Monte Carlo with why detailed balance makes each one work, the size of a step, and traces, autocorrelation, effective sample size and R-hat with what they cannot show |
 | [Hidden Markov models](notes/hidden-markov-models.md) | the model and its two assumptions, forward and backward on a trellis, scaling and logarithms, posteriors, Viterbi, and Baum-Welch with the argument for its growing likelihood |

@@ -1,0 +1,12 @@
+The experiment, as experiment/plan.toml fixed it before the first run
+  instances    24: clusters and uniform, of 50, 75, 100, 125, 150, 200 cities
+  techniques   random, nearest, local, tabu, annealing, ants, evolution, memetic
+  budget       20,000 cost computations for each run
+  runs         15 of each technique on each instance, with the seeds 1 to 15; 2,880 in all
+  observation  the median cost of the runs of a technique on an instance
+  first test   Friedman, on 24 rows of 8
+  then         Wilcoxon's signed ranks for each pair, exact and with two sides, zeros by Pratt's rule
+  correction   Holm, over the 28 pairs
+  level        0.05
+
+  24 pairs can give a p-value as small as 1.2e-07. The smallest level of Holm is 0.0018.

@@ -1,0 +1,14 @@
+The gaps of the 15 runs of each technique on clusters-150-120
+                                                                              median
+  random                                                         |#        1,064.08%
+  nearest                               #                                     12.47%
+  local                       |#|                                              2.45%
+  tabu                    |----[====#===]                                      5.66%
+  annealing            [=#=======]------|                                      0.82%
+  ants                             |#]|                                        5.86%
+  evolution                                 |--[#]-|                          43.24%
+  memetic             |[#----|                                                 0.65%
+             0.1%         1%           10%          100%         1000%
+
+  |--[==#==]--| is the least, the first quartile, the median, the third quartile and the most.
+  The axis is logarithmic. What is less than 0.1% is drawn at 0.1%.

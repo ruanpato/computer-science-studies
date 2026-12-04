@@ -1,0 +1,9 @@
+# The search heuristics of travelling-salesman compared with rank tests, in Python, from the runs stored in experiment/. The
+# tests use the standard library, the simulation NumPy and the charts matplotlib; tests/run-tests.sh runs ruff and the tests of
+# tests/. The program that makes the runs is in C++, and the work in experiment/ runs it and checks the stored files.
+toolchain = "python"
+uses = ["metaheuristics/notes/comparing-heuristics.md", "metaheuristics/notes/comparing-heuristics.pt-BR.md"]
+test = "sh tests/run-tests.sh"
+run = "python -m comparison"
+demo = "python -m comparison demo"
+clean = "rm -rf build"

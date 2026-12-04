@@ -1,0 +1,12 @@
+Wilcoxon's signed ranks for 6 differences, zeros by pratt
+  difference  rank  sign
+  -4             4     -
+  -1             1     -
+  3              3     +
+  -6             6     -
+  -2             2     -
+  -5             5     -
+
+  The ranks add up to 3 with a plus and 18 with a minus.
+  Of the 2^6 = 64 ways to give them signs, 10 are as far apart: p = 5/32 = 0.1562.
+  effect -0.71; shift -3, 95% interval from -6 to 3

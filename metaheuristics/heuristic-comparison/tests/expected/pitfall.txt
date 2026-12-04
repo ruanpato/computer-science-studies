@@ -1,0 +1,9 @@
+Two techniques that are equally good, on 24 instances, 500 times
+  runs  pairs: medians  false alarms  pairs: every run  false alarms
+     1              24          4.8%                24          4.8%
+    15              24          5.4%               360         41.2%
+
+  None is better over all the instances. A test at the level of 5% may say that they differ in 5% of the
+  experiments; with 24 pairs the exact one does in 4.91%.
+  Here each one is better on some instances. Taking every run for a pair breaks the promise, and more
+  runs make it worse: they say more and more about the same 24 instances, and nothing about others.

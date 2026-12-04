@@ -1,0 +1,16 @@
+The 8 techniques on 24 instances
+  technique  mean rank  best on  median gap         middle half
+  memetic         1.19       23       0.62%      0.10% to 1.05%
+  annealing       2.17        4       1.06%      0.41% to 1.71%
+  local           2.83        3       1.29%      0.77% to 2.52%
+  tabu            4.08        1       2.89%      1.26% to 4.44%
+  ants            4.81        0       3.37%      2.15% to 5.41%
+  nearest         6.38        0      13.85%     9.55% to 19.68%
+  evolution       6.54        0      19.39%     7.93% to 46.96%
+  random          8.00        0     629.36%  440.98% to 878.41%
+
+  The gap is how far the median run of an instance is above the lower bound of it. The shortest tour
+  is somewhere between, so the gap to it is smaller.
+
+  Friedman: statistic 159.10 with 7 degrees of freedom, p = 5e-31, Kendall's W = 0.95.
+  The techniques do not all do equally well.

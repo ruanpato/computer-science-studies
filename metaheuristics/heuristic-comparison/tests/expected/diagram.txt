@@ -1,0 +1,26 @@
+The mean ranks, with a line under techniques that were not shown to differ
+  1         2         3         4          5         6         7         8
+  +---------+---------+---------+----------+---------+---------+---------+
+    *         *      *           *       *               **              *
+
+  Wilcoxon's signed ranks with Holm's correction, the plan:
+  no line, because every pair differs
+
+  The test of Nemenyi, for which mean ranks differ when they are 2.14 apart or more:
+    ==================
+              ====================
+                     =====================
+                                         ==================
+                                                         =================
+
+   1.19  memetic
+   2.17  annealing
+   2.83  local
+   4.08  tabu
+   4.81  ants
+   6.38  nearest
+   6.54  evolution
+   8.00  random
+
+  The two tests do not agree about 12 pairs of 28. The second one looks only at
+  the ranks among all the techniques, and not at how long the tours are.

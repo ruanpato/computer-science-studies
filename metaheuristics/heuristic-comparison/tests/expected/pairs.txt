@@ -1,0 +1,36 @@
+The 28 pairs, by Wilcoxon's signed ranks with Holm's correction
+  better rank  worse rank   w-t-l   W        p     Holm  effect   longer       interval, %  differ
+  memetic      random      24-0-0   0  1.2e-07  3.3e-06   +1.00  617.02%  411.51 to 896.80     yes
+  annealing    random      24-0-0   0  1.2e-07  3.3e-06   +1.00  612.92%  407.85 to 891.56     yes
+  local        random      24-0-0   0  1.2e-07  3.3e-06   +1.00  610.84%  408.32 to 881.17     yes
+  tabu         random      24-0-0   0  1.2e-07  3.3e-06   +1.00  603.68%  400.14 to 875.01     yes
+  ants         random      24-0-0   0  1.2e-07  3.3e-06   +1.00  592.78%  401.75 to 852.47     yes
+  nearest      random      24-0-0   0  1.2e-07  3.3e-06   +1.00  531.61%  361.65 to 764.15     yes
+  evolution    random      24-0-0   0  1.2e-07  3.3e-06   +1.00  467.55%  338.40 to 613.05     yes
+  memetic      evolution   24-0-0   0  1.2e-07  3.3e-06   +1.00   25.48%     8.25 to 50.25     yes
+  annealing    evolution   24-0-0   0  1.2e-07  3.3e-06   +1.00   24.84%     8.07 to 49.02     yes
+  local        evolution   24-0-0   0  1.2e-07  3.3e-06   +1.00   24.09%     7.83 to 48.32     yes
+  tabu         evolution   24-0-0   0  1.2e-07  3.3e-06   +1.00   22.60%     6.72 to 46.27     yes
+  memetic      nearest     24-0-0   0  1.2e-07  3.3e-06   +1.00   13.66%     9.73 to 17.51     yes
+  annealing    nearest     24-0-0   0  1.2e-07  3.3e-06   +1.00   13.05%     9.32 to 16.77     yes
+  local        nearest     24-0-0   0  1.2e-07  3.3e-06   +1.00   12.59%     8.99 to 15.95     yes
+  tabu         nearest     24-0-0   0  1.2e-07  3.3e-06   +1.00   11.01%     7.83 to 14.35     yes
+  ants         nearest     24-0-0   0  1.2e-07  3.3e-06   +1.00   10.00%     6.97 to 13.17     yes
+  memetic      ants        24-0-0   0  1.2e-07  3.3e-06   +1.00    3.21%      1.79 to 4.48     yes
+  annealing    ants        24-0-0   0  1.2e-07  3.3e-06   +1.00    2.66%      1.24 to 3.99     yes
+  local        ants        24-0-0   0  1.2e-07  3.3e-06   +1.00    2.07%      1.22 to 3.30     yes
+  memetic      tabu        23-1-0   0  2.4e-07  3.3e-06   +1.00    2.13%      1.22 to 3.25     yes
+  annealing    tabu        23-1-0   0  2.4e-07  3.3e-06   +1.00    1.65%      0.89 to 2.61     yes
+  ants         evolution   22-0-2   3    6e-07  4.2e-06   +0.98   21.51%     5.89 to 45.89     yes
+  memetic      local       21-3-0   0  9.5e-07  5.7e-06   +1.00    0.92%      0.35 to 1.51     yes
+  memetic      annealing   20-3-1   8  5.7e-06  2.9e-05   +0.95    0.39%      0.12 to 0.82     yes
+  local        tabu        19-3-2  11  1.2e-05    5e-05   +0.93    1.21%      0.35 to 2.11     yes
+  annealing    local       17-2-5  60   0.0100   0.0300   +0.60    0.43%     -0.10 to 1.12     yes
+  nearest      evolution   15-0-9  67   0.0164   0.0328   +0.55   10.48%    -2.17 to 30.20     yes
+  tabu         ants        17-1-6  76   0.0353   0.0353   +0.49    0.65%     -0.28 to 2.32     yes
+
+  28 of the 28 pairs differ at the level 0.05 of the whole family.
+  w-t-l    on how many instances the first one is shorter, as long and longer
+  effect   the rank-biserial correlation: +1 is shorter everywhere, 0 is neither
+  longer   how much longer the tours of the second one are, by the estimate of Hodges and Lehmann;
+           the 28 intervals hold together with probability 0.95 or more

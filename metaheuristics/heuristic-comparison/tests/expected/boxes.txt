@@ -1,0 +1,14 @@
+The gaps of the 24 medians of each technique
+                                                                              median
+  random                                                  |--[=#=]-|         629.36%
+  nearest                         |----[=#=]|                                 13.85%
+  local      |-----------[==#==]-|                                             1.29%
+  tabu       |-------------[====#==]|                                          2.89%
+  annealing  |-------[====#==]-|                                               1.06%
+  ants                 |------[==#==]|                                         3.37%
+  evolution                |----------[====#====]---|                         19.39%
+  memetic    [=========#==]-|                                                  0.62%
+             0.1%         1%           10%          100%         1000%
+
+  |--[==#==]--| is the least, the first quartile, the median, the third quartile and the most.
+  The axis is logarithmic. What is less than 0.1% is drawn at 0.1%.

@@ -1,0 +1,18 @@
+The same analysis with one choice changed
+  choice                                 pairs that differ  verdicts changed  turned around
+  the plan: median, pratt, 24 instances                 28                 0              0
+  the mean of the runs                                  26                 2              0
+  the best of the runs                                  26                 2              0
+  the worst of the runs                                 26                 2              0
+  zeros dropped, by Wilcoxon's rule                     28                 0              0
+  only clusters, 12 instances                           27                 1              0
+  only uniform, 12 instances                            25                 3              0
+
+  The verdicts that changed:
+  the mean of the runs: annealing-local, tabu-ants
+  the best of the runs: local-tabu, nearest-evolution
+  the worst of the runs: annealing-local, tabu-ants
+  only clusters, 12 instances: nearest-evolution
+  only uniform, 12 instances: annealing-local, nearest-evolution, tabu-ants
+
+  Only the first line is the plan. The others say how much hangs on its choices.

@@ -24,7 +24,7 @@ o seu número, a sua técnica e os seus arquivos em cada linguagem.
 
 ## Índice
 
-O índice cobre os 154 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
+O índice cobre os 155 arquivos de código dos quatro trabalhos do URI e das doze listas e nove aulas de
 técnicas avançadas de programação. Um arquivo aparece sob uma técnica quando o seu código a usa, ou quando
 um comentário nele a nomeia; os esboços e rascunhos cujo código não indica uma técnica aparecem sob o tema
 da sua lista. Um esboço é um arquivo que compila e ainda não resolve o seu problema; "não compila" marca os
@@ -211,6 +211,14 @@ Soluções:
 
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
+### Grafos: buscas em largura e em profundidade
+
+Quando a pergunta é o que se alcança, em quantos passos, ou o que mantém um grafo conexo: a busca em largura dá o menor número de arestas até cada vértice, e a busca em profundidade encontra componentes, ciclos, pontes e pontos de articulação, as duas em O(V + E). Os vértices podem ser estados, como uma posição num tabuleiro com as chaves que se tem.
+
+Soluções:
+
+- UVa 10765: [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp)
+
 ### Esboços e rascunhos por lista
 
 Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.
@@ -337,6 +345,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | UVa | 10284 | Simulação | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
 | UVa | 10369 | tema da lista: grafos | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) (não compila) |
 | UVa | 10600 | tema da lista: grafos | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) (não compila) |
+| UVa | 10765 | Grafos: buscas em largura e em profundidade | C++ | [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp) |
 | UVa | 11221 | Cadeias de caracteres | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
 | UVa | 11380 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) (não compila) |
 | UVa | 11498 | Ad hoc: condições e laços | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |

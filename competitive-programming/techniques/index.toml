@@ -250,6 +250,22 @@ files = [
     "apt:list-05/uva_10131.cpp",
 ]
 
+[[technique]]
+id = "graph-search"
+en = "Graphs: breadth-first and depth-first search"
+pt = "Grafos: buscas em largura e em profundidade"
+when_en = """When the question is what can be reached, in how many steps, or what keeps a graph \
+connected: breadth-first search gives the fewest edges to each vertex, and depth-first search finds \
+components, cycles, bridges and articulation points, both in O(V + E). The vertices can be states, such \
+as a position on a board with the keys one holds."""
+when_pt = """Quando a pergunta é o que se alcança, em quantos passos, ou o que mantém um grafo conexo: a \
+busca em largura dá o menor número de arestas até cada vértice, e a busca em profundidade encontra \
+componentes, ciclos, pontes e pontos de articulação, as duas em O(V + E). Os vértices podem ser estados, \
+como uma posição num tabuleiro com as chaves que se tem."""
+files = [
+    "apt:list-06/uva_10765.cpp",
+]
+
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.
 [[list]]
 folder = "apt:list-01"

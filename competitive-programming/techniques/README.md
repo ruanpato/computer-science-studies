@@ -24,7 +24,7 @@ number, its technique and its files in each language.
 
 ## Index
 
-The index covers the 154 source files of the four URI works and of the twelve lists and nine lessons of
+The index covers the 155 source files of the four URI works and of the twelve lists and nine lessons of
 advanced programming techniques. A file appears under a technique when its code uses it, or when a comment
 in it names it; the stubs and drafts whose code names no technique appear under the topic of their list.
 A stub is a file that compiles and does not solve its problem yet; "does not compile" marks the drafts
@@ -211,6 +211,14 @@ Solutions:
 
 - UVa 10131: [list-05/uva_10131.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-05/uva_10131.cpp)
 
+### Graphs: breadth-first and depth-first search
+
+When the question is what can be reached, in how many steps, or what keeps a graph connected: breadth-first search gives the fewest edges to each vertex, and depth-first search finds components, cycles, bridges and articulation points, both in O(V + E). The vertices can be states, such as a position on a board with the keys one holds.
+
+Solutions:
+
+- UVa 10765: [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp)
+
 ### Stubs and drafts by list
 
 Files of the lists whose code names no technique, under the topic of their list.
@@ -337,6 +345,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | UVa | 10284 | Simulation | C++ | [list-01/uva_10284.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_10284.cpp) |
 | UVa | 10369 | list topic: graphs | C++ | [list-07/uva_10369.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp) (does not compile) |
 | UVa | 10600 | list topic: graphs | C++ | [list-07/uva_10600.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) (does not compile) |
+| UVa | 10765 | Graphs: breadth-first and depth-first search | C++ | [list-06/uva_10765.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uva_10765.cpp) |
 | UVa | 11221 | Strings | C++ | [list-01/uva_11221.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11221.cpp) |
 | UVa | 11380 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uva_11380.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) (does not compile) |
 | UVa | 11498 | Ad hoc: conditions and loops | C++ | [list-01/uva_11498.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_11498.cpp) |

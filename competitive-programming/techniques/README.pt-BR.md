@@ -194,6 +194,14 @@ Esboços e rascunhos:
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (não compila)
 - URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila)
 
+### Divisão e conquista
+
+Quando uma entrada se divide em partes independentes do mesmo tipo, cujas respostas se juntam na resposta do todo: em muitos problemas cada nível da divisão faz um trabalho linear, e há O(log n) níveis quando as partes têm mais ou menos o mesmo tamanho.
+
+Soluções:
+
+- UVa 183: [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp)
+
 ### Esboços e rascunhos por lista
 
 Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lista.
@@ -202,7 +210,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 |---|---|---|
 | [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | árvores de Fenwick e união-busca | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1215](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1215.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp), [URI 2018](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_2018.cpp) |
-| [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 183](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
+| [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, algoritmos gulosos, divisão e conquista | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
 | [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | grafos | [UVa 1174](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp), [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, emparelhamento bipartido, fluxos | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp), [UVa 11380](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) |
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | não informado | [URI 1323](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp), [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp), [URI 1580](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp), [URI 1687](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp), [URI 1839](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
@@ -311,7 +319,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 2914 | tema da lista: Ford-Fulkerson, emparelhamento bipartido, fluxos | C++ | [list-09/uri_2914.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) (não compila) |
 | UVa | 109 | Geometria | C++ | [lesson-09/uva_109.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-09/uva_109.cpp) (não compila) |
 | UVa | 161 | Simulação | C++ | [list-01/uva_161.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_161.cpp) |
-| UVa | 183 | tema da lista: backtracking, algoritmos gulosos, divisão e conquista | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) (esboço) |
+| UVa | 183 | Divisão e conquista | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) |
 | UVa | 573 | Simulação | C++ | [list-01/uva_573.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_573.cpp) |
 | UVa | 1174 | tema da lista: grafos | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) (não compila) |
 | UVa | 10026 | tema da lista: backtracking, algoritmos gulosos, divisão e conquista | C++ | [list-04/uva_10026.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) (esboço) |

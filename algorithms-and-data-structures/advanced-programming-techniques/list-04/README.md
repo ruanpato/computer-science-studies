@@ -9,7 +9,7 @@ is named after its judge and the number of its problem.
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
 | URI | [1843](https://judge.beecrowd.com/en/problems/view/1843) | O Enigma do Príncipe | [`uri_1843.cpp`](uri_1843.cpp) | stub | 0 |
-| UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | stub | 0 |
+| UVa | [183](https://onlinejudge.org/external/1/183.pdf) | Bit maps | [`uva_183.cpp`](uva_183.cpp) | solution | 1 |
 | UVa | [10026](https://onlinejudge.org/external/100/10026.pdf) | Shoemaker's Problem | [`uva_10026.cpp`](uva_10026.cpp) | stub | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -17,6 +17,20 @@ is named after its judge and the number of its problem.
   folder has no file for it.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### UVa 183: Bit maps
+
+A bitmap of up to 200 x 200 bits comes in one of two formats and has to be written in the other. The first
+lists the bits by rows. The second writes one bit for a region whose bits are all equal, and otherwise a D and
+the four quarters of the region, where an odd row or column goes to the first quarters. The symbols are in
+lines of 50.
+
+**Technique:** divide and conquer: both directions follow the same division in quarters, one writing the
+symbols and the other reading them; O(n log n) for n bits.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

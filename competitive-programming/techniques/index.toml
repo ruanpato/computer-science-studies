@@ -20,7 +20,7 @@ stub = [
     "apt:list-01/uri_1578.cpp", "apt:list-01/uri_2066.cpp",
     "apt:list-03/uri_1112.cpp", "apt:list-03/uri_1215.cpp", "apt:list-03/uri_1587.cpp",
     "apt:list-03/uri_1835.cpp", "apt:list-03/uri_2018.cpp",
-    "apt:list-04/uri_1843.cpp", "apt:list-04/uva_10026.cpp", "apt:list-04/uva_183.cpp",
+    "apt:list-04/uri_1843.cpp", "apt:list-04/uva_10026.cpp",
     "apt:list-10/uri_1323.cpp", "apt:list-10/uri_1475.cpp", "apt:list-10/uri_1580.cpp",
     "apt:list-10/uri_1687.cpp", "apt:list-10/uri_1839.cpp",
     "apt:list-11/uri_1356.cpp", "apt:list-11/uri_1904.cpp",
@@ -216,6 +216,20 @@ files = [
     "apt:list-08/uri_1391.cpp",
     "apt:list-08/uri_1148.cpp", "apt:list-08/uri_1423.cpp", "apt:list-08/uri_1655.cpp",
     "apt:list-08/uri_1972.cpp",
+]
+
+[[technique]]
+id = "divide-and-conquer"
+en = "Divide and conquer"
+pt = "Divisão e conquista"
+when_en = """When an input splits into independent parts of the same kind, whose answers join into the \
+answer of the whole: each level of the division does linear work in many problems, and there are O(log n) \
+levels when the parts have about the same size."""
+when_pt = """Quando uma entrada se divide em partes independentes do mesmo tipo, cujas respostas se \
+juntam na resposta do todo: em muitos problemas cada nível da divisão faz um trabalho linear, e há O(log \
+n) níveis quando as partes têm mais ou menos o mesmo tamanho."""
+files = [
+    "apt:list-04/uva_183.cpp",
 ]
 
 # Stubs and drafts whose code names no technique, under the topic their list README gives, if any.

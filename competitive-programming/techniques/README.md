@@ -194,6 +194,14 @@ Stubs and drafts:
 - URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (does not compile)
 - URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (does not compile)
 
+### Divide and conquer
+
+When an input splits into independent parts of the same kind, whose answers join into the answer of the whole: each level of the division does linear work in many problems, and there are O(log n) levels when the parts have about the same size.
+
+Solutions:
+
+- UVa 183: [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp)
+
 ### Stubs and drafts by list
 
 Files of the lists whose code names no technique, under the topic of their list.
@@ -202,7 +210,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 |---|---|---|
 | [list-01](../../algorithms-and-data-structures/advanced-programming-techniques/list-01) | ad hoc | [URI 1107](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1107.cpp), [URI 1266](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1266.cpp), [URI 1467](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1467.cpp), [URI 1578](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_1578.cpp), [URI 2066](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uri_2066.cpp) |
 | [list-03](../../algorithms-and-data-structures/advanced-programming-techniques/list-03) | Fenwick trees and union-find | [URI 1112](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1112.cpp), [URI 1215](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1215.cpp), [URI 1587](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1587.cpp), [URI 1835](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_1835.cpp), [URI 2018](../../algorithms-and-data-structures/advanced-programming-techniques/list-03/uri_2018.cpp) |
-| [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, greedy algorithms, divide and conquer | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 183](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
+| [list-04](../../algorithms-and-data-structures/advanced-programming-techniques/list-04) | backtracking, greedy algorithms, divide and conquer | [URI 1843](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uri_1843.cpp), [UVa 10026](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) |
 | [list-07](../../algorithms-and-data-structures/advanced-programming-techniques/list-07) | graphs | [UVa 1174](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp), [UVa 10147](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10147.cpp), [UVa 10369](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10369.cpp), [UVa 10600](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_10600.cpp) |
 | [list-09](../../algorithms-and-data-structures/advanced-programming-techniques/list-09) | Ford-Fulkerson, bipartite matching, flows | [URI 1362](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1362.cpp), [URI 1447](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1447.cpp), [URI 1490](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_1490.cpp), [URI 2914](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp), [UVa 11380](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uva_11380.cpp) |
 | [list-10](../../algorithms-and-data-structures/advanced-programming-techniques/list-10) | not given | [URI 1323](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1323.cpp), [URI 1475](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1475.cpp), [URI 1580](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1580.cpp), [URI 1687](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp), [URI 1839](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1839.cpp) |
@@ -311,7 +319,7 @@ Files of the lists whose code names no technique, under the topic of their list.
 | URI | 2914 | list topic: Ford-Fulkerson, bipartite matching, flows | C++ | [list-09/uri_2914.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-09/uri_2914.cpp) (does not compile) |
 | UVa | 109 | Geometry | C++ | [lesson-09/uva_109.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-09/uva_109.cpp) (does not compile) |
 | UVa | 161 | Simulation | C++ | [list-01/uva_161.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_161.cpp) |
-| UVa | 183 | list topic: backtracking, greedy algorithms, divide and conquer | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) (stub) |
+| UVa | 183 | Divide and conquer | C++ | [list-04/uva_183.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_183.cpp) |
 | UVa | 573 | Simulation | C++ | [list-01/uva_573.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-01/uva_573.cpp) |
 | UVa | 1174 | list topic: graphs | C++ | [list-07/uva_1174.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-07/uva_1174.cpp) (does not compile) |
 | UVa | 10026 | list topic: backtracking, greedy algorithms, divide and conquer | C++ | [list-04/uva_10026.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-04/uva_10026.cpp) (stub) |

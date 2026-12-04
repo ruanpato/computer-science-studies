@@ -10,7 +10,7 @@ number of its problem.
 |---|---|---|---|---|---|
 | URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solution | 1 |
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus | [`uri_1474.cpp`](uri_1474.cpp) | solution | 2 |
-| URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | stub | 0 |
+| URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | solution | 1 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | stub | 0 |
 | URI | [1839](https://judge.beecrowd.com/en/problems/view/1839) | A Câmara Secreta | [`uri_1839.cpp`](uri_1839.cpp) | stub | 0 |
 | URI | [1475](https://judge.beecrowd.com/en/problems/view/1475) |  | [`uri_1475.cpp`](uri_1475.cpp) | stub | 0 |
@@ -39,6 +39,15 @@ answer is the last six digits of the number of different lines. The three number
 
 **Technique:** a linear recurrence on the last vehicle, f(n) = K f(n - 1) + L f(n - 2), computed with the
 power of a matrix of 2 x 2; O(log N).
+
+### URI 1580: Quid Est Veritas? Est Vir Qui Adest!
+
+The answer is the number of different words made with all the letters of a word of up to 1000 capital letters,
+modulo 10^9 + 7.
+
+**Technique:** permutations with repetition, n! divided by the factorial of how many times each letter
+appears, where the division is a product by the inverse modulo the prime; O(n + log p) for n letters and the
+prime p.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

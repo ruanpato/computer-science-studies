@@ -8,7 +8,7 @@ número do seu problema.
 
 | Juiz | Problema | Título na lista | Arquivo | Estado | Casos de teste |
 |---|---|---|---|---|---|
-| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | esboço | 0 |
+| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solução | 1 |
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | sem arquivo |  |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | esboço | 0 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | esboço | 0 |
@@ -21,6 +21,16 @@ número do seu problema.
 - Uma linha sem título é um arquivo desta pasta cujo problema a lista não dá.
 - Os links foram escritos a partir do número de cada problema; os do UVa abrem o PDF do problema, e os do
   beecrowd não foram abertos um a um.
+
+## Os problemas
+
+O que cada problema pede, em palavras deste repositório; o texto completo está no juiz.
+
+### URI 1323: Feynman
+
+A resposta é quantos quadrados, de qualquer lado, aparecem num quadriculado de N x N quadrados, com N até 100.
+
+**Técnica:** a soma dos N primeiros quadrados, com a fórmula fechada; O(1).
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

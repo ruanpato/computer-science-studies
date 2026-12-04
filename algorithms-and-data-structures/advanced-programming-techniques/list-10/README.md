@@ -8,7 +8,7 @@ number of its problem.
 
 | Judge | Problem | Title on the list | File | State | Test cases |
 |---|---|---|---|---|---|
-| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | stub | 0 |
+| URI | [1323](https://judge.beecrowd.com/en/problems/view/1323) | Feynman | [`uri_1323.cpp`](uri_1323.cpp) | solution | 1 |
 | URI | [1474](https://judge.beecrowd.com/en/problems/view/1474) | Ônibus |  | no file |  |
 | URI | [1580](https://judge.beecrowd.com/en/problems/view/1580) | Quid Est Veritas? Est Vir Qui Adest! | [`uri_1580.cpp`](uri_1580.cpp) | stub | 0 |
 | URI | [1687](https://judge.beecrowd.com/en/problems/view/1687) | Destrave o celular | [`uri_1687.cpp`](uri_1687.cpp) | stub | 0 |
@@ -21,6 +21,16 @@ number of its problem.
 - A row with no title is a file of this folder whose problem the list does not name.
 - The links were written from the number of each problem; those of UVa open the PDF of the problem, and those
   of beecrowd were not opened one by one.
+
+## The problems
+
+What each problem asks, in words of this repository; the judge has the full text.
+
+### URI 1323: Feynman
+
+The answer is how many squares, of every side, can be seen in a grid of N x N squares, with N up to 100.
+
+**Technique:** the sum of the first N squares, with its closed formula; O(1).
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

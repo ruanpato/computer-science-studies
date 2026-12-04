@@ -1,4 +1,5 @@
-# Java toolchain: a JDK, the JUnit Platform console launcher and the formatter google-java-format.
+# Java toolchain: a JDK, the JUnit Platform console launcher, the formatter google-java-format and the circuit
+# simulator Logisim Evolution.
 # Versions are recorded in containers/README.md.
 FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3
 
@@ -24,6 +25,17 @@ RUN echo "${GJF_SHA256}  /opt/google-java-format/google-java-format.jar" | sha25
  && printf '#!/bin/sh\nexec java -jar /opt/google-java-format/google-java-format.jar "$@"\n' \
       > /usr/local/bin/google-java-format \
  && chmod 0755 /usr/local/bin/google-java-format
+
+# Logisim Evolution, the simulator of digital circuits, as the command logisim, without a window.
+ARG LOGISIM_VERSION=5.1.0
+ARG LOGISIM_SHA256=1f5916bebb792600236127d8de3470ef5fbb1a58b669843e63f4b52a16df48f5
+ADD https://github.com/logisim-evolution/logisim-evolution/releases/download/v${LOGISIM_VERSION}/logisim-evolution-${LOGISIM_VERSION}-all.jar \
+    /opt/logisim/logisim-evolution.jar
+RUN echo "${LOGISIM_SHA256}  /opt/logisim/logisim-evolution.jar" | sha256sum -c - \
+ && chmod 0644 /opt/logisim/logisim-evolution.jar \
+ && printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar /opt/logisim/logisim-evolution.jar "$@"\n' \
+      > /usr/local/bin/logisim \
+ && chmod 0755 /usr/local/bin/logisim
 
 # A user whose ids match the host user, so that files written to the mounted repository keep their owner.
 ARG USER_UID=1000

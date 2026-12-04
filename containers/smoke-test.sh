@@ -101,7 +101,7 @@ ruff --version
 uv --version
 uv venv --quiet /tmp/venv
 /tmp/venv/bin/python -c "print(\"uv venv: ok\")"
-python -c "import bs4, flask, flask_restful, flask_sqlalchemy, jiwer, librosa, matplotlib, nltk, numpy, piper, psycopg2, pyttsx3, pywhispercpp.model, requests, scipy, sklearn, sqlalchemy, vosk" && echo "packages of packages/requirements.txt: they import"
+python -c "import bs4, flask, flask_restful, flask_sqlalchemy, jiwer, librosa, matplotlib, nltk, numpy, pandas, piper, psycopg2, pyttsx3, pywhispercpp.model, requests, scipy, sklearn, sqlalchemy, statsmodels.api, torch, vosk" && echo "packages of packages/requirements.txt: they import"
 python -c "import pyttsx3; voices = pyttsx3.init().getProperty(\"voices\"); assert any(\"pt-br\" in v.languages for v in voices)" && echo "pyttsx3: eSpeak NG has a Brazilian voice"
 echo "-- coursework: iterative Fibonacci"
 printf "10\n" | python /work/self-study/iterative-fibonacci/iterative_fibonacci.py
@@ -118,6 +118,9 @@ java -cp classes Greeting
 java -jar "$JUNIT_JAR" execute --disable-banner --details=summary --class-path classes --select-class GreetingTest
 google-java-format --version
 google-java-format --aosp --dry-run --set-exit-if-changed /work/containers/java/smoke/Greeting.java /work/containers/java/smoke/GreetingTest.java
+logisim --tty table /work/containers/java/smoke/and.circ < /dev/null > and.txt
+cmp and.txt /work/containers/java/smoke/and.txt
+echo "logisim: the truth table of and.circ"
 echo "-- coursework: bank account (deposit menu and exit)"
 javac -d bank /work/object-oriented-programming/exercises/bank-account/Account.java /work/object-oriented-programming/exercises/bank-account/Program.java
 printf "42\nAda Crosby\n100\n2\n6\n" | java -cp bank Program

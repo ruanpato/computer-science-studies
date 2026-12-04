@@ -8,8 +8,8 @@ de containers (Docker ou Podman). Cada `Containerfile` funciona com os dois.
 | Imagem | Para | Containerfile |
 |---|---|---|
 | `c-cpp` | C, C++, threads POSIX, OpenMP, MPI, ncurses, Free Pascal, Fortran com fprettify, o cliente do PostgreSQL, o Graphviz | [c-cpp/Containerfile](c-cpp/Containerfile) |
-| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, scikit-learn, NLTK e librosa, reconhecedores e sintetizadores de fala, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
-| `java` | Java, com JUnit e google-java-format | [java/Containerfile](java/Containerfile) |
+| `python` | Python, com `uv` para as dependências e `ruff` para formatação e lint; NumPy, SciPy, matplotlib, pandas, scikit-learn, statsmodels, PyTorch, NLTK e librosa, reconhecedores e sintetizadores de fala, e os pacotes do raspador de páginas e da API Flask, fixados em [python/packages/requirements.txt](python/packages/requirements.txt) | [python/Containerfile](python/Containerfile) |
+| `java` | Java, com JUnit e google-java-format; o simulador de circuitos Logisim Evolution | [java/Containerfile](java/Containerfile) |
 | `vhdl` | VHDL, simulado pelo GHDL, com formas de onda em arquivos VCD ou GHW | [vhdl/Containerfile](vhdl/Containerfile) |
 | `riscv` | assembly RISC-V, rodado pelo RARS, com traces de acesso à memória; Go e Python 3, para o compilador que escreve o assembly e o simulador de cache que reproduz os traces | [riscv/Containerfile](riscv/Containerfile) |
 | `mips` | assembly MIPS, rodado pelo MARS | [mips/Containerfile](mips/Containerfile) |
@@ -61,6 +61,8 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `python` | ruff | 0.17.6 |
 | `python` | requests, beautifulsoup4, Flask, Flask-RESTful, Flask-SQLAlchemy, SQLAlchemy e psycopg2-binary, do PyPI, com os pacotes de que dependem (fixados em [python/packages/requirements.txt](python/packages/requirements.txt)) | 2.34.2, 4.15.0, 3.1.3, 0.3.10, 3.1.1, 2.1.9 e 2.9.13 |
 | `python` | NumPy, SciPy, matplotlib e scikit-learn, do PyPI, fixados no mesmo arquivo | 2.5.5, 1.18.1, 3.11.2 e 1.9.1 |
+| `python` | pandas e statsmodels, do PyPI, fixados no mesmo arquivo | 3.1.2 e 0.15.0 |
+| `python` | PyTorch, na versão só para processadores, do [índice dele](https://download.pytorch.org/whl/cpu), fixado no mesmo arquivo, sem nenhum modelo | 2.15.0 |
 | `python` | NLTK, do PyPI, fixado no mesmo arquivo, sem nenhum dado do `nltk_data` | 3.10.4 |
 | `python` | librosa, do PyPI, fixado no mesmo arquivo com numba, llvmlite, soundfile e soxr | 1.0.1 (numba 0.68.1, llvmlite 0.50.0, soundfile 0.14.0, soxr 1.1.0) |
 | `python` | Vosk, pywhispercpp (whisper.cpp) e JiWER, do PyPI, fixados no mesmo arquivo, sem nenhum modelo | 0.3.45, 1.5.1 e 4.0.0 |
@@ -69,6 +71,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `java` | OpenJDK (Temurin) | 25.0.5.1+2 LTS |
 | `java` | JUnit Platform Console Standalone | 6.1.3, SHA-256 `e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec` |
 | `java` | google-java-format | 2.0.0, SHA-256 `c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639` |
+| `java` | Logisim Evolution, da [página da versão](https://github.com/logisim-evolution/logisim-evolution/releases/tag/v5.1.0) | 5.1.0, SHA-256 `1f5916bebb792600236127d8de3470ef5fbb1a58b669843e63f4b52a16df48f5` |
 | `vhdl` | GHDL, back end mcode | 5.0.1 (Debian 5.0.1+dfsg-1+b1) |
 | `riscv` | RARS | 1.6, SHA-256 `780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24` |
 | `riscv`, `mips` | OpenJDK runtime (Temurin) | 25.0.5.1+2 LTS |
@@ -90,7 +93,7 @@ então as versões são as de baixo enquanto o digest não mudar.
 | `node` | Chromium sem janela, `chromium-headless-shell` | 156.0.8078.114 (Debian 156.0.8078.114-1~deb13u1) |
 | `r` | R | 4.6.2 |
 
-Os jars do JUnit, do google-java-format, do RARS e do MARS, o phar do php-cs-fixer e o wheel do fprettify são
+Os jars do JUnit, do google-java-format, do Logisim Evolution, do RARS e do MARS, o phar do php-cs-fixer e o wheel do fprettify são
 baixados quando a imagem é construída, e a construção falha se um SHA-256 for diferente do de cima. Eles vêm
 do Maven Central, do [PyPI](https://pypi.org/project/fprettify/0.3.7/) e das versões publicadas no GitHub do
 [google-java-format](https://github.com/google/google-java-format/releases/tag/v2.0.0), do
@@ -111,6 +114,7 @@ então uma construção posterior da imagem pode ter uma versão mais nova.
 | Simulador | Licença |
 |---|---|
 | GHDL | GPL-2.0 ou posterior (pacote do Debian) |
+| Logisim Evolution | GPL-3.0 |
 | RARS | MIT |
 | MARS | MIT |
 
@@ -153,6 +157,16 @@ vcd-table onda.vcd                             # a forma de onda como tabela de 
 algum deles muda, com o tempo em nanossegundos. Sem a data do cabeçalho do VCD, a tabela pode ser comparada
 com um arquivo esperado.
 
+### Portas lógicas
+
+```sh
+logisim --tty table --toplevel-circuit and and.circ    # a tabela verdade de um circuito do arquivo
+```
+
+`logisim` é o Logisim Evolution sem janela. O `--tty table` experimenta todas as entradas de um circuito e imprime as
+saídas, no formato dos vetores de teste dele, então a tabela pode ser comparada com um arquivo de vetores. O
+`--test-vector` abre uma janela e não funciona no contêiner.
+
 ### RISC-V
 
 ```sh
@@ -188,10 +202,11 @@ São as ferramentas nativas; não foram testadas nos três sistemas.
 | Ferramenta | Para | Linux | macOS | Windows |
 |---|---|---|---|---|
 | [GTKWave](https://gtkwave.github.io/gtkwave/) | os arquivos `.vcd` e `.ghw` gravados pelo GHDL | `sudo apt install gtkwave` no Debian e no Ubuntu | veja o site do GTKWave | veja o site do GTKWave |
+| Logisim Evolution | os arquivos `.circ` dos circuitos | `java -jar logisim-evolution-5.1.0-all.jar` | `java -jar logisim-evolution-5.1.0-all.jar` | `java -jar logisim-evolution-5.1.0-all.jar` |
 | RARS | programas RISC-V, com as ferramentas de registradores, memória e cache | `java -jar rars1_6.jar` | `java -jar rars1_6.jar` | `java -jar rars1_6.jar` |
 | MARS | programas MIPS, com o mesmo tipo de ferramentas | `java -jar Mars4_5.jar` | `java -jar Mars4_5.jar` | `java -jar Mars4_5.jar` |
 
-O RARS e o MARS precisam de um Java instalado. Os jars são os da tabela de versões, das páginas de versão
+O Logisim Evolution, o RARS e o MARS precisam de um Java instalado, o primeiro do Java 21 ou mais novo. Os jars são os da tabela de versões, das páginas de versão
 indicadas acima.
 
 ## Cache de dependências

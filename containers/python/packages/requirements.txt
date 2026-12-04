@@ -27,6 +27,8 @@ decorator==5.3.1
     # via librosa
 defusedxml==0.7.1
     # via nltk
+filelock==4.3.2
+    # via torch
 flask==3.1.3
     # via
     #   -r requirements.in
@@ -40,12 +42,20 @@ flatbuffers==25.12.19
     # via onnxruntime
 fonttools==4.68.0
     # via matplotlib
+formulaic==1.2.2
+    # via statsmodels
+fsspec==2026.9.0
+    # via torch
 idna==3.20
     # via requests
+interface-meta==2.0.1
+    # via formulaic
 itsdangerous==2.2.0
     # via flask
 jinja2==3.1.6
-    # via flask
+    # via
+    #   flask
+    #   torch
 jiwer==4.0.0
     # via -r requirements.in
 joblib==1.6.0
@@ -68,10 +78,16 @@ markupsafe==3.0.4
     #   werkzeug
 matplotlib==3.11.2
     # via -r requirements.in
+mpmath==1.3.0
+    # via sympy
 msgpack==1.2.4
     # via librosa
 narwhals==2.28.0
-    # via scikit-learn
+    # via
+    #   formulaic
+    #   scikit-learn
+networkx==3.7
+    # via torch
 nltk==3.10.4
     # via -r requirements.in
 numba==0.68.1
@@ -80,15 +96,19 @@ numpy==2.5.5
     # via
     #   -r requirements.in
     #   contourpy
+    #   formulaic
     #   librosa
     #   matplotlib
     #   numba
     #   onnxruntime
+    #   pandas
+    #   patsy
     #   pywhispercpp
     #   scikit-learn
     #   scipy
     #   soundfile
     #   soxr
+    #   statsmodels
 onnxruntime==1.32.0
     # via piper-tts
 packaging==26.3
@@ -96,9 +116,18 @@ packaging==26.3
     #   lazy-loader
     #   matplotlib
     #   onnxruntime
+    #   patsy
     #   pooch
+    #   statsmodels
+pandas==3.1.2
+    # via
+    #   -r requirements.in
+    #   formulaic
+    #   statsmodels
 pathvalidate==3.3.1
     # via piper-tts
+patsy==1.0.3
+    # via statsmodels
 pillow==13.0.0
     # via matplotlib
 piper-tts==1.8.0
@@ -118,7 +147,9 @@ pycparser==3.12
 pyparsing==3.3.3
     # via matplotlib
 python-dateutil==4.0.0
-    # via matplotlib
+    # via
+    #   matplotlib
+    #   pandas
 pyttsx3==2.99
     # via -r requirements.in
 pytz==2026.6
@@ -142,8 +173,12 @@ scikit-learn==1.9.1
 scipy==1.18.1
     # via
     #   -r requirements.in
+    #   formulaic
     #   librosa
     #   scikit-learn
+    #   statsmodels
+setuptools==84.2.1
+    # via torch
 six==1.17.0
     # via flask-restful
 soundfile==0.14.0
@@ -158,8 +193,14 @@ sqlalchemy==2.1.9
     #   flask-sqlalchemy
 srt==3.5.3
     # via vosk
+statsmodels==0.15.0
+    # via -r requirements.in
+sympy==1.14.0
+    # via torch
 threadpoolctl==3.8.0
     # via scikit-learn
+torch==2.15.0+cpu
+    # via -r requirements.in
 tqdm==4.70.1
     # via
     #   nltk
@@ -168,8 +209,10 @@ tqdm==4.70.1
 typing-extensions==4.16.0
     # via
     #   beautifulsoup4
+    #   formulaic
     #   soundfile
     #   sqlalchemy
+    #   torch
 tzdata==2026.6
     # via python-dateutil
 urllib3==2.8.0
@@ -180,3 +223,5 @@ websockets==17.4
     # via vosk
 werkzeug==3.1.9
     # via flask
+wrapt==2.5.2
+    # via formulaic

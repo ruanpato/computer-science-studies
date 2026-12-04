@@ -1,0 +1,26 @@
+Matrix multiplication and prefix sum: sequential, with OpenMP and with MPI
+
+usage: speedup COMMAND [OPTIONS]
+
+  multiply     time the multiplication of two random matrices with several numbers of workers
+  scan         the same for the prefix sum of an array of random numbers
+  kernels      the three orders of the loops of the multiplication, in one thread
+  join         the step between the processes of the prefix sum: a chain, doubling and MPI_Scan
+  study        all of this for several sizes, also with more work for more workers; writes a table and charts
+  report FILE  the tables and charts of a study that was written before
+  explain      the parallel prefix sum of a few numbers, step by step
+  limits       what Amdahl's law and the counts of the additions allow
+  rounding     what a parallel prefix sum does to doubles
+
+  --size 512,1024         the side of the matrices, or the numbers of the array; 64Ki and 4Mi also work
+  --workers 1,2,4         how many threads, and how many processes
+  --runs 5                how many times each program runs, an odd number; the times are medians
+  --kernel blocked        the loops of the multiplication: textbook, rows or blocked
+  --join doubling         the step between the processes: chain, doubling or library
+  --seed 1                where the random input comes from
+  --out build/study       the folder of a study and of the charts of a report
+  --quick                 a study of small sizes, to see what it does
+  --no-color              no colours; the variable NO_COLOR does the same
+
+The exit status is 1 when a result is not that of the sequential program or a program does not run, and 2 after a
+mistake in the command.

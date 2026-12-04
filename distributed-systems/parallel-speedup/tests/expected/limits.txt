@@ -1,0 +1,16 @@
+The most that a program can gain, before anything is measured
+
+              Amdahl's law, with a serial part of      prefix sum       looks like a serial part of
+  workers       1 %      5 %     10 %     25 %      threads  processes      threads  processes
+        1      1.00      1.00      1.00      1.00          1.0        1.0
+        2      1.98      1.90      1.82      1.60          1.5        1.0       33.3 %    100.0 %
+        4      3.88      3.48      3.08      2.29          2.5        2.0       20.0 %     33.3 %
+        8      7.48      5.93      4.71      2.91          4.5        4.0       11.1 %     14.3 %
+       16     13.91      9.14      6.40      3.37          8.5        8.0        5.9 %      6.7 %
+       32     24.43     12.55      7.80      3.66         16.5       16.0        3.0 %      3.2 %
+       64     39.26     15.42      8.77      3.82         32.5       32.0        1.5 %      1.6 %
+     1024     91.18     19.64      9.91      3.99        512.5      512.0        0.1 %      0.1 %
+
+The prefix sum has no serial part here: it does nearly every addition twice. With p threads and p + 1 blocks
+that leaves (p + 1) / 2, and with a block for each of p processes p / 2. Every addition counts the same there,
+although the sum of a block is faster than its prefix sums, which wait for each other and are stored.

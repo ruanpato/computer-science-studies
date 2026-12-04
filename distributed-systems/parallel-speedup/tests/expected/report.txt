@@ -1,0 +1,69 @@
+an abacus with 4 beads, invented for the tests & <never measured>
+
+Three orders of the loops of the multiplication, in one thread
+median of 5 runs
+
+      size  loops      median, ms  ns per product  times the fastest
+       100  textbook         3.00           3.000               3.00
+       100  rows             1.00           1.000               1.00
+       100  blocked          1.25           1.250               1.25
+
+Matrix multiplication, 100 × 100, blocked loops
+median, fastest and slowest of 5 runs, in milliseconds
+
+  program          workers     size     median   fastest   slowest  speedup  limit efficiency   serial no copies
+  sequential             1      100    100.000    90.000   110.000
+  OpenMP                 1      100    100.000    90.000   110.000     1.00   1.00      100 %                     ██████████
+  OpenMP                 2      100     52.500    50.000    60.000     1.90   2.00       95 %    5.0 %            ██████████
+  OpenMP                 3      100     36.667    35.000    40.000     2.73   2.94       91 %    5.0 %            █████████
+  OpenMP                 4      100     28.750    28.000    30.000     3.48   4.00       87 %    5.0 %            █████████
+  OpenMP, dynamic        2      100     50.000    50.000    50.000     2.00   2.00      100 %    0.0 %            ██████████
+  OpenMP, dynamic        4      100     25.000    25.000    25.000     4.00   4.00      100 %    0.0 %            ██████████
+  MPI                    2      100     80.000    75.000    90.000     1.25   2.00       62 %   60.0 %      2.00  ██████
+  MPI                    4      100    125.000   120.000   130.000     0.80   4.00       20 %  > 100 %      4.00  ██
+
+  The serial part that fits best in Amdahl's law:
+  OpenMP                   5.0 %  with 4 workers the law gives  3.48, measured  3.48; never more than 20.0
+  OpenMP, dynamic        none: each worker is as fast as the sequential program, or faster
+  MPI                    none: it is slower than the sequential program
+  MPI without the copies none: each worker is as fast as the sequential program, or faster
+
+Prefix sum of 1Mi numbers
+median, fastest and slowest of 5 runs, in milliseconds
+
+  program          workers     size     median   fastest   slowest  speedup  limit efficiency   serial no copies
+  sequential             1      1Mi      1.000     0.900     1.100
+  OpenMP                 3      1Mi      0.500     0.500     0.500     2.00   2.00       67 %   25.0 %            ███████
+  MPI                    4      1Mi      4.000     3.000     5.000     0.25   2.00        6 %  > 100 %      2.00  █
+
+Matrix multiplication, 10 × 10, blocked loops for one worker, and more for more
+median, fastest and slowest of 5 runs, in milliseconds
+
+  program          workers     size     median   fastest   slowest  speedup  limit efficiency no copies
+  sequential             1       10      1.000     1.000     1.000
+  OpenMP                 1       10      1.000     1.000     1.000     1.00   1.00      100 %            ██████████
+  OpenMP                 8       20      2.000     2.000     2.000     4.00   6.67       50 %            █████
+
+Prefix sum of 64Ki numbers for one worker, and more for more
+median, fastest and slowest of 5 runs, in milliseconds
+
+  program          workers     size     median   fastest   slowest  speedup  limit efficiency no copies
+  sequential             1     64Ki      1.000     1.000     1.000
+  OpenMP                 1     64Ki      1.000     1.000     1.000     1.00   1.00      100 %            ██████████
+  OpenMP                 3    192Ki      2.000     2.000     2.000     1.50   2.00       50 %            █████
+  MPI                    4    256Ki      2.500     2.500     2.500     1.60   2.00       40 %      2.00  ████
+
+The step between the processes: what is to the left of each one
+median of many joins
+
+  processes  how                     messages median, µs
+          4  a chain                        3        2.00
+          4  doubling the distance          5        1.00
+          4  MPI_Scan                                1.50
+
+build/tests/report/multiply-speedup.svg
+build/tests/report/multiply-efficiency.svg
+build/tests/report/scan-speedup.svg
+build/tests/report/scan-efficiency.svg
+build/tests/report/multiply-weak.svg
+build/tests/report/scan-weak.svg

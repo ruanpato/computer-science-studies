@@ -1,0 +1,92 @@
+exit status 0
+study,problem,variant,program,size,workers,busiest
+kernels,multiply,textbook,sequential,64,1,262144
+kernels,multiply,rows,sequential,64,1,262144
+kernels,multiply,blocked,sequential,64,1,262144
+kernels,multiply,textbook,sequential,128,1,2097152
+kernels,multiply,rows,sequential,128,1,2097152
+kernels,multiply,blocked,sequential,128,1,2097152
+kernels,multiply,textbook,sequential,256,1,16777216
+kernels,multiply,rows,sequential,256,1,16777216
+kernels,multiply,blocked,sequential,256,1,16777216
+strong,multiply,blocked,sequential,64,1,262144
+strong,multiply,blocked,openmp,64,1,262144
+strong,multiply,blocked,openmp,64,2,131072
+strong,multiply,blocked,openmp,64,3,90112
+strong,multiply,blocked,openmp-dynamic,64,1,262144
+strong,multiply,blocked,openmp-dynamic,64,2,131072
+strong,multiply,blocked,openmp-dynamic,64,3,87382
+strong,multiply,blocked,mpi,64,1,262144
+strong,multiply,blocked,mpi,64,2,131072
+strong,multiply,blocked,mpi,64,3,90112
+strong,multiply,blocked,sequential,128,1,2097152
+strong,multiply,blocked,openmp,128,1,2097152
+strong,multiply,blocked,openmp,128,2,1048576
+strong,multiply,blocked,openmp,128,3,704512
+strong,multiply,blocked,openmp-dynamic,128,1,2097152
+strong,multiply,blocked,openmp-dynamic,128,2,1048576
+strong,multiply,blocked,openmp-dynamic,128,3,699051
+strong,multiply,blocked,mpi,128,1,2097152
+strong,multiply,blocked,mpi,128,2,1048576
+strong,multiply,blocked,mpi,128,3,704512
+strong,multiply,blocked,sequential,256,1,16777216
+strong,multiply,blocked,openmp,256,1,16777216
+strong,multiply,blocked,openmp,256,2,8388608
+strong,multiply,blocked,openmp,256,3,5636096
+strong,multiply,blocked,openmp-dynamic,256,1,16777216
+strong,multiply,blocked,openmp-dynamic,256,2,8388608
+strong,multiply,blocked,openmp-dynamic,256,3,5592406
+strong,multiply,blocked,mpi,256,1,16777216
+strong,multiply,blocked,mpi,256,2,8388608
+strong,multiply,blocked,mpi,256,3,5636096
+strong,scan,doubling,sequential,4096,1,4096
+strong,scan,doubling,openmp,4096,1,4096
+strong,scan,doubling,openmp,4096,2,2731
+strong,scan,doubling,openmp,4096,3,2048
+strong,scan,doubling,mpi,4096,1,4096
+strong,scan,doubling,mpi,4096,2,4096
+strong,scan,doubling,mpi,4096,3,2731
+strong,scan,doubling,sequential,65536,1,65536
+strong,scan,doubling,openmp,65536,1,65536
+strong,scan,doubling,openmp,65536,2,43691
+strong,scan,doubling,openmp,65536,3,32768
+strong,scan,doubling,mpi,65536,1,65536
+strong,scan,doubling,mpi,65536,2,65536
+strong,scan,doubling,mpi,65536,3,43691
+strong,scan,doubling,sequential,1048576,1,1048576
+strong,scan,doubling,openmp,1048576,1,1048576
+strong,scan,doubling,openmp,1048576,2,699051
+strong,scan,doubling,openmp,1048576,3,524288
+strong,scan,doubling,mpi,1048576,1,1048576
+strong,scan,doubling,mpi,1048576,2,1048576
+strong,scan,doubling,mpi,1048576,3,699051
+weak,multiply,blocked,sequential,96,1,884736
+weak,multiply,blocked,openmp,96,1,884736
+weak,multiply,blocked,openmp-dynamic,96,1,884736
+weak,multiply,blocked,mpi,96,1,884736
+weak,multiply,blocked,openmp,121,2,893101
+weak,multiply,blocked,openmp-dynamic,121,2,885781
+weak,multiply,blocked,mpi,121,2,893101
+weak,multiply,blocked,openmp,138,3,876024
+weak,multiply,blocked,openmp-dynamic,138,3,876024
+weak,multiply,blocked,mpi,138,3,876024
+weak,scan,doubling,sequential,65536,1,65536
+weak,scan,doubling,openmp,65536,1,65536
+weak,scan,doubling,mpi,65536,1,65536
+weak,scan,doubling,openmp,131072,2,87382
+weak,scan,doubling,mpi,131072,2,131072
+weak,scan,doubling,openmp,196608,3,98304
+weak,scan,doubling,mpi,196608,3,131072
+join,join,chain,mpi,0,2,1
+join,join,doubling,mpi,0,2,1
+join,join,library,mpi,0,2,0
+join,join,chain,mpi,0,3,2
+join,join,doubling,mpi,0,3,3
+join,join,library,mpi,0,3,0
+multiply-efficiency.svg: 18 lines, 36 tooltips
+multiply-speedup.svg: 18 lines, 36 tooltips
+multiply-weak.svg: 6 lines, 12 tooltips
+scan-efficiency.svg: 15 lines, 27 tooltips
+scan-speedup.svg: 15 lines, 27 tooltips
+scan-weak.svg: 5 lines, 9 tooltips
+the report has the same tables

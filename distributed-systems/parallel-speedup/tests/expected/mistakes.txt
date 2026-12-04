@@ -1,0 +1,63 @@
+$ speedup 
+Matrix multiplication and prefix sum: sequential, with OpenMP and with MPI
+exit status 2
+$ speedup sing
+speedup: there is no command sing; speedup help lists them
+exit status 2
+$ speedup scan --size
+speedup: --size needs a value
+exit status 2
+$ speedup scan --size ten
+speedup: --size takes numbers from 0 to 256Mi with commas, as in 1000,64Ki,4Mi
+exit status 2
+$ speedup scan --size 1,,2
+speedup: --size takes numbers from 0 to 256Mi with commas, as in 1000,64Ki,4Mi
+exit status 2
+$ speedup scan --size 257Mi
+speedup: --size takes numbers from 0 to 256Mi with commas, as in 1000,64Ki,4Mi
+exit status 2
+$ speedup scan --kernel rows
+speedup: scan does not take --kernel; it takes --size --workers --runs --join --seed
+exit status 2
+$ speedup multiply --size 8193
+speedup: the side of a matrix is at most 8192
+exit status 2
+$ speedup multiply --workers 0
+speedup: --workers takes numbers from 1 to 256 with commas, as in 1,2,4
+exit status 2
+$ speedup multiply --workers 1,2,x
+speedup: --workers takes numbers from 1 to 256 with commas, as in 1,2,4
+exit status 2
+$ speedup multiply --runs 4
+speedup: --runs takes an odd number from 1 to 999, so that one run is in the middle
+exit status 2
+$ speedup multiply extra
+speedup: multiply does not take extra; it takes --size --workers --runs --kernel --seed
+exit status 2
+$ speedup multiply --kernel fast
+speedup: --kernel is textbook, rows or blocked
+exit status 2
+$ speedup scan --join hands
+speedup: --join is chain, doubling or library
+exit status 2
+$ speedup explain --workers 9
+speedup: explain takes up to 64 numbers and 8 workers, to fit into the terminal
+exit status 2
+$ speedup limits --size 3
+speedup: limits does not take --size; it takes no options
+exit status 2
+$ speedup report
+speedup: report needs the file of a study, as in: speedup report build/study/measurements.csv
+exit status 2
+$ speedup report tests/check.h
+speedup: tests/check.h, line 1: this is not a measurement of `speedup study`
+exit status 2
+$ speedup report no-such-file
+speedup: cannot read no-such-file: No such file or directory
+exit status 2
+$ speedup study --workers 200
+speedup: a study takes at most 128 workers
+exit status 2
+$ speedup study --out tests/check.h/x --quick
+speedup: cannot create tests/check.h/x: Not a directory
+exit status 2

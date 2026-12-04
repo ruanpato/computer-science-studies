@@ -1,0 +1,2 @@
+all checks passed
+exit status 0

@@ -1,0 +1,29 @@
+The prefix sum of 3 numbers: each one becomes the sum of itself and all before it.
+
+With 5 threads: 6 blocks, one more than threads
+
+              block 0     block 1     block 2     block 3     block 4     block 5
+  numbers     6           2           1
+  step 1      6           sum 2       sum 1       sum 0       sum 0
+              (thread 0)  (thread 1)  (thread 2)  (thread 3)  (thread 4)
+  between                 left: 6     left: 8     left: 9     left: 9     left: 9
+  step 2                  8           9
+                          (thread 0)  (thread 1)  (thread 2)  (thread 3)  (thread 4)
+
+  Additions: 3 in the plain loop. Here 5, of which 2 after one another:
+  at most 1.50 times as fast, when every addition takes the same time.
+
+With 5 processes: a block for each one, which it keeps in both steps
+
+              process 0   process 1   process 2   process 3   process 4
+  numbers     6           2           1
+  step 1      sum 6       sum 2       sum 1       sum 0       waits
+  from 1                  +6 = 8      +2 = 3      +1 = 1      +0 = 0
+  from 2                              +6 = 9      +8 = 9      +3 = 3
+  from 4                                                      +6 = 9
+  between     left: 0     left: 6     left: 8     left: 9     left: 9
+  step 2      6           8           9
+
+  "from 2" is a round of messages in which each process hears from the one two places to its left.
+  8 messages in all; a chain would send 4, one after the other.
+  Process 0 writes its block in step 1 already, because nothing is to its left.

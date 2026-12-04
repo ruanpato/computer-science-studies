@@ -1,0 +1,12 @@
+The prefix sum of 1Mi doubles from -1 to 1, with the algorithm of the threads
+
+  blocks  results with other bits  largest difference  last result
+       1                        0            0.00e+00  -1331.89501627269
+       2                        0            0.00e+00  -1331.89501627269
+       3                   349525            2.55e-11  -1331.89501627266
+       4                   524288            3.41e-11  -1331.89501627265
+       8                   786432            4.34e-11  -1331.89501627264
+      16                   917504            6.00e-11  -1331.89501627263
+
+The sum of doubles rounds after each addition, so that other groups give other bits. The programs of this
+work sum integers of 64 bits, for which every grouping is the same.

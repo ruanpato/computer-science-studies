@@ -1,0 +1,6 @@
+multiply-efficiency.svg: 6 lines, 10 tooltips
+multiply-speedup.svg: 6 lines, 10 tooltips
+multiply-weak.svg: 2 lines, 2 tooltips
+scan-efficiency.svg: 5 lines, 3 tooltips
+scan-speedup.svg: 5 lines, 3 tooltips
+scan-weak.svg: 5 lines, 4 tooltips

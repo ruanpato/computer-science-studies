@@ -1,0 +1,12 @@
+  sequential             1        7
+  OpenMP                 1        7
+  OpenMP                 3        7
+  OpenMP                 9        7
+  OpenMP, dynamic        1        7
+  OpenMP, dynamic        3        7
+  OpenMP, dynamic        9        7
+  MPI                    1        7
+  MPI                    3        7
+  MPI                    9        7
+Every result of every run has the same bits as that of the sequential program.
+exit status 0

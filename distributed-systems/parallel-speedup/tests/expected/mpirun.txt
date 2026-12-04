@@ -1,0 +1,2 @@
+problem scan variant doubling size 1000 processes 4 runs 3 ... total 1500 busiest 500 wrong 0
+1

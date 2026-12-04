@@ -1,0 +1,28 @@
+The prefix sum of 15 numbers: each one becomes the sum of itself and all before it.
+
+With 4 threads: 5 blocks, one more than threads
+
+              block 0     block 1     block 2     block 3     block 4
+  numbers     6 2 1       6 8 3       9 5 1       5 3 7       5 9 9
+  step 1      6 8 9       sum 17      sum 15      sum 15
+              (thread 0)  (thread 1)  (thread 2)  (thread 3)
+  between                 left: 9     left: 26    left: 41    left: 56
+  step 2                  15 23 26    35 40 41    46 49 56    61 70 79
+                          (thread 0)  (thread 1)  (thread 2)  (thread 3)
+
+  Additions: 15 in the plain loop. Here 24, of which 6 after one another:
+  at most 2.50 times as fast, when every addition takes the same time.
+
+With 4 processes: a block for each one, which it keeps in both steps
+
+              process 0   process 1    process 2    process 3
+  numbers     6 2 1 6     8 3 9 5      1 5 3 7      5 9 9
+  step 1      sum 15      sum 25       sum 16       waits
+  from 1                  +15 = 40     +25 = 41     +16 = 16
+  from 2                               +15 = 56     +40 = 56
+  between     left: 0     left: 15     left: 40     left: 56
+  step 2      6 8 9 15    23 26 35 40  41 46 49 56  61 70 79
+
+  "from 2" is a round of messages in which each process hears from the one two places to its left.
+  5 messages in all; a chain would send 3, one after the other.
+  Process 0 writes its block in step 1 already, because nothing is to its left.

@@ -1,0 +1,29 @@
+# Memcheck and Open MPI 5: what the library and PMIx allocate in MPI_Init and never free. A leak of this work has no
+# MPI_Init among its callers, so that it is still an error.
+{
+   memory of MPI_Init that is not freed
+   Memcheck:Leak
+   match-leak-kinds: definite
+   ...
+   fun:PMPI_Init
+}
+
+# A message of PMIx to mpirun is sent with bytes of padding that nobody set.
+{
+   padding in a message of PMIx
+   Memcheck:Param
+   writev(vector[1])
+   ...
+   obj:*/libpmix.so.*
+}
+
+# The thread of PMIx, which none of this work runs in, keeps the answers of mpirun.
+{
+   answers that PMIx does not free
+   Memcheck:Leak
+   match-leak-kinds: definite
+   ...
+   obj:*/libpmix.so.*
+   ...
+   fun:start_thread
+}

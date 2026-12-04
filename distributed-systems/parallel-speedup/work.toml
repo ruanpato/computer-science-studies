@@ -1,0 +1,7 @@
+# Matrix multiplication and prefix sum in C: sequential, with OpenMP and with MPI, compared, timed and drawn.
+toolchain = "c-cpp"
+build = "make"
+test = "make test"
+run = "build/speedup"
+demo = "make -s demo"
+clean = "make clean"

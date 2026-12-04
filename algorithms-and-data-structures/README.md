@@ -16,6 +16,7 @@ algorithms, flows and number theory. Each folder below is a work of its own, wit
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.md) | Prim's and Kruskal's minimum spanning trees of a weighted graph | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's shortest paths and two topological sorts, with the steps of each algorithm | `c-cpp` |
 | [graphs/flow-and-colouring](graphs/flow-and-colouring/README.md) | the Edmonds-Karp maximum flow with a minimum cut, bipartite matching as a flow, and graph colouring by a greedy algorithm, by DSATUR and by an exact search | `c-cpp` |
+| [graphs/graph-drawings](graphs/graph-drawings/README.md) | a drawing of each step of the graph searches, the spanning trees and the shortest paths, made with Graphviz, and a page that goes through them | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.md) | solutions to problems of the URI and UVa online judges in twelve lists, most of them stubs, and notes of nine lessons | `c-cpp` |
 
 From the root of the repository:
@@ -47,5 +48,6 @@ commands.
 | [Shortest paths and topological sort](notes/shortest-paths.md) | Dijkstra's, Bellman-Ford's and Floyd-Warshall's algorithms, what a negative cycle does to each, and the orders of a graph without cycles |
 | [Maximum flow](notes/maximum-flow.md) | the residual graph, the Edmonds-Karp algorithm, why its last search gives a minimum cut, and a matching solved as a flow |
 | [Graph colouring](notes/graph-colouring.md) | the chromatic number, what the order does to a greedy colouring, DSATUR, where it misses, and the exact search |
+| [Drawing an algorithm step by step](notes/drawing-algorithms.md) | the DOT language, an observer that is called at each step, why a drawing has the whole state, how the vertices stay in their places, and how `dot` finds the places |
 
 The books and papers are in the [algorithms and data structures references](../docs/references/algorithms-and-data-structures.md).

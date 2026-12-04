@@ -147,7 +147,8 @@ graph LR
   então a matriz é lida uma vez, em tempo $O(V^2)$ ou $O(V \cdot E)$.
 
 A explicação completa está em [Grafos](../../notes/graphs.pt-BR.md), que segue os dois algoritmos passo a
-passo no primeiro grafo de teste.
+passo no primeiro grafo de teste. O [graph-drawings](../graph-drawings/README.pt-BR.md) desenha cada passo dos dois,
+também nos arquivos de entrada deste trabalho.
 
 ## Testes
 

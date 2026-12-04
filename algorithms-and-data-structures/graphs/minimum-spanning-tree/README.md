@@ -145,7 +145,8 @@ graph LR
   once, in $O(V^2)$ or $O(V \cdot E)$ time.
 
 The full explanation is in [Graphs](../../notes/graphs.md), which follows both algorithms step by step
-on the first test graph.
+on the first test graph. [graph-drawings](../graph-drawings/README.md) draws each step of both, on the input files of
+this work too.
 
 ## Tests
 

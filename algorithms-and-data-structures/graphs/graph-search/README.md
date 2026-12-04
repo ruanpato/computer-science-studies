@@ -115,6 +115,7 @@ graph LR
   the vertices of each, $O(V \cdot E)$ per vertex.
 
 The full explanation is in [Graphs](../../notes/graphs.md), with a worked example of each search.
+[graph-drawings](../graph-drawings/README.md) draws both searches step by step, on the input files of this work too.
 
 ## Tests
 

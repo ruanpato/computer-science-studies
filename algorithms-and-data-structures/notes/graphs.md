@@ -11,7 +11,8 @@ tasks: walking a graph from a vertex, and choosing a cheapest set of edges that 
 **In this repository:** [graph search](../graphs/graph-search/README.md) and
 [minimum spanning tree](../graphs/minimum-spanning-tree/README.md).
 **After reading:** [Shortest paths and topological sort](shortest-paths.md), on graphs with weights and directions,
-[Maximum flow](maximum-flow.md) and [Graph colouring](graph-colouring.md).
+[Maximum flow](maximum-flow.md), [Graph colouring](graph-colouring.md), and
+[Drawing an algorithm step by step](drawing-algorithms.md), with a picture of each step of the searches and the trees.
 
 All the graphs here are undirected: an edge between $u$ and $v$ can be walked both ways. $V$ is the number
 of vertices and $E$ the number of edges.
@@ -113,8 +114,9 @@ recursion can go $V$ levels deep.
 ### In the code
 
 `depth_first_search()` in `graph_search.cpp` follows the pseudocode. For the incidence matrix it puts the
-other end of each edge of the vertex in a priority queue, so that it also tries the neighbours in increasing
-order.
+other end of each edge of the vertex in a priority queue and takes the smallest. All the levels of the recursion
+share that queue, so the next vertex can be a neighbour of an earlier one, and the order can be another one than
+with the adjacency matrix.
 
 ## Breadth-first search
 

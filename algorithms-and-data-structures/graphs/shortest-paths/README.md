@@ -196,7 +196,8 @@ and cost.
 
 A path has the numbers of its edges and not only its vertices, so a drawing can mark the right one of two parallel edges. Each
 algorithm takes an optional function and calls it at each step, with the vertex, the edge and the costs at that moment. That is
-how `--steps` works, and `main.cpp` has an example for each one:
+how `--steps` works, and how [graph-drawings](../graph-drawings/README.md) draws each step. `main.cpp` has an example for each
+one:
 
 ```cpp
 #include "graph_file.h"

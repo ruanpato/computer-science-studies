@@ -17,6 +17,7 @@ os seus testes.
 | [graphs/minimum-spanning-tree](graphs/minimum-spanning-tree/README.pt-BR.md) | as árvores geradoras mínimas de Prim e de Kruskal de um grafo com pesos | `c-cpp` |
 | [graphs/shortest-paths](graphs/shortest-paths/README.pt-BR.md) | os caminhos mínimos de Dijkstra, de Bellman-Ford e de Floyd-Warshall e duas ordenações topológicas, com os passos de cada algoritmo | `c-cpp` |
 | [graphs/flow-and-colouring](graphs/flow-and-colouring/README.pt-BR.md) | o fluxo máximo de Edmonds-Karp com um corte mínimo, o emparelhamento bipartido como fluxo, e a coloração de grafos por um algoritmo guloso, pelo DSATUR e por uma busca exata | `c-cpp` |
+| [graphs/graph-drawings](graphs/graph-drawings/README.pt-BR.md) | um desenho de cada passo das buscas em grafos, das árvores geradoras e dos caminhos mínimos, feito com o Graphviz, e uma página que passa por eles | `c-cpp` |
 | [advanced-programming-techniques](advanced-programming-techniques/README.pt-BR.md) | soluções para problemas dos juízes online URI e UVa em doze listas, a maior parte esboços, e anotações de nove aulas | `c-cpp` |
 
 Da raiz do repositório:
@@ -48,5 +49,6 @@ nativos.
 | [Caminhos mínimos e ordenação topológica](notes/shortest-paths.pt-BR.md) | os algoritmos de Dijkstra, de Bellman-Ford e de Floyd-Warshall, o que um ciclo negativo faz com cada um, e as ordens de um grafo sem ciclos |
 | [Fluxo máximo](notes/maximum-flow.pt-BR.md) | o grafo residual, o algoritmo de Edmonds-Karp, por que a última busca dele dá um corte mínimo, e um emparelhamento resolvido como fluxo |
 | [Coloração de grafos](notes/graph-colouring.pt-BR.md) | o número cromático, o que a ordem faz com uma coloração gulosa, o DSATUR, onde ele erra, e a busca exata |
+| [Desenhar um algoritmo passo a passo](notes/drawing-algorithms.pt-BR.md) | a linguagem DOT, um observador que é chamado em cada passo, por que um desenho tem o estado inteiro, como os vértices ficam no lugar, e como o `dot` acha os lugares |
 
 Os livros e artigos estão nas [referências de algoritmos e estruturas de dados](../docs/references/algorithms-and-data-structures.md).

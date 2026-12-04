@@ -197,7 +197,8 @@ lançam e custam.
 
 Um caminho tem os números das arestas e não só os vértices, então um desenho pode marcar a certa entre duas arestas paralelas. Cada
 algoritmo aceita uma função opcional e a chama a cada passo, com o vértice, a aresta e os custos daquele momento. É assim que o
-`--steps` funciona, e `main.cpp` tem um exemplo para cada um:
+`--steps` funciona, e que o [graph-drawings](../graph-drawings/README.pt-BR.md) desenha cada passo. O `main.cpp` tem um exemplo
+para cada um:
 
 ```cpp
 #include "graph_file.h"

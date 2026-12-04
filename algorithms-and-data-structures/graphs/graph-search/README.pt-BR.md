@@ -118,7 +118,8 @@ graph LR
   pelos vértices de cada uma, $O(V \cdot E)$ por vértice.
 
 A explicação completa está em [Grafos](../../notes/graphs.pt-BR.md), com um exemplo resolvido de cada
-busca.
+busca. O [graph-drawings](../graph-drawings/README.pt-BR.md) desenha as duas buscas passo a passo, também nos
+arquivos de entrada deste trabalho.
 
 ## Testes
 

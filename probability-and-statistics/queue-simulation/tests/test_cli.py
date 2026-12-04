@@ -34,6 +34,10 @@ SESSIONS = {
     "workload": ("workload", LUNCH),
     "workload-two": ("workload", LUNCH, "--servers", "2"),
 }
+# Saved too, and quoted in the README, but too slow for the tests to run again.
+SLOW = {
+    "coverage": ("coverage", "--customers", "20000", "--experiments", "1000"),
+}
 
 
 def run(*argv: str) -> tuple[int, str]:
@@ -199,7 +203,7 @@ class Terminal(unittest.TestCase):
 
 def record() -> None:
     EXPECTED.mkdir(exist_ok=True)
-    for name, argv in SESSIONS.items():
+    for name, argv in (SESSIONS | SLOW).items():
         path = EXPECTED / f"{name}.txt"
         path.write_text(run(*argv)[1], encoding="utf-8", newline="\n")
         print(f"wrote {path.name}")

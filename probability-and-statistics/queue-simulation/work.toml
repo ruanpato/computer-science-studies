@@ -3,7 +3,7 @@
 # operating-systems/cpu-scheduling. tests/run-tests.sh runs ruff and the tests of tests/. The comparison with the scheduler
 # itself, which needs a C compiler, is the work in c-checks/.
 toolchain = "python"
-uses = ["operating-systems/cpu-scheduling/workloads", "probability-and-statistics/monte-carlo"]
+uses = ["operating-systems/cpu-scheduling/workloads", "probability-and-statistics/monte-carlo", "probability-and-statistics/notes/queueing.md", "probability-and-statistics/notes/queueing.pt-BR.md"]
 test = "sh tests/run-tests.sh"
 run = "python -m queueing"
 demo = "python -m queueing demo"

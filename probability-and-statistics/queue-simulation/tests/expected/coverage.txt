@@ -1,0 +1,7 @@
+How often the 95% interval of the mean wait holds it, in 1000 experiments of 20 runs
+M/M/1, with the warm-up thrown away; seed 2026
+
+load  customers  mean Wq        +-  holds it  std. error
+0.5      20,000  0.99986  0.017743    95.70%       0.64%
+0.8      20,000   4.0023   0.14538    94.60%       0.71%
+0.9      20,000    8.997   0.61185    93.90%       0.76%

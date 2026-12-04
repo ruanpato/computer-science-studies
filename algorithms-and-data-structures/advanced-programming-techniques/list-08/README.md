@@ -11,7 +11,7 @@ after its judge and the number of its problem.
 | URI | [1148](https://judge.beecrowd.com/en/problems/view/1148) | Países em Guerra | [`uri_1148.cpp`](uri_1148.cpp) | solution | 1 |
 | URI | [1391](https://judge.beecrowd.com/en/problems/view/1391) | Quase Menor Caminho | [`uri_1391.cpp`](uri_1391.cpp) | solution | 2 |
 | URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solution | 1 |
-| URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | does not compile | 0 |
+| URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solution | 1 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | does not compile | 0 |
 
 - A **solution** solves its problem; a **stub** is a `main` that returns at once; a file that **does not
@@ -42,6 +42,15 @@ past a castle. The answer is the shortest time from the last castle to village 1
 
 **Technique:** Floyd-Warshall's algorithm through every place, for the walks, and through villages only, for
 the runs, and then the best time to each place with one more use of the boots; O(n^3 + K n^2) for n places.
+
+### URI 1655: 106 Milhas Para Chicago
+
+Each street between two of up to 100 intersections has a chance, in percent, of being used without being
+caught. The answer is the chance of the safest way from the first intersection to the last, with six decimal
+places.
+
+**Technique:** Dijkstra's algorithm with products instead of sums, which works because no chance is above 1;
+O(n^2) for n intersections. The judge accepts a difference of a millionth, and so does the test.
 
 The [README of the work](../README.md) describes the twelve lists and the lessons, and the [technique
 index](../../../competitive-programming/techniques/README.md) lists these files by technique. From the root of

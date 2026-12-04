@@ -197,10 +197,10 @@ Soluções:
 - URI 1148: [list-08/uri_1148.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1148.cpp)
 - URI 1391: [list-08/uri_1391.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1391.cpp)
 - URI 1423: [list-08/uri_1423.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1423.cpp)
+- URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp)
 
 Esboços e rascunhos:
 
-- URI 1655: [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (não compila)
 - URI 1972: [list-08/uri_1972.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1972.cpp) (não compila)
 
 ### Divisão e conquista
@@ -351,7 +351,7 @@ Arquivos das listas cujo código não indica uma técnica, sob o tema da sua lis
 | URI | 1602 | Teoria dos números | C++ | [list-11/uri_1602_bitset.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bitset.cpp), [list-11/uri_1602_bool_array.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1602_bool_array.cpp) |
 | URI | 1633 | Algoritmos gulosos | C++ | [lesson-01/uri_1633.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-01/uri_1633.cpp), [lesson-01/uri_1633_stdio.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-01/uri_1633_stdio.cpp) |
 | URI | 1634 | Teoria dos números | C++ | [list-11/uri_1634.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-11/uri_1634.cpp) |
-| URI | 1655 | Grafos: caminhos mínimos | C++ | [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) (não compila) |
+| URI | 1655 | Grafos: caminhos mínimos | C++ | [list-08/uri_1655.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-08/uri_1655.cpp) |
 | URI | 1687 | tema da lista: não informado | C++ | [list-10/uri_1687.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-10/uri_1687.cpp) (esboço) |
 | URI | 1706 | Grafos: árvores geradoras e união e busca | C++ | [list-06/uri_1706.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/list-06/uri_1706.cpp) |
 | URI | 1804 | Estruturas de dados: conjuntos, mapas, árvores de Fenwick e de segmentos | C++ | [lesson-02/uri_1804.cpp](../../algorithms-and-data-structures/advanced-programming-techniques/lesson-02/uri_1804.cpp) |

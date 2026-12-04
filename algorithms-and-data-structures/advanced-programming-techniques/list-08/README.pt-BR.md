@@ -11,7 +11,7 @@ arquivo tem no nome o seu juiz e o número do seu problema.
 | URI | [1148](https://judge.beecrowd.com/en/problems/view/1148) | Países em Guerra | [`uri_1148.cpp`](uri_1148.cpp) | solução | 1 |
 | URI | [1391](https://judge.beecrowd.com/en/problems/view/1391) | Quase Menor Caminho | [`uri_1391.cpp`](uri_1391.cpp) | solução | 2 |
 | URI | [1423](https://judge.beecrowd.com/en/problems/view/1423) | A aventura de Super Mário | [`uri_1423.cpp`](uri_1423.cpp) | solução | 1 |
-| URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | não compila | 0 |
+| URI | [1655](https://judge.beecrowd.com/en/problems/view/1655) | 106 Milhas Para Chicago | [`uri_1655.cpp`](uri_1655.cpp) | solução | 1 |
 | URI | [1972](https://judge.beecrowd.com/en/problems/view/1972) | Nêmesis | [`uri_1972.cpp`](uri_1972.cpp) | não compila | 0 |
 
 - Uma **solução** resolve o seu problema; um **esboço** é um `main` que devolve na hora; um arquivo que **não
@@ -42,6 +42,14 @@ passam de um castelo. A resposta é o menor tempo do último castelo até a vila
 
 **Técnica:** o algoritmo de Floyd-Warshall por todos os lugares, para as caminhadas, e só pelas vilas, para as
 corridas, e depois o melhor tempo até cada lugar com mais um uso das botas; O(n^3 + K n^2) para n lugares.
+
+### URI 1655: 106 Milhas Para Chicago
+
+Cada rua entre dois de até 100 cruzamentos tem uma chance, em porcentagem, de ser usada sem que ninguém seja
+pego. A resposta é a chance do caminho mais seguro do primeiro cruzamento ao último, com seis casas decimais.
+
+**Técnica:** o algoritmo de Dijkstra com produtos em vez de somas, que funciona porque nenhuma chance passa de
+1; O(n^2) para n cruzamentos. O juiz aceita uma diferença de um milionésimo, e o teste também.
 
 O [README do trabalho](../README.pt-BR.md) descreve as doze listas e as aulas, e o [índice de
 técnicas](../../../competitive-programming/techniques/README.pt-BR.md) lista estes arquivos por técnica. Na

@@ -2,7 +2,7 @@
 Geometria computacional
 
 * **Anotações:**
-  * **URI [1468](https://www.urionlinejudge.com.br/judge/pt/problems/view/1468)** 
+  * **URI [1468](https://judge.beecrowd.com/pt/problems/view/1468)** 
     * **Line Sweep**
     * |journal=set|.
     * path compreenssion.

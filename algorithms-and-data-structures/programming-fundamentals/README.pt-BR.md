@@ -28,8 +28,10 @@ programas dela não tratam.
 | [c-exercises/structs](c-exercises/structs/) | registros, vetores de registros e registros aninhados | 6 |
 | [list-00](list-00/) | funções, structs e tabelas formatadas | 5 em C, 1 em Python |
 | [inventory](inventory/) | um programa com menu, em vários arquivos-fonte | 1 |
+| [lunchtime](lunchtime/) | um jogo para o terminal, com as regras em funções que não conhecem a tela; um trabalho à parte | 1 |
 
-O texto sobre [funções e registros](../notes/functions-and-records.pt-BR.md) explica as ideias das últimas listas.
+O texto sobre [funções e registros](../notes/functions-and-records.pt-BR.md) explica as ideias das últimas
+listas, e o texto sobre [laços de jogo](../notes/game-loops.pt-BR.md) as do jogo.
 
 ### intro-to-c
 
@@ -131,9 +133,20 @@ O texto sobre [funções e registros](../notes/functions-and-records.pt-BR.md) e
 | `inventory.c` | os registros dos itens e as operações sobre eles |
 | `storage.c` | transforma itens em linhas de texto e os guarda num arquivo |
 
+### lunchtime
+
+| Arquivo | O que faz |
+|---|---|
+| `rules.c` | um passo da partida: o andar, os tiros, as bolas, o dano, o fim e os pontos |
+| `session.c` | a abertura, a escolha do lado, a contagem, a pausa e o fim |
+| `scene.c` | desenha tudo isso numa tabela de caracteres |
+| `terminal.c`, `frame_clock.c` | o laço do jogo num terminal, com a ncurses |
+| `pilot.c`, `demo.c` | a máquina joga, e algumas telas dela viram texto |
+
 ## Como rodar
 
-A pasta é um trabalho só. `make` compila todos os programas em C e C++ em `build/` com
+A pasta é um trabalho só, menos o [LunchTime](lunchtime/README.pt-BR.md), que tem os seus comandos.
+`make` compila todos os programas em C e C++ em `build/` com
 `-Wall -Wextra -Wpedantic` e para em qualquer aviso. `make test` depois roda cada programa com a sua entrada
 em `tests/` e compara o que ele imprime com a saída gravada ao lado (`tests/<arquivo>.in` e
 `tests/<arquivo>.expected`), e roda cada programa em C e C++ no Valgrind, falhando em qualquer erro de
@@ -147,6 +160,7 @@ Em container, na raiz do repositório:
 ./run algorithms-and-data-structures/programming-fundamentals test                       # compila e testa tudo
 ./run algorithms-and-data-structures/programming-fundamentals run inventory/lair.txt     # o menu do inventário
 ./run algorithms-and-data-structures/programming-fundamentals demo                       # o inventário, tocado sozinho
+./run algorithms-and-data-structures/programming-fundamentals/lunchtime run              # o jogo
 ```
 
 Um programa à mão, nesta pasta: `make build/c-exercises/arrays/reverse_array && build/c-exercises/arrays/reverse_array`.

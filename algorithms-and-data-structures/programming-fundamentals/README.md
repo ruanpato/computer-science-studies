@@ -28,8 +28,10 @@ its programs do not handle.
 | [c-exercises/structs](c-exercises/structs/) | records, arrays of records and nested records | 6 |
 | [list-00](list-00/) | functions, structs and formatted tables | 5 in C, 1 in Python |
 | [inventory](inventory/) | a program with a menu, in several source files | 1 |
+| [lunchtime](lunchtime/) | a game for the terminal, with its rules in functions that do not know the screen; a work of its own | 1 |
 
-The note on [functions and records](../notes/functions-and-records.md) explains the ideas of the last lists.
+The note on [functions and records](../notes/functions-and-records.md) explains the ideas of the last lists, and the one
+on [game loops](../notes/game-loops.md) those of the game.
 
 ### intro-to-c
 
@@ -131,9 +133,20 @@ The note on [functions and records](../notes/functions-and-records.md) explains 
 | `inventory.c` | the records of the items and the operations on them |
 | `storage.c` | turns items into lines of text and keeps them in a file |
 
+### lunchtime
+
+| File | What it does |
+|---|---|
+| `rules.c` | one step of a match: walking, shots, balls, damage, the end and the points |
+| `session.c` | the opening, the choice of the side, the countdown, the pause and the end |
+| `scene.c` | draws all of it in a table of characters |
+| `terminal.c`, `frame_clock.c` | the loop of the game in a terminal, with ncurses |
+| `pilot.c`, `demo.c` | the machine plays, and some of its screens become text |
+
 ## How to run
 
-The folder is one work. `make` builds every C and C++ program into `build/` with `-Wall -Wextra -Wpedantic`
+The folder is one work, except for [LunchTime](lunchtime/README.md), which has its own commands.
+`make` builds every C and C++ program into `build/` with `-Wall -Wextra -Wpedantic`
 and stops on any warning. `make test` then runs each program on its input in `tests/` and compares what it
 prints with the recorded output next to it (`tests/<file>.in` and `tests/<file>.expected`), and runs each
 C and C++ program under Valgrind, failing on any memory error. The Python script runs when `python3` is
@@ -147,6 +160,7 @@ In a container, from the root of the repository:
 ./run algorithms-and-data-structures/programming-fundamentals test                       # build and test everything
 ./run algorithms-and-data-structures/programming-fundamentals run inventory/lair.txt     # the menu of the inventory
 ./run algorithms-and-data-structures/programming-fundamentals demo                       # the inventory, played by itself
+./run algorithms-and-data-structures/programming-fundamentals/lunchtime run              # the game
 ```
 
 One program by hand, in this folder: `make build/c-exercises/arrays/reverse_array && build/c-exercises/arrays/reverse_array`.

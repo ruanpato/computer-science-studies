@@ -13,7 +13,7 @@ the help of AI.
 
 | Area | What is here | Languages |
 |---|---|---|
-| [Algorithms and data structures](algorithms-and-data-structures/) | First C exercise lists; linked lists, stacks, queues, heaps, hashing, sorting, binary search, binary search trees, AVL trees, red-black trees and B-trees, and a domino game on linked lists; graph searches, minimum spanning trees, shortest paths, topological sort, maximum flow and graph colouring, and drawings of the steps of the searches, trees and paths; the analysis of algorithms next to measured sorts; lesson notes and problem lists on advanced programming techniques. | C, C++, Python |
+| [Algorithms and data structures](algorithms-and-data-structures/) | First C exercise lists and a terminal game; linked lists, stacks, queues, heaps, hashing, sorting, binary search, binary search trees, AVL trees, red-black trees and B-trees, and a domino game on linked lists; graph searches, minimum spanning trees, shortest paths, topological sort, maximum flow and graph colouring, and drawings of the steps of the searches, trees and paths; the analysis of algorithms next to measured sorts; lesson notes and problem lists on advanced programming techniques. | C, C++, Python |
 | [Competitive programming](competitive-programming/) | Solutions to URI Online Judge problems, written while training for the ICPC. | C, C++, Pascal, Python |
 | [Object-oriented programming](object-oriented-programming/) | Classes and objects, inheritance and interfaces (payroll, publications, a zoo) and a store system. | Java |
 | [Web development](web-development/) | First HTML pages, a landing page, a personal page, a form processed in PHP and a front-end project. | HTML, CSS, PHP |

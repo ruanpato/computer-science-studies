@@ -357,3 +357,17 @@ the dev container gives syntax highlighting but finds no compiler to call.
 - The host engine on Docker Desktop gives `dev` the root group (0) of the dev container, which lets it write
   the files of that group there. Access to the engine already gives root on the machine of the engine.
 - The engine inside runs in a privileged container.
+
+## 10. The site of GitHub Pages
+
+The works that run in a browser also form a static site, which [`pages/`](../pages/README.md) builds on this machine
+and publishes from the branch `gh-pages`:
+
+```sh
+sh pages/build.sh                                  # build the six works and put the site in pages/build/site
+docker compose --profile web up --detach --wait    # look at it at http://127.0.0.1:8080/pages/build/site/
+sh pages/publish.sh                                # commit it to the local branch gh-pages; nothing is pushed
+git push origin gh-pages                           # publish it
+```
+
+`publish.sh` needs a clean working tree. On Windows, run the two scripts from Git Bash.

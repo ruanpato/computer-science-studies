@@ -366,3 +366,17 @@ dentro do dev container dá o realce de sintaxe mas não encontra o compilador.
 - O motor do host no Docker Desktop dá ao `dev` o grupo root (0) do dev container, o que permite a ele gravar
   os arquivos desse grupo lá dentro. O acesso ao motor já dá root na máquina do motor.
 - O motor interno roda num container privilegiado.
+
+## 10. O site do GitHub Pages
+
+Os trabalhos que rodam no navegador também formam um site estático, que a pasta [`pages/`](../pages/README.pt-BR.md)
+monta nesta máquina e publica pela branch `gh-pages`:
+
+```sh
+sh pages/build.sh                                  # gera os seis trabalhos e monta o site em pages/build/site
+docker compose --profile web up --detach --wait    # veja em http://127.0.0.1:8080/pages/build/site/
+sh pages/publish.sh                                # faz o commit na branch local gh-pages; nada é enviado
+git push origin gh-pages                           # publica
+```
+
+O `publish.sh` precisa da árvore de trabalho limpa. No Windows, rode os dois scripts no Git Bash.

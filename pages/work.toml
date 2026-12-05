@@ -1,0 +1,7 @@
+# The site of GitHub Pages with the works that run in a browser. build.sh builds those works with ./run and calls
+# `run assemble`, which puts the site in build/site/, and `run check`, which checks it; publish.sh commits it to the
+# local branch gh-pages. The tests check the sources of the front page and the check itself, on small sites.
+toolchain = "node"
+test = "sh tests/run-tests.sh"
+run = "node site.js"
+clean = "rm -rf build"

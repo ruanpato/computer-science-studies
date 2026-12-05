@@ -1,0 +1,7 @@
+# A case study of a project run with Scrum: the text, the data it quotes, and a script that computes its figures.
+# tests/run-tests.sh runs ruff and the tests, which compare the documents, in both languages, with the data.
+toolchain = "python"
+uses = ["software-engineering/notes/scrum.md", "software-engineering/notes/scrum.pt-BR.md"]
+test = "sh tests/run-tests.sh"
+run = "python figures.py"
+clean = "rm -rf build"

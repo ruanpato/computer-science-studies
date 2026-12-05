@@ -1,0 +1,118 @@
+# The data of the case study: the product backlog, five estimates of sprint 1 and the two burndown charts.
+# The documents quote these numbers, and tests/test_documents.py compares them.
+
+[[stories]]
+id = "S01"
+en = "Register an account"
+pt = "Cadastrar uma conta"
+priority = "not recorded"
+scenarios = true
+
+[[stories]]
+id = "S02"
+en = "Log in"
+pt = "Entrar com login"
+priority = "not recorded"
+scenarios = true
+
+[[stories]]
+id = "S03"
+en = "Create an event"
+pt = "Criar um evento"
+priority = "high"
+scenarios = true
+
+[[stories]]
+id = "S04"
+en = "See one's own events"
+pt = "Ver os próprios eventos"
+priority = "not recorded"
+scenarios = false
+
+[[stories]]
+id = "S05"
+en = "Sign up for an event"
+pt = "Inscrever-se em um evento"
+priority = "not recorded"
+scenarios = false
+
+[[stories]]
+id = "S06"
+en = "Close an event"
+pt = "Encerrar um evento"
+priority = "not recorded"
+scenarios = false
+
+[[stories]]
+id = "S07"
+en = "Change the date and time of an event"
+pt = "Mudar a data e a hora de um evento"
+priority = "not recorded"
+scenarios = false
+
+[[stories]]
+id = "S08"
+en = "Confirm attendance by QR Code"
+pt = "Confirmar a presença por QR Code"
+priority = "high"
+scenarios = false
+
+[[stories]]
+id = "S09"
+en = "See the events one attended"
+pt = "Ver os eventos de que participou"
+priority = "not recorded"
+scenarios = false
+
+[[stories]]
+id = "S10"
+en = "Follow the state of those events"
+pt = "Acompanhar o estado desses eventos"
+priority = "not recorded"
+scenarios = false
+
+# Five tasks of sprint 1, in minutes: what the team estimated and the total time the task took. They are examples,
+# not the whole sprint.
+[[estimates]]
+en = "ER diagram"
+pt = "diagrama ER"
+estimated = 100
+total = 188
+
+[[estimates]]
+en = "event model"
+pt = "modelo de eventos"
+estimated = 90
+total = 280
+
+[[estimates]]
+en = "registration routes"
+pt = "rotas de cadastro"
+estimated = 150
+total = 79
+
+[[estimates]]
+en = "login routes"
+pt = "rotas de login"
+estimated = 150
+total = 69
+
+[[estimates]]
+en = "login screen"
+pt = "tela de login"
+estimated = 90
+total = 190
+
+# Read from a photograph of the chart. The chart names no unit; the size of the numbers suggests hours. The actual line
+# has four readings and the ideal line has five.
+[sprint1]
+unit = "not written on the chart, probably hours"
+ideal = [47.5, 36, 24, 12, 0]
+actual = [47.5, 46.5, 44.5, 30]
+
+# Read from a photograph that shows part of the chart, so the values are approximate. The second point has two values;
+# which of them is the ideal one is not recorded. The last point is outside the photograph.
+[sprint2]
+unit = "not written on the chart, probably hours"
+start = 36
+second_point = [32, 15]

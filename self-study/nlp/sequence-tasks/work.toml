@@ -1,0 +1,6 @@
+# Copying, reversing and adding with the transformer of self-study/nlp/transformer: accuracy by length, attention maps, and
+# what is lost without positions; tests/run-tests.sh runs ruff and the tests of tests/. All data is made from a seed.
+toolchain = "python"
+uses = ["self-study/nlp/transformer"]
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

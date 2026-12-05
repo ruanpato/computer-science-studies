@@ -245,7 +245,8 @@ is what happened in that head. It is not, by itself, the reason for the answer:
 - different weights can lead to the same output.
 
 To claim a cause, change something and see whether the output follows: exchange the owner at the beginning and check that the end
-changes with it.
+changes with it. [Three small tasks](three-small-tasks.md) has problems where it is known where a head should look, and compares
+the maps with what is lost when a head is switched off.
 
 ## From this model to the large ones
 

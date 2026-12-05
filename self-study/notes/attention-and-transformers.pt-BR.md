@@ -249,6 +249,8 @@ que aconteceu naquela cabeça. Sozinho, isso não é a razão da resposta:
 - pesos diferentes podem levar à mesma saída.
 
 Para afirmar uma causa, mude alguma coisa e veja se a saída acompanha: troque o dono no começo e confira se o fim muda com ele.
+[Três tarefas pequenas](three-small-tasks.pt-BR.md) tem problemas em que se sabe para onde uma cabeça deveria olhar, e compara os
+mapas com o que se perde quando uma cabeça é desligada.
 
 ## Deste modelo aos grandes
 

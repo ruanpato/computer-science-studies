@@ -3,4 +3,6 @@
 toolchain = "python"
 uses = ["self-study/nlp/transformer"]
 test = "sh tests/run-tests.sh"
+run = "python -m seqtasks"
+demo = "python -m seqtasks demo"
 clean = "rm -rf build"

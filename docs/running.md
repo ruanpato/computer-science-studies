@@ -12,7 +12,8 @@ Docker Desktop 29.9.3 with Docker Compose 5.7.1, and Podman 5.8.10 in a rootless
 `podman compose` called that same Docker Compose. Podman was installed for this guide with the Windows
 commands of section 2. The other install steps, and every step on Linux and macOS, come from the official
 documentation linked in each step and were not run; the Windows machine already had WSL 2, Docker Desktop
-and Git installed.
+and Git installed. The check with Podman is from 26 November 2026; the images `c-cpp`, `haskell`, `java`, `mips`,
+`node`, `python` and `riscv` changed after it, and their present versions ran only under Docker.
 
 ## 1. What you need
 

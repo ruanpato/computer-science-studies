@@ -12,7 +12,8 @@ Docker Desktop 29.9.3 com o Docker Compose 5.7.1, e o Podman 5.8.10 numa máquin
 `podman compose` chamou esse mesmo Docker Compose. O Podman foi instalado para este guia com os comandos de
 Windows da seção 2. Os outros passos de instalação, e todos os passos no Linux e no macOS, vêm da documentação
 oficial indicada em cada passo e não foram executados; a máquina com Windows já tinha o WSL 2, o Docker
-Desktop e o Git instalados.
+Desktop e o Git instalados. A conferência com o Podman é de 26 de novembro de 2026. As imagens `c-cpp`, `haskell`,
+`java`, `mips`, `node`, `python` e `riscv` mudaram depois dela, e as versões atuais só rodaram no Docker.
 
 ## 1. O que é preciso
 

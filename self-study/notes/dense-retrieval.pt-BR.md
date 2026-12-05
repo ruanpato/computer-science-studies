@@ -212,7 +212,7 @@ Com as mesmas consultas, compare uma a uma. A diferença de duas médias diz pou
    comprimento?
 2. Com $`N = 1\,000\,000`$ e $m = 1$, que número de grupos $g$ dá menos comparações?
 3. No exemplo dos quatro trechos, para quais pesos $w$ C vem antes de A?
-4. A busca acha o trecho em 12 de 13 perguntas e 9 respostas estão certas. O que mais é preciso olhar antes de culpar o modelo?
+4. A busca acha o trecho em todas as 13 perguntas e 9 respostas estão certas. O que mais é preciso olhar antes de culpar o modelo?
 5. Rode `./run self-study/nlp/dense-retrieval run search --collection village --by terms "alicate enferrujado"`, e depois com
    `--by idf`. E `"processo 1987"`?
 

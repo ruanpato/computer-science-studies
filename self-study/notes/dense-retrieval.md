@@ -213,7 +213,7 @@ difference as large.
    length?
 2. With $`N = 1\,000\,000`$ and $m = 1$, which number of groups $g$ gives the fewest comparisons?
 3. In the example of the four passages, for which weights $w$ does C come before A?
-4. The search finds the passage in 12 of 13 questions and 9 answers are right. What else should be looked at before blaming the
+4. The search finds the passage in all of 13 questions and 9 answers are right. What else should be looked at before blaming the
    model?
 5. Run `./run self-study/nlp/dense-retrieval run search --collection village --by terms "alicate enferrujado"`, and then with
    `--by idf`. And `"processo 1987"`?

@@ -303,7 +303,8 @@ A failure prints the output of the check that failed; `build/unit.txt` keeps the
 - The Boolean model is measured with one fixed expression, an AND of every word. A person would write a better one.
 - A query is a bag of words: BM25 and TF-IDF ignore the order and the distance of the words, and phrases exist only in
   the Boolean model.
-- Words with the same meaning and different stems do not meet.
+- Words with the same meaning and different stems do not meet. The [dense
+  retrieval](../../self-study/nlp/dense-retrieval/README.md) adds vectors to the BM25 of this work, on the same queries.
 - The models read the words and nothing else. The work on [Markov
   chains](../../self-study/bayesian-and-stochastic/markov-chains/README.md) adds a signal from links, PageRank, to the
   BM25 of this one.

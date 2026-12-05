@@ -38,7 +38,8 @@ commands.
 The works of this area are written in Python, next to the [text preprocessing](../machine-learning/README.md) of
 machine learning and the [natural language processing](../self-study/nlp/README.md) works. The index is a
 package that other works import: the [retrieval models](retrieval-models/README.md) rank on it, and the [search
-over news headlines](headline-search/README.md) applies both to another collection.
+over news headlines](headline-search/README.md) applies both to another collection, and the [dense
+retrieval](../self-study/nlp/dense-retrieval/README.md) of natural language processing compares vectors with them.
 
 ## Concepts
 

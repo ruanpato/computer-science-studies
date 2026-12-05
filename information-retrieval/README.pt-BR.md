@@ -39,7 +39,8 @@ Os trabalhos desta área são escritos em Python, ao lado do [pré-processamento
 texto](../machine-learning/README.pt-BR.md) de aprendizado de máquina e dos trabalhos de [processamento de
 linguagem natural](../self-study/nlp/README.pt-BR.md). O índice é um pacote que outros trabalhos importam: os
 [modelos de recuperação](retrieval-models/README.pt-BR.md) ordenam documentos sobre ele, e a [busca em manchetes
-de notícias](headline-search/README.pt-BR.md) aplica os dois a outra coleção.
+de notícias](headline-search/README.pt-BR.md) aplica os dois a outra coleção, e a [busca
+densa](../self-study/nlp/dense-retrieval/README.pt-BR.md) de processamento de linguagem natural compara vetores com eles.
 
 ## Conceitos
 

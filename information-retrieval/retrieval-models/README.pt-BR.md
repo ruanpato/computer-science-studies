@@ -303,7 +303,8 @@ Uma falha mostra a saída da verificação que falhou; `build/unit.txt` guarda a
 - O modelo booleano é medido com uma expressão fixa, um AND de todas as palavras. Uma pessoa escreveria uma melhor.
 - Uma consulta é um saco de palavras: o BM25 e o TF-IDF ignoram a ordem e a distância das palavras, e frases só existem no
   modelo booleano.
-- Palavras de mesmo significado e radicais diferentes não se encontram.
+- Palavras de mesmo significado e radicais diferentes não se encontram. A [busca
+  densa](../../self-study/nlp/dense-retrieval/README.pt-BR.md) soma vetores ao BM25 deste trabalho, nas mesmas consultas.
 - Os modelos leem as palavras e mais nada. O trabalho sobre [cadeias de
   Markov](../../self-study/bayesian-and-stochastic/markov-chains/README.pt-BR.md) soma um sinal dos links, o PageRank, ao
   BM25 deste.

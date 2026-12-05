@@ -2,7 +2,7 @@
 
 # Natural language processing
 
-Studies of how a program can model, tag and classify text, give its words a place and write more of it, on corpora in Portuguese. Each folder below is a work
+Studies of how a program can model, tag and classify text, give its words a place, write more of it and answer from it, on corpora in Portuguese. Each folder below is a work
 of its own, with its README, its `work.toml` and its tests.
 
 | Work | What it shows | Runs in |
@@ -14,17 +14,19 @@ of its own, with its README, its `work.toml` and its tests.
 | [word-embeddings](word-embeddings/README.md) | word vectors learned from the Portuguese Wikipedia by skip-gram and CBOW with negative sampling, written from scratch, with gradients checked against finite differences; a prompt for neighbours and analogies, the share of analogies solved beside a baseline that ignores the relation, and maps on the principal components of [clustering and mixtures](../machine-learning/clustering-and-mixtures/README.md); compared with gensim, whose measures are saved | `python` |
 | [transformer](transformer/README.md) | attention and a decoder-only transformer from scratch, in NumPy and in PyTorch, trained on subwords of [bpe-tokenizer](bpe-tokenizer/README.md) and on characters of the novels of Machado de Assis; text drawn with temperature and top-k, maps of the attention in the terminal, a cache of keys and values that is timed, and the bits per character beside the n-grams of [ngram-models](ngram-models/README.md); compared with the attention of PyTorch | `python` |
 | [sequence-tasks](sequence-tasks/README.md) | the [transformer](transformer/README.md) trained on copying, reversing and adding: right answers by length, on both sides of the last length of the training, with learned positions, sines, no positions and a recurrent network; the maps of the attention measured against the position that each answer needs, and with each head switched off; a demo that trains the three and fails when one is not learned; compared with a transformer of the layers of PyTorch | `python` |
+| [dense-retrieval](dense-retrieval/README.md) | search by meaning beside the BM25 of [information retrieval](../../information-retrieval/README.md), on the same collection, queries and measures: passages as the mean of word vectors and by a sentence model, the exact search beside one in groups, and the two searches joined; a published language model on the attention of the [transformer](transformer/README.md) that answers from the passages found and shows them, with and without them, on questions with known answers; compared with transformers and tokenizers, whose results are saved | `python` |
 
 The corpus of the n-gram models, of the tagger and of the tokenizer, the Portuguese Bosque treebank of Universal
 Dependencies, the dataset of the classifiers, the Sentiment Labelled Sentences of the UCI repository, the text of
-the word vectors, a part of the Portuguese Wikipedia, and the novels of the transformer, by Machado de Assis, are fetched by
+the word vectors, a part of the Portuguese Wikipedia, the novels of the transformer, by Machado de Assis, and the two models of the dense retrieval are fetched by
 a script and listed in
 [datasets](../../docs/datasets.md). The ideas are explained in
 [N-gram language models](../notes/ngram-language-models.md), [Text classification](../notes/text-classification.md),
 [Part-of-speech tagging](../notes/part-of-speech-tagging.md),
 [Subword tokenization](../notes/subword-tokenization.md), [Word embeddings](../notes/word-embeddings.md),
-[Attention and transformers](../notes/attention-and-transformers.md) and
-[Three small tasks](../notes/three-small-tasks.md), and the references are in the
+[Attention and transformers](../notes/attention-and-transformers.md),
+[Three small tasks](../notes/three-small-tasks.md) and
+[Dense retrieval and answers from passages](../notes/dense-retrieval.md), and the references are in the
 [self-study references](../../docs/references/self-study.md).
 
 The [preprocessing of a COVID-19 news collection](../../machine-learning/covid-news-preprocessing/README.md),

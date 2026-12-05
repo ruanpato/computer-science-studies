@@ -11,6 +11,7 @@ caracteres. Cada pasta abaixo é um trabalho, com o seu README e os seus testes.
 | Trabalho | O que mostra | Roda em |
 |---|---|---|
 | [programming-fundamentals](programming-fundamentals/README.pt-BR.md) | os primeiros programas em C: código sequencial, condicionais, laços e vetores em cinco listas de exercícios, duas listas sobre funções e structs, uma lista que refaz alguns deles com tabelas formatadas, e um inventário com menu | `c-cpp` |
+| [programming-fundamentals/lunchtime](programming-fundamentals/lunchtime/README.pt-BR.md) | um jogo para o terminal com ncurses, cujas regras são funções sem tela nem relógio, com uma máquina que joga e uma demonstração | `c-cpp` |
 | [data-structures](data-structures/README.pt-BR.md) | ponteiros e alocação dinâmica, pilhas, filas, listas encadeadas, ordenação, busca, hashing, heaps, árvores de busca, árvores balanceadas e árvores B, a maior parte com um menu ou comandos no terminal, e uma [bancada](data-structures/sorting-bench/README.pt-BR.md) que mede nove ordenações | `c-cpp` |
 | [algorithm-analysis](algorithm-analysis/README.pt-BR.md) | as recorrências do merge sort, do quick sort e da busca binária, o teorema mestre e o custo amortizado de um vetor dinâmico, calculados e postos ao lado das medidas da bancada de ordenação | `python` |
 | [graphs/graph-search](graphs/graph-search/README.pt-BR.md) | buscas em profundidade e em largura entre dois vértices de um grafo lido como matriz | `c-cpp` |
@@ -39,6 +40,7 @@ nativos.
 | Texto | O que explica |
 |---|---|
 | [Funções e registros](notes/functions-and-records.pt-BR.md) | dividir um programa em funções, parâmetros por valor e por ponteiro, recursão, e structs em vetores e umas dentro das outras |
+| [Laços de jogo](notes/game-loops.pt-BR.md) | uma partida como registro, o passo fixo, um teclado sem o soltar, as telas como estados, linhas retas com números inteiros, e quando dois retângulos se encostam |
 | [Estruturas lineares](notes/linear-structures.pt-BR.md) | vetores, pilhas e listas encadeadas: como cada uma guarda os seus elementos na memória, e quais operações isso deixa baratas |
 | [Filas e heaps](notes/queues-and-heaps.pt-BR.md) | filas e deques num vetor circular, heaps binários como filas de prioridades, a construção de um em tempo linear, e o heapsort |
 | [Ordenação e busca](notes/sorting-and-searching.pt-BR.md) | a ordenação por inserção e por seleção, o merge sort e o quick sort, a busca binária e uma tabela hash com encadeamento, do jeito que os programas desta área as fazem |

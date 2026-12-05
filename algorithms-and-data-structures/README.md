@@ -11,6 +11,7 @@ below is a work of its own, with its README and its tests.
 | Work | What it shows | Runs in |
 |---|---|---|
 | [programming-fundamentals](programming-fundamentals/README.md) | first programs in C: sequential code, conditionals, loops and arrays in five exercise lists, two lists on functions and structs, a list that redoes some of them with formatted tables, and an inventory with a menu | `c-cpp` |
+| [programming-fundamentals/lunchtime](programming-fundamentals/lunchtime/README.md) | a game for the terminal with ncurses, whose rules are functions without screen or clock, with a machine that plays and a demonstration | `c-cpp` |
 | [data-structures](data-structures/README.md) | pointers and dynamic allocation, stacks, queues, linked lists, sorting, searching, hashing, heaps, search trees, balanced trees and B-trees, most of them with a menu or commands in the terminal, and a [bench](data-structures/sorting-bench/README.md) that measures nine sorts | `c-cpp` |
 | [algorithm-analysis](algorithm-analysis/README.md) | the recurrences of merge sort, quick sort and binary search, the master theorem and the amortised cost of a dynamic array, computed and set next to the measurements of the sorting bench | `python` |
 | [graphs/graph-search](graphs/graph-search/README.md) | depth-first and breadth-first search between two vertices of a graph read as a matrix | `c-cpp` |
@@ -39,6 +40,7 @@ commands.
 | Note | What it explains |
 |---|---|
 | [Functions and records](notes/functions-and-records.md) | splitting a program into functions, parameters by value and by pointer, recursion, and structs in arrays and inside each other |
+| [Game loops](notes/game-loops.md) | a match as a record, the fixed step, a keyboard without the release, the screens as states, straight lines with whole numbers, and when two rectangles touch |
 | [Linear structures](notes/linear-structures.md) | arrays, stacks and linked lists: how each one lays out its elements in memory, and which operations that makes cheap |
 | [Queues and heaps](notes/queues-and-heaps.md) | queues and deques on a circular array, binary heaps as priority queues, building one in linear time, and heapsort |
 | [Sorting and searching](notes/sorting-and-searching.md) | insertion, selection, merge and quick sort, binary search and a hash table with chaining, as the programs of this area do them |

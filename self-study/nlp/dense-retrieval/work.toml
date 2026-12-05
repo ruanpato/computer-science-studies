@@ -5,4 +5,6 @@
 toolchain = "python"
 uses = ["information-retrieval/inverted-index", "information-retrieval/retrieval-models", "self-study/nlp/ngram-models", "self-study/nlp/word-embeddings", "self-study/nlp/transformer", "self-study/machine-learning/clustering-and-mixtures"]
 test = "sh tests/run-tests.sh"
+run = "python -m dense"
+demo = "python -m dense demo"
 clean = "rm -rf build"

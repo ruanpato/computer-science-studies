@@ -1,5 +1,7 @@
 toolchain = "c-cpp"
 build = "make"
 test = "make test"
+run = "LC_ALL=C.UTF-8 build/lunchtime"
+demo = "LC_ALL=C.UTF-8 build/lunchtime --demo"
 clean = "make clean"
 uses = ["algorithms-and-data-structures/programming-fundamentals/tests/check.h"]

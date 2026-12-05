@@ -1,0 +1,300 @@
+LunchTime, played by itself. The screens are in Portuguese, like the game; this text says what they show.
+
+== 1. The second screen of the opening. Any key skips it.
+
+
+
+
+
+
+
+
+
+                               L U N C H T I M E
+
+                                    Parte 1
+
+                                 A FILA SEM FIM
+
+
+
+
+
+
+
+
+
+                    Qualquer tecla pula a abertura   Q: sair
+
+
+== 2. The choice: sciences, slower, or humanities, faster.
+
+
+
+                               L U N C H T I M E
+
+                         De que lado da fila voce esta?
+
+    +---------------------------------+  +---------------------------------+
+    |> 1. EXATAS                      |  |  2. HUMANAS                     |
+    |                                 |  |                                 |
+    |  Anda devagar.                  |  |  Anda depressa.                 |
+    |  Atira: p, com todas as casas   |  |  Atira: #, livro de 600 paginas |
+    |                                 |  |                                 |
+    |  Chefe: Doutor Boson            |  |  Chefe: Dona Pauta              |
+    +---------------------------------+  +---------------------------------+
+
+    Derrube os quatro alunos de bone. So entao a chefia comeca a perder vida.
+    Cada um joga no lugar em que voce esta: nao fique parado.
+
+    Setas: escolher   Enter: comecar   V: ver a maquina jogar   Q: sair
+
+    Na partida: setas ou WASD andam, espaco faz parar, E ou H atira.
+    Um toque na seta basta: voce anda ate tocar outra, parar ou achar a parede.
+
+
+
+== 3. The countdown. The pilot, a player made of code, has the sciences side of the queue.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|              (o=  :                                        |  Sua vida
+|              /|\  :                                        |  ##########
+|                   :                                        |
+|                   :                                        |  Alunos de bone
+|              (o=  :                                        |  #####
+|              /|\  :      +-----+                           |  #####
+|   %%%             :      |  2  |                     O     |  #####
+|  (o_o)            :      +-----+                    /|\    |  #####
+|  /[+]\       (o=  :                                        |
+|              /|\  :                                        |  DOUTOR BOSON
+|                   :                                        |  ##########
+|                   :                                        |  com escolta
+|              (o=  :                                        |
+|              /|\  :                                        |  Tempo  0:00
+|                   :                                        |  Pontos 0
+|                   :                                        |
++------------------------------------------------------------+
+ Passe pelos alunos de bone e chegue a chefia. O almoco esta logo ali.
+
+ P: pausa   Q: voltar
+
+
+== 4. Paper balls fly to where the player was; the player is already somewhere else.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|              (o=  :                                        |  Sua vida
+|              /|\  :                                        |  ##########
+|                   :            o                           |
+|                   :                                        |  Alunos de bone
+|              (o=  :                                    O   |  #####
+|              /|\  :  p       o                        /|\  |  ####.
+|   %%%             : *                                      |  #####
+|  (o_o)            :          o                             |  #####
+|  /[+]\       (o=  :                                        |
+|              /|\  :              o                         |  DOUTOR BOSON
+|                   :                                        |  ##########
+|                   :                                        |  com escolta
+|              (o=  :                                        |
+|              /|\  :                                        |  Tempo  0:01
+|                   :                                        |  Pontos 10
+|                   :                                        |
++------------------------------------------------------------+
+ Acertou!
+
+ P: pausa   Q: voltar
+
+
+== 5. The first student fell. From now on the boss throws in that student's place.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|              (o=  :                                        |  Sua vida
+|              /|\  :                                        |  ##########
+|                   :                                        |
+|                   :                                        |  Alunos de bone
+|               .   :                               o      O |  #####
+|              x_=  :                       o             /|\|  ..... caiu
+|   %%%             :      *               o                 |  #####
+|  (o_o)            :                                        |  #####
+|  /[+]\       (o=  :                                        |
+|              /|\  :                                        |  DOUTOR BOSON
+|                   :                                        |  ##########
+|                   :                                        |  com escolta
+|              (o=  :                                        |
+|              /|\  :                                        |  Tempo  0:04
+|                   :                                        |  Pontos 50
+|                   :                                        |
++------------------------------------------------------------+
+ Menos um na fila. Agora a chefia joga por ele.
+
+ P: pausa   Q: voltar
+
+
+== 6. Nobody protects the boss any more, and every ball comes from there.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|               .   :                                        |  Sua vida
+|              x_=  :                                        |  ##########
+|                   :                                        |
+|                   :                                        |  Alunos de bone
+|               .   :                                        |  ..... caiu
+|              x_=  :                                        |  ..... caiu
+|   %%%             :                                        |  ..... caiu
+|  (o_o)            :                                        |  ..... caiu
+|  /[+]\        .  *:                                        |
+|              x_=  :     *                                  |  DOUTOR BOSON
+|                   :                                        |  ##########
+|                   :                *                       |
+|               .   :                                  O     |
+|              x_=  :               o                 /|\    |  Tempo  0:20
+|                   :                                        |  Pontos 200
+|                   :                                        |
++------------------------------------------------------------+
+ Menos um na fila. Agora a chefia joga por ele.
+
+ P: pausa   Q: voltar
+
+
+== 7. Half of the way to the beans.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|               .   :                                        |  Sua vida
+|              x_=  :                                        |  ##########
+|                   :                                        |
+|                   :                                        |  Alunos de bone
+|               .   :                                        |  ..... caiu
+|              x_=  :                                        |  ..... caiu
+|   %%%            *:    *   *                             O |  ..... caiu
+|  (o_o)            :                                     /|\|  ..... caiu
+|  /[+]\        .   :                                        |
+|              x_=  :                                        |  DOUTOR BOSON
+|                   :                                        |  #####.....
+|                   :                                        |
+|               .   :                                        |
+|              x_=  :                                        |  Tempo  0:25
+|                   :                                        |  Pontos 250
+|                   :                                        |
++------------------------------------------------------------+
+ Na chefia! Da para sentir o cheiro do feijao.
+
+ P: pausa   Q: voltar
+
+
+== 8. The boss fell. The score adds the hits, the life that was left and the time.
+
++-- LUNCHTIME -----------------------------------------------+  EXATAS
+|                   :                                        |  a maquina joga
+|                   :                                        |
+|               .   :                                        |  Sua vida
+|        +------------------------------------------+        |  ##########
+|        |             ALMOCO GARANTIDO             |        |
+|        |                                          |        |  Alunos de bone
+|        |  No fim da fila existe, sim, uma coisa:  |        |  ..... caiu
+|        |  outra fila. A da sobremesa.             |        |  ..... caiu
+|   %%%  |                                          |      O |  ..... caiu
+|  (o_*) |  Tempo: 0:30   Vida: 10   Acertos: 30    |     /|\|  ..... caiu
+|  /[+]\ |  Pontos: 680                             |        |
+|        |                                          |        |  DOUTOR BOSON
+|        |  Enter: jogar de novo   Q: sair          |        |  ..........
+|        +------------------------------------------+        |
+|               .   :                                        |
+|              x_=  :                                        |  Tempo  0:30
+|                   :                                        |  Pontos 680
+|                   :                                        |
++------------------------------------------------------------+
+
+
+
+
+
+== 9. The other side of the queue: faster, with books for shots and another boss.
+
+
+
+                               L U N C H T I M E
+
+                         De que lado da fila voce esta?
+
+    +---------------------------------+  +---------------------------------+
+    |  1. EXATAS                      |  |> 2. HUMANAS                     |
+    |                                 |  |                                 |
+    |  Anda devagar.                  |  |  Anda depressa.                 |
+    |  Atira: p, com todas as casas   |  |  Atira: #, livro de 600 paginas |
+    |                                 |  |                                 |
+    |  Chefe: Doutor Boson            |  |  Chefe: Dona Pauta              |
+    +---------------------------------+  +---------------------------------+
+
+    Derrube os quatro alunos de bone. So entao a chefia comeca a perder vida.
+    Cada um joga no lugar em que voce esta: nao fique parado.
+
+    Setas: escolher   Enter: comecar   V: ver a maquina jogar   Q: sair
+
+    Na partida: setas ou WASD andam, espaco faz parar, E ou H atira.
+    Um toque na seta basta: voce anda ate tocar outra, parar ou achar a parede.
+
+
+
+== 10. A shot between two students reaches the boss, who loses nothing while they stand.
+
++-- LUNCHTIME -----------------------------------------------+  HUMANAS
+|                   :                                        |
+|                   :                                        |
+|              (o=  :                                        |  Sua vida
+|              /|\  :                                        |  ##########
+|                   :                                        |
+|                   :                                        |  Alunos de bone
+|              (o=  :                                        |  #####
+|              /|\  :                                        |  #####
+|   ,;,             :                                  O     |  #####
+|  (^_^)            :                                 /|\    |  #####
+|  /[=]\       (o=  :                                        |
+|              /|\  :                                        |  DONA PAUTA
+|                   :                                        |  ##########
+|                   :                                        |  com escolta
+|              (o=  :                                        |
+|              /|\  :                                        |  Tempo  0:00
+|                   :                                        |  Pontos 0
+|                   :                                        |
++------------------------------------------------------------+
+ Nao adianta: a chefia esta protegida enquanto houver aluno de pe.
+
+ Setas/WASD: andar   Espaco: parar   E/H: atirar   P: pausa   Q: desistir
+
+
+== 11. Standing still is the fastest way to miss lunch.
+
++-- LUNCHTIME -----------------------------------------------+  HUMANAS
+|                   :                                        |
+|                   :                                        |
+|              (o=  :                                        |  Sua vida
+|              /|\  :                                        |  ..........
+|        +------------------------------------------+        |
+|        |             PERDEU O ALMOCO              |        |  Alunos de bone
+|        |                                          |        |  #####
+|        |  Sobrou o biscoito do fundo da mochila.  |        |  #####
+|   ,;,  |                                          |  O     |  #####
+|  (^_^) |  Tempo: 0:05   Vida: 0   Acertos: 0      | /|\    |  #####
+|  /[=]\ |  Pontos: 0                               |        |
+|        |                                          |        |  DONA PAUTA
+|        |  Enter: jogar de novo   Q: sair          |        |  ##########
+|        +------------------------------------------+        |  com escolta
+|              (o=  :                                        |
+|              /|\  :                                        |  Tempo  0:05
+|                   :                                        |  Pontos 0
+|                   :                                        |
++------------------------------------------------------------+
+
+
+
+
+
+The demo is over. The README of the work says how to play.

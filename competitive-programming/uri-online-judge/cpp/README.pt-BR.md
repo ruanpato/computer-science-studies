@@ -65,7 +65,7 @@ faz" foi lido no código. As duas últimas colunas contam as entradas e as saíd
 | [1019](https://judge.beecrowd.com/en/problems/view/1019) | [`1019.cpp`](1019.cpp) | Time conversion | segundos em horas, minutos e segundos | [Entrada, saída e aritmética](../../techniques/README.pt-BR.md#entrada-saída-e-aritmética) | 3 | 3 |
 | [1020](https://judge.beecrowd.com/en/problems/view/1020) | [`1020.cpp`](1020.cpp) | Age in days | dias em anos de 365 dias, meses de 30 e dias | [Entrada, saída e aritmética](../../techniques/README.pt-BR.md#entrada-saída-e-aritmética) | 3 | 3 |
 | [1021](https://judge.beecrowd.com/en/problems/view/1021) | [`1021.cpp`](1021.cpp) | Banknotes and coins | divide um valor com centavos em cédulas e moedas | [Algoritmos gulosos](../../techniques/README.pt-BR.md#algoritmos-gulosos) | 3 | 3 |
-| [1022](https://judge.beecrowd.com/en/problems/view/1022) | [`1022.cpp`](1022.cpp) | TDA Rational | inacabada: lê pares de frações e as imprime de volta | [Matemática: sequências e fórmulas](../../techniques/README.pt-BR.md#matemática-sequências-e-fórmulas) | 1 | 0 |
+| [1022](https://judge.beecrowd.com/en/problems/view/1022) | [`1022.cpp`](1022.cpp) | TDA Rational | inacabada: lê pares de frações e as imprime de volta | [Matemática: sequências, fórmulas e contagem](../../techniques/README.pt-BR.md#matemática-sequências-fórmulas-e-contagem) | 1 | 0 |
 
 - A 1022 está inacabada e fica como foi escrita: o `scanf` dela tem mais conversões do que argumentos, e ela
   imprime um caractere que nunca recebeu valor. Na sua entrada, termina com falha de segmentação; a checagem

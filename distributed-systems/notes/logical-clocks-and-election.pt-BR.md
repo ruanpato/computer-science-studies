@@ -9,7 +9,7 @@ escolher um líder, com a suposição sobre o tempo de que elas precisam.
 
 **Antes de ler:** o que são um grafo e um caminho
 ([Grafos](../../algorithms-and-data-structures/notes/graphs.pt-BR.md)), e por que um processo em silêncio pode estar morto ou
-lento ([Publicação/assinatura e entrega de mensagens](publish-subscribe.pt-BR.md#está-morto-ou-lento)).
+lento ([Publicação/assinatura e entrega de mensagens](publish-subscribe.pt-BR.md#morreu-ou-está-lento)).
 **Neste repositório:** [a simulação de processos, relógios e eleições](../logical-clocks/README.pt-BR.md), de onde vêm todos
 os exemplos.
 

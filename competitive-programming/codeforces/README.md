@@ -1,6 +1,6 @@
 # Codeforces
 
-This repository was created to store problems solved at [codeforces](codeforces.com) as an training to [ACM ICPC](https://icpc.baylor.edu).
+This repository was created to store problems solved at [codeforces](https://codeforces.com) as an training to [ACM ICPC](https://icpc.baylor.edu).
 
 ## Problems Solved ##
 

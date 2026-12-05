@@ -65,7 +65,7 @@ outputs.
 | [1019](https://judge.beecrowd.com/en/problems/view/1019) | [`1019.cpp`](1019.cpp) | Time conversion | seconds as hours, minutes and seconds | [Input, output and arithmetic](../../techniques/README.md#input-output-and-arithmetic) | 3 | 3 |
 | [1020](https://judge.beecrowd.com/en/problems/view/1020) | [`1020.cpp`](1020.cpp) | Age in days | days as years of 365 days, months of 30 and days | [Input, output and arithmetic](../../techniques/README.md#input-output-and-arithmetic) | 3 | 3 |
 | [1021](https://judge.beecrowd.com/en/problems/view/1021) | [`1021.cpp`](1021.cpp) | Banknotes and coins | splits an amount with cents into banknotes and coins | [Greedy algorithms](../../techniques/README.md#greedy-algorithms) | 3 | 3 |
-| [1022](https://judge.beecrowd.com/en/problems/view/1022) | [`1022.cpp`](1022.cpp) | TDA Rational | unfinished: reads pairs of fractions and prints them back | [Mathematics: sequences and formulas](../../techniques/README.md#mathematics-sequences-and-formulas) | 1 | 0 |
+| [1022](https://judge.beecrowd.com/en/problems/view/1022) | [`1022.cpp`](1022.cpp) | TDA Rational | unfinished: reads pairs of fractions and prints them back | [Mathematics: sequences, formulas and counting](../../techniques/README.md#mathematics-sequences-formulas-and-counting) | 1 | 0 |
 
 - 1022 is unfinished and kept as it was written: its `scanf` has more conversions than arguments, and it
   prints a character that was never set. On its input it ends with a segmentation fault; the check reports

@@ -140,8 +140,8 @@ kaggle = "titanic"
 # JurisTCU, a Portuguese collection for information retrieval made from the selected case law of the Brazilian
 # Federal Court of Accounts (TCU): doc.csv, 16,045 documents with a statement, the excerpt of the decision it
 # comes from and 19 other columns, at the revision of 2026-10-16. The texts are public decisions and name real
-# people, so no text of them is committed. Used by information-retrieval/inverted-index and
-# information-retrieval/retrieval-models.
+# people, so no text of them is committed. Used by information-retrieval/inverted-index,
+# information-retrieval/retrieval-models and self-study/nlp/dense-retrieval.
 [datasets.juristcu-documents]
 url = "https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/resolve/3315ff726bd0870cf857623a4c88860c9c60ec6a/doc.csv"
 sha256 = "5edd78a7e34457a015c345bbdca6b8fee3530423b29cdebfa9a907ce254300a8"
@@ -150,7 +150,7 @@ source = "https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/blob/3315ff726
 
 # The 150 queries of JurisTCU, 50 of the search log of the court and 100 written with a language model, and its
 # 2,250 relevance judgements, 15 documents per query with a degree from 0 to 3, at the same revision. Used by
-# information-retrieval/retrieval-models.
+# information-retrieval/retrieval-models and self-study/nlp/dense-retrieval.
 [datasets.juristcu-queries]
 url = "https://huggingface.co/datasets/LeandroRibeiro/JurisTCU/resolve/3315ff726bd0870cf857623a4c88860c9c60ec6a/query.csv"
 sha256 = "47a585390b7ea8615710302484223164a702b5a1f0a9a978239e1581fa9f3f64"
@@ -289,3 +289,31 @@ url = "https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.02/v0.
 sha256 = "45aedb39cb2c9f03e098a8d5c98350d6d8473c432ad4558fce26c6feb478a812"
 licence = "CC BY 4.0"
 source = "https://huggingface.co/datasets/google/speech_commands/blob/57ba463ab37e1e7845e0626539a6f6d0fcfbe64a/README.md"
+
+# Granite Embedding 97M Multilingual R2, by IBM, at one revision: the model in ONNX, which turns a text into 384 numbers, and
+# its tokenizer. Used by self-study/nlp/dense-retrieval.
+[datasets.granite-embedding-model]
+url = "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2/resolve/d0638e6c9b1f30388df3fd3187951b547c422883/onnx/model.onnx"
+sha256 = "68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70"
+licence = "Apache-2.0"
+source = "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2/blob/d0638e6c9b1f30388df3fd3187951b547c422883/LICENSE"
+
+[datasets.granite-embedding-tokenizer]
+url = "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2/resolve/d0638e6c9b1f30388df3fd3187951b547c422883/tokenizer.json"
+sha256 = "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f"
+licence = "Apache-2.0"
+source = "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2/blob/d0638e6c9b1f30388df3fd3187951b547c422883/LICENSE"
+
+# Qwen2.5-0.5B-Instruct, by Alibaba Cloud, at one revision: the weights of a small language model that follows
+# instructions, and its tokenizer. Used by self-study/nlp/dense-retrieval.
+[datasets.qwen2-5-instruct-model]
+url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors"
+sha256 = "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE"
+
+[datasets.qwen2-5-instruct-tokenizer]
+url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json"
+sha256 = "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE"

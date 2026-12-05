@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calculator of the binomial distribution"
+    />
+    <title>Binomial distribution</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="binomial.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Binomial distribution</h1>
+        <p class="lead">
+          The probability of <var>x</var> successes in <var>n</var> independent
+          trials, each a success with probability <var>p</var>.
+        </p>
+      </header>
+
+      <form id="calculator" class="calculator" novalidate>
+        <div class="field">
+          <label for="trials">Trials <var>n</var></label>
+          <input
+            id="trials"
+            name="trials"
+            inputmode="numeric"
+            autocomplete="off"
+            value="20"
+            aria-describedby="trials-hint trials-error"
+          />
+          <p id="trials-hint" class="hint">A whole number from 1 to 1000.</p>
+          <p id="trials-error" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="successes">Successes <var>x</var></label>
+          <input
+            id="successes"
+            name="successes"
+            inputmode="numeric"
+            autocomplete="off"
+            value="13"
+            aria-describedby="successes-hint successes-error"
+          />
+          <p id="successes-hint" class="hint">From 0 to <var>n</var>.</p>
+          <p id="successes-error" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="probability">Success chance <var>p</var></label>
+          <input
+            id="probability"
+            name="probability"
+            inputmode="decimal"
+            autocomplete="off"
+            value="0.42"
+            aria-describedby="probability-hint probability-error"
+          />
+          <p id="probability-hint" class="hint">
+            <var>q</var> = 1 − <var>p</var> =
+            <output id="failure" for="probability">0.580000</output>
+          </p>
+          <p id="probability-error" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="condition">Successes counted</label>
+          <select id="condition" name="condition">
+            <option value="exactly" selected>exactly x</option>
+            <option value="atMost">at most x</option>
+            <option value="below">fewer than x</option>
+            <option value="atLeast">at least x</option>
+            <option value="above">more than x</option>
+          </select>
+        </div>
+      </form>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Examples</h2>
+        <ul id="scenarios" class="scenarios"></ul>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Result</h2>
+        <p id="story" class="story"></p>
+        <p id="answer" class="answer" aria-live="polite">
+          The calculator runs in JavaScript, which is turned off.
+        </p>
+        <table class="probabilities">
+          <caption>
+            The five probabilities around
+            <var>x</var>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Probability</th>
+              <th scope="col">Counts</th>
+              <th scope="col">Value</th>
+              <th scope="col">Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="probabilities"></tbody>
+        </table>
+        <dl id="summary" class="summary"></dl>
+        <figure class="chart">
+          <div id="chart"></div>
+          <figcaption>
+            The probability of each number of successes; the marked bars are the
+            ones the chosen probability adds up. Numbers of successes too
+            unlikely to show are not drawn.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

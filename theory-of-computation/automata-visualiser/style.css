@@ -1,0 +1,505 @@
+/* One column, with light and dark colours. tests/parts.test.js computes the contrast of the colours below. */
+:root {
+  color-scheme: light dark;
+  --text: #1d2430;
+  --muted: #545e6e;
+  --page: #ffffff;
+  --panel: #f3f5f9;
+  --border: #7b8699;
+  --line: #5b6575;
+  --state: #ffffff;
+  --accent: #1d5bd0;
+  --on-accent: #ffffff;
+  --active: #ffd34d;
+  --on-active: #1d2430;
+  --active-line: #8a4b00;
+  --accepted: #146c2e;
+  --error: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e9ef;
+    --muted: #a8b1c0;
+    --page: #14181f;
+    --panel: #1d232d;
+    --border: #7d899c;
+    --line: #a3acbb;
+    --state: #14181f;
+    --accent: #8ab2ff;
+    --on-accent: #10141a;
+    --active: #f2c230;
+    --on-active: #14181f;
+    --active-line: #ffc46b;
+    --accepted: #7bd992;
+    --error: #ff8a80;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.lead {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+}
+
+.panel {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 0.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: end;
+}
+
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label:first-child,
+.field > legend {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+}
+
+.field fieldset label,
+fieldset.field label {
+  display: inline-block;
+  margin-right: 1rem;
+  padding: 0.375rem 0;
+}
+
+.wide {
+  flex: 1 1 18rem;
+}
+
+input[type="text"],
+select,
+textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+
+input[type="text"],
+textarea,
+pre,
+code,
+.tape,
+.words button,
+.table {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+input[type="text"] {
+  width: 24rem;
+}
+
+.wide input,
+textarea {
+  width: 100%;
+}
+
+textarea {
+  font-size: 0.875rem;
+  white-space: pre;
+  overflow: auto;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.9rem;
+  font: inherit;
+  color: var(--accent);
+  background: var(--page);
+  border: 1px solid var(--accent);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+button.main {
+  min-width: 5.5rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+button[aria-disabled="true"] {
+  color: var(--muted);
+  border-color: var(--border);
+  border-style: dashed;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.words:empty {
+  display: none;
+}
+
+.words button {
+  border-radius: 999px;
+}
+
+.about,
+.status,
+.summary {
+  margin: 0.75rem 0 0;
+}
+
+.hint,
+.error {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}
+
+.hint:empty,
+.error:empty,
+.about:empty {
+  display: none;
+}
+
+#expression-hint {
+  margin-bottom: 1rem;
+}
+
+#text-hint {
+  margin-bottom: 0.75rem;
+}
+
+/* The run */
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-top: 0.75rem;
+}
+
+.tape {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tape li {
+  min-width: 1.1rem;
+  margin-right: -1px;
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+  background: var(--page);
+  border: 1px solid var(--border);
+}
+
+.tape .read {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.tape .last {
+  color: var(--on-active);
+  text-decoration: none;
+  background: var(--active);
+  outline: 2px solid var(--active-line);
+}
+
+.tape .empty {
+  border-style: dashed;
+}
+
+.answer {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result[data-answer="accepted"] .answer,
+.result[data-answer="rejected"] .answer {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.result[data-answer="accepted"] .answer {
+  color: var(--accepted);
+}
+
+.result[data-answer="rejected"] .answer {
+  color: var(--error);
+}
+
+/* Room for two lines, so that the drawing does not jump at every step. */
+.status {
+  min-height: 3rem;
+  margin-top: 0.25rem;
+}
+
+.drawing,
+.table,
+pre {
+  overflow: auto;
+}
+
+.drawing {
+  margin-top: 0.5rem;
+  background: var(--page);
+  border-radius: 0.375rem;
+}
+
+.drawing p {
+  margin: 0;
+  padding: 1rem;
+}
+
+.drawing svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.stale .drawing,
+.stale .table {
+  opacity: 0.5;
+}
+
+/* src/labels.ts measures the letters for this size. */
+.drawing text {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  unicode-bidi: isolate;
+  fill: var(--text);
+}
+
+.edge .line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.25;
+}
+
+.edge .head {
+  fill: var(--line);
+}
+
+.edge.taken .line {
+  stroke: var(--active-line);
+  stroke-width: 3;
+}
+
+.edge.taken.closure .line {
+  stroke-dasharray: 6 4;
+}
+
+.edge.taken .head {
+  fill: var(--active-line);
+}
+
+.edge.taken text {
+  font-weight: 700;
+  fill: var(--active-line);
+}
+
+.state rect {
+  fill: var(--state);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.state rect + rect {
+  fill: none;
+}
+
+.state.active rect:first-child {
+  fill: var(--active);
+  stroke: var(--active-line);
+  stroke-width: 4;
+}
+
+.state.active.closure rect:first-child {
+  stroke-dasharray: 6 4;
+}
+
+.state.active rect + rect {
+  stroke: var(--on-active);
+}
+
+.state.active text {
+  font-weight: 700;
+  fill: var(--on-active);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.key {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: text-bottom;
+  border: 3px solid var(--active-line);
+  border-radius: 50%;
+}
+
+.key.active,
+.key.closure {
+  background: var(--active);
+}
+
+.key.closure {
+  border-style: dashed;
+}
+
+.key.accepting {
+  border: 4px double var(--text);
+}
+
+.table {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+caption {
+  font-family: system-ui, sans-serif;
+  text-align: left;
+  color: var(--muted);
+}
+
+th,
+td {
+  padding: 0.2rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.marks {
+  text-align: right;
+}
+
+tr.active th,
+tr.active .marks {
+  color: var(--on-active);
+  background: var(--active);
+}
+
+td.next {
+  outline: 2px solid var(--active-line);
+  outline-offset: -2px;
+}
+
+details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+pre {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  background: var(--page);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .state rect,
+  .edge .line,
+  .tape li {
+    transition:
+      fill 0.2s,
+      stroke 0.2s,
+      stroke-width 0.2s,
+      background-color 0.2s;
+  }
+}
+
+/* Windows draws the page with the colours of the visitor; the widths and dashes above still tell the states apart. */
+@media (forced-colors: active) {
+  .state.active rect:first-child,
+  .tape .last,
+  tr.active th,
+  tr.active .marks {
+    forced-color-adjust: none;
+  }
+}

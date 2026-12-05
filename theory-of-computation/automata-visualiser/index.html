@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Finite automata drawn and animated, one symbol at a time"
+    />
+    <title>Finite automata, step by step</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="visualiser.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Finite automata, step by step</h1>
+        <p class="lead">
+          Choose an automaton, type a word and watch where the automaton can be
+          after each symbol.
+        </p>
+        <noscript>
+          <p class="error">This page needs JavaScript, which is turned off.</p>
+        </noscript>
+      </header>
+
+      <section class="panel" aria-labelledby="automaton-title">
+        <h2 id="automaton-title">Automaton</h2>
+        <div class="row">
+          <div class="field">
+            <label for="sample">Sample</label>
+            <select id="sample">
+              <option value="" disabled>Your own automaton</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Show it</legend>
+            <label>
+              <input type="radio" name="form" value="written" checked />
+              as written
+            </label>
+            <label>
+              <input type="radio" name="form" value="dfa" />
+              as a DFA
+            </label>
+            <label>
+              <input type="radio" name="form" value="minimal" />
+              as the minimal DFA
+            </label>
+          </fieldset>
+        </div>
+        <p id="about" class="about"></p>
+        <p id="form-note" class="hint" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="panel result" aria-labelledby="word-title">
+        <h2 id="word-title">Word</h2>
+        <form id="word-form" class="row">
+          <div class="field">
+            <label for="word">Word to read (empty is the empty word)</label>
+            <input
+              id="word"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="word-hint"
+            />
+          </div>
+          <div class="field">
+            <label for="speed">Speed</label>
+            <select id="speed">
+              <option value="2000">slow</option>
+              <option value="1000" selected>normal</option>
+              <option value="400">fast</option>
+            </select>
+          </div>
+        </form>
+        <ul id="words" class="words" aria-label="Words to try"></ul>
+        <div
+          id="controls"
+          class="controls"
+          role="group"
+          aria-label="Reading of the word"
+          aria-describedby="word-hint"
+        >
+          <button id="play" type="button" class="main">Play</button>
+          <button id="back" type="button">Back</button>
+          <button id="step" type="button">Step</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div class="reading">
+          <div id="tape"></div>
+          <p id="answer" class="answer"></p>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <div
+          id="drawing"
+          class="drawing"
+          role="group"
+          aria-label="Drawing of the automaton"
+          tabindex="0"
+        ></div>
+        <ul class="legend" aria-hidden="true">
+          <li><span class="key active"></span> where it is, by a symbol</li>
+          <li><span class="key closure"></span> also there, by ε-moves</li>
+          <li><span class="key accepting"></span> accepts</li>
+        </ul>
+        <p id="word-hint" class="hint">
+          Enter in the word plays it. On the buttons, <kbd>→</kbd> and
+          <kbd>←</kbd> go one symbol forwards and back, <kbd>Home</kbd> goes to
+          the start and <kbd>End</kbd> to the answer.
+        </p>
+        <p id="summary" class="summary"></p>
+        <div
+          id="table"
+          class="table"
+          role="group"
+          aria-label="Transition table"
+          tabindex="0"
+        ></div>
+        <details>
+          <summary>What is drawn, in the text format</summary>
+          <pre id="written" tabindex="0"></pre>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="own-title">
+        <h2 id="own-title">Your own automaton</h2>
+        <form id="expression-form" class="row">
+          <div class="field wide">
+            <label for="expression">From a regular expression</label>
+            <input
+              id="expression"
+              type="text"
+              maxlength="200"
+              value="(a|b)*abb"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="expression-hint expression-error"
+            />
+          </div>
+          <button type="submit">Build the ε-NFA</button>
+        </form>
+        <p id="expression-error" class="error" aria-live="polite"></p>
+        <p id="expression-hint" class="hint">
+          <code>|</code> is a choice, <code>*</code> zero or more,
+          <code>+</code> one or more and <code>?</code> zero or one;
+          <code>[a-z]</code>, <code>[^ab]</code>, <code>.</code>,
+          <code>ε</code>, <code>∅</code> and a backslash before punctuation also
+          work.
+        </p>
+        <div class="field wide">
+          <label for="text">In the text format</label>
+          <textarea
+            id="text"
+            rows="16"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-describedby="text-error text-hint"
+          ></textarea>
+        </div>
+        <p id="text-error" class="error" aria-live="polite"></p>
+        <p id="text-hint" class="hint">
+          A line <code>q0 a -&gt; q1 q2</code> is a move, with one target or
+          more; <code>ε</code> in the place of the symbol is an ε-move. The line
+          <code>start q0</code> is required, <code>accept q1 q2</code> names the
+          accepting states, and <code>#</code> begins a comment.
+        </p>
+        <div class="field">
+          <label for="file">Open a file</label>
+          <input id="file" type="file" accept=".fa,.txt,text/plain" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

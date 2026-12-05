@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The bus stop</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- three.js 0.187.0 comes from jsDelivr, and the hash of each file is checked. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        },
+        "integrity": {
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js": "sha384-ZVBN/wmVxgX0mUGjFJXakzzdZrAF4g4aHfKyusbjoF0WsVXSoGpeM/qRaVnXtaFo",
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/lil-gui.module.min.js": "sha384-oY4zQcwn6I9JeaMxMO2kcoi8TrDiUl9+CsZMvfcw8yPs7l5U8coPfmOA+tU9Noq3",
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/stats.module.js": "sha384-i11BUgi5rmufkUZlGqvOLDAK9aNnYEaN/r410ptQjtqkjC1rnoeKzoCldLlPKQYe",
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+",
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <p id="loading">
+      The scene is loading. If this text stays here, three.js did not load
+      from jsDelivr.
+    </p>
+    <p id="keys">Drag to look around. W A S D walk, E and Q go up and down.</p>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

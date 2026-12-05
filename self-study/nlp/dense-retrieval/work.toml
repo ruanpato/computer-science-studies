@@ -1,0 +1,8 @@
+# Search with vectors beside BM25, on the collection and with the measures of information-retrieval/retrieval-models, and a
+# small language model that answers from the passages found; tests/run-tests.sh runs ruff and the tests of tests/. The models
+# and the collection come from datasets.toml, and the word vectors from self-study/nlp/word-embeddings; the demo and most tests
+# need none of them.
+toolchain = "python"
+uses = ["information-retrieval/inverted-index", "information-retrieval/retrieval-models", "self-study/nlp/ngram-models", "self-study/nlp/word-embeddings", "self-study/nlp/transformer", "self-study/machine-learning/clustering-and-mixtures"]
+test = "sh tests/run-tests.sh"
+clean = "rm -rf build"

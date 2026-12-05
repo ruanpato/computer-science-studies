@@ -259,7 +259,7 @@ The full explanation, with worked examples, the count of the parameters and what
 ## The model, for other works
 
 [model.py](transformer/model.py) knows nothing about text, and [training.py](transformer/training.py) takes its batches from a
-function. Another work can train the same model on sequences of its own:
+function. Another work can train the same model on sequences of its own, as [three small tasks](../sequence-tasks/README.md) does:
 
 ```python
 import sys
@@ -303,8 +303,8 @@ model.attention_maps(ids)  # (layers, batch, heads, t, t)
 ## Limitations
 
 - **The text is the prose of one man of the nineteenth century**, with the opinions of his characters and of his time about
-  enslaved people, women and the poor. The model imitates whatever is there. It does not know that a novel is fiction, and it answers no
-  questions.
+  enslaved people, women and the poor. The model imitates whatever is there. It does not know that a novel is fiction, and it
+  answers no questions.
 - One seed of each model was trained. How much the losses change with the seed was not measured.
 - The number of steps, the rate and the dropout came from a few short tries on the validation novel, and not from a search.
 - The character model sees 128 characters, about two lines, and the subword model about three times as many, so part of the

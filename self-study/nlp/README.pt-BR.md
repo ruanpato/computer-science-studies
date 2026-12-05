@@ -13,6 +13,7 @@ trabalho, com o seu README, o seu `work.toml` e os seus testes.
 | [bpe-tokenizer](bpe-tokenizer/README.pt-BR.md) | um tokenizador por codificação de pares de bytes só com a biblioteca padrão: as fusões aprendidas num corpus, qualquer texto em UTF-8 codificado e devolvido exatamente, um formato de texto para o vocabulário, os tokens por palavra por tamanho do vocabulário ao lado de bytes, caracteres e palavras, e uma visão que colore os tokens e explica o treino passo a passo; comparado com a biblioteca tokenizers, cujos resultados estão gravados | `python` |
 | [word-embeddings](word-embeddings/README.pt-BR.md) | vetores de palavras aprendidos da Wikipédia em português por skip-gram e CBOW com amostragem negativa, escritos do zero, com os gradientes conferidos por diferenças finitas; um prompt de vizinhas e analogias, a fração de analogias resolvidas ao lado de uma linha de base que ignora a relação, e mapas nas componentes principais de [grupos e misturas](../machine-learning/clustering-and-mixtures/README.pt-BR.md); comparados com o gensim, cujas medidas estão guardadas | `python` |
 | [transformer](transformer/README.pt-BR.md) | a atenção e um transformer só com decodificador, feitos do zero em NumPy e em PyTorch, treinados em subpalavras do [bpe-tokenizer](bpe-tokenizer/README.pt-BR.md) e em caracteres dos romances de Machado de Assis; texto sorteado com temperatura e top-k, mapas da atenção no terminal, um cache de chaves e valores com o tempo medido, e os bits por caractere ao lado dos n-gramas do [ngram-models](ngram-models/README.pt-BR.md); comparados com a atenção do PyTorch | `python` |
+| [sequence-tasks](sequence-tasks/README.pt-BR.md) | o [transformer](transformer/README.pt-BR.md) treinado para copiar, inverter e somar: as respostas certas por comprimento, dos dois lados do último comprimento do treino, com posições aprendidas, senos, sem posições e com uma rede recorrente; os mapas da atenção medidos contra a posição de que cada resposta precisa, e com cada cabeça desligada; uma demo que treina as três e falha quando uma não é aprendida; comparado com um transformer das camadas do PyTorch | `python` |
 
 O corpus dos modelos de n-gramas, do etiquetador e do tokenizador, o treebank Bosque do português do Universal
 Dependencies, o dataset dos classificadores, o Sentiment Labelled Sentences do repositório UCI, o texto dos vetores
@@ -22,8 +23,9 @@ script e listados em [datasets](../../docs/datasets.md). As ideias estão explic
 [classificação de texto](../notes/text-classification.pt-BR.md), em
 [etiquetagem morfossintática](../notes/part-of-speech-tagging.pt-BR.md), em
 [tokenização em subpalavras](../notes/subword-tokenization.pt-BR.md), em
-[vetores de palavras](../notes/word-embeddings.pt-BR.md) e em
-[atenção e transformers](../notes/attention-and-transformers.pt-BR.md), e as referências estão nas
+[vetores de palavras](../notes/word-embeddings.pt-BR.md), em
+[atenção e transformers](../notes/attention-and-transformers.pt-BR.md) e em
+[três tarefas pequenas](../notes/three-small-tasks.pt-BR.md), e as referências estão nas
 [referências de estudo por conta própria](../../docs/references/self-study.md).
 
 O [pré-processamento de uma coleção de notícias sobre COVID-19](../../machine-learning/covid-news-preprocessing/README.pt-BR.md),

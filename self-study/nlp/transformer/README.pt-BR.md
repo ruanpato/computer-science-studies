@@ -258,7 +258,8 @@ transformers](../../notes/attention-and-transformers.pt-BR.md).
 ## O modelo, para outros trabalhos
 
 O [model.py](transformer/model.py) não sabe nada de texto, e o [training.py](transformer/training.py) recebe os lotes de uma
-função. Assim, outro trabalho pode treinar o mesmo modelo nas suas próprias sequências:
+função. Assim, outro trabalho pode treinar o mesmo modelo nas suas próprias sequências, como fazem as [três tarefas
+pequenas](../sequence-tasks/README.pt-BR.md):
 
 ```python
 import sys

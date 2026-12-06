@@ -68,6 +68,11 @@ On Windows PowerShell, use `.\run.ps1` with the same arguments. `./run --help` l
 [docs/running.md](docs/running.md) covers installing Docker or Podman on Linux, macOS and Windows, the
 first run and the clean-up.
 
+Some works also run in a browser, with nothing to install: the
+[site of the repository on GitHub Pages](https://ruanpato.com/computer-science-studies/) shows the bus stop in
+three.js, the finite automata visualiser, the binomial calculator, the support vector machines, the central
+limit theorem and the drawings of graph algorithms. [pages/](pages/) builds it.
+
 ## Tags
 
 | Tag | What it marks |

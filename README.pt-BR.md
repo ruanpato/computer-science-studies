@@ -69,6 +69,11 @@ No PowerShell do Windows, use `.\run.ps1` com os mesmos argumentos. `./run --hel
 [docs/running.pt-BR.md](docs/running.pt-BR.md) cobre a instalação do Docker ou do Podman no Linux, no macOS e
 no Windows, a primeira execução e a limpeza.
 
+Alguns trabalhos também rodam no navegador, sem instalar nada: o
+[site do repositório no GitHub Pages](https://ruanpato.com/computer-science-studies/) mostra a parada de ônibus
+em three.js, o visualizador de autômatos finitos, a calculadora binomial, as máquinas de vetores de suporte, o
+teorema central do limite e os desenhos de algoritmos de grafos. A pasta [pages/](pages/) o monta.
+
 ## Tags
 
 | Tag | O que marca |

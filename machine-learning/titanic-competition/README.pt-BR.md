@@ -257,6 +257,13 @@ mantenedor: um notebook da competição (a aba Code dela) com o conteúdo deste 
 salvo como versão pública. O código é MIT, como o resto deste repositório, uma licença que as regras aceitam
 para código compartilhado.
 
+O notebook deste trabalho no Kaggle é o
+[Titanic: features, cross-validation and submission](https://www.kaggle.com/code/ruanpato/titanic-features-cross-validation-and-submission).
+A versão 1 rodou lá em 7 de dezembro de 2026 (UTC), do início ao fim em 69 segundos, com o Python 3.13 e sem
+acelerador nem internet. Os arquivos da competição estavam em `/kaggle/input/competitions/titanic`; o `compare`
+deu ao boosting uma acurácia média de 0,8317 (desvio padrão 0,0265), contra 0,8319 (0,0267) no contêiner, e o
+`submission.csv` saiu com o SHA-256 do envio 1 do [submissions.md](submissions.md).
+
 ## Limitações
 
 - Os arquivos da competição não estão no repositório, pelas regras dela; quem roda o trabalho precisa de uma
@@ -272,7 +279,9 @@ para código compartilhado.
 - A busca cobre um modelo de cada vez, com orçamento de 20 ajustes; a estimativa aninhada é relatada, mas o
   `predict` usa o ajuste padrão.
 - O download pelo cliente do Kaggle não rodou; os arquivos deste trabalho vieram da página Data.
-- O notebook rodou no contêiner, não no Kaggle, cujas versões de Python e de scikit-learn podem ser outras.
+- O notebook rodou no Kaggle uma vez, em 7 de dezembro de 2026, no ambiente daquele dia: a acurácia média da
+  validação cruzada diferiu da do contêiner na quarta casa decimal e o `submission.csv` saiu igual, mas outras
+  versões de Python ou de scikit-learn lá podem dar outros números.
 
 ## Além do enunciado
 

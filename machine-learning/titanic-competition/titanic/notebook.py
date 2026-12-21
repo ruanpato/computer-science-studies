@@ -62,9 +62,11 @@ def cells(model: str) -> list[dict[str, object]]:
             (
                 "# Titanic: features, cross-validation and a submission\n\n"
                 f"The code of [machine-learning/titanic-competition]({REPOSITORY}), shared here as the rules of "
-                "the competition ask, under the MIT licence of that repository. The next cell writes the package "
-                "`titanic` into the working folder; the cells after it run its commands: the description of the "
-                "lists, the comparison of models by stratified cross-validation, and the submission file."
+                "the competition ask. On Kaggle this notebook is under the Apache 2.0 licence, as every public "
+                "notebook there; in the repository the same code is under the MIT licence. The next cell writes "
+                "the package `titanic` into the working folder; the cells after it run its commands: the "
+                "description of the lists, the comparison of models by stratified cross-validation, and the "
+                "submission file."
             ),
         ),
         (

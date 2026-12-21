@@ -254,8 +254,9 @@ competição. `run notebook --model boosting` grava `build/kaggle/titanic-compet
 célula grava este pacote, byte a byte, na pasta de trabalho, e as células seguintes rodam `describe`, `compare`
 e `predict` sobre os arquivos da competição em `/kaggle/input`, gravando `submission.csv`. Quem publica é o
 mantenedor: um notebook da competição (a aba Code dela) com o conteúdo deste arquivo, rodado no Kaggle e
-salvo como versão pública. O código é MIT, como o resto deste repositório, uma licença que as regras aceitam
-para código compartilhado.
+salvo como versão pública. O código é MIT, como o resto deste repositório, e o notebook no Kaggle fica sob a
+licença Apache 2.0, como todo notebook público de lá. As regras aceitam as duas: pedem uma licença reconhecida
+pela Open Source Initiative que não limite o uso comercial.
 
 O notebook deste trabalho no Kaggle é o
 [Titanic: features, cross-validation and submission](https://www.kaggle.com/code/ruanpato/titanic-features-cross-validation-and-submission).

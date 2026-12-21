@@ -247,8 +247,9 @@ The rules ask that code shared in public be shared on Kaggle too, in a notebook 
 package, byte for byte, into the working folder, and the next cells run `describe`, `compare` and `predict`
 on the competition files under `/kaggle/input`, writing `submission.csv`. The maintainer publishes it: a
 notebook of the competition (its Code tab) with the content of this file, run on Kaggle and saved as a
-public version. The code is MIT, as the rest of this repository, a licence that the rules
-accept for shared code.
+public version. The code is MIT, as the rest of this repository, and the notebook on Kaggle is under the
+Apache 2.0 licence, as every public notebook there. The rules accept both: they ask for a licence approved
+by the Open Source Initiative that does not limit commercial use.
 
 The notebook of this work on Kaggle is
 [Titanic: features, cross-validation and submission](https://www.kaggle.com/code/ruanpato/titanic-features-cross-validation-and-submission).

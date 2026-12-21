@@ -253,7 +253,7 @@ by the Open Source Initiative that does not limit commercial use.
 
 The notebook of this work on Kaggle is
 [Titanic: features, cross-validation and submission](https://www.kaggle.com/code/ruanpato/titanic-features-cross-validation-and-submission).
-Version 1 ran there on 7 December 2026 (UTC), from start to end in 69 seconds, with Python 3.13 and
+Version 2 ran there on 21 December 2026 (UTC), from start to end in 82 seconds, with Python 3.13 and
 without an accelerator or the internet. The competition files were under `/kaggle/input/competitions/titanic`;
 `compare` gave boosting a mean accuracy of 0.8317 (standard deviation 0.0265), against 0.8319 (0.0267) in the
 container, and `submission.csv` came out with the SHA-256 of submission 1 in [submissions.md](submissions.md).
@@ -273,9 +273,9 @@ container, and `submission.csv` came out with the SHA-256 of submission 1 in [su
 - The search covers one model at a time with a budget of 20 settings; the nested estimate is reported, but
   `predict` uses the default setting.
 - The download through the Kaggle client was not run; the files of this work came from the Data page.
-- The notebook ran on Kaggle once, on 7 December 2026, in the environment of that day: the mean accuracy of
-  cross-validation differed from the container's in the fourth decimal place and `submission.csv` came out the
-  same, but other versions of Python or of scikit-learn there may give other numbers.
+- The notebook ran on Kaggle twice, on 7 and 21 December 2026, in the environment of those days: the mean
+  accuracy of cross-validation differed from the container's in the fourth decimal place and `submission.csv`
+  came out the same both times, but other versions of Python or of scikit-learn there may give other numbers.
 
 ## Beyond the assignment
 
